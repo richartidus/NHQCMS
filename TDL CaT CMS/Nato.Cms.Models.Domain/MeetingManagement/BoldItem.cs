@@ -1,14 +1,18 @@
-
-namespace Nato.Cms.Models.Domain.MeetingManagement
+﻿namespace Nato.Cms.Models.Domain.MeetingManagement
 {
     /// <summary>
     /// A Model should extend this if showing what meeting the Model was added at is important.
     /// </summary>
     public class BoldItem : DataStoreEntityBase
     {
-        public BoldItem() { }
+        public BoldItem()
+        {
+        }
 
-        public BoldItem(int id) : base(id) { }
+        public BoldItem(int id)
+            : base(id)
+        {
+        }
 
         /// <summary>
         /// The <see cref="Meeting"/> that the item was added at.

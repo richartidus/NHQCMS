@@ -1,4 +1,4 @@
-@using Nato.Cms.App.Web.Helpers
+﻿@using Nato.Cms.App.Web.Helpers
 @{ var antiForgeryHelper = new AntiForgeryHelper(Request); }
 <!DOCTYPE html>
 <html lang="en">
@@ -28,7 +28,7 @@
 </head>
 
 <body>
-@{Html.RenderAction("NavBar", "Navigation", null);}
+@{ Html.RenderAction("NavBar", "Navigation", null); }
 
 <div class="content-wrapper">
     @if (User.Identity.IsAuthenticated)
@@ -48,12 +48,12 @@
         NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version
     </div>
 </footer>
-    @Scripts.Render("~/bundles/bootstrap")
-    @Scripts.Render("~/bundles/helpers")
-    @Scripts.Render("~/bundles/editors")
-    <script type="text/javascript">
-        ajaxHelpers.addHeaderToAjaxPosts("@antiForgeryHelper.GetHeaderName()", "@antiForgeryHelper.GetFormToken()");
-    </script>
-    @RenderSection("scripts", false)
+@Scripts.Render("~/bundles/bootstrap")
+@Scripts.Render("~/bundles/helpers")
+@Scripts.Render("~/bundles/editors")
+<script type="text/javascript">
+    ajaxHelpers.addHeaderToAjaxPosts("@antiForgeryHelper.GetHeaderName()", "@antiForgeryHelper.GetFormToken()");
+</script>
+@RenderSection("scripts", false)
 </body>
 </html>

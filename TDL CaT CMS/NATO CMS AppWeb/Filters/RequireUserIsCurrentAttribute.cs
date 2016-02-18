@@ -1,21 +1,16 @@
-using System;
+﻿using System;
 using System.Web.Mvc;
-using Ninject;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Ninject;
 
 namespace Nato.Cms.App.Web.Filters
 {
     public class RequireUserIsCurrentAttribute : AuthorizeAttribute
     {
-        /// <summary>
-        /// The name of the property containing the database ID of the user the user needs to be.
-        /// </summary>
-        public string UserIdProperty { get; set; }
-
         /// <summary>
         /// Constructor which prepares the attribute.
         /// </summary>
@@ -25,6 +20,11 @@ namespace Nato.Cms.App.Web.Filters
             UserIdProperty = userIdProperty;
         }
 
+        /// <summary>
+        /// The name of the property containing the database ID of the user the user needs to be.
+        /// </summary>
+        public string UserIdProperty { get; set; }
+
         public override void OnAuthorization(AuthorizationContext filterContext)
         {
             var userId = Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(UserIdProperty).AttemptedValue);
@@ -32,9 +32,11 @@ namespace Nato.Cms.App.Web.Filters
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
 
             var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
-            
-            if(currentUser.CmsUser.Id != userId)
+                kernel.Get<IMembershipService>(),
+                kernel.Get<IProfileService>(),
+                kernel.Get<UnitOfWork>());
+
+            if (currentUser.CmsUser.Id != userId)
             {
                 var errorAlert = new ErrorAlertView
                 {

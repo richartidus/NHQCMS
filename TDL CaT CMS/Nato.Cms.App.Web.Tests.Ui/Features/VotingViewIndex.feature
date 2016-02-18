@@ -1,4 +1,4 @@
-Feature: VotingViewIndex
+﻿Feature: VotingViewIndex
 	I want to navigate to the Voting Index page
 	from the homepage
 

@@ -1,4 +1,4 @@
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -21,14 +21,14 @@ namespace Nato.Cms.App.Web.Filters.Authorization
     public class RequireTdlCatPermissionFilter : AuthorizeAttribute
     {
         /// <summary>
-        /// The permission the users group account requires.
-        /// </summary>
-        private readonly Permission m_requiredPermission;
-
-        /// <summary>
         /// Logger to write log messages to.
         /// </summary>
         private readonly ILogger m_logger;
+
+        /// <summary>
+        /// The permission the users group account requires.
+        /// </summary>
+        private readonly Permission m_requiredPermission;
 
         /// <summary>
         /// Requires a user's TDL CaT account to have a permission.
@@ -49,19 +49,22 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         {
             base.OnAuthorization(filterContext);
 
-            //Services are injected here; injecting in constructor causes caching issue.
+            // Services are injected here; injecting in constructor causes caching issue.
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
 
             var currentUser = SystemUser.GetCurrentUser(
-                    kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), kernel.Get<UnitOfWork>());
+                kernel.Get<IMembershipService>(),
+                kernel.Get<IProfileService>(),
+                kernel.Get<UnitOfWork>());
 
             try
             {
                 var tdlCatGroup = unitOfWork.GetRepository<Group>().GetTdlCat();
 
                 var account = currentUser.GetAccountForGroup(tdlCatGroup);
-                var roleChecker = new PermissionChecker(unitOfWork.GetRepository<GlobalPermission>(),
+                var roleChecker = new PermissionChecker(
+                    unitOfWork.GetRepository<GlobalPermission>(),
                     unitOfWork.GetRepository<AccountPermission>());
                 roleChecker.RequirePermission(account, m_requiredPermission);
             }

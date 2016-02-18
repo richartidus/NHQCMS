@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents
@@ -19,7 +19,10 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// The comment sheet the view is for (casts the document from the base model to a CommentSheet).
         /// </summary>
-        private CommentSheet m_commentSheet { get { return m_Document as CommentSheet; } }
+        private CommentSheet m_commentSheet
+        {
+            get { return m_Document as CommentSheet; }
+        }
 
         /// <summary>
         /// Gets the view model casted to a CommentSheetViewModel.
@@ -53,7 +56,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         public override void AddConcretePropertiesToViewModel()
         {
             var associatedChangeProposals = new List<ChangeProposal>();
-            
+
             if (m_commentSheet.ChangeProposal != null)
             {
                 associatedChangeProposals.Add(m_commentSheet.ChangeProposal);

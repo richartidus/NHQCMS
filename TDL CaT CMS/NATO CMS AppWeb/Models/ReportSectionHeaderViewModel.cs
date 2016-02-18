@@ -1,10 +1,11 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// This View-Model is used when transferring data from one model to another.
     /// Specifically, an Agenda Meeting to a Meeting Report.
-    /// 
+    ///
     /// This View-Model is contained within the <see cref="ReportViewModel"/>.
     /// </summary>
     public class ReportSectionHeaderViewModel
@@ -15,7 +16,7 @@ namespace Nato.Cms.App.Web.Models
         public int Id { get; set; }
 
         /// <summary>
-        /// The main title of the document for example: 
+        /// The main title of the document for example:
         ///     1. Meeting Introduction
         /// </summary>
         public string Name { get; set; }
@@ -26,7 +27,7 @@ namespace Nato.Cms.App.Web.Models
         public int Position { get; set; }
 
         /// <summary>
-        /// A Section Header belongs to a Report, thus when adding a new section header to the 
+        /// A Section Header belongs to a Report, thus when adding a new section header to the
         /// Report, we need to identify which Report the section header belongs to.
         /// </summary>
         public int ReportId { get; set; }

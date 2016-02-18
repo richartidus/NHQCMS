@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
@@ -22,9 +22,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly CapabilityTeamDocument m_document;
 
         /// <summary>
-        /// Unit of Work to use for data access.
+        /// The SharePoint connector to use for getting documents from SharePoint.
         /// </summary>
-        private readonly UnitOfWork m_unitOfWork;
+        private readonly DocumentSharePointConnector m_documentSharePointConnector;
 
         /// <summary>
         /// SharePoint context to use for SharePoint operations.
@@ -32,9 +32,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ClientContext m_sharePointContext;
 
         /// <summary>
-        /// The SharePoint connector to use for getting documents from SharePoint.
+        /// Unit of Work to use for data access.
         /// </summary>
-        private readonly DocumentSharePointConnector m_documentSharePointConnector;
+        private readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
         /// Creates a new instance of DocumentRevisioner for the passed document.
@@ -43,7 +43,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="sharePointContext">Context to run SharePoint operations with.</param>
         /// <param name="logger">Logger to write log messages to.</param>
-        public DocumentRevisioner(CapabilityTeamDocument document, UnitOfWork unitOfWork, ClientContext sharePointContext, ILogger logger)
+        public DocumentRevisioner(
+            CapabilityTeamDocument document,
+            UnitOfWork unitOfWork,
+            ClientContext sharePointContext,
+            ILogger logger)
         {
             m_document = document;
             m_unitOfWork = unitOfWork;
@@ -56,7 +60,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Creates a new revision of a document at the document groups current meeting.
         /// </summary>
         /// <exception cref="CannotReviseDocumentException">Thrown if the document cannot be revised.</exception>
-        public void NewRevisionAtCurrentMeeting(Classification classification, Releasability releasability, SystemUser author)
+        public void NewRevisionAtCurrentMeeting(
+            Classification classification,
+            Releasability releasability,
+            SystemUser author)
         {
             var currentMeeting = GetCurrentMeeting();
             CanReviseAtMeeting(currentMeeting);
@@ -69,10 +76,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     var newRevision = m_document.NewRevision(currentMeeting, classification, releasability);
                     documentRepository.Save(m_document);
 
-                    var latestDraftSharePointFile = m_documentSharePointConnector.GetDraftRevisionFile(m_document.GetLatestRevision());
+                    var latestDraftSharePointFile =
+                        m_documentSharePointConnector.GetDraftRevisionFile(m_document.GetLatestRevision());
 
-                    m_documentSharePointConnector.CheckInDraft(newRevision, GetFileTypeForSharePointFile(latestDraftSharePointFile),
-                        GetStreamOfSharePointFile(latestDraftSharePointFile), "", author);
+                    m_documentSharePointConnector.CheckInDraft(
+                        newRevision,
+                        GetFileTypeForSharePointFile(latestDraftSharePointFile),
+                        GetStreamOfSharePointFile(latestDraftSharePointFile),
+                        string.Empty,
+                        author);
 
                     transaction.Commit();
                 }
@@ -135,10 +147,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
             catch (NoCurrentMeetingException)
             {
-                //Re-throw as a CannotRevise exception to make catching easier to handle in calling method.
-                throw new CannotReviseDocumentException(string.Format(
-                    "{0} does not contain a current meeting to revise the document against.",
-                    documentGroup.Name));
+                // Re-throw as a CannotRevise exception to make catching easier to handle in calling method.
+                throw new CannotReviseDocumentException(
+                    string.Format(
+                        "{0} does not contain a current meeting to revise the document against.",
+                        documentGroup.Name));
             }
         }
     }

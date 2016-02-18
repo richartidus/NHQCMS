@@ -1,4 +1,4 @@
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 
 namespace Nato.Cms.Domain.Services.UrlService
 {
@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.UrlService
     public class MvcUrlService : IUrlService
     {
         /// <summary>
-        /// Url helper 
+        /// Url helper
         /// </summary>
         private readonly UrlHelper m_urlHelper;
 

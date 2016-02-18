@@ -1,9 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.Models.Domain.Enums
 {
@@ -15,7 +10,7 @@ namespace Nato.Cms.Models.Domain.Enums
         /// <summary>
         /// No action has been assigned to the Review Line
         /// </summary>
-        [Display(Name="Pending Action")]
+        [Display(Name = "Pending Action")]
         PendingAction = 0,
 
         /// <summary>
@@ -42,9 +37,7 @@ namespace Nato.Cms.Models.Domain.Enums
         /// <summary>
         /// No user has been assigned to the review line, and action is not required.
         /// </summary>
-        [Display(Name="Not Required")]
+        [Display(Name = "Not Required")]
         NotRequired = 5
     }
-
- 
 }

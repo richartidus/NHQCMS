@@ -1,8 +1,5 @@
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 
@@ -19,7 +16,9 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <typeparam name="TDocumentOwner"></typeparam>
         /// <param name="includeArchive"></param>
         /// <returns></returns>
-        public static IEnumerable<TDocumentOwner> Get<TDocumentOwner>(this GenericRepository<DocumentOwner> repository, bool includeArchive = false)
+        public static IEnumerable<TDocumentOwner> Get<TDocumentOwner>(
+            this GenericRepository<DocumentOwner> repository,
+            bool includeArchive = false)
             where TDocumentOwner : DocumentOwner
         {
             var allDocumentOwners = repository.Get();
@@ -39,7 +38,10 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             var entity = repository.Get(id) as TDocumentOwner;
 
             if (entity == null)
+            {
                 throw new EntityNotFoundException("An entity was found but wasn't of the correct type");
+            }
+
             return entity;
         }
 
@@ -99,7 +101,8 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// </summary>
         /// <param name="repository">Instance of the repository to extend</param>
         /// <returns>List of valid NATO document owners for NTDLIP</returns>
-        public static IEnumerable<DocumentOwner> GetNTDLIPNatoDocumentOwners(this GenericRepository<DocumentOwner> repository)
+        public static IEnumerable<DocumentOwner> GetNTDLIPNatoDocumentOwners(
+            this GenericRepository<DocumentOwner> repository)
         {
             const string dataLinkSupportAbbreviation = "DLS";
             var natoBodies = Get<NatoBody>(repository).ToList();
@@ -118,10 +121,5 @@ namespace Nato.Cms.Domain.Repositories.Extensions
 
             return documentOwners;
         }
-
     }
 }
-
-
-
-

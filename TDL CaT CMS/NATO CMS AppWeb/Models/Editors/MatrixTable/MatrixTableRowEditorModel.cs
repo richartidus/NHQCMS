@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 
 namespace Nato.Cms.App.Web.Models.Editors.MatrixTable
@@ -8,6 +8,14 @@ namespace Nato.Cms.App.Web.Models.Editors.MatrixTable
     /// </summary>
     public class MatrixTableRowEditorModel
     {
+        /// <summary>
+        /// Initialise and create a model to represent a row in a matrix table.
+        /// </summary>
+        public MatrixTableRowEditorModel()
+        {
+            Columns = new List<MatrixTableItemEditorModel>();
+        }
+
         /// <summary>
         /// The label to show for the row.
         /// </summary>
@@ -24,14 +32,6 @@ namespace Nato.Cms.App.Web.Models.Editors.MatrixTable
         public IEnumerable<MatrixTableItemEditorModel> CheckedColumns
         {
             get { return Columns.Where(column => column.Checked); }
-        }
-
-        /// <summary>
-        /// Initialise and create a model to represent a row in a matrix table.
-        /// </summary>
-        public MatrixTableRowEditorModel()
-        {
-            Columns = new List<MatrixTableItemEditorModel>();
         }
     }
 }

@@ -1,4 +1,4 @@
-using System.Web.Optimization;
+﻿using System.Web.Optimization;
 using Nato.Cms.App.Web.App_Start;
 using Nato.Cms.App.Web.Helpers;
 
@@ -9,93 +9,114 @@ namespace Nato.Cms.App.Web
         // For more information on bundling, visit http://go.microsoft.com/fwlink/?LinkId=301862
         public static void RegisterBundles(BundleCollection bundles)
         {
-            bundles.Add(new ScriptBundle("~/bundles/jquery").Include(
-                "~/Scripts/jquery-{version}.js"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/jquery").Include(
+                    "~/Scripts/jquery-{version}.js"));
 
-            bundles.Add(new ScriptBundle("~/bundles/jquery-ui").Include(
-                "~/Scripts/jquery-ui-{version}.js"));
-            bundles.Add(new StyleBundle("~/Content/jquery-ui").IncludeWithCssRewriteUrlTransform(
-                "~/Content/themes/base/core.css",
-                "~/Content/themes/base/accordion.css",
-                "~/Content/themes/base/autocomplete.css",
-                "~/Content/themes/base/button.css",
-                "~/Content/themes/base/datepicker.css",
-                "~/Content/themes/base/dialog.css",
-                "~/Content/themes/base/draggable.css",
-                "~/Content/themes/base/menu.css",
-                "~/Content/themes/base/progressbar.css",
-                "~/Content/themes/base/resizable.css",
-                "~/Content/themes/base/selectable.css",
-                "~/Content/themes/base/selectmenu.css",
-                "~/Content/themes/base/sortable.css",
-                "~/Content/themes/base/slider.css",
-                "~/Content/themes/base/spinner.css",
-                "~/Content/themes/base/tabs.css",
-                "~/Content/themes/base/tooltip.css",
-                "~/Content/themes/base/theme.css"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/jquery-ui").Include(
+                    "~/Scripts/jquery-ui-{version}.js"));
+            bundles.Add(
+                new StyleBundle("~/Content/jquery-ui").IncludeWithCssRewriteUrlTransform(
+                    "~/Content/themes/base/core.css",
+                    "~/Content/themes/base/accordion.css",
+                    "~/Content/themes/base/autocomplete.css",
+                    "~/Content/themes/base/button.css",
+                    "~/Content/themes/base/datepicker.css",
+                    "~/Content/themes/base/dialog.css",
+                    "~/Content/themes/base/draggable.css",
+                    "~/Content/themes/base/menu.css",
+                    "~/Content/themes/base/progressbar.css",
+                    "~/Content/themes/base/resizable.css",
+                    "~/Content/themes/base/selectable.css",
+                    "~/Content/themes/base/selectmenu.css",
+                    "~/Content/themes/base/sortable.css",
+                    "~/Content/themes/base/slider.css",
+                    "~/Content/themes/base/spinner.css",
+                    "~/Content/themes/base/tabs.css",
+                    "~/Content/themes/base/tooltip.css",
+                    "~/Content/themes/base/theme.css"));
 
-            bundles.Add(new ScriptBundle("~/bundles/jqueryval").Include(
-                "~/Scripts/jquery.validate*"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/jqueryval").Include(
+                    "~/Scripts/jquery.validate*"));
 
-            bundles.Add(new ScriptBundle("~/bundles/jqueryajax").Include(
-                "~/Scripts/jquery.unobtrusive-ajax*"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/jqueryajax").Include(
+                    "~/Scripts/jquery.unobtrusive-ajax*"));
 
-            bundles.Add(new ScriptBundle("~/bundles/wbbiefixes").Include(
-                "~/Content/wysibb/theme/default/wbbie8fixes.css"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/wbbiefixes").Include(
+                    "~/Content/wysibb/theme/default/wbbie8fixes.css"));
 
-            bundles.Add(new ScriptBundle("~/bundles/dgwm").Include(
-                "~/Scripts/Dgwm/review-action-sorter.js"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/dgwm").Include(
+                    "~/Scripts/Dgwm/review-action-sorter.js"));
 
             // Use the development version of Modernizr to develop with and learn from. Then, when you're
             // ready for production, use the build tool at http://modernizr.com to pick only the tests you need.
-            bundles.Add(new ScriptBundle("~/bundles/modernizr").Include(
-                "~/Scripts/modernizr-*"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/modernizr").Include(
+                    "~/Scripts/modernizr-*"));
 
-            bundles.Add(new ScriptBundle("~/bundles/bootstrap").Include(
-                "~/Scripts/bootstrap.js"));
-            bundles.Add(new StyleBundle("~/Content/bootstrap").IncludeWithCssRewriteUrlTransform(
-                "~/Content/bootstrap.css"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/bootstrap").Include(
+                    "~/Scripts/bootstrap.js"));
+            bundles.Add(
+                new StyleBundle("~/Content/bootstrap").IncludeWithCssRewriteUrlTransform(
+                    "~/Content/bootstrap.css"));
 
-            bundles.Add(new StyleBundle("~/Content/css").IncludeWithCssRewriteUrlTransform(
-                "~/Content/site.css"));
+            bundles.Add(
+                new StyleBundle("~/Content/css").IncludeWithCssRewriteUrlTransform(
+                    "~/Content/site.css"));
 
-            bundles.Add(new ScriptBundle("~/bundles/formatter").Include(
-                "~/Scripts/firstopinion-formatter.js-51c068b/dist/jquery.formatter.js"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/formatter").Include(
+                    "~/Scripts/firstopinion-formatter.js-51c068b/dist/jquery.formatter.js"));
 
-            bundles.Add(new StyleBundle("~/Content/DataTables").IncludeWithCssRewriteUrlTransform(
-                "~/Content/DataTables-1.10.4/css/dataTables.bootstrap.css"));
-            bundles.Add(new ScriptBundle("~/bundles/DataTables-Generic").Include(
-                "~/Scripts/moment.min.js",
-                "~/Scripts/DataTables-1.10.4/jquery.dataTables.min.js",
-                "~/Scripts/DataTables-1.10.4/dataTables.bootstrap.js",
-                "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js",
-                "~/Scripts/DataTable-GenericInit.js"));
-            bundles.Add(new ScriptBundle("~/bundles/DataTables-Basic").Include(
-                "~/Scripts/moment.min.js",
-                "~/Scripts/DataTables-1.10.4/jquery.dataTables.min.js",
-                "~/Scripts/DataTables-1.10.4/dataTables.bootstrap.js",
-                "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js"));
+            bundles.Add(
+                new StyleBundle("~/Content/DataTables").IncludeWithCssRewriteUrlTransform(
+                    "~/Content/DataTables-1.10.4/css/dataTables.bootstrap.css"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/DataTables-Generic").Include(
+                    "~/Scripts/moment.min.js",
+                    "~/Scripts/DataTables-1.10.4/jquery.dataTables.min.js",
+                    "~/Scripts/DataTables-1.10.4/dataTables.bootstrap.js",
+                    "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js",
+                    "~/Scripts/DataTable-GenericInit.js"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/DataTables-Basic").Include(
+                    "~/Scripts/moment.min.js",
+                    "~/Scripts/DataTables-1.10.4/jquery.dataTables.min.js",
+                    "~/Scripts/DataTables-1.10.4/dataTables.bootstrap.js",
+                    "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js"));
 
-            bundles.Add(new ScriptBundle("~/bundles/ltIE9helpers").Include(
-                "~/Scripts/html5shiv.js",
-                "~/Scripts/respond.js"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/ltIE9helpers").Include(
+                    "~/Scripts/html5shiv.js",
+                    "~/Scripts/respond.js"));
 
-            bundles.Add(new ScriptBundle("~/bundles/helpers").Include(
-                "~/Scripts/Helpers/*.js"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/helpers").Include(
+                    "~/Scripts/Helpers/*.js"));
 
-            var bootStrapToggleBundle = new Bundle("~/Content/bootstraptoggle").Include("~/Content/less/bootstrap-toggle.less");
+            var bootStrapToggleBundle =
+                new Bundle("~/Content/bootstraptoggle").Include("~/Content/less/bootstrap-toggle.less");
             bootStrapToggleBundle.Transforms.Add(new LessTransform());
             bootStrapToggleBundle.Transforms.Add(new CssMinify());
             bundles.Add(bootStrapToggleBundle);
 
-            bundles.Add(new ScriptBundle("~/bundles/bootstraptoggle")
-                .Include("~/Scripts/bootstrap-toggle.js"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/bootstraptoggle")
+                    .Include("~/Scripts/bootstrap-toggle.js"));
 
-            bundles.Add(new ScriptBundle("~/bundles/editors").Include(
-                "~/Scripts/Editors/*.js"));
+            bundles.Add(
+                new ScriptBundle("~/bundles/editors").Include(
+                    "~/Scripts/Editors/*.js"));
 
-            bundles.Add(new StyleBundle("~/Content/font-awesome")
-                .IncludeWithCssRewriteUrlTransform("~/Content/font-awesome.css"));
+            bundles.Add(
+                new StyleBundle("~/Content/font-awesome")
+                    .IncludeWithCssRewriteUrlTransform("~/Content/font-awesome.css"));
         }
     }
 }

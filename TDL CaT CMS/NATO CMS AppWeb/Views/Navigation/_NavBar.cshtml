@@ -1,4 +1,4 @@
-@using Nato.Cms.Models.Domain
+﻿@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.NavBarModel
 
 <nav class="navbar navbar-nato navbar-fixed-top">
@@ -11,7 +11,7 @@
                 <span class="icon-bar"></span>
             </button>
             <a href="@Url.Action("Index", "Home")" class="navbar-brand">
-                <img src="~/Content/img/nato_logo.png" alt="NATO Logo" />
+                <img src="~/Content/img/nato_logo.png" alt="NATO Logo"/>
             </a>
         </div>
         <div id="navbar" class="navbar-collapse collapse">
@@ -44,7 +44,6 @@
                         <li>@Html.ActionLink("Add Group", "JoinList", "Group")</li>
                     </ul>
                 </li>
-
 
 
                 @if (Model.CurrentUserIsSuperUser)
@@ -139,7 +138,9 @@
                         {
                             @Html.AntiForgeryToken()
                         }
-                        <li><a href="javascript:$('#logOutForm').submit()">Log Out</a></li>
+                        <li>
+                            <a href="javascript:$('#logOutForm').submit()">Log Out</a>
+                        </li>
                     </ul>
 
                 </li>

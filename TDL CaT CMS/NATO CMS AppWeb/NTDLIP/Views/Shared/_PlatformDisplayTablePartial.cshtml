@@ -1,5 +1,5 @@
-@using Nato.Cms.App.Web.NTDLIP.Models
-@model IEnumerable<PlatformDisplayTableViewModel>
+﻿@using Nato.Cms.App.Web.NTDLIP.Models
+@model IEnumerable<Nato.Cms.App.Web.NTDLIP.Models.PlatformDisplayTableViewModel>
 
 <div class="col-md-10">
     <table class="table table-bordered table-striped sortable-table">
@@ -27,32 +27,32 @@
         </tr>
         </thead>
         <tbody>
-            @foreach (PlatformDisplayTableViewModel platform in Model)
-            {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(m => platform.Nation)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(m => platform.Service)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(m => platform.Platform)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(m => platform.Version)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(m => platform.Role)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(m => platform.RetirementYear)
-                    </td>
-                    <td>
-                        <button class="btn btn-primary" value="@platform.PlatformId" id="detailsButton">Details</button>
-                    </td>
-                </tr>
-            }
+        @foreach (PlatformDisplayTableViewModel platform in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(m => platform.Nation)
+                </td>
+                <td>
+                    @Html.DisplayFor(m => platform.Service)
+                </td>
+                <td>
+                    @Html.DisplayFor(m => platform.Platform)
+                </td>
+                <td>
+                    @Html.DisplayFor(m => platform.Version)
+                </td>
+                <td>
+                    @Html.DisplayFor(m => platform.Role)
+                </td>
+                <td>
+                    @Html.DisplayFor(m => platform.RetirementYear)
+                </td>
+                <td>
+                    <button class="btn btn-primary" value="@platform.PlatformId" id="detailsButton">Details</button>
+                </td>
+            </tr>
+        }
         </tbody>
     </table>
 </div>

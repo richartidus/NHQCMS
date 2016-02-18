@@ -1,9 +1,10 @@
-@model Nato.Cms.App.Web.Models.RemoveParticipantViewModel
+﻿@model Nato.Cms.App.Web.Models.RemoveParticipantViewModel
 <div id="removeParticipant-modal" class="modal modal-vcenter">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">Confirm Participant Removal</h4>
             </div>
             @using (Ajax.BeginForm("RemoveParticipant", "Group", FormMethod.Post,
@@ -15,17 +16,17 @@
                     OnSuccess = "closeModalOnSuccess"
                 }))
             {
-                <div id="removeParticipant-modalBody" class="modal-body">                
-                        @{ Html.RenderPartial("_RemoveParticipantModalBody", Model);}        
+                <div id="removeParticipant-modalBody" class="modal-body">
+                    @{ Html.RenderPartial("_RemoveParticipantModalBody", Model); }
                 </div>
                 <div class="modal-footer">
 
-                  
-                        <button class="btn btn-default" data-dismiss="modal">Cancel</button>
+
+                    <button class="btn btn-default" data-dismiss="modal">Cancel</button>
                     @if (Model != null)
                     {
                         <input type="submit" value="Remove" class="btn btn-danger"/>
-                    }                
+                    }
                 </div>
             }
         </div>
@@ -38,7 +39,7 @@
             $("#removeParticipant-modal").modal("hide");
             location.reload(true);
         }
-        
+
 
     }
 </script>

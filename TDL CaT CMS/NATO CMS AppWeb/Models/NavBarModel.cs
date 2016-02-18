@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
@@ -8,6 +8,17 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class NavBarModel
     {
+        /// <summary>
+        /// Constructors
+        /// </summary>
+        public NavBarModel()
+        {
+            Groups = new List<NavBarGroupModel>();
+            UnreadNotifications = new List<Notification>();
+            CurrentUserIsSuperUser = false;
+            CurrentUserIsNatoHqStaff = false;
+        }
+
         /// <summary>
         /// List of groups to shown in the group management menu drop down
         /// </summary>
@@ -32,25 +43,15 @@ namespace Nato.Cms.App.Web.Models
         /// The ID of the current user in the CMS database.
         /// </summary>
         public int CurrentUserId { get; set; }
-
-        /// <summary>
-        /// Constructors
-        /// </summary>
-        public NavBarModel()
-        {
-            Groups = new List<NavBarGroupModel>();
-            UnreadNotifications = new List<Notification>();
-            CurrentUserIsSuperUser = false;
-            CurrentUserIsNatoHqStaff = false;
-        }
     }
 
     /// <summary>
-    /// Model for the nav bar 
+    /// Model for the nav bar
     /// </summary>
     public class NavBarGroupModel
     {
         public int Id { get; set; }
+
         public string Name { get; set; }
     }
 }

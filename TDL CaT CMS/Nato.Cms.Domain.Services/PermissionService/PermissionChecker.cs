@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Helpers;
@@ -16,21 +16,22 @@ namespace Nato.Cms.Domain.Services.PermissionService
     public class PermissionChecker : IPermissionChecker
     {
         /// <summary>
-        /// Repository to use for Global Permission data.
-        /// </summary>
-        private readonly GenericRepository<GlobalPermission> m_globalPermissionRepository;
-
-        /// <summary>
         /// Repository to use for Account Permission data.
         /// </summary>
         private readonly GenericRepository<AccountPermission> m_accountPermissionRepository;
+
+        /// <summary>
+        /// Repository to use for Global Permission data.
+        /// </summary>
+        private readonly GenericRepository<GlobalPermission> m_globalPermissionRepository;
 
         /// <summary>
         /// Creates a permission checker using data from passed repositories.
         /// </summary>
         /// <param name="globalPermissionRepository">Repository containing GlobalPermission models.</param>
         /// <param name="accountPermissionRepository">Repository containing AccountPermission models.</param>
-        public PermissionChecker(GenericRepository<GlobalPermission> globalPermissionRepository,
+        public PermissionChecker(
+            GenericRepository<GlobalPermission> globalPermissionRepository,
             GenericRepository<AccountPermission> accountPermissionRepository)
         {
             m_globalPermissionRepository = globalPermissionRepository;
@@ -61,11 +62,25 @@ namespace Nato.Cms.Domain.Services.PermissionService
         {
             if (!HasPermission(account, permission))
             {
-                throw new MissingPermissionException(string.Format(
-                    "Account ID: {0} (Role '{1}') does not have the required permission '{2}'.",
-                    account.Id, EnumHelper.GetValueDisplayName<Role>(account.Role),
-                    EnumHelper.GetValueDisplayName<Permission>(permission)));
+                throw new MissingPermissionException(
+                    string.Format(
+                        "Account ID: {0} (Role '{1}') does not have the required permission '{2}'.",
+                        account.Id,
+                        EnumHelper.GetValueDisplayName<Role>(account.Role),
+                        EnumHelper.GetValueDisplayName<Permission>(permission)));
             }
+        }
+
+        /// <summary>
+        /// Gets all permissions associated with an account.
+        /// </summary>
+        /// <param name="account">The account to get the permissions of.</param>
+        /// <returns>All permissions that the account has.</returns>
+        public IEnumerable<Permission> GetAllAccountPermissions(Account account)
+        {
+            return Enum.GetValues(typeof(Permission))
+                .Cast<Permission>()
+                .Where(permission => HasPermission(account, permission));
         }
 
         /// <summary>
@@ -88,18 +103,6 @@ namespace Nato.Cms.Domain.Services.PermissionService
         private bool RoleHasPermission(Role role, Permission permission)
         {
             return m_globalPermissionRepository.RolePermissionExists(role, permission);
-        }
-
-        /// <summary>
-        /// Gets all permissions associated with an account.
-        /// </summary>
-        /// <param name="account">The account to get the permissions of.</param>
-        /// <returns>All permissions that the account has.</returns>
-        public IEnumerable<Permission> GetAllAccountPermissions(Account account)
-        {
-            return Enum.GetValues(typeof (Permission))
-                .Cast<Permission>()
-                .Where(permission => HasPermission(account, permission));
         }
     }
 }

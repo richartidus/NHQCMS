@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.SharePoint.Client;
 
 namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
@@ -9,16 +9,28 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
     public abstract class DgwmRevisionContentType : DocumentContentType
     {
         /// <summary>
+        /// Represents a file of a DGWM document revision within SharePoint.
+        /// </summary>
+        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
+        /// <param name="contentTypeId">The ID of the content type that inherits this content type.</param>
+        protected DgwmRevisionContentType(File sharePointFile, string contentTypeId)
+            : base(sharePointFile, contentTypeId)
+        {
+        }
+
+        /// <summary>
         /// The classification of the file.
         /// </summary>
-        public string Classification {
+        public string Classification
+        {
             set { ListItemAllFields["Classification"] = value; }
         }
 
         /// <summary>
         /// The releasability of the file.
         /// </summary>
-        public string Releasability {
+        public string Releasability
+        {
             set { ListItemAllFields["Releasability"] = value; }
         }
 
@@ -29,13 +41,5 @@ namespace Nato.Cms.SharePoint.ContentTypes.DgwmTypes
         {
             set { ListItemAllFields["DocumentDate"] = value.ToString("u"); }
         }
-
-        /// <summary>
-        /// Represents a file of a DGWM document revision within SharePoint.
-        /// </summary>
-        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
-        /// <param name="contentTypeId">The ID of the content type that inherits this content type.</param>
-        protected DgwmRevisionContentType(File sharePointFile, string contentTypeId)
-            : base(sharePointFile, contentTypeId) { }
     }
 }

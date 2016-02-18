@@ -1,12 +1,11 @@
-using System;
-using System.Data.Entity;
+﻿using System.Data.Entity;
 
 namespace Nato.Cms.Data
 {
     /// <summary>
     /// Represents a transaction context within Entity Framework.
     /// </summary>
-    class EntityFrameworkTransaction : ITransaction
+    internal class EntityFrameworkTransaction : ITransaction
     {
         /// <summary>
         /// The EF transaction to run methods against.

@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.NewDocument.NewNhqc3sDocumentViewModel
+﻿@model Nato.Cms.App.Web.Models.NewDocument.NewNhqc3sDocumentViewModel
 
 <div id="createDocument">
 
@@ -43,29 +43,28 @@
                 @Html.ValidationMessageFor(model => model.CreateTemplate)
             </div>
         </div>
-    
-        <div class="form-group">
-        @Html.LabelFor(model => model.TemplateType, new { @class = "col-sm-5 control-label" })
-        <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.TemplateType, Model.TemplateTypes, string.Empty, new{ @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.TemplateType)
-        </div>
-    </div>
 
-    <div class="form-group">
+        <div class="form-group">
+            @Html.LabelFor(model => model.TemplateType, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                @Html.DropDownListFor(model => model.TemplateType, Model.TemplateTypes, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.TemplateType)
+            </div>
+        </div>
+
+        <div class="form-group">
             <div class="col-sm-offset-5 col-sm-7">
                 <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create NHQC3S Document</button>
             </div>
         </div>
-
     }
 
     <script type="text/javascript">
-    /// <field name="templateInput" type="Object">jQuery object of the Template input element.</field>
-    var templateInput;
+        /// <field name="templateInput" type="Object">jQuery object of the Template input element.</field>
+        var templateInput;
 
-    /// <field name="templateTypeInput" type="Object">jQuery object of the Template Type input element.</field>
-    var templateTypeInput;
+        /// <field name="templateTypeInput" type="Object">jQuery object of the Template Type input element.</field>
+        var templateTypeInput;
 
         function onDocumentDetailsChange() {
             ///<summary>Sets the document number displayed if the populated fields allow it</summary>
@@ -82,7 +81,7 @@
                         method: "POST"
                     }
                 )
-                .done(function (response) {
+                .done(function(response) {
                     if (response.Success === true) {
                         $("#DocumentNumber").text(response.Values);
                     } else {
@@ -93,24 +92,24 @@
 
         }
 
-    function onTemplateChange() {
-        /// <summary>Shows/hides Template Type selection depending on selected Template option.</summary>
+        function onTemplateChange() {
+            /// <summary>Shows/hides Template Type selection depending on selected Template option.</summary>
 
-        if ($(this).val() === "True") {
-            inputHelpers.showAndRequireInput(templateTypeInput);
-        } else {
-            inputHelpers.hideInput(templateTypeInput);
+            if ($(this).val() === "True") {
+                inputHelpers.showAndRequireInput(templateTypeInput);
+            } else {
+                inputHelpers.hideInput(templateTypeInput);
+            }
         }
-    }
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             /// <summary>Initialise the page once the DOM is ready.</summary>
 
-        templateInput = $("input[name='@Html.IdFor(model => model.CreateTemplate)']");
-        templateTypeInput = $("#@Html.IdFor(model => model.TemplateType)");
+            templateInput = $("input[name='@Html.IdFor(model => model.CreateTemplate)']");
+            templateTypeInput = $("#@Html.IdFor(model => model.TemplateType)");
             $("#@Html.IdFor(model => model.Year)").change(onDocumentDetailsChange);
             $("#@Html.IdFor(model => model.BranchId)").change(onDocumentDetailsChange);
-        templateInput.change(onTemplateChange);
+            templateInput.change(onTemplateChange);
             onDocumentDetailsChange();
         });
 

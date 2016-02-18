@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 //Ajax call to the IncreaseActionLine method, increases the order of
     //The action line via its order number. Order Number is used because the id of a new line could be 0.
     function IncreaseActionLine(orderNumber,postUrl) {

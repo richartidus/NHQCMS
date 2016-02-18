@@ -1,4 +1,4 @@
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
@@ -10,7 +10,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// </summary>
     public class NewNhqc3sDocumentViewModelFactory : NewDocumentViewModelFactoryBase<NewNhqc3sDocumentViewModel>
     {
-
         /// <summary>
         /// The view model the factory is currently building
         /// </summary>
@@ -43,8 +42,12 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void SetupViewModel()
         {
-            var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewNhqc3sDocumentViewModel>(m_unitOfWork,
-                m_currentUser) {SourceGroup = SourceGroup};
+            var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewNhqc3sDocumentViewModel>(
+                m_unitOfWork,
+                m_currentUser)
+            {
+                SourceGroup = SourceGroup
+            };
 
             var viewModel = documentViewFactory.Build();
 

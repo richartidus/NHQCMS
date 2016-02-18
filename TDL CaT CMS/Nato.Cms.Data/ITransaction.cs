@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Nato.Cms.Data
 {
@@ -8,6 +8,7 @@ namespace Nato.Cms.Data
     public interface ITransaction : IDisposable
     {
         void Commit();
+
         void Rollback();
     }
 }

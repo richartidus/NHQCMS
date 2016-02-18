@@ -1,75 +1,74 @@
-@using Nato.Cms.App.Web.Models
-@using Nato.Cms.Models.Domain.Enums
+﻿@using Nato.Cms.Models.Domain.Enums
 @model IEnumerable<Nato.Cms.App.Web.Models.MeetingViewModel>
 
 
 <table class="table table-hover table-middle sortable-table">
     <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Number)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Start)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.End)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.HostName)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Location)
-            </th>
-            <th>
-                Meeting Status
-            </th>
-            <th class="dt-no-sort"></th>
-        </tr>
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Number)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Start)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.End)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.HostName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Location)
+        </th>
+        <th>
+            Meeting Status
+        </th>
+        <th class="dt-no-sort"></th>
+    </tr>
     </thead>
     <tbody>
-        @foreach (var item in Model.OrderByDescending(m => m.Start))
-        {
-            <tr>
-                <td>
-                    @if (item.MeetingState == MeetingStatus.Closed)
+    @foreach (var item in Model.OrderByDescending(m => m.Start))
+    {
+        <tr>
+            <td>
+                @if (item.MeetingState == MeetingStatus.Closed)
+                {
+                    @item.Number
+                }
+                else
+                {
+                    @Html.ActionLink(item.Number.ToString(), "Update", new { id = item.Id })
+                }
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Start)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.End)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.HostName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Location)
+            </td>
+            <td>
+                @item.MeetingState
+            </td>
+            <td>
+                @if (item.MeetingState == MeetingStatus.Open)
+                {
+                    @Html.ActionLink("View Meeting Reports", "Manage", "Meeting", new { id = item.Id }, new { })
+                }
+                else if (item.MeetingState == MeetingStatus.Closed)
+                {
+                    if (item.HasRecordOfMeeting)
                     {
-                        @item.Number
+                        @Html.ActionLink("Edit Record of Meeting", "EditReportForMeeting", "Report", new { id = item.Id }, new { })
                     }
-                    else
-                    {
-                        @Html.ActionLink(item.Number.ToString(), "Update", new { id = item.Id })
-                    }
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Start)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.End)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.HostName)
-                </td>
-                <td>
-                    @Html.DisplayFor(modelItem => item.Location)
-                </td>
-                <td>
-                    @item.MeetingState
-                </td>
-                <td>
-                    @if (item.MeetingState == MeetingStatus.Open)
-                    {
-                        @Html.ActionLink("View Meeting Reports", "Manage", "Meeting", new { id = item.Id }, new { })
-                    }
-                    else if (item.MeetingState == MeetingStatus.Closed)
-                    {
-                        if (item.HasRecordOfMeeting)
-                        {
-                            @Html.ActionLink("Edit Record of Meeting", "EditReportForMeeting", "Report", new { id = item.Id }, new { })
-                        }
-                    }
-                </td>
-            </tr>
-        }
+                }
+            </td>
+        </tr>
+    }
     </tbody>
 </table>

@@ -1,9 +1,9 @@
-using System.Data.Entity.ModelConfiguration;
+﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class DataLinkImplementationPriorityMap:EntityTypeConfiguration<DataLinkImplementationPriority>
+    internal class DataLinkImplementationPriorityMap : EntityTypeConfiguration<DataLinkImplementationPriority>
     {
         public DataLinkImplementationPriorityMap()
         {

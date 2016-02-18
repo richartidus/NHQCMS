@@ -1,3 +1,4 @@
+﻿@using Nato.Cms.Models.Domain.Enums
 @model Nato.Cms.App.Web.Models.PendingAccountsViewModel
 @{
     ViewBag.Title = "Pending";
@@ -54,7 +55,7 @@ else
             </p>
             @foreach (var account in Model.PendingHoDApprovals)
             {
-                var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Enums.Role>(account.Role);
+                var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Role>(account.Role);
                 using (Html.BeginForm())
                 {
                     @Html.AntiForgeryToken()
@@ -66,107 +67,107 @@ else
 
                         <table class="table table-bordered">
                             <tbody>
-                                <tr>
-                                    <td>Group</td>
-                                    <td>@account.Group.Name</td>
-                                </tr>
+                            <tr>
+                                <td>Group</td>
+                                <td>@account.Group.Name</td>
+                            </tr>
 
-                                <tr>
-                                    <td>Last Name</td>
-                                    <td>@account.User.LastName</td>
-                                </tr>
-                                <tr>
-                                    <td>First Name</td>
-                                    <td>@account.User.FirstName</td>
-                                </tr>
-                                <tr>
-                                    <td>Nationality</td>
-                                    <td>@account.User.Nationality.Name</td>
-                                </tr>
+                            <tr>
+                                <td>Last Name</td>
+                                <td>@account.User.LastName</td>
+                            </tr>
+                            <tr>
+                                <td>First Name</td>
+                                <td>@account.User.FirstName</td>
+                            </tr>
+                            <tr>
+                                <td>Nationality</td>
+                                <td>@account.User.Nationality.Name</td>
+                            </tr>
 
-                                <tr>
-                                    <td>Organisation / Company</td>
-                                    <td>@account.User.Organisation</td>
-                                </tr>
-                                <tr>
-                                    <td>Position / Job Title</td>
-                                    <td>@account.User.Position</td>
-                                </tr>
+                            <tr>
+                                <td>Organisation / Company</td>
+                                <td>@account.User.Organisation</td>
+                            </tr>
+                            <tr>
+                                <td>Position / Job Title</td>
+                                <td>@account.User.Position</td>
+                            </tr>
 
-                                @if (account.User.AddressLine1 != null)
-                                {
-                                    <tr>
-                                        <td>Address Line 1</td>
-                                        <td>@account.User.AddressLine1</td>
-                                    </tr>
-                                }
-                                @if (account.User.AddressLine2 != null)
-                                {
-                                    <tr>
-                                        <td>Address Line 2</td>
-                                        <td>@account.User.AddressLine2</td>
-                                    </tr>
-                                }
+                            @if (account.User.AddressLine1 != null)
+                            {
                                 <tr>
-                                    <td>Address Line 3</td>
-                                    <td>@account.User.AddressLine3</td>
+                                    <td>Address Line 1</td>
+                                    <td>@account.User.AddressLine1</td>
                                 </tr>
+                            }
+                            @if (account.User.AddressLine2 != null)
+                            {
                                 <tr>
-                                    <td>City</td>
-                                    <td>@account.User.City</td>
+                                    <td>Address Line 2</td>
+                                    <td>@account.User.AddressLine2</td>
                                 </tr>
-                                @if (account.User.State != null)
-                                {
-                                    <tr>
-                                        <td>House Number</td>
-                                        <td>@account.User.State</td>
-                                    </tr>
-                                }
+                            }
+                            <tr>
+                                <td>Address Line 3</td>
+                                <td>@account.User.AddressLine3</td>
+                            </tr>
+                            <tr>
+                                <td>City</td>
+                                <td>@account.User.City</td>
+                            </tr>
+                            @if (account.User.State != null)
+                            {
                                 <tr>
-                                    <td>Zip Code</td>
-                                    <td>@account.User.ZipCode</td>
+                                    <td>House Number</td>
+                                    <td>@account.User.State</td>
                                 </tr>
-                                <tr>
-                                    <td>Country</td>
-                                    <td>@account.User.Country.Name</td>
-                                </tr>
+                            }
+                            <tr>
+                                <td>Zip Code</td>
+                                <td>@account.User.ZipCode</td>
+                            </tr>
+                            <tr>
+                                <td>Country</td>
+                                <td>@account.User.Country.Name</td>
+                            </tr>
 
+                            <tr>
+                                <td>Phone</td>
+                                <td>@account.User.Phone</td>
+                            </tr>
+                            @if (account.User.Fax != null)
+                            {
                                 <tr>
-                                    <td>Phone</td>
-                                    <td>@account.User.Phone</td>
+                                    <td>Fax</td>
+                                    <td>@account.User.Fax</td>
                                 </tr>
-                                @if (account.User.Fax != null)
-                                {
-                                    <tr>
-                                        <td>Fax</td>
-                                        <td>@account.User.Fax</td>
-                                    </tr>
-                                }
-                                
-                                <tr>
-                                    <td>Email</td>
-                                    <td>@account.User.Email</td>
-                                </tr>
-                                @if (account.User.AdditionalEmail != null)
-                                {
-                                    <tr>
-                                        <td>Additional Email</td>
-                                        <td>@account.User.AdditionalEmail</td>
-                                    </tr>
-                                }
+                            }
 
+                            <tr>
+                                <td>Email</td>
+                                <td>@account.User.Email</td>
+                            </tr>
+                            @if (account.User.AdditionalEmail != null)
+                            {
                                 <tr>
-                                    <td>Reason for Request</td>
-                                    <td style="white-space: pre-line;">@account.RequestReason</td>
+                                    <td>Additional Email</td>
+                                    <td>@account.User.AdditionalEmail</td>
                                 </tr>
+                            }
+
+                            <tr>
+                                <td>Reason for Request</td>
+                                <td style="white-space: pre-line;">@account.RequestReason</td>
+                            </tr>
                             </tbody>
                         </table>
 
                         <div class="panel-footer">
-                            <div class="btn-toolbar pull-right" >
+                            <div class="btn-toolbar pull-right">
                                 <div class="input-group" style="max-width: 400px;">
                                     <span class="input-group-addon">Requested User Type</span>
-                                    <input type="text" value="@requestedRole" class="form-control" readonly />
+                                    <input type="text" value="@requestedRole" class="form-control" readonly/>
                                 </div>
 
                                 <div class="input-group" style="max-width: 450px;">
@@ -200,7 +201,7 @@ else
             </p>
             @foreach (var account in Model.PendingManagerApprovals)
             {
-                var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Enums.Role>(account.Role);
+                var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Role>(account.Role);
                 using (Html.BeginForm())
                 {
                     @Html.AntiForgeryToken()
@@ -212,100 +213,100 @@ else
 
                         <table class="table table-bordered">
                             <tbody>
-                                <tr>
-                                    <td>Group</td>
-                                    <td>@account.Group.Name</td>
-                                </tr>
+                            <tr>
+                                <td>Group</td>
+                                <td>@account.Group.Name</td>
+                            </tr>
 
-                                <tr>
-                                    <td>Last Name</td>
-                                    <td>@account.User.LastName</td>
-                                </tr>
-                                <tr>
-                                    <td>First Name</td>
-                                    <td>@account.User.FirstName</td>
-                                </tr>
-                                <tr>
-                                    <td>Nationality</td>
-                                    <td>@account.User.Nationality.Name</td>
-                                </tr>
+                            <tr>
+                                <td>Last Name</td>
+                                <td>@account.User.LastName</td>
+                            </tr>
+                            <tr>
+                                <td>First Name</td>
+                                <td>@account.User.FirstName</td>
+                            </tr>
+                            <tr>
+                                <td>Nationality</td>
+                                <td>@account.User.Nationality.Name</td>
+                            </tr>
 
-                                <tr>
-                                    <td>Organisation / Company</td>
-                                    <td>@account.User.Organisation</td>
-                                </tr>
-                                <tr>
-                                    <td>Position / Job Title</td>
-                                    <td>@account.User.Position</td>
-                                </tr>
+                            <tr>
+                                <td>Organisation / Company</td>
+                                <td>@account.User.Organisation</td>
+                            </tr>
+                            <tr>
+                                <td>Position / Job Title</td>
+                                <td>@account.User.Position</td>
+                            </tr>
 
-                                @if (account.User.AddressLine1 != null)
-                                {
-                                    <tr>
-                                        <td>Address Line 1</td>
-                                        <td>@account.User.AddressLine1</td>
-                                    </tr>
-                                }
-                                @if (account.User.AddressLine2 != null)
-                                {
-                                    <tr>
-                                        <td>Address Line 2</td>
-                                        <td>@account.User.AddressLine2</td>
-                                    </tr>
-                                }
+                            @if (account.User.AddressLine1 != null)
+                            {
                                 <tr>
-                                    <td>Address Line 3</td>
-                                    <td>@account.User.AddressLine3</td>
+                                    <td>Address Line 1</td>
+                                    <td>@account.User.AddressLine1</td>
                                 </tr>
+                            }
+                            @if (account.User.AddressLine2 != null)
+                            {
                                 <tr>
-                                    <td>City</td>
-                                    <td>@account.User.City</td>
+                                    <td>Address Line 2</td>
+                                    <td>@account.User.AddressLine2</td>
                                 </tr>
+                            }
+                            <tr>
+                                <td>Address Line 3</td>
+                                <td>@account.User.AddressLine3</td>
+                            </tr>
+                            <tr>
+                                <td>City</td>
+                                <td>@account.User.City</td>
+                            </tr>
 
-                                @if (account.User.State != null)
-                                {
-                                    <tr>
-                                        <td>House Number</td>
-                                        <td>@account.User.State</td>
-                                    </tr>
-                                }
+                            @if (account.User.State != null)
+                            {
                                 <tr>
-                                    <td>Zip Code</td>
-                                    <td>@account.User.ZipCode</td>
+                                    <td>House Number</td>
+                                    <td>@account.User.State</td>
                                 </tr>
-                                <tr>
-                                    <td>Country</td>
-                                    <td>@account.User.Country.Name</td>
-                                </tr>
+                            }
+                            <tr>
+                                <td>Zip Code</td>
+                                <td>@account.User.ZipCode</td>
+                            </tr>
+                            <tr>
+                                <td>Country</td>
+                                <td>@account.User.Country.Name</td>
+                            </tr>
 
+                            <tr>
+                                <td>Phone</td>
+                                <td>@account.User.Phone</td>
+                            </tr>
+                            @if (account.User.Fax != null)
+                            {
                                 <tr>
-                                    <td>Phone</td>
-                                    <td>@account.User.Phone</td>
+                                    <td>Fax</td>
+                                    <td>@account.User.Fax</td>
                                 </tr>
-                                @if (account.User.Fax != null)
-                                {
-                                    <tr>
-                                        <td>Fax</td>
-                                        <td>@account.User.Fax</td>
-                                    </tr>
-                                }
+                            }
 
+                            <tr>
+                                <td>Email</td>
+                                <td>@account.User.Email</td>
+                            </tr>
+                            @if (account.User.AdditionalEmail != null)
+                            {
                                 <tr>
-                                    <td>Email</td>
-                                    <td>@account.User.Email</td>
+                                    <td>Additional Email</td>
+                                    <td>@account.User.AdditionalEmail</td>
                                 </tr>
-                                @if (account.User.AdditionalEmail != null)
-                                {
-                                    <tr>
-                                        <td>Additional Email</td>
-                                        <td>@account.User.AdditionalEmail</td>
-                                    </tr>
-                                }
+                            }
 
-                                <tr>
-                                    <td>Reason for Request</td>
-                                    <td style="white-space: pre-line;">@account.RequestReason</td>
-                                </tr>
+                            <tr>
+                                <td>Reason for Request</td>
+                                <td style="white-space: pre-line;">@account.RequestReason</td>
+                            </tr>
                             </tbody>
                         </table>
 
@@ -313,7 +314,7 @@ else
                             <div class="btn-toolbar pull-right">
                                 <div class="input-group" style="max-width: 400px;">
                                     <span class="input-group-addon">Requested User Type</span>
-                                    <input type="text" value="@requestedRole" class="form-control" readonly />
+                                    <input type="text" value="@requestedRole" class="form-control" readonly/>
                                 </div>
 
                                 @if (account.Approved)
@@ -354,7 +355,7 @@ else
             </p>
             @foreach (var account in Model.PendingSupportStaffApprovals)
             {
-                var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Nato.Cms.Models.Domain.Enums.Role>(account.Role);
+                var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Role>(account.Role);
                 using (Html.BeginForm())
                 {
                     @Html.AntiForgeryToken()
@@ -366,99 +367,99 @@ else
 
                         <table class="table table-bordered">
                             <tbody>
-                                <tr>
-                                    <td>Group</td>
-                                    <td>@account.Group.Name</td>
-                                </tr>
+                            <tr>
+                                <td>Group</td>
+                                <td>@account.Group.Name</td>
+                            </tr>
 
-                                <tr>
-                                    <td>Last Name</td>
-                                    <td>@account.User.LastName</td>
-                                </tr>
-                                <tr>
-                                    <td>First Name</td>
-                                    <td>@account.User.FirstName</td>
-                                </tr>
-                                <tr>
-                                    <td>Nationality</td>
-                                    <td>@account.User.Nationality.Name</td>
-                                </tr>
+                            <tr>
+                                <td>Last Name</td>
+                                <td>@account.User.LastName</td>
+                            </tr>
+                            <tr>
+                                <td>First Name</td>
+                                <td>@account.User.FirstName</td>
+                            </tr>
+                            <tr>
+                                <td>Nationality</td>
+                                <td>@account.User.Nationality.Name</td>
+                            </tr>
 
-                                <tr>
-                                    <td>Organisation / Company</td>
-                                    <td>@account.User.Organisation</td>
-                                </tr>
-                                <tr>
-                                    <td>Position / Job Title</td>
-                                    <td>@account.User.Position</td>
-                                </tr>
+                            <tr>
+                                <td>Organisation / Company</td>
+                                <td>@account.User.Organisation</td>
+                            </tr>
+                            <tr>
+                                <td>Position / Job Title</td>
+                                <td>@account.User.Position</td>
+                            </tr>
 
-                                @if (account.User.AddressLine1 != null)
-                                {
-                                    <tr>
-                                        <td>Address Line 1</td>
-                                        <td>@account.User.AddressLine1</td>
-                                    </tr>
-                                }
-                                @if (account.User.AddressLine2 != null)
-                                {
-                                    <tr>
-                                        <td>Address Line 2</td>
-                                        <td>@account.User.AddressLine2</td>
-                                    </tr>
-                                }
+                            @if (account.User.AddressLine1 != null)
+                            {
                                 <tr>
-                                    <td>Address Line 3</td>
-                                    <td>@account.User.AddressLine3</td>
+                                    <td>Address Line 1</td>
+                                    <td>@account.User.AddressLine1</td>
                                 </tr>
+                            }
+                            @if (account.User.AddressLine2 != null)
+                            {
                                 <tr>
-                                    <td>City</td>
-                                    <td>@account.User.City</td>
+                                    <td>Address Line 2</td>
+                                    <td>@account.User.AddressLine2</td>
                                 </tr>
-                                @if (account.User.State != null)
-                                {
-                                    <tr>
-                                        <td>House Number</td>
-                                        <td>@account.User.State</td>
-                                    </tr>
-                                }
+                            }
+                            <tr>
+                                <td>Address Line 3</td>
+                                <td>@account.User.AddressLine3</td>
+                            </tr>
+                            <tr>
+                                <td>City</td>
+                                <td>@account.User.City</td>
+                            </tr>
+                            @if (account.User.State != null)
+                            {
                                 <tr>
-                                    <td>Zip Code</td>
-                                    <td>@account.User.ZipCode</td>
+                                    <td>House Number</td>
+                                    <td>@account.User.State</td>
                                 </tr>
-                                <tr>
-                                    <td>Country</td>
-                                    <td>@account.User.Country.Name</td>
-                                </tr>
+                            }
+                            <tr>
+                                <td>Zip Code</td>
+                                <td>@account.User.ZipCode</td>
+                            </tr>
+                            <tr>
+                                <td>Country</td>
+                                <td>@account.User.Country.Name</td>
+                            </tr>
 
+                            <tr>
+                                <td>Phone</td>
+                                <td>@account.User.Phone</td>
+                            </tr>
+                            @if (account.User.Fax != null)
+                            {
                                 <tr>
-                                    <td>Phone</td>
-                                    <td>@account.User.Phone</td>
+                                    <td>Fax</td>
+                                    <td>@account.User.Fax</td>
                                 </tr>
-                                @if (account.User.Fax != null)
-                                {
-                                    <tr>
-                                        <td>Fax</td>
-                                        <td>@account.User.Fax</td>
-                                    </tr>
-                                }
+                            }
 
+                            <tr>
+                                <td>Email</td>
+                                <td>@account.User.Email</td>
+                            </tr>
+                            @if (account.User.AdditionalEmail != null)
+                            {
                                 <tr>
-                                    <td>Email</td>
-                                    <td>@account.User.Email</td>
+                                    <td>Additional Email</td>
+                                    <td>@account.User.AdditionalEmail</td>
                                 </tr>
-                                @if (account.User.AdditionalEmail != null)
-                                {
-                                    <tr>
-                                        <td>Additional Email</td>
-                                        <td>@account.User.AdditionalEmail</td>
-                                    </tr>
-                                }
+                            }
 
-                                <tr>
-                                    <td>Reason for Request</td>
-                                    <td style="white-space: pre-line;">@account.RequestReason</td>
-                                </tr>
+                            <tr>
+                                <td>Reason for Request</td>
+                                <td style="white-space: pre-line;">@account.RequestReason</td>
+                            </tr>
                             </tbody>
                         </table>
 

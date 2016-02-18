@@ -1,5 +1,4 @@
-using Nato.Cms.Models.Domain;
-using System;
+﻿using System;
 
 namespace Nato.Cms.App.Web.Models
 {

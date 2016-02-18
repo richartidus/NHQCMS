@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 

@@ -1,9 +1,9 @@
-using System.Data.Entity.ModelConfiguration;
+﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class VotingPeriodMap : EntityTypeConfiguration<VotingPeriod>
+    internal class VotingPeriodMap : EntityTypeConfiguration<VotingPeriod>
     {
         public VotingPeriodMap()
         {

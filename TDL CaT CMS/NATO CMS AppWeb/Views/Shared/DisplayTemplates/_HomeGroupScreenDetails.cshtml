@@ -1,7 +1,6 @@
-@using Nato.Cms.Models.Domain
-@model Nato.Cms.App.Web.Models.HomeGroupViewModel
+﻿@model Nato.Cms.App.Web.Models.HomeGroupViewModel
 
-    @Html.AntiForgeryToken()
+@Html.AntiForgeryToken()
 <h2>Web Content Management</h2>
 @Html.HiddenFor(m => m.Id)
 <div class="row">
@@ -9,67 +8,66 @@
 
         @Html.LabelFor(m => m.WelcomeMessageHeader, new { @class = "control-label" })
     </div>
-        <div class="col-xs-6 col-sm-4">
-            @Html.TextBoxFor(m => m.WelcomeMessageHeader, new { @class = "form-control" })
-        </div>
-</div>
-    <div class="row">
-        <div class="col-xs-12 col-md-2">
-            @Html.LabelFor(m => m.WelcomeMessage, new { @class = "control-label" })
-        </div>
-        <div class="col-xs-12 col-md-4">
-
-            @Html.TextAreaFor(m => m.WelcomeMessage, new { @class = "form-control" })
-        </div>
+    <div class="col-xs-6 col-sm-4">
+        @Html.TextBoxFor(m => m.WelcomeMessageHeader, new { @class = "form-control" })
     </div>
-  
+</div>
+<div class="row">
+    <div class="col-xs-12 col-md-2">
+        @Html.LabelFor(m => m.WelcomeMessage, new { @class = "control-label" })
+    </div>
+    <div class="col-xs-12 col-md-4">
 
-  <div class="row">
-      <div class="col-xs-12 col-md-2">
-          <label class="control-label">Link Text</label>
-          </div>
-      <div class="col-xs-6 col-md-4">
-          <label class="control-label">Url</label>
-      </div> 
-      </div>
+        @Html.TextAreaFor(m => m.WelcomeMessage, new { @class = "form-control" })
+    </div>
+</div>
+
+
+<div class="row">
+    <div class="col-xs-12 col-md-2">
+        <label class="control-label">Link Text</label>
+    </div>
+    <div class="col-xs-6 col-md-4">
+        <label class="control-label">Url</label>
+    </div>
+</div>
 <div class="row" id="links">
     @Html.EditorFor(m => m.QuickLinks)
+</div>
+<div class="row">
+    <div class="col-xs-6 col-md-2">
+        <input type="text" id="NewLinkText" class="form-control col-md-12" placeholder="Example Link" value="Example Link"/>
     </div>
-    <div class="row">
-        <div class="col-xs-6 col-md-2">
-            <input type="text" id="NewLinkText" class="form-control col-md-12" placeholder="Example Link" value="Example Link" />
-        </div>
-        <div class="col-xs-6 col-md-5" >
-            <input type="text" id="NewLinkUrl" class="form-control col-md-8" placeholder="http://example.com" value="http://example.com"/>
-            <button type="button" id="addLink" class="btn btn-default col-lg-offset-1 col-md-2" >Save Link</button>
-        </div>
-      
+    <div class="col-xs-6 col-md-5">
+        <input type="text" id="NewLinkUrl" class="form-control col-md-8" placeholder="http://example.com" value="http://example.com"/>
+        <button type="button" id="addLink" class="btn btn-default col-lg-offset-1 col-md-2">Save Link</button>
     </div>
 
-    <div class="row">
-        <div class="col-xs-12 col-md-1">
-            <input type="submit" value="Save" class="btn btn-primary form-control" />
-        </div>
-    </div>
-    <script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
-    <script src="~/Content/wysibb/jquery.wysibb.min.js"></script>
-    <link rel="stylesheet" href="~/Content/wysibb/theme/default/wbbtheme.css" />
-    <link rel="stylesheet" href="~/Content/BootstrapExtensions.css"/>
-    <script type="text/javascript">
+</div>
 
-        $(function () {
-       
+<div class="row">
+    <div class="col-xs-12 col-md-1">
+        <input type="submit" value="Save" class="btn btn-primary form-control"/>
+    </div>
+</div>
+<script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
+<script src="~/Content/wysibb/jquery.wysibb.min.js"></script>
+<link rel="stylesheet" href="~/Content/wysibb/theme/default/wbbtheme.css"/>
+<link rel="stylesheet" href="~/Content/BootstrapExtensions.css"/>
+<script type="text/javascript">
+
+    $(function() {
+
 
         var wbbOpt = {
             buttons: "bold,italic,underline,|,img,link,|,code,quote"
         }
         $("#WelcomeMessage").wysibb(wbbOpt);
     })
-    $('#addLink').click(function () {
+    $('#addLink').click(function() {
         var LinkText = $('#NewLinkText').val();
         var LinkUrl = $('#NewLinkUrl').val();
 
- 
 
         $.ajax({
             url: '@Url.Action("AddLink")',
@@ -79,33 +77,33 @@
                 linkText: LinkText,
                 linkUrl: LinkUrl,
                 groupID: getGroupId()
-                },
-            success: function (returnData) {
+            },
+            success: function(returnData) {
                 $('#links').html(returnData);
                 $('#NewLinkText').val("");
                 $('#NewLinkUrl').val("");
-   
+
             }
         })
     });
 
 
-        function getGroupId()
+    function getGroupId() {
+
+        @if (Model.GroupId != null)
         {
-             
-          @if(Model.GroupId != null){
-                @:var groupId = @Model.GroupId;
-          }
-          else
-          {
-              @:var groupId = null;
-          }
-
-
-            return groupId;
+            @:var groupId = @Model.GroupId;
+        }
+        else
+        {
+            @:var groupId = null;
         }
 
 
-    </script>
+        return groupId;
+    }
+
+
+</script>
 
 

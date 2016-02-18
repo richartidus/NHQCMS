@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -6,8 +6,6 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
@@ -15,10 +13,11 @@ using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
-using ILogger = Nato.Cms.Common.Logging.ILogger;
-using Nato.Cms.Domain.Services.UserService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -27,6 +26,33 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class CollaborationController : CmsController
     {
+        /// <summary>
+        /// Standard constructor
+        /// </summary>
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Primary controller repository</param>
+        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
+        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
+        /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
+        /// <param name="groupLogoService">Service to use when working with group logos.</param>
+        public CollaborationController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            INotificationService notificationService,
+            IMembershipService membershipService,
+            IProfileService profileService,
+            IImsHeaderLogoService imsHeaderLogoService,
+            IGroupLogoService groupLogoService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+            DocumentsService = new DocumentsService(
+                unitOfWork,
+                notificationService,
+                logger,
+                imsHeaderLogoService,
+                groupLogoService);
+        }
+
         /// <summary>
         /// Document service the controller will use
         /// </summary>
@@ -69,13 +95,15 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (CanCurrentUserStartCollaborationOnDocument(document))
                 {
-
                     if (document.GetUnpublishedRevision() != null)
                     {
                         try
                         {
-                            DocumentsService.StartCollaboration(model.EndDate, document.GetUnpublishedRevision(),
-                                ConvertCollaboratorViewModels(model.Collaborators), GetCurrentUser());
+                            DocumentsService.StartCollaboration(
+                                model.EndDate,
+                                document.GetUnpublishedRevision(),
+                                ConvertCollaboratorViewModels(model.Collaborators),
+                                GetCurrentUser());
                             returnAction = Json(new { success = true });
                         }
                         catch (Exception ex)
@@ -85,16 +113,17 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     else
                     {
-                        ModelState.AddModelError(string.Empty,
+                        ModelState.AddModelError(
+                            string.Empty,
                             "Document does not have a draft revision.  Cannot start collaboration");
                     }
                 }
                 else
                 {
-                    ModelState.AddModelError(string.Empty,
+                    ModelState.AddModelError(
+                        string.Empty,
                         "You don't have permission to start collaboration on this document");
                 }
-
             }
 
             return returnAction;
@@ -121,7 +150,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (!CanCurrentUserStartCollaborationOnDocument(document))
             {
-                throw new MissingPermissionException("User does not have permission to start collaboration on the document.");
+                throw new MissingPermissionException(
+                    "User does not have permission to start collaboration on the document.");
             }
         }
 
@@ -130,7 +160,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="collaboratorViewModels"></param>
         /// <returns></returns>
-        private IEnumerable<Collaborator> ConvertCollaboratorViewModels(IEnumerable<CollaboratorViewModel> collaboratorViewModels)
+        private IEnumerable<Collaborator> ConvertCollaboratorViewModels(
+            IEnumerable<CollaboratorViewModel> collaboratorViewModels)
         {
             var collaborators = new List<Collaborator>();
 
@@ -142,22 +173,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return collaborators;
-        }
-
-        /// <summary>
-        /// Standard constructor
-        /// </summary>
-        /// <param name="logger">Service to write log messages with.</param>
-        /// <param name="unitOfWork">Primary controller repository</param>
-        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
-        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
-        /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
-        /// <param name="groupLogoService">Service to use when working with group logos.</param>
-        public CollaborationController(ILogger logger, UnitOfWork unitOfWork, INotificationService notificationService, IMembershipService membershipService,
-            IProfileService profileService, IImsHeaderLogoService imsHeaderLogoService, IGroupLogoService groupLogoService)
-            : base(logger, unitOfWork, membershipService, profileService)
-        {
-            DocumentsService = new DocumentsService(unitOfWork, notificationService, logger, imsHeaderLogoService, groupLogoService);
         }
 
         /// <summary>
@@ -174,17 +189,17 @@ namespace Nato.Cms.App.Web.Controllers
 
             var revision = GetRepository<Document>().Get(documentId).GetUnpublishedRevision();
 
-
             var eligibleUsers = GetEligibleUsers(revision, searchText);
 
             var collaborators = eligibleUsers
-                        .Select(u => new
-                        {
-                            id = u.Id,
-                            title = u.NatoRankTitle.Name,
-                            name = string.Format("{0} {1}", u.FirstName, u.LastName),
-                            nation = u.Nationality.Abbreviation
-                        });
+                .Select(
+                    u => new
+                    {
+                        id = u.Id,
+                        title = u.NatoRankTitle.Name,
+                        name = string.Format("{0} {1}", u.FirstName, u.LastName),
+                        nation = u.Nationality.Abbreviation
+                    });
 
             return Json(collaborators, JsonRequestBehavior.AllowGet);
         }
@@ -227,13 +242,21 @@ namespace Nato.Cms.App.Web.Controllers
         private IEnumerable<User> GetEligibleUsersForCapabilityTeamDocument(Revision revision, string searchText)
         {
             var elgiblieUsers = GetRepository<User>().GetAllActiveUsers()
-                .Where(u =>
-                    string.Format("{0} {1}", u.FirstName, u.LastName).ToLower().Contains(searchText.ToLower())) //filter out users whose name don't match
-                .Where(u => revision.Releasability.Communities.Contains(u.Nationality.Community) ||
-                            revision.Releasability.Nations.Contains(u.Nationality))  //filter out users whose nations community prevents them from seeing the document based on releasability
-                 .Where(u => !u.GetParticipatingEntity().Equals(revision.Document.Originator)
-                 || u.Accounts.Count(a => a.Group.Id == revision.Meeting.Group.Id) == 0); //filter out users who would already be able to collaborate (they are from same nation and in the group)
+                .Where(
+                    u =>
+                        string.Format("{0} {1}", u.FirstName, u.LastName).ToLower().Contains(searchText.ToLower()))
 
+                // filter out users whose name don't match
+                .Where(
+                    u => revision.Releasability.Communities.Contains(u.Nationality.Community) ||
+                         revision.Releasability.Nations.Contains(u.Nationality))
+
+                // filter out users whose nations community prevents them from seeing the document based on releasability
+                .Where(
+                    u => !u.GetParticipatingEntity().Equals(revision.Document.Originator)
+                         || u.Accounts.Count(a => a.Group.Id == revision.Meeting.Group.Id) == 0);
+
+            // filter out users who would already be able to collaborate (they are from same nation and in the group)
             return elgiblieUsers;
         }
 
@@ -246,16 +269,22 @@ namespace Nato.Cms.App.Web.Controllers
         private IEnumerable<User> GetEligibleUsersForImsDocument(Revision revision, string searchText)
         {
             var elgiblieUsers = GetRepository<User>().GetAllActiveUsers()
-                .Where(user =>
-                    //Filter out users whose name don't match.
-                    string.Format("{0} {1}", user.FirstName, user.LastName).ToLower().Contains(searchText.ToLower()))
-                .Where(user =>
-                    //Filter out users whose nations community prevents them from seeing the document based on releasability.
-                    revision.Releasability.Communities.Contains(user.Nationality.Community) ||
-                    revision.Releasability.Nations.Contains(user.Nationality))
-                .Where(user =>
-                    //Filter out the current user.
-                    user.Id != GetCurrentUser().CmsUser.Id);
+                .Where(
+                    user =>
+
+                        // Filter out users whose name don't match.
+                        string.Format("{0} {1}", user.FirstName, user.LastName).ToLower().Contains(searchText.ToLower()))
+                .Where(
+                    user =>
+
+                        // Filter out users whose nations community prevents them from seeing the document based on releasability.
+                        revision.Releasability.Communities.Contains(user.Nationality.Community) ||
+                        revision.Releasability.Nations.Contains(user.Nationality))
+                .Where(
+                    user =>
+
+                        // Filter out the current user.
+                        user.Id != GetCurrentUser().CmsUser.Id);
 
             return elgiblieUsers;
         }
@@ -274,7 +303,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 UserId = user.Id,
                 DisplayName =
-                    string.Format("{0} {1} {2}, {3}", user.NatoRankTitle.Name, user.FirstName, user.LastName,
+                    string.Format(
+                        "{0} {1} {2}, {3}",
+                        user.NatoRankTitle.Name,
+                        user.FirstName,
+                        user.LastName,
                         user.Nationality.Abbreviation),
                 CollaborationRight = collaborationRight
             };
@@ -284,7 +317,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// End collaboration on any Documents where the target end date is less than the current date
         /// </summary>
-        /// <returns>JSON response containing <see cref="Success"/> and <see cref="Exception"/></returns>
         [AllowAnonymous]
         public void EndElapsedCollaborations()
         {
@@ -306,8 +338,11 @@ namespace Nato.Cms.App.Web.Controllers
                     DocumentsService.AlertSuperUsersOfFailure();
                     Logger.LogUnhandledException(exception);
                 }
-                catch { } // If the logging fails, silently fail
+                catch
+                {
+                }
 
+                // If the logging fails, silently fail
             }
         }
 
@@ -329,7 +364,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 DocumentId = document.Id
             };
-
 
             if (IsRevisionCheckedOut(revision))
             {
@@ -355,7 +389,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var document = GetRepository<Document>().Get(id);
                 if (IsRevisionCheckedOut(document.GetUnpublishedRevision()))
+                {
                     DiscardCheckout(document);
+                }
+
                 StopCollaboration(document);
             }
             catch (NullReferenceException exception)
@@ -364,7 +401,11 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Logger.LogUnhandledException(exception);
                 }
-                catch { } // If the logging fails, silently fail
+                catch
+                {
+                }
+
+                // If the logging fails, silently fail
             }
 
             return RedirectToAction("Document", "Documents", new { id });
@@ -389,7 +430,11 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Logger.LogUnhandledException(exception);
                 }
-                catch { } // If the logging fails, silently fail
+                catch
+                {
+                }
+
+                // If the logging fails, silently fail
             }
 
             return RedirectToAction("Document", "Documents", new { id });
@@ -401,7 +446,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="document">The document to discard checkout for.</param>
         private void DiscardCheckout(Document document)
         {
-            var documentSharePointConnector = new DocumentSharePointConnector(GetSharePointContext(), UnitOfWork, Logger);
+            var documentSharePointConnector = new DocumentSharePointConnector(
+                GetSharePointContext(),
+                UnitOfWork,
+                Logger);
             documentSharePointConnector.ForceDiscardCheckout(document, GetCurrentUser());
         }
 
@@ -415,7 +463,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var documentCollaboration in documentCollaborations)
             {
-                DocumentsService.EndCollaboration(documentCollaboration, CollaborationChangeReason.OriginatorStoppedCollaboration);
+                DocumentsService.EndCollaboration(
+                    documentCollaboration,
+                    CollaborationChangeReason.OriginatorStoppedCollaboration);
             }
         }
 
@@ -435,10 +485,17 @@ namespace Nato.Cms.App.Web.Controllers
                 var sharePointFile = documentLoader.GetRevisionSharePointFile(documentCollaboration.Revision);
                 sharePointContext.Load(sharePointFile, file => file.CheckedOutByUser);
                 sharePointContext.ExecuteQuery();
-                var systemUser = SystemUser.GetUserBySharePointUser(sharePointFile.CheckedOutByUser, MembershipService,
-                    ProfileService, UnitOfWork, Logger);
+                var systemUser = SystemUser.GetUserBySharePointUser(
+                    sharePointFile.CheckedOutByUser,
+                    MembershipService,
+                    ProfileService,
+                    UnitOfWork,
+                    Logger);
 
-                DocumentsService.NotifyIntensionToStopCollabotation(documentCollaboration, CollaborationChangeReason.OriginatorWantsToStopCollaboration, systemUser.CmsUser);
+                DocumentsService.NotifyIntensionToStopCollabotation(
+                    documentCollaboration,
+                    CollaborationChangeReason.OriginatorWantsToStopCollaboration,
+                    systemUser.CmsUser);
             }
         }
 
@@ -464,6 +521,5 @@ namespace Nato.Cms.App.Web.Controllers
             var sharePointFile = documentLoader.GetRevisionSharePointFile(revision);
             return sharePointFile.CheckOutType != CheckOutType.None;
         }
-
     }
 }

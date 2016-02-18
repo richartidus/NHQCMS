@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Xml.Linq;
 
@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Extensions
     /// <summary>
     /// Extension methods for the XDocument class.
     /// </summary>
-    static class XDocumentExtensions
+    internal static class XDocumentExtensions
     {
         /// <summary>
         /// Finds the element with the passed name and assigns it a new value.

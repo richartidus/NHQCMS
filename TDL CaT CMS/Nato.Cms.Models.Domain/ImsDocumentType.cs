@@ -1,21 +1,15 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Nato.Cms.Models.Domain
+﻿namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Contains document type information on IMS document types
     /// </summary>
-    public class ImsDocumentType:DocumentType
+    public class ImsDocumentType : DocumentType
     {
-
         /// <summary>
         /// Contains document type information on IMS document types
         /// </summary>
-        protected ImsDocumentType() : base()
+        protected ImsDocumentType()
+            : base()
         {
         }
 
@@ -23,7 +17,8 @@ namespace Nato.Cms.Models.Domain
         /// Contains document type information on IMS document types
         /// </summary>
         /// <param name="name">Name of the document type</param>
-        public ImsDocumentType(string name) : base(name, false)
+        public ImsDocumentType(string name)
+            : base(name, false)
         {
         }
     }

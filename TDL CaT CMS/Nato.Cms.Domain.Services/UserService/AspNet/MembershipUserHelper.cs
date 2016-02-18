@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Web.Security;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -16,8 +16,12 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
         /// Creates a new user in ASP.NET Membership (incl. SharePoint & Extranet) using an existing user from the CMS database.
         /// </summary>
         /// <returns>MembershipUser object representing the new user.</returns>
-        public static MembershipUser CreateUser(User cmsUser, string password,
-            GenericRepository<User> userRepository, IMembershipService membershipService, IProfileService profileService)
+        public static MembershipUser CreateUser(
+            User cmsUser,
+            string password,
+            GenericRepository<User> userRepository,
+            IMembershipService membershipService,
+            IProfileService profileService)
         {
             var membershipUser = CreateMembershipUser(password, cmsUser, membershipService, profileService);
 
@@ -43,7 +47,11 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
         /// <param name="membershipService">The MembershipService to use for working with ASP.NET Membership.</param>
         /// <param name="profileService">The service to use to work with ASP.NET profiles.</param>
         /// <returns>MembershipUser of the new user, or null on creation failure.</returns>
-        public static MembershipUser CreateMembershipUser(string password, User model, IMembershipService membershipService, IProfileService profileService)
+        public static MembershipUser CreateMembershipUser(
+            string password,
+            User model,
+            IMembershipService membershipService,
+            IProfileService profileService)
         {
             var membershipUser = membershipService.CreateUser(model.Email, password, model.Email);
 

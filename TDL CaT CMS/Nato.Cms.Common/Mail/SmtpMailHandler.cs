@@ -1,4 +1,4 @@
-using System.Net.Mail;
+﻿using System.Net.Mail;
 
 namespace Nato.Cms.Common.Mail
 {

@@ -1,4 +1,4 @@
-using System.Data.Entity.ModelConfiguration;
+﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
@@ -6,7 +6,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     /// <summary>
     /// Maps MCM document to the database
     /// </summary>
-    class McmDocumentMap : EntityTypeConfiguration<McmDocument>
+    internal class McmDocumentMap : EntityTypeConfiguration<McmDocument>
     {
         public McmDocumentMap()
         {

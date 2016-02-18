@@ -1,9 +1,8 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Web.Mvc;
-using System.Web.Razor;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
@@ -11,7 +10,6 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Models.Domain;
-
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -21,9 +19,7 @@ namespace Nato.Cms.App.Web.Tests
     [TestClass]
     public class NatoAgencyControllerTests
     {
-
         private IEnumerable<NatoAgency> SampleAgencies { get; set; }
-
 
         [TestInitialize]
         public void Intialise()
@@ -41,15 +37,12 @@ namespace Nato.Cms.App.Web.Tests
             };
         }
 
-
         /// <summary>
         /// Checks that the view model is not null when there are no agencies to display
         /// </summary>
         [TestMethod]
         public void NatoAgencyIndexAction_ViewModelNotNullWhenNoAgencies()
         {
-
-
             var controller = BuildController(new List<NatoAgency>());
 
             var result = controller.Index() as ViewResult;
@@ -70,11 +63,10 @@ namespace Nato.Cms.App.Web.Tests
 
         /// <summary>
         /// Ensure that the view model proerties are updated correctly
-        /// </summary> 
+        /// </summary>
         [TestMethod]
         public void NatoAgencyIndexAction_ViewModelPropertiesPopulated()
         {
-
             var controller = BuildController(SampleAgencies);
             var model = RetrieveModelFromControllerAction<IEnumerable<NatoAgencyViewModel>>(() => controller.Index());
 
@@ -84,7 +76,8 @@ namespace Nato.Cms.App.Web.Tests
             AssertViewModelPropertiesMatchDomainModel(domainModel, agencyViewModel);
         }
 
-        private static void AssertViewModelPropertiesMatchDomainModel(NatoAgency domainModel,
+        private static void AssertViewModelPropertiesMatchDomainModel(
+            NatoAgency domainModel,
             NatoAgencyViewModel agencyViewModel)
         {
             Assert.AreEqual(domainModel.Id, agencyViewModel.Id);
@@ -107,7 +100,9 @@ namespace Nato.Cms.App.Web.Tests
             var documentOwnerRepo = new Mock<GenericRepository<DocumentOwner>>();
             var controller = new NatoAgencyController(repo.Object, documentOwnerRepo.Object);
             RetrieveModelFromControllerAction<IEnumerable<NatoAgencyViewModel>>(() => controller.Index());
-            Assert.AreEqual(exception.Message, controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage);
+            Assert.AreEqual(
+                exception.Message,
+                controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage);
         }
 
         /// <summary>
@@ -139,7 +134,9 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new NatoAgencyController(repo.Object, documentOwnerRepo.Object);
 
             RetrieveModelFromControllerAction<NatoAgencyViewModel>(() => controller.Update(0));
-            Assert.AreEqual(exception.Message, controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage);
+            Assert.AreEqual(
+                exception.Message,
+                controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage);
         }
 
         /// <summary>
@@ -155,17 +152,15 @@ namespace Nato.Cms.App.Web.Tests
 
             documentOwnerRepo.Setup(r => r.Get(false))
                 .Returns(
-                new List<NatoBody>()
-                {
-                new NatoBody("Allied Command Operations", 1),
-                new NatoBody("Allied Command Transformations",2)
-                }
-                );
+                    new List<NatoBody>()
+                    {
+                        new NatoBody("Allied Command Operations", 1),
+                        new NatoBody("Allied Command Transformations", 2)
+                    });
 
             var controller = new NatoAgencyController(agencyRepo.Object, documentOwnerRepo.Object);
 
             return controller;
-
         }
 
         /// <summary>
@@ -176,12 +171,10 @@ namespace Nato.Cms.App.Web.Tests
         private TModel RetrieveModelFromControllerAction<TModel>(Expression<Func<ActionResult>> controllerAction)
             where TModel : class
         {
-
             var action = controllerAction.Compile();
             var result = action.Invoke() as ViewResult;
             var model = result.Model as TModel;
             return model;
         }
-
     }
 }

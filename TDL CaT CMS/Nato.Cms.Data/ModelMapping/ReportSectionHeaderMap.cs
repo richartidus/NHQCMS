@@ -1,10 +1,10 @@
+﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Domain.Repositories.Constants;
 using Nato.Cms.Models.Domain;
-using System.Data.Entity.ModelConfiguration;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class ReportSectionHeaderMap : EntityTypeConfiguration<ReportSectionHeader>
+    internal class ReportSectionHeaderMap : EntityTypeConfiguration<ReportSectionHeader>
     {
         public ReportSectionHeaderMap()
         {
@@ -20,7 +20,6 @@ namespace Nato.Cms.Data.ModelMapping
 
             Property(reportSectionHeader => reportSectionHeader.IsDeleted)
                 .IsRequired();
-
         }
     }
 }

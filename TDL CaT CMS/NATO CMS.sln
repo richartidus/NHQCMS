@@ -1,5 +1,4 @@
-
-Microsoft Visual Studio Solution File, Format Version 12.00
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 14
 VisualStudioVersion = 14.0.24720.0
 MinimumVisualStudioVersion = 10.0.40219.1
@@ -23,13 +22,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.SharePoint", "Nato
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.SharePoint.Tests", "Nato.Cms.SharePoint.Tests\Nato.Cms.SharePoint.Tests.csproj", "{F84ABA68-14F0-40E2-96BE-1AE4F84097BC}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = ".nuget", ".nuget", "{5BE8F17A-2A94-43E6-9568-49F6C5A4F3BE}"
-	ProjectSection(SolutionItems) = preProject
-		.nuget\NuGet.Config = .nuget\NuGet.Config
-		.nuget\NuGet.exe = .nuget\NuGet.exe
-		.nuget\NuGet.targets = .nuget\NuGet.targets
-	EndProjectSection
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Repositories.Tests", "Nato.Cms.Data.Tests\Nato.Cms.Domain.Repositories.Tests.csproj", "{29DE14D7-C848-459F-9E70-81066E2E9813}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Workflows", "Nato.Cms.Domain.Workflows\Nato.Cms.Domain.Workflows.csproj", "{8E4F4AE6-F590-4B0A-8CF8-9594A04F2EBA}"
@@ -40,9 +32,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Services", 
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Services.Tests", "Nato.Cms.Domain.Services.Tests\Nato.Cms.Domain.Services.Tests.csproj", "{BE64CC46-9662-44D3-96B1-E4CCACC6DD0C}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{3A6F76B3-6B5A-4CDD-9D49-C07173F5651F}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{272F9147-D1F5-4F00-AC40-052F7D4A6C93}"
 	ProjectSection(SolutionItems) = preProject
-		Performance1.psess = Performance1.psess
+		NATO CMS Rule Set.ruleset = NATO CMS Rule Set.ruleset
 	EndProjectSection
 EndProject
 Global

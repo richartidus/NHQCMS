@@ -1,4 +1,4 @@
-@using Nato.Cms.App.Web.Helpers
+﻿@using Nato.Cms.App.Web.Helpers
 @using CmsUser = Nato.Cms.Models.Domain.User
 
 @model Nato.Cms.App.Web.Models.AccessRequestViewModel
@@ -193,7 +193,7 @@
         </div>
 
         <div class="col-md-12">
-            <hr />
+            <hr/>
 
             @Html.ActionLink("Cancel", "LogIn", new { controller = "User" }, new { @class = "btn btn-default" })
             <button class="btn btn-primary pull-right" type="submit">Send Request <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
@@ -302,7 +302,7 @@
                 userTypeInput
             ];
 
-            jQuery.each(inputsToCheck, function (index, input) {
+            jQuery.each(inputsToCheck, function(index, input) {
                 if (input.val() !== "" || input.hasClass("input-validation-error")) {
                     inputHelpers.showInput(input);
                 }
@@ -332,21 +332,21 @@
                 inputsToHide.push(organisationInput, positionInput);
             }
             inputHelpers.hideInputs(inputsToHide);
-            
+
             var inputsToRequire = [];
             switch (selectedStatus) {
-                case Enum.Statuses.National:
-                    inputsToRequire = [subStatusInput, organisationInput, groupInput, userTypeInput, positionInput];
-                    break;
-                case Enum.Statuses.NATO:
-                    inputsToRequire = [subStatusInput, natoOrganisationInput, positionInput];
-                    break;
-                case Enum.Statuses.Industry:
-                    inputsToRequire = [titleInput, groupInput, userTypeInput, organisationInput, positionInput];
-                    break;
+            case Enum.Statuses.National:
+                inputsToRequire = [subStatusInput, organisationInput, groupInput, userTypeInput, positionInput];
+                break;
+            case Enum.Statuses.NATO:
+                inputsToRequire = [subStatusInput, natoOrganisationInput, positionInput];
+                break;
+            case Enum.Statuses.Industry:
+                inputsToRequire = [titleInput, groupInput, userTypeInput, organisationInput, positionInput];
+                break;
             }
 
-            jQuery.each(inputsToRequire, function (index, input) {
+            jQuery.each(inputsToRequire, function(index, input) {
                 inputHelpers.showAndRequireInput(input);
             });
 
@@ -362,12 +362,12 @@
             var selectedSubStatus = inputHelpers.getValueAsInt(subStatusInput);
 
             switch (selectedSubStatus) {
-                case Enum.SubStatuses.Military:
-                    inputHelpers.showAndRequireInput(rankInput);
-                    break;
-                case Enum.SubStatuses.Civilian:
-                    inputHelpers.showAndRequireInput(titleInput);
-                    break;
+            case Enum.SubStatuses.Military:
+                inputHelpers.showAndRequireInput(rankInput);
+                break;
+            case Enum.SubStatuses.Civilian:
+                inputHelpers.showAndRequireInput(titleInput);
+                break;
             }
         }
 
@@ -381,15 +381,13 @@
                 inputsToHide = [groupInput, userTypeInput];
                 inputHelpers.showAndRequireInput(associatedBodyInput);
                 inputHelpers.showAndRequireInput(positionInput);
-            }
-            else if (!isNaN(selectedOrganisation)) {
+            } else if (!isNaN(selectedOrganisation)) {
                 loadNatoAgenciesForBody(selectedOrganisation);
                 inputsToHide = [associatedBodyInput];
                 inputHelpers.showInput(natoAgencyInput);
                 inputHelpers.showAndRequireInput(groupInput);
                 inputHelpers.showAndRequireInput(userTypeInput);
-            }
-            else {
+            } else {
                 inputsToHide = [associatedBodyInput, groupInput, userTypeInput];
             }
 
@@ -406,9 +404,9 @@
                 method: "POST",
                 url: "@Url.Action("GetAssociatedAgencies")",
                 data: { id: natoBodyId }
-            }).done(function (response) {
+            }).done(function(response) {
                 populateNatoAgencyDropdown(response.Values);
-                
+
                 inputHelpers.enableForm(requestAccessForm);
                 $("#organisation-spinner").addClass("hide");
             });
@@ -421,7 +419,7 @@
 
             natoAgencyInput.append("<option/>");
 
-            jQuery.each(newAgencies,function(index, agency) {
+            jQuery.each(newAgencies, function(index, agency) {
                 natoAgencyInput.append(
                     $("<option/>").val(agency.Id).text(agency.Name)
                 );

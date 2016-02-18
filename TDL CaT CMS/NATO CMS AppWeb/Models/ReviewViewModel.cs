@@ -1,14 +1,48 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
-using System.Collections.Generic;
-using System;
-using System.Linq;
 
 namespace Nato.Cms.App.Web.Models
 {
     public class ReviewViewModel
     {
+        /// <summary>
+        /// Contains a list of users who are members of the iHubPublishing
+        /// </summary>
+        private CmsGlobalRole m_iHubPublishinguser;
+
+        /// <summary>
+        /// The view model item to build up <see cref="GetViewModel()"/>
+        /// </summary>
+        private ReviewViewModel m_ReviewViewModel;
+
+        /// <summary>
+        /// Item to return when <see cref="GetViewModel"/> is called
+        /// </summary>
+        private List<ReviewViewModel> returnValue = new List<ReviewViewModel>();
+
+        /// <summary>
+        /// Takes the Domain Model for the DGWM Work Flow for conversion into the view model
+        /// </summary>
+        /// <param name="workFlows">Domain Model</param>
+        /// <param name="user">User making the request</param>
+        public ReviewViewModel(List<DgwmWorkflow> workFlows, User user, List<CmsGlobalRole> iHubPublishingUsers)
+        {
+            WorkFlows = workFlows;
+            User = user;
+            m_ReviewViewModel = new ReviewViewModel();
+            m_iHubPublishinguser =
+                iHubPublishingUsers.Where(i => i.User == user && i.Role == GlobalRole.iHubPublishing).FirstOrDefault();
+            DetermineIHubWorkflow();
+        }
+
+        private ReviewViewModel()
+        {
+        }
+
         /// <summary>
         /// The document that the work flow has been created for
         /// </summary>
@@ -34,27 +68,15 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         private User User { get; set; }
 
-        /// <summary>
-        /// Takes the Domain Model for the DGWM Work Flow for conversion into the view model
-        /// </summary>
-        /// <param name="workFlows">Domain Model</param>
-        /// <param name="user">User making the request</param>
-        public ReviewViewModel(List<DgwmWorkflow> workFlows, User user, List<CmsGlobalRole> iHubPublishingUsers)
-        {
-            WorkFlows             = workFlows;
-            User                  = user;
-            m_ReviewViewModel     = new ReviewViewModel();
-            m_iHubPublishinguser  = iHubPublishingUsers.Where(i => i.User == user && i.Role == GlobalRole.iHubPublishing).FirstOrDefault();
-            DetermineIHubWorkflow();
-        }
-
         private void DetermineIHubWorkflow()
         {
             if (m_iHubPublishinguser != null)
             {
                 foreach (var workFlow in WorkFlows)
                 {
-                    var reviewLine = workFlow.ReviewerLines.Where(m => m.ReviewerType == DgwmReviewerType.IHubPublishing).FirstOrDefault();
+                    var reviewLine =
+                        workFlow.ReviewerLines.Where(m => m.ReviewerType == DgwmReviewerType.IHubPublishing)
+                            .FirstOrDefault();
                     if (reviewLine != null)
                     {
                         reviewLine.Reviewer = User;
@@ -66,23 +88,6 @@ namespace Nato.Cms.App.Web.Models
                 }
             }
         }
-
-        private ReviewViewModel() { }
-        
-        /// <summary>
-        /// The view model item to build up <see cref="GetViewModel()"/>
-        /// </summary>
-        private ReviewViewModel m_ReviewViewModel;
-
-        /// <summary>
-        /// Item to return when <see cref="GetViewModel"/> is called
-        /// </summary>
-        private List<ReviewViewModel> returnValue = new List<ReviewViewModel>();
-
-        /// <summary>
-        /// Contains a list of users who are members of the iHubPublishing
-        /// </summary>
-        private CmsGlobalRole m_iHubPublishinguser;
 
         /// <summary>
         /// Gets the view model for the review dashboard
@@ -100,7 +105,7 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
-        /// Identify any review lines for a user and add them to the return list 
+        /// Identify any review lines for a user and add them to the return list
         /// </summary>
         /// <param name="documentReviewLines">Review lines in a work flow</param>
         private void FindDocumentsCurrentReviewState(ICollection<DgwmWorkflowReviewLine> documentReviewLines)
@@ -110,10 +115,10 @@ namespace Nato.Cms.App.Web.Models
                 if (item.Reviewer != null && item.Reviewer.Email == User.Email)
                 {
                     m_ReviewViewModel.ReviewLineState = item.ReviewLineState;
-                    m_ReviewViewModel.ReviewerType    = item.ReviewerType;
-                    m_ReviewViewModel.Document        = Document;
+                    m_ReviewViewModel.ReviewerType = item.ReviewerType;
+                    m_ReviewViewModel.Document = Document;
                     returnValue.Add(m_ReviewViewModel);
-                    m_ReviewViewModel                 = new ReviewViewModel();
+                    m_ReviewViewModel = new ReviewViewModel();
                 }
             }
         }

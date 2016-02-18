@@ -1,4 +1,4 @@
-namespace Nato.Cms.SharePoint
+﻿namespace Nato.Cms.SharePoint
 {
     /// <summary>
     /// Information to use when validating input to be passed to SharePoint.

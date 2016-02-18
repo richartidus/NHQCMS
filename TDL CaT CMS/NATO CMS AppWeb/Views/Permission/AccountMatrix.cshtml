@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.Permissions.AccountPermissionsMatrixViewModel
+﻿@model Nato.Cms.App.Web.Models.Permissions.AccountPermissionsMatrixViewModel
 @{
     ViewBag.Title = "Account Permissions";
 }
@@ -11,7 +11,7 @@
         {
             @Html.AntiForgeryToken()
             @Html.HiddenFor(model => model.AccountId)
-            
+
             <div class="panel panel-primary">
                 <div class="panel-heading">
                     Permissions for <strong>@Model.UserFullName</strong> in group <strong>@Model.GroupName</strong>
@@ -26,13 +26,15 @@
                         </div>
                     }
 
-                    <p>Account is inheriting permissions from role: <strong>@Model.InheritedRoleName</strong></p>
+                    <p>
+                        Account is inheriting permissions from role: <strong>@Model.InheritedRoleName</strong>
+                    </p>
                     @Html.EditorFor(model => model.PermissionsMatrix)
                 </div>
 
                 <div class="panel-footer clearfix">
                     <span class="pull-right">
-                        @Html.ActionLink("Cancel", "Participants", "Group", new { id = Model.GroupId }, new { @class = "btn btn-default"})
+                        @Html.ActionLink("Cancel", "Participants", "Group", new { id = Model.GroupId }, new { @class = "btn btn-default" })
                         <input type="submit" class="btn btn-primary" value="Save Changes" />
                     </span>
                 </div>
@@ -47,17 +49,17 @@
             <div class="panel-body">
                 <table class="table table-bordered table-condensed table-matrix">
                     <tbody>
-                        <tr>
-                            <td class="success text-center">
-                                <input type="checkbox" disabled="disabled" checked="checked" /> Granted
-                            </td>
-                            <td class="warning text-center">
-                                <input type="checkbox" disabled="disabled" checked="checked" /> Inherited from User's Role
-                            </td>
-                            <td class="danger text-center">
-                                <input type="checkbox" disabled="disabled" /> Denied
-                            </td>
-                        </tr>
+                    <tr>
+                        <td class="success text-center">
+                            <input type="checkbox" disabled="disabled" checked="checked"/> Granted
+                        </td>
+                        <td class="warning text-center">
+                            <input type="checkbox" disabled="disabled" checked="checked"/> Inherited from User's Role
+                        </td>
+                        <td class="danger text-center">
+                            <input type="checkbox" disabled="disabled"/> Denied
+                        </td>
+                    </tr>
                     </tbody>
                 </table>
             </div>

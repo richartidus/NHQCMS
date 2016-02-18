@@ -1,7 +1,8 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
@@ -10,14 +11,13 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
     /// Controller responsible for searching of documents
     /// </summary>
-    public class DocumentSearchController : SearchControllerBase<PaperSearchViewModel,PaperSearchHitViewModel,Paper>
+    public class DocumentSearchController : SearchControllerBase<PaperSearchViewModel, PaperSearchHitViewModel, Paper>
     {
         /// <summary>
         /// Constructor
@@ -26,15 +26,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Unit of work controller will use</param>
         /// <param name="membershipService">Membership service the controller will use.</param>
         /// <param name="profileService">Profile service the controller will use.</param>
-        public DocumentSearchController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
-
-        [GroupSideBar("id", GroupIdSource.GroupId)]
-        public ViewResult NHQC3SSearch(int id)
+        public DocumentSearchController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
         {
-            var imsDocuments = GetRepository<ImsDocument>().Get().Where(ims => ims.GetPublishedRevisions().Any());
-
-            return View(imsDocuments);
         }
 
         protected override string MainSearchViewName
@@ -45,6 +43,14 @@ namespace Nato.Cms.App.Web.Controllers
         protected override string ResultsParialViewName
         {
             get { return "_PaperResultsPartial"; }
+        }
+
+        [GroupSideBar("id", GroupIdSource.GroupId)]
+        public ViewResult NHQC3SSearch(int id)
+        {
+            var imsDocuments = GetRepository<ImsDocument>().Get().Where(ims => ims.GetPublishedRevisions().Any());
+
+            return View(imsDocuments);
         }
 
         /// <summary>
@@ -61,14 +67,16 @@ namespace Nato.Cms.App.Web.Controllers
         {
             PopulateDocumentTypesSelectList();
         }
-        
+
         /// <summary>
         /// Populates the document types select list
         /// </summary>
         private void PopulateDocumentTypesSelectList()
         {
             ViewModel.Types =
-                new SelectList(GetRepository<DocumentType>().Get().Where(t => t.GetType() == typeof(PaperDocumentType)), "Id",
+                new SelectList(
+                    GetRepository<DocumentType>().Get().Where(t => t.GetType() == typeof(PaperDocumentType)),
+                    "Id",
                     "Name");
         }
 
@@ -77,13 +85,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="paper"></param>
         /// <returns></returns>
-        protected override  PaperSearchHitViewModel ConvertToSearchHitViewModel(Paper paper)
+        protected override PaperSearchHitViewModel ConvertToSearchHitViewModel(Paper paper)
         {
             return new PaperSearchHitViewModel()
             {
                 Id = paper.Id,
-                DocumentNumber = paper.DocumentNumber,    
-                DateSubmitted = paper.GetLatestRevision().ApprovedDate != null ? paper.GetLatestRevision().ApprovedDate.Value.Date : DateTime.MinValue,
+                DocumentNumber = paper.DocumentNumber,
+                DateSubmitted =
+                    paper.GetLatestRevision().ApprovedDate != null
+                        ? paper.GetLatestRevision().ApprovedDate.Value.Date
+                        : DateTime.MinValue,
                 DocumentType = paper.Type.Name,
                 MeetingNumber = paper.GetLatestRevision().Meeting.Number,
                 MeetingSubmittedAtId = paper.GetLatestRevision().Meeting.Id,
@@ -95,7 +106,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Builds specification to search for papers in database
         /// </summary>
-        /// <returns></returns>
         protected override void AddConcreteSpecificationsToBuilder(SpecificationBuilder<Paper> specificationBuilder)
         {
             if (ViewModel.TypeId != null)
@@ -106,7 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         protected override IEnumerable<Paper> SortResults(IEnumerable<Paper> results)
         {
-           return results;
+            return results;
         }
 
         /// <summary>

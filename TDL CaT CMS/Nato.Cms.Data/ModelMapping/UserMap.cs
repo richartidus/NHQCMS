@@ -1,18 +1,18 @@
-using Nato.Cms.Models.Domain;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
     /// <summary>
     /// Responsible for containing mapping information between User entity type and database
     /// </summary>
-    class UserMap : EntityTypeConfiguration<User>
+    internal class UserMap : EntityTypeConfiguration<User>
     {
         public UserMap()
         {
-            ToTable("User");           
+            ToTable("User");
             HasKey(user => user.Id);
 
             Property(user => user.LastName)
@@ -36,7 +36,9 @@ namespace Nato.Cms.Data.ModelMapping
 
             Property(user => user.Email)
                 .IsRequired()
-                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Email") { IsUnique = true }))
+                .HasColumnAnnotation(
+                    "Index",
+                    new IndexAnnotation(new IndexAttribute("unique_Email") { IsUnique = true }))
                 .HasMaxLength(255);
 
             Property(user => user.AdditionalEmail)

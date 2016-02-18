@@ -1,10 +1,6 @@
-using Nato.Cms.Models.Domain.Enums;
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -14,9 +10,9 @@ namespace Nato.Cms.Models.Domain
     public class Meeting : DataStoreEntityBase
     {
         /// <summary>
-        /// Contains the status used to determine whether a meeting is open, closed or pending.
+        /// Member variable for property <see cref="End"/>
         /// </summary>
-        public MeetingStatus Status { get; set; }
+        private DateTime m_EndDate = default(DateTime);
 
         /// <summary>
         /// Member variable for property <see cref="Start"/>
@@ -24,9 +20,33 @@ namespace Nato.Cms.Models.Domain
         private DateTime m_StartDate = default(DateTime);
 
         /// <summary>
-        /// Member variable for property <see cref="End"/>
+        /// EF Constructor
         /// </summary>
-        private DateTime m_EndDate = default(DateTime);
+        protected Meeting()
+        {
+        }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="number">Meeting number</param>
+        /// <param name="id">Id of the meeting</param>
+        [System.Diagnostics.CodeAnalysis.SuppressMessage(
+            "Microsoft.Usage",
+            "CA2214:DoNotCallOverridableMethodsInConstructors",
+            Justification = "Supressed warning as property is only virtual due to Entity framework")]
+        public Meeting(int number, DateTime start, DateTime end, Group capabilityTeam, int id = default(int))
+            : base(id)
+        {
+            Number = number;
+            Group = capabilityTeam;
+            ChangesDates(start, end);
+        }
+
+        /// <summary>
+        /// Contains the status used to determine whether a meeting is open, closed or pending.
+        /// </summary>
+        public MeetingStatus Status { get; set; }
 
         /// <summary>
         /// Planned start time for the meeting
@@ -35,13 +55,16 @@ namespace Nato.Cms.Models.Domain
         public DateTime Start
         {
             get
-            { return m_StartDate; }
+            {
+                return m_StartDate;
+            }
 
             protected set
             {
                 if (value == DateTime.MinValue || value == DateTime.MaxValue)
+                {
                     throw new ArgumentException("Start");
-
+                }
 
                 m_StartDate = value;
             }
@@ -57,34 +80,16 @@ namespace Nato.Cms.Models.Domain
             {
                 return m_EndDate;
             }
+
             protected set
             {
                 if (value == DateTime.MinValue || value == DateTime.MaxValue)
+                {
                     throw new ArgumentException("End");
+                }
 
-                
                 m_EndDate = value;
             }
-
-        }
-
-        /// <summary>
-        /// Change meeting dates
-        /// </summary>
-        /// <param name="start"></param>
-        /// <param name="end"></param>
-        public void ChangesDates(DateTime start,DateTime end)
-        {
-            if(start<end)
-            {
-                this.Start = start;
-                this.End = end;
-            }
-            else
-            {
-                throw new ArgumentException("Start date cannot be set to after end date");
-            }
-
         }
 
         /// <summary>
@@ -93,7 +98,7 @@ namespace Nato.Cms.Models.Domain
         public int Number { get; set; }
 
         /// <summary>
-        /// Location of the meeting 
+        /// Location of the meeting
         /// </summary>
         public string Location { get; set; }
 
@@ -115,10 +120,24 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Group holding the meeting
         /// </summary>
-        public virtual Group Group
+        public virtual Group Group { get; protected set; }
+
+        /// <summary>
+        /// Change meeting dates
+        /// </summary>
+        /// <param name="start"></param>
+        /// <param name="end"></param>
+        public void ChangesDates(DateTime start, DateTime end)
         {
-            get;
-            protected set;
+            if (start < end)
+            {
+                Start = start;
+                End = end;
+            }
+            else
+            {
+                throw new ArgumentException("Start date cannot be set to after end date");
+            }
         }
 
         public void Close()
@@ -126,26 +145,5 @@ namespace Nato.Cms.Models.Domain
             End = DateTime.Now;
             Status = MeetingStatus.Closed;
         }
-
-        /// <summary>
-        /// EF Constructor
-        /// </summary>
-        protected Meeting() { }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="number">Meeting number</param>
-        /// <param name="id">Id of the meeting</param>
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors", Justification = "Supressed warning as property is only virtual due to Entity framework")]
-        public Meeting(int number, DateTime start, DateTime end, Group capabilityTeam, int id = default(int))
-            : base(id)
-        {
-            Number = number;
-            Group = capabilityTeam;
-            ChangesDates(start, end);
-
-        }
-
     }
 }

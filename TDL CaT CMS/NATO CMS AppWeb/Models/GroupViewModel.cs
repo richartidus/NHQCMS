@@ -1,15 +1,11 @@
-using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// Basic view model for the Group 
+    /// Basic view model for the Group
     /// </summary>
     public class GroupViewModel
     {

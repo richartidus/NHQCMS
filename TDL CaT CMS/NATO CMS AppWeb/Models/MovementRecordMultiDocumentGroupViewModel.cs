@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
@@ -8,6 +8,11 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class MovementRecordMultiDocumentGroupViewModel
     {
+        public MovementRecordMultiDocumentGroupViewModel()
+        {
+            ChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
+        }
+
         /// <summary>
         /// The multi document group domain model
         /// </summary>
@@ -17,11 +22,5 @@ namespace Nato.Cms.App.Web.Models
         /// Change Proposals in the group
         /// </summary>
         public List<MovementRecordChangeProposalItemViewModel> ChangeProposals { get; set; }
-
-        public MovementRecordMultiDocumentGroupViewModel()
-        {
-            ChangeProposals = new List<MovementRecordChangeProposalItemViewModel>();
-        }
-
     }
 }

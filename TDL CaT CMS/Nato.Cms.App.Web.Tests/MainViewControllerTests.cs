@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -18,7 +18,11 @@ namespace Nato.Cms.App.Web.Tests
         public void IndexExists()
         {
             var facade = MockPermissionObjectsHelper.GetMockUnitOfWork();
-            var controller = new PlatformController(MockObject.Get<ILogger>(), facade.Object, MockPermissionObjectsHelper.GetMockMembershipService().Object, MockObject.Get<IProfileService>());
+            var controller = new PlatformController(
+                MockObject.Get<ILogger>(),
+                facade.Object,
+                MockPermissionObjectsHelper.GetMockMembershipService().Object,
+                MockObject.Get<IProfileService>());
             var result = controller.Index(new SearchBarViewModel() { Submit = "Search" });
 
             Assert.IsInstanceOfType(result, typeof(ActionResult));
@@ -31,7 +35,11 @@ namespace Nato.Cms.App.Web.Tests
             unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
             unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockDataLinkSetup().Object);
 
-            var controller = new PlatformController(MockObject.Get<ILogger>(), unitOfWorkMock.Object, MockPermissionObjectsHelper.GetMockMembershipService().Object, MockObject.Get<IProfileService>());
+            var controller = new PlatformController(
+                MockObject.Get<ILogger>(),
+                unitOfWorkMock.Object,
+                MockPermissionObjectsHelper.GetMockMembershipService().Object,
+                MockObject.Get<IProfileService>());
 
             var result = controller.Index(new SearchBarViewModel() { Submit = "Search" }) as ViewResult;
 
@@ -50,7 +58,6 @@ namespace Nato.Cms.App.Web.Tests
             Assert.AreEqual(1, datalinks.Count());
         }
 
-
         [TestMethod]
         public void SearchReturnsCorrectValuesFromReleaseToFilter()
         {
@@ -59,7 +66,6 @@ namespace Nato.Cms.App.Web.Tests
             facade.RegisterMockRepository(UnitOfWorkMocker.MockPlatformSetup().Object);
             facade.RegisterMockRepository(UnitOfWorkMocker.MockServiceSetup().Object);
             facade.RegisterMockRepository(UnitOfWorkMocker.MockRoleSetup().Object);
-
 
             var searchModel = new SearchBarViewModel()
             {
@@ -73,7 +79,11 @@ namespace Nato.Cms.App.Web.Tests
                 Submit = "Search"
             };
 
-            var controller = new PlatformController(MockObject.Get<ILogger>(), facade.Object, MockPermissionObjectsHelper.GetMockMembershipService().Object, MockObject.Get<IProfileService>());
+            var controller = new PlatformController(
+                MockObject.Get<ILogger>(),
+                facade.Object,
+                MockPermissionObjectsHelper.GetMockMembershipService().Object,
+                MockObject.Get<IProfileService>());
 
             var results = controller.Index(searchModel) as ViewResult;
 
@@ -106,7 +116,11 @@ namespace Nato.Cms.App.Web.Tests
                 Submit = "Search"
             };
 
-            var controller = new PlatformController(MockObject.Get<ILogger>(), facade.Object, MockPermissionObjectsHelper.GetMockMembershipService().Object, MockObject.Get<IProfileService>());
+            var controller = new PlatformController(
+                MockObject.Get<ILogger>(),
+                facade.Object,
+                MockPermissionObjectsHelper.GetMockMembershipService().Object,
+                MockObject.Get<IProfileService>());
 
             var results = controller.Index(searchModel) as ViewResult;
 

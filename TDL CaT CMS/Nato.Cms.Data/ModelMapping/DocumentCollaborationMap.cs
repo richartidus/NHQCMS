@@ -1,12 +1,12 @@
-using System.Data.Entity.ModelConfiguration;
+﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
     /// <summary>
-    /// Contains 
+    /// Contains
     /// </summary>
-    public class DocumentCollaborationMap:EntityTypeConfiguration<DocumentCollaboration>
+    public class DocumentCollaborationMap : EntityTypeConfiguration<DocumentCollaboration>
     {
         /// <summary>
         /// Constructor for map
@@ -15,8 +15,6 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         {
             HasRequired(collaboration => collaboration.Revision);
             HasMany(collaboration => collaboration.Collaborators);
-
         }
-
     }
 }

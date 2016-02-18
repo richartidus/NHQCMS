@@ -1,4 +1,4 @@
-using Nato.Cms.Domain.Services.DocumentService.Enums;
+﻿using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Models
@@ -18,14 +18,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         /// </summary>
         public string Title
         {
-            get
-            {
-                return m_title;
-            }
-            set
-            {
-                m_title = value.Trim();
-            }
+            get { return m_title; }
+            set { m_title = value.Trim(); }
         }
 
         /// <summary>

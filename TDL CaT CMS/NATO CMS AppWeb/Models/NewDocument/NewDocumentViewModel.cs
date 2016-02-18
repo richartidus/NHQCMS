@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Releasabilities;
@@ -16,6 +16,16 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Variable behind property <see cref="Title"/>
         /// </summary>
         private string m_title = string.Empty;
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        protected NewDocumentViewModel()
+        {
+            // Start create template as true.
+            CreateTemplate = true;
+            OriginatorsChoice = new ReleasabilityMembersViewModelModal();
+        }
 
         /// <summary>
         /// The classification of the new working paper.
@@ -37,14 +47,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         [Required]
         public string Title
         {
-            get
-            {
-                return m_title;
-            }
-            set
-            {
-                m_title = value.Trim();
-            }
+            get { return m_title; }
+            set { m_title = value.Trim(); }
         }
 
         /// <summary>
@@ -85,15 +89,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// List of template types to show in the view.
         /// </summary>
         public SelectList TemplateTypes { get; set; }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        protected NewDocumentViewModel()
-        {
-            //Start create template as true.
-            CreateTemplate = true;
-            OriginatorsChoice = new ReleasabilityMembersViewModelModal();
-        }
     }
 }

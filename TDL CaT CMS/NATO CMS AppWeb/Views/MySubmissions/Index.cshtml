@@ -1,24 +1,29 @@
-@using Nato.Cms.App.Web.Models.MySubmissions
-@model MySubmissionsViewModel
+﻿@model Nato.Cms.App.Web.Models.MySubmissions.MySubmissionsViewModel
 
 <div class="pull-left">
     <h2>My Submissions</h2>
 </div>
-<hr />
+<hr/>
 
 @if (Model.ChangeProposals != null)
 {
-    { Html.RenderPartial("_ChangeProposal", Model.ChangeProposals); }
+    {
+        Html.RenderPartial("_ChangeProposal", Model.ChangeProposals);
+    }
 }
 
 @if (Model.CommentSheets != null)
 {
-    { Html.RenderPartial("_CommentSheets", Model.CommentSheets); }
+    {
+        Html.RenderPartial("_CommentSheets", Model.CommentSheets);
+    }
 }
 
 @if (Model.Papers != null)
 {
-    { Html.RenderPartial("_Papers", Model.Papers); }
+    {
+        Html.RenderPartial("_Papers", Model.Papers);
+    }
 }
 
 
@@ -30,7 +35,7 @@
 }
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('.table').DataTable({
             "paging": false,
             "info": false,

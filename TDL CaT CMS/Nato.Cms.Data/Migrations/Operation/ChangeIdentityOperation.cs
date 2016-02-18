@@ -1,9 +1,5 @@
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data.Entity.Migrations.Model;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Data.Migrations.Operation
 {
@@ -18,7 +14,8 @@ namespace Nato.Cms.Data.Migrations.Operation
         /// </summary>
         public ChangeIdentityOperation()
             : base(null)
-        { }
+        {
+        }
 
         /// <summary>
         /// Sets whether to switch identity on or off
@@ -34,7 +31,7 @@ namespace Nato.Cms.Data.Migrations.Operation
         /// Column to target
         /// </summary>
         public string PrincipalColumn { get; set; }
-        
+
         /// <summary>
         /// Tables that the column change will affect
         /// </summary>
@@ -59,7 +56,7 @@ namespace Nato.Cms.Data.Migrations.Operation
         /// Switches Identity on for column
         /// </summary>
         SwitchIdentityOn,
-        
+
         /// <summary>
         /// Switches identity off for column
         /// </summary>

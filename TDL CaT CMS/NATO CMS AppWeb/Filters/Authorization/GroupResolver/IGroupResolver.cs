@@ -1,11 +1,11 @@
-using Nato.Cms.Models.Domain;
+﻿using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
 {
     /// <summary>
     /// Interface that group resolvers must implement.
     /// </summary>
-    interface IGroupResolver
+    internal interface IGroupResolver
     {
         /// <summary>
         /// Resolves the group from the passed source object database ID.

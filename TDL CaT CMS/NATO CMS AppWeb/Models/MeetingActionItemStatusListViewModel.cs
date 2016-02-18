@@ -1,8 +1,5 @@
+﻿using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -65,7 +62,5 @@ namespace Nato.Cms.App.Web.Models
         /// The Meeting the action item was raised at
         /// </summary>
         public Meeting MeetingActionItemRaisedAt { get; set; }
-
-
     }
 }

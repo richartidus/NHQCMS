@@ -1,18 +1,11 @@
-using System;
-using System.CodeDom;
-using System.Collections.Generic;
+﻿using System;
 using System.Linq;
 using System.Net;
-using System.Web;
 using System.Web.Mvc;
-using System.Web.UI.WebControls;
-using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
-
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -32,11 +25,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// Constructor
         /// </summary>
         /// <param name="documentOwnerRepository">Repositroy this controller will use to store entity</param>
-        public NatoBodyController(GenericRepository<NatoBody> repository )
+        public NatoBodyController(GenericRepository<NatoBody> repository)
         {
             m_documentOwnerRepository = repository;
         }
-
 
         /// <summary>
         /// Returns view for managing all Nato bodies
@@ -44,12 +36,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all </returns>
         public ActionResult Index()
         {
-            var natoBodies = m_documentOwnerRepository.Get().Select(m => new NatoBodyViewModel() { Id = m.Id, Name = m.Name, Abbreviation = m.Abbreviation });
+            var natoBodies =
+                m_documentOwnerRepository.Get()
+                    .Select(m => new NatoBodyViewModel() { Id = m.Id, Name = m.Name, Abbreviation = m.Abbreviation });
             return View(natoBodies);
         }
 
         /// <summary>
-        /// Returns a view for setting 
+        /// Returns a view for setting
         /// </summary>
         /// <returns>View for creating new </returns>
         [HttpGet]
@@ -66,7 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View depending on action result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")]NatoBodyViewModel model)
+        public ActionResult New([Bind(Exclude = "Id")] NatoBodyViewModel model)
         {
             ActionResult view;
             if (ModelState.IsValid)
@@ -74,23 +68,24 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var natoBody = new NatoBody(model.Name, model.Id)
-                    {Abbreviation = model.Abbreviation};
+                    {
+                        Abbreviation = model.Abbreviation
+                    };
                     m_documentOwnerRepository.Save(natoBody);
                     view = RedirectToAction("Index");
                 }
                 catch (Exception ex)
                 {
                     view = View(model);
-                    ModelState.AddModelError("",ex.Message);
+                    ModelState.AddModelError(string.Empty, ex.Message);
                 }
-                
             }
             else
             {
                 view = View(model);
             }
-            return view;
 
+            return view;
         }
 
         /// <summary>
@@ -118,8 +113,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
             }
-            return view;
 
+            return view;
         }
 
         /// <summary>
@@ -143,15 +138,14 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 catch (Exception)
                 {
-
                     returnResult = View(model);
                 }
-                
             }
             else
             {
                 returnResult = View(model);
             }
+
             return returnResult;
         }
 
@@ -192,7 +186,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 returnView = errorMessage.ErrorViewResult;
             }
-            
+
             return returnView;
         }
 
@@ -215,12 +209,10 @@ namespace Nato.Cms.App.Web.Controllers
             catch (Exception ex)
             {
                 ModelState.AddModelError(string.Empty, ex.Message);
-                returnView = View(model);               
+                returnView = View(model);
             }
+
             return returnView;
         }
-
-
-
     }
 }

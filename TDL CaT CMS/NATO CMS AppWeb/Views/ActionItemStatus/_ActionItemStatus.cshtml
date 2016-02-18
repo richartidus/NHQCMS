@@ -1,5 +1,4 @@
-@using Nato.Cms.Models.Domain.Enums
-@model Nato.Cms.App.Web.Models.ActionItemListViewModel
+﻿@model Nato.Cms.App.Web.Models.ActionItemListViewModel
 @if (Model == null)
 {
     <h2>Meeting Action Item Status List</h2>
@@ -9,7 +8,7 @@ else
 {
     <h2>@Model.DocumentTitle Meeting Action Item Status List</h2>
 
-    <br />
+    <br/>
 
     if (!Model.ActionItems.Any())
     {
@@ -19,23 +18,21 @@ else
     {
         <table class="table table-bordered">
             <thead>
-                <tr class="active">
-                    <th class="col-md-1">AI No</th>
-                    <th class="col-md-3">Action Item Description</th>
-                    <th class="col-md-1">Actionees</th>
-                    <th class="col-md-1">Exemptions</th>
-                    <th class="col-md-1">Deadline</th>
-                    <th class="col-md-3">Responses Received</th>
-                    <th class="col-md-1">Action</th>
-                    <th class="col-md-1">Status</th>
-                </tr>
+            <tr class="active">
+                <th class="col-md-1">AI No</th>
+                <th class="col-md-3">Action Item Description</th>
+                <th class="col-md-1">Actionees</th>
+                <th class="col-md-1">Exemptions</th>
+                <th class="col-md-1">Deadline</th>
+                <th class="col-md-3">Responses Received</th>
+                <th class="col-md-1">Action</th>
+                <th class="col-md-1">Status</th>
+            </tr>
             </thead>
         </table>
     }
 
-
-
-    foreach (var meeting in Model.MeetingsWithOpenActionItems.OrderBy(m=>m.Start))
+    foreach (var meeting in Model.MeetingsWithOpenActionItems.OrderBy(m => m.Start))
     {
         <h3>Meeting @meeting.Number Action Items</h3>
         <table class="table table-bordered">
@@ -46,7 +43,7 @@ else
                 {
                     <tr>
                         <td class="col-md-1" id="@actionItem.MeetingNumber@actionItem.ActionItemNumber">
-                            <a href="@Url.Action("RecordOfMeeting", "MeetingDocument", new {id = @Model.MeetingBeingViewed.Id})#@actionItem.MeetingNumber@actionItem.ActionItemNumber">
+                            <a href="@Url.Action("RecordOfMeeting", "MeetingDocument", new { id = @Model.MeetingBeingViewed.Id })#@actionItem.MeetingNumber@actionItem.ActionItemNumber">
                                 @actionItem.MeetingNumber/@actionItem.ActionItemNumber
                             </a>
                         </td>

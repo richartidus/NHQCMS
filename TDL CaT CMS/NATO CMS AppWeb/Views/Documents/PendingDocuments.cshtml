@@ -1,9 +1,7 @@
-@using Nato.Cms.App.Web.Models
-@using Nato.Cms.Models.Domain
-@model PendingDocumentsViewModel
+﻿@model Nato.Cms.App.Web.Models.PendingDocumentsViewModel
 
 @{
-    ViewBag.Title = string.Format("Documents Pending Release for Group {0} and Nation {1}", Model.Group,Model.Nation);
+    ViewBag.Title = string.Format("Documents Pending Release for Group {0} and Nation {1}", Model.Group, Model.Nation);
 }
 
 <h2>@ViewBag.Title</h2>
@@ -20,11 +18,12 @@
             @foreach (var item in Model.PendingDocuments)
             {
                 <tr>
-                    <td style="vertical-align:middle">@item.Name</td>
-                    <td><button class="btn btn-primary view">View Document</button><span id="@item.Id" class="hidden">@item.Name</span></td>
-                    @if (Model.UserRole == Role.HeadOfDelegation) 
-                    { 
-                        <td>@Html.ActionLink("Approve Document", "ApproveDocument", new { docId = item.Id }, new { @class="btn btn-success" })</td>
+                    <td style="vertical-align: middle">@item.Name</td>
+                    <td>
+                        <button class="btn btn-primary view">View Document</button><span id="@item.Id" class="hidden">@item.Name</span></td>
+                    @if (Model.UserRole == Role.HeadOfDelegation)
+                    {
+                        <td>@Html.ActionLink("Approve Document", "ApproveDocument", new { docId = item.Id }, new { @class = "btn btn-success" })</td>
                         <td>@Html.ActionLink("Reject Document", "RejectDraft", new { docId = item.Id }, new { @class = "btn btn-danger" })</td>
                     }
                 </tr>
@@ -34,8 +33,8 @@
 </div>
 
 <script type="text/javascript">
-    $(document).ready(function () {
-        $('.view').click(function (e) {
+    $(document).ready(function() {
+        $('.view').click(function(e) {
             var doc = $(this).siblings('span.hidden');
             var postData = {
                 docName: doc.text(),
@@ -47,18 +46,18 @@
                 type: 'POST',
                 datatype: 'json',
                 data: postData,
-                success: function (returnData) {
+                success: function(returnData) {
                     if (returnData != null && returnData.filePath.match(regex)) {
                         download(e, returnData.filePath);
                     }
                 },
-                failure: function () {
+                failure: function() {
                     alert("Could not open document");
                 }
             });
         });
 
-        var download = function (e, filepath) {
+        var download = function(e, filepath) {
             e.preventDefault();
             window.open(filepath);
         };

@@ -1,4 +1,4 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests

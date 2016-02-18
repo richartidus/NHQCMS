@@ -1,9 +1,8 @@
-using System;
+﻿using System;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -15,13 +14,16 @@ namespace Nato.Cms.App.Web.Helpers
     public class SharePointDocumentHelper
     {
         private Document m_document;
-        private UnitOfWork m_unitOfWork;
+
         private ClientContext m_sharePointContext;
+
+        private UnitOfWork m_unitOfWork;
+
         public SharePointDocumentHelper(Document document, UnitOfWork unitOfWork, ClientContext sharePointContext)
         {
             if (document == null)
             {
-                throw new ArgumentNullException("document", "Document cannot be null" );
+                throw new ArgumentNullException("document", "Document cannot be null");
             }
 
             if (unitOfWork == null)
@@ -46,34 +48,40 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="profileService">The profile service for a user</param>
         /// <param name="logger">The Logger, used to log messages </param>
         /// <returns></returns>
-        public bool DocumentIsCheckedOutToUser(IMembershipService membershipService, IProfileService profileService, ILogger logger, User user)
+        public bool DocumentIsCheckedOutToUser(
+            IMembershipService membershipService,
+            IProfileService profileService,
+            ILogger logger,
+            User user)
         {
             var returnValue = false;
             var documentLoader = new DocumentLoader(m_sharePointContext, m_unitOfWork, logger);
             var latestRevision = m_document.GetLatestCreatedRevision();
             try
             {
-                if(latestRevision != null)
+                if (latestRevision != null)
                 {
-                var revisionSharePointFile = documentLoader.GetRevisionSharePointFile(latestRevision);
-                var checkedOutUser = revisionSharePointFile.CheckedOutByUser;
-                m_sharePointContext.Load(checkedOutUser);
-                m_sharePointContext.ExecuteQuery();
-                var userCheckedOutTo = SystemUser.GetUserBySharePointUser(
-                    checkedOutUser, membershipService, profileService, m_unitOfWork, logger);
-                returnValue = (userCheckedOutTo != null && userCheckedOutTo.CmsUser.Id == user.Id);
-}
+                    var revisionSharePointFile = documentLoader.GetRevisionSharePointFile(latestRevision);
+                    var checkedOutUser = revisionSharePointFile.CheckedOutByUser;
+                    m_sharePointContext.Load(checkedOutUser);
+                    m_sharePointContext.ExecuteQuery();
+                    var userCheckedOutTo = SystemUser.GetUserBySharePointUser(
+                        checkedOutUser,
+                        membershipService,
+                        profileService,
+                        m_unitOfWork,
+                        logger);
+                    returnValue = userCheckedOutTo != null && userCheckedOutTo.CmsUser.Id == user.Id;
+                }
             }
-            catch(ServerException)
-            { }
+            catch (ServerException)
+            {
+            }
             catch (ServerObjectNullReferenceException)
             {
             }
-    
 
             return returnValue;
-
         }
-
     }
 }

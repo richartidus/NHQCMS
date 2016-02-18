@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.RequestAccountViewModel
+﻿@model Nato.Cms.App.Web.Models.RequestAccountViewModel
 
 @{
     ViewBag.Title = "Add Group";
@@ -9,7 +9,9 @@
 <div class="row-fluid">
     <div class="col-md-8 col-md-offset-2">
         <div class="panel panel-default">
-            <div class="panel-heading">Requesting access to group <strong>@Model.GroupName</strong></div>
+            <div class="panel-heading">
+                Requesting access to group <strong>@Model.GroupName</strong>
+            </div>
             @using (Html.BeginForm())
             {
                 <div class="panel-body">

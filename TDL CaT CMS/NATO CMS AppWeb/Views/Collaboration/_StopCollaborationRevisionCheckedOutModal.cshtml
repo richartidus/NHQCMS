@@ -1,14 +1,17 @@
-@model Nato.Cms.App.Web.Models.StopCollaborationViewModel
+﻿@model Nato.Cms.App.Web.Models.StopCollaborationViewModel
 <div id="stopCollaboration-modal" class="modal modal-vcenter">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">Stop Collaboration</h4>
             </div>
             <div class="modal-body">
                 <div class="alert alert-warning" role="alert">
-                    <p class="form-control-static"><strong> <span class="glyphicon glyphicon-warning-sign"></span>  This revision is currently checked out to a collaborator</strong></p>
+                    <p class="form-control-static">
+                        <strong> <span class="glyphicon glyphicon-warning-sign"></span>  This revision is currently checked out to a collaborator</strong>
+                    </p>
                 </div>
                 <p>
                     <strong>You can either:</strong>

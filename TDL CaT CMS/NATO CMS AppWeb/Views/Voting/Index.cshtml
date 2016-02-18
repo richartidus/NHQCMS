@@ -1,5 +1,4 @@
-@using Nato.Cms.Models.Domain
-@model Nato.Cms.App.Web.Models.VotingIndexViewModel
+﻿@model Nato.Cms.App.Web.Models.VotingIndexViewModel
 
 @{
     ViewBag.Title = string.Format("Voting Information for {0}", Model.GroupName);
@@ -11,13 +10,13 @@
     <ul class="list-unstyled">
         @if (Model.Role.Equals(Role.Manager))
         {
-            <li>@Html.ActionLink("Voting Periods by Meeting", "VotingPeriodsIndex", new {groupId = Model.GroupId}, null)</li>
-            <li>@Html.ActionLink("Documents In Voting Periods by Meeting", "VotingPeriodDocumentsIndex", new {groupId = Model.GroupId}, null)</li>
-            <li>@Html.ActionLink("Add Documents To Voting Period", "SuggestedVotingItems", new {groupId = Model.GroupId}, null)</li>   
+            <li>@Html.ActionLink("Voting Periods by Meeting", "VotingPeriodsIndex", new { groupId = Model.GroupId }, null)</li>
+            <li>@Html.ActionLink("Documents In Voting Periods by Meeting", "VotingPeriodDocumentsIndex", new { groupId = Model.GroupId }, null)</li>
+            <li>@Html.ActionLink("Add Documents To Voting Period", "SuggestedVotingItems", new { groupId = Model.GroupId }, null)</li>
         }
         @if (Model.Role.Equals(Role.HeadOfDelegation))
         {
-            <li>@Html.ActionLink("Active Voting Period Details", "ActiveVotingPeriodIndex", new {groupId = Model.GroupId}, null)</li>
+            <li>@Html.ActionLink("Active Voting Period Details", "ActiveVotingPeriodIndex", new { groupId = Model.GroupId }, null)</li>
         }
     </ul>
 </div>

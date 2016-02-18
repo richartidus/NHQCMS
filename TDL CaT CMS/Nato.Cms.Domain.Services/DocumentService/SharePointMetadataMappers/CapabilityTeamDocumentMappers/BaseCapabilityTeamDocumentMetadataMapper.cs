@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
@@ -9,20 +9,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Cap
     /// Base SharePoint mapper for content types that inherit the Document Revision content type.
     /// </summary>
     /// <typeparam name="TDocumentContentType">The type of content type inheriting from DocumentRevision.</typeparam>
-    abstract class BaseCapabilityTeamDocumentMetadataMapper<TDocumentContentType> : IMetadataSync
+    internal abstract class BaseCapabilityTeamDocumentMetadataMapper<TDocumentContentType> : IMetadataSync
         where TDocumentContentType : DocumentRevisionContentType
     {
-        protected readonly Revision Revision;
-
         /// <summary>
         /// The string used by string.Format when formatting the releasability name.
         /// </summary>
         private const string RELEASABILITY_FORMAT_STRING = "Releasable to {0}";
 
-        /// <summary>
-        /// The instance of the content type to update the metadata of.
-        /// </summary>
-        protected TDocumentContentType ContentTypeInstance { get; private set; }
+        protected readonly Revision Revision;
 
         /// <summary>
         /// Creates a mapper for a DocumentRevision document type.
@@ -34,6 +29,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Cap
             Revision = revision;
             ContentTypeInstance = contentTypeInstance;
         }
+
+        /// <summary>
+        /// The instance of the content type to update the metadata of.
+        /// </summary>
+        protected TDocumentContentType ContentTypeInstance { get; private set; }
 
         /// <summary>
         /// Updates the metadata of the content type instance this mapper is for.
@@ -63,7 +63,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Cap
 
             if (!ReleasabilityIsNone(revision))
             {
-                ContentTypeInstance.Releasability = string.Format(RELEASABILITY_FORMAT_STRING, revision.Releasability.DisplayName);
+                ContentTypeInstance.Releasability = string.Format(
+                    RELEASABILITY_FORMAT_STRING,
+                    revision.Releasability.DisplayName);
             }
         }
 
@@ -79,7 +81,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Cap
         /// <returns>True if the releasability is None, false otherwise.</returns>
         private static bool ReleasabilityIsNone(Revision revision)
         {
-            return string.Equals(revision.Releasability.DisplayName, Releasability.NONE_RELEASABILITY_NAME,
+            return string.Equals(
+                revision.Releasability.DisplayName,
+                Releasability.NONE_RELEASABILITY_NAME,
                 StringComparison.OrdinalIgnoreCase);
         }
     }

@@ -1,9 +1,9 @@
-namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
+﻿namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
 {
     /// <summary>
     /// Interface that MetadataSync classes must implement.
     /// </summary>
-    interface IMetadataSync
+    internal interface IMetadataSync
     {
         /// <summary>
         /// Updates metadata between the classes objects.

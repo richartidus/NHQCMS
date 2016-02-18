@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Models.Domain.Tests
@@ -28,7 +28,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void InvalidName_Test()
         {
-            var invalidNames = new string[] { "", string.Empty };
+            var invalidNames = new[] { string.Empty, string.Empty };
 
             foreach (var name in invalidNames)
             {
@@ -37,7 +37,9 @@ namespace Nato.Cms.Models.Domain.Tests
                     var releasability = new Releasability(name);
                     Assert.Fail("Exception not thrown!");
                 }
-                catch (ArgumentException) { }
+                catch (ArgumentException)
+                {
+                }
             }
         }
 
@@ -62,13 +64,13 @@ namespace Nato.Cms.Models.Domain.Tests
         public void TrimWhiteSpaceOnName_Test()
         {
             var expectedValue = "Releasable to EAPC";
-            var untrimmedValues = new string[]
-                {
-                    " Releasable to EAPC",
-                    "Releasable to EAPC ",
-                    " Releasable to EAPC ",
-                    "   Releasable to EAPC  "
-                };
+            var untrimmedValues = new[]
+            {
+                " Releasable to EAPC",
+                "Releasable to EAPC ",
+                " Releasable to EAPC ",
+                "   Releasable to EAPC  "
+            };
 
             foreach (var untrimmedValue in untrimmedValues)
             {

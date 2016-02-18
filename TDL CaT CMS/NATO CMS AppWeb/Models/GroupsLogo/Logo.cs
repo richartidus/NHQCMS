@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 
@@ -10,9 +10,9 @@ namespace Nato.Cms.App.Web.Models.GroupsLogo
     public class Logo
     {
         /// <summary>
-        /// View model from the server
+        /// File type of the logo
         /// </summary>
-        private LogoViewModel m_viewModel;
+        private string m_fileType;
 
         /// <summary>
         /// Local store for the image path of where to save
@@ -20,19 +20,19 @@ namespace Nato.Cms.App.Web.Models.GroupsLogo
         private string m_imagePath;
 
         /// <summary>
-        /// Local store for the server path
-        /// </summary>
-        private string m_serverPath;
-
-        /// <summary>
         /// Contains a random file name
         /// </summary>
         private string m_newFileName;
 
         /// <summary>
-        /// File type of the logo
+        /// Local store for the server path
         /// </summary>
-        private string m_fileType;
+        private string m_serverPath;
+
+        /// <summary>
+        /// View model from the server
+        /// </summary>
+        private LogoViewModel m_viewModel;
 
         /// <summary>
         /// Saves a valid image to a location on disk
@@ -44,9 +44,9 @@ namespace Nato.Cms.App.Web.Models.GroupsLogo
 
             m_fileType =
                 m_viewModel.m_listOfAcceptableFileTypes
-                .Where(t => t.Key.Equals(m_viewModel.Image.ContentType))
-                .Select(d => d.Value)
-                .FirstOrDefault();
+                    .Where(t => t.Key.Equals(m_viewModel.Image.ContentType))
+                    .Select(d => d.Value)
+                    .FirstOrDefault();
 
             m_viewModel.Image.SaveAs(m_imagePath + m_fileType);
             return this;

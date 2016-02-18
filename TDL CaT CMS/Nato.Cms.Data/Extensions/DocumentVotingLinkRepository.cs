@@ -1,27 +1,22 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Repositories.Extensions
 {
     /// <summary>
-    /// Extensions to generic repository to make it a <see cref="DocumentVotingLink"/> 
+    /// Extensions to generic repository to make it a <see cref="DocumentVotingLink"/>
     /// </summary>
     public static class DocumentVotingLinkRepository
     {
-
-        public static void Save(this GenericRepository<DocumentVotingLink> repository,
+        public static void Save(
+            this GenericRepository<DocumentVotingLink> repository,
             IEnumerable<DocumentVotingLink> documentLinks)
         {
             foreach (var documentVotingLink in documentLinks)
             {
-                    repository.Save(documentVotingLink);
+                repository.Save(documentVotingLink);
             }
         }
-
     }
 }

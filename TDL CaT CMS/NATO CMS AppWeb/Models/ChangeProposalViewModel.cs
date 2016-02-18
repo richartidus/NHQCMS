@@ -1,14 +1,14 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models
 {
-
     public class ChangeProposalViewModel : DocumentViewModel
     {
         private IEnumerable<CommentSheetViewModel> m_comments = new List<CommentSheetViewModel>();
+
         private IEnumerable<MovementViewModel> m_movements = new List<MovementViewModel>();
 
         [DisplayName("CI")]

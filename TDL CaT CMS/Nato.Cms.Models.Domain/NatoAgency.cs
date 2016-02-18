@@ -1,17 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
 
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Represents a NATO agency within the domain
     /// </summary>
-    public class NatoAgency:NatoWorkingStructureEntity
+    public class NatoAgency : NatoWorkingStructureEntity
     {
-      
         /// <summary>
         /// Regular expression to validate name
         /// </summary>
@@ -23,38 +18,18 @@ namespace Nato.Cms.Models.Domain
         private NatoBody m_seniorNatoBody;
 
         /// <summary>
-        /// The NATO body the agency is subordinate to
-        /// </summary>
-        public virtual NatoBody SeniorNatoBody {
-            get
-            {
-                return m_seniorNatoBody;
-            }
-            set
-            {
-                if (value == null)
-                {
-                    throw new ArgumentNullException("SeniorNatoBody");
-                }
-                m_seniorNatoBody = value;
-                SeniorNatoBodyId = SeniorNatoBody.Id;
-            }
-
-        }
-
-        /// <summary>
         /// Constructor for EF
         /// </summary>
         protected NatoAgency()
-            : this(string.Empty,null)
+            : this(string.Empty, null)
         {
         }
 
         /// <summary>
         /// Constructor
         /// </summary>
-        public NatoAgency(string name,NatoBody seniorNatoBody, int id = default(int))
-            : base(name,VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,id)
+        public NatoAgency(string name, NatoBody seniorNatoBody, int id = default(int))
+            : base(name, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION, id)
         {
             if (seniorNatoBody != null)
             {
@@ -63,14 +38,30 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Used by EF for SeniorBodyProperty 
+        /// The NATO body the agency is subordinate to
+        /// </summary>
+        public virtual NatoBody SeniorNatoBody
+        {
+            get
+            {
+                return m_seniorNatoBody;
+            }
+
+            set
+            {
+                if (value == null)
+                {
+                    throw new ArgumentNullException("SeniorNatoBody");
+                }
+
+                m_seniorNatoBody = value;
+                SeniorNatoBodyId = SeniorNatoBody.Id;
+            }
+        }
+
+        /// <summary>
+        /// Used by EF for SeniorBodyProperty
         /// </summary>
         public int SeniorNatoBodyId { get; private set; }
-    
-
-
     }
-
-    
-   
 }

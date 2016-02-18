@@ -1,6 +1,5 @@
-@using Nato.Cms.App.Web.Models
-@using Nato.Cms.Models.Domain
-@model IEnumerable<DocumentsViewModel>
+﻿@using Nato.Cms.App.Web.Models
+@model IEnumerable<Nato.Cms.App.Web.Models.DocumentsViewModel>
 <table class="table">
     <tr>
         <th>@Html.DisplayNameFor(model => model.Name)</th>
@@ -21,7 +20,7 @@
         else
         {
             <tr>
-                <td>@Html.ActionLink(doc.Name, "Document","Documents", new { docId = doc.DocId },null)</td>
+                <td>@Html.ActionLink(doc.Name, "Document", "Documents", new { docId = doc.DocId }, null)</td>
                 <td>@Html.DisplayFor(m => doc.Revision)</td>
                 <td>@Html.DisplayFor(m => doc.Status)</td>
             </tr>

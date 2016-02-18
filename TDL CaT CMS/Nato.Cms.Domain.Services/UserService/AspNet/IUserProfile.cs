@@ -1,4 +1,4 @@
-namespace Nato.Cms.Domain.Services.UserService.AspNet
+﻿namespace Nato.Cms.Domain.Services.UserService.AspNet
 {
     /// <summary>
     /// Interface that object representing ASP.NET Profiles must implement.

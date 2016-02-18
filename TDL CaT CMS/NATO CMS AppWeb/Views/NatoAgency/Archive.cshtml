@@ -1,11 +1,11 @@
-@model Nato.Cms.App.Web.Models.NatoAgencyViewModel
+﻿@model Nato.Cms.App.Web.Models.NatoAgencyViewModel
 @{
     ViewBag.Title = "Archive NATO Agency";
 }
 
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
- 
+
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
@@ -29,7 +29,7 @@
             </table>
 
             <div class="pull-right">
-                @Html.ActionLink("Cancel", "Index", null, new {@class = "btn btn-default"})
+                @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-default" })
                 <button type="submit" class="btn btn-danger">Archive</button>
             </div>
         }

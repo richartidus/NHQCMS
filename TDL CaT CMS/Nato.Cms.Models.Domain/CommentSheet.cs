@@ -1,4 +1,4 @@
-using Nato.Cms.Models.Domain.Enums;
+﻿using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -7,11 +7,24 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class CommentSheet : CapabilityTeamDocument
     {
-
         /// <summary>
         /// Constructor for EF
         /// </summary>
-        protected CommentSheet() { }
+        protected CommentSheet()
+        {
+        }
+
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        public CommentSheet(
+            string documentNumberBase,
+            DocumentOwner originator,
+            CapabilityTeamDocumentType type,
+            int id = default(int))
+            : base(documentNumberBase, originator, type, id)
+        {
+        }
 
         /// <summary>
         /// The Change Proposal the Comment Sheet is for (if single-link comment sheet).
@@ -22,24 +35,6 @@ namespace Nato.Cms.Models.Domain
         /// The Change Proposal Group Base the Comment Sheet is for (if multi-document comment sheet).
         /// </summary>
         public virtual ChangeProposalGroupBase ChangeProposalGroupBase { get; set; }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        public CommentSheet(string documentNumberBase, DocumentOwner originator, CapabilityTeamDocumentType type, int id = default(int))
-            : base(documentNumberBase, originator, type, id)
-        {
-
-        }
-
-        /// <summary>
-        /// Conducts additional checks on whether a new revision of the comment sheet can be made
-        /// </summary>
-        /// <param name="meetingToBeRaisedAt"></param>
-        protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
-        {
-            //TODO: Additional checks required
-        }
 
         /// <summary>
         /// The permission required to view the metadata of a comment sheet.
@@ -95,6 +90,15 @@ namespace Nato.Cms.Models.Domain
         public override Permission PublishRejectPermission
         {
             get { return Permission.ChangeProposalCommentSheetPublishReject; }
+        }
+
+        /// <summary>
+        /// Conducts additional checks on whether a new revision of the comment sheet can be made
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt"></param>
+        protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
+        {
+            // TODO: Additional checks required
         }
 
         /// <summary>

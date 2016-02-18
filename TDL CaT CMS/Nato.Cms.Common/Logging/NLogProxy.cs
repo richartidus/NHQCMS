@@ -1,6 +1,6 @@
+﻿using System;
 using NLog;
 using NLog.Common;
-using System;
 
 namespace Nato.Cms.Common.Logging
 {
@@ -41,7 +41,9 @@ namespace Nato.Cms.Common.Logging
                 InternalLogger.LogFile = internalLogFolder + @"\" + INTERNAL_LOG_FILE_NAME;
                 m_logger = LogManager.GetLogger(scope);
             }
-            catch (Exception) { }
+            catch (Exception)
+            {
+            }
         }
 
         /// <summary>
@@ -55,7 +57,9 @@ namespace Nato.Cms.Common.Logging
                 var logEventInfo = LogEntryToNLogEventInfo(logEntry, m_logger);
                 m_logger.Log(logEventInfo);
             }
-            catch (Exception) { }
+            catch (Exception)
+            {
+            }
         }
 
         /// <summary>
@@ -73,7 +77,7 @@ namespace Nato.Cms.Common.Logging
                 LoggerName = logger.Name,
                 Message = entry.Message,
             };
-            
+
             logEventInfo.Properties["ErrorReference"] = entry.ErrorReference;
 
             return logEventInfo;
@@ -105,22 +109,22 @@ namespace Nato.Cms.Common.Logging
 
             switch (type)
             {
-                case ("Fatal"):
+                case "Fatal":
                     logLevel = LogLevel.Fatal;
                     break;
-                case ("Error"):
+                case "Error":
                     logLevel = LogLevel.Error;
                     break;
-                case ("Warn"):
+                case "Warn":
                     logLevel = LogLevel.Warn;
                     break;
-                case ("Info"):
+                case "Info":
                     logLevel = LogLevel.Info;
                     break;
-                case ("Debug"):
+                case "Debug":
                     logLevel = LogLevel.Debug;
                     break;
-                case ("Trace"):
+                case "Trace":
                     logLevel = LogLevel.Trace;
                     break;
             }

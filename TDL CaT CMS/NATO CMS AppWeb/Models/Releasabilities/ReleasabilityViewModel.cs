@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models.Releasabilities
 {
@@ -7,6 +7,11 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
     /// </summary>
     public class ReleasabilityViewModel
     {
+        public ReleasabilityViewModel()
+        {
+            Members = new ReleasabilityMembersViewModel();
+        }
+
         /// <summary>
         /// The ID of the Releasability.
         /// </summary>
@@ -22,10 +27,5 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         /// The members that belong to the Releasability.
         /// </summary>
         public ReleasabilityMembersViewModel Members { get; set; }
-
-        public ReleasabilityViewModel()
-        {
-            Members = new ReleasabilityMembersViewModel();
-        }
     }
 }

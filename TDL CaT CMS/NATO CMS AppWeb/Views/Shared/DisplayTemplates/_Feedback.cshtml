@@ -1,4 +1,4 @@
-@using Nato.Cms.App.Web.Models
+﻿@using Nato.Cms.App.Web.Models
 @{
     var message = TempData["Message"] as ProcessViewModelMessage;
 }
@@ -7,17 +7,16 @@
     switch (message.MessageType)
     {
         case MessageType.Error:
-            <div class="alert alert-danger" style="margin-left: 15px; margin-right:15px;" role="alert">
+            <div class="alert alert-danger" style="margin-left: 15px; margin-right: 15px;" role="alert">
                 <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
                 @message.Content
             </div>
             break;
         case MessageType.Success:
-        <div class="alert alert-success" style="margin-left: 15px; margin-right:15px;" role="alert">
-            <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-            @message.Content
-        </div>
+            <div class="alert alert-success" style="margin-left: 15px; margin-right: 15px;" role="alert">
+                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                @message.Content
+            </div>
             break;
     }
-
 }

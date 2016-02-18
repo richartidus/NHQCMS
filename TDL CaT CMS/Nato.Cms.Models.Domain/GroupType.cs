@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.Models.Domain
@@ -14,6 +14,7 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         [Display(Name = "None")]
         None = 0,
+
         /// <summary>
         /// For board level group
         /// </summary>
@@ -37,6 +38,5 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         [Display(Name = "NHQC3S")]
         NHQC3S = 4,
-
     }
 }

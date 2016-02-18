@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Exceptions
 {
@@ -11,6 +11,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Exceptions
         /// Thrown when a revision does not exist.
         /// </summary>
         /// <param name="message">Error message for the exception.</param>
-        public RevisionNotFoundException(string message) : base(message) { }
+        public RevisionNotFoundException(string message)
+            : base(message)
+        {
+        }
     }
 }

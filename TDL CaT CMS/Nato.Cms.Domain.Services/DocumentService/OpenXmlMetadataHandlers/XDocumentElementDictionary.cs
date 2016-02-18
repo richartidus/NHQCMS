@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Xml.Linq;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
@@ -31,7 +31,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// <returns>Value of the requested element.</returns>
         public string this[string elementName]
         {
-            get { return m_serverPropertiesXDocument.GetElementValue(elementName).GetWhitespaceAsNull(); }
+            get
+            {
+                return m_serverPropertiesXDocument.GetElementValue(elementName).GetWhitespaceAsNull();
+            }
+
             set
             {
                 m_serverPropertiesXDocument.SetElementValue(elementName, value);
@@ -53,7 +57,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
                 {
                     element.SetElementAttribute("nil", null);
                 }
-                catch (InvalidOperationException) { } //Not all will have nil attribute. This is expected.
+                catch (InvalidOperationException)
+                {
+                    // Not all will have nil attribute. This is expected.
+                }
             }
         }
 

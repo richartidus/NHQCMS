@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Models.Domain;
 
@@ -14,7 +14,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         [Required]
         [Display(Name = "Document Number")]
-        [RegularExpression(CommonRegex.UPPERCASE_ALPHA_NUMERIC_HYPHEN_REGULAR_EXPRESSION, ErrorMessage = "Document number can only contain upper case letters, numbers and hyphens.")]
+        [RegularExpression(
+            CommonRegex.UPPERCASE_ALPHA_NUMERIC_HYPHEN_REGULAR_EXPRESSION,
+            ErrorMessage = "Document number can only contain upper case letters, numbers and hyphens.")]
         public string DocumentNumber { get; set; }
 
         /// <summary>
@@ -22,6 +24,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         [Required]
         public NewExternalImsDocumentType NewDocumentType { get; set; }
-
     }
 }

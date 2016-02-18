@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.NewDocument.NewImsDocumentViewModel
+﻿@model Nato.Cms.App.Web.Models.NewDocument.NewImsDocumentViewModel
 
 @Html.HiddenFor(model => model.SourceSubstructureId)
 
@@ -41,8 +41,8 @@
             new SelectList(
                 new[]
                 {
-                    new {Value="false",Text="Not Required"},
-                    new {Value="true",Text="Required"}
+                    new { Value = "false", Text = "Not Required" },
+                    new { Value = "true", Text = "Required" }
                 }, "Value", "Text"
                 ), new { @class = "form-control" })
         @Html.ValidationMessageFor(model => model.ActionSheetRequired)
@@ -53,13 +53,13 @@
     @Html.LabelFor(model => model.FrenchTranslationRequired, new { @class = "col-sm-5 control-label" })
     <div class="col-sm-7">
         @Html.DropDownListFor(model => model.FrenchTranslationRequired,
-                new SelectList(
-                    new[]
-                    {
-                        new {Value = "false", Text = "Not Required"},
-                        new {Value = "true", Text = "Required"}
-                    }, "Value", "Text"
-                    ), new { @class = "form-control" })
+            new SelectList(
+                new[]
+                {
+                    new { Value = "false", Text = "Not Required" },
+                    new { Value = "true", Text = "Required" }
+                }, "Value", "Text"
+                ), new { @class = "form-control" })
         @Html.ValidationMessageFor(model => model.FrenchTranslationRequired)
     </div>
 </div>
@@ -104,9 +104,9 @@
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.Remarks, new {@class = "col-sm-5 control-label"})
+    @Html.LabelFor(model => model.Remarks, new { @class = "col-sm-5 control-label" })
     <div class="col-sm-7">
-        @Html.TextAreaFor(model => model.Remarks, new {@class = "form-control"})
+        @Html.TextAreaFor(model => model.Remarks, new { @class = "form-control" })
         @Html.ValidationMessageFor(model => model.Remarks)
     </div>
 </div>
@@ -121,8 +121,7 @@
         if ($("#@Html.IdFor(model => model.ActionType)").find('option:selected').val() === '0') {
             inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
             inputHelpers.hideInput($("#@Html.IdFor(model => model.Time)"));
-        }
-        else {
+        } else {
             inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
             inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.Time)"));
         }
@@ -132,24 +131,24 @@
         ///<summary>Sets up the event handlers for the action type select list</summary>
 
         $("#@Html.IdFor(model => model.ActionType)")
-        .change(function () {
-            DetermineDisplayActionControls();
-        }
-        );
+            .change(function() {
+                    DetermineDisplayActionControls();
+                }
+            );
     }
 
     function SetUpDateTimePicker() {
         ///<summary>Sets up the date picker for the End of comment or silence check box</summary>
 
-        $("#@Html.IdFor(model=>model.EndOfCommentOrSilence)").datepicker({
-            dateFormat: 'dd/mm/yy',
-            minDate:0
-        })
-        .on('change', function () {
-            $("#@Html.IdFor(model=>model.EndOfCommentOrSilence)").valid();
-        });
+        $("#@Html.IdFor(model => model.EndOfCommentOrSilence)").datepicker({
+                dateFormat: 'dd/mm/yy',
+                minDate: 0
+            })
+            .on('change', function() {
+                $("#@Html.IdFor(model => model.EndOfCommentOrSilence)").valid();
+            });
 
-        $.validator.addMethod('date', function (value, element, params) {
+        $.validator.addMethod('date', function(value, element, params) {
             if (this.optional(element)) {
                 return true;
             }
@@ -157,8 +156,7 @@
             var ok = true;
             try {
                 $.datepicker.parseDate('dd/mm/yy', value);
-            }
-            catch (err) {
+            } catch (err) {
                 ok = false;
             }
             return ok;
@@ -191,4 +189,4 @@
 
         $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
     });
-    </script>
+</script>

@@ -1,19 +1,18 @@
-@using Nato.Cms.Models.Domain
-@model Nato.Cms.App.Web.Models.HomeGroupLinkViewModel
-    <div class="col-xs-12 col-md-2">
+﻿@model Nato.Cms.App.Web.Models.HomeGroupLinkViewModel
+<div class="col-xs-12 col-md-2">
     @Html.HiddenFor(m => m.Id)
-    @Html.TextBoxFor(m => m.DisplayText, new {model = @Model, @class = "form-control col-md-12" })
-    </div>
-    <div class="col-xs-6 col-md-10">
-        @Html.TextBoxFor(m => m.RedirectLink, new { @class = "form-control col-md-12" })
-        <button type="button" name="delete" class="btn btn-default darkred" value='@Model.Id' aria-label="Left Align">
-            Delete
-        </button>
-    </div>
+    @Html.TextBoxFor(m => m.DisplayText, new { model = @Model, @class = "form-control col-md-12" })
+</div>
+<div class="col-xs-6 col-md-10">
+    @Html.TextBoxFor(m => m.RedirectLink, new { @class = "form-control col-md-12" })
+    <button type="button" name="delete" class="btn btn-default darkred" value='@Model.Id' aria-label="Left Align">
+        Delete
+    </button>
+</div>
 
 
 <script>
-    $("[name='delete']").click(function () {
+    $("[name='delete']").click(function() {
 
         var linkId = this.value;
         $.ajax({
@@ -21,22 +20,22 @@
             type: 'GET',
             datatype: 'json',
             data: { linkID: linkId, groupID: getGroupId() },
-            success: function (returnData) {
+            success: function(returnData) {
                 $('#links').html(returnData);
             }
         });
     });
 
-    function getGroupId()
-    {
-      
-          @if(Model.GroupID != null){
+    function getGroupId() {
+
+        @if (Model.GroupID != null)
+        {
             @:var groupId = @Model.GroupID;
-          }
-          else
-          {
-              @:var groupId = null;
-          }
+        }
+        else
+        {
+            @:var groupId = null;
+        }
 
         return groupId;
     }

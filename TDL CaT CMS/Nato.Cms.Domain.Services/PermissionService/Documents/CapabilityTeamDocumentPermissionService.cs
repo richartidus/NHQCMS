@@ -1,4 +1,4 @@
-using Nato.Cms.Domain.Services.UserService;
+﻿using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
@@ -12,7 +12,9 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// Creates a new service to check the permissions between a user and capability team document.
         /// </summary>
         public CapabilityTeamDocumentPermissionService(IPermissionChecker permissionChecker, SystemUser user)
-            : base(permissionChecker, user) { }
+            : base(permissionChecker, user)
+        {
+        }
 
         /// <summary>
         /// Gets the users account for the document.
@@ -27,7 +29,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         protected override bool CanViewDraftOfDocument(Document documentWithDraft)
         {
             return documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
-                    && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission);
+                   && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission);
         }
 
         /// <summary>
@@ -38,9 +40,10 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         protected override bool CanEditDraftOfDocument(Document documentWithDraft)
         {
             bool canEdit = documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
-                      &&
-                      HasDocumentPermissionFromProperty(documentWithDraft,
-                          document => document.CheckOutInDraftPermission);
+                           &&
+                           HasDocumentPermissionFromProperty(
+                               documentWithDraft,
+                               document => document.CheckOutInDraftPermission);
             return canEdit;
         }
     }

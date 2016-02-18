@@ -1,7 +1,5 @@
-using System;
-using System.Linq;
+﻿using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Data;
 
 namespace Nato.Cms.Data.Tests
 {
@@ -73,7 +71,6 @@ namespace Nato.Cms.Data.Tests
             var testStringFour = "R";
             var testStringFive = "WigsRNasty";
 
-
             Assert.IsTrue(stringMustBeginWithSOrRAndBeLengthTenTen.IsSatisfiedBy(testStringOne));
             Assert.IsTrue(stringMustBeginWithSOrRAndBeLengthTenTen.IsSatisfiedBy(testStringTwo));
             Assert.IsFalse(stringMustBeginWithSOrRAndBeLengthTenTen.IsSatisfiedBy(testStringThree));
@@ -91,7 +88,7 @@ namespace Nato.Cms.Data.Tests
                 .And(s => s.Count() == 10);
 
             var stringMustBeginWithRAndBeFiveLong = new Specification<string>(s => s[0] == 'R')
-            .And(s => s.Count() == 5);
+                .And(s => s.Count() == 5);
 
             var beginWithSTenLongOrBeginWithRFiveLong =
                 stringMustBeginWithSAndBeTenLong.Or(stringMustBeginWithRAndBeFiveLong);
@@ -105,9 +102,6 @@ namespace Nato.Cms.Data.Tests
             Assert.IsFalse(beginWithSTenLongOrBeginWithRFiveLong.IsSatisfiedBy(stringTwo));
             Assert.IsTrue(beginWithSTenLongOrBeginWithRFiveLong.IsSatisfiedBy(stringThree));
             Assert.IsFalse(beginWithSTenLongOrBeginWithRFiveLong.IsSatisfiedBy(stringFour));
-
-
-
         }
 
         /// <summary>
@@ -139,9 +133,6 @@ namespace Nato.Cms.Data.Tests
             Assert.IsFalse(mustBeginWithSOrRAndBeFiveOrTenLong.IsSatisfiedBy(stringFive));
             Assert.IsFalse(mustBeginWithSOrRAndBeFiveOrTenLong.IsSatisfiedBy(stringSix));
             Assert.IsFalse(mustBeginWithSOrRAndBeFiveOrTenLong.IsSatisfiedBy(stringSeven));
-           
         }
-
-
     }
 }

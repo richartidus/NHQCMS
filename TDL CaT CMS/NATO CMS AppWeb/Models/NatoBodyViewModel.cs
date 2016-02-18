@@ -1,8 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
+﻿using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
@@ -21,7 +17,9 @@ namespace Nato.Cms.App.Web.Models
         /// Name of the Nato Body
         /// </summary>
         [Required]
-        [RegularExpression(NatoBody.VALID_NAME_CHARACTERS_REGULAR_EXPRESSION, ErrorMessage = "NATO body name can only contain characters from the Latin alphabet and spaces")]
+        [RegularExpression(
+            NatoBody.VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,
+            ErrorMessage = "NATO body name can only contain characters from the Latin alphabet and spaces")]
         public string Name { get; set; }
 
         /// <summary>
@@ -29,9 +27,9 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [StringLength(NatoBody.ABBREVIATION_LENGTH)]
-        [RegularExpression(NatoBody.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,ErrorMessage = "Abbreviation can only contain upper characters from the Latin alphabet")]
+        [RegularExpression(
+            NatoBody.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,
+            ErrorMessage = "Abbreviation can only contain upper characters from the Latin alphabet")]
         public string Abbreviation { get; set; }
-
     }
-
 }

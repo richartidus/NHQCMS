@@ -1,11 +1,11 @@
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
+﻿using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters
 {
     /// <summary>
     /// Contains the information required by the agenda document body to write the body of the agenda to a word document body
     /// </summary>
-    class AgendaDocumentBodyWriterSetUpParameters
+    internal class AgendaDocumentBodyWriterSetUpParameters
     {
         public ISectionHeaderWriter SectionHeaderWriter { get; set; }
 

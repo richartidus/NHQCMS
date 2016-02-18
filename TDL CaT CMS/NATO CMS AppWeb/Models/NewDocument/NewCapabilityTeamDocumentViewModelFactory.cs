@@ -1,4 +1,4 @@
-using Nato.Cms.Domain.Repositories;
+﻿using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 
@@ -8,13 +8,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// Factory that builds a new capability team document view model
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    public class NewCapabilityTeamDocumentViewModelFactory<T> : NewDocumentViewModelFactoryBase<T> where T : NewCapabilityTeamDocumentViewModel, new()
+    public class NewCapabilityTeamDocumentViewModelFactory<T> : NewDocumentViewModelFactoryBase<T>
+        where T : NewCapabilityTeamDocumentViewModel, new()
     {
-        /// <summary>
-        /// Capability team the document originates from
-        /// </summary>
-        public Group CapabilityTeam { get; set; }
-
         /// <summary>
         /// Factory that builds a new capability team document view model
         /// </summary>
@@ -22,7 +18,13 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="currentUser">User the view is for</param>
         public NewCapabilityTeamDocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
             : base(unitOfWork, currentUser)
-        { }
+        {
+        }
+
+        /// <summary>
+        /// Capability team the document originates from
+        /// </summary>
+        public Group CapabilityTeam { get; set; }
 
         public override T Build()
         {
@@ -34,6 +36,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
 
             return viewModel;
         }
-
     }
 }

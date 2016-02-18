@@ -1,36 +1,36 @@
-@using Nato.Cms.Models.Domain
-@model IEnumerable<CommentSheet>
+﻿@using Nato.Cms.Models.Domain
+@model IEnumerable<Nato.Cms.Models.Domain.CommentSheet>
 
 <table class="table">
     <thead>
-        <tr>
-            <th>Document</th>
-            <th>Releasability</th>
-            <th>Meeting</th>
-        </tr>
+    <tr>
+        <th>Document</th>
+        <th>Releasability</th>
+        <th>Meeting</th>
+    </tr>
     </thead>
 
     <tbody>
 
-        @foreach (var commentSheet in Model)
+    @foreach (var commentSheet in Model)
+    {
+        foreach (var revision in commentSheet.Revisions)
         {
-            foreach (var revision in commentSheet.Revisions)
+            if (revision.Status == RevisionStatus.Draft)
             {
-                if (revision.Status == RevisionStatus.Draft)
-                {
-                    <tr>
-                        <td>
-                            @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
-                        </td>
-                        <td>
-                            @revision.Releasability.DisplayName
-                        </td>
-                        <td>
-                            @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
-                        </td>
-                    </tr>
-                }
+                <tr>
+                    <td>
+                        @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
+                    </td>
+                    <td>
+                        @revision.Releasability.DisplayName
+                    </td>
+                    <td>
+                        @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
+                    </td>
+                </tr>
             }
         }
+    }
     </tbody>
 </table>

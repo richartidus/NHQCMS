@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -30,7 +30,11 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockMembershipService = new Mock<IMembershipService>();
             var mockProfileService = new Mock<IProfileService>();
-            var controller = new NavigationController(MockObject.Get<ILogger>(), UnitOfWorkMocker.MockUnitOfWork().Object, mockMembershipService.Object, mockProfileService.Object);
+            var controller = new NavigationController(
+                MockObject.Get<ILogger>(),
+                UnitOfWorkMocker.MockUnitOfWork().Object,
+                mockMembershipService.Object,
+                mockProfileService.Object);
 
             var result = controller.SideBar() as PartialViewResult;
 
@@ -45,10 +49,14 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockMembership = UnitOfWorkMocker.MockMembershipService().Object;
             var mockProfile = new Mock<IProfileService>().Object;
-            
+
             var mockFacade = SetUpRepositoryFacadeForNtdlipActiveTest();
-            var controller = new NavigationController(MockObject.Get<ILogger>(), mockFacade, mockMembership, mockProfile);
-            controller.TempData.Add("SideBar_GroupId",3);
+            var controller = new NavigationController(
+                MockObject.Get<ILogger>(),
+                mockFacade,
+                mockMembership,
+                mockProfile);
+            controller.TempData.Add("SideBar_GroupId", 3);
             var result = controller.SideBar();
 
             var model = result.Model as SideBarViewModel;
@@ -72,7 +80,6 @@ namespace Nato.Cms.App.Web.Tests
 
             groupRepo.Setup(r => r.Get(sampleGroup.Id)).Returns(sampleGroup);
 
-            
             Account account = new Account
             {
                 Group = sampleGroup,
@@ -82,14 +89,15 @@ namespace Nato.Cms.App.Web.Tests
                 Activated = true,
                 Status = Account.AccountStatus.Activated
             };
-            var accRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(new List<Account>{account});
+            var accRepo =
+                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(
+                    new List<Account> { account });
 
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            
+
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object)
                 .RegisterMockRepository(accRepo.Object)
                 .RegisterMockRepository(UnitOfWorkMocker.MockUserSetup(account).Object);
-
 
             return mockUnitOfWork.Object;
         }

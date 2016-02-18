@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 function MatrixTableEditor(editor) {
     /// <summary>Functions needed for the ReleasabilityMembersViewModel editors.</summary>
     /// <param name="editor">The matrix editor to enabled JavaScript on.</param>
@@ -41,7 +41,7 @@ function MatrixTableEditor(editor) {
 
         var checkbox = $(this).find(":checkbox");
 
-        //Only continue if the check box itself hasn't been clicked (click will be handled twice otherwise) 
+        //Only continue if the check box itself hasn't been clicked (click will be handled twice otherwise)
         //and if the check box isn't disabled.
         if (event.target !== checkbox[0] && !checkbox.is("[disabled]")) {
             if (checkbox.prop("checked")) {

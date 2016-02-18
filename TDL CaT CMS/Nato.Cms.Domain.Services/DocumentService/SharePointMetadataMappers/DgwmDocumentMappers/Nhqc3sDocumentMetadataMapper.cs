@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using File = Microsoft.SharePoint.Client.File;
@@ -8,7 +8,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
     public class Nhqc3sDocumentMetadataMapper : BaseDgwmDocumentMetadataMapper<Nhqc3sDocumentContentType>
     {
         public Nhqc3sDocumentMetadataMapper(Revision revision, File sharePointFile)
-            : base(revision, new Nhqc3sDocumentContentType(sharePointFile)) { }
+            : base(revision, new Nhqc3sDocumentContentType(sharePointFile))
+        {
+        }
 
         protected override void UpdateAdditionalMetadata()
         {

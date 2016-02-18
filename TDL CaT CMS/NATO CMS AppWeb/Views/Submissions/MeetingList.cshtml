@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.SubmissionMeetingListViewModel
+﻿@model Nato.Cms.App.Web.Models.SubmissionMeetingListViewModel
 @{
     ViewBag.Title = string.Format("{0} Meetings", Model.Group);
 }
@@ -9,33 +9,33 @@
 
     <table class="table table-condensed">
         <thead>
-            <tr>
-                <th>
-                    Meeting
-                </th>
-                <th>
-                    Start Date
-                </th>
-                <th>
-                    End Date
-                </th>
-            </tr>
+        <tr>
+            <th>
+                Meeting
+            </th>
+            <th>
+                Start Date
+            </th>
+            <th>
+                End Date
+            </th>
+        </tr>
         </thead>
         <tbody>
-            @foreach (var meeting in Model.Meetings)
-            {
-                <tr>
-                    <td>
-                        @Html.DisplayFor(m => meeting.Number)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(m => meeting.Start)
-                    </td>
-                    <td>
-                        @Html.DisplayFor(m=>meeting.End)
-                    </td>
-                </tr>
-            }
+        @foreach (var meeting in Model.Meetings)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(m => meeting.Number)
+                </td>
+                <td>
+                    @Html.DisplayFor(m => meeting.Start)
+                </td>
+                <td>
+                    @Html.DisplayFor(m => meeting.End)
+                </td>
+            </tr>
+        }
         </tbody>
     </table>
 

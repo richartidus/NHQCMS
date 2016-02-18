@@ -1,4 +1,4 @@
-using Nato.Cms.Domain.Repositories;
+﻿using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
@@ -6,7 +6,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
     /// <summary>
     /// Base class that group resolvers need to inherit from.
     /// </summary>
-    abstract class BaseGroupResolver : IGroupResolver
+    internal abstract class BaseGroupResolver : IGroupResolver
     {
         /// <summary>
         /// Unit of Work to use for database access.

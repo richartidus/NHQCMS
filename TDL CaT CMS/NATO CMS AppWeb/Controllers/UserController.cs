@@ -1,11 +1,4 @@
-using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.SharePoint;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
@@ -13,17 +6,23 @@ using System.Net.Mail;
 using System.Web.Mvc;
 using System.Web.Security;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
 
@@ -40,14 +39,14 @@ namespace Nato.Cms.App.Web.Controllers
         private const int CREATION_TOKEN_LENGTH = 24;
 
         /// <summary>
-        /// Service for resolving URLs within the application.
-        /// </summary>
-        private readonly IUrlService m_urlService;
-
-        /// <summary>
         /// MailHandler to use to send mail messages.
         /// </summary>
         private readonly IMailHandler m_mailHandler;
+
+        /// <summary>
+        /// Service for resolving URLs within the application.
+        /// </summary>
+        private readonly IUrlService m_urlService;
 
         /// <summary>
         /// Create a new AccountController and set repository members.
@@ -58,9 +57,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="profileService">Service to access ASP.NET profile data.</param>
         /// <param name="urlService"></param>
         /// <param name="mailHandler"></param>
-        public UserController(ILogger logger, UnitOfWork unitOfWork,
-            IMembershipService membershipService, IProfileService profileService,
-            IUrlService urlService, IMailHandler mailHandler)
+        public UserController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService,
+            IUrlService urlService,
+            IMailHandler mailHandler)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_urlService = urlService;
@@ -92,6 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 ViewBag.RequestAccessSuccess = true;
             }
+
             if (Convert.ToBoolean(TempData["CreateAccountSuccess"]))
             {
                 ViewBag.CreateAccountSuccess = true;
@@ -117,8 +121,11 @@ namespace Nato.Cms.App.Web.Controllers
                 var membershipUser = Membership.GetUser(model.UserName);
                 if (!UserExistsInCmsDb(membershipUser.Email.ToLower()))
                 {
-                    Logger.Warn(string.Format("User {0} exists in SharePoint but does not exist in the CMS database.", model.UserName));
-                    ModelState.AddModelError("", "Incorrect user name or password.");
+                    Logger.Warn(
+                        string.Format(
+                            "User {0} exists in SharePoint but does not exist in the CMS database.",
+                            model.UserName));
+                    ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
                     return View(model);
                 }
 
@@ -136,7 +143,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             // If we got this far, something failed, redisplay form
-            ModelState.AddModelError("", "Incorrect user name or password.");
+            ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
             return View(model);
         }
 
@@ -166,15 +173,24 @@ namespace Nato.Cms.App.Web.Controllers
             var groupsWithHoDRole = new List<Group>();
             groupsWithHoDRole.AddRange(currentUser.GetGroupsWithRole(Role.NatoHeadOfDelegation));
             groupsWithHoDRole.AddRange(currentUser.GetGroupsWithRole(Role.LimitedHeadOfDelegation));
-            var pendingHoDAccounts = GetAccountsInGroupsWithStatus(groupsWithHoDRole, Account.AccountStatus.AwaitingApproval, currentUser.CmsUser.GetParticipatingEntity());
+            var pendingHoDAccounts = GetAccountsInGroupsWithStatus(
+                groupsWithHoDRole,
+                Account.AccountStatus.AwaitingApproval,
+                currentUser.CmsUser.GetParticipatingEntity());
 
             var groupsWithManagerRole = currentUser.GetGroupsWithRole(Role.GroupManager);
-            var pendingManagerAccounts = GetAccountsInGroupsWithStatus(groupsWithManagerRole, Account.AccountStatus.AwaitingActivation);
+            var pendingManagerAccounts = GetAccountsInGroupsWithStatus(
+                groupsWithManagerRole,
+                Account.AccountStatus.AwaitingActivation);
 
             var pendingSupportStaffApprovals = GetPendingSupportStaff(currentUser);
 
-            var model = new PendingAccountsViewModel(pendingHoDAccounts, pendingManagerAccounts, pendingSupportStaffApprovals);
-            model.UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
+            var model = new PendingAccountsViewModel(
+                pendingHoDAccounts,
+                pendingManagerAccounts,
+                pendingSupportStaffApprovals);
+            model.UserTypes =
+                WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
             return View("Pending", model);
         }
 
@@ -189,30 +205,33 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (currentUser.AssociatedBody != null && !currentUser.SuperUser)
             {
-                pendingSupportStaffApprovals.AddRange(GetRepository<Account>().Get()
-                    .Where(account =>
-                        account.Role == Role.GroupManager
-                        && account.Status == Account.AccountStatus.AwaitingActivation
-                        && currentUser.AssociatedBody.Id == account.Group.SupportStaff.Id)
-                    .ToList());
+                pendingSupportStaffApprovals.AddRange(
+                    GetRepository<Account>().Get()
+                        .Where(
+                            account =>
+                                account.Role == Role.GroupManager
+                                && account.Status == Account.AccountStatus.AwaitingActivation
+                                && currentUser.AssociatedBody.Id == account.Group.SupportStaff.Id)
+                        .ToList());
             }
 
             if (currentUser.SuperUser)
             {
-                pendingSupportStaffApprovals.AddRange(GetRepository<Account>().Get()
-                    .Where(account =>
-                        account.Role == Role.GroupManager
-                        && account.Status == Account.AccountStatus.AwaitingActivation
-                        && !(GetRepository<Account>().Get()
-                            .Where(acc =>
-                                acc.Status == Account.AccountStatus.Activated
-                                && acc.User.AssociatedBody != null
-                                && account.User.AssociatedBody != null
-                                && acc.User.AssociatedBody.Id == account.User.AssociatedBody.Id)
-                            .Select(acc => acc.User.AssociatedBody.Id)
-                            .Any()
-                        )
-                    ));
+                pendingSupportStaffApprovals.AddRange(
+                    GetRepository<Account>().Get()
+                        .Where(
+                            account =>
+                                account.Role == Role.GroupManager
+                                && account.Status == Account.AccountStatus.AwaitingActivation
+                                && !GetRepository<Account>().Get()
+                                    .Where(
+                                        acc =>
+                                            acc.Status == Account.AccountStatus.Activated
+                                            && acc.User.AssociatedBody != null
+                                            && account.User.AssociatedBody != null
+                                            && acc.User.AssociatedBody.Id == account.User.AssociatedBody.Id)
+                                    .Select(acc => acc.User.AssociatedBody.Id)
+                                    .Any()));
             }
 
             return pendingSupportStaffApprovals;
@@ -232,8 +251,11 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var targetAccount = GetRepository<Account>().Get(model.AccountId);
-                var workflow = AccessRequestFactory.GetWorkflowForAccount(targetAccount,
-                    UnitOfWork, m_urlService, m_mailHandler);
+                var workflow = AccessRequestFactory.GetWorkflowForAccount(
+                    targetAccount,
+                    UnitOfWork,
+                    m_urlService,
+                    m_mailHandler);
 
                 var currentUser = GetCurrentUser();
 
@@ -286,12 +308,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
         private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
         {
-            model.Titles = new SelectList(GetRepository<NatoRankTitle>().Get()
-                .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
-                .OrderBy(title => title.Name), "Id", "Name");
-            model.Ranks = new SelectList(GetRepository<NatoRankTitle>().Get()
-                .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
-                .OrderBy(title => title.Name), "Id", "Name");
+            model.Titles = new SelectList(
+                GetRepository<NatoRankTitle>().Get()
+                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
+                    .OrderBy(title => title.Name),
+                "Id",
+                "Name");
+            model.Ranks = new SelectList(
+                GetRepository<NatoRankTitle>().Get()
+                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
+                    .OrderBy(title => title.Name),
+                "Id",
+                "Name");
 
             model.Nations = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
@@ -344,9 +372,10 @@ namespace Nato.Cms.App.Web.Controllers
                 };
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
 
-                var activeGroups = GetRepository<Account>().Get(account =>
-                    account.User.Id == user.Id
-                    && account.Status == Account.AccountStatus.Activated);
+                var activeGroups = GetRepository<Account>().Get(
+                    account =>
+                        account.User.Id == user.Id
+                        && account.Status == Account.AccountStatus.Activated);
                 viewModel.Accounts = activeGroups.ToList();
 
                 var currentUser = GetCurrentUser();
@@ -399,15 +428,17 @@ namespace Nato.Cms.App.Web.Controllers
                 return;
             }
 
-            var currentUserAdminGroups = GetRepository<Account>().Get(account =>
-                account.Status == Account.AccountStatus.Activated
-                && account.User.AspNetMembershipId == currentUserGuid
-                && (account.Role == Role.GroupManager || account.Role == Role.Administrator));
+            var currentUserAdminGroups = GetRepository<Account>().Get(
+                account =>
+                    account.Status == Account.AccountStatus.Activated
+                    && account.User.AspNetMembershipId == currentUserGuid
+                    && (account.Role == Role.GroupManager || account.Role == Role.Administrator));
 
             var requestedUser = GetRepository<User>().Get(requestedId);
-            var requestedUsersAccounts = GetRepository<Account>().Get(account =>
-                account.Status == Account.AccountStatus.Activated
-                && account.User.Id == requestedUser.Id);
+            var requestedUsersAccounts = GetRepository<Account>().Get(
+                account =>
+                    account.Status == Account.AccountStatus.Activated
+                    && account.User.Id == requestedUser.Id);
 
             if (!currentUserAdminGroups.Any(cu => requestedUsersAccounts.Any(ru => ru.Group.Id == cu.Group.Id)))
             {
@@ -453,7 +484,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var user = SystemUser.GetUserByCmsId(model.Id, MembershipService, ProfileService, UnitOfWork);
 
-                    //Prevent user from changing their own nationality by resetting it to their current nationality.
+                    // Prevent user from changing their own nationality by resetting it to their current nationality.
                     model.NationId = user.Nationality.Id;
 
                     user = UpdateUser(user, model);
@@ -486,8 +517,8 @@ namespace Nato.Cms.App.Web.Controllers
             var rankTitleId = GetRankTitleId(model);
             var rankOrTitle = GetRepository<NatoRankTitle>().Get(rankTitleId);
 
-            var nationality =   GetRepository<Nation>().Get(model.NationId);
-            var country =  GetRepository<Nation>().Get(model.CountryId);
+            var nationality = GetRepository<Nation>().Get(model.NationId);
+            var country = GetRepository<Nation>().Get(model.CountryId);
 
             user.Status = model.Status.Value;
             user.SubStatus = model.SubStatus;
@@ -526,7 +557,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="user">User to update the SharePoint profile of and to get the email address from.</param>
         /// <remarks>
         /// This method should ideally be in the <see cref="SystemUser"/> class, and called whenever
-        /// the <see cref="SystemUser.Email"/> property changes. It is here because it would require 
+        /// the <see cref="SystemUser.Email"/> property changes. It is here because it would require
         /// significant changes to the <see cref="SystemUser"/> class to pass the required SharePoint
         /// contexts and users around (e.g. the context is unavailable in filters which use <see cref="SystemUser"/>).
         /// </remarks>
@@ -537,8 +568,10 @@ namespace Nato.Cms.App.Web.Controllers
             sharePointContext.Load(allSharePointUsers, collection => collection.Include(spUser => spUser.UserId));
             sharePointContext.ExecuteQuery();
 
-            var sharePointUser = allSharePointUsers.First(spUser =>
-                spUser.UserId != null && string.Equals(spUser.UserId.NameId, user.UserName, StringComparison.InvariantCultureIgnoreCase));
+            var sharePointUser = allSharePointUsers.First(
+                spUser =>
+                    spUser.UserId != null &&
+                    string.Equals(spUser.UserId.NameId, user.UserName, StringComparison.InvariantCultureIgnoreCase));
 
             sharePointUser.Email = user.Email;
             sharePointUser.Update();
@@ -592,10 +625,14 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var systemUser = SystemUser.GetByCreationToken(model.CreationToken, MembershipService, ProfileService, UnitOfWork);
+                    var systemUser = SystemUser.GetByCreationToken(
+                        model.CreationToken,
+                        MembershipService,
+                        ProfileService,
+                        UnitOfWork);
                     systemUser.CreateMembershipUser(model.NewPassword, MembershipService, ProfileService);
 
-                    //TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
+                    // TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
                     SharePointAdmin.AddUserToSiteAsOwner(systemUser.UserName);
 
                     TempData["CreateAccountSuccess"] = true;
@@ -604,7 +641,7 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (Exception ex)
                 {
                     Logger.LogUnhandledException(ex);
-                    ModelState.AddModelError("", ex.Message);
+                    ModelState.AddModelError(string.Empty, ex.Message);
                     result = View("CreateFromEmailVerification", model);
                 }
             }
@@ -710,14 +747,14 @@ namespace Nato.Cms.App.Web.Controllers
                         var email = GetRejectionEmail(rejectedAccount, userRejecting, model.Reason);
 
                         var rejectedUser = rejectedAccount.User;
-                        
+
                         GetRepository<Account>().Delete(rejectedAccount.Id);
 
                         if (rejectedUser.AspNetMembershipId == null)
                         {
                             GetRepository<User>().Delete(rejectedUser.Id);
                         }
-                                                
+
                         m_mailHandler.SendMessage(email);
 
                         transaction.Commit();
@@ -754,12 +791,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>MailMessage to send to the user which owns the rejected account.</returns>
         private MailMessage GetRejectionEmail(Account rejectedAccount, SystemUser userRejecting, string reason)
         {
-            var email = m_mailHandler.NewMailMessageFromSystem(rejectedAccount.User.Email, rejectedAccount.User.AdditionalEmail);
+            var email = m_mailHandler.NewMailMessageFromSystem(
+                rejectedAccount.User.Email,
+                rejectedAccount.User.AdditionalEmail);
             email.Subject = "CMS Account Rejected";
-            email.Body = String.Format(
+            email.Body = string.Format(
                 "Your request for access to the {0} group has been rejected by a group {1}." +
                 " The reason was:" + Environment.NewLine + "{2}",
-                rejectedAccount.Group.Name, userRejecting.GetRoleInGroup(rejectedAccount.Group), reason);
+                rejectedAccount.Group.Name,
+                userRejecting.GetRoleInGroup(rejectedAccount.Group),
+                reason);
             return email;
         }
 
@@ -857,26 +898,18 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new UserViewModel
             {
                 Id = entity.Id,
-
                 FirstName = entity.FirstName,
                 LastName = entity.LastName,
-
                 RankId = rankId,
                 TitleId = titleId,
-
                 NationId = entity.Nationality.Id,
-
                 NsnDsn = entity.NsnDsn,
-
                 Organisation = entity.Organisation,
                 Position = entity.Position,
-
                 Email = entity.Email,
                 AdditionalEmail = entity.AdditionalEmail,
-
                 Phone = entity.Phone,
                 Fax = entity.Fax,
-
                 AddressLine1 = entity.AddressLine1,
                 AddressLine2 = entity.AddressLine2,
                 AddressLine3 = entity.AddressLine3,
@@ -896,17 +929,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="status">The status the accounts have.</param>
         /// <param name="participatingEntity">The participating entity of the users to return. If null users of all entities will be returned.</param>
         /// <returns>List of accounts matching passed parameters.</returns>
-        private List<Account> GetAccountsInGroupsWithStatus(IEnumerable<Group> group, Account.AccountStatus status, DocumentOwner participatingEntity = null)
+        private List<Account> GetAccountsInGroupsWithStatus(
+            IEnumerable<Group> group,
+            Account.AccountStatus status,
+            DocumentOwner participatingEntity = null)
         {
-            var accounts = GetRepository<Account>().Get().Where(account =>
-                group.Contains(account.Group)
-                && account.Status == status
-                && account.Role != Role.GroupManager);
+            var accounts = GetRepository<Account>().Get().Where(
+                account =>
+                    group.Contains(account.Group)
+                    && account.Status == status
+                    && account.Role != Role.GroupManager);
 
             if (participatingEntity != null)
             {
-                accounts = accounts.Where(account =>
-                    Equals(account.User.GetParticipatingEntity(), participatingEntity));
+                accounts = accounts.Where(
+                    account =>
+                        Equals(account.User.GetParticipatingEntity(), participatingEntity));
             }
 
             return accounts.ToList();
@@ -1049,7 +1087,7 @@ namespace Nato.Cms.App.Web.Controllers
                     ModelState.AddModelError(string.Empty, "The new password does not meet security requirements.");
                 }
             }
-            
+
             return View(viewModel);
         }
     }

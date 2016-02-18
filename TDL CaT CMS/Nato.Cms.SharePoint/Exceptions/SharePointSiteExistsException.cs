@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Nato.Cms.SharePoint.Exceptions
 {
@@ -7,6 +7,9 @@ namespace Nato.Cms.SharePoint.Exceptions
     /// </summary>
     public class SharePointSiteExistsException : Exception
     {
-        public SharePointSiteExistsException(string message) : base(message) { }
+        public SharePointSiteExistsException(string message)
+            : base(message)
+        {
+        }
     }
 }

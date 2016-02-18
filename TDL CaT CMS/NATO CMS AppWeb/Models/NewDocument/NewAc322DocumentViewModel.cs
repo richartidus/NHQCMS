@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 
@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     /// </summary>
     public class NewAc322DocumentViewModel : NewAc322DocumentBaseViewModel
     {
-        ///<summary>
+        /// <summary>
         /// Id of the Community that owns this document
         /// </summary>
         [Required]
@@ -32,6 +32,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Substructure element (e.g. C3 Board or Capability Panel) the document is being submitted to
         /// </summary>
         public SelectList TargetSubstructures { get; set; }
-
     }
 }

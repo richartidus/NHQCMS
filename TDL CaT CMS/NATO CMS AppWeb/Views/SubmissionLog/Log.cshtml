@@ -1,9 +1,9 @@
-@model Nato.Cms.App.Web.Models.MeetingLogViewModel
+﻿@model Nato.Cms.App.Web.Models.MeetingLogViewModel
 
 Select a meeting to generate report: @Html.DropDownListFor(m => m.Id, Model.OtherMeetings)
 
 <h1>@Model.GroupName Meeting @Model.MeetingNumber Submission Log</h1>
-<hr />
+<hr/>
 
 @foreach (var documentRevision in Model.DocumentRevisions)
 {
@@ -23,18 +23,21 @@ Select a meeting to generate report: @Html.DropDownListFor(m => m.Id, Model.Othe
                     displayHeading = false;
                     <h3>@documentType.Name</h3>
                 }
+
                 string uri = Url.Action("ViewRevision", "Documents", new { id = revision.Id });
-                <a href="@uri"> @revision.DocumentNumberForRevision</a> <br />
+                <a href="@uri"> @revision.DocumentNumberForRevision</a>
+                <br/>
             }
         }
     }
-    <br />
-    <br />
+
+    <br/>
+    <br/>
 }
 
 <script>
-    $('#Id').on("change", function () {
+    $('#Id').on("change", function() {
         var id = $('#Id :selected').val();
-        location.href = '@Url.Action("Log", "SubmissionLog", new { id = String.Empty })' + "/" + id;
+        location.href = '@Url.Action("Log", "SubmissionLog", new { id = string.Empty }) ' + "/" + id;
     });
 </script>

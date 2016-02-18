@@ -1,9 +1,9 @@
-namespace Nato.Cms.Domain.Services.DocumentService.Extensions
+﻿namespace Nato.Cms.Domain.Services.DocumentService.Extensions
 {
     /// <summary>
     /// Extensions methods for strings.
     /// </summary>
-    static class StringExtensions
+    internal static class StringExtensions
     {
         /// <summary>
         /// Returns the string or null if it is empty / whitespace.

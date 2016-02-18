@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.CollaboratorViewModel
+﻿@model Nato.Cms.App.Web.Models.CollaboratorViewModel
 
 <div class="collaboratorRow row row-margin">
 
@@ -12,11 +12,12 @@
             @Html.DisplayFor(m => m.CollaborationRight, new { @class = "control-label" })
         </div>
         <div class="col-md-1">
-            <a href="#" class="deleteRow"><span class="glyphicon glyphicon-minus"></span></a>
+            <a href="#" class="deleteRow">
+                <span class="glyphicon glyphicon-minus"></span></a>
         </div>
     }
     <script type="text/javascript">
-        $("a.deleteRow").on("click", function () {
+        $("a.deleteRow").on("click", function() {
             $(this).parents("div.collaboratorRow:first").remove();
             return false;
         });

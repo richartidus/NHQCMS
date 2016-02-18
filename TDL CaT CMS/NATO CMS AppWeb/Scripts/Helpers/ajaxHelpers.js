@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 var ajaxHelpers = {
     //Helper methods for working with AJAX requests.
 
