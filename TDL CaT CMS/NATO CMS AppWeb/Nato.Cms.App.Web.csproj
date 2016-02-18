@@ -1028,6 +1028,7 @@
     <Content Include="Views\Documents\CheckIn.cshtml" />
     <Content Include="Views\DocumentReview\_AddContributerModal.cshtml" />
     <Content Include="Views\ResetPassword\Index.cshtml" />
+    <Content Include="Views\ResetPassword\Success.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
