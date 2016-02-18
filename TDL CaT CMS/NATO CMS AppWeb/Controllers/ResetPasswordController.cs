@@ -1,0 +1,29 @@
+﻿using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Controller for handling password reset actions.
+    /// </summary>
+    public class ResetPasswordController : CmsController
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ResetPasswordController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger to write log messages.</param>
+        /// <param name="unitOfWork">Pipeline to the database.</param>
+        /// <param name="membershipService">Service to work with ASP.NET membership.</param>
+        /// <param name="profileService">Service to work with ASP.NET profiles.</param>
+        public ResetPasswordController(
+                ILogger logger,
+                UnitOfWork unitOfWork,
+                IMembershipService membershipService,
+                IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+        }
+    }
+}
