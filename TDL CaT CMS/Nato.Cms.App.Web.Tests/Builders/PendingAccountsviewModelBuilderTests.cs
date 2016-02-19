@@ -4,6 +4,7 @@ using Moq;
 using Nato.Cms.Domain.Repositories;
 using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Models;
 
 namespace Nato.Cms.App.Web.Tests.Builders
 {
@@ -13,6 +14,9 @@ namespace Nato.Cms.App.Web.Tests.Builders
     [TestClass]
     public class PendingAccountsviewModelBuilderTests
     {
+        /// <summary>
+        /// Test that providing a list of hod accounts stores the hod accounts in the view model constructed.
+        /// </summary>
         [TestMethod]
         public void Build_GivenHodAccounts_ReturnsViewModelWithHodAccounts()
         {
@@ -24,12 +28,51 @@ namespace Nato.Cms.App.Web.Tests.Builders
             };
             var mockUnitOfWork = new Mock<UnitOfWork>();
             var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
+
             var viewModel = builder
                 .CreateViewModel()
                 .WithHodAccounts(hodAccounts)
                 .Build();
 
-            Assert.AreEqual(hodAccounts, viewModel.PendingHoDApprovals);
+            foreach (var approvalRequest in viewModel.PendingHoDApprovals)
+            {
+                Assert.IsTrue(hodAccounts.Contains(approvalRequest.Account));
+            }
+
+        }
+
+        /// <summary>
+        /// Test that providing a null value for the hod accounts returns an empty list of <see cref="PendingAccountApprovalViewModel"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenNullHodAccounts_ReturnsViewModelWithEmptyHodAccountsList()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
+
+            var viewModel = builder
+                .CreateViewModel()
+                .WithHodAccounts(new List<Account>())
+                .Build();
+
+            CollectionAssert.AreEqual(viewModel.PendingHoDApprovals, new List<Account>());
+        }
+
+        /// <summary>
+        /// Test that not  calling the <see cref="PendingAccountsViewModelBuilder.WithHodAccounts(IEnumerable{Account})"/> before the
+        /// <see cref="PendingAccountsViewModelBuilder.Build"/> method returns an empty list of <see cref="PendingAccountsViewModel"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenNotCallingWithHodAccounts_ReturnsEmptyHodAccountsList()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
+
+            var viewModel = builder
+                .CreateViewModel()
+                .Build();
+
+            CollectionAssert.AreEqual(viewModel.PendingHoDApprovals, new List<Account>());
         }
     }
 }
