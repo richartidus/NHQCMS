@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
@@ -20,7 +19,6 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <summary>
         /// Initializes a new instance of the <see cref="UserPasswordReset"/> class.
         /// </summary>
-        /// <param name="logger">Logger to write log messages.</param>
         /// <param name="unitOfWork">Pipeline to the database.</param>
         public UserPasswordReset(
             UnitOfWork unitOfWork)
@@ -32,6 +30,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// Send a password reset Email to a given email address.
         /// </summary>
         /// <param name="email">The email address to send the password to.</param>
+        /// <param name="key">The unique parameter used in the password reset email.</param>
         /// <exception cref="UserNotFoundException">If an email does not relate to any users.</exception>
         public void SendPasswordResetEmail(string email, Guid key, DateTime logTime)
         {
