@@ -32,12 +32,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Handler to use for sending emails.
         /// </summary>
-        private readonly IMailHandler m_mailHandler;
+        private readonly IMailHandler _mailHandler;
 
         /// <summary>
         /// Service for working with URLs.
         /// </summary>
-        private readonly IUrlService m_urlService;
+        private readonly IUrlService _urlService;
 
         /// <summary>
         /// Service for working with access requests.
@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly RequestAccessService _requestAccessService;
 
         /// <summary>
-        /// Create a new RequestAccessController and set repository members.
+        /// Initializes a new instance of the <see cref="RequestAccessController"/> class.
         /// </summary>
         /// <param name="logger">Service for adding log entries.</param>
         /// <param name="unitOfWork">Repositories to use for data access.</param>
@@ -63,8 +63,8 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork, membershipService, profileService)
         {
             _requestAccessService = new RequestAccessService(unitOfWork);
-            m_urlService = urlService;
-            m_mailHandler = mailHandler;
+            _urlService = urlService;
+            _mailHandler = mailHandler;
         }
 
         /// <summary>
@@ -109,8 +109,8 @@ namespace Nato.Cms.App.Web.Controllers
                         var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(
                             model,
                             UnitOfWork,
-                            m_urlService,
-                            m_mailHandler);
+                            _urlService,
+                            _mailHandler);
 
                         workflow.CreateRequest(model);
                         workflow.NotifySubmission();
