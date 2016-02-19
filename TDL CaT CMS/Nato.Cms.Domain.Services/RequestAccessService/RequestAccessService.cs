@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Creates a new instance of the Request Access Service.
+        /// Initializes a new instance of the <see cref="RequestAccessService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to retrieve entities from.</param>
         public RequestAccessService(UnitOfWork unitOfWork)
@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
         }
 
         /// <summary>
-        /// Return a value indicating whether a <see cref="Group"/> of a specfic <see cref="Nation"/> has active users.
+        /// Return a value indicating whether a <see cref="Group"/> of a specific <see cref="Nation"/> has active users.
         /// </summary>
         /// <param name="group">Group to determine whether has active users.</param>
         /// <param name="nation">Nation to determine whether has active users.</param>
