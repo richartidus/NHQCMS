@@ -1,6 +1,8 @@
 ﻿using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.RequestAccessService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using System;
@@ -22,6 +24,11 @@ namespace Nato.Cms.App.Web.Builders
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
+        /// Request Access Service for working with the requesting of access to the system.
+        /// </summary>
+        private readonly RequestAccessService _requestAccessService;
+
+        /// <summary>
         /// The pending accounts for HoD requested users.
         /// </summary>
         private IEnumerable<Account> _hodAccounts = new List<Account>();
@@ -33,6 +40,7 @@ namespace Nato.Cms.App.Web.Builders
         public PendingAccountsViewModelBuilder(UnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
+            _requestAccessService = new RequestAccessService(_unitOfWork);
         }
 
         /// <summary>
@@ -95,11 +103,27 @@ namespace Nato.Cms.App.Web.Builders
             var accountsViewModels = new List<PendingAccountApprovalViewModel>();
             foreach (var account in accounts)
             {
-                var userTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
+                var userTypes = GetAvailableUserTypesForApprovalRequest(account);
                 accountsViewModels.Add(new PendingAccountApprovalViewModel(account, userTypes));
             }
-
             return accountsViewModels;
+        }
+
+        /// <summary>
+        /// Return a select list of the correct user types for the account request.
+        /// </summary>
+        /// <param name="account">Account to construct user types from.</param>
+        /// <returns>A select list of the correct user types for the account request.</returns>
+        private SelectList GetAvailableUserTypesForApprovalRequest(Account account)
+        {
+            var userTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
+            if (!_requestAccessService.GroupHasUsers(account.Group, account.User.Nationality))
+            {
+                var items = new Dictionary<int, string>();
+                items.Add((int)Role.NatoHeadOfDelegation, EnumHelper.GetValueDisplayName<Role>(Role.NatoHeadOfDelegation));
+                userTypes = new SelectList(items, "key", "value");
+            }
+            return userTypes;
         }
     }
 }

@@ -44,6 +44,7 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
                   .Where(account => account.Status == Account.AccountStatus.Activated)
                   .Any();
             }
+
             return groupHasUsers;
         }
     }
