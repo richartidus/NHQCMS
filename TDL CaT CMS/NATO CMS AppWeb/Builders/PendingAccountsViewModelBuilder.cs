@@ -39,6 +39,11 @@ namespace Nato.Cms.App.Web.Builders
         private IEnumerable<Account> _managerAccounts = new List<Account>();
 
         /// <summary>
+        /// The pending accounts for Support Staff requested users.
+        /// </summary>
+        private IEnumerable<Account> _supportStaffAccounts = new List<Account>();
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="PendingAccountsViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to retrieve repositories from.</param>
@@ -86,6 +91,7 @@ namespace Nato.Cms.App.Web.Builders
         /// <returns>Builder with the Support Staff accounts set.</returns>
         public PendingAccountsViewModelBuilder WithSupportStaffAccounts(IEnumerable<Account> accounts)
         {
+            _supportStaffAccounts = accounts;
             return this;
         }
 
@@ -113,6 +119,7 @@ namespace Nato.Cms.App.Web.Builders
                 var userTypes = GetAvailableUserTypesForApprovalRequest(account);
                 accountsViewModels.Add(new PendingAccountApprovalViewModel(account, userTypes));
             }
+
             return accountsViewModels;
         }
 
@@ -130,6 +137,7 @@ namespace Nato.Cms.App.Web.Builders
                 items.Add((int)Role.NatoHeadOfDelegation, EnumHelper.GetValueDisplayName<Role>(Role.NatoHeadOfDelegation));
                 userTypes = new SelectList(items, "key", "value");
             }
+
             return userTypes;
         }
     }

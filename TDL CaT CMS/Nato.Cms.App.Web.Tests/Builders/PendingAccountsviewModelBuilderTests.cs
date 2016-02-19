@@ -132,7 +132,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         }
 
         /// <summary>
-        /// Test that not  calling the <see cref="PendingAccountsViewModelBuilder.WithHodAccounts(IEnumerable{Account})"/> before the
+        /// Test that not  calling the <see cref="PendingAccountsViewModelBuilder.WithManagerAccounts(IEnumerable{Account})"/> before the
         /// <see cref="PendingAccountsViewModelBuilder.Build"/> method returns an empty list of <see cref="PendingAccountsViewModel"/>.
         /// </summary>
         [TestMethod]
@@ -146,6 +146,72 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 .Build();
 
             CollectionAssert.AreEqual(viewModel.PendingManagerApprovals, new List<Account>());
+        }
+
+        /// <summary>
+        /// Test that providing a list of support staff accounts stores the accounts in the view model constructed.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenSupportStaffAccounts_ReturnsViewModelWithSupportStaffAccounts()
+        {
+            var account = new Account()
+            {
+                User = new User(1)
+            };
+            var supportStaffAccounts = new List<Account>()
+            {
+                account,
+                account,
+                account
+            };
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var accountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(new List<Account>());
+            mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>()).Returns(accountRepository.Object);
+            var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
+
+            var viewModel = builder
+                .CreateViewModel()
+                .WithSupportStaffAccounts(supportStaffAccounts)
+                .Build();
+
+            foreach (var approvalRequest in viewModel.PendingSupportStaffApprovals)
+            {
+                Assert.IsTrue(supportStaffAccounts.Contains(approvalRequest.Account));
+            }
+        }
+
+        /// <summary>
+        /// Test that providing a null value for the Support Staff accounts returns an empty list of <see cref="PendingAccountApprovalViewModel"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenNullSupportStaffAccounts_ReturnsViewModelWithEmptySupportStaffAccountsList()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
+
+            var viewModel = builder
+                .CreateViewModel()
+                .WithSupportStaffAccounts(new List<Account>())
+                .Build();
+
+            CollectionAssert.AreEqual(viewModel.PendingSupportStaffApprovals, new List<Account>());
+        }
+
+        /// <summary>
+        /// Test that not  calling the <see cref="PendingAccountsViewModelBuilder.WithSupportStaffAccounts(IEnumerable{Account})"/> before the
+        /// <see cref="PendingAccountsViewModelBuilder.Build"/> method returns an empty list of <see cref="PendingAccountsViewModel"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenNotCallingWithSupportStaffAccounts_ReturnsEmptySupportStaffAccountsList()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
+
+            var viewModel = builder
+                .CreateViewModel()
+                .Build();
+
+            CollectionAssert.AreEqual(viewModel.PendingSupportStaffApprovals, new List<Account>());
         }
     }
 }
