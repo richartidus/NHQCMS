@@ -18,6 +18,7 @@ using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using CmsUser = Nato.Cms.Models.Domain.User;
+using Nato.Cms.Domain.Services.RequestAccessService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -292,6 +293,28 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Return a JSON result as to whether a specified group contains users of a specific nation.
+        /// </summary>
+        /// <param name="groupId">Id of the group to check if users exist for.</param>
+        /// <param name="nationId">Id of the nation to check if users exist for within a group.</param>
+        /// <returns>Boolean value indicating whether the specified group contains users of a specific nation.</returns>
+        [HttpPost]
+        public JsonResult GroupContainsUsersOfNation(int groupId, int nationId)
+        {
+            var requestAccessService = new RequestAccessService(UnitOfWork);
+            var result = default(JsonResult);
+            var group = GetRepository<Group>().Get(groupId);
+            var nation = GetRepository<Nation>().Get(nationId);
+            var hasUsers = requestAccessService.GroupHasUsers(group, nation);
+            var jsonContainer = new JsonContainer()
+            {
+                Values = new { HasUsers = hasUsers }
+            };
+
+            return Json(jsonContainer);
         }
     }
 }
