@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="email">The email address to send the password to.</param>
         /// <param name="key">The unique parameter used in the password reset email.</param>
         /// <exception cref="UserNotFoundException">If an email does not relate to any users.</exception>
-        public void SendPasswordResetEmail(string email, Guid key, DateTime logTime)
+        public void SendPasswordResetEmail(string email, string key, DateTime logTime)
         {
             // check if user exists
             var userToResetPasswordFor = _unitOfWork
@@ -47,7 +47,8 @@ namespace Nato.Cms.Domain.Services.UserService
             }
 
             // generate something that is stored in the database
-
+            var passwordResetLog = new PasswordReset(key, logTime);
+            _unitOfWork.GetRepository<PasswordReset>().Save(passwordResetLog);
 
             // with a timestamp
 

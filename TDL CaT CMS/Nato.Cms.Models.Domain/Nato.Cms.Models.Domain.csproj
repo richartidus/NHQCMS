@@ -178,6 +178,7 @@
     <Compile Include="File.cs" />
     <Compile Include="PaperDocumentType.cs" />
     <Compile Include="AccountPermission.cs" />
+    <Compile Include="PasswordReset.cs" />
     <Compile Include="Revision.cs" />
     <Compile Include="HomeGroupLinkModel.cs" />
     <Compile Include="HomeGroupModel.cs" />

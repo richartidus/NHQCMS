@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
             MockRepositoryFacade.RegisterMockRepository(mockUserRepository.Object);
             var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object);
 
-            userPasswordReset.SendPasswordResetEmail("example@example.com", Guid.NewGuid(), DateTime.UtcNow);
+            userPasswordReset.SendPasswordResetEmail("example@example.com", Guid.NewGuid().ToString(), DateTime.UtcNow);
 
             mockUserRepository.Verify(
                 unitOfWork =>
@@ -67,7 +67,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
 
             try
             {
-                userPasswordReset.SendPasswordResetEmail("example@example.com", Guid.NewGuid(), DateTime.UtcNow);
+                userPasswordReset.SendPasswordResetEmail("example@example.com", Guid.NewGuid().ToString(), DateTime.UtcNow);
 
                 Assert.Fail("UserNotFoundException was not thrown!");
             }
@@ -92,7 +92,32 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
             MockRepositoryFacade.RegisterMockRepository(mockUserRepository.Object);
             var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object);
 
-            userPasswordReset.SendPasswordResetEmail("example@example.com", Guid.NewGuid(), DateTime.UtcNow);
+            userPasswordReset.SendPasswordResetEmail("example@example.com", Guid.NewGuid().ToString(), DateTime.UtcNow);
+        }
+
+        /// <summary>
+        /// Ensure that the random key and timestamp is stored in the database.
+        /// </summary>
+        [TestMethod]
+        public void SendPasswordResetEmail_GivenEmailAddress_StoresReferenceInDatabase()
+        {
+            var listOfUsers = new List<User>
+            {
+                new User { Email = "example@example.com" }
+            };
+            var mockUserRepository = GetMockUserRepository(listOfUsers);
+            var mockPasswordResetRepository = new Mock<GenericRepository<PasswordReset>>();
+            mockPasswordResetRepository.Setup(repo => repo.Save(It.IsAny<PasswordReset>()));
+            MockRepositoryFacade.RegisterMockRepository(mockUserRepository.Object);
+            MockRepositoryFacade.RegisterMockRepository(mockPasswordResetRepository.Object);
+            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object);
+
+            var key = Guid.NewGuid().ToString();
+            var date = DateTime.UtcNow;
+
+            userPasswordReset.SendPasswordResetEmail("example@example.com", key, date);
+
+            mockPasswordResetRepository.Verify(repo => repo.Save(It.IsAny<PasswordReset>()), Times.Once);
         }
 
         /// <summary>
