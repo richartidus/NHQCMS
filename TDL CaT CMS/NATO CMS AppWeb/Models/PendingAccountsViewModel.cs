@@ -7,24 +7,20 @@ namespace Nato.Cms.App.Web.Models
 {
     public class PendingAccountsViewModel
     {
-        public List<Account> PendingHoDApprovals;
+        public List<PendingAccountApprovalViewModel> PendingHoDApprovals { get; set; }
 
-        public List<Account> PendingManagerApprovals;
+        public List<PendingAccountApprovalViewModel> PendingManagerApprovals;
 
-        public List<Account> PendingSupportStaffApprovals;
+        public List<PendingAccountApprovalViewModel> PendingSupportStaffApprovals;
 
         public PendingAccountsViewModel(
-            List<Account> pendingHoDApprovals,
-            List<Account> pendingManagerApprovals,
-            List<Account> pendingSupportStaffApprovals)
+            List<PendingAccountApprovalViewModel> pendingHoDApprovals,
+            List<PendingAccountApprovalViewModel> pendingManagerApprovals,
+            List<PendingAccountApprovalViewModel> pendingSupportStaffApprovals)
         {
             PendingHoDApprovals = pendingHoDApprovals;
             PendingManagerApprovals = pendingManagerApprovals;
             PendingSupportStaffApprovals = pendingSupportStaffApprovals;
         }
-
-        public SelectList UserTypes { get; set; }
-
-        public Role? ActualRole { get; set; }
     }
 }

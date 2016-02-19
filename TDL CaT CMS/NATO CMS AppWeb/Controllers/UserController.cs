@@ -25,6 +25,7 @@ using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
+using Nato.Cms.App.Web.Builders;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -185,12 +186,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             var pendingSupportStaffApprovals = GetPendingSupportStaff(currentUser);
 
-            var model = new PendingAccountsViewModel(
-                pendingHoDAccounts,
-                pendingManagerAccounts,
-                pendingSupportStaffApprovals);
-            model.UserTypes =
-                WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
+            var viewModelBuilder = new PendingAccountsViewModelBuilder(UnitOfWork);
+            var model = viewModelBuilder.CreateViewModel()
+                .WithHodAccounts(pendingHoDAccounts)
+                .WithManagerAccounts(pendingManagerAccounts)
+                .WithSupportStaffAccounts(pendingSupportStaffApprovals)
+                .Build();
+
+                //WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
             return View("Pending", model);
         }
 
