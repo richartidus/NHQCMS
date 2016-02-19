@@ -296,11 +296,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Return a JSON result as to whether a specified group contains users of a specific nation.
+        /// Return a JSON result as to whether a specified group contains activated users of a specific nation.
         /// </summary>
-        /// <param name="groupId">Id of the group to check if users exist for.</param>
-        /// <param name="nationId">Id of the nation to check if users exist for within a group.</param>
-        /// <returns>Boolean value indicating whether the specified group contains users of a specific nation.</returns>
+        /// <param name="groupId">Id of the group to check if activated users exist for.</param>
+        /// <param name="nationId">Id of the nation to check if activated users exist for within a group.</param>
+        /// <returns>Boolean value indicating whether the specified group contains activated users of a specific nation.</returns>
         [HttpPost]
         public JsonResult GroupContainsUsersOfNation(int groupId, int nationId)
         {
