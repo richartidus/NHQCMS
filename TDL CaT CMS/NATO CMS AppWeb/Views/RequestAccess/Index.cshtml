@@ -193,7 +193,7 @@
         </div>
 
         <div class="col-md-12">
-            <hr/>
+            <hr />
 
             @Html.ActionLink("Cancel", "LogIn", new { controller = "User" }, new { @class = "btn btn-default" })
             <button class="btn btn-primary pull-right" type="submit">Send Request <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
@@ -253,7 +253,7 @@
         /// <field name="initialNationalities" type="String">Original HTML of the Nationality input contents at page load.</field>
         var initialNationalities;
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             /// <summary>Runs initialisation functions once the DOM is ready.</summary>
 
             assignInputsToVars();
@@ -302,7 +302,7 @@
                 userTypeInput
             ];
 
-            jQuery.each(inputsToCheck, function(index, input) {
+            jQuery.each(inputsToCheck, function (index, input) {
                 if (input.val() !== "" || input.hasClass("input-validation-error")) {
                     inputHelpers.showInput(input);
                 }
@@ -348,7 +348,7 @@
                     break;
             }
 
-            jQuery.each(inputsToRequire, function(index, input) {
+            jQuery.each(inputsToRequire, function (index, input) {
                 inputHelpers.showAndRequireInput(input);
             });
 
@@ -414,8 +414,7 @@
                     else {
                         inputHelpers.removeReadonlySelectList(userTypeInput);
                     }
-
-                    });
+                });
             }
         }
 
@@ -429,7 +428,7 @@
                 method: "POST",
                 url: "@Url.Action("GetAssociatedAgencies")",
                 data: { id: natoBodyId }
-            }).done(function(response) {
+            }).done(function (response) {
                 populateNatoAgencyDropdown(response.Values);
 
                 inputHelpers.enableForm(requestAccessForm);
@@ -444,7 +443,7 @@
 
             natoAgencyInput.append("<option/>");
 
-            jQuery.each(newAgencies, function(index, agency) {
+            jQuery.each(newAgencies, function (index, agency) {
                 natoAgencyInput.append(
                     $("<option/>").val(agency.Id).text(agency.Name)
                 );
