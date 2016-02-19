@@ -138,5 +138,21 @@ var inputHelpers = {
         /// <summary>Removes an input element's readonly attribute.</summary>
         /// <param name="element" type="object">jQuery object of the element to remove the readonly attribute from.</param>
         element.removeAttr('readonly');
+    },
+
+    applyReadonlySelectList: function (dropDownListElement) {
+        /// <summary> Makes a drop down list element readonly.</summary>
+        /// <param name="dropDownListElement" type="object">jQuery drop down list object to make readonly.</param>
+        inputHelpers.applyReadonlyElement(dropDownListElement);
+        dropDownListElement.find(':not(:selected)').attr('disabled', true);
+        dropDownListElement.find(':not(:selected)').attr('readonly', 'readonly');
+    },
+
+    removeReadonlySelectList: function (dropDownListElement) {
+        /// <summary> Removes a drop down list element's readonly attribute..</summary>
+        /// <param name="dropDownListElement" type="object">jQuery drop down list object to remove readonly attribute from..</param>
+        inputHelpers.removeReadonlyElement(dropDownListElement);
+        dropDownListElement.find(':not(:selected)').attr('disabled', false);
+        dropDownListElement.find(':not(:selected)').removeattr('readonly');
     }
 };
