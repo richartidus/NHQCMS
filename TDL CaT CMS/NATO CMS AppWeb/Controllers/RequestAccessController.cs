@@ -339,7 +339,8 @@ namespace Nato.Cms.App.Web.Controllers
                     userType = Role.NatoHeadOfDelegation;
                 }
             }
-            return userType;
+
+            return userType.Value;
         }
     }
 }
