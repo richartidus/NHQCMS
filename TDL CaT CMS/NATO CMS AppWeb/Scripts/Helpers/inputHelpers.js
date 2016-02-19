@@ -126,5 +126,17 @@ var inputHelpers = {
 
         var VALUE_NOT_FOUND = -1;
         return jQuery.inArray(inputHelpers.getValueAsInt(element), array) !== VALUE_NOT_FOUND;
+    },
+
+    applyReadonlyElement: function (element) {
+        /// <summary>Makes an input element readonly.</summary>
+        /// <param name="element" type="object">jQuery object of the element to make readonly.</param>
+        element.attr('readonly', 'readonly');
+    },
+
+    removeReadonlyElement: function (element) {
+        /// <summary>Removes an input element's readonly attribute.</summary>
+        /// <param name="element" type="object">jQuery object of the element to remove the readonly attribute from.</param>
+        element.removeAttr('readonly');
     }
 };
