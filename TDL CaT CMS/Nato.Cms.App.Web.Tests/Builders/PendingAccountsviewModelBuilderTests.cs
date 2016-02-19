@@ -5,6 +5,8 @@ using Nato.Cms.Domain.Repositories;
 using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Data.Tests;
+using Nato.Cms.Data;
 
 namespace Nato.Cms.App.Web.Tests.Builders
 {
@@ -20,13 +22,19 @@ namespace Nato.Cms.App.Web.Tests.Builders
         [TestMethod]
         public void Build_GivenHodAccounts_ReturnsViewModelWithHodAccounts()
         {
+            var account = new Account()
+            {
+                User = new User(1)
+            };
             var hodAccounts = new List<Account>()
             {
-                new Account(),
-                new Account(),
-                new Account()
+                account,
+                account,
+                account
             };
             var mockUnitOfWork = new Mock<UnitOfWork>();
+            var accountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(new List<Account>());
+            mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>()).Returns(accountRepository.Object);
             var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
 
             var viewModel = builder
