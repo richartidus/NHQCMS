@@ -13,6 +13,8 @@ namespace Nato.Cms.App.Web.Models
 
         public List<PendingAccountApprovalViewModel> PendingSupportStaffApprovals { get; set; }
 
+        public Role? ActualRole { get; set; }
+
         public PendingAccountsViewModel(
             List<PendingAccountApprovalViewModel> pendingHoDApprovals,
             List<PendingAccountApprovalViewModel> pendingManagerApprovals,
