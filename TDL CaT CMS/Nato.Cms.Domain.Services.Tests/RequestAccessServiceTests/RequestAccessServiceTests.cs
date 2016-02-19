@@ -5,7 +5,6 @@ using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
-using Nato.Cms.Domain.Services.RequestAccessService;
 
 namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 {
