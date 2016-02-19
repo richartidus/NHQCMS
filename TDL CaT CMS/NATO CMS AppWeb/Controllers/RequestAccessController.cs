@@ -40,6 +40,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IUrlService m_urlService;
 
         /// <summary>
+        /// Service for working with access requests.
+        /// </summary>
+        private readonly RequestAccessService _requestAccessService;
+
+        /// <summary>
         /// Create a new RequestAccessController and set repository members.
         /// </summary>
         /// <param name="logger">Service for adding log entries.</param>
@@ -57,6 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
             IMailHandler mailHandler)
             : base(logger, unitOfWork, membershipService, profileService)
         {
+            _requestAccessService = new RequestAccessService(unitOfWork);
             m_urlService = urlService;
             m_mailHandler = mailHandler;
         }
@@ -82,7 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index(AccessRequestViewModel model)
         {
             var view = default(ActionResult);
-
+            model.UserType = GetCorrectUserType(model);
             var validationResult = new AccessRequestValidator(model, UnitOfWork).Validate();
 
             if (!ModelState.IsValid || !validationResult.IsValid)
@@ -304,16 +310,36 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult GroupContainsUsersOfNation(int groupId, int nationId)
         {
-            var requestAccessService = new RequestAccessService(UnitOfWork);
             var group = GetRepository<Group>().Get(groupId);
             var nation = GetRepository<Nation>().Get(nationId);
-            var hasUsers = requestAccessService.GroupHasUsers(group, nation);
+            var hasUsers = _requestAccessService.GroupHasUsers(group, nation);
             var json = new
             {
                 HasUsers = hasUsers
             };
 
             return Json(json);
+        }
+
+        /// <summary>
+        /// Return the correct user type for an access request, depending on whether a group has users of a specified nation.
+        /// </summary>
+        /// <param name="model">Access request provided from the view.</param>
+        /// <returns>The correct user type for an access request.</returns>
+        private Role GetCorrectUserType(AccessRequestViewModel model)
+        {
+            var userType = model.UserType;
+            if (model.GroupId.HasValue)
+            {
+                var group = GetRepository<Group>().Get(model.GroupId.Value);
+                var nation = GetRepository<Nation>().Get(model.NationId);
+                var groupHasUsers = _requestAccessService.GroupHasUsers(group, nation);
+                if (!groupHasUsers)
+                {
+                    userType = Role.NatoHeadOfDelegation;
+                }
+            }
+            return userType;
         }
     }
 }
