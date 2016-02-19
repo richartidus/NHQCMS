@@ -305,16 +305,15 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GroupContainsUsersOfNation(int groupId, int nationId)
         {
             var requestAccessService = new RequestAccessService(UnitOfWork);
-            var result = default(JsonResult);
             var group = GetRepository<Group>().Get(groupId);
             var nation = GetRepository<Nation>().Get(nationId);
             var hasUsers = requestAccessService.GroupHasUsers(group, nation);
-            var jsonContainer = new JsonContainer()
+            var json = new
             {
-                Values = new { HasUsers = hasUsers }
+                HasUsers = hasUsers
             };
 
-            return Json(jsonContainer);
+            return Json(json);
         }
     }
 }
