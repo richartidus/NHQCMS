@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 namespace Nato.Cms.Domain.Services.RequestAccessService
 {
     /// <summary>
-    /// Service for working with the requesting of access the system.
+    /// Service for working with the requesting of access to the system.
     /// </summary>
     public class RequestAccessService
     {
