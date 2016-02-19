@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="RequestAccessService"/> class.
+        /// Creates a new instance of the Request Access Service.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to retrieve entities from.</param>
         public RequestAccessService(UnitOfWork unitOfWork)
@@ -28,13 +28,23 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
         }
 
         /// <summary>
-        /// Return a value indicating whether a <see cref="Group"/> has active users.
+        /// Return a value indicating whether a <see cref="Group"/> of a specfic <see cref="Nation"/> has active users.
         /// </summary>
         /// <param name="group">Group to determine whether has active users.</param>
+        /// <param name="nation">Nation to determine whether has active users.</param>
         /// <returns>Boolean value indicating whether a <see cref="Group"> has active users.</see>/></returns>
-        public bool GroupHasUsers(Group group)
+        public bool GroupHasUsers(Group group, Nation nation)
         {
-            throw new NotImplementedException();
+            bool groupHasUsers = false;
+            if (group != null && nation != null)
+            {
+                groupHasUsers = _unitOfWork.GetRepository<Account>()
+                  .Get(account => account.Group.Id == group.Id)
+                  .Where(account => account.User.Nationality.Id == nation.Id)
+                  .Where(account => account.Status == Account.AccountStatus.Activated)
+                  .Any();
+            }
+            return groupHasUsers;
         }
     }
 }
