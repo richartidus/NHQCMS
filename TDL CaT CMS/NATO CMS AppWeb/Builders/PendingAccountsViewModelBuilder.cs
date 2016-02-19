@@ -34,6 +34,11 @@ namespace Nato.Cms.App.Web.Builders
         private IEnumerable<Account> _hodAccounts = new List<Account>();
 
         /// <summary>
+        /// The pending accounts for Manager requested users.
+        /// </summary>
+        private IEnumerable<Account> _managerAccounts = new List<Account>();
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="PendingAccountsViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to retrieve repositories from.</param>
@@ -70,6 +75,7 @@ namespace Nato.Cms.App.Web.Builders
         /// <returns>Builder with the Manager accounts set.</returns>
         public PendingAccountsViewModelBuilder WithManagerAccounts(IEnumerable<Account> accounts)
         {
+            _managerAccounts = accounts;
             return this;
         }
 
@@ -90,7 +96,8 @@ namespace Nato.Cms.App.Web.Builders
         public PendingAccountsViewModel Build()
         {
             var hodAccountsViewModels = GetAccountsViewModel(_hodAccounts);
-            return new PendingAccountsViewModel(hodAccountsViewModels, new List<PendingAccountApprovalViewModel>(), new List<PendingAccountApprovalViewModel>());
+            var managerAccountsViewModels = GetAccountsViewModel(_managerAccounts);
+            return new PendingAccountsViewModel(hodAccountsViewModels, managerAccountsViewModels, new List<PendingAccountApprovalViewModel>());
         }
 
         /// <summary>

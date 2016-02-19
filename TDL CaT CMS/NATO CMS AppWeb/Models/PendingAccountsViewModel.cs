@@ -9,9 +9,9 @@ namespace Nato.Cms.App.Web.Models
     {
         public List<PendingAccountApprovalViewModel> PendingHoDApprovals { get; set; }
 
-        public List<PendingAccountApprovalViewModel> PendingManagerApprovals;
+        public List<PendingAccountApprovalViewModel> PendingManagerApprovals { get; set; }
 
-        public List<PendingAccountApprovalViewModel> PendingSupportStaffApprovals;
+        public List<PendingAccountApprovalViewModel> PendingSupportStaffApprovals { get; set; }
 
         public PendingAccountsViewModel(
             List<PendingAccountApprovalViewModel> pendingHoDApprovals,

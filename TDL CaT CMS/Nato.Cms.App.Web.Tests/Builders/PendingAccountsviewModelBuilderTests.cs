@@ -46,7 +46,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
             {
                 Assert.IsTrue(hodAccounts.Contains(approvalRequest.Account));
             }
-
         }
 
         /// <summary>
@@ -81,6 +80,72 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 .Build();
 
             CollectionAssert.AreEqual(viewModel.PendingHoDApprovals, new List<Account>());
+        }
+
+        /// <summary>
+        /// Test that providing a list of manager accounts stores the manager accounts in the view model constructed.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenManagerAccounts_ReturnsViewModelWithManagerAccounts()
+        {
+            var account = new Account()
+            {
+                User = new User(1)
+            };
+            var managerAccounts = new List<Account>()
+            {
+                account,
+                account,
+                account
+            };
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var accountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(new List<Account>());
+            mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>()).Returns(accountRepository.Object);
+            var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
+
+            var viewModel = builder
+                .CreateViewModel()
+                .WithManagerAccounts(managerAccounts)
+                .Build();
+
+            foreach (var approvalRequest in viewModel.PendingManagerApprovals)
+            {
+                Assert.IsTrue(managerAccounts.Contains(approvalRequest.Account));
+            }
+        }
+
+        /// <summary>
+        /// Test that providing a null value for the Manager accounts returns an empty list of <see cref="PendingAccountApprovalViewModel"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenNullManagerAccounts_ReturnsViewModelWithEmptyManagerAccountsList()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
+
+            var viewModel = builder
+                .CreateViewModel()
+                .WithManagerAccounts(new List<Account>())
+                .Build();
+
+            CollectionAssert.AreEqual(viewModel.PendingManagerApprovals, new List<Account>());
+        }
+
+        /// <summary>
+        /// Test that not  calling the <see cref="PendingAccountsViewModelBuilder.WithHodAccounts(IEnumerable{Account})"/> before the
+        /// <see cref="PendingAccountsViewModelBuilder.Build"/> method returns an empty list of <see cref="PendingAccountsViewModel"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenNotCallingWithManagerAccounts_ReturnsEmptyManagerAccountsList()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
+
+            var viewModel = builder
+                .CreateViewModel()
+                .Build();
+
+            CollectionAssert.AreEqual(viewModel.PendingManagerApprovals, new List<Account>());
         }
     }
 }
