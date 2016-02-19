@@ -25,17 +25,17 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
-        /// Account that is pending approval.
+        /// Gets and sets the account that is pending approval.
         /// </summary>
         public Account Account { get; set; }
 
         /// <summary>
-        /// The types of user that the account can be approved as.
+        /// Gets and sets the types of user that the account can be approved as.
         /// </summary>
         public SelectList UserTypes { get; set; }
 
         /// <summary>
-        /// The role that was selected by the approver.
+        /// Gets and sets the role that was selected by the approver.
         /// </summary>
         public Role? ActualRole { get; set; }
     }
