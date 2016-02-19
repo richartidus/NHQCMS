@@ -5,6 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
+using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
@@ -77,19 +78,31 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         }
 
         /// <summary>
+        /// Check that the case is not evaluated when selecting the user from the database by email address.
+        /// </summary>
+        [TestMethod]
+        public void SendPasswordResetEmail_GivenCaseSensitiveEmailAddress_DoesNotThrowException()
+        {
+            var listOfUsers = new List<User>
+            {
+                // Capital "E".
+                new User { Email = "Example@example.com" }
+            };
+            var mockUserRepository = GetMockUserRepository(listOfUsers);
+            MockRepositoryFacade.RegisterMockRepository(mockUserRepository.Object);
+            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object);
+
+            userPasswordReset.SendPasswordResetEmail("example@example.com", Guid.NewGuid(), DateTime.UtcNow);
+        }
+
+        /// <summary>
         /// Mock a User Repository with a list of users.
         /// </summary>
         /// <param name="listOfUsers">The list of users that the repository should return.</param>
         /// <returns>The mock unit of work for a User.</returns>
         private static Mock<GenericRepository<User>> GetMockUserRepository(IEnumerable<User> listOfUsers)
         {
-            var mockUnitOfWork = new Mock<GenericRepository<User>>();
-            mockUnitOfWork
-                .Setup(unitOfWork => unitOfWork
-                    .Get(It.IsAny<Expression<Func<User, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
-                .Returns(listOfUsers);
-
-            return mockUnitOfWork;
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(listOfUsers);
         }
     }
 }

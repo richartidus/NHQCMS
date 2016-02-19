@@ -38,7 +38,8 @@ namespace Nato.Cms.Domain.Services.UserService
             // check if user exists
             var userToResetPasswordFor = _unitOfWork
                 .GetRepository<User>()
-                .Get(user => user.Email == email)
+                .Get(user =>
+                    string.Equals(user.Email, email, StringComparison.OrdinalIgnoreCase))
                 .FirstOrDefault();
 
             if (userToResetPasswordFor == null)
@@ -47,6 +48,7 @@ namespace Nato.Cms.Domain.Services.UserService
             }
 
             // generate something that is stored in the database
+
 
             // with a timestamp
 
