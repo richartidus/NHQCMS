@@ -193,7 +193,6 @@ namespace Nato.Cms.App.Web.Controllers
                 .WithSupportStaffAccounts(pendingSupportStaffApprovals)
                 .Build();
 
-                //WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
             return View("Pending", model);
         }
 
