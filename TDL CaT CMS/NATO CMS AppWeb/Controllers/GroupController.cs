@@ -897,8 +897,7 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Group>().Get(model.GroupId);
 
             model.GroupName = group.Name;
-            model.UserTypes =
-                WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
+            model.UserTypes = GetUserTypesForRequest(group, GetCurrentUser().Nationality);
 
             return model;
         }
