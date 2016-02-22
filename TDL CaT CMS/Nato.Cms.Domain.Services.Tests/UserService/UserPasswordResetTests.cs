@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Linq.Expressions;
 using System.Net.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -160,12 +161,60 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         }
 
         /// <summary>
+        /// Ensures that the <see cref="UserPasswordReset.ValidateKey"/> method
+        /// returns true on a valid key.
+        /// </summary>
+        [TestMethod]
+        public void ValidateKey_GivenValidKey_ReturnsTrue()
+        {
+            var validKeys = new List<PasswordReset>
+            {
+                new PasswordReset(Guid.NewGuid().ToString(), DateTime.Now)
+            };
+
+            var mockPasswordResetRepository = GetMockPasswordResetRepository(validKeys);
+            MockRepositoryFacade.RegisterMockRepository(mockPasswordResetRepository.Object);
+            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object, GetMockMailHandler().Object, new Mock<IUrlService>().Object);
+
+            Assert.IsTrue(userPasswordReset.ValidateKey(validKeys.Single().Key));
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="UserPasswordReset.ValidateKey"/> method
+        /// returns false on a valid key.
+        /// </summary>
+        [TestMethod]
+        public void ValidateKey_GivenInvalidKey_ReturnsFalse()
+        {
+            var invalidKey = Guid.NewGuid().ToString();
+
+            var mockPasswordResetRepository = GetMockPasswordResetRepository(new List<PasswordReset>());
+            MockRepositoryFacade.RegisterMockRepository(mockPasswordResetRepository.Object);
+            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object, GetMockMailHandler().Object, new Mock<IUrlService>().Object);
+
+            Assert.IsFalse(userPasswordReset.ValidateKey(invalidKey));
+        }
+
+        /// <summary>
         /// Get the Password Reset Timeout from the Web Configuration.
         /// </summary>
         /// <returns>Time to add in minuets.</returns>
         protected virtual int GetPasswordResetTimeout()
         {
             return 30;
+        }
+
+        /// <summary>
+        /// Mock a Password Reset Repository with a list of password resets.
+        /// </summary>
+        /// <param name="listOfPasswordResets">The list of password resets that the repository should return.</param>
+        /// <returns>The mock unit of work for a PasswordReset.</returns>
+        private static Mock<GenericRepository<PasswordReset>> GetMockPasswordResetRepository(
+            IEnumerable<PasswordReset> listOfPasswordResets)
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<
+                GenericRepository<PasswordReset>,
+                PasswordReset>(listOfPasswordResets);
         }
 
         /// <summary>

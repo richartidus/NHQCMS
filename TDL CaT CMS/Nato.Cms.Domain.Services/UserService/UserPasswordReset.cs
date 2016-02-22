@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Net.Mail;
 using System.Text;
+using DocumentFormat.OpenXml.Office2010.PowerPoint;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
@@ -110,6 +111,19 @@ namespace Nato.Cms.Domain.Services.UserService
             // sends email.
             _mailHandler
                 .SendMessage(_mailMessage);
+        }
+
+        /// <summary>
+        /// Check if the key is valid.
+        /// </summary>
+        /// <param name="key">Key to check.</param>
+        /// <returns>True if valid.</returns>
+        public bool ValidateKey(string key)
+        {
+            return _unitOfWork
+                .GetRepository<PasswordReset>()
+                .Get(passwordReset => passwordReset.Key == key)
+                .Any();
         }
 
         /// <summary>
