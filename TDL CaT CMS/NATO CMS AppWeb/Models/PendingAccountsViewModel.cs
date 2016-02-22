@@ -32,12 +32,12 @@ namespace Nato.Cms.App.Web.Models
         public List<PendingAccountApprovalViewModel> PendingHoDApprovals { get; set; }
 
         /// <summary>
-        /// Gets or sets Pending requests for a Group Manager
+        /// Gets or sets Pending requests for a Group Manager.
         /// </summary>
         public List<PendingAccountApprovalViewModel> PendingManagerApprovals { get; set; }
 
         /// <summary>
-        /// Gets or sets pending requests for a Support Staff
+        /// Gets or sets pending requests for a Support Staff.
         /// </summary>
         public List<PendingAccountApprovalViewModel> PendingSupportStaffApprovals { get; set; }
 
