@@ -7,6 +7,8 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class PasswordReset : DataStoreEntityBase
     {
+        private const int MinumumLengthForKey = 32;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="PasswordReset"/> class.
         /// </summary>
@@ -14,6 +16,17 @@ namespace Nato.Cms.Models.Domain
         /// <param name="dateTime">Time that the password reset was made.</param>
         public PasswordReset(string key, DateTime dateTime)
         {
+            if (string.IsNullOrEmpty(key) ||
+                string.IsNullOrWhiteSpace(key))
+            {
+                throw new ArgumentException("Cannot be null, white space or empty", key);
+            }
+
+            if (key.Length < MinumumLengthForKey)
+            {
+                throw new ArgumentException("Cannot be less than 32 characters", key);
+            }
+
             Key = key;
             DateTime = dateTime;
         }

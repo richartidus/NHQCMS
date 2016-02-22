@@ -1,12 +1,14 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
+using System.Net.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -34,6 +36,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
             MockRepositoryFacade = UnitOfWorkMocker.MockUnitOfWork();
         }
 
+
         /// <summary>
         /// Ensure that the user is fetched from the database.
         /// </summary>
@@ -44,9 +47,12 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
             {
                 new User { Email = "example@example.com" }
             };
+            var mockPasswordResetRepository = new Mock<GenericRepository<PasswordReset>>();
+            mockPasswordResetRepository.Setup(repo => repo.Save(It.IsAny<PasswordReset>()));
+            MockRepositoryFacade.RegisterMockRepository(mockPasswordResetRepository.Object);
             var mockUserRepository = GetMockUserRepository(listOfUsers);
             MockRepositoryFacade.RegisterMockRepository(mockUserRepository.Object);
-            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object);
+            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object, GetMockMailHandler().Object, new Mock<IUrlService>().Object);
 
             userPasswordReset.SendPasswordResetEmail("example@example.com", Guid.NewGuid().ToString(), DateTime.UtcNow);
 
@@ -63,7 +69,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         {
             var mockUserRepository = GetMockUserRepository(new List<User>());
             MockRepositoryFacade.RegisterMockRepository(mockUserRepository.Object);
-            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object);
+            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object, new Mock<IMailHandler>().Object, new Mock<IUrlService>().Object);
 
             try
             {
@@ -89,8 +95,11 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
                 new User { Email = "Example@example.com" }
             };
             var mockUserRepository = GetMockUserRepository(listOfUsers);
+            var mockPasswordResetRepository = new Mock<GenericRepository<PasswordReset>>();
+            mockPasswordResetRepository.Setup(repo => repo.Save(It.IsAny<PasswordReset>()));
+            MockRepositoryFacade.RegisterMockRepository(mockPasswordResetRepository.Object);
             MockRepositoryFacade.RegisterMockRepository(mockUserRepository.Object);
-            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object);
+            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object, GetMockMailHandler().Object, new Mock<IUrlService>().Object);
 
             userPasswordReset.SendPasswordResetEmail("example@example.com", Guid.NewGuid().ToString(), DateTime.UtcNow);
         }
@@ -108,9 +117,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
             var mockUserRepository = GetMockUserRepository(listOfUsers);
             var mockPasswordResetRepository = new Mock<GenericRepository<PasswordReset>>();
             mockPasswordResetRepository.Setup(repo => repo.Save(It.IsAny<PasswordReset>()));
-            MockRepositoryFacade.RegisterMockRepository(mockUserRepository.Object);
             MockRepositoryFacade.RegisterMockRepository(mockPasswordResetRepository.Object);
-            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object);
+            MockRepositoryFacade.RegisterMockRepository(mockUserRepository.Object);
+            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object, GetMockMailHandler().Object, new Mock<IUrlService>().Object);
 
             var key = Guid.NewGuid().ToString();
             var date = DateTime.UtcNow;
@@ -121,6 +130,45 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         }
 
         /// <summary>
+        /// Test that the date passed in is modified with the Password Reset Timeout.
+        /// </summary>
+        [TestMethod]
+        public void SendPasswordResetEmail_GivenTime_AddPasswordResetTimeout()
+        {
+            var listOfUsers = new List<User>
+            {
+                new User { Email = "example@example.com" }
+            };
+
+            var key = Guid.NewGuid().ToString();
+            var mins = GetPasswordResetTimeout();
+
+            // Date passed in (representing DateTime.Now()).
+            var expectedDate = new DateTime(1999, 12, 1, 0, mins, 0);
+
+            var mockUserRepository = GetMockUserRepository(listOfUsers);
+            var mockPasswordResetRepository = new Mock<GenericRepository<PasswordReset>>();
+            mockPasswordResetRepository.Setup(repo => repo.Save(It.Is<PasswordReset>(passwordReset => passwordReset.Key == key && passwordReset.DateTime == expectedDate)));
+            MockRepositoryFacade.RegisterMockRepository(mockUserRepository.Object);
+            MockRepositoryFacade.RegisterMockRepository(mockPasswordResetRepository.Object);
+            var userPasswordReset = new UserPasswordReset(MockRepositoryFacade.Object, GetMockMailHandler().Object, new Mock<IUrlService>().Object);
+
+            // Date that we expect to be saved.
+            userPasswordReset.SendPasswordResetEmail("example@example.com", key, new DateTime(1999, 12, 1, 0, 0, 0));
+
+            mockPasswordResetRepository.Verify(repo => repo.Save(It.Is<PasswordReset>(i => i.Key == key && i.DateTime == expectedDate)), Times.Once);
+        }
+
+        /// <summary>
+        /// Get the Password Reset Timeout from the Web Configuration.
+        /// </summary>
+        /// <returns>Time to add in minuets.</returns>
+        protected virtual int GetPasswordResetTimeout()
+        {
+            return 30;
+        }
+
+        /// <summary>
         /// Mock a User Repository with a list of users.
         /// </summary>
         /// <param name="listOfUsers">The list of users that the repository should return.</param>
@@ -128,6 +176,19 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         private static Mock<GenericRepository<User>> GetMockUserRepository(IEnumerable<User> listOfUsers)
         {
             return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(listOfUsers);
+        }
+
+        /// <summary>
+        /// Creates a mock mail handler.
+        /// </summary>
+        /// <returns>Mocked mail handler.</returns>
+        private static Mock<IMailHandler> GetMockMailHandler()
+        {
+            var mockMailHandler = new Mock<IMailHandler>();
+            mockMailHandler
+                .Setup(mailHandler => mailHandler.NewMailMessageFromSystem(It.IsAny<string>(), null))
+                .Returns(new MailMessage());
+            return mockMailHandler;
         }
     }
 }
