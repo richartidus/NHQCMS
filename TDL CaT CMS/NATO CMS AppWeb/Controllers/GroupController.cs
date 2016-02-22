@@ -845,6 +845,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     var currentUser = GetCurrentUser();
+                    model.UserType = GetCorrectUserType(model);
                     var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser.CmsUser, UnitOfWork);
                     AccountHelper.NotifyApprovalUsers(
                         newAccount,
@@ -1045,6 +1046,24 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return userTypes;
+        }
+
+        /// <summary>
+        /// Return the correct user type for an access request, depending on whether a group has users of a specified nation.
+        /// </summary>
+        /// <param name="model">Access request provided from the view.</param>
+        /// <returns>The correct user type for an access request.</returns>
+        private Role GetCorrectUserType(RequestAccountViewModel model)
+        {
+            var userType = model.UserType;
+            var group = GetRepository<Group>().Get(model.GroupId);
+            var groupHasUsers = _requestAccessService.GroupHasUsers(group, GetCurrentUser().Nationality);
+            if (!groupHasUsers)
+            {
+                userType = Role.NatoHeadOfDelegation;
+            }
+
+            return userType;
         }
     }
 }
