@@ -818,8 +818,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Processes a request to join a group.
         /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
+        /// <param name="model">View model containing information regarding the access request.</param>
+        /// <returns>The Join List view or a view containing error messages.</returns>
         [HttpPost]
         public ActionResult Join(RequestAccountViewModel model)
         {
