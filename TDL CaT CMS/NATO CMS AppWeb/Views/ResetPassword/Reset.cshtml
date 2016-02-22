@@ -13,8 +13,10 @@
             {
                 <div class="panel-body">
                     @Html.ValidationSummary(true, null, new {@class = "alert alert-danger"})
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(model => model.Key)
 
-                    <p>Please provide your email address. We will send you an email containing further instructions.</p>
+                    <p>Please enter a new password.</p>
 
                     <div class="form-group">
                         @Html.LabelFor(model => model.NewPassword, new {@class = "col-md-4 control-label"})
