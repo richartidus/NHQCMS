@@ -3,9 +3,9 @@
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// View Model for reseting passwords.
+    /// View Model for requesting a password reset.
     /// </summary>
-    public class ResetPasswordViewModel
+    public class RequestResetPasswordViewModel
     {
         /// <summary>
         /// Gets or sets the email address of the user who has forgotten their password.
