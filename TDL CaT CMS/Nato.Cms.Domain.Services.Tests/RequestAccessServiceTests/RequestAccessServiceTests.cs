@@ -117,6 +117,5 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
                 Status = accountStatus
             };
         }
-
     }
 }
