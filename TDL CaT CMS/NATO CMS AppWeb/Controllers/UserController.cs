@@ -37,27 +37,27 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// The length of the creation token.
         /// </summary>
-        private const int CREATION_TOKEN_LENGTH = 24;
+        private const int CreationTokenLength = 24;
 
         /// <summary>
         /// MailHandler to use to send mail messages.
         /// </summary>
-        private readonly IMailHandler m_mailHandler;
+        private readonly IMailHandler _mailHandler;
 
         /// <summary>
         /// Service for resolving URLs within the application.
         /// </summary>
-        private readonly IUrlService m_urlService;
+        private readonly IUrlService _urlService;
 
         /// <summary>
-        /// Create a new AccountController and set repository members.
+        /// Initializes a new instance of the <see cref="UserController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="membershipService">Service to access ASP.NET membership data.</param>
         /// <param name="profileService">Service to access ASP.NET profile data.</param>
-        /// <param name="urlService"></param>
-        /// <param name="mailHandler"></param>
+        /// <param name="urlService">Service to create system specific URLs.</param>
+        /// <param name="mailHandler">Service for sending messages to users.</param>
         public UserController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -67,8 +67,8 @@ namespace Nato.Cms.App.Web.Controllers
             IMailHandler mailHandler)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            m_urlService = urlService;
-            m_mailHandler = mailHandler;
+            _urlService = urlService;
+            _mailHandler = mailHandler;
         }
 
         /// <summary>
@@ -256,8 +256,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var workflow = AccessRequestFactory.GetWorkflowForAccount(
                     targetAccount,
                     UnitOfWork,
-                    m_urlService,
-                    m_mailHandler);
+                    _urlService,
+                    _mailHandler);
 
                 var currentUser = GetCurrentUser();
 
@@ -757,7 +757,7 @@ namespace Nato.Cms.App.Web.Controllers
                             GetRepository<User>().Delete(rejectedUser.Id);
                         }
 
-                        m_mailHandler.SendMessage(email);
+                        _mailHandler.SendMessage(email);
 
                         transaction.Commit();
 
@@ -793,7 +793,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>MailMessage to send to the user which owns the rejected account.</returns>
         private MailMessage GetRejectionEmail(Account rejectedAccount, SystemUser userRejecting, string reason)
         {
-            var email = m_mailHandler.NewMailMessageFromSystem(
+            var email = _mailHandler.NewMailMessageFromSystem(
                 rejectedAccount.User.Email,
                 rejectedAccount.User.AdditionalEmail);
             email.Subject = "CMS Account Rejected";
@@ -865,7 +865,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if token is in a valid format, false otherwise.</returns>
         private static bool CheckCreationTokenFormat(string token)
         {
-            return token != null && token.Length == CREATION_TOKEN_LENGTH;
+            return token != null && token.Length == CreationTokenLength;
         }
 
         /// <summary>
