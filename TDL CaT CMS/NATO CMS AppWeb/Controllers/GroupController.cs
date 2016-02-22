@@ -1042,9 +1042,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var items = new Dictionary<int, string>();
-                items.Add((int)Role.NatoHeadOfDelegation, EnumHelper.GetValueDisplayName<Role>(Role.NatoHeadOfDelegation));
-                userTypes = new SelectList(items, "key", "value");
+                userTypes = WebEnumHelper.GetSelectListWithRole(Role.NatoHeadOfDelegation);
             }
 
             return userTypes;

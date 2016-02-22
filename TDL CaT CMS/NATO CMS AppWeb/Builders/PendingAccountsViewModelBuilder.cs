@@ -134,9 +134,7 @@ namespace Nato.Cms.App.Web.Builders
             var userTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
             if (!_requestAccessService.GroupHasUsers(account.Group, account.User.Nationality))
             {
-                var items = new Dictionary<int, string>();
-                items.Add((int)Role.NatoHeadOfDelegation, EnumHelper.GetValueDisplayName<Role>(Role.NatoHeadOfDelegation));
-                userTypes = new SelectList(items, "key", "value");
+                userTypes = WebEnumHelper.GetSelectListWithRole(Role.NatoHeadOfDelegation);
             }
 
             return userTypes;
