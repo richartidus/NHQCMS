@@ -2,7 +2,6 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Users.AspNet;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
@@ -77,7 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [AllowAnonymous]
         [RequireAnonymous]
-        public ActionResult Index(ResetPasswordViewModel viewModel)
+        public ActionResult Index(RequestResetPasswordViewModel viewModel)
         {
             var returnValue = View();
             if (ModelState.IsValid)
@@ -99,6 +98,14 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnValue;
+        }
+
+        [HttpGet]
+        [AllowAnonymous]
+        [RequireAnonymous]
+        public ActionResult Reset(string key)
+        {
+            return View();
         }
     }
 }
