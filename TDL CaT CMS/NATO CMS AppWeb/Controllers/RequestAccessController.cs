@@ -326,7 +326,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Access request provided from the view.</param>
         /// <returns>The correct user type for an access request.</returns>
-        private Role GetCorrectUserType(AccessRequestViewModel model)
+        private Role? GetCorrectUserType(AccessRequestViewModel model)
         {
             var userType = model.UserType;
             if (model.GroupId.HasValue)
@@ -340,7 +340,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
             }
 
-            return userType.Value;
+            return userType;
         }
     }
 }
