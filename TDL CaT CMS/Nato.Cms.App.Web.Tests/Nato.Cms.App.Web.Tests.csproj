@@ -115,7 +115,7 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
-    <Compile Include="Builders\PendingAccountsviewModelBuilderTests.cs" />
+    <Compile Include="Builders\PendingAccountsViewModelBuilderTests.cs" />
     <Compile Include="ConfigurationItemController_Tests.cs" />
     <Compile Include="ConfigurationItemEditionController_Tests.cs" />
     <Compile Include="ConfigurationItemModelConverter_Tests.cs" />

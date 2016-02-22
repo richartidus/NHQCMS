@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
     /// Tests for the <see cref="PendingAccountsViewModelBuilder"/> class.
     /// </summary>
     [TestClass]
-    public class PendingAccountsviewModelBuilderTests
+    public class PendingAccountsViewModelBuilderTests
     {
         /// <summary>
         /// Test that providing a list of hod accounts stores the hod accounts in the view model constructed.
