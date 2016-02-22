@@ -4,6 +4,8 @@ using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Tests.Helpers;
+using Nato.Cms.Models.Domain.Enums;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Tests.Helpers
 {
@@ -45,6 +47,26 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             }
 
             Assert.IsTrue(existsInSelectList);
+        }
+
+        /// <summary>
+        /// Tests that <see cref="WebEnumHelper.GetSelectListWithRole(Role)"/> returns a select list with the provided
+        /// role.
+        /// </summary>
+        [TestMethod]
+        public void GetSelectListWithRole_GivenRole_GivesSelectList()
+        {
+            var role = Role.NatoHeadOfDelegation;
+            var selectList = WebEnumHelper.GetSelectListWithRole(role);
+            var expectedSelectListItem = new SelectListItem()
+            {
+                Text = "Head of Delegation",
+                Value = Convert.ToInt32(Role.NatoHeadOfDelegation).ToString()
+            };
+            var items = selectList.Items.Cast<List<SelectListItem>>();
+            Assert.IsTrue(selectList.Count() == 1);
+            Assert.IsTrue(selectList.Any(selectListItem => selectListItem.Value == expectedSelectListItem.Value));
+            Assert.IsTrue(selectList.Any(selectListItem => selectListItem.Text == expectedSelectListItem.Text));
         }
     }
 }

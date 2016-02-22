@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Reflection;
 using System.Web.Mvc;
 using Nato.Cms.Common.Helpers;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -37,6 +38,18 @@ namespace Nato.Cms.App.Web.Helpers
 
             var selectList = new SelectList(listItems, "key", "value");
             return selectList;
+        }
+
+        /// <summary>
+        /// Return a new select list with the role provided.
+        /// </summary>
+        /// <param name="role">Role to include within the select list.</param>
+        /// <returns>Select list containing the role provided.</returns>
+        public static SelectList GetSelectListWithRole(Role role)
+        {
+            var items = new Dictionary<int, string>();
+            items.Add((int)role, EnumHelper.GetValueDisplayName<Role>(role));
+             return new SelectList(items, "key", "value");
         }
     }
 }
