@@ -21,6 +21,7 @@ using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
+using Nato.Cms.Domain.Services.RequestAccessService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -45,6 +46,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IUrlService _urlService;
 
         /// <summary>
+        /// Service for working with access requests.
+        /// </summary>
+        private readonly RequestAccessService _requestAccessService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="GroupController"/> class.
         /// </summary>
         /// /// <param name="logger">Service for adding log entries.</param>
@@ -67,6 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
             _urlService = urlService;
             _mailHandler = mailHandler;
             _notificationService = notificationService;
+            _requestAccessService = new RequestAccessService(unitOfWork);
         }
 
         /// <summary>
@@ -788,7 +795,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     GroupId = group.Id,
                     GroupName = group.Name,
-                    UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute))
+                    UserTypes = GetUserTypesForRequest(group, GetCurrentUser().Nationality)
                 };
 
                 result = View("JoinRequest", viewModel);
@@ -1016,6 +1023,31 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new RemoveGroupViewModel(group.Id, group.Name);
             return viewModel;
+        }
+
+        /// <summary>
+        /// Retrieves the correct user types within a select list for an access request.
+        /// </summary>
+        /// <param name="group">Group that the user is requesting access to.</param>
+        /// <param name="nation">Nation that the user belongs to.</param>
+        /// <returns>Select list containing the correct user types within a select list for an access request.</returns>
+        /// <remarks>If no users exist of the same nation, the select list will only contain the <see cref="Role.NatoHeadOfDelegation"/> role.</remarks>
+        private SelectList GetUserTypesForRequest(Group group, Nation nation)
+        {
+            var userTypes = default(SelectList);
+            var groupHasUsers = _requestAccessService.GroupHasUsers(group, nation);
+            if (groupHasUsers)
+            {
+                userTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
+            }
+            else
+            {
+                var items = new Dictionary<int, string>();
+                items.Add((int)Role.NatoHeadOfDelegation, EnumHelper.GetValueDisplayName<Role>(Role.NatoHeadOfDelegation));
+                userTypes = new SelectList(items, "key", "value");
+            }
+
+            return userTypes;
         }
     }
 }
