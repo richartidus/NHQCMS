@@ -32,21 +32,28 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Mail handler to use to send emails.
         /// </summary>
-        private readonly IMailHandler m_mailHandler;
+        private readonly IMailHandler _mailHandler;
 
         /// <summary>
         /// Notification service to be used by the controller
         /// </summary>
-        private readonly INotificationService m_notificationService;
+        private readonly INotificationService _notificationService;
 
         /// <summary>
         /// Service for generating URLs.
         /// </summary>
-        private readonly IUrlService m_urlService;
+        private readonly IUrlService _urlService;
 
         /// <summary>
-        /// Group controller constructor
+        /// Initializes a new instance of the <see cref="GroupController"/> class.
         /// </summary>
+        /// /// <param name="logger">Service for adding log entries.</param>
+        /// <param name="unitOfWork">Repositories to use for data access.</param>
+        /// <param name="membershipService">Service to use when working with ASP.NET membership.</param>
+        /// <param name="profileService">Service to use when accessing ASP.NET profile data.</param>
+        /// <param name="urlService">Service to create system specific URLs.</param>
+        /// <param name="mailHandler">Service for sending messages to users.</param>
+        /// <param name="notificationService">Service for providing notifications to users.</param>
         public GroupController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -57,9 +64,9 @@ namespace Nato.Cms.App.Web.Controllers
             INotificationService notificationService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            m_urlService = urlService;
-            m_mailHandler = mailHandler;
-            m_notificationService = notificationService;
+            _urlService = urlService;
+            _mailHandler = mailHandler;
+            _notificationService = notificationService;
         }
 
         /// <summary>
@@ -686,7 +693,7 @@ namespace Nato.Cms.App.Web.Controllers
                         string.Format(
                             "You have been removed from the group: {0}. Please contact the group manager if this has been done in error.",
                             group.Name);
-                    m_notificationService.SendNotification(
+                    _notificationService.SendNotification(
                         user,
                         group,
                         Notification.Categories.Information,
@@ -781,8 +788,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     GroupId = group.Id,
                     GroupName = group.Name,
-                    UserTypes =
-                        WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute))
+                    UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute))
                 };
 
                 result = View("JoinRequest", viewModel);
@@ -837,8 +843,8 @@ namespace Nato.Cms.App.Web.Controllers
                         newAccount,
                         MembershipService,
                         ProfileService,
-                        m_urlService,
-                        m_mailHandler,
+                        _urlService,
+                        _mailHandler,
                         UnitOfWork);
 
                     result = RedirectToAction("JoinList");
