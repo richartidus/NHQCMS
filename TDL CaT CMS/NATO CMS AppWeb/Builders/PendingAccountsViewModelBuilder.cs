@@ -103,7 +103,8 @@ namespace Nato.Cms.App.Web.Builders
         {
             var hodAccountsViewModels = GetAccountsViewModel(_hodAccounts);
             var managerAccountsViewModels = GetAccountsViewModel(_managerAccounts);
-            return new PendingAccountsViewModel(hodAccountsViewModels, managerAccountsViewModels, new List<PendingAccountApprovalViewModel>());
+            var supportAccountsViewModels = GetAccountsViewModel(_supportStaffAccounts);
+            return new PendingAccountsViewModel(hodAccountsViewModels, managerAccountsViewModels, supportAccountsViewModels);
         }
 
         /// <summary>
