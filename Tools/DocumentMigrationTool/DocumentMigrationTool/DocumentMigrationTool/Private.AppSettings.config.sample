@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+Private.AppSettings.config XML must exist in same location as Web.config.
+It must contain the following appSettings.
+-->
+<appSettings>
+  <!-- SharePoint settings -->
+  <add key="SharePoint_Site_Url" value="SHAREPOINT_NHQC3S_URL" />
+  <add key="CMS_System_Username" value="CMS_System_ACCOUNT_USERNAME" />
+  <add key="CMS_System_Password" value="CMS_System_ACCOUNT_PASSWORD" />
+
+  <!-- Existing document migration folder -->
+  <add key="Documents_Root_Folder" value="" />
+
+  <!-- Super user settings -->
+  <add key="InitialUser_Username" value="kernchen.andreas@hq.nato.int" />
+  <add key="InitialUser_Password" value="INITIAL_USER_PASSWORD" />
+</appSettings>
