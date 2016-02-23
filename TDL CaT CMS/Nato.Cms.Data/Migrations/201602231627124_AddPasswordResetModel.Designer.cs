@@ -7,13 +7,13 @@ namespace Nato.Cms.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.1-30610")]
-    public sealed partial class AddUserToPasswordResetModel : IMigrationMetadata
+    public sealed partial class AddPasswordResetModel : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddUserToPasswordResetModel));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddPasswordResetModel));
         
         string IMigrationMetadata.Id
         {
-            get { return "201602231123178_AddUserToPasswordResetModel"; }
+            get { return "201602231627124_AddPasswordResetModel"; }
         }
         
         string IMigrationMetadata.Source
