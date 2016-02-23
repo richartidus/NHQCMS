@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+Private.ConnectionStrings.config XML must exist in same location as Web.config.
+It must contain the following connection strings.
+-->
+<connectionStrings>
+  <add name="cmsDbContext" providerName="System.Data.SqlClient" connectionString="Data Source=CMS_DB_SERVER; Initial Catalog=CMS_DB_NAME; Integrated Security=True" />
+  <add name="ExtranetDirectory" connectionString="Data Source=EXTRANET_DB_SERVER; Initial Catalog=ExtranetDirectory; Integrated Security=True" />
+</connectionStrings>
