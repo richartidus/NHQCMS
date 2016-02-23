@@ -877,9 +877,9 @@
     <Compile Include="Migrations\201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.Designer.cs">
       <DependentUpon>201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201602190855476_AddPasswordResetTable.cs" />
-    <Compile Include="Migrations\201602190855476_AddPasswordResetTable.Designer.cs">
-      <DependentUpon>201602190855476_AddPasswordResetTable.cs</DependentUpon>
+    <Compile Include="Migrations\201602231123178_AddUserToPasswordResetModel.cs" />
+    <Compile Include="Migrations\201602231123178_AddUserToPasswordResetModel.Designer.cs">
+      <DependentUpon>201602231123178_AddUserToPasswordResetModel.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -1697,8 +1697,8 @@
     <EmbeddedResource Include="Migrations\201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.resx">
       <DependentUpon>201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201602190855476_AddPasswordResetTable.resx">
-      <DependentUpon>201602190855476_AddPasswordResetTable.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201602231123178_AddUserToPasswordResetModel.resx">
+      <DependentUpon>201602231123178_AddUserToPasswordResetModel.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
