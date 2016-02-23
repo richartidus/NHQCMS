@@ -8,6 +8,10 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class ResetPasswordViewModel
     {
+        private const int MinLength = 6;
+
+        private const string MinLengthMessage = "Password must be greater than 6 characters.";
+
         /// <summary>
         /// Gets or sets the password reset token the user received via email.
         /// </summary>
@@ -20,6 +24,7 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [DataType(DataType.Password)]
         [DisplayName("New Password")]
+        [MinLength(MinLength, ErrorMessage = MinLengthMessage)]
         public string NewPassword { get; set; }
 
         /// <summary>
@@ -31,6 +36,7 @@ namespace Nato.Cms.App.Web.Models
         [Compare(
             "NewPassword",
             ErrorMessage = "The New Password and Confirm New Password fields do not match.")]
+        [MinLength(MinLength, ErrorMessage = MinLengthMessage)]
         public string ConfirmNewPassword { get; set; }
     }
 }
