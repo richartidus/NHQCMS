@@ -2,10 +2,13 @@
 using System.Linq;
 using System.Net.Mail;
 using System.Text;
-using DocumentFormat.OpenXml.Office2010.PowerPoint;
+using System.Web.Security;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 
@@ -37,6 +40,21 @@ namespace Nato.Cms.Domain.Services.UserService
         private readonly IUrlService _urlService;
 
         /// <summary>
+        /// Service for logging.
+        /// </summary>
+        private readonly ILogger _logger;
+
+        /// <summary>
+        /// Service for memberships.
+        /// </summary>
+        private readonly IMembershipService _membershipService;
+
+        /// <summary>
+        /// Service for profiles.
+        /// </summary>
+        private readonly IProfileService _profileService;
+
+        /// <summary>
         /// Email body.
         /// </summary>
         private readonly StringBuilder _body = new StringBuilder();
@@ -62,14 +80,23 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="unitOfWork">Pipeline to the database.</param>
         /// <param name="mailHandler">Mail handler.</param>
         /// <param name="urlService">Service for creating URLs.</param>
+        /// <param name="logger">Service for logging.</param>
+        /// <param name="membershipService">Service for memberships.</param>
+        /// <param name="profileService">Service for profiles.</param>
         public UserPasswordReset(
             UnitOfWork unitOfWork,
             IMailHandler mailHandler,
-            IUrlService urlService)
+            IUrlService urlService,
+            ILogger logger,
+            IMembershipService membershipService,
+            IProfileService profileService)
         {
             _unitOfWork = unitOfWork;
             _mailHandler = mailHandler;
             _urlService = urlService;
+            _logger = logger;
+            _membershipService = membershipService;
+            _profileService = profileService;
         }
 
         /// <summary>
@@ -100,13 +127,13 @@ namespace Nato.Cms.Domain.Services.UserService
 
             // generate password reset code and store in the database.
             _unitOfWork.GetRepository<PasswordReset>()
-                .Save(new PasswordReset(_key, time));
+                .Save(new PasswordReset(_key, time, _user));
 
             // create a mail message.
             _mailMessage = _mailHandler
                 .NewMailMessageFromSystem(email);
 
-            PopulateEmailBody();
+            PopulateResetPasswordLinkEmailBody();
 
             // sends email.
             _mailHandler
@@ -118,23 +145,121 @@ namespace Nato.Cms.Domain.Services.UserService
         /// </summary>
         /// <param name="key">Key to check.</param>
         /// <returns>True if valid.</returns>
-        public bool ValidateKey(string key)
+        public bool ValidKey(string key)
         {
             return _unitOfWork
                 .GetRepository<PasswordReset>()
-                .Get(passwordReset => passwordReset.Key == key)
+                .Get(passwordReset => passwordReset.Key == key &&
+                    passwordReset.DateTime >= DateTime.UtcNow)
                 .Any();
+        }
+
+        /// <summary>
+        /// Reset the users password.
+        /// </summary>
+        /// <param name="password">The password to reset to.</param>
+        /// <param name="key">The validation key.</param>
+        public void ResetPassword(string password, string key)
+        {
+            // Perform cleanup of the old keys that have expired.
+            CleanupExpiredPasswordResets();
+
+            // Reset users password.
+            try
+            {
+                _user = _unitOfWork.GetRepository<PasswordReset>()
+                    .Get(passwordReset => passwordReset.Key == key)
+                    .FirstOrDefault()
+                    .User;
+
+                SystemUser
+                    .GetByUser(_user, _membershipService, _profileService, _unitOfWork)
+                    .ResetPassword(password);
+
+                // Send email letting the user know that their password has been reset.
+                _mailMessage = _mailHandler
+                    .NewMailMessageFromSystem(_user.Email);
+
+                PopulateYourPasswordHasBeenChangedEmailBody();
+
+                // sends email.
+                _mailHandler
+                    .SendMessage(_mailMessage);
+            }
+            catch (ArgumentNullException argumentNullException)
+            {
+                _logger.Warn(argumentNullException.Message);
+            }
+            catch (NullReferenceException nullReferenceException)
+            {
+                _logger.Warn(nullReferenceException.Message);
+            }
+            catch (MembershipPasswordException membershipPasswordException)
+            {
+                _logger.Error(membershipPasswordException.Message);
+            }
+            finally
+            {
+                // Remove the key so that it cannot be used more than once.
+                ExpireCurrentPasswordReset(key);
+            }
+        }
+
+        /// <summary>
+        /// Update the password reset to mark it as used.
+        /// </summary>
+        /// <param name="key">The key relating to the password reset.</param>
+        private void ExpireCurrentPasswordReset(string key)
+        {
+            var currentPasswordReset =
+                _unitOfWork.GetRepository<PasswordReset>()
+                    .Get(passwordReset => passwordReset.Key == key)
+                    .FirstOrDefault();
+
+            if (currentPasswordReset != null)
+            {
+                currentPasswordReset.Archived = true;
+                _unitOfWork.GetRepository<PasswordReset>().Save(currentPasswordReset);
+            }
+        }
+
+        /// <summary>
+        /// Cleanup any password resets that have expired already.
+        /// </summary>
+        private void CleanupExpiredPasswordResets()
+        {
+            var expiredResets = _unitOfWork.GetRepository<PasswordReset>()
+                .Get(passwordReset => (passwordReset.DateTime < DateTime.UtcNow));
+
+            foreach (var passwordReset in expiredResets)
+            {
+                passwordReset.Archived = true;
+                _unitOfWork.GetRepository<PasswordReset>()
+                    .Save(passwordReset);
+            }
         }
 
         /// <summary>
         /// Populates the email body with the URL.
         /// </summary>
-        private void PopulateEmailBody()
+        private void PopulateResetPasswordLinkEmailBody()
         {
+            _mailMessage.Subject = "Password Reset";
             _body.AppendLine(
-                $"{_user.FirstName}, please click the link below to reset your password.");
+                $"{_user.FirstName}, please click the link below to reset your NATO CMS password.");
             _body.AppendLine(
                 _urlService.GetAbsoluteUrl("ResetPassword", "Reset", new { key = _key }));
+            _mailMessage.Body = _body.ToString();
+        }
+
+        /// <summary>
+        /// Populates the email body with a notification letting the user know that their password has been changed.
+        /// </summary>
+        private void PopulateYourPasswordHasBeenChangedEmailBody()
+        {
+            _mailMessage.Subject = "Your Password Has Been Reset";
+            _body.AppendLine(
+                $"{_user.FirstName}, you have successfully changed your NATO CMS password.");
             _mailMessage.Body = _body.ToString();
         }
     }
