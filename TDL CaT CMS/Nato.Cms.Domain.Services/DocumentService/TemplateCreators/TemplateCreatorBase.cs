@@ -52,7 +52,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         protected Stream GetTemplate()
         {
             var localStream = new MemoryStream();
-
             var sharePointStream = SharePointFile.OpenBinaryDirect(m_sharePointContext, GetTemplateRelativeUrl()).Stream;
             sharePointStream.CopyTo(localStream);
 
@@ -69,8 +68,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             m_sharePointContext.Load(documentContentType, type => type.DocumentTemplateUrl);
             m_sharePointContext.ExecuteQuery();
 
-            // Substring removes first '/' to create a relative URL.
-            return documentContentType.DocumentTemplateUrl.Substring(1);
+            // Substring removes first '/' to create a relative URL, as server sometime returns '//'.
+            var url = documentContentType.DocumentTemplateUrl;
+            if (url.StartsWith("//"))
+            {
+                url = url.Substring(1);
+            }
+
+            return url;
         }
     }
 }
