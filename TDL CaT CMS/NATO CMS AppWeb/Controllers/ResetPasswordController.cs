@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Web.Mvc;
+using DocumentFormat.OpenXml.Drawing;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
@@ -19,19 +20,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class ResetPasswordController : CmsController
     {
         /// <summary>
-        /// Pipeline to the database.
+        /// The <see cref="UserPasswordReset"/> service to use for resetting passwords.
         /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
-        /// <summary>
-        /// Service to manage sending email.
-        /// </summary>
-        private readonly IMailHandler _mailHandler;
-
-        /// <summary>
-        /// Service for handling URLs.
-        /// </summary>
-        private readonly IUrlService _urlService;
+        private readonly UserPasswordReset _userPasswordReset;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ResetPasswordController"/> class.
@@ -51,9 +42,13 @@ namespace Nato.Cms.App.Web.Controllers
                 IUrlService urlService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            _unitOfWork = unitOfWork;
-            _mailHandler = mailHandler;
-            _urlService = urlService;
+            _userPasswordReset = new UserPasswordReset(
+                UnitOfWork,
+                mailHandler,
+                urlService,
+                logger,
+                membershipService,
+                profileService);
         }
 
         /// <summary>
@@ -76,15 +71,15 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [AllowAnonymous]
         [RequireAnonymous]
+        [ValidateAntiForgeryToken]
         public ActionResult Index(RequestResetPasswordViewModel viewModel)
         {
             var returnValue = View();
             if (ModelState.IsValid)
             {
-                var passwordReset = new UserPasswordReset(_unitOfWork, _mailHandler, _urlService);
                 try
                 {
-                    passwordReset.SendPasswordResetEmail(
+                    _userPasswordReset.SendPasswordResetEmail(
                         viewModel.Email,
                         Guid.NewGuid().ToString(),
                         DateTime.UtcNow);
@@ -100,12 +95,46 @@ namespace Nato.Cms.App.Web.Controllers
             return returnValue;
         }
 
+        /// <summary>
+        /// Form to enter a new password for a password reset.
+        /// </summary>
+        /// <param name="key">The password reset token.</param>
+        /// <returns>Form to reset password.</returns>
         [HttpGet]
         [AllowAnonymous]
         [RequireAnonymous]
         public ActionResult Reset(string key)
         {
-            return View();
+            ActionResult result = View();
+
+            if (!_userPasswordReset.ValidKey(key))
+            {
+                Logger.Info($"Password reset key '{key}' is invalid.");
+
+                // Redirect to login on invalid key.
+                result = RedirectToAction("Login", "User");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Takes the new password from the user.
+        /// </summary>
+        /// <param name="viewModel">The users new password.</param>
+        /// <returns>Back to the login page.</returns>
+        [HttpPost]
+        [AllowAnonymous]
+        [RequireAnonymous]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reset(ResetPasswordViewModel viewModel)
+        {
+            if (ModelState.IsValid)
+            {
+                _userPasswordReset.ResetPassword(viewModel.NewPassword, viewModel.Key);
+            }
+
+            return RedirectToAction("Login", "User");
         }
     }
 }
