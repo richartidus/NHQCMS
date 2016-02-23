@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+Private.config XML must exist in same location as Web.config.
+It must contain the following appSettings.
+-->
+<appSettings>
+  <add key="SharePointUrl" value="http://nat001-dev-sp/sites/INITIALS/NHQC3S/" />
+</appSettings>

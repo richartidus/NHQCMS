@@ -16,6 +16,8 @@
 # WINDOWS FILES
 [Tt]humbs.db
 [Dd]esktop.ini
+# PRIVATE CONFIGURATION FILES
+[Pp]rivate.config
 ###########################################################
 # End of borwell customisation
 ###########################################################
