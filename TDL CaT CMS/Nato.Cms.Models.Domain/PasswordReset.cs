@@ -7,6 +7,9 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class PasswordReset : DataStoreEntityBase
     {
+        /// <summary>
+        /// Maximum length for the random key.
+        /// </summary>
         private const int MinumumLengthForKey = 32;
 
         /// <summary>
@@ -14,7 +17,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="key">Part of the URL that will make the URL unique.</param>
         /// <param name="dateTime">Time that the password reset was made.</param>
-        public PasswordReset(string key, DateTime dateTime)
+        /// <param name="user">The user to reset the password for.</param>
+        public PasswordReset(string key, DateTime dateTime, User user)
         {
             if (string.IsNullOrEmpty(key) ||
                 string.IsNullOrWhiteSpace(key))
@@ -27,14 +31,20 @@ namespace Nato.Cms.Models.Domain
                 throw new ArgumentException("Cannot be less than 32 characters", key);
             }
 
+            if (user == null)
+            {
+                throw new ArgumentException("User cannot be null");
+            }
+
             Key = key;
             DateTime = dateTime;
+            User = user;
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="PasswordReset"/> class.
         /// </summary>
-        internal PasswordReset()
+        protected PasswordReset()
         {
         }
 
@@ -47,5 +57,10 @@ namespace Nato.Cms.Models.Domain
         /// Gets time that the password reset was made.
         /// </summary>
         public DateTime DateTime { get; private set; }
+
+        /// <summary>
+        /// Gets the User requesting the password reset.
+        /// </summary>
+        public virtual User User { get; set; }
     }
 }
