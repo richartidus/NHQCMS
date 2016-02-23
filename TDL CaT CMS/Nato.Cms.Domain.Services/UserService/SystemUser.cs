@@ -645,7 +645,6 @@ namespace Nato.Cms.Domain.Services.UserService
                 {
                     throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
                 }
-
             }
         }
 
