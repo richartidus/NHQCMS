@@ -17,7 +17,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var key = Guid.NewGuid().ToString();
 
-            var passwordReset = new PasswordReset(key, DateTime.UtcNow);
+            var passwordReset = new PasswordReset(key, DateTime.UtcNow, new User());
 
             Assert.AreEqual(key, passwordReset.Key);
         }
@@ -30,7 +30,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             var date = DateTime.UtcNow;
 
-            var passwordReset = new PasswordReset(Guid.NewGuid().ToString(), date);
+            var passwordReset = new PasswordReset(Guid.NewGuid().ToString(), date, new User());
 
             Assert.AreEqual(date, passwordReset.DateTime);
         }
@@ -45,7 +45,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             try
             {
-                new PasswordReset(key, DateTime.UtcNow);
+                new PasswordReset(key, DateTime.UtcNow, new User());
                 Assert.Fail($"Did not throw {nameof(ArgumentException)}");
             }
             catch (ArgumentException)
@@ -64,7 +64,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             try
             {
-                new PasswordReset(key, DateTime.UtcNow);
+                new PasswordReset(key, DateTime.UtcNow, new User());
                 Assert.Fail($"Did not throw {nameof(ArgumentException)}");
             }
             catch (ArgumentException)
@@ -84,7 +84,24 @@ namespace Nato.Cms.Models.Domain.Tests
 
             try
             {
-                new PasswordReset(key, DateTime.UtcNow);
+                new PasswordReset(key, DateTime.UtcNow, new User());
+                Assert.Fail($"Did not throw {nameof(ArgumentException)}");
+            }
+            catch (ArgumentException)
+            {
+                // Nothing to do here, expected behavior was observed.
+            }
+        }
+
+        /// <summary>
+        /// Ensure that the <see cref="PasswordReset"/> cannot be initialized with a null user.
+        /// </summary>
+        [TestMethod]
+        public void PasswordReset_GivenNullUser_ThrowsArgumentException()
+        {
+            try
+            {
+                new PasswordReset("superrandomkeykeykey", DateTime.UtcNow, null);
                 Assert.Fail($"Did not throw {nameof(ArgumentException)}");
             }
             catch (ArgumentException)
