@@ -11,6 +11,8 @@
         <div class="panel panel-default">
             @using (Html.BeginForm(null, null, FormMethod.Post, new { @class = "form-horizontal reset-password-form" }))
             {
+                @Html.AntiForgeryToken()
+
                 <div class="panel-body">
                     @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
 
