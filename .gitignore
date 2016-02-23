@@ -17,7 +17,8 @@
 [Tt]humbs.db
 [Dd]esktop.ini
 # PRIVATE CONFIGURATION FILES
-[Pp]rivate.config
+[Pp]rivate.AppSettings.config
+[Pp]rivate.ConnectionStrings.config
 ###########################################################
 # End of borwell customisation
 ###########################################################
