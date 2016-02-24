@@ -398,6 +398,7 @@
 
         function onGroupChange() {
             /// <summary>Event handler for when the Group field is changed. Will set User Type to Head of Delegation if no users exist in the group for the nation.</summary>
+
             var selectedGroup = inputHelpers.getValueAsInt(groupInput);
             var selectedNationality = inputHelpers.getValueAsInt(nationalityInput);
             if (selectedGroup && selectedNationality) {
