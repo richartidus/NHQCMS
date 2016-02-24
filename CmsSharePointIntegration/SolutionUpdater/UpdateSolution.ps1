@@ -69,7 +69,7 @@ function FullUninstallSolution($Solution)
         Write-Host "Solution is deployed. Uninstalling..."
         Uninstall-SPSolution -Identity:$Solution.Name -Confirm:$false
     }
-    
+
     Write-Host "Removing solution..."
     WaitForNoJobsOnSolution($Solution)
     Remove-SPSolution -Identity:$Solution.Name -Confirm:$false
@@ -92,7 +92,7 @@ function FullUninstallSolution($Solution)
 function WaitForNoJobsOnSolution($Solution)
 {
     Write-Host "Waiting for '$($Solution.Name)' to have no jobs..." -NoNewline
-    
+
     while($Solution.JobExists){
         Write-Host "." -NoNewline
         Start-Sleep -Seconds:1
@@ -117,7 +117,7 @@ function WaitForNoJobsOnSolution($Solution)
 function EnsureFileExists($FilePath)
 {
     $fileExists = Test-Path $FilePath
-    
+
     if($fileExists -eq $false)
     {
         Write-Host "File was not found. A file was excepted at the path '$FilePath'."
@@ -178,7 +178,26 @@ function WaitForUserInput()
     Waits for a user to press any key.
 
     .DESCRIPTION
-    Displays a "Press any key to continue" prompt 
+    Displays a "Press any key to continue" prompt.
+    #>
+}
+
+function DownloadFile($PackageUri, $OutputFilename)
+{
+	Invoke-WebRequest -Uri $PackageUri -OutFile $OutputFilename
+
+	<#
+    .SYNOPSIS
+    Downloads a file.
+
+    .DESCRIPTION
+    Downloads a file from the provided URI to the directory the script is running from.
+
+    .PARAMETER PackageUri
+    The URI of the file to download.
+
+	.PARAMETER OutputFilename
+	The filename to give the retrieved file.
     #>
 }
 
@@ -196,12 +215,15 @@ if($approvalResult -ne $true)
     Exit
 }
 
+DownloadFile("http://v-ci/job/NAT001-CMS-BUILD-SP/58/artifact/CmsSharePointIntegration/Nato.Cms.SharePointIntegration/bin/Release/NATO%20CMS%20SharePoint%20Integration.wsp")
+
 $installedSolution = Get-SPSolution -Identity:$solutionName -ErrorAction:SilentlyContinue
 if($installedSolution -ne $null)
 {
     FullUninstallSolution($installedSolution)
 }
 
-InstallSolution("$PSScriptRoot\$solutionName")
+$currentFolder = Get-Location
+InstallSolution("$currentFolder\$solutionName")
 
 WaitForUserInput
