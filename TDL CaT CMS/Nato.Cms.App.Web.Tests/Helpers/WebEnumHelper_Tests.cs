@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         {
             var role = Role.NatoHeadOfDelegation;
             var selectList = WebEnumHelper.GetSelectListWithRole(role);
-            var expectedSelectListItem = new SelectListItem()
+            var expectedSelectListItem = new SelectListItem
             {
                 Text = "Head of Delegation",
                 Value = Convert.ToInt32(Role.NatoHeadOfDelegation).ToString()
