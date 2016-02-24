@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Allow a use to reset their password given an email address.
+        /// Allow a user to reset their password given an email address.
         /// </summary>
         /// <returns>Form to reset the password.</returns>
         [HttpGet]
