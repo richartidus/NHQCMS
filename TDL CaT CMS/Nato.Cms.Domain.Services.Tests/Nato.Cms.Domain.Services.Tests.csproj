@@ -87,6 +87,7 @@
     <Compile Include="PermissionService\PermissionChecker_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RecordOfMovementAndRevisionsDataBlockWriterTests.cs" />
+    <Compile Include="RequestAccessService\RequestAccessServiceTests.cs" />
     <Compile Include="UserService\SystemUserTests.cs" />
     <Compile Include="UserService\UserPasswordResetTests.cs" />
   </ItemGroup>
