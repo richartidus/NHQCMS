@@ -1,0 +1,47 @@
+﻿using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain;
+using System.Linq;
+
+namespace Nato.Cms.Domain.Services.RequestAccessService
+{
+    /// <summary>
+    /// Service for working with the requesting of access to the system.
+    /// </summary>
+    public class RequestAccessService
+    {
+        /// <summary>
+        /// Unit of work to retrieve entities from.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RequestAccessService"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work to retrieve entities from.</param>
+        public RequestAccessService(UnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        /// <summary>
+        /// Return a value indicating whether a <see cref="Group"/> of a specific <see cref="Nation"/> has active users.
+        /// </summary>
+        /// <param name="group">Group to determine whether has active users.</param>
+        /// <param name="nation">Nation to determine whether has active users.</param>
+        /// <returns>Boolean value indicating whether a <see cref="Group"> has active users.</see>/></returns>
+        public bool GroupHasUsers(Group group, Nation nation)
+        {
+            bool groupHasUsers = false;
+            if (group != null && nation != null)
+            {
+                groupHasUsers = _unitOfWork.GetRepository<Account>()
+                  .Get(account => account.Group.Id == group.Id)
+                  .Where(account => account.User.Nationality.Id == nation.Id)
+                  .Where(account => account.Status == Account.AccountStatus.Activated)
+                  .Any();
+            }
+
+            return groupHasUsers;
+        }
+    }
+}

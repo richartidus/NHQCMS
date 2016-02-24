@@ -21,6 +21,7 @@ using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
+using Nato.Cms.Domain.Services.RequestAccessService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -32,21 +33,33 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Mail handler to use to send emails.
         /// </summary>
-        private readonly IMailHandler m_mailHandler;
+        private readonly IMailHandler _mailHandler;
 
         /// <summary>
         /// Notification service to be used by the controller
         /// </summary>
-        private readonly INotificationService m_notificationService;
+        private readonly INotificationService _notificationService;
 
         /// <summary>
         /// Service for generating URLs.
         /// </summary>
-        private readonly IUrlService m_urlService;
+        private readonly IUrlService _urlService;
 
         /// <summary>
-        /// Group controller constructor
+        /// Service for working with access requests.
         /// </summary>
+        private readonly RequestAccessService _requestAccessService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="GroupController"/> class.
+        /// </summary>
+        /// <param name="logger">Service for adding log entries.</param>
+        /// <param name="unitOfWork">Repositories to use for data access.</param>
+        /// <param name="membershipService">Service to use when working with ASP.NET membership.</param>
+        /// <param name="profileService">Service to use when accessing ASP.NET profile data.</param>
+        /// <param name="urlService">Service to create system specific URLs.</param>
+        /// <param name="mailHandler">Service for sending messages to users.</param>
+        /// <param name="notificationService">Service for providing notifications to users.</param>
         public GroupController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -57,9 +70,10 @@ namespace Nato.Cms.App.Web.Controllers
             INotificationService notificationService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            m_urlService = urlService;
-            m_mailHandler = mailHandler;
-            m_notificationService = notificationService;
+            _urlService = urlService;
+            _mailHandler = mailHandler;
+            _notificationService = notificationService;
+            _requestAccessService = new RequestAccessService(unitOfWork);
         }
 
         /// <summary>
@@ -686,7 +700,7 @@ namespace Nato.Cms.App.Web.Controllers
                         string.Format(
                             "You have been removed from the group: {0}. Please contact the group manager if this has been done in error.",
                             group.Name);
-                    m_notificationService.SendNotification(
+                    _notificationService.SendNotification(
                         user,
                         group,
                         Notification.Categories.Information,
@@ -781,8 +795,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     GroupId = group.Id,
                     GroupName = group.Name,
-                    UserTypes =
-                        WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute))
+                    UserTypes = GetUserTypesForRequest(group, GetCurrentUser().Nationality)
                 };
 
                 result = View("JoinRequest", viewModel);
@@ -805,8 +818,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Processes a request to join a group.
         /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
+        /// <param name="model">View model containing information regarding the access request.</param>
+        /// <returns>The Join List view or a view containing error messages.</returns>
         [HttpPost]
         public ActionResult Join(RequestAccountViewModel model)
         {
@@ -832,13 +845,14 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     var currentUser = GetCurrentUser();
+                    model.UserType = GetCorrectUserType(model);
                     var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser.CmsUser, UnitOfWork);
                     AccountHelper.NotifyApprovalUsers(
                         newAccount,
                         MembershipService,
                         ProfileService,
-                        m_urlService,
-                        m_mailHandler,
+                        _urlService,
+                        _mailHandler,
                         UnitOfWork);
 
                     result = RedirectToAction("JoinList");
@@ -884,8 +898,7 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Group>().Get(model.GroupId);
 
             model.GroupName = group.Name;
-            model.UserTypes =
-                WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
+            model.UserTypes = GetUserTypesForRequest(group, GetCurrentUser().Nationality);
 
             return model;
         }
@@ -1010,6 +1023,47 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new RemoveGroupViewModel(group.Id, group.Name);
             return viewModel;
+        }
+
+        /// <summary>
+        /// Retrieves the correct user types within a select list for an access request.
+        /// </summary>
+        /// <param name="group">Group that the user is requesting access to.</param>
+        /// <param name="nation">Nation that the user belongs to.</param>
+        /// <returns>Select list containing the correct user types within a select list for an access request.</returns>
+        /// <remarks>If no users exist of the same nation, the select list will only contain the <see cref="Role.NatoHeadOfDelegation"/> role.</remarks>
+        private SelectList GetUserTypesForRequest(Group group, Nation nation)
+        {
+            var userTypes = default(SelectList);
+            var groupHasUsers = _requestAccessService.GroupHasUsers(group, nation);
+            if (groupHasUsers)
+            {
+                userTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
+            }
+            else
+            {
+                userTypes = WebEnumHelper.GetSelectListWithRole(Role.NatoHeadOfDelegation);
+            }
+
+            return userTypes;
+        }
+
+        /// <summary>
+        /// Return the correct user type for an access request, depending on whether a group has users of a specified nation.
+        /// </summary>
+        /// <param name="model">Access request provided from the view.</param>
+        /// <returns>The correct user type for an access request.</returns>
+        private Role GetCorrectUserType(RequestAccountViewModel model)
+        {
+            var userType = model.UserType;
+            var group = GetRepository<Group>().Get(model.GroupId);
+            var groupHasUsers = _requestAccessService.GroupHasUsers(group, GetCurrentUser().Nationality);
+            if (!groupHasUsers)
+            {
+                userType = Role.NatoHeadOfDelegation;
+            }
+
+            return userType;
         }
     }
 }

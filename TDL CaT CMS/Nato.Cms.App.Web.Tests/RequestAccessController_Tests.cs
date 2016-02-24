@@ -78,6 +78,7 @@ namespace Nato.Cms.App.Web.Tests
             var controller = GetController();
             controller.ModelState.AddModelError("TestError", "Test Error");
             var model = new AccessRequestViewModel();
+            model.UserType = Role.NatoUser;
 
             var result = controller.Index(model) as ViewResult;
 
