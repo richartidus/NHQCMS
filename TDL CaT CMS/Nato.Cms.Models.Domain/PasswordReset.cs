@@ -61,6 +61,6 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Gets the User requesting the password reset.
         /// </summary>
-        public virtual User User { get; set; }
+        public virtual User User { get; private set; }
     }
 }
