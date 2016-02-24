@@ -60,17 +60,17 @@ namespace Nato.Cms.Domain.Services.UserService
         private readonly StringBuilder _body = new StringBuilder();
 
         /// <summary>
-        /// Local store of the Key.
+        /// The key that identifies the password reset request.
         /// </summary>
         private string _key;
 
         /// <summary>
-        /// Private store of the User.
+        /// The user that has requested the password reset.
         /// </summary>
         private User _user;
 
         /// <summary>
-        /// Private store of the Mail Message.
+        /// The mail message that is to be sent to the user.
         /// </summary>
         private MailMessage _mailMessage;
 
