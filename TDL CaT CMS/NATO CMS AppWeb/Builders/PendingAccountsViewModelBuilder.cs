@@ -19,11 +19,6 @@ namespace Nato.Cms.App.Web.Builders
     public class PendingAccountsViewModelBuilder
     {
         /// <summary>
-        /// Unit of work to retrieve repositories from.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
-        /// <summary>
         /// Request Access Service for working with the requesting of access to the system.
         /// </summary>
         private readonly RequestAccessService _requestAccessService;
@@ -49,8 +44,7 @@ namespace Nato.Cms.App.Web.Builders
         /// <param name="unitOfWork">Unit of work to retrieve repositories from.</param>
         public PendingAccountsViewModelBuilder(UnitOfWork unitOfWork)
         {
-            _unitOfWork = unitOfWork;
-            _requestAccessService = new RequestAccessService(_unitOfWork);
+            _requestAccessService = new RequestAccessService(unitOfWork);
         }
 
         /// <summary>
