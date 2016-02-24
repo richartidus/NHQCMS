@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Services.UserService.Exceptions
         /// <summary>
         /// Initializes a new instance of the <see cref="UserNotFoundException"/> class.
         /// </summary>
-        /// <param name="message">Message.</param>
+        /// <param name="message">Message of the exception.</param>
         public UserNotFoundException(string message)
             : base(message)
         {
@@ -27,8 +27,8 @@ namespace Nato.Cms.Domain.Services.UserService.Exceptions
         /// <summary>
         /// Initializes a new instance of the <see cref="UserNotFoundException"/> class.
         /// </summary>
-        /// <param name="message">Message.</param>
-        /// <param name="innerException">Inner Exception.</param>
+        /// <param name="message">Message of the exception.</param>
+        /// <param name="innerException">Inner exception to construct new exception from.</param>
         public UserNotFoundException(string message, Exception innerException)
             : base(message, innerException)
         {
