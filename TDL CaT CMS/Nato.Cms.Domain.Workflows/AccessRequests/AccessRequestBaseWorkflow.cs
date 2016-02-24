@@ -224,9 +224,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                  var body = UnitOfWork.GetRepository<NatoAgency>()
                     .Get(m => m.Id == agencyId)
-                    .Select(b => b.SeniorNatoBody)
                     .FirstOrDefault();
-                organisationName = GetParticipatingEntityName<NatoBody>((int)body.Id);
+                organisationName = body.Name;
             }
 
             return organisationName;
