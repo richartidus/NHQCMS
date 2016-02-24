@@ -22,11 +22,11 @@ namespace Nato.Cms.App.Web.Tests.Builders
         [TestMethod]
         public void Build_GivenHodAccounts_ReturnsViewModelWithHodAccounts()
         {
-            var account = new Account()
+            var account = new Account
             {
                 User = new User(1)
             };
-            var hodAccounts = new List<Account>()
+            var hodAccounts = new List<Account>
             {
                 account,
                 account,
@@ -88,11 +88,11 @@ namespace Nato.Cms.App.Web.Tests.Builders
         [TestMethod]
         public void Build_GivenManagerAccounts_ReturnsViewModelWithManagerAccounts()
         {
-            var account = new Account()
+            var account = new Account
             {
                 User = new User(1)
             };
-            var managerAccounts = new List<Account>()
+            var managerAccounts = new List<Account>
             {
                 account,
                 account,
@@ -154,11 +154,11 @@ namespace Nato.Cms.App.Web.Tests.Builders
         [TestMethod]
         public void Build_GivenSupportStaffAccounts_ReturnsViewModelWithSupportStaffAccounts()
         {
-            var account = new Account()
+            var account = new Account
             {
                 User = new User(1)
             };
-            var supportStaffAccounts = new List<Account>()
+            var supportStaffAccounts = new List<Account>
             {
                 account,
                 account,

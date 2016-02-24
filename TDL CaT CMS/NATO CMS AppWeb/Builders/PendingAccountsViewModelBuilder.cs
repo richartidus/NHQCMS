@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Builders
         /// <summary>
         /// Define the HoD accounts to use in the process of building the view model.
         /// </summary>
-        /// <param name="accounts">Accounts to compose Hod approval requests from.</param>
+        /// <param name="accounts">Accounts to compose HoD approval requests from.</param>
         /// <returns>Builder with the HoD accounts set.</returns>
         public PendingAccountsViewModelBuilder WithHodAccounts(IEnumerable<Account> accounts)
         {
