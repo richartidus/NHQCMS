@@ -181,6 +181,7 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Controllers\ResetPasswordController.cs" />
     <Compile Include="Helpers\SharePointDocumentHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
     <Compile Include="Controllers\ReviewController.cs" />
@@ -213,6 +214,8 @@
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
     <Compile Include="Models\PendingAccountApprovalViewModel.cs" />
+    <Compile Include="Models\RequestResetPasswordViewModel.cs" />
+    <Compile Include="Models\ResetPasswordViewModel.cs" />
     <Compile Include="Ninject\GroupLogoServiceDependancyResolver.cs" />
     <Compile Include="Ninject\ImsHeaderLogoServiceDependancyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
@@ -1027,6 +1030,12 @@
     <Content Include="Views\ImsHeaderLogo\_DeleteHeaderLogoModal.cshtml" />
     <Content Include="Views\Documents\CheckIn.cshtml" />
     <Content Include="Views\DocumentReview\_AddContributerModal.cshtml" />
+    <Content Include="Views\ResetPassword\Index.cshtml" />
+    <Content Include="Views\ResetPassword\Success.cshtml" />
+    <Content Include="Views\ResetPassword\Reset.cshtml" />
+    <None Include="Web.Staging.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
