@@ -58,7 +58,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
                 Nationality = nation
             };
 
-            var accounts = new List<Account>()
+            var accounts = new List<Account>
             {
                GetTestAccount(group, user, Account.AccountStatus.Activated)
             };
@@ -87,7 +87,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
                 Nationality = nation
             };
 
-            var accounts = new List<Account>()
+            var accounts = new List<Account>
             {
                GetTestAccount(new NhqGroup(6, "Another Test Group"), user, Account.AccountStatus.Activated)
             };
@@ -110,7 +110,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
         /// <returns>A test <see cref="Account"/> class.</returns>
         private Account GetTestAccount(Group group, User user, Account.AccountStatus accountStatus)
         {
-            return new Account()
+            return new Account
             {
                 Group = group,
                 User = user,
