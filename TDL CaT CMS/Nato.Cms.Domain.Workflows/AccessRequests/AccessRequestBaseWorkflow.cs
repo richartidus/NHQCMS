@@ -141,7 +141,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             if (request.OrganisationId != null && request.OrganisationId != (int)User.NatoOrganisations.NHQC3S)
             {
                 var agency = GetNatoAgency(request.OrganisationId);
-                associatedBody = UnitOfWork.GetRepository<NatoBody>().Get(agency.SeniorNatoBodyId);
+                if (agency != null)
+                {
+                    associatedBody = UnitOfWork.GetRepository<NatoBody>().Get(agency.SeniorNatoBodyId);
+                }
             }
             else if (request.AssociatedBodyId != null && request.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
             {
@@ -219,13 +222,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>Organisation name for an agency.</returns>
         private string GetOrganisationNameForAgency(int? agencyId)
         {
-            var organisationName = default(string);
+            var organisationName = string.Empty;
             if (agencyId.HasValue)
             {
-                 var body = UnitOfWork.GetRepository<NatoAgency>()
-                    .Get(m => m.Id == agencyId)
-                    .FirstOrDefault();
-                organisationName = body.Name;
+                var body = UnitOfWork.GetRepository<NatoAgency>()
+                   .Get(agencyId.Value);
+                organisationName = body?.Name;
             }
 
             return organisationName;

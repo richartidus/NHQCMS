@@ -111,7 +111,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void OrganisationOnNonNhqc3s_Test()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            accessRequest.OrganisationId = AccessRequestTestShared.GetSampleNatoOrganisation().Id;
+            accessRequest.OrganisationId = AccessRequestTestShared.GetSampleNatoAgency().Id;
             accessRequest.AssociatedBodyId = null;
             accessRequest.Organisation = null;
             var workflowWithMocks = GetWorkflowForNewRequestWithMockedRepositories();
@@ -121,7 +121,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
-            Assert.AreEqual(AccessRequestTestShared.GetSampleNatoOrganisation().Name, passedUser.Organisation);
+            Assert.AreEqual(AccessRequestTestShared.GetSampleNatoAgency().Name, passedUser.Organisation);
         }
 
         /// <summary>
@@ -590,6 +590,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var mockNationRepo = AccessRequestTestShared.GetPreparedMockNationRepo();
             var mockSupportStaffRepo = AccessRequestTestShared.GetPreparedMockSupportStaffRepo();
             var mockNatoOrganisationRepo = AccessRequestTestShared.GetPreparedMockNatoBodyRepo();
+            var mockNatoAgencyRepo = AccessRequestTestShared.GetPreparedMockNatoAgencyRepo();
             var mockAccountRepo = AccessRequestTestShared.GetPreparedMockAccountRepository();
             var mockGroupRepo = AccessRequestTestShared.GetPreparedMockGroupRepository();
             var mockUserRepo = new Mock<GenericRepository<User>>();
@@ -604,6 +605,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
             mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
             mockUnitOfWork.RegisterMockRepository(mockNotificationRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNatoAgencyRepo.Object);
 
             var workflow = new AccessRequestUserHodWorkflow(
                 mockUnitOfWork.Object,
