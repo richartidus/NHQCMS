@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain
     public class PasswordReset : DataStoreEntityBase
     {
         /// <summary>
-        /// Maximum length for the random key.
+        /// Minimum length for the random key.
         /// </summary>
         private const int MinumumLengthForKey = 32;
 
