@@ -206,12 +206,6 @@ namespace Nato.Cms.App.Web.Models
         public int? AssociatedBodyId { get; set; }
 
         /// <summary>
-        /// ID of the NATO agency the user is associated with.
-        /// </summary>
-        [DisplayName("NATO Agency")]
-        public int? NatoAgencyId { get; set; }
-
-        /// <summary>
         /// The reason the user is requesting access.
         /// </summary>
         [Required]
