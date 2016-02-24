@@ -62,7 +62,7 @@ else
                     @Html.Hidden("AccountId", approvalRequest.Account.Id)
                     <div class="panel panel-default">
                         <div class="panel-heading" style="font-size: 24px;">
-                            @approvalRequest.Account.User.FirstName approvalRequest.Account.User.LastName
+                            @approvalRequest.Account.User.FirstName @approvalRequest.Account.User.LastName
                         </div>
 
                         <table class="table table-bordered">
