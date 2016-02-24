@@ -1,28 +1,26 @@
-using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.SharePoint;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Net.Mail;
-using System.Runtime.CompilerServices;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Helpers;
+using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Models.Domain.Exceptions;
-using Nato.Cms.Common.Helpers;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -31,11 +29,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class GroupController : CmsController
     {
-        /// <summary>
-        /// Service for generating URLs.
-        /// </summary>
-        private readonly IUrlService m_urlService;
-
         /// <summary>
         /// Mail handler to use to send emails.
         /// </summary>
@@ -47,17 +40,26 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly INotificationService m_notificationService;
 
         /// <summary>
+        /// Service for generating URLs.
+        /// </summary>
+        private readonly IUrlService m_urlService;
+
+        /// <summary>
         /// Group controller constructor
         /// </summary>
-        public GroupController(ILogger logger, UnitOfWork unitOfWork,
-            IMembershipService membershipService, IProfileService profileService,
-            IUrlService urlService, IMailHandler mailHandler, INotificationService notificationService)
+        public GroupController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService,
+            IUrlService urlService,
+            IMailHandler mailHandler,
+            INotificationService notificationService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_urlService = urlService;
             m_mailHandler = mailHandler;
             m_notificationService = notificationService;
-
         }
 
         /// <summary>
@@ -110,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [RequireSuperUser]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")]GroupViewModel model)
+        public ActionResult New([Bind(Exclude = "Id")] GroupViewModel model)
         {
             ActionResult returnResult = View(model);
             ValidateAlgorithmAndPrefixChoice(model);
@@ -125,8 +127,11 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         GetRepository<Group>().Save(group);
 
-                        SharePointAdmin.CreateGroupSite(model.Name, string.Format(
-                            "Site for the {0} group within the NATO CMS application.", group.Name));
+                        SharePointAdmin.CreateGroupSite(
+                            model.Name,
+                            string.Format(
+                                "Site for the {0} group within the NATO CMS application.",
+                                group.Name));
 
                         transaction.Commit();
                         returnResult = RedirectToAction("Manage");
@@ -136,8 +141,10 @@ namespace Nato.Cms.App.Web.Controllers
                         transaction.Rollback();
 
                         var errorReference = Logger.LogUnhandledException(ex);
-                        //TODO: Add handling of exceptions instead of catching all.
-                        ModelState.AddModelError(string.Empty,
+
+                        // TODO: Add handling of exceptions instead of catching all.
+                        ModelState.AddModelError(
+                            string.Empty,
                             "An unknown error occurred. If problems persist contact system support. Error reference: "
                             + errorReference);
 
@@ -151,6 +158,7 @@ namespace Nato.Cms.App.Web.Controllers
                 AddAvailableParentsToViewBag();
                 AddSupportGroupsToViewBag();
             }
+
             return returnResult;
         }
 
@@ -177,6 +185,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
+
             return view;
         }
 
@@ -208,8 +217,12 @@ namespace Nato.Cms.App.Web.Controllers
 
                         if (model.ExistingName != group.Name)
                         {
-                            SharePointAdmin.RenameGroupSite(model.ExistingName, group.Name, string.Format(
-                                "Site for the {0} group within the NATO CMS application.", group.Name));
+                            SharePointAdmin.RenameGroupSite(
+                                model.ExistingName,
+                                group.Name,
+                                string.Format(
+                                    "Site for the {0} group within the NATO CMS application.",
+                                    group.Name));
                         }
 
                         groupRepository.Save(group);
@@ -222,8 +235,10 @@ namespace Nato.Cms.App.Web.Controllers
                         transaction.Rollback();
 
                         var errorReference = Logger.LogUnhandledException(ex);
-                        //TODO: Add handling of exceptions instead of catching all. On uncaught exceptions don't show user exception message.
-                        ModelState.AddModelError(string.Empty,
+
+                        // TODO: Add handling of exceptions instead of catching all. On uncaught exceptions don't show user exception message.
+                        ModelState.AddModelError(
+                            string.Empty,
                             "An unknown error occurred. If problems persist contact system support. Error reference: "
                             + errorReference);
 
@@ -237,6 +252,7 @@ namespace Nato.Cms.App.Web.Controllers
                 AddAvailableParentsToViewBag();
                 AddSupportGroupsToViewBag();
             }
+
             return view;
         }
 
@@ -265,7 +281,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             group.SupportStaff = supportStaff;
             group.SupportStaffId = supportStaff.Id;
-
         }
 
         /// <summary>
@@ -277,7 +292,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (model.GroupType != GroupType.None && string.IsNullOrEmpty(model.DocumentPrefix))
             {
-                AddErrorToModelState<GroupViewModel>(m => m.DocumentPrefix, "Only groups with no group type can have no document prefix");
+                AddErrorToModelState<GroupViewModel>(
+                    m => m.DocumentPrefix,
+                    "Only groups with no group type can have no document prefix");
             }
         }
 
@@ -291,9 +308,18 @@ namespace Nato.Cms.App.Web.Controllers
             if (model.GroupType != currentModelType)
             {
                 if (model.GroupType == GroupType.CATLevel)
-                    AddErrorToModelState<GroupViewModel, GroupType>(m => m.GroupType, "System does not support conversion to Capability Team");
+                {
+                    AddErrorToModelState<GroupViewModel, GroupType>(
+                        m => m.GroupType,
+                        "System does not support conversion to Capability Team");
+                }
+
                 if (currentModelType == GroupType.CATLevel)
-                    AddErrorToModelState<GroupViewModel, GroupType>(m => m.GroupType, "System does not support conversion from Capability Team to another type");
+                {
+                    AddErrorToModelState<GroupViewModel, GroupType>(
+                        m => m.GroupType,
+                        "System does not support conversion from Capability Team to another type");
+                }
             }
         }
 
@@ -304,7 +330,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private static GroupViewModel ConvertToViewModel(Group group)
         {
-
             var viewGroup = new GroupViewModel
             {
                 Id = group.Id,
@@ -370,6 +395,7 @@ namespace Nato.Cms.App.Web.Controllers
                     DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
                 };
             }
+
             return group;
         }
 
@@ -382,13 +408,12 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
-
             HomeGroupModel homeModel;
             var homeGroupRepo = GetRepository<HomeGroupModel>();
             var group = GetRepository<Group>().Get(id);
             var groupView = ConvertToViewModel(group);
-            //groupView.DocumentTypes= _repositoryFacade.DocumentTypeRepository.Get().Select(dt => dt).ToList();
 
+            // groupView.DocumentTypes= _repositoryFacade.DocumentTypeRepository.Get().Select(dt => dt).ToList();
             var currentUser = GetCurrentUser();
             groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Role.GroupManager, group);
 
@@ -403,11 +428,11 @@ namespace Nato.Cms.App.Web.Controllers
                 homeModel = HomeGroupModel.CreateInstance(group);
                 homeGroupRepo.Save(homeModel);
             }
+
             var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
 
             return View("Index", viewModel);
         }
-
 
         /// <summary>
         /// Returns a view for editing the landing page of a specific group
@@ -443,6 +468,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     homelinksRepo.Save(link);
                 }
+
                 homeGroupRepo.Save(domainModel);
             }
 
@@ -470,7 +496,6 @@ namespace Nato.Cms.App.Web.Controllers
                 model.QuickLinks.Add(newLink);
                 GetRepository<HomeGroupModel>().Save(model);
             }
-
 
             var viewModel = HomeViewHelper.ConvertToViewModel(model);
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
@@ -529,10 +554,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The users role within the group.</returns>
         private Role GetUserRoleInGroup(User user, int groupId)
         {
-            var roleInGroup = GetRepository<Account>().Get(account =>
-                account.User.Id == user.Id
-                && account.Status == Account.AccountStatus.Activated
-                && account.Group.Id == groupId).Select(account => account.Role).First();
+            var roleInGroup = GetRepository<Account>().Get(
+                account =>
+                    account.User.Id == user.Id
+                    && account.Status == Account.AccountStatus.Activated
+                    && account.Group.Id == groupId).Select(account => account.Role).First();
 
             return roleInGroup;
         }
@@ -547,11 +573,13 @@ namespace Nato.Cms.App.Web.Controllers
             var participantsList = new List<ParticipantsViewModel>();
 
             var accounts = GetRepository<Account>().Get()
-                .Where(account =>
-                    account.Group.Id == groupId
-                    && account.Status == Account.AccountStatus.Activated)
-                .OrderBy(account =>
-                    account.User.LastName);
+                .Where(
+                    account =>
+                        account.Group.Id == groupId
+                        && account.Status == Account.AccountStatus.Activated)
+                .OrderBy(
+                    account =>
+                        account.User.LastName);
 
             foreach (var account in accounts)
             {
@@ -615,13 +643,17 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException entityNotFoundException)
             {
-                HandleRemoveParticipantExceptionHelper(entityNotFoundException, "Participant not found. They may have already been removed.  Refresh the list and try again.");
+                HandleRemoveParticipantExceptionHelper(
+                    entityNotFoundException,
+                    "Participant not found. They may have already been removed.  Refresh the list and try again.");
             }
             catch (Exception exception)
             {
-
-                HandleRemoveParticipantExceptionHelper(exception, "Error preparing the remove user from group modal. Please try again");
+                HandleRemoveParticipantExceptionHelper(
+                    exception,
+                    "Error preparing the remove user from group modal. Please try again");
             }
+
             return PartialView("_RemoveParticipantModal", viewModel);
         }
 
@@ -644,8 +676,8 @@ namespace Nato.Cms.App.Web.Controllers
 
                 using (var transaction = accountRepository.BeginTransaction())
                 {
-                    //once the delete has been actioned the properties on the account object become null. These variables store the objects temporarily so they can be used
-                    //later
+                    // once the delete has been actioned the properties on the account object become null. These variables store the objects temporarily so they can be used
+                    // later
                     var group = account.Group;
                     var user = account.User;
 
@@ -654,7 +686,10 @@ namespace Nato.Cms.App.Web.Controllers
                         string.Format(
                             "You have been removed from the group: {0}. Please contact the group manager if this has been done in error.",
                             group.Name);
-                    m_notificationService.SendNotification(user, group, Notification.Categories.Information,
+                    m_notificationService.SendNotification(
+                        user,
+                        group,
+                        Notification.Categories.Information,
                         notificationMessage);
                     transaction.Commit();
                     actionResult = Json(new { success = true });
@@ -662,17 +697,23 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (SmtpException smtpException)
             {
-                HandleRemoveParticipantExceptionHelper(smtpException,
+                HandleRemoveParticipantExceptionHelper(
+                    smtpException,
                     "Unable to send email to participant.  If the problem persists contact system support.");
             }
             catch (EntityNotFoundException entityNotFoundException)
             {
-                HandleRemoveParticipantExceptionHelper(entityNotFoundException, "Participant not found. They may already have been removed.  Refresh the page and try again.  If the problem persists please contact system support with the error reference:");
+                HandleRemoveParticipantExceptionHelper(
+                    entityNotFoundException,
+                    "Participant not found. They may already have been removed.  Refresh the page and try again.  If the problem persists please contact system support with the error reference:");
             }
             catch (Exception exception)
             {
-                HandleRemoveParticipantExceptionHelper(exception, "Error when moving participant. Please contact system support with error reference:");
+                HandleRemoveParticipantExceptionHelper(
+                    exception,
+                    "Error when moving participant. Please contact system support with error reference:");
             }
+
             return actionResult;
         }
 
@@ -685,7 +726,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var errorId = Logger.LogUnhandledException(exception);
             var modelErrorMessage = string.Format("{0} {1}", userMessage, errorId);
-            ModelState.AddModelError("", modelErrorMessage);
+            ModelState.AddModelError(string.Empty, modelErrorMessage);
         }
 
         /// <summary>
@@ -698,14 +739,18 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = GetCurrentUser();
 
             var groupViewModels = GetRepository<Group>().Get()
-                //Where groups have an active manager
+
+                // Where groups have an active manager
                 .Where(group => group.Accounts.Any(account => account.Role == Role.GroupManager))
-                .Select(group => new JoinGroupListViewModel
-                {
-                    Id = group.Id,
-                    Name = group.Name,
-                    UserStatusInGroup = GetAccountStatus(group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser.CmsUser)))
-                });
+                .Select(
+                    group => new JoinGroupListViewModel
+                    {
+                        Id = group.Id,
+                        Name = group.Name,
+                        UserStatusInGroup =
+                            GetAccountStatus(
+                                group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser.CmsUser)))
+                    });
 
             return View("JoinList", groupViewModels);
         }
@@ -726,15 +771,18 @@ namespace Nato.Cms.App.Web.Controllers
 
                 if (CurrentUserHasGroupAccount(group))
                 {
-                    throw new GroupAccountExistsException(String.Format(
-                        "Group {0} already contains an account for the current user.", group.Name));
+                    throw new GroupAccountExistsException(
+                        string.Format(
+                            "Group {0} already contains an account for the current user.",
+                            group.Name));
                 }
 
                 var viewModel = new RequestAccountViewModel
                 {
                     GroupId = group.Id,
                     GroupName = group.Name,
-                    UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute))
+                    UserTypes =
+                        WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute))
                 };
 
                 result = View("JoinRequest", viewModel);
@@ -745,7 +793,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (GroupAccountExistsException)
             {
-                result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", string.Empty);
+                result = GetErrorAlertView(
+                    "Group Account Exists",
+                    "You already have an account for this group.",
+                    string.Empty);
             }
 
             return result;
@@ -774,23 +825,37 @@ namespace Nato.Cms.App.Web.Controllers
 
                     if (CurrentUserHasGroupAccount(group))
                     {
-                        throw new GroupAccountExistsException(String.Format(
-                            "Group {0} already contains an account for the current user.", group.Name));
+                        throw new GroupAccountExistsException(
+                            string.Format(
+                                "Group {0} already contains an account for the current user.",
+                                group.Name));
                     }
 
                     var currentUser = GetCurrentUser();
                     var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser.CmsUser, UnitOfWork);
-                    AccountHelper.NotifyApprovalUsers(newAccount, MembershipService, ProfileService, m_urlService, m_mailHandler, UnitOfWork);
+                    AccountHelper.NotifyApprovalUsers(
+                        newAccount,
+                        MembershipService,
+                        ProfileService,
+                        m_urlService,
+                        m_mailHandler,
+                        UnitOfWork);
 
                     result = RedirectToAction("JoinList");
                 }
                 catch (EntityNotFoundException)
                 {
-                    result = GetErrorAlertView("Group Not Found", "The requested group could not be found.", string.Empty);
+                    result = GetErrorAlertView(
+                        "Group Not Found",
+                        "The requested group could not be found.",
+                        string.Empty);
                 }
                 catch (GroupAccountExistsException)
                 {
-                    result = GetErrorAlertView("Group Account Exists", "You already have an account for this group.", string.Empty);
+                    result = GetErrorAlertView(
+                        "Group Account Exists",
+                        "You already have an account for this group.",
+                        string.Empty);
                 }
             }
 
@@ -819,7 +884,8 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Group>().Get(model.GroupId);
 
             model.GroupName = group.Name;
-            model.UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
+            model.UserTypes =
+                WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
 
             return model;
         }
@@ -873,7 +939,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             var group = GetRepository<Group>().Get(id);
 
-
             if (group == null)
             {
                 result = new HttpNotFoundResult();
@@ -908,10 +973,11 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var accountId = GetRepository<Account>().Get(account =>
-                            account.User.Id == currentUser.CmsUser.Id
-                            && account.Group.Id == model.Id
-                            && account.Status == Account.AccountStatus.Activated)
+                        var accountId = GetRepository<Account>().Get(
+                            account =>
+                                account.User.Id == currentUser.CmsUser.Id
+                                && account.Group.Id == model.Id
+                                && account.Status == Account.AccountStatus.Activated)
                             .Select(account => account.Id).First();
 
                         GetRepository<Account>().Delete(accountId);

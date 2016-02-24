@@ -1,8 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
 
 namespace Nato.Cms.Common
 {
@@ -20,6 +16,5 @@ namespace Nato.Cms.Common
         {
             return DateTime.SpecifyKind(dateTime, DateTimeKind.Utc);
         }
-
     }
 }

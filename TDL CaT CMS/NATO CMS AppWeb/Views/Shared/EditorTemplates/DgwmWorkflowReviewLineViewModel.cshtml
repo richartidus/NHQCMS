@@ -1,6 +1,5 @@
+﻿@using Nato.Cms.Models.Domain.Enums
 @model Nato.Cms.App.Web.Models.DgwmWorkflowReviewLineViewModel
-@using Nato.Cms.App.Web.Helpers
-@using Nato.Cms.Models.Domain.Enums;
 @Html.HiddenFor(m => m.ReviewLineID)
 <tr>
     @Html.HiddenFor(m => m.Order)
@@ -10,13 +9,17 @@
         @Html.DisplayFor(m => m.ReviewerType)
         @if (Model.EditReviewer)
         {
-            { /*Guarantee that the Originator will never be moved*/}
+            {
+                /*Guarantee that the Originator will never be moved*/
+            }
+
             if (Model.AllowIncreaseOrder)
             {
                 <a class="btn btn-primary pull-right" style="margin-left: 5px;" onclick="IncreaseActionLine('@Model.Order', '@Url.Action("IncreaseReviewLineOrder", "DocumentReview")')">
                     <i class="fa fa-arrow-up"></i>
                 </a>
             }
+
             if (Model.AllowDecreaseOrder)
             {
                 <a class="btn btn-primary pull-right" onclick="DecreaseActionLine('@Model.Order', '@Url.Action("DecreaseReviewLineOrder", "DocumentReview")')">

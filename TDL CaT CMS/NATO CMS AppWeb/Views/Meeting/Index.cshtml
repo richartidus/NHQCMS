@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.MeetingIndexViewModel
+﻿@model Nato.Cms.App.Web.Models.MeetingIndexViewModel
 
 @{
     ViewBag.Title = string.Format("Meetings for {0}", Model.GroupName);
@@ -14,14 +14,14 @@
         @Html.ActionLink("New...", "New", new { id = Model.GroupId })
     </p>
     <div>
-        @{Html.RenderPartial("_MeetingList", Model.Meetings);}
+        @{ Html.RenderPartial("_MeetingList", Model.Meetings); }
     </div>
 </div>
 
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
     <script type="text/javascript">
-        $(document).ready(function () {
+        $(document).ready(function() {
             //Default sort table by the 2nd column.
             $(".sortable-table").DataTable().order([2, "desc"]).draw();
         });

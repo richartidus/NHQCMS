@@ -1,14 +1,16 @@
-using System;
+﻿using System;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.DgwmDocumentMappers
 {
-    class ActionSheetMetadataMapper : BaseDgwmDocumentMetadataMapper<ActionSheetContentType>
+    internal class ActionSheetMetadataMapper : BaseDgwmDocumentMetadataMapper<ActionSheetContentType>
     {
         public ActionSheetMetadataMapper(Revision revision, File sharePointFile)
-            : base(revision, new ActionSheetContentType(sharePointFile)) { }
+            : base(revision, new ActionSheetContentType(sharePointFile))
+        {
+        }
 
         protected override void UpdateAdditionalMetadata()
         {
@@ -19,19 +21,26 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
                 throw new NullReferenceException(
                     "Document associated with the revision could not be cast to an Ac322Document type.");
             }
-            ContentTypeInstance.ActionOfficerName = string.Format("{0} {1}. {2}, {3}",
-                ac322Document.ActionOfficer.NatoRankTitle.Name, ac322Document.ActionOfficer.FirstName[0],
-                ac322Document.ActionOfficer.LastName, ac322Document.ActionOfficer.GetParticipatingEntity().Abbreviation);
+
+            ContentTypeInstance.ActionOfficerName = string.Format(
+                "{0} {1}. {2}, {3}",
+                ac322Document.ActionOfficer.NatoRankTitle.Name,
+                ac322Document.ActionOfficer.FirstName[0],
+                ac322Document.ActionOfficer.LastName,
+                ac322Document.ActionOfficer.GetParticipatingEntity().Abbreviation);
             ContentTypeInstance.SignatureBlock = "Insert signature here...";
 
-            ContentTypeInstance.Originator = string.Format("{0} {1}. {2}, {3}",
-                ac322Document.ActionOfficer.NatoRankTitle.Name, ac322Document.ActionOfficer.FirstName[0],
-                ac322Document.ActionOfficer.LastName, ac322Document.ActionOfficer.GetParticipatingEntity().Abbreviation);
+            ContentTypeInstance.Originator = string.Format(
+                "{0} {1}. {2}, {3}",
+                ac322Document.ActionOfficer.NatoRankTitle.Name,
+                ac322Document.ActionOfficer.FirstName[0],
+                ac322Document.ActionOfficer.LastName,
+                ac322Document.ActionOfficer.GetParticipatingEntity().Abbreviation);
 
             ContentTypeInstance.Addressee = ac322Document.Addressee;
-            ContentTypeInstance.SeenBy = "";
-            ContentTypeInstance.ConcurrenceBy = "";
-            ContentTypeInstance.InputFrom = "";
+            ContentTypeInstance.SeenBy = string.Empty;
+            ContentTypeInstance.ConcurrenceBy = string.Empty;
+            ContentTypeInstance.InputFrom = string.Empty;
         }
     }
 }

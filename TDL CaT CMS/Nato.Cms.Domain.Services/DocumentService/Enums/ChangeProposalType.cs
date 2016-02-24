@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Enums
 {
@@ -9,6 +9,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Enums
     {
         [Display(Name = "Single Document")]
         SingleLink = 1,
+
         [Display(Name = "Multi Document")]
         MultiLink = 2
     }

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.CapabilityTeamDocumentMappers;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.DgwmDocumentMappers;
@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
     /// <summary>
     /// Factory class that gets the correct SharePoint metadata mapper for a document type.
     /// </summary>
-    static class SharePointMetadataMapperFactory
+    internal static class SharePointMetadataMapperFactory
     {
         /// <summary>
         /// Returns the required mapper for the type of document.
@@ -27,27 +27,33 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
             {
                 case "Working Paper":
                     mapper = new PaperMetadataMapper<WorkingPaperContentType>(
-                        revision, new WorkingPaperContentType(sharePointFile));
+                        revision,
+                        new WorkingPaperContentType(sharePointFile));
                     break;
                 case "Information Paper":
                     mapper = new PaperMetadataMapper<InformationPaperContentType>(
-                        revision, new InformationPaperContentType(sharePointFile));
+                        revision,
+                        new InformationPaperContentType(sharePointFile));
                     break;
                 case "Comment Sheet":
                     mapper = new PaperMetadataMapper<CommentSheetContentType>(
-                        revision, new CommentSheetContentType(sharePointFile));
+                        revision,
+                        new CommentSheetContentType(sharePointFile));
                     break;
                 case "Document":
                     mapper = new PaperMetadataMapper<DocumentPaperContentType>(
-                        revision, new DocumentPaperContentType(sharePointFile));
+                        revision,
+                        new DocumentPaperContentType(sharePointFile));
                     break;
                 case "Note":
                     mapper = new PaperMetadataMapper<NoteDocumentContentType>(
-                        revision, new NoteDocumentContentType(sharePointFile));
+                        revision,
+                        new NoteDocumentContentType(sharePointFile));
                     break;
                 case "Presentation":
                     mapper = new PaperMetadataMapper<PresentationContentType>(
-                        revision, new PresentationContentType(sharePointFile));
+                        revision,
+                        new PresentationContentType(sharePointFile));
                     break;
                 case "Change Proposal":
                     mapper = new ChangeProposalMetadataMapper(revision, sharePointFile);
@@ -74,8 +80,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
                     mapper = new ImstamDocumentMetadataMapper(revision, sharePointFile);
                     break;
                 default:
-                    throw new NotImplementedException(string.Format(
-                        "A SharePoint metadata mapper for document type '{0}' is not implemented.", revision.Document.Type.Name));
+                    throw new NotImplementedException(
+                        string.Format(
+                            "A SharePoint metadata mapper for document type '{0}' is not implemented.",
+                            revision.Document.Type.Name));
             }
 
             return mapper;

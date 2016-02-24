@@ -1,8 +1,4 @@
-using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -81,7 +77,7 @@ namespace Nato.Cms.App.Web.Models
         public bool All { get; set; }
 
         /// <summary>
-        /// When editing an Action Item, the Action Item has to exist within the Database. 
+        /// When editing an Action Item, the Action Item has to exist within the Database.
         /// If the element does exist, then the Success becomes true. On an Entity not found
         /// exception, the success is not modified and stays as false.
         /// </summary>

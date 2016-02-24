@@ -1,4 +1,4 @@
-@model IEnumerable<Nato.Cms.App.Web.Models.ImsHeaderLogoViewModel>
+﻿@model IEnumerable<Nato.Cms.App.Web.Models.ImsHeaderLogoViewModel>
 @{
     ViewBag.Title = "Manage IMS Header Logos";
 }
@@ -27,11 +27,11 @@
                 <td>
                     <img src="@Url.Content("~/Content/img/ImsHeaderLogo/" + item.ImageFileName)"
                          alt="The @item.DisplayName header logo."
-                         style="max-width: 800px; max-height: 400px;" />
+                         style="max-width: 800px; max-height: 400px;"/>
                 </td>
                 <td>
                     <button class="btn btn-danger btn-xs delete" data-header-id="@item.Id">
-                        <span title="Remove IMS Header" class="glyphicon glyphicon-remove" style="color:white"></span>
+                        <span title="Remove IMS Header" class="glyphicon glyphicon-remove" style="color: white"></span>
                     </button>
                 </td>
             </tr>
@@ -50,10 +50,10 @@
 <div id="delete-header-modal-container"></div>
 
 <script>
-    (function () {
-        $(".delete").click(function () {
+    (function() {
+        $(".delete").click(function() {
             var id = $(this).data("header-id");
-            $("#delete-header-modal-container").load(encodeURI("@Url.Action("DeleteModal", "ImsHeaderLogo")" + "/" + id), function () {
+            $("#delete-header-modal-container").load(encodeURI("@Url.Action("DeleteModal", "ImsHeaderLogo")" + "/" + id), function() {
                 $("#delete-header-modal").modal("show");
             });
         });

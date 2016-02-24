@@ -1,11 +1,11 @@
-using Microsoft.SharePoint.Client;
+﻿using Microsoft.SharePoint.Client;
 
 namespace Nato.Cms.SharePoint.Extensions
 {
     /// <summary>
     /// Extension methods for the SharePoint ClientContext class.
     /// </summary>
-    static class ClientContextExtensions
+    internal static class ClientContextExtensions
     {
         /// <summary>
         /// Loads the passed ClientObject and then immediately calls ExectueQuery.

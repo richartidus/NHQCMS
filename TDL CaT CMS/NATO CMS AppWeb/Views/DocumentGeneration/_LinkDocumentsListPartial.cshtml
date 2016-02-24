@@ -1,9 +1,7 @@
-@model Nato.Cms.App.Web.Models.LinkDocumentsListModel
+﻿@model Nato.Cms.App.Web.Models.LinkDocumentsListModel
 <style type="text/css">
-    #LinkDocumentsList table td:first-child {
-        width: 70%;
-    }
-</style>           
+    #LinkDocumentsList table td:first-child { width: 70%; }
+</style>
 @if (Model.Files != null)
 {
     <table class="table-bordered">
@@ -11,7 +9,9 @@
         {
             <tr>
                 <td>@file.Name</td>
-                <td><input id="@file.Id" class="btn btn-primary pull-right" value="Select" /></td>
+                <td>
+                    <input id="@file.Id" class="btn btn-primary pull-right" value="Select"/>
+                </td>
             </tr>
         }
     </table>

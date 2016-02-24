@@ -1,8 +1,8 @@
+﻿using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Nato.Cms.Domain.Repositories.Extensions
 {

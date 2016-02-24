@@ -1,4 +1,4 @@
-@model Enum
+﻿@model Enum
 
 @if (EnumHelper.IsValidForEnumHelper(ViewData.ModelMetadata))
 {
@@ -13,11 +13,11 @@
     }
 
     // Handle the unexpected case that nothing is selected
-    if (String.IsNullOrEmpty(displayName))
+    if (string.IsNullOrEmpty(displayName))
     {
         if (Model == null)
         {
-            displayName = String.Empty;
+            displayName = string.Empty;
         }
         else
         {

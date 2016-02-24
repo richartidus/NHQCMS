@@ -1,45 +1,38 @@
-using System;
+﻿using System;
 using System.IO;
-using DocumentFormat.OpenXml.Presentation;
 
 namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
 {
     /// <summary>
     /// Base implementation of the <see cref="IDocumentWriter"/> interface that other classes can inherit without reimplementing the basics
     /// </summary>
-    public abstract class DocumentWriterBase : IDocumentWriter, IDisposable
+    public abstract class DocumentWriterBase
+        : IDocumentWriter,
+            IDisposable
     {
-
+        private bool m_Disposed = false;
 
         private WordprocessingDocumentFacade m_WordDocumentFacade = default(WordprocessingDocumentFacade);
-
-        /// <summary>
-        /// The underlying word document that the writer will write to 
-        /// </summary>
-        protected WordprocessingDocumentFacade WordDocumentFacade
-        {
-            get
-            {
-                return m_WordDocumentFacade;
-            }
-            private set
-            {
-                m_WordDocumentFacade = value;
-            }
-        }
-
-        /// <summary>
-        /// Name of the document
-        /// </summary>
-        public string DocumentName { get; private set; }
-
-        private bool m_Disposed = false;
 
         protected DocumentWriterBase(string documentName, WordprocessingDocumentFacade document)
         {
             WordDocumentFacade = document;
             DocumentName = documentName;
         }
+
+        /// <summary>
+        /// The underlying word document that the writer will write to
+        /// </summary>
+        protected WordprocessingDocumentFacade WordDocumentFacade
+        {
+            get { return m_WordDocumentFacade; }
+            private set { m_WordDocumentFacade = value; }
+        }
+
+        /// <summary>
+        /// Name of the document
+        /// </summary>
+        public string DocumentName { get; private set; }
 
         public virtual void WriteDocument(string saveLocation)
         {
@@ -69,7 +62,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="disposing"></param>
         protected virtual void Dispose(bool disposing)
         {
-            if (!this.m_Disposed)
+            if (!m_Disposed)
             {
                 if (WordDocumentFacade != default(WordprocessingDocumentFacade))
                 {
@@ -77,7 +70,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
                 }
 
                 WordDocumentFacade = null;
-                this.m_Disposed = true;
+                m_Disposed = true;
             }
         }
 

@@ -1,4 +1,4 @@
-@using Nato.Cms.App.Web.Models
+﻿@using Nato.Cms.App.Web.Models
 @using Nato.Cms.Models.Domain.Enums
 @model Nato.Cms.App.Web.Models.DgwmWorkflowProcessViewModel
 @{
@@ -12,34 +12,42 @@
         @Html.HiddenFor(m => m.WorkFlowId)
         <table class="table table-responsive table-bordered sortable-table">
             <thead>
-                <tr>
-                    <td><b>Review Position</b></td>
-                    <td><b>Reviewer</b></td>
-                    <td><b>Current Status</b></td>
-                    <td><b>Comment</b></td>
-                </tr>
+            <tr>
+                <td>
+                    <b>Review Position</b>
+                </td>
+                <td>
+                    <b>Reviewer</b>
+                </td>
+                <td>
+                    <b>Current Status</b>
+                </td>
+                <td>
+                    <b>Comment</b>
+                </td>
+            </tr>
             </thead>
             <tbody>
-                @if (Model.IsEditing)
-                {
-                    @Html.EditorFor(m => m.ReviewLines)
-                }
-                else
-                {
-                    @Html.DisplayFor(m => m.ReviewLines)
-                }
+            @if (Model.IsEditing)
+            {
+                @Html.EditorFor(m => m.ReviewLines)
+            }
+            else
+            {
+                @Html.DisplayFor(m => m.ReviewLines)
+            }
             </tbody>
         </table>
-
     }
     <div class="alert alert-info" role="alert">
-        Current State: <b>@Html.DisplayFor(m => Model.State)</b><br />
+        Current State: <b>@Html.DisplayFor(m => Model.State)</b><br/>
         @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
-        {<p>
-            You are
-            the current
-            reviewer.
-        </p>
+        {
+            <p>
+                You are
+                the current
+                reviewer.
+            </p>
         }
     </div>
     @{
@@ -62,16 +70,15 @@
                 </div>
                 break;
         }
-
     }
 
     @Html.ActionLink("Document Details", "Document", "Documents", new { id = Model.DocumentId }, new { @class = "btn btn-primary" })
     @if (Model.IsActiveReviewer && Model.State != DgwmWorkflowState.Closed)
     {
-    if (Model.State != DgwmWorkflowState.iHubPublishing)
-    {
-        @Html.ActionLink("Change Order", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
-    }
+        if (Model.State != DgwmWorkflowState.iHubPublishing)
+        {
+            @Html.ActionLink("Change Order", "EditReviewLines", "DocumentReview", new { id = Model.WorkFlowId }, new { @class = "btn btn-primary" })
+        }
 
         if (!Model.ReviewLines.Last().IsCurrentReviewLine)
         {
@@ -129,7 +136,7 @@
                         <label for="comment" class="control-label">
                             @Html.DisplayNameFor(model => model.Comment):
                         </label>
-                        @Html.TextAreaFor(model => model.Comment, new { @class = "commentInput", autofocus = "" })
+                        @Html.TextAreaFor(model => model.Comment, new { @class = "commentInput", autofocus = string.Empty })
 
                     </div>
                 </div>
@@ -147,11 +154,12 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">Add Comment</h4>
             </div>
             <div class="modal-body" id="addCommentBody">
-                <!-- populated via Ajax  -->
+                <!-- populated via Ajax -->
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
@@ -161,122 +169,121 @@
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
 
-@{Html.RenderPartial("_AddContributerModal");}
+@{ Html.RenderPartial("_AddContributerModal"); }
 <script>
-        $('#submitComment').on("click", function () {
-            $('#commentForm').submit();
-        });
+    $('#submitComment').on("click", function() {
+        $('#commentForm').submit();
+    });
 
-        $('#submitContributer').on("click", function (event) {
-            event.preventDefault();
-            var form = $('#addContributerForm');
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("AddContributer", "DocumentReview")',
-                data: form.serialize(),
-                success: function () {
-                    document.location.reload(true);
-                }
-            });
-        })
-
-        $("#reviewChoice").on('change', function () {
-            var selectedVal = $(this).val();
-            if (selectedVal && selectedVal === "Rejected") {
-                $("#rejectedPanel").show();
-            }
-            else if (selectedVal && selectedVal === "Approved") {
-                $("#rejectedPanel").hide();
+    $('#submitContributer').on("click", function(event) {
+        event.preventDefault();
+        var form = $('#addContributerForm');
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("AddContributer", "DocumentReview")',
+            data: form.serialize(),
+            success: function() {
+                document.location.reload(true);
             }
         });
+    })
 
-        $("#SubmitReviewDecision").click(function () {
-            var form = $('#manageWorkflowForm');
-            var token = $('input[name="__RequestVerificationToken"]', form).val();
+    $("#reviewChoice").on('change', function() {
+        var selectedVal = $(this).val();
+        if (selectedVal && selectedVal === "Rejected") {
+            $("#rejectedPanel").show();
+        } else if (selectedVal && selectedVal === "Approved") {
+            $("#rejectedPanel").hide();
+        }
+    });
 
-            var data = {
-                __RequestVerificationToken: token,
-                Comment: $(".commentInput").val(),
-                Decision: $("#reviewChoice").val(),
-                SelectReviewerId: $("#rejectionReviewers").val(),
-                WorkFlowId: '@Model.WorkFlowId',
-                ReviewLines: '@Model.ReviewLines'
-            };
+    $("#SubmitReviewDecision").click(function() {
+        var form = $('#manageWorkflowForm');
+        var token = $('input[name="__RequestVerificationToken"]', form).val();
 
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("Vote","DocumentReview")',
-                data: data,
-                success: function () {
-                    window.location.reload();
-                }
-            });
+        var data = {
+            __RequestVerificationToken: token,
+            Comment: $(".commentInput").val(),
+            Decision: $("#reviewChoice").val(),
+            SelectReviewerId: $("#rejectionReviewers").val(),
+            WorkFlowId: '@Model.WorkFlowId',
+            ReviewLines: '@Model.ReviewLines'
+        };
 
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("Vote", "DocumentReview")',
+            data: data,
+            success: function() {
+                window.location.reload();
+            }
         });
 
-        $('.AddComment').on("click", function (event) {
-            event.preventDefault();
-            var data = {
-                id: $(this).data("review-line-id")
-            };
+    });
 
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("AddComment", "DocumentReview")',
-                data: data,
-                success: function (response) {
-                    $('#addCommentBody').html(response);
-                    $('#addComment').modal('show');
-                }
-            })
-        });
+    $('.AddComment').on("click", function(event) {
+        event.preventDefault();
+        var data = {
+            id: $(this).data("review-line-id")
+        };
 
-
-        $('#addContributerBtn').on("click", function (event) {
-            event.preventDefault();
-            var form = $('#manageWorkflowForm');
-            var token = $('input[name="__RequestVerificationToken"]', form).val();
-
-            var data = {
-                __RequestVerificationToken: token,
-                workflowId: '@Model.WorkFlowId'
-            };
-
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("GetAddContributerPartialView", "DocumentReview")',
-                data: data,
-                success: function (response) {
-                    $('#addContributerBody').html(response);
-                    $('#addContributer').modal('show');
-                }
-            });
-        });
-
-        $('#addComment').on('hidden.bs.modal', function () {
-            $('#addCommentBody').empty();
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("AddComment", "DocumentReview")',
+            data: data,
+            success: function(response) {
+                $('#addCommentBody').html(response);
+                $('#addComment').modal('show');
+            }
         })
+    });
 
-        $('.RemoveComment').on("click", function (event) {
-            $(this).attr("disabled", true);
-            event.preventDefault();
-            var form = $('#manageWorkflowForm');
-            var token = $('input[name="__RequestVerificationToken"]', form).val();
 
-            var data = {
-                __RequestVerificationToken: token,
-                id: $(this).data("comment-id"),
-                userId: '@Model.CurrentUser.Id'
-            };
+    $('#addContributerBtn').on("click", function(event) {
+        event.preventDefault();
+        var form = $('#manageWorkflowForm');
+        var token = $('input[name="__RequestVerificationToken"]', form).val();
 
-            $.ajax({
-                type: "POST",
-                url: '@Url.Action("RemoveComment", "DocumentReview")',
-                data: data,
-                success: function () {
-                    location.reload();
-                }
-            });
+        var data = {
+            __RequestVerificationToken: token,
+            workflowId: '@Model.WorkFlowId'
+        };
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("GetAddContributerPartialView", "DocumentReview")',
+            data: data,
+            success: function(response) {
+                $('#addContributerBody').html(response);
+                $('#addContributer').modal('show');
+            }
         });
-    
+    });
+
+    $('#addComment').on('hidden.bs.modal', function() {
+        $('#addCommentBody').empty();
+    })
+
+    $('.RemoveComment').on("click", function(event) {
+        $(this).attr("disabled", true);
+        event.preventDefault();
+        var form = $('#manageWorkflowForm');
+        var token = $('input[name="__RequestVerificationToken"]', form).val();
+
+        var data = {
+            __RequestVerificationToken: token,
+            id: $(this).data("comment-id"),
+            userId: '@Model.CurrentUser.Id'
+        };
+
+        $.ajax({
+            type: "POST",
+            url: '@Url.Action("RemoveComment", "DocumentReview")',
+            data: data,
+            success: function() {
+                location.reload();
+            }
+        });
+    });
+
 </script>

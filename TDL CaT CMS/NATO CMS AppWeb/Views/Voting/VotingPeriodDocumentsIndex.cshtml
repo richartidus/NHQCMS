@@ -1,5 +1,4 @@
-@using Nato.Cms.App.Web.Models;
-@model VotingPeriodIndexViewModel
+﻿@model Nato.Cms.App.Web.Models.VotingPeriodIndexViewModel
 
 @{
     ViewBag.Title = string.Format("Voting Management for {0}", Model.GroupName);
@@ -16,10 +15,9 @@
 </div>
 
 
-
 <script type="text/javascript">
 
-    $(document).ready(function () {
+    $(document).ready(function() {
         GetMeetingVotingInformation();
     });
 
@@ -32,7 +30,7 @@
             type: 'POST',
             datatype: 'json',
             data: postData,
-            success: function (returnData) {
+            success: function(returnData) {
                 $('#VotingPeriodsList').html(returnData);
                 $("#VotingPeriodsList").show();
             }

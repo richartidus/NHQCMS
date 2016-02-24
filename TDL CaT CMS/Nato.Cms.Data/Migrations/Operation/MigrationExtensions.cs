@@ -1,10 +1,6 @@
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Data.Entity.Migrations;
 using System.Data.Entity.Migrations.Infrastructure;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Data.Migrations.Operation
 {
@@ -70,11 +66,12 @@ namespace Nato.Cms.Data.Migrations.Operation
                 string table,
                 string foreignKeyColumn)
             {
-                _operation.DependentColumns.Add(new DependentColumn
-                {
-                    DependentTable = table,
-                    ForeignKeyColumn = foreignKeyColumn
-                });
+                _operation.DependentColumns.Add(
+                    new DependentColumn
+                    {
+                        DependentTable = table,
+                        ForeignKeyColumn = foreignKeyColumn
+                    });
 
                 return this;
             }

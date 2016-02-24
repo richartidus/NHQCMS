@@ -1,4 +1,4 @@
-namespace Nato.Cms.Domain.Services.DocumentService.Enums
+﻿namespace Nato.Cms.Domain.Services.DocumentService.Enums
 {
     /// <summary>
     /// Type of template to use when generating documents.

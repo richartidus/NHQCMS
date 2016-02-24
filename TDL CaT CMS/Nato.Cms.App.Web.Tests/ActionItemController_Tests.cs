@@ -1,4 +1,4 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -8,23 +8,23 @@ namespace Nato.Cms.App.Web.Tests
         /// <summary>
         /// A simple test that stores the result of the Action Item View Model in the Database.
         /// </summary>
-        //[TestMethod]
-        //public void ActionItemControllerCanSaveNewActionItem()
-        //{
-        //    var expected = new SaveResultViewModel { ExceptionMessage = "", Success = true };
-        //    var mockFacade = RepositoryFacadeMocker.MockFacade();
-        //    var controller = new ActionItemController(mockFacade.Object);
-        //    var viewModel = new ActionItemViewModel
-        //    {
-        //        ActionDescription = "Action Description",
-        //        MeetingId = 8,
-        //        Deadline = "1/8/2016",
-        //        NationsExempt = new List<DocumentOwnerViewModel> { new DocumentOwnerViewModel { Id = 1, Abbreviation = "ABC" } },
-        //        NationsIncluded = new List<DocumentOwnerViewModel> { new DocumentOwnerViewModel { Id = 1, Abbreviation = "DEF" } },
-        //        SilenceProcedure = false,
-        //    };
-        //    var result = controller.SaveActionItem(viewModel);
-            
-        //}
+        // [TestMethod]
+        // public void ActionItemControllerCanSaveNewActionItem()
+        // {
+        // var expected = new SaveResultViewModel { ExceptionMessage = "", Success = true };
+        // var mockFacade = RepositoryFacadeMocker.MockFacade();
+        // var controller = new ActionItemController(mockFacade.Object);
+        // var viewModel = new ActionItemViewModel
+        // {
+        // ActionDescription = "Action Description",
+        // MeetingId = 8,
+        // Deadline = "1/8/2016",
+        // NationsExempt = new List<DocumentOwnerViewModel> { new DocumentOwnerViewModel { Id = 1, Abbreviation = "ABC" } },
+        // NationsIncluded = new List<DocumentOwnerViewModel> { new DocumentOwnerViewModel { Id = 1, Abbreviation = "DEF" } },
+        // SilenceProcedure = false,
+        // };
+        // var result = controller.SaveActionItem(viewModel);
+
+        // }
     }
 }

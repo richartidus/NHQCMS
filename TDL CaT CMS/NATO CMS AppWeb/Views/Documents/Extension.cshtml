@@ -1,5 +1,4 @@
-@using Nato.Cms.App.Web.Models
-@using Nato.Cms.Models.Domain
+﻿@using Nato.Cms.Models.Domain
 @model  Nato.Cms.App.Web.Models.NewDocument.NewAc322ExtensionViewModel
 
 @{
@@ -7,7 +6,6 @@
 }
 
 <h2>@ViewBag.Title</h2>
-
 
 
 @using (Html.BeginForm("NewAc322Extension", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal" }))
@@ -61,8 +59,8 @@
                 new SelectList(
                     new[]
                     {
-                        new {Value = "false", Text = "Not Required"},
-                        new {Value = "true", Text = "Required"}
+                        new { Value = "false", Text = "Not Required" },
+                        new { Value = "true", Text = "Required" }
                     }, "Value", "Text"
                     ), new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.ActionSheetRequired)
@@ -75,8 +73,8 @@
                 new SelectList(
                     new[]
                     {
-                        new {Value = "false", Text = "Not Required"},
-                        new {Value = "true", Text = "Required"}
+                        new { Value = "false", Text = "Not Required" },
+                        new { Value = "true", Text = "Required" }
                     }, "Value", "Text"
                     ), new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.FrenchTranslationRequired)
@@ -182,8 +180,7 @@
             inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
             inputHelpers.hideInput($("#@Html.IdFor(model => model.Time)"));
             inputHelpers.hideInput($("#@Html.IdFor(model => model.ImsHeaderLogoId)"));
-        }
-        else {
+        } else {
             inputHelpers.showInput($("#@Html.IdFor(model => model.ActionType)"));
             inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.ImsHeaderLogoId)"));
             //set action type to none?
@@ -206,15 +203,15 @@
     function SetUpDateTimePicker() {
         ///<summary>Sets up the date picker for the End of comment or silence check box</summary>
 
-        $("#@Html.IdFor(model=>model.EndOfCommentOrSilence)").datepicker({
-            dateFormat: 'dd/mm/yy',
-            minDate:0
-        })
-        .on('change', function () {
-            $("#@Html.IdFor(model=>model.EndOfCommentOrSilence)").valid();
-        });
+        $("#@Html.IdFor(model => model.EndOfCommentOrSilence)").datepicker({
+                dateFormat: 'dd/mm/yy',
+                minDate: 0
+            })
+            .on('change', function() {
+                $("#@Html.IdFor(model => model.EndOfCommentOrSilence)").valid();
+            });
 
-        $.validator.addMethod('date', function (value, element, params) {
+        $.validator.addMethod('date', function(value, element, params) {
             if (this.optional(element)) {
                 return true;
             }
@@ -222,8 +219,7 @@
             var ok = true;
             try {
                 $.datepicker.parseDate('dd/mm/yy', value);
-            }
-            catch (err) {
+            } catch (err) {
                 ok = false;
             }
             return ok;
@@ -249,24 +245,24 @@
 
     function onDocumentDetailsChange() {
         ///<summary>Sets the document number displayed if the populated fields allow it</summary>
-        if ($("#@Html.IdFor(model=>model.SubType)").val() === "") {
+        if ($("#@Html.IdFor(model => model.SubType)").val() === "") {
             $("#DocumentNumber").empty();
             return;
         }
         DetermineDisplayActionControls();
 
         var jsonData = {
-            Type:$("#@Html.IdFor(model=>model.SubType)").val(),
+            Type: $("#@Html.IdFor(model => model.SubType)").val(),
             RelatedDocumentId: '@Model.Ac322DocumentId'
         };
 
 
         $.ajax("@Url.Action("GetNewAc322ExtendedNumber", "DocumentGeneration")",
-        {
-            data: JSON.stringify(jsonData),
-            contentType:"application/json",
-            method:"POST"
-        }
+                {
+                    data: JSON.stringify(jsonData),
+                    contentType: "application/json",
+                    method: "POST"
+                }
             )
             .done(function(response) {
                 if (response.Success === true) {
@@ -282,14 +278,14 @@
 
     }
 
-    $(document).ready(function () {
+    $(document).ready(function() {
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
         DetermineDisplayActionControls();
         SetUpDateTimePicker();
 
-        $("#@Html.IdFor(model=>model.ReleasabilityId)").change(onReleasabilityChange);
-        $("#@Html.IdFor(model=>model.SubType)").change(onDocumentDetailsChange);
+        $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
+        $("#@Html.IdFor(model => model.SubType)").change(onDocumentDetailsChange);
 
         $("#@Html.IdFor(model => model.ActionType)").change(onActionTypeChange);
 

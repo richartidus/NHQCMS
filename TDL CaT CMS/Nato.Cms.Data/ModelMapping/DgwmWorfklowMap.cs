@@ -1,9 +1,9 @@
-using System.Data.Entity.ModelConfiguration;
+﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    class DgwmWorfklowMap : EntityTypeConfiguration<DgwmWorkflow>
+    internal class DgwmWorfklowMap : EntityTypeConfiguration<DgwmWorkflow>
     {
         public DgwmWorfklowMap()
         {

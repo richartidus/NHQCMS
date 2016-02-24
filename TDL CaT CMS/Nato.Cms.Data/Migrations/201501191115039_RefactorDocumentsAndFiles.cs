@@ -1,4 +1,4 @@
-using Nato.Cms.Data.Migrations.Operation;
+﻿using Nato.Cms.Data.Migrations.Operation;
 
 namespace Nato.Cms.Data.Migrations
 {

@@ -1,9 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using System;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -19,14 +15,30 @@ namespace Nato.Cms.Models.Domain
         public const int NAME_MAX_LENGTH = 60;
 
         /// <summary>
+        /// The regex to check for a valid name.
+        /// </summary>
+        public readonly string m_NameValidRegex;
+
+        /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>
         private string m_Name = string.Empty;
 
         /// <summary>
-        /// The regex to check for a valid name.
+        /// Constructor
         /// </summary>
-        public readonly string m_NameValidRegex;
+        /// <param name="name">Name of the nato working structure entity</param>
+        /// <param name="nameValidRegex">Regex for validating name</param>
+        /// <param name="id">Database id of the working structure entity</param>
+        protected NatoWorkingStructureEntity(string name, string nameValidRegex, int id)
+            : base(id)
+        {
+            m_NameValidRegex = nameValidRegex;
+            if (!string.IsNullOrEmpty(name))
+            {
+                Name = name;
+            }
+        }
 
         /// <summary>
         /// Full name of the nation
@@ -37,11 +49,15 @@ namespace Nato.Cms.Models.Domain
             {
                 return m_Name;
             }
+
             set
             {
                 value = value.Trim();
                 if (NameContainsIlegalCharacters(value, m_NameValidRegex))
+                {
                     throw new ArgumentException("Name");
+                }
+
                 m_Name = value;
             }
         }
@@ -56,21 +72,6 @@ namespace Nato.Cms.Models.Domain
             var regEx = new Regex(nameRegex);
             var result = !regEx.IsMatch(name);
             return result;
-        }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="name">Name of the nato working structure entity</param>
-        /// <param name="nameValidRegex">Regex for validating name</param>
-        /// <param name="id">Database id of the working structure entity</param>
-        protected NatoWorkingStructureEntity(string name, string nameValidRegex, int id):base(id)          
-        {
-            m_NameValidRegex = nameValidRegex;
-            if (!string.IsNullOrEmpty(name))
-            {
-                Name = name;
-            }          
         }
 
         /// <summary>

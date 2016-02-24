@@ -1,26 +1,26 @@
-@model Nato.Cms.App.Web.Models.AccountViewModel
+﻿@model Nato.Cms.App.Web.Models.AccountViewModel
 <div class="col-md-6">
     <div class="panel panel-default">
         <div class="panel-heading">@Html.DisplayFor(account => account.Group)</div>
 
         <table class="table table-bordered">
             <tbody>
-                <tr>
-                    <td>@Html.DisplayNameFor(account => account.Status)</td>
-                    <td>@Html.DisplayFor(account => account.Status)</td>
-                </tr>
-                <tr>
-                    <td>@Html.DisplayNameFor(account => account.Role)</td>
-                    <td>@Html.DisplayFor(account => account.Role)</td>
-                </tr>
-                <tr>
-                    <td>@Html.DisplayNameFor(account => account.ApprovedByHeadOfDelegation)</td>
-                    <td>@Html.DisplayFor(account => account.ApprovedByHeadOfDelegation)</td>
-                </tr>
-                <tr>
-                    <td>@Html.DisplayNameFor(account => account.ApprovedByManager)</td>
-                    <td>@Html.DisplayFor(account => account.ApprovedByManager)</td>
-                </tr>
+            <tr>
+                <td>@Html.DisplayNameFor(account => account.Status)</td>
+                <td>@Html.DisplayFor(account => account.Status)</td>
+            </tr>
+            <tr>
+                <td>@Html.DisplayNameFor(account => account.Role)</td>
+                <td>@Html.DisplayFor(account => account.Role)</td>
+            </tr>
+            <tr>
+                <td>@Html.DisplayNameFor(account => account.ApprovedByHeadOfDelegation)</td>
+                <td>@Html.DisplayFor(account => account.ApprovedByHeadOfDelegation)</td>
+            </tr>
+            <tr>
+                <td>@Html.DisplayNameFor(account => account.ApprovedByManager)</td>
+                <td>@Html.DisplayFor(account => account.ApprovedByManager)</td>
+            </tr>
             </tbody>
         </table>
     </div>

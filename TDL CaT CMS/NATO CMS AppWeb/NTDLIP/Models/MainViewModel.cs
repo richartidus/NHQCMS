@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.NTDLIP.Models
 {
@@ -18,6 +18,5 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// Model for the Platform data
         /// </summary>
         public List<PlatformDisplayTableViewModel> TableModels { get; set; }
-
     }
 }

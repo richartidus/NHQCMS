@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -6,7 +6,8 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Contains specifications for Nato working structures that unit tests can test against
     /// </summary>
     /// <typeparam name="TNatoWorkingStructure"></typeparam>
-    public class NatoWorkingStructureSpecification<TNatoWorkingStructure> where TNatoWorkingStructure : NatoWorkingStructureEntity
+    public class NatoWorkingStructureSpecification<TNatoWorkingStructure>
+        where TNatoWorkingStructure : NatoWorkingStructureEntity
     {
         /// <summary>
         /// A factory method that returns a newly constructed valid example of the participating entity

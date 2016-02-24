@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+Private.AppSettings.config XML must exist in same location as Web.config.
+It must contain the following appSettings.
+-->
+<appSettings>
+  <!-- SharePoint settings -->
+  <add key="SharePointUrl" value="SHAREPOINT_NHQC3S_URL" />
+  <add key="SystemAccountUsername" value="CMS_System_ACCOUNT_USERNAME" />
+  <add key="SystemAccountPassword" value="CMS_System_ACCOUNT_PASSWORD" />
+
+  <!-- Do NOT include a trailing slash in LogFolder -->
+  <add key="LogFolder" value="LOG_FOLDER" />
+
+  <!-- Mail settings -->
+  <add key="SmtpHost" value="SMTP_SERVER_NAME" />
+  <add key="NoReplyAddress" value="MAIL_NO_REPLY_ADDRESS" />
+
+  <!-- Uploaded resource settings -->
+  <add key="GroupLogoRelativeFolder" value="~/Content/img/GroupLogos" />
+  <add key="ImsHeaderLogoRelativeFolder" value="~/Content/img/ImsHeaderLogo" />
+</appSettings>

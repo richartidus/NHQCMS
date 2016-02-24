@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using File = Microsoft.SharePoint.Client.File;
@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Cap
     /// <summary>
     /// Maps metadata between Change Proposal revisions and the stored file within SharePoint.
     /// </summary>
-    class ChangeProposalMetadataMapper : BaseCapabilityTeamDocumentMetadataMapper<ChangeProposalContentType>
+    internal class ChangeProposalMetadataMapper : BaseCapabilityTeamDocumentMetadataMapper<ChangeProposalContentType>
     {
         /// <summary>
         /// Creates a mapper for the passed SharePoint file.
@@ -16,7 +16,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Cap
         /// <param name="revision">Revision to get data from.</param>
         /// <param name="sharePointFile">The SharePoint file to update the metadata of.</param>
         public ChangeProposalMetadataMapper(Revision revision, File sharePointFile)
-            : base(revision, new ChangeProposalContentType(sharePointFile)) { }
+            : base(revision, new ChangeProposalContentType(sharePointFile))
+        {
+        }
 
         /// <summary>
         /// Updates metadata that is not included in the base mapper.

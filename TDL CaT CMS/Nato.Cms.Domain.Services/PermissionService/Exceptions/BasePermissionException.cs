@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Runtime.Serialization;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Exceptions
@@ -13,9 +13,14 @@ namespace Nato.Cms.Domain.Services.PermissionService.Exceptions
         /// <summary>
         /// Exception thrown when user requests a document they do not have permission for.
         /// </summary>
-        public BasePermissionException(string message) : base(message) { }
+        public BasePermissionException(string message)
+            : base(message)
+        {
+        }
 
         protected BasePermissionException(SerializationInfo info, StreamingContext context)
-            : base(info, context) { }
+            : base(info, context)
+        {
+        }
     }
 }

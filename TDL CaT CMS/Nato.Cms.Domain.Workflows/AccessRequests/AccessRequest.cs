@@ -1,10 +1,30 @@
-using Nato.Cms.Models.Domain;
+﻿using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
     public class AccessRequest : IAccessRequest
     {
+        /// <summary>
+        /// The ID of the user within the CMS database.
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
+        /// The Id of the users rank or title.
+        /// </summary>
+        public int RankTitleId { get; set; }
+
+        /// <summary>
+        /// The rank/title of the user as a string. Used for views.
+        /// </summary>
+        public string RankTitle { get; set; }
+
+        /// <summary>
+        /// The nationality of the user as a string. Used for views.
+        /// </summary>
+        public string Nationality { get; set; }
+
         /// <summary>
         /// The ID of the group the user is requesting an account in.
         /// </summary>
@@ -14,11 +34,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// The role the user has requested in the group.
         /// </summary>
         public Role? UserType { get; set; }
-
-        /// <summary>
-        /// The ID of the user within the CMS database.
-        /// </summary>
-        public int Id { get; set; }
 
         /// <summary>
         /// The status the user belongs to.
@@ -41,21 +56,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Only used for views; controllers need to bind this to the RankTitleId property.
         /// </summary>
         public int? TitleId { get; set; }
-
-        /// <summary>
-        /// The Id of the users rank or title.
-        /// </summary>
-        public int RankTitleId { get; set; }
-
-        /// <summary>
-        /// The rank/title of the user as a string. Used for views.
-        /// </summary>
-        public string RankTitle { get; set; }
-
-        /// <summary>
-        /// The nationality of the user as a string. Used for views.
-        /// </summary>
-        public string Nationality { get; set; }
 
         /// <summary>
         /// The last name of the user.

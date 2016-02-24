@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Domain
+﻿namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Represents an MCM Document
@@ -22,11 +22,16 @@ namespace Nato.Cms.Models.Domain
         /// <param name="id">Id of the document</param>
         /// <param name="year">Year document was generated</param>
         /// <param name="targetSubstructure">Group document is being submitted to</param>
-        public McmDocument(int year, Group targetSubstructure, User originatingUser, string documentNumberBase,
-            DocumentOwner originator, DocumentType type, int id = default(int)):base(year,targetSubstructure,originatingUser,documentNumberBase,originator,type,id)
+        public McmDocument(
+            int year,
+            Group targetSubstructure,
+            User originatingUser,
+            string documentNumberBase,
+            DocumentOwner originator,
+            DocumentType type,
+            int id = default(int))
+            : base(year, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {
-
         }
-
     }
 }

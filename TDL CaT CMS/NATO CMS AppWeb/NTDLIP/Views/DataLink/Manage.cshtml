@@ -1,10 +1,10 @@
-@using System.Web.Mvc.Html
-@using Nato.Cms.App.Web.NTDLIP.Models
-@model IEnumerable<DataLinkViewModel>
+﻿@model IEnumerable<Nato.Cms.App.Web.NTDLIP.Models.DataLinkViewModel>
 
 <div class="row">
     <div class="col-md-5">
-        <h3>Manage Data Links <input type="button" class="btn btn-primary" value="New" onclick="window.location='@Url.Action("Add","DataLink")'" /></h3> 
+        <h3>
+            Manage Data Links <input type="button" class="btn btn-primary" value="New" onclick="window.location = '@Url.Action("Add", "DataLink")'"/>
+        </h3>
     </div>
 </div>
 <table class="table table-condensed table-hover">
@@ -16,30 +16,28 @@
             Category
         </th>
         <th>
-           
+
         </th>
     </tr>
     @foreach (var dataLink in Model)
     {
-        
         <tr>
             <td>
                 <span>@dataLink.DataLinkName</span>
             </td>
             <td>
-                @if(string.IsNullOrWhiteSpace(dataLink.CategoryName))
-                    {
+                @if (string.IsNullOrWhiteSpace(dataLink.CategoryName))
+                {
                     <span>N/A</span>
-                    }
-                    else
-                    {
+                }
+                else
+                {
                     <span>@dataLink.CategoryName</span>
-                    }
+                }
             </td>
             <td>
-                @Html.ActionLink("Manage", "Edit", new { @dataLinkId = dataLink.DataLinkID})
+                @Html.ActionLink("Manage", "Edit", new { @dataLinkId = dataLink.DataLinkID })
             </td>
         </tr>
-        
     }
 </table>

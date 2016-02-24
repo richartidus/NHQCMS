@@ -1,13 +1,12 @@
-using System.IO;
+﻿using System.IO;
 
 namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
 {
     /// <summary>
-    /// Implementators of this interface can 
+    /// Implementators of this interface can
     /// </summary>
     public interface IDocumentWriter
     {
-
         /// <summary>
         /// Writes a document and saves to the location on disk
         /// </summary>
@@ -19,6 +18,5 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// </summary>
         /// <param name="stream">Writes the created document to the stream</param>
         void WriteDocument(Stream stream);
-
     }
 }

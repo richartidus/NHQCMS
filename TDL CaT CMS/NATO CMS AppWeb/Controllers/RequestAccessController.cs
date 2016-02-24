@@ -1,21 +1,21 @@
-using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
-using Nato.Cms.Models.Domain;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using CmsUser = Nato.Cms.Models.Domain.User;
 
@@ -27,16 +27,16 @@ namespace Nato.Cms.App.Web.Controllers
     [AllowAnonymous]
     [RequireAnonymous]
     public class RequestAccessController : CmsController
-    {     
-        /// <summary>
-        /// Service for working with URLs.
-        /// </summary>
-        private readonly IUrlService m_urlService;
-
+    {
         /// <summary>
         /// Handler to use for sending emails.
         /// </summary>
         private readonly IMailHandler m_mailHandler;
+
+        /// <summary>
+        /// Service for working with URLs.
+        /// </summary>
+        private readonly IUrlService m_urlService;
 
         /// <summary>
         /// Create a new RequestAccessController and set repository members.
@@ -48,9 +48,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
         public RequestAccessController(
-            ILogger logger, UnitOfWork unitOfWork,
-            IMembershipService membershipService, IProfileService profileService,
-            IUrlService urlService, IMailHandler mailHandler)
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService,
+            IUrlService urlService,
+            IMailHandler mailHandler)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_urlService = urlService;
@@ -79,11 +82,13 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var view = default(ActionResult);
 
-            var validationResult = new AccessRequestValidator(model,UnitOfWork).Validate();
+            var validationResult = new AccessRequestValidator(model, UnitOfWork).Validate();
 
             if (!ModelState.IsValid || !validationResult.IsValid)
             {
-                ModelState.AddModelError(string.Empty, "One or more fields have errors. Correct them and send the request again.");
+                ModelState.AddModelError(
+                    string.Empty,
+                    "One or more fields have errors. Correct them and send the request again.");
                 AddValidationResultErrorsToModelState(validationResult);
 
                 view = GetRequestAccessViewWithPopulatedModel(model);
@@ -95,8 +100,11 @@ namespace Nato.Cms.App.Web.Controllers
                     try
                     {
                         var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(
-                            model, UnitOfWork, m_urlService, m_mailHandler);
-                        
+                            model,
+                            UnitOfWork,
+                            m_urlService,
+                            m_mailHandler);
+
                         workflow.CreateRequest(model);
                         workflow.NotifySubmission();
 
@@ -109,7 +117,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                         Logger.Fatal(exception.Message);
 
-                        ModelState.AddModelError(string.Empty, "Unable to send email. If problems persist contact system support.");
+                        ModelState.AddModelError(
+                            string.Empty,
+                            "Unable to send email. If problems persist contact system support.");
                         AddValidationResultErrorsToModelState(validationResult);
 
                         view = GetRequestAccessViewWithPopulatedModel(model);
@@ -121,7 +131,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                 }
             }
-            
+
             return view;
         }
 
@@ -135,6 +145,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 ModelState.AddModelError(string.Empty, error);
             }
+
             foreach (var error in result.InvalidFields)
             {
                 ModelState.AddModelError(error.Key, error.Value);
@@ -178,29 +189,52 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
         private AccessRequestViewModel GetModelWithPopulatedSelectLists(AccessRequestViewModel model)
         {
-            model.Groups = new SelectList(GetRepository<Group>().Get(group => group.Accounts.Any(account => account.Role == Role.GroupManager && account.Status == Account.AccountStatus.Activated)).OrderBy(group => group.Name), "Id", "Name");
-            model.UserTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
+            model.Groups =
+                new SelectList(
+                    GetRepository<Group>()
+                        .Get(
+                            group =>
+                                group.Accounts.Any(
+                                    account =>
+                                        account.Role == Role.GroupManager &&
+                                        account.Status == Account.AccountStatus.Activated))
+                        .OrderBy(group => group.Name),
+                    "Id",
+                    "Name");
+            model.UserTypes =
+                WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
 
-            model.Titles = new SelectList(GetRepository<NatoRankTitle>().Get()
-                .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
-                .OrderBy(title => title.Name), "Id", "Name");
-            model.Ranks = new SelectList(GetRepository<NatoRankTitle>().Get()
-                .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
-                .OrderBy(title => title.Name), "Id", "Name");
+            model.Titles = new SelectList(
+                GetRepository<NatoRankTitle>().Get()
+                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
+                    .OrderBy(title => title.Name),
+                "Id",
+                "Name");
+            model.Ranks = new SelectList(
+                GetRepository<NatoRankTitle>().Get()
+                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
+                    .OrderBy(title => title.Name),
+                "Id",
+                "Name");
 
             model.Nations = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
             model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
-            model.SupportStaffs = new SelectList(GetRepository<SupportStaff>().Get()
-                .OrderBy(supportStaff => supportStaff.Name), "Id", "Name");
+            model.SupportStaffs = new SelectList(
+                GetRepository<SupportStaff>().Get()
+                    .OrderBy(supportStaff => supportStaff.Name),
+                "Id",
+                "Name");
 
             model.NatoAgencies = new SelectList(new List<SelectListItem>());
             if (model.OrganisationId != null)
             {
-                model.NatoAgencies = new SelectList(GetRepository<NatoAgency>()
-                    .Get(agency => agency.SeniorNatoBody.Id == model.OrganisationId)
-                    .OrderBy(natoAgency => natoAgency.Name),
-                "Id", "Name");
+                model.NatoAgencies = new SelectList(
+                    GetRepository<NatoAgency>()
+                        .Get(agency => agency.SeniorNatoBody.Id == model.OrganisationId)
+                        .OrderBy(natoAgency => natoAgency.Name),
+                    "Id",
+                    "Name");
             }
 
             model.NatoNations = GetRepository<Community>().GetNatoCommunity().Nations;

@@ -1,10 +1,10 @@
-using DocumentFormat.OpenXml.Wordprocessing;
+﻿using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters
 {
-    class StandardActionItemReferenceWriter : IActionItemReferenceWriter
+    internal class StandardActionItemReferenceWriter : IActionItemReferenceWriter
     {
         private const string m_refStyleId = "standardAiReference";
 

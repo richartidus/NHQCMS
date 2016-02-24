@@ -1,11 +1,11 @@
-using System.Linq;
+﻿using System.Linq;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
@@ -14,7 +14,6 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
     /// </summary>
     public class ImsDocumentPermissionService : BaseDocumentPermissionService
     {
-
         private UnitOfWork m_unitOfWork;
 
         /// <summary>
@@ -22,7 +21,10 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="permissionChecker">Permission checker service to use.</param>
         /// <param name="user">The user interacting with the document.</param>
-        public ImsDocumentPermissionService(UnitOfWork unitOfWork, IPermissionChecker permissionChecker, SystemUser user)
+        public ImsDocumentPermissionService(
+            UnitOfWork unitOfWork,
+            IPermissionChecker permissionChecker,
+            SystemUser user)
             : base(permissionChecker, user)
         {
             m_unitOfWork = unitOfWork;
@@ -40,7 +42,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 throw new GroupAccountNotFoundException("User is not NATO HQ staff.");
             }
 
-            //User needs at least 1 group account with group manager role to be able to check permissions against.
+            // User needs at least 1 group account with group manager role to be able to check permissions against.
             var groupsWithGroupManagerRole = User.GetGroupsWithRole(Role.GroupManager).ToList();
             if (!groupsWithGroupManagerRole.Any())
             {
@@ -57,16 +59,17 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             if (DocumentUnderReview(documentWithDraft))
             {
                 var workflowProcess = GetActiveWorkflowProcessForDocument(documentWithDraft);
-                canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.CmsUser.Id) || UserIsIniHub();
+                canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.CmsUser.Id) ||
+                               UserIsIniHub();
             }
             else
             {
                 canViewDraft = documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
                                &&
-                               HasDocumentPermissionFromProperty(documentWithDraft,
+                               HasDocumentPermissionFromProperty(
+                                   documentWithDraft,
                                    document => document.ViewDraftPermission);
             }
-
 
             return canViewDraft;
         }
@@ -89,10 +92,11 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 .Get(w => w.Document.Id == documentWithDocument.Id && w.State != DgwmWorkflowState.Closed)
                 .FirstOrDefault();
 
-            if(workflow != null)
+            if (workflow != null)
             {
                 process = new DgwmWorkflowProcess(workflow);
             }
+
             return process;
         }
 
@@ -120,13 +124,13 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 {
                     canEdit = UserIsIniHub();
                 }
-               
             }
             else
             {
                 var document = documentWithDraft as ImsDocument;
                 canEdit = document.OriginatingUser.Equals(User.CmsUser);
             }
+
             return canEdit;
         }
 
@@ -141,6 +145,5 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 .Select(r => m_unitOfWork.GetRepository<User>().Get(r.UserId.Value));
             return users.Any(m => m.Id == User.CmsUser.Id);
         }
-
     }
 }

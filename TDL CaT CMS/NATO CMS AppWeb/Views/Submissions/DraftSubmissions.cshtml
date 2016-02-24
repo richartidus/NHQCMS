@@ -1,7 +1,7 @@
-@model IEnumerable<Nato.Cms.Models.Domain.ImsDocument>
+﻿@model IEnumerable<Nato.Cms.Models.Domain.ImsDocument>
 
 <h2>Your Draft Submissions</h2>
-<hr />
+<hr/>
 
 <div class="panel panel-primary">
     <div class="panel-heading">
@@ -11,11 +11,11 @@
     {
         <table class="table table-condensed sortable-table">
             <thead>
-                <tr>
-                    <th>Document Number</th>
-                    <th>Title</th>
-                    <th>Status</th>
-                </tr>
+            <tr>
+                <th>Document Number</th>
+                <th>Title</th>
+                <th>Status</th>
+            </tr>
             </thead>
             @foreach (var draft in Model)
             {

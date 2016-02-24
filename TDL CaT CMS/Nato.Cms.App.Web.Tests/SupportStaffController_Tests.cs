@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Net;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -7,7 +7,6 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
-
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -96,7 +95,8 @@ namespace Nato.Cms.App.Web.Tests
         {
             var participatingEntityRepo = default(Mock<GenericRepository<SupportStaff>>);
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
-            var dbUpdateException = SqlErrorHandler_Tests.GetExceptionWithSqlException((int)SqlErrorCode.UniqueIndexViolation);
+            var dbUpdateException =
+                SqlErrorHandler_Tests.GetExceptionWithSqlException((int)SqlErrorCode.UniqueIndexViolation);
             participatingEntityRepo.Setup(repo => repo.Save(It.IsAny<SupportStaff>())).Throws(dbUpdateException);
             var supportStaff = new SupportStaffViewModel
             {
@@ -195,7 +195,8 @@ namespace Nato.Cms.App.Web.Tests
         {
             var participatingEntityRepo = default(Mock<GenericRepository<SupportStaff>>);
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
-            var dbUpdateException = SqlErrorHandler_Tests.GetExceptionWithSqlException((int)SqlErrorCode.UniqueIndexViolation);
+            var dbUpdateException =
+                SqlErrorHandler_Tests.GetExceptionWithSqlException((int)SqlErrorCode.UniqueIndexViolation);
             participatingEntityRepo.Setup(repo => repo.Save(It.IsAny<SupportStaff>())).Throws(dbUpdateException);
             var supportStaff = new SupportStaffViewModel
             {
@@ -219,7 +220,11 @@ namespace Nato.Cms.App.Web.Tests
         {
             var repositoryMocker = UnitOfWorkMocker.MockUnitOfWork();
             repositoryMocker.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
-            var controller = new SupportStaffController(MockObject.Get<ILogger>(), repositoryMocker.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new SupportStaffController(
+                MockObject.Get<ILogger>(),
+                repositoryMocker.Object,
+                MockObject.Get<IMembershipService>(),
+                MockObject.Get<IProfileService>());
 
             return controller;
         }
@@ -229,13 +234,18 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         /// <param name="participatingRepo">The mock used for the participating entities repository.</param>
         /// <returns>Controller with mocked repositories.</returns>
-        private SupportStaffController GetSupportStaffControllerWithMocks(out Mock<GenericRepository<SupportStaff>> participatingRepo)
+        private SupportStaffController GetSupportStaffControllerWithMocks(
+            out Mock<GenericRepository<SupportStaff>> participatingRepo)
         {
             var repositoryMocker = UnitOfWorkMocker.MockUnitOfWork();
             participatingRepo = UnitOfWorkMocker.MockSupportStaffSetup();
 
             repositoryMocker.RegisterMockRepository(participatingRepo.Object);
-            var controller = new SupportStaffController(MockObject.Get<ILogger>(), repositoryMocker.Object, MockObject.Get<IMembershipService>(), MockObject.Get<IProfileService>());
+            var controller = new SupportStaffController(
+                MockObject.Get<ILogger>(),
+                repositoryMocker.Object,
+                MockObject.Get<IMembershipService>(),
+                MockObject.Get<IProfileService>());
 
             return controller;
         }

@@ -1,4 +1,4 @@
-using Nato.Cms.Domain.Services.DocumentService.Enums;
+﻿using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.CapabilityTeam;
 using Nato.Cms.Models.Domain;
 
@@ -8,7 +8,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
     /// Updates metadata between the CMS data store and an OpenXML document for a capability team.
     /// </summary>
     /// <typeparam name="TMetadataHandler">The type of capability team metadata handler for the OpenXML document.</typeparam>
-    class CapabilityTeamMetadataSync<TMetadataHandler> : BaseMetadataSync<TMetadataHandler>
+    internal class CapabilityTeamMetadataSync<TMetadataHandler> : BaseMetadataSync<TMetadataHandler>
         where TMetadataHandler : CapabilityTeamOpenXmlWordprocessingMetadataHandler
     {
         /// <summary>
@@ -17,7 +17,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
         /// <param name="revision">The CMS revision model to be updated.</param>
         /// <param name="openXmlWordprocessingMetadataHandler">The handler to use when updating the OpenXML document.</param>
         public CapabilityTeamMetadataSync(Revision revision, TMetadataHandler openXmlWordprocessingMetadataHandler)
-            : base(revision, openXmlWordprocessingMetadataHandler) { }
+            : base(revision, openXmlWordprocessingMetadataHandler)
+        {
+        }
 
         /// <summary>
         /// Updates metadata related to all Capability Team documents.
@@ -29,27 +31,32 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Capab
             var documentOriginator = Revision.Document.Originator;
             var meetingSubmittedTo = Revision.Meeting;
 
-            SyncMetadataProperty(Revision,
+            SyncMetadataProperty(
+                Revision,
                 revision => revision.DocumentNumberForRevision,
                 openXml => openXml.DocumentNumber,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SyncMetadataProperty(groupSubmittedTo,
+            SyncMetadataProperty(
+                groupSubmittedTo,
                 group => group.DocumentPrefix,
                 openXml => openXml.Group,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SyncMetadataProperty(meetingSubmittedTo,
+            SyncMetadataProperty(
+                meetingSubmittedTo,
                 meeting => meeting.Number,
                 openXml => openXml.Meeting,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SyncMetadataProperty(documentOriginator,
+            SyncMetadataProperty(
+                documentOriginator,
                 originator => originator.Abbreviation,
                 openXml => openXml.Originator,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);
 
-            SyncMetadataProperty(Revision,
+            SyncMetadataProperty(
+                Revision,
                 revision => revision.RevisionNumber,
                 openXml => openXml.Revision,
                 MetadataSourcePriority.AlwaysCmsDataStoreProperty);

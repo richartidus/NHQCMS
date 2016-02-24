@@ -1,6 +1,5 @@
-using System;
+﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using System.Globalization;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -18,6 +17,5 @@ namespace Nato.Cms.Models.Domain.Tests
 
             Assert.IsTrue(docVoting.VotingStarted.Equals(newDate));
         }
-
     }
 }

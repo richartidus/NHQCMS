@@ -1,4 +1,4 @@
-/// <autosync enabled="true" />
+﻿/// <autosync enabled="true" />
 /// <reference path="firstopinion-formatter.js-51c068b/gruntfile.js" />
 /// <reference path="firstopinion-formatter.js-51c068b/dist/formatter.js" />
 /// <reference path="firstopinion-formatter.js-51c068b/dist/jquery.formatter.js" />

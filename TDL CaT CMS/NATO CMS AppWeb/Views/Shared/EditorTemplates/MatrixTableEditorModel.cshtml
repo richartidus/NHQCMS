@@ -1,27 +1,27 @@
-@model Nato.Cms.App.Web.Models.Editors.MatrixTable.MatrixTableEditorModel
+﻿@model Nato.Cms.App.Web.Models.Editors.MatrixTable.MatrixTableEditorModel
 @{
-    //Unique ID for use in view and JS; used to identify the editor instance.
+    // Unique ID for use in view and JS; used to identify the editor instance.
     var editorHtmlId = string.Format("{0}-editor", Html.IdForModel());
 }
 
 <table id="@editorHtmlId" class="table table-bordered table-hover table-matrix sortable-table">
     <thead>
-        <tr>
-            <th>Item</th>
-            @foreach (var header in Model.Headers)
-            {
-                <th class="dt-no-sort" style="width: 130px; text-align: center;">@header.Value</th>
-            }
-        </tr>
+    <tr>
+        <th>Item</th>
+        @foreach (var header in Model.Headers)
+        {
+            <th class="dt-no-sort" style="width: 130px; text-align: center;">@header.Value</th>
+        }
+    </tr>
     </thead>
 
     <tbody>
-        @Html.EditorFor(model => model.Rows)
+    @Html.EditorFor(model => model.Rows)
     </tbody>
 </table>
 
 <script type="text/javascript">
-    $(document).ready(function () {
+    $(document).ready(function() {
         MatrixTableEditor.initialise($("#@editorHtmlId"));
     });
 </script>

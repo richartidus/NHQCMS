@@ -1,4 +1,4 @@
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 
 namespace Nato.Cms.App.Web.Helpers
@@ -72,7 +72,7 @@ namespace Nato.Cms.App.Web.Helpers
                     ErrorMessage = string.Format("{0}\n{1}\n{2}", Title, Message, Description)
                 };
 
-                return new JsonResult{ Data = jsonContainer, JsonRequestBehavior = JsonRequestBehavior.AllowGet };
+                return new JsonResult { Data = jsonContainer, JsonRequestBehavior = JsonRequestBehavior.AllowGet };
             }
         }
     }

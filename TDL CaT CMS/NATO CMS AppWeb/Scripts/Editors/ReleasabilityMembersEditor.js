@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 function ReleasabilityMembersEditor(editor) {
     /// <summary>Functions needed for the ReleasabilityMembersViewModel editors.</summary>
 
@@ -28,7 +28,7 @@ function ReleasabilityMembersEditor(editor) {
 
     this.addEventHandlers = function () {
         /// <summary>Attaches event handlers to the editor.</summary>
-        
+
         $(m_editor).find(".community-table :checkbox").click(this.onCommunityClick);
     }
 

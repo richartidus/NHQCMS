@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Web.Security;
 using Moq;
@@ -118,7 +118,6 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         private static Nation GetSampleNation()
         {
             return new Nation("UK", 1);
-
         }
 
         /// <summary>

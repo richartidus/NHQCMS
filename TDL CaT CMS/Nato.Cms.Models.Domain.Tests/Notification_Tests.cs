@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Models.Domain.Tests
@@ -171,7 +171,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void SetRead_Test()
         {
             var notification = new Notification();
-            
+
             notification.Read = true;
 
             Assert.AreEqual(true, notification.Read);

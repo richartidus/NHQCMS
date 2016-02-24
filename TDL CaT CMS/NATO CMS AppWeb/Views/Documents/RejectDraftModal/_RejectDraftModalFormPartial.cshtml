@@ -1,8 +1,9 @@
-@model Nato.Cms.App.Web.Models.Documents.DraftRejectionViewModel
+﻿@model Nato.Cms.App.Web.Models.Documents.DraftRejectionViewModel
 @* This partial is intended to be placed into the .modal-content div of a Bootstrap modal. *@
 
 <div class="modal-header">
-    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <span aria-hidden="true">&times;</span></button>
     <h4 class="modal-title">Reject Draft Revision</h4>
 </div>
 @using (Html.BeginForm("RejectDraft", "Documents", FormMethod.Post, new { id = "reject-draft-form" }))
@@ -17,7 +18,7 @@
             @Html.ValidationMessageFor(model => model.Reason)
         </div>
     </div>
-    
+
     <div class="modal-footer">
         <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
         <button type="submit" class="btn btn-danger">Reject Draft</button>

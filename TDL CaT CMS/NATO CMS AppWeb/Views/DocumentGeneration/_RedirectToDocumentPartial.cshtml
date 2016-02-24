@@ -1,13 +1,13 @@
-@model int
+﻿@model int
 
 <div>
-    Document creation was a success.  Redirecting to document page...
+    Document creation was a success. Redirecting to document page...
 </div>
 
 <script type="text/javascript">
-    
+
     $(document).ready(function() {
-        window.location.href = '@Url.Action("Document","Documents",new{id=Model})';
+        window.location.href = '@Url.Action("Document", "Documents", new { id = Model })';
     })
-    
+
 </script>

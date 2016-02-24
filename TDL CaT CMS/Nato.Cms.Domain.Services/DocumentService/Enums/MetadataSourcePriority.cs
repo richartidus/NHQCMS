@@ -1,4 +1,4 @@
-namespace Nato.Cms.Domain.Services.DocumentService.Enums
+﻿namespace Nato.Cms.Domain.Services.DocumentService.Enums
 {
     /// <summary>
     /// The source that should take priority when updating metadata.

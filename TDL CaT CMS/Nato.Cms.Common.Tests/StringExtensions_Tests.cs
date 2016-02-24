@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Common.Tests
@@ -22,7 +22,7 @@ namespace Nato.Cms.Common.Tests
         {
             var sourceString = "Internet Of Things";
 
-            var goodValues= new string[]
+            var goodValues = new[]
             {
                 "INTERNET",
                 "Things",
@@ -32,11 +32,10 @@ namespace Nato.Cms.Common.Tests
 
             foreach (var value in goodValues)
             {
-                    Assert.IsTrue(sourceString.Contains(value,StringComparison.OrdinalIgnoreCase));
+                Assert.IsTrue(sourceString.Contains(value, StringComparison.OrdinalIgnoreCase));
             }
 
             Assert.IsFalse(sourceString.Contains("Lolz", StringComparison.OrdinalIgnoreCase));
-
         }
 
         /// <summary>

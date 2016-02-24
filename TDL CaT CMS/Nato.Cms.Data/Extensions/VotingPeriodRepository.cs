@@ -1,21 +1,16 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Repositories.Extensions
 {
     /// <summary>
-    /// Contains extension methods for generic repositories of type <see cref="VotingPeriod"/> 
+    /// Contains extension methods for generic repositories of type <see cref="VotingPeriod"/>
     /// </summary>
     public static class VotingPeriodRepository
     {
-
         /// <summary>
-        /// Extends 
+        /// Extends
         /// </summary>
         /// <param name="repository"></param>
         /// <param name="group"></param>

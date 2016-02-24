@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 
@@ -22,7 +22,8 @@ namespace Nato.Cms.Domain.Repositories.Extensions
 
             if (natoCommunity == null)
             {
-                throw new EntityNotFoundException("No community could be found with the IsNatoCommunity property set to true.");
+                throw new EntityNotFoundException(
+                    "No community could be found with the IsNatoCommunity property set to true.");
             }
 
             return natoCommunity;

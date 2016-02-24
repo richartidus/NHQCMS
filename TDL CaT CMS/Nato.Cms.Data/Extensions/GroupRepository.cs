@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 
@@ -9,7 +9,6 @@ namespace Nato.Cms.Domain.Repositories.Extensions
     /// </summary>
     public static class GroupRepository
     {
-
         /// <summary>
         /// Gets the TDL CaT group from the database.
         /// </summary>

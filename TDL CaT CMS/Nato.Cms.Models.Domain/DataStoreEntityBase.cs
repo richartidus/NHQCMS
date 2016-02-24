@@ -1,27 +1,27 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Runtime.CompilerServices;
 
 [assembly: InternalsVisibleTo("Nato.Cms.Models.Domain.Tests")]
+
 namespace Nato.Cms.Models.Domain
 {
-
     /// <summary>
     /// Base class that standard database object can interact with
-    /// </summary>    
+    /// </summary>
     public abstract class DataStoreEntityBase : IDataStoreEntity
     {
         /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="id">Id of the item in the database</param>
+        protected DataStoreEntityBase(int id = default(int))
+        {
+            Id = id;
+        }
+
+        /// <summary>
         /// Unique identifier for an entity in the datastore
         /// </summary>
-        public int Id
-        {
-            get;
-            private set;
-        }
+        public int Id { get; private set; }
 
         /// <summary>
         /// Whether the current entity has been archived (soft deleted)
@@ -39,15 +39,6 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="id">Id of the item in the database</param>
-        protected DataStoreEntityBase(int id = default(int))
-        {
-            Id = id;
-        }
-
-        /// <summary>
         /// Equality check for database entity object
         /// </summary>
         /// <param name="obj">Object to carry equality check on</param>
@@ -58,26 +49,25 @@ namespace Nato.Cms.Models.Domain
             {
                 return false;
             }
+
             if (ReferenceEquals(this, obj))
             {
                 return true;
             }
+
             if (GetType() == obj.GetType())
             {
                 var dbEntity = obj as DataStoreEntityBase;
                 if (Id.Equals(default(int)) || dbEntity.Id.Equals(default(int)))
-                    //if both have default ids then neither on in the database
                 {
+                    // if both have default ids then neither on in the database
                     return false;
                 }
 
                 return Id.Equals(dbEntity.Id);
-
             }
 
             return false;
-           
         }
-
     }
 }

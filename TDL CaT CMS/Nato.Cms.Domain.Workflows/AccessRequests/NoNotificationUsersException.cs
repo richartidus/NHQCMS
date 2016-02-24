@@ -1,8 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -14,6 +10,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Exception thrown if there are no users to notify.
         /// </summary>
-        public NoNotificationUsersException(string message) : base(message) { }
+        public NoNotificationUsersException(string message)
+            : base(message)
+        {
+        }
     }
 }

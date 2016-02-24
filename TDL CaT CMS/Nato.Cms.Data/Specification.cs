@@ -1,9 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
 using LinqKit;
 
 namespace Nato.Cms.Data
@@ -13,13 +9,6 @@ namespace Nato.Cms.Data
     /// </summary>
     public class Specification<T>
     {
-        //TODO Fix Or(Specification<T> other) and  And(Specification<T>other) to allow users to combine predicates easier.Nested specifications breaks.  Current functionality requires specification to added in specification manner.
-        
-        /// <summary>
-        /// Predicate that checks an object satisfies a given specification
-        /// </summary>
-        public Expression<Func<T, bool>> Predicate { get; private set; }
-
         /// <summary>
         /// Constructor
         /// </summary>
@@ -28,6 +17,13 @@ namespace Nato.Cms.Data
         {
             Predicate = specification;
         }
+
+        // TODO Fix Or(Specification<T> other) and  And(Specification<T>other) to allow users to combine predicates easier.Nested specifications breaks.  Current functionality requires specification to added in specification manner.
+
+        /// <summary>
+        /// Predicate that checks an object satisfies a given specification
+        /// </summary>
+        public Expression<Func<T, bool>> Predicate { get; private set; }
 
         /// <summary>
         /// New specification where candidates must satisfy this AND the new specification
@@ -68,7 +64,7 @@ namespace Nato.Cms.Data
         {
             return Or(other.Predicate);
         }
-        
+
         /// <summary>
         /// Determines if candidate meets the specified criteria
         /// </summary>
@@ -78,7 +74,5 @@ namespace Nato.Cms.Data
         {
             return Predicate.Compile().Invoke(candidate);
         }
-
-
     }
 }

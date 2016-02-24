@@ -1,19 +1,19 @@
-@model Nato.Cms.App.Web.Models.SideBarViewModel
+﻿@model Nato.Cms.App.Web.Models.SideBarViewModel
 
 @if (Model != null)
 {
     if (!string.IsNullOrEmpty(Model.GroupLogo))
     {
-        <img src="~/Content/img/GroupLogos/@Model.GroupLogo" alt="Logo" />
+        <img src="~/Content/img/GroupLogos/@Model.GroupLogo" alt="Logo"/>
     }
     else
     {
-        <img src="~/Content/img/C3_Staff.png" alt="C3S Logo" />
+        <img src="~/Content/img/C3_Staff.png" alt="C3S Logo"/>
     }
 }
 else
 {
-    <img src="~/Content/img/C3_Staff.png" alt="C3S Logo" />
+    <img src="~/Content/img/C3_Staff.png" alt="C3S Logo"/>
 }
 
 @if (Model != null)
@@ -22,10 +22,18 @@ else
     if (Model.GroupUserRole != null)
     {
         <ul>
-            <li><a href="@Url.Action("Participants", "Group", new {id = Model.GroupId})">Authorised Users</a></li>
-            <li><a href="@Url.Action("Index", "DocumentGeneration")#group=@Model.GroupId">Create Document</a></li>
-            <li><a href="@Url.Action("NHQC3SSearch", "DocumentSearch", new { id = Model.GroupId })">Documents</a></li>
-            <li><a href="@Url.Action("MeetingList", "Submissions", new { id = Model.GroupId })">Meetings</a></li>
+            <li>
+                <a href="@Url.Action("Participants", "Group", new { id = Model.GroupId })">Authorised Users</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "DocumentGeneration")#group=@Model.GroupId">Create Document</a>
+            </li>
+            <li>
+                <a href="@Url.Action("NHQC3SSearch", "DocumentSearch", new { id = Model.GroupId })">Documents</a>
+            </li>
+            <li>
+                <a href="@Url.Action("MeetingList", "Submissions", new { id = Model.GroupId })">Meetings</a>
+            </li>
         </ul>
 
         switch (Model.GroupUserRole)
@@ -33,24 +41,36 @@ else
             case Nato.Cms.Models.Domain.Enums.Role.GroupManager:
                 <span class="header">@Model.GroupName Manager</span>
                 <ul>
-                    <li><a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a></li>
-                    <li><a href="@Url.Action("Index", "Meeting", new { id = Model.GroupId })">Manage Meetings</a></li>
-                    <li><a href="@Url.Action("Edit", "Group", new { groupId = Model.GroupId })">Landing Page Management</a></li>
+                    <li>
+                        <a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Index", "Meeting", new { id = Model.GroupId })">Manage Meetings</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Edit", "Group", new { groupId = Model.GroupId })">Landing Page Management</a>
+                    </li>
                 </ul>
                 break;
             case Nato.Cms.Models.Domain.Enums.Role.NatoHeadOfDelegation:
             case Nato.Cms.Models.Domain.Enums.Role.LimitedHeadOfDelegation:
-            <span class="header">@Model.GroupName HoD</span>
-            <ul>
-                <li><a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a></li>          
-            </ul>
+                <span class="header">@Model.GroupName HoD</span>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("Pending", "User", new { id = Model.GroupId })">Pending Access Requests</a>
+                    </li>
+                </ul>
                 break;
         }
 
         <span class="header">Current Meeting Items</span>
         <ul>
-            <li><a href="@Url.Action("ActionByGroup", "MeetingDocument", new { id = Model.GroupId })">Meeting Agenda</a></li>
-            <li><a href="@Url.Action("RecordOfMeetingByGroup", "MeetingDocument", new { id = Model.GroupId })">Record of Meeting</a></li>
+            <li>
+                <a href="@Url.Action("ActionByGroup", "MeetingDocument", new { id = Model.GroupId })">Meeting Agenda</a>
+            </li>
+            <li>
+                <a href="@Url.Action("RecordOfMeetingByGroup", "MeetingDocument", new { id = Model.GroupId })">Record of Meeting</a>
+            </li>
             <li>@Html.ActionLink("Action Item Status List", "ActionItemStatusList", "ActionItemStatus", new { groupId = Model.GroupId }, null)</li>
         </ul>
     }
@@ -58,10 +78,22 @@ else
 
 <span class="header">Information</span>
 <ul>
-    <li><a href="@Url.Action("TravelersInfo", "Home")">Travellers Info</a></li>
-    <li><a href="@Url.Action("Disclaimer", "Home")">Disclaimer</a></li>
-    <li><a href="https://nso.nato.int">STANAGs</a></li>
-    <li><a href="https://nhqc3s.hq.nato.int/Apps/ETSI/etsi.htm">ETSI Stds</a></li>
-    <li><a href="https://nhqc3s.hq.nato.int/Apps/Architecture/NISP2/default.aspx">NISPViewer</a></li>
-    <li><a href="https://nhqc3s.hq.nato.int/Apps/Architecture/NISP/index.html">NISP</a></li>
+    <li>
+        <a href="@Url.Action("TravelersInfo", "Home")">Travellers Info</a>
+    </li>
+    <li>
+        <a href="@Url.Action("Disclaimer", "Home")">Disclaimer</a>
+    </li>
+    <li>
+        <a href="https://nso.nato.int">STANAGs</a>
+    </li>
+    <li>
+        <a href="https://nhqc3s.hq.nato.int/Apps/ETSI/etsi.htm">ETSI Stds</a>
+    </li>
+    <li>
+        <a href="https://nhqc3s.hq.nato.int/Apps/Architecture/NISP2/default.aspx">NISPViewer</a>
+    </li>
+    <li>
+        <a href="https://nhqc3s.hq.nato.int/Apps/Architecture/NISP/index.html">NISP</a>
+    </li>
 </ul>

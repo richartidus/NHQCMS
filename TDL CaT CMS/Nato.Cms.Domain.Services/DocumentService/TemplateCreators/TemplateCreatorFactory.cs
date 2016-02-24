@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Models;
@@ -12,13 +12,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     /// <summary>
     /// Gets the correct Template Creator class for given documents.
     /// </summary>
-    class TemplateCreatorFactory
+    internal class TemplateCreatorFactory
     {
-        /// <summary>
-        /// Context the template creator will use to access SharePoint.
-        /// </summary>
-        private readonly ClientContext m_sharePointContext;
-
         /// <summary>
         /// The SharePoint ID of the content type the document will have.
         /// </summary>
@@ -30,9 +25,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private readonly DocumentModel m_documentModel;
 
         /// <summary>
-        /// The revision to create a template for.
+        /// Service to use when working with group logos.
         /// </summary>
-        private readonly Revision m_unpublishedRevision;
+        private readonly IGroupLogoService m_groupLogoService;
 
         /// <summary>
         /// Service to use when working with IMS header logos.
@@ -40,9 +35,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private readonly IImsHeaderLogoService m_imsHeaderLogoService;
 
         /// <summary>
-        /// Service to use when working with group logos.
+        /// Context the template creator will use to access SharePoint.
         /// </summary>
-        private readonly IGroupLogoService m_groupLogoService;
+        private readonly ClientContext m_sharePointContext;
+
+        /// <summary>
+        /// The revision to create a template for.
+        /// </summary>
+        private readonly Revision m_unpublishedRevision;
 
         /// <summary>
         /// Creates a new TemplateCreator factory using the passed objects.
@@ -53,9 +53,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="unpublishedRevision">Revision to create a template of.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
-        public TemplateCreatorFactory(ClientContext sharePointContext, string contentTypeId,
-            DocumentModel documentModel, Revision unpublishedRevision,
-            IImsHeaderLogoService imsHeaderLogoService, IGroupLogoService groupLogoService)
+        public TemplateCreatorFactory(
+            ClientContext sharePointContext,
+            string contentTypeId,
+            DocumentModel documentModel,
+            Revision unpublishedRevision,
+            IImsHeaderLogoService imsHeaderLogoService,
+            IGroupLogoService groupLogoService)
         {
             m_sharePointContext = sharePointContext;
             m_contentTypeId = contentTypeId;
@@ -83,16 +87,28 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 
                 if (m_documentModel.TemplateType == null || m_documentModel.TemplateType == TemplateType.Document)
                 {
-                    templateCreator = new Ac322DocumentCreator(m_sharePointContext, Ac322ContentType.CONTENT_TYPE_ID, ac322Model, m_unpublishedRevision, m_imsHeaderLogoService);
+                    templateCreator = new Ac322DocumentCreator(
+                        m_sharePointContext,
+                        Ac322ContentType.CONTENT_TYPE_ID,
+                        ac322Model,
+                        m_unpublishedRevision,
+                        m_imsHeaderLogoService);
                 }
-                else if(m_documentModel.TemplateType == TemplateType.Spreadsheet)
+                else if (m_documentModel.TemplateType == TemplateType.Spreadsheet)
                 {
-                    templateCreator = new SpreadsheetCreator(m_sharePointContext, m_contentTypeId, m_unpublishedRevision);
+                    templateCreator = new SpreadsheetCreator(
+                        m_sharePointContext,
+                        m_contentTypeId,
+                        m_unpublishedRevision);
                 }
             }
             else if (m_documentModel is PresentationModel)
             {
-                templateCreator = new PresentationCreator(m_sharePointContext, m_unpublishedRevision, m_groupLogoService, m_documentModel.Author);
+                templateCreator = new PresentationCreator(
+                    m_sharePointContext,
+                    m_unpublishedRevision,
+                    m_groupLogoService,
+                    m_documentModel.Author);
             }
             else if (m_documentModel.TemplateType == null || m_documentModel.TemplateType == TemplateType.Document)
             {

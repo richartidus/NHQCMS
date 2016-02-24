@@ -1,4 +1,4 @@
-namespace Nato.Cms.Common.Logging
+﻿namespace Nato.Cms.Common.Logging
 {
     /// <summary>
     /// Interface loggers must implement.

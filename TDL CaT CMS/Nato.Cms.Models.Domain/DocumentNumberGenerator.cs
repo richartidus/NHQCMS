@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -15,7 +15,8 @@ namespace Nato.Cms.Models.Domain
         public static string BuildDocNumberString(List<string> componentOrder, Dictionary<string, string> components)
         {
             StringBuilder docNumBuilder = new StringBuilder();
-            componentOrder.ForEach(c => docNumBuilder.Append(DetermineString(c, components.ContainsKey(c)?components[c]:"")));
+            componentOrder.ForEach(
+                c => docNumBuilder.Append(DetermineString(c, components.ContainsKey(c) ? components[c] : string.Empty)));
 
             return docNumBuilder.ToString();
         }

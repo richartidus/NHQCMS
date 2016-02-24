@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
@@ -11,11 +11,12 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
     /// </summary>
     public class WordprocessingDocumentFacade : IDisposable
     {
+        private const string m_wordProcessingExtension = @"docx";
 
         /// <summary>
-        /// Reference to the word document that this facade will be operating on
+        /// Bool indicating if this object has been disposed of
         /// </summary>
-        private WordprocessingDocument m_wordMldocument = default(WordprocessingDocument);
+        private bool m_disposed = false;
 
         /// <summary>
         /// Until the user of the user of this class is ready to write the document to a location all work will be carried out in a memory stream
@@ -23,19 +24,16 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         private MemoryStream m_documentMemoryStream = default(MemoryStream);
 
         /// <summary>
-        /// Bool indicating if this object has been disposed of
+        /// Reference to the word document that this facade will be operating on
         /// </summary>
-        private bool m_disposed = false;
-
-
-        private const string m_wordProcessingExtension = @"docx";
+        private WordprocessingDocument m_wordMldocument = default(WordprocessingDocument);
 
         /// <summary>
         /// Default Constructor.
         /// </summary>
         public WordprocessingDocumentFacade()
         {
-            //Create a memory stream and prepare document
+            // Create a memory stream and prepare document
             m_documentMemoryStream = new MemoryStream();
             PrepareWordDocument();
         }
@@ -43,19 +41,24 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <summary>Prepates the word document for use</summary>
         private void PrepareWordDocument()
         {
-            m_wordMldocument = WordprocessingDocument.Create(m_documentMemoryStream, WordprocessingDocumentType.Document);
-            //Add a main document part to the word document and get reference to the object created 
+            m_wordMldocument = WordprocessingDocument.Create(
+                m_documentMemoryStream,
+                WordprocessingDocumentType.Document);
+
+            // Add a main document part to the word document and get reference to the object created
             MainDocumentPart mainDocumentPart = m_wordMldocument.AddMainDocumentPart();
             mainDocumentPart.Document = new Document();
             mainDocumentPart.Document.AppendChild<SectionProperties>(new SectionProperties());
             Body documentBody = m_wordMldocument.MainDocumentPart.Document.AppendChild(new Body());
 
-            //style part set up
-            var styleDefinitions = m_wordMldocument.MainDocumentPart.AddNewPart<StyleDefinitionsPart>("StyleDefinitions");
+            // style part set up
+            var styleDefinitions = m_wordMldocument.MainDocumentPart.AddNewPart<StyleDefinitionsPart>(
+                "StyleDefinitions");
             styleDefinitions.Styles = new Styles();
 
-            //set up numbering for 
-            var numberingDefinitions = m_wordMldocument.MainDocumentPart.AddNewPart<NumberingDefinitionsPart>("NumberingDefinitions");
+            // set up numbering for
+            var numberingDefinitions =
+                m_wordMldocument.MainDocumentPart.AddNewPart<NumberingDefinitionsPart>("NumberingDefinitions");
             numberingDefinitions.Numbering = new Numbering();
         }
 
@@ -65,7 +68,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="paragraph"></param>
         public void AppendParagraph(Paragraph paragraph)
         {
-            this.m_wordMldocument.MainDocumentPart.Document.Body.AppendChild<Paragraph>(paragraph);
+            m_wordMldocument.MainDocumentPart.Document.Body.AppendChild<Paragraph>(paragraph);
         }
 
         /// <summary>
@@ -95,7 +98,8 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="instance">Numbering instance to append</param>
         public void AppendNumberListIntance(NumberingInstance instance)
         {
-            m_wordMldocument.MainDocumentPart.NumberingDefinitionsPart.Numbering.AppendChild<NumberingInstance>(instance);
+            m_wordMldocument.MainDocumentPart.NumberingDefinitionsPart.Numbering.AppendChild<NumberingInstance>(
+                instance);
         }
 
         /// <summary>Appends a footer to the document</summary>
@@ -111,19 +115,23 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
             FooterPart newFooterPart = mainDocumentPart.AddNewPart<FooterPart>();
             string relationshipId = mainDocumentPart.GetIdOfPart(newFooterPart);
             newFooterPart.Footer = footer;
+
             // Loop through all section properties in the document
             // which is where header references are defined.
             foreach (SectionProperties sectProperties in
-              mainDocumentPart.Document.Descendants<SectionProperties>())
+                mainDocumentPart.Document.Descendants<SectionProperties>())
             {
-                //  Delete any existing references to headers.
+                // Delete any existing references to headers.
                 foreach (FooterReference footerReference in
-                  sectProperties.Descendants<FooterReference>())
+                    sectProperties.Descendants<FooterReference>())
+                {
                     sectProperties.RemoveChild(footerReference);
-                //  Create a new header reference that points to the new
+                }
+
+                // Create a new header reference that points to the new
                 // header part and add it to the section properties.
                 FooterReference newFooterReference =
-                  new FooterReference() { Id = relationshipId, Type = HeaderFooterValues.Default };
+                    new FooterReference() { Id = relationshipId, Type = HeaderFooterValues.Default };
                 sectProperties.Append(newFooterReference);
             }
         }
@@ -134,8 +142,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="table">Table to append</param>
         public void AppendTable(Table table)
         {
-            this.m_wordMldocument.MainDocumentPart.Document.Body.AppendChild<Table>(table);
-
+            m_wordMldocument.MainDocumentPart.Document.Body.AppendChild<Table>(table);
         }
 
         /// <summary>Appendsa footer to the document</summary>
@@ -152,22 +159,25 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
             string relationshipId = mainDocumentPart.GetIdOfPart(newHeaderPart);
 
             newHeaderPart.Header = header;
+
             // Loop through all section properties in the document
             // which is where header references are defined.
             foreach (SectionProperties sectProperties in
-              mainDocumentPart.Document.Descendants<SectionProperties>())
+                mainDocumentPart.Document.Descendants<SectionProperties>())
             {
-                //  Delete any existing references to headers.
+                // Delete any existing references to headers.
                 foreach (HeaderReference headerReference in
-                  sectProperties.Descendants<HeaderReference>())
+                    sectProperties.Descendants<HeaderReference>())
+                {
                     sectProperties.RemoveChild(headerReference);
-                //  Create a new header reference that points to the new
+                }
+
+                // Create a new header reference that points to the new
                 // header part and add it to the section properties.
                 HeaderReference newHeaderReference =
-                  new HeaderReference() { Id = relationshipId, Type = HeaderFooterValues.Default };
+                    new HeaderReference() { Id = relationshipId, Type = HeaderFooterValues.Default };
                 sectProperties.Append(newHeaderReference);
             }
-
         }
 
         /// <summary>
@@ -177,11 +187,13 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="isExternal">Is the target external to the word document</param>
         /// <param name="hyperLinkID">Hyper Link ID</param>
         /// <returns>The hyperlink relationship made</returns>
-        public HyperlinkRelationship AddHyperLinkRelationshipToDocument(Uri targetLocation, bool isExternal, string hyperLinkID)
+        public HyperlinkRelationship AddHyperLinkRelationshipToDocument(
+            Uri targetLocation,
+            bool isExternal,
+            string hyperLinkID)
         {
             return m_wordMldocument.MainDocumentPart.AddHyperlinkRelationship(targetLocation, isExternal, hyperLinkID);
         }
-
 
         /// <summary> Writes the document to disk to the supplied location</summary>
         /// <remarks>Overwrites documents of the same name that already exist</remarks>
@@ -192,7 +204,7 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
             string saveLocation = createDocumentSavePath(writeLocation, documentName);
             using (FileStream fileStream = new FileStream(saveLocation, FileMode.Create))
             {
-                this.WriteDocument(fileStream);
+                WriteDocument(fileStream);
             }
         }
 
@@ -202,28 +214,42 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <returns>Full destination path</returns>
         private string createDocumentSavePath(string targetDirectory, string documentName)
         {
-            //check that the target directory ends with and if it doesn't adds it
+            // check that the target directory ends with and if it doesn't adds it
             char targetDirectoryEndCharacter = targetDirectory[targetDirectory.Length - 1];
 
             if ((targetDirectoryEndCharacter != '/') || (targetDirectoryEndCharacter != '\\'))
             {
                 targetDirectory = targetDirectory + @"/";
             }
-            string fullSaveLocation = string.Format(@"{0}{1}.{2}", targetDirectory, documentName, m_wordProcessingExtension);
+
+            string fullSaveLocation = string.Format(
+                @"{0}{1}.{2}",
+                targetDirectory,
+                documentName,
+                m_wordProcessingExtension);
             return fullSaveLocation;
         }
 
         /// <summary>
         /// Sets the whole document to landscape
         /// </summary>
-        public void SetDocumentPageProperties(uint width = 16838, uint height = 11906, PageOrientationValues orientation = PageOrientationValues.Portrait)
+        public void SetDocumentPageProperties(
+            uint width = 16838,
+            uint height = 11906,
+            PageOrientationValues orientation = PageOrientationValues.Portrait)
         {
             MainDocumentPart mainDocumentPart = m_wordMldocument.MainDocumentPart;
             var sectProperties = new SectionProperties();
             if (orientation == PageOrientationValues.Landscape)
-                sectProperties.Append(new PageSize() { Width = width, Height = height, Orient = PageOrientationValues.Landscape });
+            {
+                sectProperties.Append(
+                    new PageSize() { Width = width, Height = height, Orient = PageOrientationValues.Landscape });
+            }
             else
-                sectProperties.Append(new PageSize() { Width = height, Height = width, Orient = PageOrientationValues.Portrait });
+            {
+                sectProperties.Append(
+                    new PageSize() { Width = height, Height = width, Orient = PageOrientationValues.Portrait });
+            }
 
             mainDocumentPart.Document.Body.Append(sectProperties);
         }
@@ -246,9 +272,9 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="stream"></param>
         public void WriteDocument(Stream stream)
         {
-            this.PrepareWordprocessingDocumentForWrite();
+            PrepareWordprocessingDocumentForWrite();
             m_documentMemoryStream.Position = 0;
-            this.m_documentMemoryStream.WriteTo(stream);
+            m_documentMemoryStream.WriteTo(stream);
         }
 
         public Stream GetStream()
@@ -261,12 +287,10 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <summary>Prepares the wordprocessing Document for writing</summary>
         private void PrepareWordprocessingDocumentForWrite()
         {
-            //save the components of the word document
+            // save the components of the word document
             m_wordMldocument.MainDocumentPart.Document.Save();
             m_wordMldocument.Close();
-
         }
-
 
         #region IDisposalMembers
 
@@ -281,19 +305,21 @@ namespace Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration
         /// <param name="disposing"></param>
         protected virtual void Dispose(bool disposing)
         {
-            if (!this.m_disposed)
+            if (!m_disposed)
             {
                 if (m_wordMldocument != default(WordprocessingDocument))
                 {
                     m_wordMldocument.Dispose();
                 }
+
                 if (m_documentMemoryStream != default(MemoryStream))
                 {
                     m_documentMemoryStream.Dispose();
                 }
+
                 m_wordMldocument = null;
                 m_documentMemoryStream = null;
-                this.m_disposed = true;
+                m_disposed = true;
             }
         }
 

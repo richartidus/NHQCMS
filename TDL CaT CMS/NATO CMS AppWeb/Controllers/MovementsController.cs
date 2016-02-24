@@ -1,10 +1,9 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
@@ -15,12 +14,16 @@ using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
-
     public class MovementsController : CmsController
     {
-        public MovementsController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
-
+        public MovementsController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+        }
 
         [HttpGet]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
@@ -34,7 +37,10 @@ namespace Nato.Cms.App.Web.Controllers
             var groupId = changeProposal.Revisions.First().Meeting.Group.Id;
 
             var meetings =
-                 new SelectList(GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End), "Id", "Number");
+                new SelectList(
+                    GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End),
+                    "Id",
+                    "Number");
             var sections = BuildSectionSelectList();
 
             if (meetings.Any())
@@ -49,8 +55,9 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                ModelState.AddModelError("", "No meetings exists Cannot add movement without meeting");
+                ModelState.AddModelError(string.Empty, "No meetings exists Cannot add movement without meeting");
             }
+
             return PartialView("ChangeMovement", viewModel);
         }
 
@@ -78,12 +85,12 @@ namespace Nato.Cms.App.Web.Controllers
                     ChangeProposalNumber = movement.ChangeProposal.DocumentNumber,
                     ChangeProposalId = movement.ChangeProposal.Id
                 };
-
             }
             catch (EntityNotFoundException)
             {
-                ModelState.AddModelError("", "No movement found");
+                ModelState.AddModelError(string.Empty, "No movement found");
             }
+
             return View(viewModel);
         }
 
@@ -100,16 +107,15 @@ namespace Nato.Cms.App.Web.Controllers
                 var movement = GetRepository<Movement>().Get(model.Id);
                 viewResult = RedirectToActionPermanent("Document", "Documents", new { id = movement.ChangeProposal.Id });
                 GetRepository<Movement>().Delete(model.Id);
-
             }
             catch (Exception)
             {
-                ModelState.AddModelError("", "Unable to delete movement");
+                ModelState.AddModelError(string.Empty, "Unable to delete movement");
                 viewResult = View(model);
             }
+
             return viewResult;
         }
-
 
         private SelectList BuildSectionSelectList()
         {
@@ -128,7 +134,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult UpdateMovementHistory(MovementHistoryViewModel model)
         {
             var success = true;
-            var error   = string.Empty;
+            var error = string.Empty;
             try
             {
                 model.MovedTime = DateTime.Now;
@@ -157,6 +163,5 @@ namespace Nato.Cms.App.Web.Controllers
 
             return history;
         }
-
     }
 }

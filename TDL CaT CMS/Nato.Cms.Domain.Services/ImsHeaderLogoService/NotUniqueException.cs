@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
 {
@@ -13,7 +13,9 @@ namespace Nato.Cms.Domain.Services.ImsHeaderLogoService
         /// <param name="propertyName">The name of the property with a non-unique value.</param>
         /// <param name="nonUniqueValue">The non-unique value.</param>
         public NotUniqueException(string propertyName, string nonUniqueValue)
-            : base(FormatExceptionMessage(propertyName, nonUniqueValue)) { }
+            : base(FormatExceptionMessage(propertyName, nonUniqueValue))
+        {
+        }
 
         /// <summary>
         /// Formats the non unique exception message for the base class.

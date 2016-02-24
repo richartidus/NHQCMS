@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.AgendaViewModel
+﻿@model Nato.Cms.App.Web.Models.AgendaViewModel
 
 <script id="addedReferenceTemplate" type="application/html-template">
     <tr data-document-revision='{{unique-id}}'>
@@ -66,17 +66,19 @@
 
             </div>
         </div>
-        <div id="referenceNotFound"><p align='center' class='bg-warning'>The current selected Agenda Item has no References.</p></div>
+        <div id="referenceNotFound">
+            <p align='center' class='bg-warning'>The current selected Agenda Item has no References.</p>
+        </div>
         <div id="referenceTable">
             <table class="table table-condensed">
                 <thead>
-                    <tr>
-                        <th>Order</th>
-                        <th>Group</th>
-                        <th>Type</th>
-                        <th>Document Name</th>
-                        <th>Delete</th>
-                    </tr>
+                <tr>
+                    <th>Order</th>
+                    <th>Group</th>
+                    <th>Type</th>
+                    <th>Document Name</th>
+                    <th>Delete</th>
+                </tr>
                 </thead>
                 <tbody id="addedReference"></tbody>
             </table>
@@ -87,11 +89,11 @@
 <script>
 
     // Run this only when the page has fully loaded.
-    $(window).load(function () {
+    $(window).load(function() {
         $("#referenceNotFound").hide();
         $("#referenceTable").hide();
         setTimeout(GetAgendaReferences, 2000);
-        
+
     });
 
     var initiatedGroups = false;
@@ -100,35 +102,35 @@
     GetGroups();
     GetTypes();
     InitialDocumentLoad();
-    $('select[id="dropDownAgenda"]').change(function () {
+    $('select[id="dropDownAgenda"]').change(function() {
         GetAgendaReferences();
     });
-    $('select[id="referenceType"]').change(function () {
+    $('select[id="referenceType"]').change(function() {
         GetDocuments();
     });
-    $("#saveAgendaReference").on("click", function (event) {
+    $("#saveAgendaReference").on("click", function(event) {
         event.preventDefault();
         SaveAgendaReference();
     });
-    $('#referenceTable').on("click", ".deleteReference", function () {
+    $('#referenceTable').on("click", ".deleteReference", function() {
         var id = $(this).attr('data-reference-id');
-        $("#deleteReference").on("click", function () {
+        $("#deleteReference").on("click", function() {
             console.log("button pressed!");
             DeleteReference(id);
             $(".close").click();
         });
     });
-    $('select[id="referenceGroup"]').change(function () {
+    $('select[id="referenceGroup"]').change(function() {
         GetDocuments();
     });
 
     //When the Agenda Item drop down box is changed.
-    $('select[name="Section_Header_Items"]').change(function () {
+    $('select[name="Section_Header_Items"]').change(function() {
         InitialDocumentLoad();
     });
 
     // When the Section Header drop down box is changed.
-    $('select[id="referenceType"]').change(function () {
+    $('select[id="referenceType"]').change(function() {
         InitialDocumentLoad();
     });
 
@@ -142,8 +144,8 @@
     };
 
     function GetGroups() {
-        $.getJSON("@Url.Action("GetListOfGroups", "Agenda")", {}, function (data) {
-            $.each(data, function (key, value) {
+        $.getJSON("@Url.Action("GetListOfGroups", "Agenda")", {}, function(data) {
+            $.each(data, function(key, value) {
                 var option = $('<option />').val(value.Id).text(value.Name);
                 $("#referenceGroup").append(option);
             });
@@ -153,8 +155,8 @@
     };
 
     function GetTypes() {
-        $.getJSON("@Url.Action("GetListOfDocumentTypes", "Agenda")", {}, function (data) {
-            $.each(data, function (key, value) {
+        $.getJSON("@Url.Action("GetListOfDocumentTypes", "Agenda")", {}, function(data) {
+            $.each(data, function(key, value) {
                 var option = $('<option />').val(value.Id).text(value.Title);
                 $("#referenceType").append(option);
             });
@@ -168,7 +170,7 @@
             TypeId: $("#referenceType").val(),
             GroupId: $("#referenceGroup").val()
         };
-        $.get("@Url.Action("GetListOfDocuments", "Agenda")", query, function (data) {
+        $.get("@Url.Action("GetListOfDocuments", "Agenda")", query, function(data) {
             if (data == "") {
                 $("#selectDocumentForm").hide();
                 $("#selectDocumentFormError").show();
@@ -177,7 +179,7 @@
                 $("#selectDocumentFormError").append("<p align='center' class='bg-warning'>No Documents Found!</p>");
             } else {
                 $("#ReferenceView .panel").removeClass("panel-warning").addClass("panel-success");
-                $.each(data, function (key, value) {
+                $.each(data, function(key, value) {
                     $("#selectDocumentForm").show();
                     $("#selectDocumentFormError").hide();
                     var option = $('<option />').val(value.RevisionId).text(value.RevisionName);
@@ -200,8 +202,8 @@
             type: "POST",
             url: "@Url.Action("GetExistingReferences", "Agenda")",
             data: viewModel,
-            success: function (data) {
-                if (data == "") {                                  
+            success: function(data) {
+                if (data == "") {
                     $("#ReferenceView .panel").removeClass("panel-success").addClass("panel-warning");
                     DisplayReferenceItems(data);
                 } else {
@@ -209,7 +211,7 @@
                     DisplayReferenceItems(data);
                 }
             },
-            error: function (data) {
+            error: function(data) {
                 console.log(data);
                 console.log("Unable to get agenda references");
             }
@@ -225,7 +227,7 @@
         if (data.length > 0) {
             $("#referenceTable").show();
             EmptyDisplayReferences();
-            $.each(data, function (index, value) {
+            $.each(data, function(index, value) {
                 var templateCopy = $("#addedReferenceTemplate").clone().html();
                 var html = templateCopy
                     .replace('{{unique-id}}', value.RevisionId)
@@ -236,8 +238,7 @@
                     .replace('{{delete}}', value.Id);
                 $("#addedReference").append(html);
             });
-        }
-        else {
+        } else {
             $("#referenceTable").hide();
             $("#referenceNotFound").show();
         }
@@ -254,18 +255,18 @@
 
         $.ajax({
             type: "POST",
-            url: "@Url.Action("SaveAgendaReference","Agenda")",
+            url: "@Url.Action("SaveAgendaReference", "Agenda")",
             data: data,
-            success: function (response) {
+            success: function(response) {
                 if (response.exists > 0) {
                     console.log("Error: Already exists");
                 } else {
                     GetAgendaReferences();
                 };
             },
-            error: function () {
+            error: function() {
                 $("#saveAgendaReference").removeClass("btn-primary").addclass("btn-danger");
-                setTimeout(function () {
+                setTimeout(function() {
                     $("#saveAgendaReference").removeClass("btn-primary").addclass("btn-danger");
                 }, 2750);
             }
@@ -282,10 +283,10 @@
             type: "POST",
             url: "@Url.Action("DeleteAgendaReference", "Agenda")",
             data: data,
-            success: function (response) {
+            success: function(response) {
                 GetAgendaReferences();
             },
-            error: function (response) {
+            error: function(response) {
                 console.log("failed");
                 $('#referenceTable tr[data-document-revision=' + referenceId + ']').addClass("warning");
             }

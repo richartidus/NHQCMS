@@ -1,4 +1,4 @@
-namespace Nato.Cms.App.Web.Models.NewDocument
+﻿namespace Nato.Cms.App.Web.Models.NewDocument
 {
     /// <summary>
     /// Request model containing information sent with an AJAX request for a partial to generate a new document

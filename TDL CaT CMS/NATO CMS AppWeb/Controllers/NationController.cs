@@ -1,10 +1,9 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Services;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
@@ -20,26 +19,37 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class NationController : CmsController
     {
-        public NationController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+        /// <summary>
+        /// Has this been disposed
+        /// </summary>
+        private bool m_disposed;
+
+        public NationController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
-        { }
+        {
+        }
 
         /// <summary>
         /// Default action.
         /// </summary>
-        /// <returns>Returns view with all nations</returns>      
+        /// <returns>Returns view with all nations</returns>
         public ActionResult Index()
         {
             var nations = GetRepository<Nation>().Get(true)
-                .Select(nation => new NationViewModel
-                {
-                    Id = nation.Id,
-                    Name = nation.Name,
-                    Abbreviation = nation.Abbreviation,
-                    ShortAbbreviation = nation.ShortAbbreviation,
-                    CommunityName = nation.Community.Name,
-                    IsArchived = nation.Archived
-                }).OrderBy(nation => nation.Name);
+                .Select(
+                    nation => new NationViewModel
+                    {
+                        Id = nation.Id,
+                        Name = nation.Name,
+                        Abbreviation = nation.Abbreviation,
+                        ShortAbbreviation = nation.ShortAbbreviation,
+                        CommunityName = nation.Community.Name,
+                        IsArchived = nation.Archived
+                    }).OrderBy(nation => nation.Name);
 
             return View("Index", nations);
         }
@@ -68,11 +78,11 @@ namespace Nato.Cms.App.Web.Controllers
             GetRepository<Nation>().Save(nationToReinstate);
         }
 
-        ///<summary>
-        ///convert to NationViewModel
-        ///</summary>
-        ///<param name="nation"></param>
-        ///<returns></returns>
+        /// <summary>
+        /// convert to NationViewModel
+        /// </summary>
+        /// <param name="nation"></param>
+        /// <returns></returns>
         protected NationViewModel ConvertToViewModel(Nation nation)
         {
             var model = new NationViewModel
@@ -171,12 +181,6 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("Index");
         }
 
-
-        /// <summary>
-        /// Has this been disposed
-        /// </summary>
-        private bool m_disposed;
-
         /// <summary>
         /// Action for creating a new object of type <see cref="TEntity"/> in the datastore
         /// </summary>
@@ -184,7 +188,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Action result</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult New([Bind(Exclude = "Id")]NationViewModel model)
+        public virtual ActionResult New([Bind(Exclude = "Id")] NationViewModel model)
         {
             ActionResult view;
 
@@ -200,7 +204,7 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (Exception ex)
                 {
                     view = PrepareNewView(model);
-                    ModelState.AddModelError("", ex.Message);
+                    ModelState.AddModelError(string.Empty, ex.Message);
                 }
             }
             else
@@ -231,22 +235,28 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (nationAlreadyExistsByName != null)
             {
-                throw new ArgumentException(string.Format("Nation {0} already exists",
-                    nationAlreadyExistsByName.Name));
+                throw new ArgumentException(
+                    string.Format(
+                        "Nation {0} already exists",
+                        nationAlreadyExistsByName.Name));
             }
 
             if (nationAlreadyExistsByAbbreviation != null)
             {
-                throw new ArgumentException(string.Format("The abbreviation {0} is already in use by the nation {1}",
-                    nationAlreadyExistsByAbbreviation.Abbreviation,
-                    nationAlreadyExistsByAbbreviation.Name));
+                throw new ArgumentException(
+                    string.Format(
+                        "The abbreviation {0} is already in use by the nation {1}",
+                        nationAlreadyExistsByAbbreviation.Abbreviation,
+                        nationAlreadyExistsByAbbreviation.Name));
             }
 
             if (nationAlreadyExistsByShortAbbreviation != null)
             {
-                throw new ArgumentException(string.Format("The short abbreviation {0} is already in use by the nation {1}",
-                    nationAlreadyExistsByShortAbbreviation.ShortAbbreviation,
-                    nationAlreadyExistsByShortAbbreviation.Name));
+                throw new ArgumentException(
+                    string.Format(
+                        "The short abbreviation {0} is already in use by the nation {1}",
+                        nationAlreadyExistsByShortAbbreviation.ShortAbbreviation,
+                        nationAlreadyExistsByShortAbbreviation.Name));
             }
         }
 
@@ -269,8 +279,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
             }
+
             return view;
         }
+
         /// <summary>
         /// Updates an entity matching the id of the supplied view model with the new values supplied in the model
         /// </summary>
@@ -300,10 +312,9 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 returnView = PrepareUpdateView(model);
             }
+
             return returnView;
         }
-
-
 
         [HttpGet]
         public virtual ActionResult Archive(int id)
@@ -364,7 +375,6 @@ namespace Nato.Cms.App.Web.Controllers
             return view;
         }
 
-
         /// <summary>
         /// Disposes of the object
         /// </summary>
@@ -372,15 +382,17 @@ namespace Nato.Cms.App.Web.Controllers
         protected override void Dispose(bool disposing)
         {
             if (m_disposed)
+            {
                 return;
+            }
 
             if (disposing)
             {
                 GetRepository<Nation>().Dispose();
             }
+
             m_disposed = true;
             base.Dispose(disposing);
         }
-
     }
 }

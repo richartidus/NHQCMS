@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Models.Domain.Tests
@@ -192,7 +192,10 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.Email);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(
+                user,
+                invalidValues,
+                x => x.Email);
         }
 
         /// <summary>
@@ -253,7 +256,10 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.AdditionalEmail);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(
+                user,
+                invalidValues,
+                x => x.AdditionalEmail);
         }
 
         /// <summary>
@@ -312,7 +318,10 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.Phone);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(
+                user,
+                invalidValues,
+                x => x.Phone);
         }
 
         /// <summary>
@@ -371,7 +380,10 @@ namespace Nato.Cms.Models.Domain.Tests
 
             var user = new User();
 
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(user, invalidValues, x => x.Fax);
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<User, ArgumentException, string>(
+                user,
+                invalidValues,
+                x => x.Fax);
         }
 
         /// <summary>

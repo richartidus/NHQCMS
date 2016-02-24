@@ -1,10 +1,10 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Xml.Linq;
-using DocumentFormat.OpenXml;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
+using NReco.PdfGenerator;
 using OpenXmlPowerTools;
 
 namespace Nato.Cms.Models.Domain
@@ -27,65 +27,66 @@ namespace Nato.Cms.Models.Domain
         public static bool CreateNewDocument(Revision docFile, Dictionary<string, string> metaTags, string location)
         {
             throw new NotImplementedException();
-            //byte[] byteArray = System.IO.File.ReadAllBytes(string.Format(TemplatesPath, location, docType.Name));
 
-            //using (MemoryStream stream = new MemoryStream())
-            //{
-            //    stream.Write(byteArray, 0, byteArray.Length);
+            // byte[] byteArray = System.IO.File.ReadAllBytes(string.Format(TemplatesPath, location, docType.Name));
 
-            //    using (WordprocessingDocument doc = WordprocessingDocument.Open(stream, true))
-            //    {
-            //        string pages = doc.ExtendedFilePropertiesPart.Properties.Pages.InnerText;
-            //        metaTags.Add("Pages", pages);
+            // using (MemoryStream stream = new MemoryStream())
+            // {
+            // stream.Write(byteArray, 0, byteArray.Length);
 
-            //        doc.ChangeDocumentType(WordprocessingDocumentType.Document);
-            //        foreach (string tag in docType.ParagraphTags)
-            //        {
-            //            //document header section
-            //            var header = doc.MainDocumentPart.HeaderParts;
+            // using (WordprocessingDocument doc = WordprocessingDocument.Open(stream, true))
+            // {
+            // string pages = doc.ExtendedFilePropertiesPart.Properties.Pages.InnerText;
+            // metaTags.Add("Pages", pages);
 
-            //            foreach (HeaderPart headerPart in header)
-            //            {
-            //                var headerText = headerPart.Header.Descendants<BookmarkStart>();
-            //                foreach (BookmarkStart bookmark in headerText)
-            //                {
-            //                    if (bookmark.Name.ToString().Equals(tag))
-            //                    {
-            //                        bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
-            //                    }
-            //                }
-            //            }
-            //            //main document body section
-            //            IEnumerable<BookmarkStart> bookmarks = doc.MainDocumentPart.Document.Body.Descendants<BookmarkStart>();
+            // doc.ChangeDocumentType(WordprocessingDocumentType.Document);
+            // foreach (string tag in docType.ParagraphTags)
+            // {
+            // //document header section
+            // var header = doc.MainDocumentPart.HeaderParts;
 
-            //            foreach (BookmarkStart bookmark in bookmarks)
-            //            {
-            //                if (bookmark.Name.ToString().Equals(tag))
-            //                {
-            //                    bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
-            //                }
-            //            }
+            // foreach (HeaderPart headerPart in header)
+            // {
+            // var headerText = headerPart.Header.Descendants<BookmarkStart>();
+            // foreach (BookmarkStart bookmark in headerText)
+            // {
+            // if (bookmark.Name.ToString().Equals(tag))
+            // {
+            // bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
+            // }
+            // }
+            // }
+            // //main document body section
+            // IEnumerable<BookmarkStart> bookmarks = doc.MainDocumentPart.Document.Body.Descendants<BookmarkStart>();
 
-            //            var footer = doc.MainDocumentPart.FooterParts;
-            //            foreach (FooterPart footerPart in footer)
-            //            {
-            //                var headerText = footerPart.Footer.Descendants<BookmarkStart>();
-            //                foreach (BookmarkStart bookmark in headerText)
-            //                {
-            //                    if (bookmark.Name.ToString().Equals(tag))
-            //                    {
-            //                        bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
-            //                    }
-            //                }
-            //            }
+            // foreach (BookmarkStart bookmark in bookmarks)
+            // {
+            // if (bookmark.Name.ToString().Equals(tag))
+            // {
+            // bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
+            // }
+            // }
 
-            //            doc.MainDocumentPart.Document.Save();
-            //        }
-            //    }
-            //    System.IO.File.WriteAllBytes(string.Format("{0}/{1}{2}", location, docFile.File.Name,docType.FileType.FileExtension), stream.ToArray());
-            //}
+            // var footer = doc.MainDocumentPart.FooterParts;
+            // foreach (FooterPart footerPart in footer)
+            // {
+            // var headerText = footerPart.Footer.Descendants<BookmarkStart>();
+            // foreach (BookmarkStart bookmark in headerText)
+            // {
+            // if (bookmark.Name.ToString().Equals(tag))
+            // {
+            // bookmark.NextSibling<Run>().GetFirstChild<Text>().Text = metaTags[tag];
+            // }
+            // }
+            // }
 
-            //return System.IO.File.Exists(string.Format("{0}/{1}{2}", location, docFile.File.Name, docType.FileType.FileExtension));
+            // doc.MainDocumentPart.Document.Save();
+            // }
+            // }
+            // System.IO.File.WriteAllBytes(string.Format("{0}/{1}{2}", location, docFile.File.Name,docType.FileType.FileExtension), stream.ToArray());
+            // }
+
+            // return System.IO.File.Exists(string.Format("{0}/{1}{2}", location, docFile.File.Name, docType.FileType.FileExtension));
         }
 
         /// <summary>
@@ -96,7 +97,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public static bool ConvertToPdf(string location, Revision docFile)
         {
-            string path = string.Format("{0}/{1}{2}", location, docFile.File.Name,docFile.File.Type.Extension);
+            string path = string.Format("{0}/{1}{2}", location, docFile.File.Name, docFile.File.Type.Extension);
             string pdfName = string.Format("{0}/{1}{2}", location, docFile.File.Name, ".pdf");
             byte[] byteArray = System.IO.File.ReadAllBytes(path);
             using (MemoryStream memoryStream = new MemoryStream())
@@ -115,6 +116,7 @@ namespace Nato.Cms.Models.Domain
                             run.AppendChild(new Text(innerPart.InnerText));
                         }
                     }
+
                     doc.MainDocumentPart.Document.Save();
                     HtmlConverterSettings settings = new HtmlConverterSettings();
                     XElement html = HtmlConverter.ConvertToHtml(doc, settings);
@@ -122,7 +124,7 @@ namespace Nato.Cms.Models.Domain
                 }
             }
 
-            NReco.PdfGenerator.HtmlToPdfConverter converter = new NReco.PdfGenerator.HtmlToPdfConverter();
+            HtmlToPdfConverter converter = new HtmlToPdfConverter();
             byteArray = converter.GeneratePdfFromFile(pdfName.Replace("pdf", "html"), null);
             System.IO.File.WriteAllBytes(pdfName, byteArray);
             return System.IO.File.Exists(pdfName);

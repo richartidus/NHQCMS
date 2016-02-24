@@ -1,26 +1,30 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq.Expressions;
+using System.Web.Security;
 using Moq;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web.Security;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Tests.TestShared
 {
-    static class UserMocks
+    internal static class UserMocks
     {
+        /// <summary>
+        /// GUID to use for the mock users.
+        /// </summary>
+        public const string MOCK_USER_GUID = "12341234-1234-1234-1234-123412341234";
+
         /// <summary>
         /// Gets a mock group repository with a mocked group in it.
         /// </summary>
         /// <param name="includeUserInGroup">Whether the mock group should include a mock account.</param>
         /// <returns>Mock group repository containing a mocked group.</returns>
-        static public Mock<GenericRepository<Group>> GetMockGroupRepoWithGroup(bool includeUserInGroup, Role accountRole = Role.Administrator)
+        public static Mock<GenericRepository<Group>> GetMockGroupRepoWithGroup(
+            bool includeUserInGroup,
+            Role accountRole = Role.Administrator)
         {
             var mockGroup = GetMockGroup();
             if (includeUserInGroup)
@@ -38,24 +42,20 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// Gets a mock user repository with a mock user in it.
         /// </summary>
         /// <returns>Mock of a UserRepository with a user in it.</returns>
-        static public Mock<GenericRepository<User>> GetMockUserRepoWithUser()
+        public static Mock<GenericRepository<User>> GetMockUserRepoWithUser()
         {
             var mockUserRepo = new Mock<GenericRepository<User>> { DefaultValue = DefaultValue.Mock };
-            mockUserRepo.Setup(userRepo => userRepo.Get(It.IsAny<Expression<Func<User, bool>>>(), false,false)).Returns(new List<User> { GetMockUser() });
+            mockUserRepo.Setup(userRepo => userRepo.Get(It.IsAny<Expression<Func<User, bool>>>(), false, false))
+                .Returns(new List<User> { GetMockUser() });
 
             return mockUserRepo;
         }
 
         /// <summary>
-        /// GUID to use for the mock users.
-        /// </summary>
-        public const string MOCK_USER_GUID = "12341234-1234-1234-1234-123412341234";
-
-        /// <summary>
         /// Gets a mock NATO rank or title.
         /// </summary>
         /// <returns>Mock title for Mr.</returns>
-        static public NatoRankTitle GetMockNatoRankTitle()
+        public static NatoRankTitle GetMockNatoRankTitle()
         {
             var mockNatoRankTitle = new NatoRankTitle("Mr", 1)
             {
@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// Gets a mock community.
         /// </summary>
         /// <returns>Mock community for NATO Full.</returns>
-        static public Community GetMockCommunity()
+        public static Community GetMockCommunity()
         {
             var mockCommunity = new Community("NATO Full", "NATO", 1);
 
@@ -80,7 +80,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// Gets a mock nation.
         /// </summary>
         /// <returns>Mock nation for the United Kingdom.</returns>
-        static public Nation GetMockNation()
+        public static Nation GetMockNation()
         {
             var mockNation = new Nation("United Kingdom", 1)
             {
@@ -96,7 +96,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// Gets a mock user.
         /// </summary>
         /// <returns>Mock user with same ASP GUID as the mock membership user.</returns>
-        static public User GetMockUser()
+        public static User GetMockUser()
         {
             var mockUser = new User(1)
             {
@@ -122,7 +122,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// Gets a mock account.
         /// </summary>
         /// <returns>Mock account for a mock user.</returns>
-        static public Account GetMockAccount(Role mockRole = Role.Administrator)
+        public static Account GetMockAccount(Role mockRole = Role.Administrator)
         {
             var mockAccount = new Account(1)
             {
@@ -143,7 +143,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// Gets a mock group.
         /// </summary>
         /// <returns>Mocked group for TDL CaT.</returns>
-        static public CapabilityTeam GetMockGroup()
+        public static CapabilityTeam GetMockGroup()
         {
             var mockGroup = new CapabilityTeam(1, "TDL CaT")
             {
@@ -157,10 +157,10 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// Gets a mocked membership user.
         /// </summary>
         /// <returns>Mock membership user.</returns>
-        static public MembershipUser GetMockMembershipUser()
+        public static MembershipUser GetMockMembershipUser()
         {
             var mockMembershipUser = new Mock<MembershipUser> { DefaultValue = DefaultValue.Mock };
-            mockMembershipUser.Setup(user => user.ProviderUserKey).Returns(MOCK_USER_GUID);       
+            mockMembershipUser.Setup(user => user.ProviderUserKey).Returns(MOCK_USER_GUID);
 
             return mockMembershipUser.Object;
         }
@@ -169,7 +169,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// Gets a mock membership service with a mock user.
         /// </summary>
         /// <returns>Gets a mock membership service with a mock current user in it.</returns>
-        static public Mock<IMembershipService> GetMockMembershipService()
+        public static Mock<IMembershipService> GetMockMembershipService()
         {
             var mockMembershipService = new Mock<IMembershipService>();
             mockMembershipService.Setup(membership => membership.GetUser()).Returns(GetMockMembershipUser());

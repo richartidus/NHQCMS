@@ -1,17 +1,15 @@
-using Nato.Cms.Models.Domain;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Linq.Expressions;
-using System.Text;
-using System.Threading.Tasks;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data
 {
     /// <summary>
     /// Generic Interface for basic repository
     /// </summary>
-    public interface IRepository<TEntity> : IDisposable where TEntity : IDataStoreEntity
+    public interface IRepository<TEntity> : IDisposable
+        where TEntity : IDataStoreEntity
     {
         /// <summary>
         /// Inserts the entity into the repository

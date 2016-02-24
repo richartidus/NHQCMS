@@ -1,25 +1,20 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Common.Mail;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Services.DGWM
 {
-
     /// <summary>
     /// An exception representing an invalid operation wtihin the workflow
     /// </summary>
     public class WorkflowInvalidOperationException : Exception
     {
         public WorkflowInvalidOperationException(string message)
-            :base(message)
+            : base(message)
         {
-
         }
     }
 
@@ -27,12 +22,7 @@ namespace Nato.Cms.Domain.Services.DGWM
     /// Represents a workflow process for a document within the DGWM
     /// </summary>
     public class DgwmWorkflowProcess
-    { 
-        /// <summary>
-        /// The workflow that is being used for the current document
-        /// </summary>
-        public DgwmWorkflow Workflow { get; private set; }
-
+    {
         /// <summary>
         /// Creates a new workflow process and workflow object using the document provided
         /// </summary>
@@ -41,13 +31,36 @@ namespace Nato.Cms.Domain.Services.DGWM
         public DgwmWorkflowProcess(ImsDocument document, User originatorUser)
         {
             if (document == null)
+            {
                 throw new ArgumentNullException("document", "Document cannot be null.");
+            }
 
             if (document.Id == 0)
+            {
                 throw new ArgumentException("Document has not been saved.");
+            }
 
             Workflow = new DgwmWorkflow(document, originatorUser);
         }
+
+        /// <summary>
+        /// Creates a new Workflow Process wrapper, providing it an existing workflow object
+        /// </summary>
+        /// <param name="workflow">Constructed workflow to build</param>
+        public DgwmWorkflowProcess(DgwmWorkflow workflow)
+        {
+            if (workflow == null)
+            {
+                throw new ArgumentNullException("workflow", "Workflow cannot be null.");
+            }
+
+            Workflow = workflow;
+        }
+
+        /// <summary>
+        /// The workflow that is being used for the current document
+        /// </summary>
+        public DgwmWorkflow Workflow { get; private set; }
 
         /// <summary>
         /// Adds a contributer to the workflow process. The contributer is added underneath the contributer with the highest order wtihin the review lines.
@@ -55,7 +68,10 @@ namespace Nato.Cms.Domain.Services.DGWM
         /// <param name="user">User to add as a Review Line</param>
         public void AddContributer(User user)
         {
-            var newReviewLine = new DgwmWorkflowReviewLine(DgwmReviewerType.Contributor, DgwmWorkflowReviewLineState.PendingAction, user);
+            var newReviewLine = new DgwmWorkflowReviewLine(
+                DgwmReviewerType.Contributor,
+                DgwmWorkflowReviewLineState.PendingAction,
+                user);
             AddReviewLineToWorkflow(newReviewLine);
         }
 
@@ -98,6 +114,7 @@ namespace Nato.Cms.Domain.Services.DGWM
                     {
                         throw new WorkflowInvalidOperationException("Cannot find the current reviewer.");
                     }
+
                     break;
 
                 case DgwmWorkflowState.ConfirmingLines:
@@ -105,12 +122,12 @@ namespace Nato.Cms.Domain.Services.DGWM
                     break;
 
                 case DgwmWorkflowState.iHubPublishing:
-                    throw new WorkflowInvalidOperationException("Cannot add a contributer when the current reviewer is the iHubPublishing group.");
+                    throw new WorkflowInvalidOperationException(
+                        "Cannot add a contributer when the current reviewer is the iHubPublishing group.");
             }
 
             UpdateReviewLineOrder(reviewLine);
         }
-
 
         /// <summary>
         /// Add an empty contributer review line to the current workflow
@@ -122,7 +139,7 @@ namespace Nato.Cms.Domain.Services.DGWM
         }
 
         /// <summary>
-        /// Update the order of the review lines based on the review line provided. Review Lines with an Order property greater than the 
+        /// Update the order of the review lines based on the review line provided. Review Lines with an Order property greater than the
         /// review line provided will have their order increased by 1.
         /// </summary>
         /// <param name="updatedReviewLine">Review Line to re-order the </param>
@@ -135,11 +152,12 @@ namespace Nato.Cms.Domain.Services.DGWM
                     reviewLine.Order++;
                 }
             }
+
             Workflow.ReviewerLines.Add(updatedReviewLine);
         }
 
         /// <summary>
-        /// Modify the list of reviewers to associate roles from the Global CMS Roles 
+        /// Modify the list of reviewers to associate roles from the Global CMS Roles
         /// </summary>
         /// <param name="globalRoles">List of global roles to append to list of reviewers</param>
         public void ConstructDefaultReviewersFromGlobalRoles(IEnumerable<CmsGlobalRole> globalRoles)
@@ -176,18 +194,6 @@ namespace Nato.Cms.Domain.Services.DGWM
 
             GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).ReviewerId = nationalViceChair.UserId;
             GetReviewLineOfReviewType(DgwmReviewerType.NationalCoViceChairman).Readonly = true;
-
-        }
-
-        /// <summary>
-        /// Creates a new Workflow Process wrapper, providing it an existing workflow object
-        /// </summary>
-        /// <param name="workflow">Constructed workflow to build</param>
-        public DgwmWorkflowProcess(DgwmWorkflow workflow)
-        {
-            if (workflow == null)
-                throw new ArgumentNullException("workflow", "Workflow cannot be null.");
-            Workflow = workflow;
         }
 
         /// <summary>
@@ -257,8 +263,6 @@ namespace Nato.Cms.Domain.Services.DGWM
             }
         }
 
- 
-
         /// <summary>
         /// Progress the workflow to the next available reviewer. If no reviewers exit, close the workflow
         /// </summary>
@@ -267,8 +271,10 @@ namespace Nato.Cms.Domain.Services.DGWM
             var currentLine = GetCurrentViewLine();
             if (currentLine.ReviewerType != DgwmReviewerType.IHubPublishing)
             {
-                var nextLine = Workflow.ReviewerLines.OrderBy(m => m.Order).FirstOrDefault(rl => rl.Order > currentLine.Order
-                                                                           && rl.ReviewerId != null);
+                var nextLine =
+                    Workflow.ReviewerLines.OrderBy(m => m.Order).FirstOrDefault(
+                        rl => rl.Order > currentLine.Order
+                              && rl.ReviewerId != null);
                 if (nextLine != null)
                 {
                     ChangeReviewLineStatus(currentLine.Id, DgwmWorkflowReviewLineState.Approved);
@@ -327,6 +333,7 @@ namespace Nato.Cms.Domain.Services.DGWM
             {
                 throw new ArgumentNullException("reviewLines", "A review line cannot be null.");
             }
+
             Workflow.ReviewerLines = dgwmWorkflowReviewLines.ToList();
         }
 
@@ -338,6 +345,5 @@ namespace Nato.Cms.Domain.Services.DGWM
         {
             Workflow.State = state;
         }
-
     }
 }

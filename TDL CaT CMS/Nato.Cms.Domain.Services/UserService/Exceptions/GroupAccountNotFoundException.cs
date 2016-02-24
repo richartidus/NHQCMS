@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Nato.Cms.Domain.Services.UserService.Exceptions
 {
@@ -8,6 +8,9 @@ namespace Nato.Cms.Domain.Services.UserService.Exceptions
     [Serializable]
     public class GroupAccountNotFoundException : Exception
     {
-        public GroupAccountNotFoundException(string message) : base(message) { }
+        public GroupAccountNotFoundException(string message)
+            : base(message)
+        {
+        }
     }
 }

@@ -1,4 +1,4 @@
-using Microsoft.SharePoint.Client;
+﻿using Microsoft.SharePoint.Client;
 
 namespace Nato.Cms.SharePoint.ContentTypes
 {
@@ -11,6 +11,18 @@ namespace Nato.Cms.SharePoint.ContentTypes
         /// The SharePoint file that is in the instance of the content type.
         /// </summary>
         private readonly File m_sharePointFile;
+
+        /// <summary>
+        /// Represents a document file content type instance within SharePoint.
+        /// </summary>
+        /// <param name="sharePointFile">The SharePoint file that is in the instance of the content type.</param>
+        /// <param name="contentTypeId">The ID of the content type that inherits this content type.</param>
+        protected DocumentContentType(File sharePointFile, string contentTypeId)
+            : base(contentTypeId)
+        {
+            m_sharePointFile = sharePointFile;
+            ListItemAllFields["ContentTypeId"] = contentTypeId;
+        }
 
         /// <summary>
         /// Gets the ListItemAllFields property of the SharePoint file.
@@ -27,7 +39,8 @@ namespace Nato.Cms.SharePoint.ContentTypes
         /// <summary>
         /// The title of the document (not the file name).
         /// </summary>
-        public string Title {
+        public string Title
+        {
             set { ListItemAllFields["Title"] = value; }
         }
 
@@ -38,17 +51,6 @@ namespace Nato.Cms.SharePoint.ContentTypes
         {
             ListItemAllFields.Update();
             ListItemAllFields.Context.ExecuteQuery();
-        }
-
-        /// <summary>
-        /// Represents a document file content type instance within SharePoint.
-        /// </summary>
-        /// <param name="sharePointFile">The SharePoint file that is in the instance of the content type.</param>
-        /// <param name="contentTypeId">The ID of the content type that inherits this content type.</param>
-        protected DocumentContentType(File sharePointFile, string contentTypeId) : base(contentTypeId)
-        {
-            m_sharePointFile = sharePointFile;
-            ListItemAllFields["ContentTypeId"] = contentTypeId;
         }
     }
 }

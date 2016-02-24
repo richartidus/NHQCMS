@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -24,14 +24,14 @@ namespace Nato.Cms.App.Web.Controllers
     public class PermissionController : CmsController
     {
         /// <summary>
-        /// Service to use when working with global permissions.
-        /// </summary>
-        private readonly GlobalPermissionsService m_globalPermissionsService;
-
-        /// <summary>
         /// Service to use when working with account override permissions.
         /// </summary>
         private readonly AccountPermissionsService m_accountPermissionsService;
+
+        /// <summary>
+        /// Service to use when working with global permissions.
+        /// </summary>
+        private readonly GlobalPermissionsService m_globalPermissionsService;
 
         /// <summary>
         /// Initialises the Permissions controller.
@@ -40,7 +40,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">UnitOfWork to use for database access.</param>
         /// <param name="membershipService">The service to use for working with ASP.NET membership.</param>
         /// <param name="profileService">The service to use for working with ASP.NET profiles.</param>
-        public PermissionController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
+        public PermissionController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
             m_globalPermissionsService = new GlobalPermissionsService(
@@ -61,9 +65,10 @@ namespace Nato.Cms.App.Web.Controllers
             var existingPermissions = GetRepository<GlobalPermission>().Get();
             foreach (var existingPermission in existingPermissions)
             {
-                var matrixItem = model.PermissionsMatrix.AllItems.FirstOrDefault(item =>
-                    item.RowId == (int) existingPermission.Permission &&
-                    item.ColumnId == (int) existingPermission.Role);
+                var matrixItem = model.PermissionsMatrix.AllItems.FirstOrDefault(
+                    item =>
+                        item.RowId == (int)existingPermission.Permission &&
+                        item.ColumnId == (int)existingPermission.Role);
                 if (matrixItem != null)
                 {
                     matrixItem.Checked = true;
@@ -97,7 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var permissionRows = new List<MatrixTableRowEditorModel>();
 
-            foreach (Permission permission in Enum.GetValues(typeof (Permission)))
+            foreach (Permission permission in Enum.GetValues(typeof(Permission)))
             {
                 var row = new MatrixTableRowEditorModel
                 {
@@ -117,11 +122,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="roleColumns">The roles (columns) that the permission can be assigned to.</param>
         /// <returns>List of selectable permissions/role assignments for the role.</returns>
         private List<MatrixTableItemEditorModel> GetGlobalPermissionsMatrixColumnsForRow(
-            Permission permission, Dictionary<int, string> roleColumns)
+            Permission permission,
+            Dictionary<int, string> roleColumns)
         {
             return roleColumns
-                .Select(role => new MatrixTableItemEditorModel
-                    { ColumnId = role.Key, RowId = (int) permission })
+                .Select(
+                    role => new MatrixTableItemEditorModel
+                    {
+                        ColumnId = role.Key,
+                        RowId = (int)permission
+                    })
                 .ToList();
         }
 
@@ -131,10 +141,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Headers for the Global Permissions Matrix table.</returns>
         private Dictionary<int, string> GetGlobalPermissionMatrixHeaders()
         {
-            return Enum.GetValues(typeof (Role))
+            return Enum.GetValues(typeof(Role))
                 .Cast<Role>()
                 .ToDictionary(
-                    role => (int) role,
+                    role => (int)role,
                     role => EnumHelper.GetValueDisplayName<Role>(role));
         }
 
@@ -145,7 +155,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing permissions matrix and outcome.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult GlobalMatrix([Bind(Include = "PermissionsMatrix")]GlobalPermissionsMatrixViewModel model)
+        public ActionResult GlobalMatrix([Bind(Include = "PermissionsMatrix")] GlobalPermissionsMatrixViewModel model)
         {
             try
             {
@@ -184,7 +194,8 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         [RequireGroupPermission(Permission.GroupsManage, "AccountId", GroupIdSource.AccountId)]
         [GroupSideBar("id", GroupIdSource.AccountId)]
-        public ActionResult AccountMatrix([Bind(Include = "AccountId,PermissionsMatrix")]AccountPermissionsMatrixViewModel model)
+        public ActionResult AccountMatrix(
+            [Bind(Include = "AccountId,PermissionsMatrix")] AccountPermissionsMatrixViewModel model)
         {
             var targetAccount = GetRepository<Account>().Get(model.AccountId);
 
@@ -208,7 +219,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="account">The account the view model is for.</param>
         /// <returns>Populated view model.</returns>
         private AccountPermissionsMatrixViewModel PopulateAccountPermissionsMatrixViewModel(
-            AccountPermissionsMatrixViewModel viewModel, Account account)
+            AccountPermissionsMatrixViewModel viewModel,
+            Account account)
         {
             viewModel.AccountId = account.Id;
             viewModel.UserFullName = string.Format("{0} {1}", account.User.FirstName, account.User.LastName);
@@ -216,7 +228,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.GroupName = account.Group.Name;
             viewModel.InheritedRoleName = EnumHelper.GetValueDisplayName<Role>(account.Role);
 
-            //Temporarily hold checked permissions in variable so we can restore them after resetting the ModelState.
+            // Temporarily hold checked permissions in variable so we can restore them after resetting the ModelState.
             var selectedPermissions = viewModel.SelectedPermissions;
             ResetPermissionsMatrixModelStateKeys();
 
@@ -242,7 +254,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void ResetPermissionsMatrixModelStateKeys()
         {
-            foreach (var modelStateKey in ModelState.Where(modelState => modelState.Key.Contains("PermissionsMatrix")).ToList())
+            foreach (
+                var modelStateKey in
+                    ModelState.Where(modelState => modelState.Key.Contains("PermissionsMatrix")).ToList())
             {
                 ModelState.Remove(modelStateKey.Key);
             }

@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Models.Domain;
 
@@ -11,8 +11,15 @@ namespace Nato.Cms.App.Web.Models.Documents
             get { return "ChangeProposal"; }
         }
 
-        private ChangeProposal m_changePropsal { get { return m_Document as ChangeProposal; } }
-        private ChangeProposalViewModel m_changeProposalView { get { return m_ViewModel as ChangeProposalViewModel; } }
+        private ChangeProposal m_changePropsal
+        {
+            get { return m_Document as ChangeProposal; }
+        }
+
+        private ChangeProposalViewModel m_changeProposalView
+        {
+            get { return m_ViewModel as ChangeProposalViewModel; }
+        }
 
         public override DocumentViewModel ConstructViewModel()
         {
@@ -21,7 +28,6 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         public override void AddConcretePropertiesToViewModel()
         {
-
             m_changeProposalView.CoOrdinatedImplementationRequired = m_changePropsal.CoordinatedImplementationRequired;
             m_changeProposalView.NatoEffectiveDate = m_changePropsal.NatoEffectiveDate;
             m_changeProposalView.ConfigurationItem = m_changePropsal.ConfigurationItem.Name;
@@ -33,7 +39,6 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 AddMultiDocumentGroupInformationToViewModel();
             }
-
         }
 
         private void AddMultiDocumentGroupInformationToViewModel()
@@ -41,14 +46,15 @@ namespace Nato.Cms.App.Web.Models.Documents
             var mlCommments =
                 ConvertCommentSheetsToViewModels(m_changePropsal.ChangeProposalGroup.CommentSheets.OrderCommentSheets());
 
-            var mlComponents = m_changePropsal.ChangeProposalGroup.ChangeProposals.Where(cp => cp.Id != m_changePropsal.Id)
-                .Select(cp =>
-                    new MultiDocumentComponentsViewModel()
-                    {
-                        Id = cp.Id,
-                        ChangeProposalNumberLongNumber = cp.DocumentNumber
-                    }
-                );
+            var mlComponents = m_changePropsal.ChangeProposalGroup.ChangeProposals.Where(
+                cp => cp.Id != m_changePropsal.Id)
+                .Select(
+                    cp =>
+                        new MultiDocumentComponentsViewModel()
+                        {
+                            Id = cp.Id,
+                            ChangeProposalNumberLongNumber = cp.DocumentNumber
+                        });
 
             m_changeProposalView.MultiDocumentGroup = new MultiDocumentViewModel
             {
@@ -67,29 +73,31 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         private void AddCommentSheetsToViewModel()
         {
-            m_changeProposalView.Comments = ConvertCommentSheetsToViewModels(m_changePropsal.CommentSheets.OrderCommentSheets());
+            m_changeProposalView.Comments =
+                ConvertCommentSheetsToViewModels(m_changePropsal.CommentSheets.OrderCommentSheets());
 
-            if (m_changeProposalView.Comments.Any(comment =>
-                comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending))
+            if (m_changeProposalView.Comments.Any(
+                comment =>
+                    comment.LatestRevision.Status == RevisionStatus.Draft ||
+                    comment.LatestRevision.Status == RevisionStatus.ApprovalPending))
             {
                 m_changeProposalView.HasDraftCommentSheet = true;
             }
         }
-
-
 
         private List<MovementViewModel> ConvertMovementsToViewModels(ChangeProposal changeProposal)
         {
             var movements =
                 changeProposal.Movements.OrderBy(m => m.MovedTime)
                     .ThenBy(m => m.Section.MovementOrder)
-                    .Select(movement => new MovementViewModel()
-                    {
-                        Id = movement.Id,
-                        Section = movement.Section.Name,
-                        Date = movement.MovedTime,
-                        Meeting = movement.Meeting.Number
-                    }).ToList();
+                    .Select(
+                        movement => new MovementViewModel()
+                        {
+                            Id = movement.Id,
+                            Section = movement.Section.Name,
+                            Date = movement.MovedTime,
+                            Meeting = movement.Meeting.Number
+                        }).ToList();
             return movements;
         }
 
@@ -106,7 +114,10 @@ namespace Nato.Cms.App.Web.Models.Documents
                         Id = comment.Id,
                         MeetingNumber = comment.GetUnpublishedRevision().Meeting.Number,
                         Originator = comment.Originator.Abbreviation,
-                        AcceptedDate =   comment.GetLatestRevision()!=null? comment.GetLatestRevision().ApprovedDate:null, //should so approved date of latest published revision. However, if a comment that never been published show blank 
+                        AcceptedDate =
+                            comment.GetLatestRevision() != null ? comment.GetLatestRevision().ApprovedDate : null,
+
+                        // should so approved date of latest published revision. However, if a comment that never been published show blank
                         Title = comment.DocumentNumber,
                         LatestRevision = comment.GetUnpublishedRevision(),
                         LatestPublishedRevison = comment.GetLatestRevision()
@@ -116,10 +127,11 @@ namespace Nato.Cms.App.Web.Models.Documents
                     {
                         commentViewModel.FileId = comment.GetUnpublishedRevision().File.Id;
                     }
+
                     comments.Add(commentViewModel);
                 }
                 else if (comment.GetLatestRevision() != null
-                    && comment.GetLatestRevision().Status == RevisionStatus.Approved)
+                         && comment.GetLatestRevision().Status == RevisionStatus.Approved)
                 {
                     var commentViewModel = new CommentSheetViewModel()
                     {
@@ -136,9 +148,11 @@ namespace Nato.Cms.App.Web.Models.Documents
                     {
                         commentViewModel.FileId = comment.GetLatestRevision().File.Id;
                     }
+
                     comments.Add(commentViewModel);
                 }
             }
+
             return comments;
         }
 

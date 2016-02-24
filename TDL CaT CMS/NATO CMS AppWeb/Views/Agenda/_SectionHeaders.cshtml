@@ -1,5 +1,5 @@
+﻿@using Nato.Cms.Domain.Repositories.Constants
 @model Nato.Cms.App.Web.Models.AgendaViewModel
-@using Nato.Cms.Domain.Repositories.Constants
 
 <!--This region contains the code for the add a section panel.-->
 <div id="sectionHeaderContainer">
@@ -142,73 +142,69 @@
 </script>
 
 
-
-
-
 <script>
     // Anything that needs loading at page load goes here.
-    $(document).ready(function () {
+    $(document).ready(function() {
 
         GetListOfSectionHeaders();
 
-        $('#EditSection').hide();       // Hides the <li> element in the list group with id='EditSection'.
+        $('#EditSection').hide(); // Hides the <li> element in the list group with id='EditSection'.
         $('#ReferenceView').hide();
 
-        $('#AddSectionHeader').hide();  // Hides the <li> element in the list group with id='AddSectionHeader'.
+        $('#AddSectionHeader').hide(); // Hides the <li> element in the list group with id='AddSectionHeader'.
 
-        $('select[name="Section_Header_Items"]').change(function () {
+        $('select[name="Section_Header_Items"]').change(function() {
             DropDownHeaderChanged();
         });
 
-        $('#EditSectionHeaderArea').click(function () {
+        $('#EditSectionHeaderArea').click(function() {
             $("#AddSectionHeader").hide();
             $("#AddSectionHeaderArea .btn").prop("disabled", false);
-            $('#EditSection').show();   // Shows the <li> element pertaining to the list-group.
+            $('#EditSection').show(); // Shows the <li> element pertaining to the list-group.
             DisplayEditSectionElement();
             $("#sectionTitle").focus();
         });
 
-        $('#AddSectionHeaderArea').click(function () {
+        $('#AddSectionHeaderArea').click(function() {
             $("#AddSectionHeaderArea .btn").prop("disabled", true);
             $("#EditSection").hide();
             $('#AddSectionHeader').show();
             DisplayAddSectionElement();
             $("#Add_sectionTitle").focus();
 
-            $.getJSON('@Url.Action("GetNextSectionHeaderPosition", "Agenda", new { id = Model.MeetingId })', function(response){
+            $.getJSON('@Url.Action("GetNextSectionHeaderPosition", "Agenda", new { id = Model.MeetingId })', function(response) {
                 $("#Add_positionInAgenda").val(response.Position);
                 $("#Add_sectionTitle").focus();
             });
         });
 
-        $('#EditSection').on("click", "#EditSectionHeaderCloseButton", function () {
+        $('#EditSection').on("click", "#EditSectionHeaderCloseButton", function() {
             $('#EditSection').hide();
         })
 
-        $('#AddSectionHeader').on("click", "#AddNewSectionHeaderCloseButton", function () {
+        $('#AddSectionHeader').on("click", "#AddNewSectionHeaderCloseButton", function() {
             $('#AddSectionHeader').hide();
             $("#AddSectionHeaderArea .btn").prop("disabled", false);
         })
 
-        $('#AddSectionHeader').on("click", "#SectionHeaderButtonSave", function () {
-            if ($("#Add_sectionTitle").val()){
+        $('#AddSectionHeader').on("click", "#SectionHeaderButtonSave", function() {
+            if ($("#Add_sectionTitle").val()) {
                 $("#AddSectionHeaderArea").prop("disabled", false);
                 SaveNewSectionHeader();
-            }
-            else {
+            } else {
                 $("#Add_sectionTitle").addClass("has-error");
                 $("#Add_sectionTitle_error").html("<label class='control-label' for='inputWarning1'>Cannot be blank:</label>")
             }
         });
 
         // When the Update button is clicked.
-        $('#EditSection').on("click", "#UpdateSectionHeader", function () {
+        $('#EditSection').on("click", "#UpdateSectionHeader", function() {
             UpdateSectionHeader();
         });
 
-        $('#EditSection').on("click", "#DeleteSectionHeader", function (e) {
+        $('#EditSection').on("click", "#DeleteSectionHeader", function(e) {
             $('#confirm').modal({ backdrop: 'static', keyboard: false })
-                .one('click', '#delete', function () {
+                .one('click', '#delete', function() {
                     $(".close").click();
                     $("#Actions").hide();
                     DeleteSectionHeader();
@@ -216,12 +212,12 @@
         });
     });
 
-    function DropDownHeaderChanged(){
+    function DropDownHeaderChanged() {
 
-        UpdateEditHeaderButton();   // Creates (and removes the old) button with the Id of the selected header.
+        UpdateEditHeaderButton(); // Creates (and removes the old) button with the Id of the selected header.
         DisplayEditSectionElement();
-        $('#AgendaItems').show();   // This is found in the other partial view.        } Both are shown when a
-        $('#Actions').show();       // This is found in the other partial view too.    } section header is chosen.
+        $('#AgendaItems').show(); // This is found in the other partial view.        } Both are shown when a
+        $('#Actions').show(); // This is found in the other partial view too.    } section header is chosen.
         GetListOfAgendas();
         $(".close").click();
     }
@@ -272,20 +268,19 @@
             url: "@Url.Action("GetSectionHeaders", "Agenda")",
             data: { meetingId: @Model.Section_Header_Meeting_Id },
             dataType: "JSON",
-            error: function(xhr, status, error){
+            error: function(xhr, status, error) {
                 console.log(xhr);
                 console.log(status);
                 console.log(error);
             },
-            success: function(dataElements)
-            {
+            success: function(dataElements) {
                 $("#headerMessage").empty();
                 $("#dropDownHeader").show();
-                if(dataElements[0] != null) {
+                if (dataElements[0] != null) {
                     $("#EditSectionHeaderArea .btn").prop("disabled", false);
                     var firstrun = false;
-                    $.each(dataElements, function (key, value) {
-                        if (firstrun === false){
+                    $.each(dataElements, function(key, value) {
+                        if (firstrun === false) {
                             var id = value.Section_Header_Id;
                             $('#EditSectionHeaderArea .btn').prop("id", id);
                             firstrun = true;
@@ -296,13 +291,12 @@
                     if (theChosenOne) {
                         $("#dropDownHeader").val(theChosenOne);
                     }
-                    $('#AgendaItems').show();   // This is found in the other partial view.        } Both are shown when a
+                    $('#AgendaItems').show(); // This is found in the other partial view.        } Both are shown when a
                     //$('#Actions').show();       // This is found in the other partial view too.    } section header is chosen.
                     GetListOfAgendas();
                     $("#sectionHeaderContainer .panel").removeClass("panel-warning");
                     $("#sectionHeaderContainer .panel").addClass("panel-success");
-                }
-                else{
+                } else {
                     $("#sectionHeaderContainer .panel").removeClass("panel-success");
                     $("#sectionHeaderContainer .panel").addClass("panel-warning");
                     //$("#dropDownHeader").append(defaultOption);
@@ -336,19 +330,18 @@
             type: "POST",
             url: "@Url.Action("SaveSectionHeader", "Agenda")",
             data: query,
-            success: function (data) {
+            success: function(data) {
 
                 if (data.Success === true) {
                     $("#EditSectionHeaderArea").attr("disabled", false);
                     UpdateSectionHeaderDropDown(data.Id);
-                    $('#AgendaItems').show();   // This is found in the other partial view.
+                    $('#AgendaItems').show(); // This is found in the other partial view.
                     RenderAction($('select[name="Agenda_Items"]').val());
                     $('#AddNewSectionHeaderCloseButton').click();
-                }
-                else {
+                } else {
                     $("#SectionHeaderButtonSave").addClass("btn-danger").html('Failed!');
                     $("#ErrorMessage").html("Warning!" + data.Exception);
-                    setTimeout(function () {
+                    setTimeout(function() {
                         $("#SectionHeaderButtonSave")
                             .removeClass("btn-danger")
                             .addClass("btn-primary")
@@ -359,7 +352,7 @@
                 }
 
             },
-            fail: function (data) {
+            fail: function(data) {
                 $('#SectionHeaderButtonSave').attr("disabled", false);
                 $('#SectionHeaderButtonSave').removeClass(".btn-success");
                 $('#SectionHeaderButtonSave').addClass(".btn-danger");
@@ -370,25 +363,24 @@
         });
     }
 
-    function UpdateSectionHeader(){
+    function UpdateSectionHeader() {
         UpdateEditHeaderButton();
-        if ($("#sectionTitle").val() === ""){
+        if ($("#sectionTitle").val() === "") {
             $("#sectionHeaderFormGroup").addClass("has-error");
             $("#sectionTitleErrorMessage").html("<label class='control-label' for='inputWarning1'>Cannot be blank:</label>")
-        }
-        else{
+        } else {
             var query = {
                 Section_Header_Id: $("#EditSectionHeaderArea .btn").attr('id'),
                 Section_Header_Name: $("#sectionTitle").val(),
                 Section_Header_Position: $("#positionInAgenda").val(),
                 Section_Header_Meeting_Id: @Model.Section_Header_Meeting_Id
-                };
+            };
 
             $.ajax({
                 type: "POST",
                 url: "@Url.Action("UpdateSectionHeader", "Agenda")",
                 data: query,
-                success: function (data) {
+                success: function(data) {
                     UpdateSectionHeaderDropDown(query.Section_Header_Id); // Update the drop down list.
 
                     $("#EditSectionTitleFormGroup").removeClass("has-error");
@@ -396,10 +388,9 @@
 
                     if (data.Success === true) {
                         $("#EditSectionHeaderCloseButton").trigger("click");
-                    }
-                    else{
+                    } else {
                         $("#UpdateSectionHeader").addClass("btn-danger").html('Failed!');
-                        setTimeout(function () {
+                        setTimeout(function() {
                             $("#UpdateSectionHeader")
                                 .removeClass("btn-danger")
                                 .addClass("btn-primary")
@@ -409,9 +400,9 @@
                     }
 
                 },
-                fail: function (data) {
+                fail: function(data) {
                     $("#UpdateSectionHeader").addClass("btn-danger").html('Failed!');
-                    setTimeout(function () {
+                    setTimeout(function() {
                         $("#UpdateSectionHeader")
                             .removeClass("btn-danger")
                             .addClass("btn-primary")
@@ -424,7 +415,7 @@
         }
     };
 
-    function DeleteSectionHeader(){
+    function DeleteSectionHeader() {
         var query = {
             Id: $("#EditSectionHeaderArea .btn").attr('id'), // Get the ID of the item we want to delete (the Id is stored in the button).
         };
@@ -437,42 +428,41 @@
             success: function(data) {
                 UpdateSectionHeaderDropDown(); // Update the list to reflect that this has actually been removed.
 
-                if (data.Success === true){
+                if (data.Success === true) {
                     var title = $("#sectionTitle").val();
                     $("#ErrorMessage").show();
                     $("#ErrorMessage").html("<div class='alert alert-success' role='alert'> <strong>Removed:</strong> " + title + "</div>");
-                    setTimeout(function () {
+                    setTimeout(function() {
                         $("#ErrorMessage").hide();
                     }, 5750);
-                }
-                else {
+                } else {
                     var title = $("#sectionTitle").val();
                     $("#ErrorMessage").show();
                     $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning: Unable to remove </strong> " + title + " " + data.Exception + "</div>");
-                    setTimeout(function () {
+                    setTimeout(function() {
                         $("#ErrorMessage").hide();
                     }, 5750);
                 }
             },
-            fail: function(data){
+            fail: function(data) {
                 var title = $("#sectionTitle").val();
                 $("#ErrorMessage").show();
                 $("#ErrorMessage").html("<div class='alert alert-warning' role='alert'> <strong>Warning: Unable to remove </strong> " + title + " " + data.Exception + "</div>");
-                setTimeout(function () {
+                setTimeout(function() {
                     $("#ErrorMessage").hide();
                 }, 5750);
             }
         });
     }
 
-    function UpdateSectionHeaderDropDown(param){
+    function UpdateSectionHeaderDropDown(param) {
         $("#dropDownHeader").empty(); // Clear out the old section headers.
-        GetListOfSectionHeaders(param);    // Update the list of Section Headers to include the new Section Header.
+        GetListOfSectionHeaders(param); // Update the list of Section Headers to include the new Section Header.
     }
 
 
     function RenderAction(id) {
-        if (id != null){
+        if (id != null) {
             var query = {
                 AgendaItemId: id
             }
@@ -481,7 +471,7 @@
                 type: "POST",
                 url: "@Url.Action("DisplayAgendaActionItems", "Agenda")",
                 data: query,
-                success: function (data) {
+                success: function(data) {
                     $("#ActionView").empty();
                     $("#ActionView").html(data);
                 }

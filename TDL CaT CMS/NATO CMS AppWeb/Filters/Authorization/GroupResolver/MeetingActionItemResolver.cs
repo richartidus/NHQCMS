@@ -1,21 +1,20 @@
-using Nato.Cms.Domain.Repositories;
+﻿using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
 namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
 {
     /// <summary>
     /// Gets the group from a meeting action item
     /// </summary>
-    class MeetingActionItemResolver:BaseGroupResolver
+    internal class MeetingActionItemResolver : BaseGroupResolver
     {
         /// <summary>
         /// Creates a Resolver that gets the group from a meeting action item
         /// </summary>
-        public MeetingActionItemResolver(UnitOfWork unitOfWork) : base(unitOfWork) { }
+        public MeetingActionItemResolver(UnitOfWork unitOfWork)
+            : base(unitOfWork)
+        {
+        }
 
         /// <summary>
         /// Resolves the group from the passed domain object ID.

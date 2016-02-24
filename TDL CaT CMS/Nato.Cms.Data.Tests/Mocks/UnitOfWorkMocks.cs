@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Moq;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests.MockModels;

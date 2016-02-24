@@ -1,5 +1,4 @@
-@using Nato.Cms.Models.Domain
-@model IEnumerable<Paper>
+﻿@model IEnumerable<Nato.Cms.Models.Domain.Paper>
 
 <div class="panel panel-primary">
     <div class="panel-heading">
@@ -7,12 +6,12 @@
     </div>
     <div class="panel-body">
         <h3>Draft</h3>
-        @{Html.RenderPartial("Papers/_Draft", Model);}
+        @{ Html.RenderPartial("Papers/_Draft", Model); }
 
         <h3>Approval Pending</h3>
-        @{Html.RenderPartial("Papers/_ApprovalPending", Model);}
+        @{ Html.RenderPartial("Papers/_ApprovalPending", Model); }
 
         <h3>Added since the last meeting</h3>
-        @{Html.RenderPartial("Papers/_AddedInMeeting", Model);}
+        @{ Html.RenderPartial("Papers/_AddedInMeeting", Model); }
     </div>
 </div>

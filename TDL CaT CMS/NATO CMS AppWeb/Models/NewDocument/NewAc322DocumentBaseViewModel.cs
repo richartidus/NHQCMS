@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Models.Domain;
@@ -21,6 +21,5 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// List of SubTypes
         /// </summary>
         public SelectList SubTypes { get; set; }
-
     }
 }

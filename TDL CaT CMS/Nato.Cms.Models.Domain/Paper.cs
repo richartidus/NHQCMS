@@ -1,4 +1,4 @@
-using Nato.Cms.Models.Domain.Enums;
+﻿using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
@@ -14,50 +14,21 @@ namespace Nato.Cms.Models.Domain
         /// <param name="originator">Originator of paper</param>
         /// <param name="type">Type of paper</param>
         /// <param name="id">Database id of paper</param>
-        public Paper(string documentNumberBase, DocumentOwner originator, PaperDocumentType type,
+        public Paper(
+            string documentNumberBase,
+            DocumentOwner originator,
+            PaperDocumentType type,
             int id = default(int))
             : base(documentNumberBase, originator, type, id)
         {
-
         }
 
         /// <summary>
         /// Parameterless constructor for EF lazy loading.
         /// </summary>
-        protected Paper() : base() { }
-
-        /// <summary>
-        /// Old CMDB documents migrated into the CMS have the title set to the document number.  If they're equal it's an old document
-        /// </summary>
-        /// <returns></returns>
-        private bool IsMigratedPaper()
+        protected Paper()
+            : base()
         {
-            return Title == DocumentNumberBase;
-        }
-
-        /// <summary>
-        /// Conducts additional checks on whether a paper can be revised
-        /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting to be raised at</param>
-        protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
-        {
-            if (GetRevision(0) != null)
-            {
-                if (!NewRevisionMeetingSameAsRevisionZero(meetingToBeRaisedAt))
-                {
-                    throw new CannotReviseDocumentException("Can only revise a document during the same meeting");
-                }
-            }
-        }
-
-        /// <summary>
-        /// Determines if this document was raised at the specified meeting
-        /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting to check</param>
-        /// <returns>Result of querry</returns>
-        private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
-        {
-            return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
         }
 
         /// <summary>
@@ -117,6 +88,40 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Old CMDB documents migrated into the CMS have the title set to the document number.  If they're equal it's an old document
+        /// </summary>
+        /// <returns></returns>
+        private bool IsMigratedPaper()
+        {
+            return Title == DocumentNumberBase;
+        }
+
+        /// <summary>
+        /// Conducts additional checks on whether a paper can be revised
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting to be raised at</param>
+        protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
+        {
+            if (GetRevision(0) != null)
+            {
+                if (!NewRevisionMeetingSameAsRevisionZero(meetingToBeRaisedAt))
+                {
+                    throw new CannotReviseDocumentException("Can only revise a document during the same meeting");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Determines if this document was raised at the specified meeting
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting to check</param>
+        /// <returns>Result of querry</returns>
+        private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
+        {
+            return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
+        }
+
+        /// <summary>
         /// Returns the document number for a specific revision
         /// </summary>
         /// <param name="revisionNumber">Revision number</param>
@@ -136,6 +141,4 @@ namespace Nato.Cms.Models.Domain
             return documentNumber;
         }
     }
-
-
 }

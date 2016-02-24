@@ -1,7 +1,5 @@
-@using Nato.Cms.App.Web.Models
-@using Nato.Cms.Models.Domain
-
-@model IEnumerable<DocumentsViewModel>
+﻿@using Nato.Cms.App.Web.Models
+@model IEnumerable<Nato.Cms.App.Web.Models.DocumentsViewModel>
 @{
     ViewBag.Title = string.Format("Documents for {0}", Model.First().Group);
 }
@@ -18,38 +16,38 @@
     }
 </div>
 <div class="row-fluid">
-        <span class="pull-left">
+    <span class="pull-left">
             <button class="btn btn-default" id="previous">Previous Page</button>
         </span>
-        <span class="pull-right">
+    <span class="pull-right">
             <button class="btn btn-default" id="next">Next Page</button>
         </span>
 </div>
-@{Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial");}
+@{ Html.RenderPartial("DisplayTemplates/_WaitingDisplayPartial"); }
 <script type="text/javascript">
-    $(document).ready(function () {
+    $(document).ready(function() {
         var filters = $('#filters select');
         var group = window.location.search.split('=')[1];
         var index = 0;
-        var maxCount=$('#MaxCount').val();
+        var maxCount = $('#MaxCount').val();
 
-        var bindFilters = function () {
-            filters.change(function () {
+        var bindFilters = function() {
+            filters.change(function() {
                 filterTriggered();
             });
         };
 
-        $('#next').click(function () {
+        $('#next').click(function() {
             index += 20;
             filterTriggered();
         });
 
-        $('#previous').click(function () {
+        $('#previous').click(function() {
             index -= 20;
             filterTriggered();
         });
 
-        var filterTriggered = function () {
+        var filterTriggered = function() {
             $('#waitingModalTrigger').click();
             var postData = {
                 groupId: group,
@@ -64,7 +62,7 @@
                 type: 'POST',
                 datatype: 'json',
                 data: postData,
-                success: function (returnData) {
+                success: function(returnData) {
                     $('#docTable').html(returnData);
                     $('#waitingModalTrigger').click();
                     maxCount = $('#MaxCount').val();
@@ -73,7 +71,7 @@
             })
         };
 
-        var filter = function () {
+        var filter = function() {
             var postData = {
                 groupId: group
             };
@@ -83,7 +81,7 @@
                 type: 'POST',
                 datatype: 'json',
                 data: postData,
-                success: function (returnData) {
+                success: function(returnData) {
                     $('#filters').html(returnData);
                     filters = $('#filters select');
                     bindFilters();
@@ -91,13 +89,13 @@
             });
         };
 
-        var navigation = function () {
+        var navigation = function() {
             if (index === 0) {
                 $('#previous').hide();
             } else {
                 $('#previous').show();
             }
-            if (index >= (maxCount-20)) {
+            if (index >= (maxCount - 20)) {
                 $('#next').hide();
             } else {
                 $('#next').show();

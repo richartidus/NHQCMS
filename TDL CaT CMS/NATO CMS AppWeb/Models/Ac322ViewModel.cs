@@ -1,6 +1,6 @@
-using Nato.Cms.Models.Domain;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.ComponentModel;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -19,6 +19,6 @@ namespace Nato.Cms.App.Web.Models
         /// Contains the patent document for <see cref="this"/> Document
         /// </summary>
         [DisplayName("Parent Document")]
-        public Ac322Document ParentDocument {get; internal set; }
+        public Ac322Document ParentDocument { get; internal set; }
     }
 }

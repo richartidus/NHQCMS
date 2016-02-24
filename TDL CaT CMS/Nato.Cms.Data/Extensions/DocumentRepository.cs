@@ -1,34 +1,33 @@
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Repositories.Extensions
 {
     /// <summary>
-    /// Extendsions methods targeting <see cref="GenericRepositories"/> of type <see cref="Document"/> 
+    /// Extendsions methods targeting <see cref="GenericRepositories"/> of type <see cref="Document"/>
     /// </summary>
     public static class DocumentRepository
     {
         /// <summary>
-        ///Returns publisehd documents of specified type for a given group
+        /// Returns publisehd documents of specified type for a given group
         /// </summary>
         /// <param name="group"></param>
         /// <param name="type"></param>
         /// <returns></returns>
-        public static IEnumerable<Document> GetAllPublishedDocumentsOfTypeForGroup(this GenericRepository<Document> repository, int groupId, int typeId)
+        public static IEnumerable<Document> GetAllPublishedDocumentsOfTypeForGroup(
+            this GenericRepository<Document> repository,
+            int groupId,
+            int typeId)
         {
             var publishedGroupDocuments = repository.Get(
                 document => document.Revisions.FirstOrDefault().Meeting.GroupId == groupId
-                && document.Type.Id == typeId
-                && document.Revisions.Any()
-                );
+                            && document.Type.Id == typeId
+                            && document.Revisions.Any());
             publishedGroupDocuments = publishedGroupDocuments
-                .Where(document => document.GetPublishedRevisions().Any()
-               );
+                .Where(
+                    document => document.GetPublishedRevisions().Any());
 
             return publishedGroupDocuments;
         }
@@ -43,7 +42,13 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <param name="includeProperties">Comma separated list of properties of the object to eager load</param>
         /// <param name="noTracking">Whether the changes to the retrieved objects should be tracked</param>
         /// <returns></returns>
-        public static IEnumerable<TDocument> GetPublished<TDocument>(this  GenericRepository<TDocument> repository, Group group, SpecificationBuilder<TDocument> specificationBuilder = null, string includeProperties = null,bool noTracking=false) where TDocument : Document
+        public static IEnumerable<TDocument> GetPublished<TDocument>(
+            this GenericRepository<TDocument> repository,
+            Group group,
+            SpecificationBuilder<TDocument> specificationBuilder = null,
+            string includeProperties = null,
+            bool noTracking = false)
+            where TDocument : Document
         {
             if (specificationBuilder == null)
             {
@@ -66,14 +71,10 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             }
             else
             {
-                results = repository.Get(specification.Predicate,noTracking:noTracking);
+                results = repository.Get(specification.Predicate, noTracking: noTracking);
             }
 
             return results.ToList();
-
         }
-
-
-
     }
 }

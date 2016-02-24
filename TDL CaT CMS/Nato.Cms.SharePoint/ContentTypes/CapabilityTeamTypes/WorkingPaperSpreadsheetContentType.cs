@@ -1,4 +1,4 @@
-using Microsoft.SharePoint.Client;
+﻿using Microsoft.SharePoint.Client;
 
 namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
 {
@@ -17,6 +17,9 @@ namespace Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes
         /// Content type for a file that is a revision of a Working Paper (Spreadsheet) within SharePoint.
         /// </summary>
         /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
-        public WorkingPaperSpreadsheetContentType(File sharePointFile) : base(sharePointFile, CONTENT_TYPE_ID) { }
+        public WorkingPaperSpreadsheetContentType(File sharePointFile)
+            : base(sharePointFile, CONTENT_TYPE_ID)
+        {
+        }
     }
 }

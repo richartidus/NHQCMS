@@ -1,4 +1,4 @@
-namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
+﻿namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 {
     /// <summary>Static class Constaining important style information</summary>
     public static class AgendaDocumentStyleInformation
@@ -10,8 +10,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         public const string AgendaItemStyleId = "AgendaItemStyle";
 
         public const string ExistingAgendaItemStyleId = "MeetingActionStyle";
-
-
 
         public const string AgendaStrikeThroughItemStyleId = "AgendaStrikeThroughItemStyle";
 
@@ -28,7 +26,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         public const string ActionStrikeThroughItemStyleId = "StrikeThroughActionItemStyle";
 
         public const string IndentedNationStyleId = "IndentedNationStyle";
-        
+
         /// <summary>
         /// The ID for the abstract numbering object for the word document
         /// </summary>
@@ -45,7 +43,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         public const int SectionHeaderLevelIndex = 0;
 
         /// <summary>
-        /// The level at which the agenda items appear in the numbered list 
+        /// The level at which the agenda items appear in the numbered list
         /// </summary>
         public const int AgendaItemLevelIndex = 1;
 
@@ -55,7 +53,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         public const int ReferenceLevelIndex = 2;
 
         public const int ActionItemLevelIndex = 3;
-        
+
         public const string NewAgendaReferenceStyleId = "NewAgendaReferenceStyle";
 
         public const string NewAgendaReferenceStyleLinkId = "NewAgendaReferenceStyleLink";
@@ -64,12 +62,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         public const string AgendaReferenceStyleLinkId = "AgendaReferenceStyleLink";
 
-
         public const string AgendaReferenceHyperLinkStyleID = "AgendaReferenceHyperLinkStyle";
 
         public const string NewAgendaReferenceHyperLinkStyleID = "NewAgendaReferenceHyperLinkStyle";
 
         public const string NewAgendaItemStyleId = "NewAgendaItemStyle";
-
     }
 }

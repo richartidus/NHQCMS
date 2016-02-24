@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
 
@@ -15,6 +15,7 @@ namespace Nato.Cms.Models.Domain
         public enum RankTitle
         {
             Rank = 0,
+
             Title = 1
         }
 
@@ -39,11 +40,32 @@ namespace Nato.Cms.Models.Domain
         private RankTitle m_RankOrTitle;
 
         /// <summary>
+        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
+        /// </summary>
+        public NatoRankTitle()
+        {
+        }
+
+        /// <summary>
+        /// Constructor for NatoRankTitle
+        /// </summary>
+        /// <param name="name">Name of rank or title</param>
+        public NatoRankTitle(string name, int id = default(int))
+            : base(id)
+        {
+            Name = name;
+        }
+
+        /// <summary>
         /// The name of the NATO rank or of a Title
         /// </summary>
         public string Name
         {
-            get { return m_Name; }
+            get
+            {
+                return m_Name;
+            }
+
             set
             {
                 value = value.Trim();
@@ -69,29 +91,8 @@ namespace Nato.Cms.Models.Domain
         [DisplayName("Rank / Title")]
         public RankTitle RankOrTitle
         {
-            get
-            {
-                return m_RankOrTitle;
-            }
-            set
-            {
-                m_RankOrTitle = value;
-            }
-        }
-
-        /// <summary>
-        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
-        /// </summary>
-        public NatoRankTitle() { }
-        
-        /// <summary>
-        /// Constructor for NatoRankTitle
-        /// </summary>
-        /// <param name="name">Name of rank or title</param>
-        public NatoRankTitle(string name, int id = default(int))
-            : base(id)
-        {
-            Name = name;
+            get { return m_RankOrTitle; }
+            set { m_RankOrTitle = value; }
         }
 
         /// <summary>

@@ -1,4 +1,4 @@
-namespace Nato.Cms.App.Web.Filters
+﻿namespace Nato.Cms.App.Web.Filters
 {
     /// <summary>
     /// Sources a group can be resolved from.
@@ -6,25 +6,45 @@ namespace Nato.Cms.App.Web.Filters
     public enum GroupIdSource
     {
         AccountId,
+
         ActionItemId,
+
         AgendaItemId,
+
         AgendaActionId,
+
         AgendaReferenceId,
+
         ChangeProposalGroupId,
+
         ConfigurationItemId,
+
         ConfigurationItemEditionId,
+
         DocumentId,
+
         GroupId,
+
         MeetingId,
+
         MeetingActionItemId,
+
         MovementId,
+
         ReportId,
+
         ReportActionId,
+
         ReportAgendaItemId,
+
         ReportReferenceId,
+
         ReportSectionHeaderId,
+
         RevisionId,
+
         SectionHeaderId,
+
         VotingPeriodId
     }
 }

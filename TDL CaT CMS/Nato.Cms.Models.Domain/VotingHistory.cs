@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Models.Domain
@@ -15,20 +15,25 @@ namespace Nato.Cms.Models.Domain
 
         public DateTime VoteDate { get; private set; }
 
-        #region constructors
-        protected VotingHistory() { }
+        public virtual DocumentVotingLink DocumentVoting { get; set; }
 
-        public VotingHistory(int docVoteId, int nationId, int sectionId, int id = default (int)) : base(id)
+        public virtual Section Section { get; set; }
+
+        #region constructors
+
+        protected VotingHistory()
+        {
+        }
+
+        public VotingHistory(int docVoteId, int nationId, int sectionId, int id = default(int))
+            : base(id)
         {
             DocumentVotingId = docVoteId;
             NationId = nationId;
             SectionId = sectionId;
             VoteDate = DateTime.UtcNow;
         }
+
         #endregion
-
-        public virtual DocumentVotingLink DocumentVoting { get; set; }
-
-        public virtual Section Section { get; set; }
     }
 }

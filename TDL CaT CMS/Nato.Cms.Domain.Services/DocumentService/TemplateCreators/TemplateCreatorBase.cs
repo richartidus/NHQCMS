@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using Microsoft.SharePoint.Client;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
@@ -11,14 +11,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     public abstract class TemplateCreatorBase : ITemplateCreator
     {
         /// <summary>
-        /// The SharePoint context to use for SharePoint operations.
-        /// </summary>
-        protected readonly ClientContext m_sharePointContext;
-
-        /// <summary>
         /// The content type in SharePoint for the new document.
         /// </summary>
         private readonly string m_sharePointContentTypeId;
+
+        /// <summary>
+        /// The SharePoint context to use for SharePoint operations.
+        /// </summary>
+        protected readonly ClientContext m_sharePointContext;
 
         /// <summary>
         /// Get a new Document factory.
@@ -32,13 +32,26 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         }
 
         /// <summary>
+        /// Closes any opened connections.
+        /// </summary>
+        public void Dispose()
+        {
+            m_sharePointContext.Dispose();
+        }
+
+        /// <summary>
+        /// Gets a stream containing a generated document from a template.
+        /// </summary>
+        /// <returns>Stream containing generated template file.</returns>
+        public abstract Stream GenerateStream();
+
+        /// <summary>
         /// Gets the template file to use from the SharePoint server.
         /// </summary>
         /// <returns>Stream containing template file from SharePoint.</returns>
         protected Stream GetTemplate()
         {
             var localStream = new MemoryStream();
-
             var sharePointStream = SharePointFile.OpenBinaryDirect(m_sharePointContext, GetTemplateRelativeUrl()).Stream;
             sharePointStream.CopyTo(localStream);
 
@@ -55,22 +68,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             m_sharePointContext.Load(documentContentType, type => type.DocumentTemplateUrl);
             m_sharePointContext.ExecuteQuery();
 
-            //Substring removes first '/' to create a relative URL.
-            return documentContentType.DocumentTemplateUrl.Substring(1);
-        }
+            // Substring removes first '/' to create a relative URL, as server sometime returns '//'.
+            var url = documentContentType.DocumentTemplateUrl;
+            if (url.StartsWith("//"))
+            {
+                url = url.Substring(1);
+            }
 
-        /// <summary>
-        /// Closes any opened connections.
-        /// </summary>
-        public void Dispose()
-        {
-            m_sharePointContext.Dispose();
+            return url;
         }
-
-        /// <summary>
-        /// Gets a stream containing a generated document from a template.
-        /// </summary>
-        /// <returns>Stream containing generated template file.</returns>
-        public abstract Stream GenerateStream();
     }
 }

@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 
@@ -22,7 +22,9 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [DataType(DataType.Password)]
         [DisplayName("Confirm New Password")]
-        [System.ComponentModel.DataAnnotations.Compare("NewPassword", ErrorMessage = "The New Password and Confirm New Password fields do not match.")]
+        [System.ComponentModel.DataAnnotations.Compare(
+            "NewPassword",
+            ErrorMessage = "The New Password and Confirm New Password fields do not match.")]
         public string ConfirmNewPassword { get; set; }
     }
 }

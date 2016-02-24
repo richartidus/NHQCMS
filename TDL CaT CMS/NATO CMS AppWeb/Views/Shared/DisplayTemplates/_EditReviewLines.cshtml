@@ -1,15 +1,17 @@
-@using Nato.Cms.App.Web.Models
-@using Nato.Cms.Models.Domain
-@model DgwmWorkflowProcessViewModel
-    <table class="table table-responsive table-bordered sortable-table">
-        <thead>
-        <tr>
-            <td><b>Review Position</b></td>
-            <td><b>Reviewer</b></td>
-        </tr>
-        </thead>
-        <tbody>
-        @Html.EditorFor(m => m.ReviewLines)
-        </tbody>
-    </table>
+﻿@model Nato.Cms.App.Web.Models.DgwmWorkflowProcessViewModel
+<table class="table table-responsive table-bordered sortable-table">
+    <thead>
+    <tr>
+        <td>
+            <b>Review Position</b>
+        </td>
+        <td>
+            <b>Reviewer</b>
+        </td>
+    </tr>
+    </thead>
+    <tbody>
+    @Html.EditorFor(m => m.ReviewLines)
+    </tbody>
+</table>
 

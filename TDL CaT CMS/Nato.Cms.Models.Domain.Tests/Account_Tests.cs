@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -69,7 +69,7 @@ namespace Nato.Cms.Models.Domain.Tests
                 " \t \n \r "
             };
 
-            //RequestReason can only be set on accounts awaiting approval/activation.
+            // RequestReason can only be set on accounts awaiting approval/activation.
             var account = GetAccountAwaitingApproval();
 
             foreach (var invalidValue in invalidValues)
@@ -79,7 +79,11 @@ namespace Nato.Cms.Models.Domain.Tests
                     account.RequestReason = invalidValue;
                     Assert.Fail("ArgumentException not thrown.");
                 }
-                catch (ArgumentException) { } //Expected exception
+                catch (ArgumentException)
+                {
+                }
+
+                // Expected exception
             }
         }
 
@@ -96,7 +100,7 @@ namespace Nato.Cms.Models.Domain.Tests
                 "Still valid.\n"
             };
 
-            //RequestReason can only be set on accounts awaiting approval/activation.
+            // RequestReason can only be set on accounts awaiting approval/activation.
             var account = GetAccountAwaitingApproval();
 
             foreach (var validValue in validValues)

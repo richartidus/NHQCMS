@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.ImsHeaderLogoViewModel
+﻿@model Nato.Cms.App.Web.Models.ImsHeaderLogoViewModel
 @{
     ViewBag.Title = "New IMS Header Logo";
 }
@@ -6,7 +6,7 @@
 <h2>@ViewBag.Title</h2>
 
 <div class="row-fluid">
-    @using (Html.BeginForm("New", "ImsHeaderLogo", FormMethod.Post, new{ id = "create-form", enctype = "multipart/form-data" }))
+    @using (Html.BeginForm("New", "ImsHeaderLogo", FormMethod.Post, new { id = "create-form", enctype = "multipart/form-data" }))
     {
         @Html.AntiForgeryToken()
 
@@ -32,7 +32,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.HeaderLogoFile, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.EditorFor(model => model.HeaderLogoFile, new { htmlAttributes = new { accept = "image/*" } } )
+                    @Html.EditorFor(model => model.HeaderLogoFile, new { htmlAttributes = new { accept = "image/*" } })
                     @Html.ValidationMessageFor(model => model.HeaderLogoFile)
                 </div>
             </div>
@@ -54,7 +54,7 @@
     @Scripts.Render("~/bundles/jqueryval")
 
     <script type="text/javascript">
-        $(document).ready(function () {
+        $(document).ready(function() {
             $("#create-form").submit(onFormSubmit);
         });
 

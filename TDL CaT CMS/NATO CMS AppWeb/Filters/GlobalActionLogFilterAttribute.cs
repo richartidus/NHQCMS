@@ -1,7 +1,6 @@
-using Nato.Cms.Common.Logging;
-using Nato.Cms.Models.Domain;
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using System.Web.Routing;
+using Nato.Cms.Common.Logging;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -72,7 +71,11 @@ namespace Nato.Cms.App.Web.Filters
         {
             var controllerName = routeData.Values["controller"];
             var actionName = routeData.Values["action"];
-            var message = string.Format("Controller: {0} | Action: {1} | Method: {2}", controllerName, actionName, eventName);
+            var message = string.Format(
+                "Controller: {0} | Action: {1} | Method: {2}",
+                controllerName,
+                actionName,
+                eventName);
             m_logger.Log(message, LogEntry.LogType.Trace);
         }
     }

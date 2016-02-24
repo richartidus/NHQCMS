@@ -1,9 +1,9 @@
-using System.Data.Entity.ModelConfiguration;
+﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class PlatformRoleMap: EntityTypeConfiguration<PlatformRole>
+    internal class PlatformRoleMap : EntityTypeConfiguration<PlatformRole>
     {
         public PlatformRoleMap()
         {

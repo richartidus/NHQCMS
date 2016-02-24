@@ -1,17 +1,14 @@
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
-using Nato.Cms.Models.Domain;
-using System.Data.Entity.Infrastructure;
-using System.Linq;
+﻿using System.Data.Entity.Infrastructure;
 using System.Net;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Nato.Cms.App.Web.Filters;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -21,8 +18,14 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class SupportStaffController : CmsController
     {
-        public SupportStaffController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+        public SupportStaffController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+        }
 
         /// <summary>
         /// Gets a list of Support Staff within the system.
@@ -51,7 +54,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing the saving result.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")]SupportStaffViewModel viewModel)
+        public ActionResult New([Bind(Exclude = "Id")] SupportStaffViewModel viewModel)
         {
             var result = default(ActionResult);
 
@@ -68,7 +71,9 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     if (SqlErrorHandler.CheckForUniqueError(ex))
                     {
-                        ModelState.AddModelError(string.Empty, "One or more fields contain a value that is already used within the system.");
+                        ModelState.AddModelError(
+                            string.Empty,
+                            "One or more fields contain a value that is already used within the system.");
                         result = View("New", viewModel);
                     }
                     else
@@ -124,14 +129,16 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var entity = ConvertToDomainModel(viewModel);
-                   GetRepository<SupportStaff>().Save(entity);
+                    GetRepository<SupportStaff>().Save(entity);
                     result = RedirectToAction("Index");
                 }
                 catch (DbUpdateException ex)
                 {
                     if (SqlErrorHandler.CheckForUniqueError(ex))
                     {
-                        ModelState.AddModelError(string.Empty, "One or more fields contain a value that is already in use by another Support Staff group.");
+                        ModelState.AddModelError(
+                            string.Empty,
+                            "One or more fields contain a value that is already in use by another Support Staff group.");
                         result = View("Update", viewModel);
                     }
                     else
@@ -172,8 +179,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new SupportStaffViewModel
             {
-                Id           = domainModel.Id,
-                Name         = domainModel.Name,
+                Id = domainModel.Id,
+                Name = domainModel.Name,
                 Abbreviation = domainModel.Abbreviation
             };
 

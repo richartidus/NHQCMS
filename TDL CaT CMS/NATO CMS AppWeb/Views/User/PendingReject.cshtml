@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.AccountRejectionViewModel
+﻿@model Nato.Cms.App.Web.Models.AccountRejectionViewModel
 @{
     ViewBag.Title = "Pending";
 }
@@ -21,45 +21,45 @@
 
         <table class="table table-bordered">
             <tbody>
-                <tr>
-                    <td>Group</td>
-                    <td>@Model.Account.Group.Name</td>
-                </tr>
-                <tr>
-                    <td>Nationality</td>
-                    <td>@Model.Account.User.Nationality.Name</td>
-                </tr>
-                <tr>
-                    <td>Organisation</td>
-                    <td>@Model.Account.User.Organisation</td>
-                </tr>
-                <tr>
-                    <td>Position</td>
-                    <td>@Model.Account.User.Position</td>
-                </tr>
-                <tr>
-                    <td>Phone</td>
-                    <td>@Model.Account.User.Phone</td>
-                </tr>
-                <tr>
-                    <td>Email</td>
-                    <td>@Model.Account.User.Email</td>
-                </tr>
+            <tr>
+                <td>Group</td>
+                <td>@Model.Account.Group.Name</td>
+            </tr>
+            <tr>
+                <td>Nationality</td>
+                <td>@Model.Account.User.Nationality.Name</td>
+            </tr>
+            <tr>
+                <td>Organisation</td>
+                <td>@Model.Account.User.Organisation</td>
+            </tr>
+            <tr>
+                <td>Position</td>
+                <td>@Model.Account.User.Position</td>
+            </tr>
+            <tr>
+                <td>Phone</td>
+                <td>@Model.Account.User.Phone</td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td>@Model.Account.User.Email</td>
+            </tr>
             </tbody>
         </table>
     </div>
-        
+
     @using (Html.BeginForm())
     {
         @Html.ValidationSummary(true)
         @Html.HiddenFor(model => model.AccountId)
-        
+
         <div class="form-group">
             @Html.LabelFor(model => model.Reason)
             @Html.TextAreaFor(model => model.Reason, new { @class = "form-control", style = "max-width: 100%;", rows = "4", autofocus = "autofocus" })
             @Html.ValidationMessageFor(model => model.Reason)
         </div>
-        
+
         <div class="pull-right">
             @Html.ActionLink("Cancel", "Pending", null, new { @class = "btn btn-default" })
             <button type="submit" class="btn btn-danger">Reject</button>

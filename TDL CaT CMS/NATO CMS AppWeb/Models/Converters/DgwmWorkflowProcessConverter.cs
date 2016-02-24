@@ -1,16 +1,13 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain.DGWMWorkflow;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DGWM;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.DGWMWorkflow;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.Converters
 {
@@ -20,8 +17,8 @@ namespace Nato.Cms.App.Web.Models.Converters
     /// </summary>
     public class DgwmWorkflowProcessConverter
     {
-
         private readonly UnitOfWork m_unitOfWork;
+
         /// <summary>
         /// Constructor for the Convert, passing in a unit of work for accessing repositories
         /// </summary>
@@ -30,8 +27,9 @@ namespace Nato.Cms.App.Web.Models.Converters
         {
             if (unitOfWork == null)
             {
-                throw new ArgumentNullException("unitOfWork","Unit of work cannot be null");
+                throw new ArgumentNullException("unitOfWork", "Unit of work cannot be null");
             }
+
             m_unitOfWork = unitOfWork;
         }
 
@@ -42,7 +40,10 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <param name="isEditing">Depicts whether the view model is for editing or not</param>
         /// <param name="isActiveReviewer">Depicts whether the currently logged in user is the active reviewer </param>
         /// <returns>View model derived from the domain model</returns>
-        public DgwmWorkflowProcessViewModel ToViewModel(DgwmWorkflowProcess domainModel, bool isEditing, bool isActiveReviewer)
+        public DgwmWorkflowProcessViewModel ToViewModel(
+            DgwmWorkflowProcess domainModel,
+            bool isEditing,
+            bool isActiveReviewer)
         {
             var converter = new DgwmWorkflowReviewLineConverter(m_unitOfWork);
 
@@ -66,6 +67,7 @@ namespace Nato.Cms.App.Web.Models.Converters
                     reviewLine.IsCurrentReviewLine = true;
                 }
             }
+
             return viewModel;
         }
 
@@ -75,27 +77,32 @@ namespace Nato.Cms.App.Web.Models.Converters
         /// <param name="reviewLines">The review lines that within the workflow</param>
         /// <param name="currentViewLine">The current view line within the workflow</param>
         /// <returns>Select list of previous reviewers for a reviewer that rejects the document</returns>
-        private SelectList GetReturnReviewersSelectList(IEnumerable<DgwmWorkflowReviewLineViewModel> reviewLines, DgwmWorkflowReviewLine currentViewLine)
+        private SelectList GetReturnReviewersSelectList(
+            IEnumerable<DgwmWorkflowReviewLineViewModel> reviewLines,
+            DgwmWorkflowReviewLine currentViewLine)
         {
             var returnReviewers = reviewLines
                 .Where(rl => currentViewLine != null && rl.ReviewerID != null && rl.Order < currentViewLine.Order)
                 .OrderByDescending(r => r.Order)
-                .Select(rl => new
-                {
-                    FullName =
-                        string.Format("{0}, {1}", rl.ReviewerName,
-                            EnumHelper.GetValueDisplayName<DgwmReviewerType>(rl.ReviewerType)),
-                    Id = rl.ReviewLineID
-                });
+                .Select(
+                    rl => new
+                    {
+                        FullName =
+                            string.Format(
+                                "{0}, {1}",
+                                rl.ReviewerName,
+                                EnumHelper.GetValueDisplayName<DgwmReviewerType>(rl.ReviewerType)),
+                        Id = rl.ReviewLineID
+                    });
             var selectlist = new SelectList(returnReviewers.OrderBy(u => u.FullName), "Id", "FullName");
 
             if (selectlist.Any())
             {
                 selectlist.First().Selected = true;
             }
+
             return selectlist;
         }
-
 
         /// <summary>
         /// Convert the view model to the domain model
@@ -112,7 +119,6 @@ namespace Nato.Cms.App.Web.Models.Converters
             return workflowProcess;
         }
 
-
         /// <summary>
         /// Returns a boolean value as to whether the user is the active reviewer of the document
         /// </summary>
@@ -125,7 +131,7 @@ namespace Nato.Cms.App.Web.Models.Converters
             var currentViewLine = process.GetCurrentViewLine();
             if (currentViewLine != null)
             {
-             isActive = currentViewLine.ReviewerId == user.Id;
+                isActive = currentViewLine.ReviewerId == user.Id;
                 if (process.Workflow.State == DgwmWorkflowState.iHubPublishing && isActive == false)
                 {
                     var iHubUsers = m_unitOfWork.GetRepository<CmsGlobalRole>()
@@ -133,8 +139,8 @@ namespace Nato.Cms.App.Web.Models.Converters
                         .Select(m => m_unitOfWork.GetRepository<User>().Get(m.UserId.Value));
                     isActive = iHubUsers.Any(m => m.Id == user.Id);
                 }
-        
             }
+
             return isActive;
         }
     }

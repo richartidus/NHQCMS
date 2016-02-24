@@ -1,4 +1,4 @@
-using Nato.Cms.Domain.Repositories;
+﻿using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
@@ -6,12 +6,15 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
     /// <summary>
     /// Gets the group from a report.
     /// </summary>
-    class ReportResolver : BaseGroupResolver
+    internal class ReportResolver : BaseGroupResolver
     {
         /// <summary>
         /// Creates a resolver that gets a group from a report.
         /// </summary>
-        public ReportResolver(UnitOfWork unitOfWork) : base(unitOfWork) { }
+        public ReportResolver(UnitOfWork unitOfWork)
+            : base(unitOfWork)
+        {
+        }
 
         /// <summary>
         /// Resolves the group from the passed domain object ID.

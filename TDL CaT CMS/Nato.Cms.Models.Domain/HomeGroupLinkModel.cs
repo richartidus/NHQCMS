@@ -1,13 +1,16 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-namespace Nato.Cms.Models.Domain
+﻿namespace Nato.Cms.Models.Domain
 {
     public class HomeGroupLinkModel : DataStoreEntityBase
     {
+        protected HomeGroupLinkModel()
+            : this(default(int))
+        {
+        }
 
+        public HomeGroupLinkModel(int id = default(int))
+            : base(id)
+        {
+        }
 
         public int HomeGroupModelID { get; set; }
 
@@ -20,12 +23,5 @@ namespace Nato.Cms.Models.Domain
         /// The URL the link will redirect to
         /// </summary>
         public string RedirectLink { get; set; }
-
-        protected HomeGroupLinkModel() : this(default(int)) { }
-
-        public HomeGroupLinkModel(int id=default(int)):base(id)
-        {
-         
-        }
     }
 }

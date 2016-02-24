@@ -1,5 +1,4 @@
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 using Nato.Cms.Models.Domain.MeetingManagement;
 
 namespace Nato.Cms.Models.Domain
@@ -10,9 +9,14 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class ReportAction : BoldItem
     {
-        protected ReportAction() { }
+        protected ReportAction()
+        {
+        }
 
-        public ReportAction(int Id = default(int)) : base(Id) { }
+        public ReportAction(int Id = default(int))
+            : base(Id)
+        {
+        }
 
         /// <summary>
         /// The order in which the action should appear relative to the other Action items.

@@ -1,16 +1,16 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
-using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -20,13 +20,19 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class NatoRankTitleController : CmsController
     {
-        public NatoRankTitleController(ILogger logger, UnitOfWork unitOfWork, IMembershipService membershipService, IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService) { }
+        public NatoRankTitleController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+        }
 
         /// <summary>
         /// Default action.
         /// </summary>
-        /// <returns>Returns view with all NATO Ranks and Titles</returns>      
+        /// <returns>Returns view with all NATO Ranks and Titles</returns>
         public ActionResult Index()
         {
             var ranks = GetRepository<NatoRankTitle>().Get().OrderBy(natoRankTitle => natoRankTitle.Name);
@@ -52,7 +58,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with errors, or redirection to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New([Bind(Exclude = "Id")]NatoRankTitleViewModel model)
+        public ActionResult New([Bind(Exclude = "Id")] NatoRankTitleViewModel model)
         {
             ActionResult returnResult = View(model);
 
@@ -63,12 +69,16 @@ namespace Nato.Cms.App.Web.Controllers
                     if (!CheckNameIsUnique(model.Name))
                     {
                         ModelState.AddModelError("Name", "Name must be unique.");
-                        throw new NotUniqueException(String.Format("The name \"{0}\" already exists.", model.Name));
+                        throw new NotUniqueException(string.Format("The name \"{0}\" already exists.", model.Name));
                     }
 
                     if (CheckNameIsArchived(model.Name))
                     {
-                        var archivedEntity = GetRepository<NatoRankTitle>().Get(true).First(rankTitle => rankTitle.Name.Equals(model.Name, StringComparison.OrdinalIgnoreCase));
+                        var archivedEntity =
+                            GetRepository<NatoRankTitle>()
+                                .Get(true)
+                                .First(
+                                    rankTitle => rankTitle.Name.Equals(model.Name, StringComparison.OrdinalIgnoreCase));
 
                         archivedEntity.Name = model.Name;
                         archivedEntity.Archived = false;
@@ -101,7 +111,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Update(int id)
         {
             ActionResult view;
-            
+
             try
             {
                 var natoRankTitle = GetRepository<NatoRankTitle>().Get(id);
@@ -139,13 +149,16 @@ namespace Nato.Cms.App.Web.Controllers
                         && !CheckNameIsUnique(model.Name))
                     {
                         ModelState.AddModelError("Name", "Name must be unique.");
-                        throw new NotUniqueException(String.Format("The name \"{0}\" already exists.", model.Name));
+                        throw new NotUniqueException(string.Format("The name \"{0}\" already exists.", model.Name));
                     }
 
                     if (CheckNameIsArchived(model.Name))
                     {
-                        throw new NotUniqueException(String.Format("The name \"{0}\" already exists but has been deleted. " +
-                                                                   "To re-create it create a new Rank / Title with the same name.", model.Name));
+                        throw new NotUniqueException(
+                            string.Format(
+                                "The name \"{0}\" already exists but has been deleted. " +
+                                "To re-create it create a new Rank / Title with the same name.",
+                                model.Name));
                     }
 
                     existingNatoRankTitle.Name = model.Name;
@@ -269,7 +282,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if the name is unique, false otherwise.</returns>
         private bool CheckNameIsUnique(string name)
         {
-            var nameIsUnique = !GetRepository<NatoRankTitle>().Get().Any(rankTitle => rankTitle.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+            var nameIsUnique =
+                !GetRepository<NatoRankTitle>()
+                    .Get()
+                    .Any(rankTitle => rankTitle.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
             return nameIsUnique;
         }
 
@@ -280,9 +296,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if the name exists in the DB in an archived state, false otherwise.</returns>
         private bool CheckNameIsArchived(string name)
         {
-            var nameIsArchived = GetRepository<NatoRankTitle>().Get(true).Any(rankTitle =>
-                rankTitle.Name.Equals(name, StringComparison.OrdinalIgnoreCase)
-                && rankTitle.Archived);
+            var nameIsArchived = GetRepository<NatoRankTitle>().Get(true).Any(
+                rankTitle =>
+                    rankTitle.Name.Equals(name, StringComparison.OrdinalIgnoreCase)
+                    && rankTitle.Archived);
             return nameIsArchived;
         }
     }

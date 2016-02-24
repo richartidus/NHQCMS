@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.Models.Domain.Enums
 {
@@ -8,6 +8,7 @@ namespace Nato.Cms.Models.Domain.Enums
     public enum Permission
     {
         #region Calendar
+
         /// <summary>
         /// Calendar: View Calendar
         /// </summary>
@@ -25,17 +26,21 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Calendar: Access and View Calendar Details (Meta data only)")]
         CalendarAccessViewMetadata = 102,
+
         #endregion
 
         #region Submissions
+
         /// <summary>
         /// Submissions: View Submission Log
         /// </summary>
         [Display(Name = "Submissions: View Submission Log")]
         SubmissionsViewLog = 200,
+
         #endregion
 
         #region Change Proposals
+
         /// <summary>
         /// Change Proposals: Change Proposal Search
         /// </summary>
@@ -101,9 +106,11 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Change Proposals: Create Change Proposal")]
         ChangeProposalCreate = 310,
+
         #endregion
 
         #region Change Proposal Comment Sheets
+
         /// <summary>
         /// Change Proposal Comment Sheets: Generate New Comment Sheets
         /// </summary>
@@ -151,9 +158,11 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Change Proposal Comment Sheets: Request Publish")]
         ChangeProposalCommentSheetRequestPublish = 407,
+
         #endregion
 
         #region Documents
+
         /// <summary>
         /// Documents: Document Search
         /// </summary>
@@ -225,9 +234,11 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Documents: Request Publish")]
         DocumentsRequestPublish = 511,
+
         #endregion
 
         #region Voting
+
         /// <summary>
         /// Voting: Manage Voting Periods
         /// </summary>
@@ -245,9 +256,11 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Voting: View Voting Results")]
         VotingViewResults = 602,
+
         #endregion
 
         #region NTDLIP
+
         /// <summary>
         /// NTDLIP: View/export NTDLIP
         /// </summary>
@@ -259,9 +272,11 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "NTDLIP: List Management")]
         NtdlipListManagement = 701,
+
         #endregion
 
         #region Meetings
+
         /// <summary>
         /// Meetings: Meeting Management
         /// </summary>
@@ -273,17 +288,21 @@ namespace Nato.Cms.Models.Domain.Enums
         /// </summary>
         [Display(Name = "Meetings: Respond to Action Items")]
         MeetingsActionItemResponse = 901,
+
         #endregion
 
         #region Groups
+
         /// <summary>
         /// Groups: Manage Group
         /// </summary>
         [Display(Name = "Groups: Manage Group")]
         GroupsManage = 1000,
+
         #endregion
 
         #region
+
         /// <summary>
         /// DGWM: Create DGWM Document
         /// </summary>
@@ -321,6 +340,5 @@ namespace Nato.Cms.Models.Domain.Enums
         ViewPublishedDgwmDocumentRevision = 1105,
 
         #endregion
-
     }
 }

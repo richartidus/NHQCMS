@@ -1,12 +1,12 @@
-@model Nato.Cms.App.Web.Models.NewDocument.NewPaperViewModel
+﻿@model Nato.Cms.App.Web.Models.NewDocument.NewPaperViewModel
 
 @using (Html.BeginForm("NewPresentation", "DocumentGeneration", FormMethod.Post, new { @class = "form-horizontal" }))
 {
     @Html.ValidationSummary(true, "Unable to create new presentation.", new { @class = "alert alert-danger" }, "strong")
-    
+
     @Html.AntiForgeryToken()
     @Html.HiddenFor(model => model.GroupId)
-    
+
     <div class="form-group">
         @Html.LabelFor(model => model.Title, new { @class = "col-sm-5 control-label" })
         <div class="col-sm-7">
@@ -91,7 +91,7 @@
     function assignEventHandlers() {
         /// <summary>Attaches event handlers to DOM objects that need them.</summary>
 
-        $(titleInput).bind("propertychange change click keyup input paste", function () {
+        $(titleInput).bind("propertychange change click keyup input paste", function() {
             updateDocumentNumber();
         });
 
@@ -120,7 +120,7 @@
         $(documentNumberTitleSpan).text(newDocumentNumber);
     }
 
-    $(document).ready(function () {
+    $(document).ready(function() {
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
         assignInputsToGlobals();

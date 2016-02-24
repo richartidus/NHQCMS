@@ -1,8 +1,8 @@
+﻿@using Nato.Cms.Models.Domain
 @model Nato.Cms.App.Web.Models.CloseMeetingViewModel
-@using Nato.Cms.Models.Domain
 
 <h2>Close @Model.Meeting.Group.Name Meeting @Model.Meeting.Number</h2>
-<hr />
+<hr/>
 
 <div class="panel panel-primary">
     <div class="panel-heading">
@@ -90,16 +90,16 @@
                     @Html.AntiForgeryToken()
                     @Html.HiddenFor(m => m.MeetingId)
                     <div class="form-group">
-                        @Html.LabelFor(m => m.VotingPeriodStartDate) <br />
+                        @Html.LabelFor(m => m.VotingPeriodStartDate) <br/>
                         @Html.DisplayFor(m => m.VotingPeriodStartDate)
                     </div>
                     <div class="form-group">
-                        @Html.LabelFor(m => m.VotingPeriodEndDate) <br />
+                        @Html.LabelFor(m => m.VotingPeriodEndDate) <br/>
                         @Html.TextBoxFor(m => m.VotingPeriodEndDate)
                         @Html.ValidationMessageFor(m => m.VotingPeriodEndDate)
                     </div>
                     <div class="form-group">
-                        @Html.LabelFor(m => m.DocumentVotingAssociationStopDate) <br />
+                        @Html.LabelFor(m => m.DocumentVotingAssociationStopDate) <br/>
                         @Html.TextBoxFor(m => m.DocumentVotingAssociationStopDate)
                         @Html.ValidationMessageFor(m => m.DocumentVotingAssociationStopDate)
                     </div>
@@ -124,7 +124,7 @@ else
 
 <center>
 
-    @Html.ValidationSummary(String.Empty)
+    @Html.ValidationSummary(string.Empty)
 
     @if (Model.Meeting.Group is CapabilityTeam)
     {
@@ -158,58 +158,58 @@ else
         <div class="panel-heading">Change Proposals without a movement for the closing meeting</div>
         <table class="table table-condensed table-striped sortable-table">
             <thead>
-                <tr>
-                    <th>
-                        Document Number
-                    </th>
-                    <th>
-                        Document Title
-                    </th>
-                    <th>
-                        Date Submitted
-                    </th>
-                    <th>
-                        Nation
-                    </th>
-                    <th>
-                        Meeting
-                    </th>
-                    <th>
-                        Classification
-                    </th>
+            <tr>
+                <th>
+                    Document Number
+                </th>
+                <th>
+                    Document Title
+                </th>
+                <th>
+                    Date Submitted
+                </th>
+                <th>
+                    Nation
+                </th>
+                <th>
+                    Meeting
+                </th>
+                <th>
+                    Classification
+                </th>
 
-                    <th>
-                        Section
-                    </th>
-                </tr>
+                <th>
+                    Section
+                </th>
+            </tr>
             </thead>
             <tbody>
-                @foreach (var changeProposal in Model.ChangeProposalsWithNoMovementsThisMeeting.OrderBy(cp => cp.Title))
-                {
-                    <tr>
-                        <td>
-                            @Html.ActionLink(changeProposal.DocumentNumber, "Document", "Documents", new { id = changeProposal.Id }, null)
-                        </td>
-                        <td>
-                            @changeProposal.Title
-                        </td>
-                        <td>
-                            @changeProposal.GetLatestRevision().ApprovedDate.Value.ToShortDateString()
-                        </td>
-                        <td>
-                            @Html.DisplayFor(m => changeProposal.Originator.Abbreviation)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(m => changeProposal.Movements.FirstOrDefault().Meeting.Number)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(m => changeProposal.Classification.Name)
-                        </td>
-                        <td>
-                            @Html.DisplayFor(m => changeProposal.CurrentSection().Name)
-                        </td>
-                    </tr>
-                }
+            @foreach (var changeProposal in Model.ChangeProposalsWithNoMovementsThisMeeting.OrderBy(cp => cp.Title))
+            {
+                <tr>
+                    <td>
+                        @Html.ActionLink(changeProposal.DocumentNumber, "Document", "Documents", new { id = changeProposal.Id }, null)
+                    </td>
+                    <td>
+                        @changeProposal.Title
+                    </td>
+                    <td>
+                        @changeProposal.GetLatestRevision().ApprovedDate.Value.ToShortDateString()
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => changeProposal.Originator.Abbreviation)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => changeProposal.Movements.FirstOrDefault().Meeting.Number)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => changeProposal.Classification.Name)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(m => changeProposal.CurrentSection().Name)
+                    </td>
+                </tr>
+            }
             </tbody>
         </table>
     </div>
@@ -222,7 +222,7 @@ else
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
     <script>
-        $(function () {
+        $(function() {
             $("#VotingPeriodEndDate").datepicker({
                 dateFormat: "dd/mm/yy",
             });
@@ -231,7 +231,7 @@ else
                 dateFormat: "dd/mm/yy",
             });
 
-            $('#closeMeeting').click(function () {
+            $('#closeMeeting').click(function() {
                 $('#closeMeeting').text('Closing Please Wait...').attr("disabled", true);
                 $('#closeMeetingForm').submit();
             });

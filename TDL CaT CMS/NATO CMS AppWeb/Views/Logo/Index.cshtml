@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.GroupsLogo.LogoViewModel
+﻿@model Nato.Cms.App.Web.Models.GroupsLogo.LogoViewModel
 
 @{
     ViewBag.Title = "Index";
@@ -9,12 +9,12 @@
 {
     @Html.AntiForgeryToken()
     @Html.HiddenFor(m => m.GroupId)
-    
+
     <div class="form-group">
-        @Html.TextBoxFor(m => m.Image, new {type = "file"})
+        @Html.TextBoxFor(m => m.Image, new { type = "file" })
         <i>(Maximum 2 Megabytes)</i>
     </div>
-    
+
     <button class="btn btn-primary">Upload Logo</button>
 }
-<br />
+<br/>

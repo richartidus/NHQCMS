@@ -1,9 +1,6 @@
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
-using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -36,8 +33,12 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="currentUser">The user attempting to view the create extension view page</param>
         /// <param name="document">The base document that the ac322 document extension derives from</param>
         /// <param name="imsHeaderLogoService">Service to use when accessing IMS header logos.</param>
-        public NewAc322ExtensionViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, Ac322Document document, IImsHeaderLogoService imsHeaderLogoService)
-            :base(unitOfWork, currentUser)
+        public NewAc322ExtensionViewModelFactory(
+            UnitOfWork unitOfWork,
+            SystemUser currentUser,
+            Ac322Document document,
+            IImsHeaderLogoService imsHeaderLogoService)
+            : base(unitOfWork, currentUser)
         {
             if (document == null)
             {
@@ -51,7 +52,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
 
         public override NewAc322ExtensionViewModel Build()
         {
-            var documentViewFactory = new NewDocumentViewModelFactory<NewAc322ExtensionViewModel>(m_unitOfWork, m_currentUser);
+            var documentViewFactory = new NewDocumentViewModelFactory<NewAc322ExtensionViewModel>(
+                m_unitOfWork,
+                m_currentUser);
             m_viewModelBeingBuilt = documentViewFactory.Build();
             m_viewModelBeingBuilt.Ac322DocumentId = m_BaseAc322Document.Id;
             m_viewModelBeingBuilt.ActionType = m_BaseAc322Document.ActionType;
@@ -60,7 +63,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             m_viewModelBeingBuilt.ActionSheetRequired = m_BaseAc322Document.ActionSheetRequired;
             m_viewModelBeingBuilt.Addressee = m_BaseAc322Document.Addressee;
             m_viewModelBeingBuilt.ClassificationId = m_BaseAc322Document.Classification.Id;
-            m_viewModelBeingBuilt.EndOfCommentOrSilence = m_BaseAc322Document.EndOfCommentOrSilence.HasValue ? m_BaseAc322Document.EndOfCommentOrSilence.Value.Date : default(DateTime);
+            m_viewModelBeingBuilt.EndOfCommentOrSilence = m_BaseAc322Document.EndOfCommentOrSilence.HasValue
+                ? m_BaseAc322Document.EndOfCommentOrSilence.Value.Date
+                : default(DateTime);
             m_viewModelBeingBuilt.FrenchTranslationRequired = m_BaseAc322Document.FrenchTranslationRequired;
             m_viewModelBeingBuilt.ReleasabilityId = m_BaseAc322Document.Releasability.Id;
             m_viewModelBeingBuilt.Remarks = m_BaseAc322Document.Remarks;
@@ -78,7 +83,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateDocumentTypes()
         {
             m_viewModelBeingBuilt.SubTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Ac322DocumentSubType>(
-                      typeof(ShowOnNewAc322ExtendedDocumentAttribute));
+                typeof(ShowOnNewAc322ExtendedDocumentAttribute));
         }
 
         /// <summary>
@@ -105,7 +110,19 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateAvailableActionOfficers()
         {
             var actionOfficers = GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
-                .Select(user => new { Id = user.Id, DisplayName = string.Format("{0} {1} {2}, {3}", user.NatoRankTitle.Name, user.FirstName, user.LastName, user.Nationality.Abbreviation) });
+                .Select(
+                    user =>
+                        new
+                        {
+                            Id = user.Id,
+                            DisplayName =
+                                string.Format(
+                                    "{0} {1} {2}, {3}",
+                                    user.NatoRankTitle.Name,
+                                    user.FirstName,
+                                    user.LastName,
+                                    user.Nationality.Abbreviation)
+                        });
 
             m_viewModelBeingBuilt.ActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
         }

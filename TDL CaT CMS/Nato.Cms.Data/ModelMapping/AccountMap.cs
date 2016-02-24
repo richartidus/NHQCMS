@@ -1,14 +1,14 @@
-using Nato.Cms.Models.Domain;
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
     /// <summary>
     /// Responsible for containing mapping information between Account entity type and database
     /// </summary>
-    class AccountMap : EntityTypeConfiguration<Account>
+    internal class AccountMap : EntityTypeConfiguration<Account>
     {
         public AccountMap()
         {
@@ -16,10 +16,14 @@ namespace Nato.Cms.Data.ModelMapping
             HasKey(account => account.Id);
 
             Property(account => account.UserId)
-                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("ix_account_user_group_unique", 1) { IsUnique = true }));
+                .HasColumnAnnotation(
+                    "Index",
+                    new IndexAnnotation(new IndexAttribute("ix_account_user_group_unique", 1) { IsUnique = true }));
 
             Property(account => account.GroupId)
-                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("ix_account_user_group_unique", 2) { IsUnique = true }));
+                .HasColumnAnnotation(
+                    "Index",
+                    new IndexAnnotation(new IndexAttribute("ix_account_user_group_unique", 2) { IsUnique = true }));
 
             Property(account => account.Role)
                 .IsRequired();

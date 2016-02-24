@@ -1,17 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Nato.Cms.Models.Domain
+﻿namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Represents a contributing entity within the CMS which are part of NATO.
     /// </summary>
-    public class NatoBody:DocumentOwner
+    public class NatoBody : DocumentOwner
     {
-
         /// <summary>
         /// Maximum length an abbreviation can be
         /// </summary>
@@ -21,7 +14,7 @@ namespace Nato.Cms.Models.Domain
         /// The type of abbreviation length to use.
         /// </summary>
         private const AbbreviationLengthType ABBREVIATION_LENGTH_TYPE = AbbreviationLengthType.Required;
-            
+
         /// <summary>
         /// Regular expression to use when validating abbreviations.
         /// </summary>
@@ -37,13 +30,24 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="name">Name of the entity</param>
         /// <param name="id">Database Id</param>
-        public NatoBody(string name, int id = default(int)) 
-            : base(name, ABBREVIATION_LENGTH, ABBREVIATION_LENGTH_TYPE, VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION, VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,id) { }
+        public NatoBody(string name, int id = default(int))
+            : base(
+                name,
+                ABBREVIATION_LENGTH,
+                ABBREVIATION_LENGTH_TYPE,
+                VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,
+                VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,
+                id)
+        {
+        }
 
         /// <summary>
         /// Entity framework constructor
         /// </summary>
-        protected NatoBody() : this(string.Empty) { }
+        protected NatoBody()
+            : this(string.Empty)
+        {
+        }
 
         /// <summary>
         /// Returns the name of the NATO body.

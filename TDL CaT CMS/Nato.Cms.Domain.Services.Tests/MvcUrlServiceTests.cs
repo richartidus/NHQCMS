@@ -1,4 +1,4 @@
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Services.UrlService;
@@ -25,7 +25,6 @@ namespace Nato.Cms.Domain.Services.Tests
             var absoluteUrl = mvcUrlService.GetAbsoluteUrl("Notification", "Open");
 
             Assert.IsFalse(absoluteUrl.Contains(" "));
-
         }
     }
 }

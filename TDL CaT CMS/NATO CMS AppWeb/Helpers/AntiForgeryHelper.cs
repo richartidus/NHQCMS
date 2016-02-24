@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Web;
 using System.Web.Helpers;
@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Helpers
 
         private string GetHeaderSafeString(string unsafeString)
         {
-            return new string(unsafeString.Where(Char.IsLetter).ToArray());
+            return new string(unsafeString.Where(char.IsLetter).ToArray());
         }
 
         private string GetOldCookieTokenValue()
@@ -72,7 +72,7 @@ namespace Nato.Cms.App.Web.Helpers
         private void UpdateOldCookieTokenWithNewToken(string newCookieToken)
         {
             var newCookie = new HttpCookie(AntiForgeryConfig.CookieName, newCookieToken);
-            
+
             m_request.Cookies.Add(newCookie);
             m_oldCookieToken = newCookie;
         }

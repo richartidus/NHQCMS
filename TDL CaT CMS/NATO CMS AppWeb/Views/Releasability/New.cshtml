@@ -1,10 +1,11 @@
+﻿@using Nato.Cms.App.Web.Models
 @model Nato.Cms.App.Web.Models.Releasabilities.ReleasabilityViewModel
 
 @{
     ViewBag.Title = "New";
 
-    ViewBag.TestList = new List<Nato.Cms.App.Web.Models.CheckableListTableViewModel>();
-    ViewBag.TestList.Add(new Nato.Cms.App.Web.Models.CheckableListTableViewModel() { Id = 1, Label = "Test", Checked = true });
+    ViewBag.TestList = new List<CheckableListTableViewModel>();
+    ViewBag.TestList.Add(new CheckableListTableViewModel() { Id = 1, Label = "Test", Checked = true });
 }
 
 <h2>@ViewBag.Title</h2>
@@ -15,10 +16,10 @@
 
         <div class="form-horizontal">
             <h4>Releasability</h4>
-            <hr />
+            <hr/>
             @Html.ValidationSummary(true)
 
-            <div class="form-group"> 
+            <div class="form-group">
                 @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
                     @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
@@ -29,13 +30,13 @@
             <div class="col-md-6">
                 <table class="table community-table">
                     <thead>
-                        <tr>
-                            <th>Community</th>
-                            <th style="width: 100px;">Included</th>
-                        </tr>
+                    <tr>
+                        <th>Community</th>
+                        <th style="width: 100px;">Included</th>
+                    </tr>
                     </thead>
                     <tbody>
-                        @Html.EditorFor(model => model.Members.CommunitiesList)
+                    @Html.EditorFor(model => model.Members.CommunitiesList)
                     </tbody>
                 </table>
             </div>
@@ -43,20 +44,20 @@
             <div class="col-md-6">
                 <table class="table nation-table">
                     <thead>
-                        <tr>
-                            <th>Nations</th>
-                            <th style="width: 100px;">Included</th>
-                        </tr>
+                    <tr>
+                        <th>Nations</th>
+                        <th style="width: 100px;">Included</th>
+                    </tr>
                     </thead>
                     <tbody>
-                        @Html.EditorFor(model => model.Members.NationsList)
+                    @Html.EditorFor(model => model.Members.NationsList)
                     </tbody>
                 </table>
             </div>
 
             <div class="form-group">
                 <div class="col-md-12">
-                    <input type="submit" value="Create" class="btn btn-primary" />
+                    <input type="submit" value="Create" class="btn btn-primary"/>
                 </div>
             </div>
         </div>
@@ -70,9 +71,9 @@
     @Scripts.Render("~/bundles/jqueryval")
 
     <script>
-        $(document).ready(function () {
-            $(".community-table :checkbox").click(function (e) {
-                $(".nation-table").find("[data-linked_id=" + $(this).data("id") + "]").each(function () {
+        $(document).ready(function() {
+            $(".community-table :checkbox").click(function(e) {
+                $(".nation-table").find("[data-linked_id=" + $(this).data("id") + "]").each(function() {
                     $(this).toggle();
                     $(this).find(":checkbox").prop("checked", false);
                 });

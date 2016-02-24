@@ -1,4 +1,4 @@
-using Moq;
+﻿using Moq;
 
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {

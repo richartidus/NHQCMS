@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -7,11 +7,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     /// </summary>
     public class AccessRequestValidationResult
     {
-        /// <summary>
-        /// Member variable for <see cref="IsValid"/>.
-        /// </summary>
-        private bool m_isValid;
-
         /// <summary>
         /// Member variable for <see cref="GlobalErrors"/>.
         /// </summary>
@@ -23,19 +18,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private Dictionary<string, string> m_invalidFields;
 
         /// <summary>
-        /// Whether the result of the validation is valid or invalid.
+        /// Member variable for <see cref="IsValid"/>.
         /// </summary>
-        public bool IsValid { get { return m_isValid; } }
-
-        /// <summary>
-        /// Errors that apply to all fields.
-        /// </summary>
-        public List<string> GlobalErrors { get { return m_globalErrors; } }
-
-        /// <summary>
-        /// Errors that apply to a particular field.
-        /// </summary>
-        public Dictionary<string, string> InvalidFields { get { return m_invalidFields; } }
+        private bool m_isValid;
 
         /// <summary>
         /// Creates a new request validation result. Object is created assuming the result was valid.
@@ -45,6 +30,30 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             m_isValid = true;
             m_globalErrors = new List<string>();
             m_invalidFields = new Dictionary<string, string>();
+        }
+
+        /// <summary>
+        /// Whether the result of the validation is valid or invalid.
+        /// </summary>
+        public bool IsValid
+        {
+            get { return m_isValid; }
+        }
+
+        /// <summary>
+        /// Errors that apply to all fields.
+        /// </summary>
+        public List<string> GlobalErrors
+        {
+            get { return m_globalErrors; }
+        }
+
+        /// <summary>
+        /// Errors that apply to a particular field.
+        /// </summary>
+        public Dictionary<string, string> InvalidFields
+        {
+            get { return m_invalidFields; }
         }
 
         /// <summary>

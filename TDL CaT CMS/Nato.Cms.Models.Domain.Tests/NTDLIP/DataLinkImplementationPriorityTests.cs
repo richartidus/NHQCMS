@@ -1,4 +1,4 @@
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.Models.Domain.Tests.NTDLIP
@@ -11,9 +11,9 @@ namespace Nato.Cms.Models.Domain.Tests.NTDLIP
         {
             const string name = "test";
 
-            DataLinkImplementationPriority dataLinkImplementationPriority=new DataLinkImplementationPriority(name,1);
+            DataLinkImplementationPriority dataLinkImplementationPriority = new DataLinkImplementationPriority(name, 1);
 
-            Assert.AreEqual(name,dataLinkImplementationPriority.Name);
+            Assert.AreEqual(name, dataLinkImplementationPriority.Name);
         }
     }
 }

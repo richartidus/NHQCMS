@@ -1,5 +1,4 @@
-@using Nato.Cms.Models.Domain
-@model Nato.Cms.App.Web.Models.HomeGroupViewModel
+﻿@model Nato.Cms.App.Web.Models.HomeGroupViewModel
 @{
     ViewBag.Title = "Edit";
 }
@@ -10,4 +9,4 @@
     Html.RenderPartial("DisplayTemplates/_HomeGroupScreenDetails", Model);
 }
 @Styles.Render("~/bundles/wbbiefixes")
-@Html.ActionLink("Change " + @Model.GroupName + " Logo" , "Index", "Logo", new { id = Model.GroupId }, new { @class = "btn btn-primary" })
+@Html.ActionLink("Change " + @Model.GroupName + " Logo", "Index", "Logo", new { id = Model.GroupId }, new { @class = "btn btn-primary" })

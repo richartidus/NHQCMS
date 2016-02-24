@@ -1,6 +1,6 @@
+﻿using System;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Models.Domain;
-using System;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -12,16 +12,6 @@ namespace Nato.Cms.App.Web.Helpers
     public class MeetingDatesHelper
     {
         /// <summary>
-        /// Results of the calculated Meeting Dates are stored here.
-        /// </summary>
-        private readonly MeetingDatesViewModel MeetingDates = new MeetingDatesViewModel();
-
-        /// <summary>
-        /// Local store of the meeting being set.
-        /// </summary>
-        private Meeting Meeting;
-
-        /// <summary>
         /// The number of days to deduct from the Voting End date for the Voting Association.
         /// </summary>
         private const int VotingAssociationReduction = -14;
@@ -30,6 +20,16 @@ namespace Nato.Cms.App.Web.Helpers
         /// The number of days to deduct from the Meeting start date for the End Voting period.
         /// </summary>
         private const int EndVotingReduction = -7;
+
+        /// <summary>
+        /// Results of the calculated Meeting Dates are stored here.
+        /// </summary>
+        private readonly MeetingDatesViewModel MeetingDates = new MeetingDatesViewModel();
+
+        /// <summary>
+        /// Local store of the meeting being set.
+        /// </summary>
+        private Meeting Meeting;
 
         /// <summary>
         /// Setting the meeting causes the Meeting Dates to be set.
@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         private void SetDates()
         {
-            MeetingDates.EndVoting      = GetEndVoting();
+            MeetingDates.EndVoting = GetEndVoting();
             MeetingDates.EndAssociation = MeetingDates.EndVoting.AddDays(VotingAssociationReduction);
         }
 
@@ -82,8 +82,11 @@ namespace Nato.Cms.App.Web.Helpers
         {
             var votingEndDate = Meeting.Start.AddDays(EndVotingReduction);
             var daysToAlterBy = ((int)DayOfWeek.Friday - (int)votingEndDate.DayOfWeek) % 7;
-            if (daysToAlterBy >= 0) 
-                daysToAlterBy = -7 - daysToAlterBy * -1;
+            if (daysToAlterBy >= 0)
+            {
+                daysToAlterBy = -7 - (daysToAlterBy * -1);
+            }
+
             return votingEndDate.AddDays(daysToAlterBy);
         }
 
@@ -93,11 +96,11 @@ namespace Nato.Cms.App.Web.Helpers
         private void SetMeetingDatesToEndOfDay()
         {
             // Remove any time element to the dates first.
-            MeetingDates.EndVoting      = MeetingDates.EndVoting.Date;
+            MeetingDates.EndVoting = MeetingDates.EndVoting.Date;
             MeetingDates.EndAssociation = MeetingDates.EndAssociation.Date;
 
             // Set the time element to the end of the day.
-            MeetingDates.EndVoting      = MeetingDates.EndVoting.AddDays(1).AddSeconds(-1);
+            MeetingDates.EndVoting = MeetingDates.EndVoting.AddDays(1).AddSeconds(-1);
             MeetingDates.EndAssociation = MeetingDates.EndAssociation.AddDays(1).AddSeconds(-1);
         }
 

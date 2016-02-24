@@ -1,4 +1,4 @@
-Feature: OpenVotingPeriod
+﻿Feature: OpenVotingPeriod
 		as a group manager
 		I want to be able to open voting periods
 

@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.GroupLogoService

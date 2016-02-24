@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
@@ -10,6 +10,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// </summary>
     public class Ac322DocumentNumberGenerator
     {
+        /// <summary>
+        /// Unit of work this class will use to retrieve data
+        /// </summary>
+        private UnitOfWork m_unitOfWork;
+
+        /// <summary>
+        /// Generates AC322 document numbers
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work to use in retrieving data</param>
+        public Ac322DocumentNumberGenerator(UnitOfWork unitOfWork)
+        {
+            m_unitOfWork = unitOfWork;
+        }
+
         /// <summary>
         /// Group the document is being sent to
         /// </summary>
@@ -31,26 +45,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public int Year { get; set; }
 
         /// <summary>
-        /// Unit of work this class will use to retrieve data
-        /// </summary>
-        private UnitOfWork m_unitOfWork;
-
-        /// <summary>
-        /// Generates AC322 document numbers
-        /// </summary>
-        /// <param name="unitOfWork">Unit of work to use in retrieving data</param>
-        public Ac322DocumentNumberGenerator(UnitOfWork unitOfWork)
-        {
-            m_unitOfWork = unitOfWork;
-        }
-
-        /// <summary>
         /// Gets document number
         /// </summary>
         /// <returns>Document number</returns>
         public string GetNumber()
         {
-            string documentNumber = "";
+            string documentNumber = string.Empty;
             const string NatoOwnedDocumentFormat = "{0}{1}({2}){3:D4}";
             const string EapcOwnedDocumentFormat = "{0}(EAPC){1}({2}){3:D4}";
 
@@ -73,10 +73,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns></returns>
         private string GenerateDocumentNumberForFormat(string format)
         {
-            return string.Format(format,
-                    TargetSubStructure.DocumentPrefix,
-                    GetDocumentTypeAbbreviation(),
-                    Year, GetNextSequenceNumber());
+            return string.Format(
+                format,
+                TargetSubStructure.DocumentPrefix,
+                GetDocumentTypeAbbreviation(),
+                Year,
+                GetNextSequenceNumber());
         }
 
         /// <summary>
@@ -99,7 +101,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var highestAc322Document = GetHighestAc322Document();
 
             if (highestAc322Document != null)
+            {
                 sequenceNumber = highestAc322Document.Number + 1;
+            }
 
             return sequenceNumber;
         }
@@ -111,11 +115,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private Ac322Document GetHighestAc322Document()
         {
             var repository = m_unitOfWork.GetRepository<Ac322Document>();
-            var highestAc322Document = repository.Get(document => document.Year == Year
-                                                            && document.SubType == DocumentType
-                                                            && document.TargetSubstructure.Id == TargetSubStructure.Id
-                                                            && document.Owner.Id == Caveat.Id
-                ).OrderByDescending(document => document.Number)
+            var highestAc322Document = repository.Get(
+                document => document.Year == Year
+                            && document.SubType == DocumentType
+                            && document.TargetSubstructure.Id == TargetSubStructure.Id
+                            && document.Owner.Id == Caveat.Id)
+                            .OrderByDescending(document => document.Number)
                 .FirstOrDefault();
             return highestAc322Document;
         }
@@ -126,7 +131,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Abbreviation</returns>
         private string GetDocumentTypeAbbreviation()
         {
-            string abbreviation = "";
+            string abbreviation = string.Empty;
 
             switch (DocumentType)
             {
@@ -154,6 +159,5 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return abbreviation;
         }
-
     }
 }

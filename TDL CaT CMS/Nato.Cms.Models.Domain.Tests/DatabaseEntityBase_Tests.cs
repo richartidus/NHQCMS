@@ -1,5 +1,4 @@
-using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Models.Domain.Tests.Mocks;
 
 namespace Nato.Cms.Models.Domain.Tests
@@ -10,7 +9,6 @@ namespace Nato.Cms.Models.Domain.Tests
     [TestClass]
     public class DatabaseEntityBase_Tests
     {
-
         /// <summary>
         /// Ensures object can determine it was loaded from datastore
         /// </summary>
@@ -32,13 +30,13 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Ensure that the equals method takes references into account 
+        /// Ensure that the equals method takes references into account
         /// </summary>
         [TestMethod]
         public void ReferenceEqualityCheck_Test()
         {
             var entity = new DatabaseEntityBaseMock(default(int));
-            Assert.AreEqual(entity,entity);
+            Assert.AreEqual(entity, entity);
         }
 
         /// <summary>
@@ -48,7 +46,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void NullEqualityCheckNoException_Test()
         {
             var entity = new DatabaseEntityBaseMock(default(int));
-            Assert.AreNotEqual(entity,null);
+            Assert.AreNotEqual(entity, null);
         }
 
         /// <summary>

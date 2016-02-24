@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Models.Domain.Tests
@@ -41,7 +41,7 @@ namespace Nato.Cms.Models.Domain.Tests
 
             try
             {
-                sectionHeader.Name = String.Empty; // Same as "" and " ".
+                sectionHeader.Name = string.Empty; // Same as "" and " ".
                 Assert.Fail();
             }
             catch (ArgumentException)

@@ -1,9 +1,6 @@
-using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Web;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -43,7 +40,7 @@ namespace Nato.Cms.App.Web.Models
         public string DocumentVotingAssociationStopDate { get; set; }
 
         /// <summary>
-        /// Contains a list of all the change proposals without a Movement Record for 
+        /// Contains a list of all the change proposals without a Movement Record for
         /// the meeting that is about to be closed.
         /// </summary>
         public IEnumerable<ChangeProposal> ChangeProposalsWithNoMovementsThisMeeting { get; set; }

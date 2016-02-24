@@ -1,8 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.DGWMWorkflow
@@ -12,6 +8,38 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
     /// </summary>
     public class DgwmWorkflowReviewLine : DataStoreEntityBase
     {
+        /// <summary>
+        /// Construct a new review line, via the properties provided
+        /// </summary>
+        /// <param name="reviewer">Reviewer of the review line</param>
+        /// <param name="reviewerType">The type of reviewer that is reviewing the workflow</param>
+        /// <param name="reviewLineState">The current state of the workflow</param>
+        public DgwmWorkflowReviewLine(
+            DgwmReviewerType reviewerType,
+            DgwmWorkflowReviewLineState reviewLineState = DgwmWorkflowReviewLineState.PendingAction,
+            User reviewer = null)
+        {
+            if (reviewer != null)
+            {
+                Reviewer = reviewer;
+            }
+
+            ReviewerType = reviewerType;
+            ReviewLineState = reviewLineState;
+        }
+
+        public DgwmWorkflowReviewLine(int id)
+            : base(id)
+        {
+        }
+
+        /// <summary>
+        /// Creates a new Review Line
+        /// </summary>
+        protected DgwmWorkflowReviewLine()
+        {
+        }
+
         /// <summary>
         /// User who is currently reviewing the document
         /// </summary>
@@ -46,34 +74,5 @@ namespace Nato.Cms.Models.Domain.DGWMWorkflow
         /// Order of the Review Line in the current workflow process
         /// </summary>
         public int Order { get; set; }
-
-        /// <summary>
-        /// Construct a new review line, via the properties provided
-        /// </summary>
-        /// <param name="reviewer">Reviewer of the review line</param>
-        /// <param name="reviewerType">The type of reviewer that is reviewing the workflow</param>
-        /// <param name="reviewLineState">The current state of the workflow</param>
-        public DgwmWorkflowReviewLine(DgwmReviewerType reviewerType, DgwmWorkflowReviewLineState reviewLineState = DgwmWorkflowReviewLineState.PendingAction, User reviewer = null)
-        {
-            if (reviewer != null)
-            {
-                Reviewer = reviewer;
-            }
-
-            ReviewerType = reviewerType;
-            ReviewLineState = reviewLineState;
-
-        }
-
-        public DgwmWorkflowReviewLine(int id) : base(id)
-        { }
-
-        /// <summary>
-        /// Creates a new Review Line
-        /// </summary>
-        protected DgwmWorkflowReviewLine()
-        {
-
-        }
     }
 }

@@ -1,4 +1,4 @@
-namespace Nato.Cms.Models.Domain.Tests.MockModels
+﻿namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
     /// <summary>
     /// Sample releasabilities for use in tests.

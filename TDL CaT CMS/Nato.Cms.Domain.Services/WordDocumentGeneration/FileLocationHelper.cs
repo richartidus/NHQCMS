@@ -1,10 +1,8 @@
+﻿using System;
+using System.Linq;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {
@@ -57,19 +55,32 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 }
 
                 if (paperType == PaperType.WorkingPaper)
+                {
                     directory = MeetingZipDirectoryStructure.SubmissionDirectory_Wps;
+                }
+
                 if (paperType == PaperType.InformationPaper)
+                {
                     directory = MeetingZipDirectoryStructure.SubmissionDirectory_Ips;
+                }
+
                 if (paperType == PaperType.Presentation)
+                {
                     directory = MeetingZipDirectoryStructure.SubmissionDirectory_Presentations;
+                }
+
                 if (paperType == PaperType.Document)
+                {
                     directory = MeetingZipDirectoryStructure.SubmissionDirectory_Documents;
+                }
+
                 if (paperType == PaperType.ChangeProposal)
                 {
                     var revisions = paper.GetPublishedRevisions();
                     if (revisions.Any())
                     {
-                        var noNewRevisionsWereAddedAtCurrentMeeting = !revisions.Select(revision => revision.Meeting.Id == currentMeeting.Id).Any();
+                        var noNewRevisionsWereAddedAtCurrentMeeting =
+                            !revisions.Select(revision => revision.Meeting.Id == currentMeeting.Id).Any();
 
                         if (noNewRevisionsWereAddedAtCurrentMeeting)
                         {

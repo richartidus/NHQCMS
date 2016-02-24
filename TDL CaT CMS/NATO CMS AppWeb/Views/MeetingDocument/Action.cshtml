@@ -1,26 +1,26 @@
-<script>
-    (function () {
-        $(document).ready(function () {
+﻿<script>
+    (function() {
+        $(document).ready(function() {
             var data = {
                 id: '@ViewBag.MeetingId'
             };
 
-            $.get('@Url.Action("ActionPartial", "MeetingDocument")', data, function (response) {
+            $.get('@Url.Action("ActionPartial", "MeetingDocument")', data, function(response) {
                 $('#action').empty().append(response);
             });
 
-            $.getJSON('@Url.Action("GetMeetings","MeetingDocument")', data, function (response) {
-                $.each(response, function (index, value) {
+            $.getJSON('@Url.Action("GetMeetings", "MeetingDocument")', data, function(response) {
+                $.each(response, function(index, value) {
                     var option = $("<option/>").val(value.Id).text(value.Number);
                     $("#meetings").append(option);
                 });
-                    $("#meetings").val(@ViewBag.MeetingId);
-               
+                $("#meetings").val(@ViewBag.MeetingId);
+
             });
-            
-            $("#meetings").change(function () {
-                var url = '@Url.Action( "Action","MeetingDocument", new { id = "" })' + "/" + $("#meetings :selected").val();
-                window.location.href = url ;
+
+            $("#meetings").change(function() {
+                var url = '@Url.Action("Action", "MeetingDocument", new { id = string.Empty })' + "/" + $("#meetings :selected").val();
+                window.location.href = url;
             });
         });
 
@@ -38,7 +38,7 @@
     </div>
 </div>
 
-<br />
+<br/>
 
 <div id="action">
 

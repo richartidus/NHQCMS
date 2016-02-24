@@ -1,4 +1,4 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 
@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         [Required]
         public int DocumentId { get; set; }
-        
+
         /// <summary>
         /// The number of the document to publish. Used for displaying only.
         /// </summary>
@@ -32,11 +32,10 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// SelectList of Classifications.
         /// </summary>
         public SelectList Classifications { get; set; }
-        
+
         /// <summary>
         /// Contains releasability information for the new revision
         /// </summary>
         public EditorForReleasabilityViewModel Releasability { get; set; }
-
     }
 }

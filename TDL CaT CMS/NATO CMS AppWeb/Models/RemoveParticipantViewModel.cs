@@ -1,9 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-
-namespace Nato.Cms.App.Web.Models
+﻿namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// Model used in view for removing a participant from a group
@@ -19,6 +14,5 @@ namespace Nato.Cms.App.Web.Models
         /// Name to display for the user in confirmation modal
         /// </summary>
         public string UserDisplayName { get; set; }
-    
     }
 }

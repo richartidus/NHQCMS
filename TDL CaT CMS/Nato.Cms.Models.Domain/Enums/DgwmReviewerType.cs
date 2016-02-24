@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.Models.Domain.Enums
 {
@@ -7,7 +7,6 @@ namespace Nato.Cms.Models.Domain.Enums
     /// </summary>
     public enum DgwmReviewerType
     {
-
         Originator = 0,
 
         [Display(Name = "Action Officer")]

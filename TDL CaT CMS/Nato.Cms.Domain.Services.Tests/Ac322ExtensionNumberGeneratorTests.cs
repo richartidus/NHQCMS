@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Repositories;
@@ -47,11 +47,10 @@ namespace Nato.Cms.Domain.Services.Tests
             {
                 Assert.AreEqual("unitOfWork", ex.ParamName);
             }
-       
         }
 
         /// <summary>
-        /// Tests that providing a abbreviation that is not an exception type (MOD, 
+        /// Tests that providing a abbreviation that is not an exception type (MOD,
         /// </summary>
         [TestMethod]
         public void TestAbbreviationWrongType()
@@ -67,9 +66,8 @@ namespace Nato.Cms.Domain.Services.Tests
             }
             catch (NotSupportedException ex)
             {
-              Assert.AreEqual("This AC322 Extended Document subtype is not supported.",ex.Message);
+                Assert.AreEqual("This AC322 Extended Document subtype is not supported.", ex.Message);
             }
-           
         }
     }
 }

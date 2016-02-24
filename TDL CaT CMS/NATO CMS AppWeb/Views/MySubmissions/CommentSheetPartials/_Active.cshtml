@@ -1,5 +1,5 @@
-@using Nato.Cms.Models.Domain
-@model IEnumerable<CommentSheet>
+﻿@using Nato.Cms.Models.Domain
+@model IEnumerable<Nato.Cms.Models.Domain.CommentSheet>
 
 <table class="table">
     <thead>
@@ -15,28 +15,26 @@
 
         @foreach (var commentSheet in Model)
         {
-            foreach (var revision in commentSheet.Revisions)
+            var recentRevision = commentSheet.GetLatestRevision();
+            if (recentRevision.Status == RevisionStatus.Approved)
             {
-                if (revision.Status == RevisionStatus.Approved)
-                {
-                    <tr>
-                        <td>
-                            @if (revision.Document.DocumentNumber != string.Empty && revision.Document.DocumentNumber != null)
-                            {
-                                @Html.ActionLink(revision.Document.DocumentNumber, "Document", "Documents", new { id = revision.Document.Id }, null)
-                            }
-                        </td>
-                        <td>
-                            @revision.Releasability.DisplayName
-                        </td>
-                        <td>
-                            @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
-                        </td>
-                        <td>
-                            @revision.ApprovedDate.Value
-                        </td>
-                    </tr>
-                }
+                <tr>
+                    <td>
+                        @if (recentRevision.Document.DocumentNumber != string.Empty && recentRevision.Document.DocumentNumber != null)
+                        {
+                            @Html.ActionLink(recentRevision.Document.DocumentNumber, "Document", "Documents", new { id = recentRevision.Document.Id }, null)
+                        }
+                    </td>
+                    <td>
+                        @recentRevision.Releasability.DisplayName
+                    </td>
+                    <td>
+                        @Html.ActionLink(recentRevision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = recentRevision.Meeting.Id }, null)
+                    </td>
+                    <td>
+                        @recentRevision.ApprovedDate.Value
+                    </td>
+                </tr>
             }
         }
     </tbody>

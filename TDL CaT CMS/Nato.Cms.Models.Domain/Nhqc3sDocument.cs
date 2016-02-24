@@ -1,26 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Nato.Cms.Models.Domain
+﻿namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Represents an NHQC3S document
     /// </summary>
     public class Nhqc3sDocument : ImsDocument
     {
-        /// <summary>
-        /// Sequential number of the document
-        /// </summary>
-        public int Number { get; private set; }
-
-        /// <summary>
-        /// The NATO HQ branch the document is from
-        /// </summary>
-        public virtual Branch Branch { get; private set; }
-
         /// <summary>
         /// EF constructor
         /// </summary>
@@ -40,11 +24,30 @@ namespace Nato.Cms.Models.Domain
         /// <param name="year">Year document was generated</param>
         /// <param name="targetSubstructure">Group document is being submitted to</param>
         /// <param name="branch">Branch document is from</param>
-        public Nhqc3sDocument(Branch branch, int sequentialNumber, int year, Group targetSubstructure, User originatingUser, string documentNumberBase, DocumentOwner originator, DocumentType type, int id = default(int))
+        public Nhqc3sDocument(
+            Branch branch,
+            int sequentialNumber,
+            int year,
+            Group targetSubstructure,
+            User originatingUser,
+            string documentNumberBase,
+            DocumentOwner originator,
+            DocumentType type,
+            int id = default(int))
             : base(year, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {
             Number = sequentialNumber;
             Branch = branch;
         }
+
+        /// <summary>
+        /// Sequential number of the document
+        /// </summary>
+        public int Number { get; private set; }
+
+        /// <summary>
+        /// The NATO HQ branch the document is from
+        /// </summary>
+        public virtual Branch Branch { get; private set; }
     }
 }

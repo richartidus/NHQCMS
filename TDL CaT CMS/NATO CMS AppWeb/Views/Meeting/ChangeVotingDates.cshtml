@@ -1,4 +1,4 @@
-@model Nato.Cms.App.Web.Models.VotingPeriodViewModel
+﻿@model Nato.Cms.App.Web.Models.VotingPeriodViewModel
 
 @{
     ViewBag.Title = "Voting Period for Meeting " + Model.MeetingNumber;
@@ -9,8 +9,8 @@
 @if (ViewBag.Error != null)
 {
     <div class="alert alert-danger" role="alert">
-        <strong> @ViewBag.Error </strong> <br />
-        - @ViewBag.VotingError <br />
+        <strong> @ViewBag.Error </strong> <br/>
+        - @ViewBag.VotingError <br/>
         - @ViewBag.PeriodError
     </div>
 }
@@ -27,7 +27,7 @@
     @Html.HiddenFor(model => model.GroupId)
 
     <div class="form-group">
-        @Html.LabelFor(model => model.StartDate) <br />
+        @Html.LabelFor(model => model.StartDate) <br/>
         @Html.DisplayFor(model => model.StartDate, new { @Class = "form-control" })
     </div>
 
@@ -47,11 +47,11 @@
 }
 
 <script>
-    (function () {
-        $("#EndDate").datepicker({dateFormat: "dd/mm/yy" })
+    (function() {
+        $("#EndDate").datepicker({ dateFormat: "dd/mm/yy" })
         $('#EndDate').addClass("form-control");
 
-        $("#VotingAssociationEndDate").datepicker({dateFormat: "dd/mm/yy" })
+        $("#VotingAssociationEndDate").datepicker({ dateFormat: "dd/mm/yy" })
         $('#VotingAssociationEndDate').addClass("form-control");
     }());
 </script>

@@ -1,5 +1,4 @@
-
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.Models.Domain
@@ -10,9 +9,10 @@ namespace Nato.Cms.Models.Domain
     [DefaultValue(Read)]
     public enum CollaborationRight
     {
-        [Display(Name="Read only")]
+        [Display(Name = "Read only")]
         Read = 0,
-        [Display(Name="Read/Write")]
+
+        [Display(Name = "Read/Write")]
         ReadWrite = 1,
     }
 }

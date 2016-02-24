@@ -1,13 +1,10 @@
-using Nato.Cms.App.Web.Models.Releasabilities;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -77,7 +74,7 @@ namespace Nato.Cms.App.Web.Models
         public SelectList AvailableHosts { get; set; }
 
         public string GroupName { get; set; }
-        
+
         /// <summary>
         /// Look here for the set meeting state.
         /// </summary>
@@ -120,7 +117,7 @@ namespace Nato.Cms.App.Web.Models
         /// Status of the Meeting, i.e. Open, Planned, Closed.
         /// </summary>
         public MeetingStatus MeetingStatus { get; set; }
-        
+
         /// <summary>
         /// True if the Meeting has a Record of Meeting.
         /// </summary>

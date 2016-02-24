@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Models

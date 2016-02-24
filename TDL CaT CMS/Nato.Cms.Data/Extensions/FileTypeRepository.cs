@@ -1,4 +1,4 @@
-using System.IO;
+﻿using System.IO;
 using System.Linq;
 using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         public static FileType GetFileTypeFromFileName(this GenericRepository<FileType> repository, string fileName)
         {
             var fileExtension = Path.GetExtension(fileName);
-            fileExtension = fileExtension.Replace(".", "");
+            fileExtension = fileExtension.Replace(".", string.Empty);
             return repository.Get(type => type.Extension == fileExtension).First();
         }
     }

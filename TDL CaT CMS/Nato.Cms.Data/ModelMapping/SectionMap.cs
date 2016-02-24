@@ -1,11 +1,11 @@
-using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Data.ModelMapping
 {
-    class SectionMap:EntityTypeConfiguration<Section>
+    internal class SectionMap : EntityTypeConfiguration<Section>
     {
         public SectionMap()
         {
@@ -13,12 +13,17 @@ namespace Nato.Cms.Data.ModelMapping
             HasKey(m => m.Id);
             Property(m => m.Name)
                 .IsRequired()
-                .HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_Name") {IsUnique = true}))
+                .HasColumnAnnotation(
+                    "Index",
+                    new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
                 .HasMaxLength(1);
             Property(m => m.Active).IsRequired();
             Property(m => m.AllowVote).IsRequired();
-            Property(m => m.MovementOrder).IsRequired().HasColumnAnnotation("Index", new IndexAnnotation(new IndexAttribute("unique_order") { IsUnique = true }));
-
+            Property(m => m.MovementOrder)
+                .IsRequired()
+                .HasColumnAnnotation(
+                    "Index",
+                    new IndexAnnotation(new IndexAttribute("unique_order") { IsUnique = true }));
         }
     }
 }

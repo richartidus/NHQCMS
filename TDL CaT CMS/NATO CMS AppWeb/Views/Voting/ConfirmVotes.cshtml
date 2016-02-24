@@ -1,5 +1,5 @@
-@using Nato.Cms.App.Web.Models
-@model ActiveVotingPeriodViewModel
+﻿@using Nato.Cms.App.Web.Models
+@model Nato.Cms.App.Web.Models.ActiveVotingPeriodViewModel
 
 @{
     ViewBag.Title = string.Format("Confirm votes from {0} in {1}", Model.NationName, Model.GroupName);
@@ -31,52 +31,52 @@
                     <th>Confirmed</th>
                 </tr>
                 @{
-        for (int i = 0; i < Model.VotedMovementIds.Count; i++)
-        {
-            <tr id="@Model.Documents.ElementAt(i).Key">
-                <td>
-                    @Model.Documents.ElementAt(i).Value.Name
-                    <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
-                </td>
-                <td>
-                    @Model.Documents.ElementAt(i).Value.DocumentTitle
-                    <input class="hidden" name="Documents[@i].Value.DocumentTitle" value="@Model.Documents.ElementAt(i).Value.DocumentTitle" />
-                    <input class="hidden" name="Documents[@i].Value.RevisionId" value="@Model.Documents.ElementAt(i).Value.RevisionId" />
-                </td>
-                <td class="middle">
-                    @Model.Documents.ElementAt(i).Value.Section
-                    <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
-                    <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId" />
-                </td>
-                @foreach (MovementData move in Model.Movements)
-                {
-                    <td class="middle move">
-                        @{
-                    if (move.AllowVote && Model.VotedMovementIds[Model.VotedMovementIds.ElementAt(i).Key] == move.Id)
+                    for (int i = 0; i < Model.VotedMovementIds.Count; i++)
                     {
-                        <div class="img-circle"></div>
+                        <tr id="@Model.Documents.ElementAt(i).Key">
+                            <td>
+                                @Model.Documents.ElementAt(i).Value.Name
+                                <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key"/>
+                            </td>
+                            <td>
+                                @Model.Documents.ElementAt(i).Value.DocumentTitle
+                                <input class="hidden" name="Documents[@i].Value.DocumentTitle" value="@Model.Documents.ElementAt(i).Value.DocumentTitle"/>
+                                <input class="hidden" name="Documents[@i].Value.RevisionId" value="@Model.Documents.ElementAt(i).Value.RevisionId"/>
+                            </td>
+                            <td class="middle">
+                                @Model.Documents.ElementAt(i).Value.Section
+                                <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section"/>
+                                <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId"/>
+                            </td>
+                            @foreach (MovementData move in Model.Movements)
+                            {
+                                <td class="middle move">
+                                    @{
+                                        if (move.AllowVote && Model.VotedMovementIds[Model.VotedMovementIds.ElementAt(i).Key] == move.Id)
+                                        {
+                                            <div class="img-circle"></div>
+                                        }
+                                        else
+                                        {
+                                            <span></span>
+                                        }
+                                    }
+                                </td>
+                            }
+                            <td class="middle form-group">
+                                <input class="hidden" name="ConfirmedVotes[@i].Key" value="@Model.Documents.ElementAt(i).Key"/>
+                                <input type="checkbox" name="ConfirmedVotes[@i].Value" value="true"/>
+                                <input type="hidden" name="ConfirmedVotes[@i].Value" value="false"/>
+                            </td>
+                        </tr>
                     }
-                    else
-                    {
-                        <span></span>
-                    }
-                        }
-                    </td>
-                }
-                <td class="middle form-group">
-                    <input class="hidden" name="ConfirmedVotes[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
-                    <input type="checkbox" name="ConfirmedVotes[@i].Value" value="true" />
-                    <input type="hidden" name="ConfirmedVotes[@i].Value" value="false" />
-                </td>
-            </tr>
-        }
                 }
             </table>
             <div class="form-group">
                 @for (int i = 0; i < Model.VotedMovementIds.Count; i++)
                 {
-                    <input class="hidden" name="VotedMovementIds[@i].Key" value="@Model.VotedMovementIds.ElementAt(i).Key" />
-                    <input id="@Model.VotedMovementIds.ElementAt(i).Key" class="hidden" name="VotedMovementIds[@i].Value" value="@Model.VotedMovementIds.ElementAt(i).Value" />
+                    <input class="hidden" name="VotedMovementIds[@i].Key" value="@Model.VotedMovementIds.ElementAt(i).Key"/>
+                    <input id="@Model.VotedMovementIds.ElementAt(i).Key" class="hidden" name="VotedMovementIds[@i].Value" value="@Model.VotedMovementIds.ElementAt(i).Value"/>
                 }
             </div>
         </div>
@@ -91,7 +91,8 @@
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">Confirm Vote</h4>
             </div>
             <div class="modal-body">
@@ -117,24 +118,23 @@
 </script>
 
 <script type="text/javascript">
-    $(document).ready(function () {
+    $(document).ready(function() {
         $('td span').parent().addClass('grey');
     });
 
-    $('#confirmVotes').on("click", function () {
+    $('#confirmVotes').on("click", function() {
         var votesWereConfirmed = $('input:checkbox:checked').length > 0;
         if (votesWereConfirmed) {
             GetModal();
-        }
-        else {
+        } else {
             $('#noConfirmedVotes').show();
-            $('input:checkbox').on("click", function () {
+            $('input:checkbox').on("click", function() {
                 $('#noConfirmedVotes').hide();
             })
         }
     });
 
-    $('#submitForm').on("click", function () {
+    $('#submitForm').on("click", function() {
         $('form').submit();
     });
 

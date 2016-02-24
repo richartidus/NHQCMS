@@ -1,4 +1,4 @@
-@using Nato.Cms.App.Web.Helpers
+﻿@using Nato.Cms.App.Web.Helpers
 @using Nato.Cms.Domain.Services.DocumentService.Enums
 @model Nato.Cms.App.Web.Models.NewDocument.NewAc322DocumentViewModel
 
@@ -63,38 +63,38 @@
         </div>
 
         <div class="form-group">
-        @Html.LabelFor(model => model.TemplateType, new { @class = "col-sm-5 control-label" })
-        <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.TemplateType, Model.TemplateTypes, string.Empty, new{ @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.TemplateType)
+            @Html.LabelFor(model => model.TemplateType, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                @Html.DropDownListFor(model => model.TemplateType, Model.TemplateTypes, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.TemplateType)
+            </div>
         </div>
-    </div>
-    
-    <div class="form-group hide">
-        @Html.LabelFor(model => model.ImsHeaderLogoId, new { @class = "col-sm-5 control-label" })
-        <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.ImsHeaderLogoId, Model.ImsHeaderLogos, string.Empty, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.ImsHeaderLogoId)
+
+        <div class="form-group hide">
+            @Html.LabelFor(model => model.ImsHeaderLogoId, new { @class = "col-sm-5 control-label" })
+            <div class="col-sm-7">
+                @Html.DropDownListFor(model => model.ImsHeaderLogoId, Model.ImsHeaderLogos, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.ImsHeaderLogoId)
+            </div>
         </div>
-    </div>
-    
-    <div class="form-group">
+
+        <div class="form-group">
             <div class="col-sm-offset-5 col-sm-7">
                 <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create AC/322 Document</button>
             </div>
         </div>
     }
 
-@(Html.GetEnums<TemplateType>())
+    @(Html.GetEnums<TemplateType>())
     <script type="text/javascript">
-    /// <field name="headerLogoInput" type="Object">jQuery object of the header logo input element.</field>
-    var headerLogoInput;
+        /// <field name="headerLogoInput" type="Object">jQuery object of the header logo input element.</field>
+        var headerLogoInput;
 
-    /// <field name="templateInput" type="Object">jQuery object of the Template input element.</field>
-    var templateInput;
+        /// <field name="templateInput" type="Object">jQuery object of the Template input element.</field>
+        var templateInput;
 
-    /// <field name="templateTypeInput" type="Object">jQuery object of the Template Type input element.</field>
-    var templateTypeInput;
+        /// <field name="templateTypeInput" type="Object">jQuery object of the Template Type input element.</field>
+        var templateTypeInput;
 
         function onDocumentDetailsChange() {
             ///<summary>Sets the document number displayed if the populated fields allow it</summary>
@@ -112,13 +112,13 @@
 
 
             $.ajax("@Url.Action("GetNewAc322Number", "DocumentGeneration")",
-                {
-                    data: JSON.stringify(jsonData),
-                    contentType: "application/json",
-                    method: "POST"
-                }
+                    {
+                        data: JSON.stringify(jsonData),
+                        contentType: "application/json",
+                        method: "POST"
+                    }
                 )
-                .done(function (response) {
+                .done(function(response) {
                     if (response.Success === true) {
                         $("#DocumentNumber").text(response.Values);
                     } else {
@@ -129,44 +129,44 @@
 
         }
 
-    function onTemplateChange() {
-        /// <summary>Shows/hides Template Type selection depending on selected Template option.</summary>
+        function onTemplateChange() {
+            /// <summary>Shows/hides Template Type selection depending on selected Template option.</summary>
 
-        if ($(this).val() === "True") {
-            inputHelpers.showAndRequireInput(templateTypeInput);
-        } else {
-            inputHelpers.hideInput(templateTypeInput);
-            inputHelpers.hideInput(headerLogoInput);
+            if ($(this).val() === "True") {
+                inputHelpers.showAndRequireInput(templateTypeInput);
+            } else {
+                inputHelpers.hideInput(templateTypeInput);
+                inputHelpers.hideInput(headerLogoInput);
+            }
         }
-    }
 
-    function onTemplateTypeChange() {
-        /// <summary>Shows/hides Header Logo selection depending on selected Template Type option.</summary>
+        function onTemplateTypeChange() {
+            /// <summary>Shows/hides Header Logo selection depending on selected Template Type option.</summary>
 
-        var selectedType = inputHelpers.getValueAsInt($(this));
+            var selectedType = inputHelpers.getValueAsInt($(this));
 
-        if (selectedType === Enum.TemplateType.Document) {
-            inputHelpers.showAndRequireInput(headerLogoInput);
-        } else {
-            inputHelpers.hideInput(headerLogoInput);
+            if (selectedType === Enum.TemplateType.Document) {
+                inputHelpers.showAndRequireInput(headerLogoInput);
+            } else {
+                inputHelpers.hideInput(headerLogoInput);
+            }
         }
-    }
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             /// <summary>Initialise the page once the DOM is ready.</summary>
 
-        headerLogoInput = $("#@Html.IdFor(model => model.ImsHeaderLogoId)");
-        templateInput = $("input[name='@Html.IdFor(model => model.CreateTemplate)']");
-        templateTypeInput = $("#@Html.IdFor(model => model.TemplateType)");
+            headerLogoInput = $("#@Html.IdFor(model => model.ImsHeaderLogoId)");
+            templateInput = $("input[name='@Html.IdFor(model => model.CreateTemplate)']");
+            templateTypeInput = $("#@Html.IdFor(model => model.TemplateType)");
 
             $("#@Html.IdFor(model => model.Year)").change(onDocumentDetailsChange);
             $("#@Html.IdFor(model => model.SubType)").change(onDocumentDetailsChange);
             $("#@Html.IdFor(model => model.CommunityId)").change(onDocumentDetailsChange);
             $("#@Html.IdFor(model => model.TargetSubstructureId)").change(onDocumentDetailsChange);
-        templateInput.change(onTemplateChange);
-        templateTypeInput.change(onTemplateTypeChange);
+            templateInput.change(onTemplateChange);
+            templateTypeInput.change(onTemplateTypeChange);
 
-        onDocumentDetailsChange();
+            onDocumentDetailsChange();
         });
 
         function disableButton() {

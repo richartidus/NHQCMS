@@ -1,16 +1,13 @@
-using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
-
     /// <summary>
     /// Tests for the NATO agency class
     /// </summary>
     [TestClass]
     public class NatoAgency_Tests : NatoWorkingStructureEntity_TestsBase<NatoAgency>
     {
-    
         /// <summary>
         /// Constructor
         /// </summary>
@@ -19,10 +16,11 @@ namespace Nato.Cms.Models.Domain.Tests
                 (
                 new NatoWorkingStructureSpecification<NatoAgency>()
                 {
-                    NatoWorkingStructureExampleFactoryMethod = () => new NatoAgency("NATO HQ",null),
-                    ValidNameExamples = new[]{
+                    NatoWorkingStructureExampleFactoryMethod = () => new NatoAgency("NATO HQ", null),
+                    ValidNameExamples = new[]
+                    {
                         "NATO HQ",
-                        "International Staff", 
+                        "International Staff",
                         "International Military Staff",
                         "NHQC3 Staff",
                         "HQ JFC Brunssum",
@@ -55,18 +53,13 @@ namespace Nato.Cms.Models.Domain.Tests
                         "NATO Standardisation Office",
                         "NATO Communications and Information Agency",
                     },
-                    InvalidNameExamples = new[]{
+                    InvalidNameExamples = new[]
+                    {
                         "NATO %HQ",
-                        "Intern!ation Military Staff",                    
-                    },
-                   
-                }
-            )
+                        "Intern!ation Military Staff",
+                    }
+                })
         {
         }
-
-
-
-
     }
 }
