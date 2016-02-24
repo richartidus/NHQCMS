@@ -109,7 +109,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 FirstName = request.FirstName,
                 Nationality = nationality,
                 AssociatedBody = GetAssociatedBodyFromRequest(request),
-                NatoAgency = GetNatoAgency(request.NatoAgencyId),
+                NatoAgency = GetNatoAgency(request.OrganisationId),
                 Organisation = GetOrganisation(request),
                 Position = request.Position,
                 Email = request.Email,
