@@ -55,9 +55,9 @@ namespace Nato.Cms.Domain.Services.UserService
         private readonly IProfileService _profileService;
 
         /// <summary>
-        /// Email body.
+        /// A builder for the body of the email to be sent.
         /// </summary>
-        private readonly StringBuilder _body = new StringBuilder();
+        private readonly StringBuilder _emailBodyBuilder = new StringBuilder();
 
         /// <summary>
         /// The key that identifies the password reset request.
@@ -245,11 +245,11 @@ namespace Nato.Cms.Domain.Services.UserService
         private void PopulateResetPasswordLinkEmailBody()
         {
             _mailMessage.Subject = "Password Reset";
-            _body.AppendLine(
+            _emailBodyBuilder.AppendLine(
                 $"{_user.FirstName}, please click the link below to reset your NATO CMS password.");
-            _body.AppendLine(
+            _emailBodyBuilder.AppendLine(
                 _urlService.GetAbsoluteUrl("ResetPassword", "Reset", new { key = _key }));
-            _mailMessage.Body = _body.ToString();
+            _mailMessage.Body = _emailBodyBuilder.ToString();
         }
 
         /// <summary>
@@ -258,9 +258,9 @@ namespace Nato.Cms.Domain.Services.UserService
         private void PopulateYourPasswordHasBeenChangedEmailBody()
         {
             _mailMessage.Subject = "Your Password Has Been Reset";
-            _body.AppendLine(
+            _emailBodyBuilder.AppendLine(
                 $"{_user.FirstName}, you have successfully changed your NATO CMS password.");
-            _mailMessage.Body = _body.ToString();
+            _mailMessage.Body = _emailBodyBuilder.ToString();
         }
     }
 }
