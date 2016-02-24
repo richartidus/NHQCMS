@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Helpers
         {
             var items = new Dictionary<int, string>();
             items.Add((int)role, EnumHelper.GetValueDisplayName<Role>(role));
-             return new SelectList(items, "key", "value");
+            return new SelectList(items, "key", "value");
         }
     }
 }
