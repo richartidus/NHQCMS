@@ -257,11 +257,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public SelectList SupportStaffs { get; set; }
 
-        /// <summary>
-        /// List of NATO agencies for the NATO agency drop-down.
-        /// </summary>
-        public SelectList NatoAgencies { get; set; }
-
         #endregion
     }
 }

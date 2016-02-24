@@ -233,17 +233,6 @@ namespace Nato.Cms.App.Web.Controllers
                 "Id",
                 "Name");
 
-            model.NatoAgencies = new SelectList(new List<SelectListItem>());
-            if (model.OrganisationId != null)
-            {
-                model.NatoAgencies = new SelectList(
-                    GetRepository<NatoAgency>()
-                        .Get(agency => agency.SeniorNatoBody.Id == model.OrganisationId)
-                        .OrderBy(natoAgency => natoAgency.Name),
-                    "Id",
-                    "Name");
-            }
-
             model.NatoNations = GetRepository<Community>().GetNatoCommunity().Nations;
 
             return model;

@@ -72,12 +72,6 @@
             </div>
 
             <div class="form-group hide">
-                @Html.LabelFor(model => model.NatoAgencyId, "NATO Agency") <small class="optional-tag">Optional</small>
-                @Html.DropDownListFor(model => model.NatoAgencyId, Model.NatoAgencies, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.NatoAgencyId)
-            </div>
-
-            <div class="form-group hide">
                 @Html.LabelFor(model => model.Organisation)
                 @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Organisation)
@@ -235,9 +229,6 @@
         /// <field name="associatedBodyInput" type="Object">jQuery object of the Associated Body input element.</field>
         var associatedBodyInput;
 
-        /// <field name="natoAgencyInput" type="Object">jQuery object of the NATO Agency input element.</field>
-        var natoAgencyInput;
-
         /// <field name="organisationInput" type="Object">jQuery object of the Organisation / Company input element.</field>
         var organisationInput;
 
@@ -279,7 +270,6 @@
             nationalityInput = $("#@Html.IdFor(model => model.NationId)");
             natoOrganisationInput = $("#@Html.IdFor(model => model.OrganisationId)");
             associatedBodyInput = $("#@Html.IdFor(model => model.AssociatedBodyId)");
-            natoAgencyInput = $("#@Html.IdFor(model => model.NatoAgencyId)");
             organisationInput = $("#@Html.IdFor(model => model.Organisation)");
             positionInput = $("#@Html.IdFor(model => model.Position)");
             groupInput = $("#@Html.IdFor(model => model.GroupId)");
@@ -295,7 +285,6 @@
                 titleInput,
                 natoOrganisationInput,
                 associatedBodyInput,
-                natoAgencyInput,
                 organisationInput,
                 positionInput,
                 groupInput,
@@ -307,11 +296,6 @@
                     inputHelpers.showInput(input);
                 }
             });
-
-            //Extra check to make sure NATO Agency is restored since it is optional but depends on NATO Organisation.
-            if (natoOrganisationInput.val() !== "" || natoOrganisationInput.hasClass("input-validation-error")) {
-                inputHelpers.showInput(natoAgencyInput);
-            }
         }
 
         function bindEventHandlers() {
@@ -329,7 +313,7 @@
 
             var selectedStatus = inputHelpers.getValueAsInt(statusInput);
 
-            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, natoAgencyInput, groupInput, userTypeInput];
+            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, groupInput, userTypeInput];
             if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
                 inputsToHide.push(organisationInput, positionInput);
             }
@@ -384,9 +368,7 @@
                 inputHelpers.showAndRequireInput(associatedBodyInput);
                 inputHelpers.showAndRequireInput(positionInput);
             } else if (!isNaN(selectedOrganisation)) {
-                loadNatoAgenciesForBody(selectedOrganisation);
                 inputsToHide = [associatedBodyInput];
-                inputHelpers.showInput(natoAgencyInput);
                 inputHelpers.showAndRequireInput(groupInput);
                 inputHelpers.showAndRequireInput(userTypeInput);
             } else {
@@ -417,38 +399,6 @@
                     }
                 });
             }
-        }
-
-        function loadNatoAgenciesForBody(natoBodyId) {
-            /// <summary>Loads NATO agencies from the server for the selected NATO body.</summary>
-
-            inputHelpers.disableForm(requestAccessForm);
-            $("#organisation-spinner").removeClass("hide");
-
-            $.ajax({
-                method: "POST",
-                url: "@Url.Action("GetAssociatedAgencies")",
-                data: { id: natoBodyId }
-            }).done(function (response) {
-                populateNatoAgencyDropdown(response.Values);
-
-                inputHelpers.enableForm(requestAccessForm);
-                $("#organisation-spinner").addClass("hide");
-            });
-        }
-
-        function populateNatoAgencyDropdown(newAgencies) {
-            /// <summary>Updates the NATO agency drop-down with the passed agencies.</summary>
-
-            natoAgencyInput.empty();
-
-            natoAgencyInput.append("<option/>");
-
-            jQuery.each(newAgencies, function (index, agency) {
-                natoAgencyInput.append(
-                    $("<option/>").val(agency.Id).text(agency.Name)
-                );
-            });
         }
 
         function updateNationalityDropdown(selectedStatus) {
