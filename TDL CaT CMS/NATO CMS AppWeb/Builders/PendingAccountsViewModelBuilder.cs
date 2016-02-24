@@ -1,10 +1,14 @@
 ﻿using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.RequestAccessService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Web;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Builders
@@ -50,18 +54,9 @@ namespace Nato.Cms.App.Web.Builders
         }
 
         /// <summary>
-        /// Create a new <see cref="PendingAccountActionViewModel"/>, associating the default values for the class.
-        /// </summary>
-        /// <returns>Builder with the view model default values set.</returns>
-        public PendingAccountsViewModelBuilder CreateViewModel()
-        {
-            return this;
-        }
-
-        /// <summary>
         /// Define the HoD accounts to use in the process of building the view model.
         /// </summary>
-        /// <param name="accounts">Accounts to compose HoD approval requests from.</param>
+        /// <param name="accounts">Accounts to compose Hod approval requests from.</param>
         /// <returns>Builder with the HoD accounts set.</returns>
         public PendingAccountsViewModelBuilder WithHodAccounts(IEnumerable<Account> accounts)
         {

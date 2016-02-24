@@ -187,7 +187,7 @@ namespace Nato.Cms.App.Web.Controllers
             var pendingSupportStaffApprovals = GetPendingSupportStaff(currentUser);
 
             var viewModelBuilder = new PendingAccountsViewModelBuilder(UnitOfWork);
-            var model = viewModelBuilder.CreateViewModel()
+            var model = viewModelBuilder
                 .WithHodAccounts(pendingHoDAccounts)
                 .WithManagerAccounts(pendingManagerAccounts)
                 .WithSupportStaffAccounts(pendingSupportStaffApprovals)

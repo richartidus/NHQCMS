@@ -38,7 +38,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
 
             var viewModel = builder
-                .CreateViewModel()
                 .WithHodAccounts(hodAccounts)
                 .Build();
 
@@ -58,7 +57,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
 
             var viewModel = builder
-                .CreateViewModel()
                 .WithHodAccounts(new List<Account>())
                 .Build();
 
@@ -76,7 +74,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
 
             var viewModel = builder
-                .CreateViewModel()
                 .Build();
 
             CollectionAssert.AreEqual(viewModel.PendingHoDApprovals, new List<Account>());
@@ -104,7 +101,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
 
             var viewModel = builder
-                .CreateViewModel()
                 .WithManagerAccounts(managerAccounts)
                 .Build();
 
@@ -124,7 +120,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
 
             var viewModel = builder
-                .CreateViewModel()
                 .WithManagerAccounts(new List<Account>())
                 .Build();
 
@@ -142,7 +137,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
 
             var viewModel = builder
-                .CreateViewModel()
                 .Build();
 
             CollectionAssert.AreEqual(viewModel.PendingManagerApprovals, new List<Account>());
@@ -170,7 +164,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
 
             var viewModel = builder
-                .CreateViewModel()
                 .WithSupportStaffAccounts(supportStaffAccounts)
                 .Build();
 
@@ -190,7 +183,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
 
             var viewModel = builder
-                .CreateViewModel()
                 .WithSupportStaffAccounts(new List<Account>())
                 .Build();
 
@@ -208,7 +200,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
 
             var viewModel = builder
-                .CreateViewModel()
                 .Build();
 
             CollectionAssert.AreEqual(viewModel.PendingSupportStaffApprovals, new List<Account>());
