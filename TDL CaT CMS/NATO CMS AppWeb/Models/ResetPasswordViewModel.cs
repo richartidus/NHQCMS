@@ -8,8 +8,14 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class ResetPasswordViewModel
     {
+        /// <summary>
+        /// The minimum length of the password.
+        /// </summary>
         private const int MinLength = 6;
 
+        /// <summary>
+        /// The message to be displayed upon length validation not being met.
+        /// </summary>
         private const string MinLengthMessage = "Password must be greater than 6 characters.";
 
         /// <summary>
