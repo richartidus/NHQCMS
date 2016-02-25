@@ -225,6 +225,7 @@
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
+    <Content Include="Scripts\Helpers\modalHelpers.js" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\LogoController.cs" />
