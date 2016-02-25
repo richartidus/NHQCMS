@@ -178,6 +178,7 @@
     <Compile Include="Controllers\ActionItemStatusController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\AgreeAgendaController.cs" />
+    <Compile Include="Controllers\ChangeProposalConverterController.cs" />
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
@@ -1034,6 +1035,7 @@
     <Content Include="Views\ResetPassword\Index.cshtml" />
     <Content Include="Views\ResetPassword\Success.cshtml" />
     <Content Include="Views\ResetPassword\Reset.cshtml" />
+    <None Include="Views\ChangeProposalConverter\_ChangeProposalConverterPartialView.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
