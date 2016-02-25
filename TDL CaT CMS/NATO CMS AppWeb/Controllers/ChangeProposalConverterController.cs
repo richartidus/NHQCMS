@@ -38,9 +38,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Return the view for converting a single link document to a multi link.
         /// </summary>
-        /// <param name="id">Id of the change proposal to convert to a muli link.</param>
-        /// <returns>Partial view for converting a single link document to a muli link.</returns>
-        [RequireGroupPermission(Permission.GroupsManage, "id", GroupIdSource.ChangeProposalGroupId)]
+        /// <param name="id">Id of the change proposal to convert to a multi link.</param>
+        /// <returns>Partial view for converting a single link document to a multi link.</returns>
+        [RequireGroupPermission(Permission.GroupsManage, "id", GroupIdSource.ChangeProposalId)]
         [HttpGet]
         public PartialViewResult GetConverterPartialView(int id)
         {

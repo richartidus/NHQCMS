@@ -43,6 +43,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
                     return new AgendaReferenceResolver(m_unitOfWork);
                 case GroupIdSource.ChangeProposalGroupId:
                     return new ChangeProposalGroupResolver(m_unitOfWork);
+                case GroupIdSource.ChangeProposalId:
+                    return new ChangeProposalResolver(m_unitOfWork);
                 case GroupIdSource.ConfigurationItemId:
                     return new ConfigurationItemResolver(m_unitOfWork);
                 case GroupIdSource.ConfigurationItemEditionId:
