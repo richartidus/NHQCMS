@@ -6,7 +6,7 @@
 #############
 function EnsureSnapinLoaded($SnapinName)
 {
-    if ((Get-PSSnapin -Name:$SnapinName -ErrorAction:SilentlyContinue) -eq $null) 
+    if ((Get-PSSnapin -Name:$SnapinName -ErrorAction:SilentlyContinue) -eq $null)
     {
         Add-PSSnapin -Name:$SnapinName
     }
