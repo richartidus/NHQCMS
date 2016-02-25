@@ -10,42 +10,42 @@
         {
             <table class="table table-condensed">
                 <thead>
-                    <tr>
-                        <th>Revision Number</th>
-                        <th>Meeting</th>
-                        <th>Date</th>
-                        <th>Electronic Copy</th>
-                    </tr>
+                <tr>
+                    <th>Revision Number</th>
+                    <th>Meeting</th>
+                    <th>Date</th>
+                    <th>Electronic Copy</th>
+                </tr>
                 </thead>
                 <tbody>
-                    @foreach (var revision in Model.Revisions)
+                @foreach (var revision in Model.Revisions)
                 {
-                        <tr>
-                            <td>@Html.DisplayFor(m => revision.RevisionNumber)</td>
-                            <td>@Html.DisplayFor(m => revision.MeetingNumber)</td>
-                            <td>@Html.DisplayFor(m => revision.Date)</td>
-                            <td>
-                                @if (revision.FileName != null)
-                                {
-                                    @Html.ActionLink(revision.FileName, "ViewRevision", new { id = revision.Id })
-                                }
-                            </td>
-                        </tr>
-                    }
-                </tbody>
-                <tfoot>
                     <tr>
-                        <td colspan="4">
-                            @if (Model.IsFromOriginator)
+                        <td>@Html.DisplayFor(m => revision.RevisionNumber)</td>
+                        <td>@Html.DisplayFor(m => revision.MeetingNumber)</td>
+                        <td>@Html.DisplayFor(m => revision.Date)</td>
+                        <td>
+                            @if (revision.FileName != null)
                             {
-                                @Html.ActionLink("New Revision", "NewRevision", new { id = Model.Id }, new { @class = "btn btn-success" })
-                            }
-                            @if (Model.IsGroupManager)
-                            {
-                                <button class="btn btn-success" id="convertToML">Convert To Multilink</button>
+                                @Html.ActionLink(revision.FileName, "ViewRevision", new {id = revision.Id})
                             }
                         </td>
                     </tr>
+                }
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td colspan="4">
+                        @if (Model.IsFromOriginator)
+                        {
+                            @Html.ActionLink("New Revision", "NewRevision", new {id = Model.Id}, new {@class = "btn btn-success"})
+                        }
+                        @if (Model.IsGroupManager)
+                        {
+                            <button class="btn btn-success" data-toggle="modal" data-target="#convertToMultuLinkModal">Convert To Multi Document</button>
+                        }
+                    </td>
+                </tr>
                 </tfoot>
             </table>
         }
@@ -57,3 +57,21 @@
         }
     </div>
 </div>
+
+<div class="modal fade" tabindex="-1" role="dialog" id="convertToMultuLinkModal">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                <h4 class="modal-title">Convert To Multi Document</h4>
+            </div>
+            <div class="modal-body">
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Convert To Multi Document</button>
+            </div>
+        </div><!-- /.modal-content -->
+    </div><!-- /.modal-dialog -->
+</div><!-- /.modal -->
