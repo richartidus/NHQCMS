@@ -1,11 +1,14 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -32,6 +35,12 @@ namespace Nato.Cms.App.Web.Controllers
             _profileService = profileService;
         }
 
+        /// <summary>
+        /// Return the view for converting a single link document to a multi link.
+        /// </summary>
+        /// <param name="id">Id of the change proposal to convert to a muli link.</param>
+        /// <returns>Partial view for converting a single link document to a muli link.</returns>
+        [RequireGroupPermission(Permission.GroupsManage, "id", GroupIdSource.ChangeProposalGroupId)]
         [HttpGet]
         public PartialViewResult GetConverterPartialView(int id)
         {
@@ -47,12 +56,14 @@ namespace Nato.Cms.App.Web.Controllers
         private SingleDocumentConverterViewModel GetSingleDocumentConverterViewModel(int id)
         {
             var changeProposal = GetRepository<ChangeProposal>().Get(id);
+            var group = changeProposal.GetLatestRevision().Meeting.Group;
             var viewModel = new SingleDocumentConverterViewModel()
             {
                 SingleLinkChangeProposalId = id,
                 ExistingMultiLinkNumbers = new SelectList(
                     GetRepository<MultiDocumentGroup>().Get()
-                        .OrderByDescending(multiDocumentGroup => multiDocumentGroup.Number),
+                        .OrderByDescending(multiDocumentGroup => multiDocumentGroup.Number)
+                        .Where(multiDocumentGroup => multiDocumentGroup.Group.Id == group.Id),
                     "Id",
                     "Number")
             };
