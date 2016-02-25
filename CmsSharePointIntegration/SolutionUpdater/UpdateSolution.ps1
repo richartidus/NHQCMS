@@ -167,23 +167,6 @@ function InstallSolution($PackagePath)
     #>
 }
 
-function WaitForUserInput()
-{
-    Write-Host "Press any key to continue..."
-
-    # Assign ReadKey result to a variable to prevent extra information appear in the console.
-    # See https://technet.microsoft.com/en-us/library/ff730938.aspx for more.
-    $x = $host.UI.RawUI.ReadKey("NoEcho,IncludeKeyDown")
-
-    <#
-    .SYNOPSIS
-    Waits for a user to press any key.
-
-    .DESCRIPTION
-    Displays a "Press any key to continue" prompt.
-    #>
-}
-
 function DownloadFile($PackageUri, $OutputFilename)
 {
 	Write-Host "Downloading file from: $PackageUri"
@@ -232,5 +215,3 @@ if($installedSolution -ne $null)
 
 $currentFolder = Get-Location
 InstallSolution "$currentFolder\$solutionName"
-
-WaitForUserInput
