@@ -1,7 +1,7 @@
 # Script updates the NATO CMS SharePoint solution to the latest version.
 # The script will attempt to install the 'NATO CMS SharePoint Integration.wsp' located in the same folder as this script.
 
-param([string]$packageUri)
+param([string]$packageUri, [bool]$Confirm = $true)
 
 #############
 # FUNCTIONS #
@@ -186,7 +186,9 @@ function WaitForUserInput()
 
 function DownloadFile($PackageUri, $OutputFilename)
 {
+	Write-Host "Downloading file from: $PackageUri"
 	Invoke-WebRequest -Uri $PackageUri -OutFile $OutputFilename
+	Write-Host "File saved as $OutputFilename"
 
 	<#
     .SYNOPSIS
@@ -210,11 +212,14 @@ EnsureSnapinLoaded "Microsoft.SharePoint.PowerShell"
 
 $solutionName = 'NATO CMS SharePoint Integration.wsp'
 
-$approvalPrompt = "Continuing will retract and remove any installed NATO CMS SharePoint solutions. The latest version will then be installed."
-$approvalResult = GetApproval $approvalPrompt
-if($approvalResult -ne $true)
+if($Confirm -eq $true)
 {
-    Exit
+	$approvalPrompt = "Continuing will retract and remove any installed NATO CMS SharePoint solutions. The latest version will then be installed."
+	$approvalResult = GetApproval $approvalPrompt
+	if($approvalResult -ne $true)
+	{
+		Exit
+	}
 }
 
 DownloadFile $packageUri $solutionName
