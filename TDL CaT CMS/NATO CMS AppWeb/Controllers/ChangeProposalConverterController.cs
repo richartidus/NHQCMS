@@ -17,11 +17,13 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class ChangeProposalConverterController : CmsController
     {
-        private readonly ILogger _logger;
-        private readonly UnitOfWork _unitOfWork;
-        private readonly IMembershipService _membershipService;
-        private readonly IProfileService _profileService;
-
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ChangeProposalConverterController"/> class.
+        /// </summary>
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Primary controller repository</param>
+        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
+        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
         public ChangeProposalConverterController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -29,10 +31,6 @@ namespace Nato.Cms.App.Web.Controllers
             IProfileService profileService)
                 : base(logger, unitOfWork, membershipService, profileService)
         {
-            _logger = logger;
-            _unitOfWork = unitOfWork;
-            _membershipService = membershipService;
-            _profileService = profileService;
         }
 
         /// <summary>
