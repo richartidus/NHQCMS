@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.DocumentViewModel
+﻿@using dotless.Core.Parser.Functions
+@model Nato.Cms.App.Web.Models.DocumentViewModel
 
 
 <div class="panel panel-primary">
@@ -42,7 +43,7 @@
                         }
                         @if (Model.IsGroupManager)
                         {
-                            <button class="btn btn-success" data-toggle="modal" data-target="#convertToMultuLinkModal">Convert To Multi Document</button>
+                            <button id="convertToMultiLink" class="btn btn-success" data-toggle="modal" data-target="#convertToMultuLinkModal">Convert To Multi Document</button>
                         }
                     </td>
                 </tr>
@@ -65,7 +66,7 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
                 <h4 class="modal-title">Convert To Multi Document</h4>
             </div>
-            <div class="modal-body">
+            <div class="modal-body" id="converterBody">
                 
             </div>
             <div class="modal-footer">
@@ -75,3 +76,13 @@
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
+
+<script>
+    $(document).ready(function () {
+        $('#convertToMultiLink').click(function () {
+            $.get('@Url.Action("GetConverterPartialView", "ChangeProposalConverter", new {id = Model.Id})', function(data) {
+                $('#converterBody').html(data);
+            });
+        });
+    });
+</script>
