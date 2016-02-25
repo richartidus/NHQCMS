@@ -10,39 +10,43 @@
         {
             <table class="table table-condensed">
                 <thead>
-                <tr>
-                    <th>Revision Number</th>
-                    <th>Meeting</th>
-                    <th>Date</th>
-                    <th>Electronic Copy</th>
-                </tr>
+                    <tr>
+                        <th>Revision Number</th>
+                        <th>Meeting</th>
+                        <th>Date</th>
+                        <th>Electronic Copy</th>
+                    </tr>
                 </thead>
                 <tbody>
-                @foreach (var revision in Model.Revisions)
+                    @foreach (var revision in Model.Revisions)
                 {
+                        <tr>
+                            <td>@Html.DisplayFor(m => revision.RevisionNumber)</td>
+                            <td>@Html.DisplayFor(m => revision.MeetingNumber)</td>
+                            <td>@Html.DisplayFor(m => revision.Date)</td>
+                            <td>
+                                @if (revision.FileName != null)
+                                {
+                                    @Html.ActionLink(revision.FileName, "ViewRevision", new { id = revision.Id })
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
                     <tr>
-                        <td>@Html.DisplayFor(m => revision.RevisionNumber)</td>
-                        <td>@Html.DisplayFor(m => revision.MeetingNumber)</td>
-                        <td>@Html.DisplayFor(m => revision.Date)</td>
-                        <td>
-                            @if (revision.FileName != null)
+                        <td colspan="4">
+                            @if (Model.IsFromOriginator)
                             {
-                                @Html.ActionLink(revision.FileName, "ViewRevision", new { id = revision.Id })
+                                @Html.ActionLink("New Revision", "NewRevision", new { id = Model.Id }, new { @class = "btn btn-success" })
+                            }
+                            @if (Model.IsGroupManager)
+                            {
+                                <button class="btn btn-success" id="convertToML">Convert To Multilink</button>
                             }
                         </td>
                     </tr>
-                }
-                </tbody>
-                @if (Model.IsFromOriginator)
-                {
-                    <tfoot>
-                    <tr>
-                        <td colspan="4">
-                            @Html.ActionLink("New Revision", "NewRevision", new { id = Model.Id }, new { @class = "btn btn-success" })
-                        </td>
-                    </tr>
-                    </tfoot>
-                }
+                </tfoot>
             </table>
         }
         else
