@@ -194,6 +194,16 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Gets a valid test NATO agency.
+        /// </summary>
+        /// <returns>Valid NATO agency.</returns>
+        public static NatoAgency GetSampleNatoAgency()
+        {
+            var natoAgency = new NatoAgency("Test Agency", GetSampleNatoOrganisation(), 4);
+            return natoAgency;
+        }
+
+        /// <summary>
         /// Gets a mocked rank/title repository which contains test objects for certain IDs.
         /// </summary>
         /// <returns>Mocked NatoRankTitle repository with test data.</returns>
@@ -258,6 +268,20 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var testNatoOrganisation = GetSampleNatoOrganisation();
             mockRepo.Setup(repo => repo.Get(testNatoOrganisation.Id)).Returns(testNatoOrganisation);
+
+            return mockRepo;
+        }
+
+        /// <summary>
+        /// Gets a mocked repository which contains test objects for certain IDs.
+        /// Doesn't use GetMockedRepositoryWithSamples because it contains multiple data types.
+        /// </summary>
+        /// <returns>Mocked repository with test data.</returns>
+        public static Mock<GenericRepository<NatoAgency>> GetPreparedMockNatoAgencyRepo()
+        {
+            var mockRepo = new Mock<GenericRepository<NatoAgency>>();
+            var agency = GetSampleNatoAgency();
+            mockRepo.Setup(repo => repo.Get(It.IsAny<int>())).Returns(agency);
 
             return mockRepo;
         }

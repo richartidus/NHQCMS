@@ -233,30 +233,20 @@ namespace Nato.Cms.App.Web.Controllers
                 "Id",
                 "Name");
 
-            model.NatoAgencies = new SelectList(new List<SelectListItem>());
-            if (model.OrganisationId != null)
-            {
-                model.NatoAgencies = new SelectList(
-                    GetRepository<NatoAgency>()
-                        .Get(agency => agency.SeniorNatoBody.Id == model.OrganisationId)
-                        .OrderBy(natoAgency => natoAgency.Name),
-                    "Id",
-                    "Name");
-            }
-
             model.NatoNations = GetRepository<Community>().GetNatoCommunity().Nations;
 
             return model;
         }
 
         /// <summary>
-        /// Gets a list of NATO organisations from the DB with the NHQC3S organisation added to it.
+        /// Gets a list of NATO agencies from the DB with the NHQC3S organisation added to it.
         /// </summary>
-        /// <returns>List of NATO organisations.</returns>
-        private List<NatoBody> GetOrganisations()
+        /// <returns>List of NATO agencies.</returns>
+        private List<NatoAgency> GetOrganisations()
         {
-            var organisations = GetRepository<NatoBody>().Get().ToList();
-            organisations.Add(new NatoBody("NHQC3S", (int)CmsUser.NatoOrganisations.NHQC3S));
+            var organisations = GetRepository<NatoAgency>().Get().ToList();
+            var nhqc3sBody = new NatoBody("NHQC3S", (int)CmsUser.NatoOrganisations.NHQC3S);
+            organisations.Add(new NatoAgency("NHQC3S", nhqc3sBody, (int)CmsUser.NatoOrganisations.NHQC3S));
             organisations = organisations.OrderBy(natoBody => natoBody.Name).ToList();
 
             return organisations;

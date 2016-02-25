@@ -29,11 +29,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         int? AssociatedBodyId { get; set; }
 
         /// <summary>
-        /// Database ID of the NATO Agency the request is for.
-        /// </summary>
-        int? NatoAgencyId { get; set; }
-
-        /// <summary>
         /// Database ID of the group the request to join is for.
         /// </summary>
         int? GroupId { get; set; }
