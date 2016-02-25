@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Models
         /// Whether the change proposal is creating a new multi link or using an existing one.
         /// </summary>
         [DisplayName("New / Existing Multi Document")]
-        public ChangeProposalExistingMultiLink? ExistingMultiLink { get; set; }
+        public ChangeProposalExistingMultiLink? ExistingMultiLinks { get; set; }
 
         /// <summary>
         /// Gets or sets the database ID of the existing multi link (not the ML number).
