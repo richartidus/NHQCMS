@@ -1,2 +1,24 @@
 ﻿@model Nato.Cms.App.Web.Models.SingleDocumentConverterViewModel
 
+@using (Ajax.BeginForm("NewChangeProposal", "DocumentGeneration", new AjaxOptions() {OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith}, new {@class = "form-horizontal"}))
+{
+    @Html.ValidationSummary(true, "Unable to create new change proposal.", new {@class = "alert alert-danger"}, "strong")
+
+    @Html.AntiForgeryToken()
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ExistingMultiLinks, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.EnumDropDownListFor(model => model.ExistingMultiLinks, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ExistingMultiLinks)
+        </div>
+    </div>
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.ExistingMultilinkId, new { @class = "col-sm-5 control-label" })
+        <div class="col-sm-7">
+            @Html.DropDownListFor(model => model.ExistingMultilinkId, Model.ExistingMultiLinkNumbers, string.Empty, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.ExistingMultilinkId)
+        </div>
+    </div>
+}
