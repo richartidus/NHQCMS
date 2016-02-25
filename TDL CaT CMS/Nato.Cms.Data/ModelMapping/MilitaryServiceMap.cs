@@ -13,14 +13,10 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             HasKey(service => service.Id);
 
             Property(service => service.Name)
-                .IsRequired()
-                .HasColumnAnnotation("Index",
-                new IndexAnnotation(new IndexAttribute("ix_militaryService_name_unique", 1) { IsUnique = true }));
+                .IsRequired();
 
             Property(service => service.Abbreviation)
-                .IsRequired()
-                .HasColumnAnnotation("Index",
-                new IndexAnnotation(new IndexAttribute("ix_militaryService_abbreviation_unique", 2) { IsUnique = true }));
+                .IsRequired();
         }
     }
 }
