@@ -1,0 +1,32 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Nato.Cms.Models.Domain
+{
+    /// <summary>
+    /// Represents a service for a military entity.
+    /// </summary>
+    public class MilitaryService : DataStoreEntityBase
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MilitaryService"/> class.
+        /// </summary>
+        /// <param name="id">Id of the military service.</param>
+        protected MilitaryService(int id = 0) : base(id)
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the name of the service.
+        /// </summary>
+        public string Name { get; set; }
+
+        /// <summary>
+        /// Gets or sets the abbreviation of the service.
+        /// </summary>
+        public string Abbreviation { get; set; }
+    }
+}
