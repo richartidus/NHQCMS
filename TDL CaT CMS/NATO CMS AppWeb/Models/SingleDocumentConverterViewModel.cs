@@ -10,12 +10,12 @@ namespace Nato.Cms.App.Web.Models
     public class SingleDocumentConverterViewModel
     {
         /// <summary>
-        /// The document that is being converted from a Single link into a multi-link.
+        /// Gets or sets the document that is being converted from a Single link into a multi-link.
         /// </summary>
         public int SingleLinkChangeProposalId { get; set; }
 
         /// <summary>
-        /// Whether the change proposal is creating a new multi link or using an existing one.
+        /// Gets or sets whether the change proposal is creating a new multi link or using an existing one.
         /// </summary>
         [DisplayName("New / Existing Multi Document")]
         public ChangeProposalExistingMultiLink? ExistingMultiLinks { get; set; }
