@@ -73,7 +73,7 @@ function FullUninstallSolution($Solution)
     }
 
     Write-Host "Removing solution..."
-    WaitForNoJobsOnSolution($Solution)
+    WaitForNoJobsOnSolution $Solution
     Remove-SPSolution -Identity:$Solution.Name -Confirm:$false
 
     Write-Host "Finished removing solution."
@@ -143,7 +143,7 @@ function EnsureFileExists($FilePath)
 
 function InstallSolution($PackagePath)
 {
-    $packageExists = EnsureFileExists($PackagePath)
+    $packageExists = EnsureFileExists $PackagePath
 
     if($packageExists)
     {
@@ -206,12 +206,12 @@ function DownloadFile($PackageUri, $OutputFilename)
 ###################
 # START OF SCRIPT #
 ###################
-EnsureSnapinLoaded("Microsoft.SharePoint.PowerShell")
+EnsureSnapinLoaded "Microsoft.SharePoint.PowerShell"
 
 $solutionName = 'NATO CMS SharePoint Integration.wsp'
 
 $approvalPrompt = "Continuing will retract and remove any installed NATO CMS SharePoint solutions. The latest version will then be installed."
-$approvalResult = GetApproval($approvalPrompt)
+$approvalResult = GetApproval $approvalPrompt
 if($approvalResult -ne $true)
 {
     Exit
@@ -222,10 +222,10 @@ DownloadFile $packageUri $solutionName
 $installedSolution = Get-SPSolution -Identity:$solutionName -ErrorAction:SilentlyContinue
 if($installedSolution -ne $null)
 {
-    FullUninstallSolution($installedSolution)
+    FullUninstallSolution $installedSolution
 }
 
 $currentFolder = Get-Location
-InstallSolution("$currentFolder\$solutionName")
+InstallSolution "$currentFolder\$solutionName"
 
 WaitForUserInput
