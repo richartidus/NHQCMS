@@ -1,8 +1,10 @@
-﻿@model Nato.Cms.App.Web.Models.SingleDocumentConverterViewModel
+﻿@using Nato.Cms.App.Web.Helpers
+@using Nato.Cms.Domain.Services.DocumentService.Enums
+@model Nato.Cms.App.Web.Models.SingleDocumentConverterViewModel
 
-@using (Ajax.BeginForm("NewChangeProposal", "DocumentGeneration", new AjaxOptions() {OnBegin = "disableButton", UpdateTargetId = "createDocument", InsertionMode = InsertionMode.ReplaceWith}, new {@class = "form-horizontal"}))
+@using (Ajax.BeginForm(string.Empty, string.Empty, null, new { @class = "form-horizontal" }))
 {
-    @Html.ValidationSummary(true, "Unable to create new change proposal.", new {@class = "alert alert-danger"}, "strong")
+    @Html.ValidationSummary(true, "Unable to create new change proposal.", new { @class = "alert alert-danger" }, "strong")
 
     @Html.AntiForgeryToken()
 
@@ -14,7 +16,7 @@
         </div>
     </div>
 
-    <div class="form-group">
+    <div class="form-group hide">
         @Html.LabelFor(model => model.ExistingMultilinkId, new { @class = "col-sm-5 control-label" })
         <div class="col-sm-7">
             @Html.DropDownListFor(model => model.ExistingMultilinkId, Model.ExistingMultiLinkNumbers, string.Empty, new { @class = "form-control" })
@@ -22,3 +24,43 @@
         </div>
     </div>
 }
+
+@Scripts.Render("~/bundles/jqueryval")
+<script src="~/Scripts/Helpers/inputHelpers.js"></script>
+
+@(Html.GetEnums<ChangeProposalExistingMultiLink>())
+<script type="text/javascript">
+    /// <field name="newExistingDocumentInput" type="Object">jQuery object of the New / Existing Multi Link Document input element.</field>
+    var newExistingDocumentInput;
+
+    /// <field name="multiLinkNumbersInput" type="Object">jQuery object of the Multi Link input element.</field>
+    var multiLinkNumbersInput;
+
+    $(function () {
+        /// <summary>Initialise the page once the DOM is ready.</summary>
+
+        assignInputsToGlobals();
+        assignEventHandlers();
+    });
+
+    function assignInputsToGlobals() {
+        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+
+        newExistingDocumentInput = $("#@Html.IdFor(model => model.ExistingMultiLinks)");
+        multiLinkNumbersInput = $("#@Html.IdFor(model => model.ExistingMultilinkId)");
+    }
+
+    function assignEventHandlers() {
+        /// <summary>Attaches event handlers to DOM objects that need them.</summary>
+
+        $(newExistingDocumentInput).change(function () {
+            var selectedValue = inputHelpers.getValueAsInt(newExistingDocumentInput);
+
+            if (selectedValue === Enum.ChangeProposalExistingMultiLink.Existing) {
+                inputHelpers.showInput(multiLinkNumbersInput);
+            } else {
+                inputHelpers.hideInput(multiLinkNumbersInput);
+            }
+        });
+    }
+</script>
