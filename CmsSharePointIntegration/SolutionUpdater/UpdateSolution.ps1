@@ -167,10 +167,10 @@ function InstallSolution($PackagePath)
     #>
 }
 
-function DownloadFile($PackageUri, $OutputFilename)
+function DownloadFile($FileUri, $OutputFilename)
 {
-	Write-Host "Downloading file from: $PackageUri"
-	Invoke-WebRequest -Uri $PackageUri -OutFile $OutputFilename
+	Write-Host "Downloading file from: $FileUri"
+	Invoke-WebRequest -Uri $FileUri -OutFile $OutputFilename
 	Write-Host "File saved as $OutputFilename"
 
 	<#
@@ -180,7 +180,7 @@ function DownloadFile($PackageUri, $OutputFilename)
     .DESCRIPTION
     Downloads a file from the provided URI to the directory the script is running from.
 
-    .PARAMETER PackageUri
+    .PARAMETER FileUri
     The URI of the file to download.
 
 	.PARAMETER OutputFilename
