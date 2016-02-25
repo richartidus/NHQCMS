@@ -10,6 +10,15 @@ var modalHelpers = {
         modalHelpers.setBodyHtml(modal, '<i class="fa fa-spinner fa-spin"></i> Processing...');
     },
 
+    setModalComplete: function (modal, content) {
+        /// <summary>Sets the HTML of the modals body and shows the footer.</summary>
+        /// <param name="modal" type="Object">jQuery object of the modal to update.</param>
+        /// <param name="content" type="string">The HTML to display in the modals body.</param>
+
+        modalHelpers.setBodyHtml(modal, content);
+        modalHelpers.setFooterVisibility(modal, true);
+    },
+
     setBodyHtml: function(modal, content) {
         /// <summary>Sets the HTML of the modals body.</summary>
         /// <param name="modal" type="Object">jQuery object of the modal to update.</param>

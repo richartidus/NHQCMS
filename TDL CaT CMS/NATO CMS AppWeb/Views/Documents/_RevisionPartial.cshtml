@@ -82,8 +82,7 @@
             modalHelpers.setModalProcessing($("#convertToMultiLinkModal"));
 
             $.get('@Url.Action("GetConverterPartialView", "ChangeProposalConverter", new { id = Model.Id })', function(data) {
-                modalHelpers.setBodyHtml($("#convertToMultiLinkModal"), data);
-                modalHelpers.setFooterVisibility($("#convertToMultiLinkModal"), true);
+                modalHelpers.setModalComplete($("#convertToMultiLinkModal"), data);
             });
         });
     });
