@@ -783,5 +783,10 @@ namespace Nato.Cms.Models.Domain
         {
             return GetParticipatingEntity() is SupportStaff;
         }
+
+        /// <summary>
+        /// Gets or Sets the MilitaryService.
+        /// </summary>
+        public virtual MilitaryService MilitaryService { get; set; }
     }
 }
