@@ -9,9 +9,9 @@ namespace Nato.Cms.App.Web.Filters.Authorization.GroupResolver
     internal class ChangeProposalResolver : BaseGroupResolver
     {
         /// <summary>
-        /// Creates a resolver that gets a group from a change proposal.
-        /// <param name="unitOfWork">Unit of work to retrieve database information from.</param>
+        /// Initializes a new instance of the <see cref="ChangeProposalResolver"/> class.
         /// </summary>
+        /// <param name="unitOfWork">Unit of work to retrieve database information from.</param>
         public ChangeProposalResolver(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
