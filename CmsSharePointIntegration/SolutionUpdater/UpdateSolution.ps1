@@ -1,7 +1,7 @@
 # Script updates the NATO CMS SharePoint solution to the latest version.
 # The script will attempt to install the 'NATO CMS SharePoint Integration.wsp' located in the same folder as this script.
 
-param([string]$packageUri, [bool]$Confirm = $true)
+param([string]$PackageUri, [bool]$Confirm = $true)
 
 #############
 # FUNCTIONS #
@@ -205,7 +205,7 @@ if($Confirm -eq $true)
 	}
 }
 
-DownloadFile $packageUri $solutionName
+DownloadFile $PackageUri $solutionName
 
 $installedSolution = Get-SPSolution -Identity:$solutionName -ErrorAction:SilentlyContinue
 if($installedSolution -ne $null)
