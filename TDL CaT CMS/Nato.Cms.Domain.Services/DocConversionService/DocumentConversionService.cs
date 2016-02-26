@@ -46,15 +46,19 @@ namespace Nato.Cms.Domain.Services.DocConversionService
             {
                 var generator = new ChangeProposalNumberGenerator(_unitOfWork);
                 generator.SetChangeProposalType(ChangeProposalType.MultiLink);
+                generator.SetConfigurationItem(changeProposal.ConfigurationItem);
                 generator.SetMeeting(changeProposal.GetLatestRevision().Meeting);
-                var nextDocumentGroupNumber = generator.GetNextMultiLinkNumber();
+                generator.SetOriginator(changeProposal.Originator);
 
+                var nextDocumentGroupNumber = generator.GetNextMultiLinkNumber();
                 var newMlGroup = new MultiDocumentGroup(
                     changeProposal.GetLatestRevision().Meeting.Group,
                     nextDocumentGroupNumber);
 
                 _unitOfWork.GetRepository<MultiDocumentGroup>().Save(newMlGroup);
-                changeProposal.ChangeProposalGroup = newMlGroup;
+
+                var newChangeProposalDocumentNumber = generator.GetNumber();
+                changeProposal.ConvertToMultiLinkDocument(newMlGroup, newChangeProposalDocumentNumber);
                 _unitOfWork.GetRepository<ChangeProposal>().Save(changeProposal);
             }
         }
