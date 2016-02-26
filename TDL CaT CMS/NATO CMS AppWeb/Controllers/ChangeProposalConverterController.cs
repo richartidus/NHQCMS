@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Domain.Services.DocConversionService;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -75,7 +76,17 @@ namespace Nato.Cms.App.Web.Controllers
             // Get the single document from the data provided in the view model.
             var singleDocument = GetRepository<ChangeProposal>()
                 .Get(viewModel.SingleLinkChangeProposalId);
-            _documentConversionService.ConvertSingleChangeProposalToNewMultiGroup(singleDocument);
+
+            if (viewModel.ExistingMultiLinks.Value == ChangeProposalExistingMultiLink.New)
+            {
+                _documentConversionService.ConvertSingleChangeProposalToNewMultiGroup(singleDocument);
+            }
+            else
+            {
+                var multiGroup = GetRepository<MultiDocumentGroup>()
+                    .Get(viewModel.ExistingMultilinkId.Value);
+                _documentConversionService.ConvertSingleChangeProposalToExistingMultiGroup(singleDocument, multiGroup);
+            }
 
             return returnValue;
         }
