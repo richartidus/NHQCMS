@@ -37,6 +37,11 @@ namespace Nato.Cms.Domain.Services.DocConversionService
         /// <param name="changeProposal">Change Proposal to convert to a multi link document.</param>
         public void ConvertSingleChangeProposalToMultiGroup(ChangeProposalExistingMultiLink multiGroupType, ChangeProposal changeProposal)
         {
+            if (changeProposal == null)
+            {
+                throw new ArgumentNullException($"{nameof(changeProposal)}", "Change Proposal cannot be null.");
+            }
+
             if (multiGroupType == ChangeProposalExistingMultiLink.New)
             {
                 var generator = new ChangeProposalNumberGenerator(_unitOfWork);
