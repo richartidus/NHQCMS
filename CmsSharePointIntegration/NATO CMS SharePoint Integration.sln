@@ -13,6 +13,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.SharePointIntegrat
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{02191DC4-3464-47ED-9EC4-3D8B5E74D7BA}"
 	ProjectSection(SolutionItems) = preProject
+		..\TDL CaT CMS\NATO CMS Rule Set.ruleset = ..\TDL CaT CMS\NATO CMS Rule Set.ruleset
 		SharedAssemblyInfo.cs = SharedAssemblyInfo.cs
 	EndProjectSection
 EndProject
