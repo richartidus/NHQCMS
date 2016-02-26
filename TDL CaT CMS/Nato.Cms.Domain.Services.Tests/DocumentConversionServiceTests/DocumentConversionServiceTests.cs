@@ -71,6 +71,7 @@ namespace Nato.Cms.Domain.Services.Tests
             {
                 var conversionService = new DocumentConversionService(_mockUnitOfWork.Object);
                 conversionService.ConvertSingleChangeProposalToMultiGroup(ChangeProposalExistingMultiLink.New, null);
+                Assert.Fail("Argument Null Exception not thrown.");
             }
             catch (ArgumentNullException ex)
             {
