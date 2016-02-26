@@ -1,12 +1,19 @@
-using System;
+﻿using System;
 
 namespace Nato.Cms.SharePointIntegration.Exceptions
 {
+    /// <summary>
+    /// Thrown when a requested property does not exist.
+    /// </summary>
     public class MissingPropertyException : Exception
     {
         /// <summary>
-        /// Thrown when a requested property does not exist.
+        /// Initializes a new instance of the <see cref="MissingPropertyException"/> class.
         /// </summary>
-        public MissingPropertyException(string message) : base(message) { }
+        /// <param name="message">Description of why exception was thrown.</param>
+        public MissingPropertyException(string message)
+            : base(message)
+        {
+        }
     }
 }

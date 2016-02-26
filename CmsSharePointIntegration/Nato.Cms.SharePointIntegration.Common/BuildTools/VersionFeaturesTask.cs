@@ -11,7 +11,7 @@ namespace Nato.Cms.SharePointIntegration.Common.BuildTools
     public class VersionFeaturesTask : Task
     {
         /// <summary>
-        /// The features that will have their version numbers updated.
+        /// Gets or sets the features that will have their version numbers updated.
         /// </summary>
         /// <remarks>Value is set from the MSBuild project configuration (.csproj).</remarks>
         [Required]

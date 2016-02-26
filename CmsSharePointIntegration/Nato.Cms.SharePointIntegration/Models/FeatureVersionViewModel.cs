@@ -1,12 +1,19 @@
-﻿using Microsoft.SharePoint.Administration;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Microsoft.SharePoint.Administration;
 
 namespace Nato.Cms.SharePointIntegration.Models
 {
+    /// <summary>
+    /// View model used when displaying features and their versions.
+    /// </summary>
     public class FeatureVersionViewModel
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="FeatureVersionViewModel"/> class.
+        /// </summary>
+        /// <param name="feature">The feature the model will represent.</param>
         public FeatureVersionViewModel(SPFeatureDefinition feature)
         {
             DisplayName = feature.GetTitle(CultureInfo.InvariantCulture);
@@ -23,6 +30,11 @@ namespace Nato.Cms.SharePointIntegration.Models
         /// </summary>
         public string Version { get; set; }
 
+        /// <summary>
+        /// Converts an enumerable of features to view models.
+        /// </summary>
+        /// <param name="features">The features to convert from.</param>
+        /// <returns>View models for passed features.</returns>
         public static IEnumerable<FeatureVersionViewModel> FeaturesToViewModels(
             IEnumerable<SPFeatureDefinition> features)
         {

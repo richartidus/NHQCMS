@@ -24,8 +24,8 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <UseVSHostingProcess>false</UseVSHostingProcess>
-    <CodeAnalysisRuleSet>
-    </CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSet>..\..\TDL CaT CMS\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
+    <DocumentationFile>bin\Debug\Nato.Cms.SharePointIntegration.XML</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -37,6 +37,7 @@
     <UseVSHostingProcess>false</UseVSHostingProcess>
     <CodeAnalysisRuleSet>
     </CodeAnalysisRuleSet>
+    <DocumentationFile>bin\Release\Nato.Cms.SharePointIntegration.XML</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup>
     <SignAssembly>true</SignAssembly>
@@ -63,7 +64,7 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="Exceptions\MissingPropertyException.cs" />
+    <Compile Include="EventReceivers\PublishedDocumentToPdfEventReceiver\PublishedDocumentToPdfEventReceiver.cs" />
     <Compile Include="ADMIN\Nato.Cms.SharePointIntegration\Versions.aspx.cs">
       <DependentUpon>Versions.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -71,10 +72,10 @@
     <Compile Include="ADMIN\Nato.Cms.SharePointIntegration\Versions.aspx.designer.cs">
       <DependentUpon>Versions.aspx.cs</DependentUpon>
     </Compile>
+    <Compile Include="Exceptions\MissingPropertyException.cs" />
+    <Compile Include="Exceptions\UnsupportedFileTypeException.cs" />
     <Compile Include="Models\FeatureVersionViewModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="EventReceivers\PublishedDocumentToPdfEventReceiver\PublishedDocumentToPdfEventReceiver.cs" />
-    <Compile Include="Exceptions\UnsupportedFileTypeException.cs" />
     <Compile Include="Services\SpFileDocumentConverter.cs" />
   </ItemGroup>
   <ItemGroup>

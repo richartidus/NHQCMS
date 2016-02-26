@@ -1,9 +1,9 @@
 ﻿using System;
-using Microsoft.SharePoint.WebControls;
-using Microsoft.SharePoint.Administration;
-using System.Linq;
-using Nato.Cms.SharePointIntegration.Models;
 using System.Collections.Generic;
+using System.Linq;
+using Microsoft.SharePoint.Administration;
+using Microsoft.SharePoint.WebControls;
+using Nato.Cms.SharePointIntegration.Models;
 
 namespace Nato.Cms.SharePointIntegration.Layouts.Nato.Cms.SharePointIntegration
 {
@@ -13,7 +13,7 @@ namespace Nato.Cms.SharePointIntegration.Layouts.Nato.Cms.SharePointIntegration
     public partial class Versions : LayoutsPageBase
     {
         /// <summary>
-        /// Model holding feature version information.
+        /// Gets or sets the model holding feature version information.
         /// </summary>
         public IEnumerable<FeatureVersionViewModel> Model { get; set; }
 
