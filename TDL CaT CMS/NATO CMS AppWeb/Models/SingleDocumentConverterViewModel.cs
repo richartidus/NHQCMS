@@ -25,6 +25,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the database ID of the existing multi link (not the ML number).
         /// </summary>
+        [Required]
         [DisplayName("Existing Multi Document Number")]
         public int? ExistingMultilinkId { get; set; }
 

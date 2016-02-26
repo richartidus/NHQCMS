@@ -53,6 +53,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">Data from the view.</param>
         /// <returns>To the multi document details page.</returns>
+        [ValidateAntiForgeryToken]
         public ActionResult Convert(SingleDocumentConverterViewModel viewModel)
         {
             throw new NotImplementedException();

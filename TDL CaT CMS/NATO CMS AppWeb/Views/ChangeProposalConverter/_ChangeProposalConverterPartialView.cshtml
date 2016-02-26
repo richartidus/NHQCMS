@@ -5,8 +5,8 @@
 @using (Html.BeginForm("Convert", "ChangeProposalConverter", FormMethod.Post, new { @class = "form-horizontal", @id = "converterForm" }))
 {
     @Html.ValidationSummary(true, "Unable to create new change proposal.", new { @class = "alert alert-danger" }, "strong")
-
     @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.SingleLinkChangeProposalId)
 
     <div class="form-group">
         @Html.LabelFor(model => model.ExistingMultiLinks, new { @class = "col-sm-5 control-label" })
@@ -61,7 +61,7 @@
             var selectedValue = inputHelpers.getValueAsInt(newExistingDocumentInput);
 
             if (selectedValue === Enum.ChangeProposalExistingMultiLink.Existing) {
-                inputHelpers.showInput(multiLinkNumbersInput);
+                inputHelpers.showAndRequireInput(multiLinkNumbersInput);
             } else {
                 inputHelpers.hideInput(multiLinkNumbersInput);
             }
