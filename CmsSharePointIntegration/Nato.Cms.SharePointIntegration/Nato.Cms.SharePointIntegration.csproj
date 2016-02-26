@@ -56,6 +56,9 @@
     <Reference Include="Microsoft.SharePoint.Client.ServerRuntime" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\SharedAssemblyInfo.cs">
+      <Link>Properties\SharedAssemblyInfo.cs</Link>
+    </Compile>
     <Compile Include="Exceptions\MissingPropertyException.cs" />
     <Compile Include="ADMIN\Nato.Cms.SharePointIntegration\Versions.aspx.cs">
       <DependentUpon>Versions.aspx</DependentUpon>
@@ -382,4 +385,19 @@
     <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
   </PropertyGroup>
   <Import Project="$(VSToolsPath)\SharePointTools\Microsoft.VisualStudio.SharePoint.targets" Condition="'$(VSToolsPath)' != ''" />
+  
+  <!-- ====== FEATURE VERSIONING DEFINITION ====== -->
+  <!-- Defines where the versions features build task can be found. -->
+  <UsingTask TaskName="VersionFeaturesTask" AssemblyFile="..\Nato.Cms.SharePointIntegration.Common\bin\$(Configuration)\Nato.Cms.SharePointIntegration.Common.dll" />
+  
+  <!-- Defines the target that will update the feature version numbers. Will only run if the BuildNumber property is defined. -->
+  <Target Name="VersionFeaturesTarget" DependsOnTargets="CreateSharePointProjectService" Condition="'$(BuildNumber)' != ''">
+    <VersionFeaturesTask Features="@(Feature)" />
+  </Target>
+  <!-- ====== END FEATURE VERSIONING DEFINITION ====== -->
+  
+  <Target Name="BeforeBuild">
+	<!-- Update the feature version numbers before the project is built. -->
+	<CallTarget Targets="VersionFeaturesTarget" />
+  </Target>
 </Project>
