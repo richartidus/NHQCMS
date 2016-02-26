@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 
@@ -18,6 +19,7 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets whether the change proposal is creating a new multi link or using an existing one.
         /// </summary>
         [DisplayName("New / Existing Multi Document")]
+        [Required]
         public ChangeProposalExistingMultiLink? ExistingMultiLinks { get; set; }
 
         /// <summary>
