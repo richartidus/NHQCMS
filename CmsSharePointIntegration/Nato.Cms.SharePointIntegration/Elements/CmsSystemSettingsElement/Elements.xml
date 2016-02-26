@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- Defines the actions to add to the System Settings view in Central Administration. -->
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">
+  <CustomActionGroup
+    Id="NatoCms_Group"
+    Title="NATO CMS SharePoint Integration"
+    Description="Options for the NATO Content Management System SharePoint Integration."
+    Location="Microsoft.SharePoint.Administration.SystemSettings"
+    Sequence="40"
+    ImageUrl="_admin/Nato.Cms.SharePointIntegration/NATO_Logo_32x32.png"/>
+  <CustomAction
+    Id="NatoCms_Versions"
+    Title="View CMS SharePoint Integration Versions"
+    Description="View the feature version numbers for the NATO Content Management System SharePoint integration."
+    GroupId="NatoCms_Group"
+    Location="Microsoft.SharePoint.Administration.SystemSettings"
+    Sequence="0">
+    <UrlAction Url="_admin/Nato.Cms.SharePointIntegration/Versions.aspx"/>
+  </CustomAction>
+</Elements>
