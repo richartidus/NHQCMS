@@ -24,6 +24,9 @@ namespace Nato.Cms.Domain.Services.Tests
         /// </summary>
         private Mock<UnitOfWork> _mockUnitOfWork;
 
+        /// <summary>
+        /// Contains initialization operations for tests.
+        /// </summary>
         [TestInitialize]
         public void Initialize()
         {
@@ -47,7 +50,11 @@ namespace Nato.Cms.Domain.Services.Tests
             // Setup UnitOfWork.
             var changeProposalRepo = new Mock<GenericRepository<ChangeProposal>>();
             var multiDocumentGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<MultiDocumentGroup>, MultiDocumentGroup>(multiLinks);
+            var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", new Nation("Test Nation"));
+            configurationItem.SetGroup(GroupModels.GetValidGroup());
             changeProposal.Setup(proposal => proposal.Revisions).Returns(revisions);
+            changeProposal.Setup(proposal => proposal.ConfigurationItem).Returns(configurationItem);
+            changeProposal.Setup(proposal => proposal.Originator).Returns(new Nation("Test Nation"));
             changeProposalRepo.Setup(repo => repo.Save(It.IsAny<ChangeProposal>())).Callback<ChangeProposal>(cp => cp.Archived = false);
             multiDocumentGroupRepo.Setup(repo => repo.Save(It.IsAny<MultiDocumentGroup>())).Callback<MultiDocumentGroup>(multiLinkGroup => newMultiLinkGroup = multiLinkGroup);
             _mockUnitOfWork.Setup(m => m.GetRepository<MultiDocumentGroup>()).Returns(multiDocumentGroupRepo.Object);
@@ -55,7 +62,7 @@ namespace Nato.Cms.Domain.Services.Tests
 
             // Declare and use service.
             var conversionService = new DocumentConversionService(_mockUnitOfWork.Object);
-            conversionService.ConvertSingleChangeProposalToMultiGroup(ChangeProposalExistingMultiLink.New, changeProposal.Object);
+            conversionService.ConvertSingleChangeProposalToNewMultiGroup(changeProposal.Object);
 
             // Assert number is as expected.
             Assert.AreEqual(expectedMultiGroupNumber, newMultiLinkGroup.Number);
@@ -70,7 +77,7 @@ namespace Nato.Cms.Domain.Services.Tests
             try
             {
                 var conversionService = new DocumentConversionService(_mockUnitOfWork.Object);
-                conversionService.ConvertSingleChangeProposalToMultiGroup(ChangeProposalExistingMultiLink.New, null);
+                conversionService.ConvertSingleChangeProposalToNewMultiGroup(null);
                 Assert.Fail("Argument Null Exception not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -86,7 +93,6 @@ namespace Nato.Cms.Domain.Services.Tests
         public void ConvertSingleChangeProposalToMultiGroup_GivenNewMultiLinkGroup_AssociatesGroupWithProposal()
         {
             // Declare test variables.
-            var document = new Mock<Document>();
             var changeProposal = new Mock<ChangeProposal>();
             var newMultiLinkGroup = default(MultiDocumentGroup);
             var revisions = GetTestRevisions();
@@ -95,8 +101,12 @@ namespace Nato.Cms.Domain.Services.Tests
             // Setup UnitOfWork.
             var changeProposalRepo = new Mock<GenericRepository<ChangeProposal>>();
             var multiDocumentGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<MultiDocumentGroup>, MultiDocumentGroup>(multiLinks);
+            var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", new Nation("Test Nation"));
+            configurationItem.SetGroup(GroupModels.GetValidGroup());
+            changeProposal.Setup(proposal => proposal.Originator).Returns(new Nation("Test Nation"));
             changeProposal.Setup(proposal => proposal.Revisions).Returns(revisions);
             changeProposal.SetupProperty(proposal => proposal.ChangeProposalGroup);
+            changeProposal.Setup(proposal => proposal.ConfigurationItem).Returns(configurationItem);
             changeProposalRepo.Setup(repo => repo.Save(It.IsAny<ChangeProposal>())).Callback<ChangeProposal>(cp => changeProposal.Object.ChangeProposalGroup = cp.ChangeProposalGroup);
             multiDocumentGroupRepo.Setup(repo => repo.Save(It.IsAny<MultiDocumentGroup>())).Callback<MultiDocumentGroup>(multiLinkGroup => newMultiLinkGroup = multiLinkGroup);
             _mockUnitOfWork.Setup(m => m.GetRepository<MultiDocumentGroup>()).Returns(multiDocumentGroupRepo.Object);
@@ -104,7 +114,7 @@ namespace Nato.Cms.Domain.Services.Tests
 
             // Declare and use service.
             var conversionService = new DocumentConversionService(_mockUnitOfWork.Object);
-            conversionService.ConvertSingleChangeProposalToMultiGroup(ChangeProposalExistingMultiLink.New, changeProposal.Object);
+            conversionService.ConvertSingleChangeProposalToNewMultiGroup(changeProposal.Object);
 
             // Assert group is as expected.
             Assert.AreEqual(newMultiLinkGroup, changeProposal.Object.ChangeProposalGroup);

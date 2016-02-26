@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
             // Get the single document from the data provided in the view model.
             var singleDocument = GetRepository<ChangeProposal>()
                 .Get(viewModel.SingleLinkChangeProposalId);
-            _documentConversionService.ConvertSingleChangeProposalToMultiGroup(viewModel.ExistingMultiLinks.Value, singleDocument);
+            _documentConversionService.ConvertSingleChangeProposalToNewMultiGroup(singleDocument);
 
             return returnValue;
         }

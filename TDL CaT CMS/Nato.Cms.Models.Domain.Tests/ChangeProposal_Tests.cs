@@ -25,7 +25,7 @@ namespace Nato.Cms.Models.Domain.Tests
             }
             catch (ArgumentNullException ex)
             {
-                Assert.AreEqual("multiLinkGroup", ex.ParamName);
+                Assert.AreEqual("changeProposalGroup", ex.ParamName);
             }
         }
 
@@ -45,7 +45,7 @@ namespace Nato.Cms.Models.Domain.Tests
             }
             catch (ArgumentException ex)
             {
-                Assert.AreEqual("documentNumber", ex.ParamName);
+                Assert.AreEqual("documentNumberBase", ex.ParamName);
             }
         }
 
@@ -65,7 +65,7 @@ namespace Nato.Cms.Models.Domain.Tests
             }
             catch (ArgumentException ex)
             {
-                Assert.AreEqual("documentNumber", ex.ParamName);
+                Assert.AreEqual("documentNumberBase", ex.ParamName);
             }
         }
 
