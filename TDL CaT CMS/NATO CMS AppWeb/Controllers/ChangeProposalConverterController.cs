@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Services.DocumentService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -18,6 +19,16 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class ChangeProposalConverterController : CmsController
     {
+        /// <summary>
+        /// Data Store.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
+
+        /// <summary>
+        /// Service for usings documents.
+        /// </summary>
+        private readonly DocumentsService _documentService;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalConverterController"/> class.
         /// </summary>
@@ -32,6 +43,8 @@ namespace Nato.Cms.App.Web.Controllers
             IProfileService profileService)
                 : base(logger, unitOfWork, membershipService, profileService)
         {
+            _unitOfWork = unitOfWork;
+            _documentService = new DocumentsService(unitOfWork);
         }
 
         /// <summary>
@@ -56,7 +69,14 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Convert(SingleDocumentConverterViewModel viewModel)
         {
-            throw new NotImplementedException();
+            // The Id of the Multi Document (the document details page that the user will be returned to).
+            var returnValue = RedirectToAction("Document", "Documents", viewModel.SingleLinkChangeProposalId);
+
+            // Get the single document from the data provided in the view model.
+            var singleDocument = GetRepository<ChangeProposal>()
+                .Get(viewModel.SingleLinkChangeProposalId);
+
+            return returnValue;
         }
 
         /// <summary>

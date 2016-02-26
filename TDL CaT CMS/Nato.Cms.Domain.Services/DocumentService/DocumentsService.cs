@@ -1412,5 +1412,30 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             return paper.Id;
         }
+
+        /// <summary>
+        /// Convert a single link <see cref="ChangeProposal"/> to a multi link <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <param name="multiGroupType">Indicates whether to create a new <see cref="MultiDocumentGroup"/> or to attach the
+        /// Change Proposal to an existing one.</param>
+        /// <param name="changeProposal">Change Proposal to convert to a multi link document.</param>
+        public void ConvertSingleChangeProposalToMultiGroup(ChangeProposalExistingMultiLink multiGroupType, ChangeProposal changeProposal)
+        {
+            if (multiGroupType == ChangeProposalExistingMultiLink.New)
+            {
+                var generator = new ChangeProposalNumberGenerator(m_unitOfWork);
+                generator.SetChangeProposalType(ChangeProposalType.MultiLink);
+                generator.SetMeeting(changeProposal.GetLatestRevision().Meeting);
+                var nextDocumentGroupNumber = generator.GetNextMultiLinkNumber();
+
+                var newMlGroup = new MultiDocumentGroup(
+                    changeProposal.GetLatestRevision().Meeting.Group,
+                    nextDocumentGroupNumber);
+
+                GetRepository<MultiDocumentGroup>().Save(newMlGroup);
+                changeProposal.ChangeProposalGroup = newMlGroup;
+                GetRepository<ChangeProposal>().Save(changeProposal);
+            }
+        }
     }
 }
