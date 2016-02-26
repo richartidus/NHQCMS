@@ -43,6 +43,7 @@
 /// <reference path="datatable-genericinit.js" />
 /// <reference path="helpers/inputhelpers.js" />
 /// <reference path="html5shiv-printshiv.js" />
+/// <reference path="helpers/modalhelpers.js" />
 /// <reference path="html5shiv.js" />
 /// <reference path="jquery-1.11.1.js" />
 /// <reference path="jquery-ui-1.11.1.js" />

@@ -17,6 +17,8 @@
 
         ChangeProposalGroupId,
 
+        ChangeProposalId,
+
         ConfigurationItemId,
 
         ConfigurationItemEditionId,
