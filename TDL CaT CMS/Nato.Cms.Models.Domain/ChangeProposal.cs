@@ -275,7 +275,7 @@ namespace Nato.Cms.Models.Domain
                 throw new ArgumentException("Document number cannot be empty or whitespace.", $"{nameof(documentNumberBase)}");
             }
 
-            //ChangeProposalGroup = changeProposalGroup;
+            ChangeProposalGroup = changeProposalGroup;
 
             DocumentNumberBase = documentNumberBase;
         }

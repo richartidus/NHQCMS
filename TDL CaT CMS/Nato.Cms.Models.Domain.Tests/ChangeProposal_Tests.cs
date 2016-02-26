@@ -70,10 +70,10 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Assert that the document number base is updated when converting to a multi-document base.
+        /// Assert that the document number base is updated when converting to a multi-document.
         /// </summary>
         [TestMethod]
-        public void ConvertToMultiLinkDocument_GivenChangeProposalGroup_SetsBaseChangeProposalGroup()
+        public void ConvertToMultiLinkDocument_GivenDocumentNumberBase_SetsDocumentBaseNumber()
         {
             var documentNumber = "ML-123-456";
             var oldDocumentNumber = "TDL-SD-1428-P516-GBR-M13";
@@ -83,6 +83,20 @@ namespace Nato.Cms.Models.Domain.Tests
             changeProposal.ConvertToMultiLinkDocument(multiLinkGroup, documentNumber);
 
             Assert.AreEqual(changeProposal.DocumentNumberBase, documentNumber);
+        }
+
+        /// <summary>
+        /// Assert that the Change Proposal group is updated when converting to a multi-document.
+        /// </summary>
+        [TestMethod]
+        public void ConvertToMultiLinkDocument_GivenChangeProposalGroup_SetsBaseChangeProposalGroup()
+        {
+            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 30);
+            var changeProposal = new ChangeProposal("TDL-SD-1428-P516-GBR-M13", null, null, 1428, null);
+
+            changeProposal.ConvertToMultiLinkDocument(multiLinkGroup, "TDL-MD-1428-P516-GBR-M13");
+
+            Assert.AreEqual(multiLinkGroup, changeProposal.ChangeProposalGroup);
         }
     }
 }
