@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -25,6 +26,43 @@ namespace Nato.Cms.Models.Domain.Tests
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual("multiLinkGroup", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Test that providing an empty string as a document number throws an <see cref="ArgumentException"/>
+        /// </summary>
+        [TestMethod]
+        public void ConvertToMultiLinkDocument_GivenEmptyString_ThrowsArgumentException()
+        {
+            var documentNumber = string.Empty;
+            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 30);
+            var changeProposal = new ChangeProposal(documentNumber, null, null, 1428, null);
+            try
+            {
+                changeProposal.ConvertToMultiLinkDocument(multiLinkGroup, documentNumber);
+                Assert.Fail("Argument Exception not thrown.");
+            }
+            catch (ArgumentException ex)
+            {
+                Assert.AreEqual("documentNumber", ex.ParamName);
+            }
+        }
+
+        [TestMethod]
+        public void ConvertToMultiLinkDocument_GivenWhitespaceString_ThrowsArgumentException()
+        {
+            var documentNumber = "        ";
+            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 30);
+            var changeProposal = new ChangeProposal(documentNumber, null, null, 1428, null);
+            try
+            {
+                changeProposal.ConvertToMultiLinkDocument(multiLinkGroup, documentNumber);
+                Assert.Fail("Argument Exception not thrown.");
+            }
+            catch (ArgumentException ex)
+            {
+                Assert.AreEqual("documentNumber", ex.ParamName);
             }
         }
     }

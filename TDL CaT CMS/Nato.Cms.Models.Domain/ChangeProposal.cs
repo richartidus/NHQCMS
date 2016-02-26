@@ -269,6 +269,11 @@ namespace Nato.Cms.Models.Domain
             {
                 throw new ArgumentNullException($"{nameof(multiLinkGroup)}", "Multi Link Group cannot be null.");
             }
+
+            if (string.IsNullOrEmpty(documentNumber) || string.IsNullOrWhiteSpace(documentNumber))
+            {
+                throw new ArgumentException("Document number cannot be empty or whitespace.", $"{nameof(documentNumber)}");
+            }
         }
 
         /// <summary>
