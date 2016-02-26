@@ -1,7 +1,7 @@
-﻿using Microsoft.Build.Framework;
+﻿using System.Reflection;
+using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 using Microsoft.VisualStudio.SharePoint.Designers.Models.Features;
-using System.Reflection;
 
 namespace Nato.Cms.SharePointIntegration.Common.BuildTools
 {
