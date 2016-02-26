@@ -2,10 +2,10 @@
 using Microsoft.SharePoint.WebControls;
 using Microsoft.SharePoint.Administration;
 using System.Linq;
-using SharePointTemplates.Models;
+using Nato.Cms.SharePointIntegration.Models;
 using System.Collections.Generic;
 
-namespace SharePointTemplates.Layouts.Nato.Cms.SharePointIntegration
+namespace Nato.Cms.SharePointIntegration.Layouts.Nato.Cms.SharePointIntegration
 {
     /// <summary>
     /// Code behind the Versions.aspx page.

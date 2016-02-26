@@ -7,8 +7,8 @@
     <ProjectGuid>{FFA04949-B672-4AE3-90C4-1A6B4EF9275F}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>SharePointTemplates</RootNamespace>
-    <AssemblyName>SharePointTemplates</AssemblyName>
+    <RootNamespace>Nato.Cms.SharePointIntegration</RootNamespace>
+    <AssemblyName>Nato.Cms.SharePointIntegration</AssemblyName>
     <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <TargetOfficeVersion>15.0</TargetOfficeVersion>
     <FileAlignment>512</FileAlignment>

@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace SharePointTemplates.Layouts.Nato.Cms.SharePointIntegration {
+namespace Nato.Cms.SharePointIntegration.Layouts.Nato.Cms.SharePointIntegration {
     
     
     public partial class Versions {

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 
-namespace SharePointTemplates.Models
+namespace Nato.Cms.SharePointIntegration.Models
 {
     public class FeatureVersionViewModel
     {
