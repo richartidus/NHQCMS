@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Convert(SingleDocumentConverterViewModel viewModel)
         {
             // The Id of the Multi Document (the document details page that the user will be returned to).
-            var returnValue = RedirectToAction("Document", "Documents", viewModel.SingleLinkChangeProposalId);
+            var returnValue = RedirectToAction("Document", "Documents", new { id = viewModel.SingleLinkChangeProposalId});
 
             // Get the single document from the data provided in the view model.
             var singleDocument = GetRepository<ChangeProposal>()
