@@ -30,9 +30,9 @@ namespace Nato.Cms.Domain.Services.DocConversionService
         }
 
         /// <summary>
-        /// Convert a single link <see cref="ChangeProposal"/> to a multi link <see cref="ChangeProposal"/>.
+        /// Convert a single link <see cref="ChangeProposal"/> to a new multi link <see cref="ChangeProposal"/>.
         /// </summary>
-        /// <param name="changeProposal">Change Proposal to convert to a multi link document.</param>
+        /// <param name="changeProposal">Change Proposal to convert to a new multi link document.</param>
         public void ConvertSingleChangeProposalToNewMultiGroup(ChangeProposal changeProposal)
         {
             if (changeProposal == null)
@@ -40,22 +40,45 @@ namespace Nato.Cms.Domain.Services.DocConversionService
                 throw new ArgumentNullException($"{nameof(changeProposal)}", "Change Proposal cannot be null.");
             }
 
-            var generator = new ChangeProposalNumberGenerator(_unitOfWork);
-            generator.SetChangeProposalType(ChangeProposalType.MultiLink);
-            generator.SetConfigurationItem(changeProposal.ConfigurationItem);
-            generator.SetMeeting(changeProposal.GetLatestRevision().Meeting);
-            generator.SetOriginator(changeProposal.Originator);
+            var generator = SetupNumberGenerator(changeProposal);
 
             var nextDocumentGroupNumber = generator.GetNextMultiLinkNumber();
-            var newMlGroup = new MultiDocumentGroup(
-                changeProposal.GetLatestRevision().Meeting.Group,
-                nextDocumentGroupNumber);
-
+            var newMlGroup = new MultiDocumentGroup(changeProposal.GetLatestRevision().Meeting.Group, nextDocumentGroupNumber);
             _unitOfWork.GetRepository<MultiDocumentGroup>().Save(newMlGroup);
 
             var newChangeProposalDocumentNumber = generator.GetNumber();
             changeProposal.ConvertToMultiLinkDocument(newMlGroup, newChangeProposalDocumentNumber);
             _unitOfWork.GetRepository<ChangeProposal>().Save(changeProposal);
+        }
+
+        /// <summary>
+        /// Convert a single link <see cref="ChangeProposal"/> to an existing multi link <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <param name="changeProposal">Change proposal to add to existing multi link.</param>
+        /// <param name="multiDocumentGroup">Existing multi link to add change proposal to.</param>
+        public void ConvertSingleChangeProposalToExistingMultiGroup(ChangeProposal changeProposal, MultiDocumentGroup multiDocumentGroup)
+        {
+            var generator = SetupNumberGenerator(changeProposal);
+            generator.SetMultiDocumentGroup(multiDocumentGroup);
+
+            var newChangeProposalDocumentNumber = generator.GetNumber();
+            changeProposal.ConvertToMultiLinkDocument(multiDocumentGroup, newChangeProposalDocumentNumber);
+            _unitOfWork.GetRepository<ChangeProposal>().Save(changeProposal);
+        }
+
+        /// <summary>
+        /// Setup a <see cref="ChangeProposalNumberGenerator"/> for creating a number for a Multi Link Change Proposal.
+        /// </summary>
+        /// <param name="changeProposal">Change proposal to create number generator for.</param>
+        /// <returns>Number generator for a Multi Link Change Proposal</returns>
+        private ChangeProposalNumberGenerator SetupNumberGenerator(ChangeProposal changeProposal)
+        {
+            var generator = new ChangeProposalNumberGenerator(_unitOfWork);
+            generator.SetChangeProposalType(ChangeProposalType.MultiLink);
+            generator.SetConfigurationItem(changeProposal.ConfigurationItem);
+            generator.SetMeeting(changeProposal.GetLatestRevision().Meeting);
+            generator.SetOriginator(changeProposal.Originator);
+            return generator;
         }
     }
 }
