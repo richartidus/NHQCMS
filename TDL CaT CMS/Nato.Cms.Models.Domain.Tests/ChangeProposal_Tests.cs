@@ -49,6 +49,9 @@ namespace Nato.Cms.Models.Domain.Tests
             }
         }
 
+        /// <summary>
+        /// Test that providing a string consisting of whitespace as a document number throws an <see cref="ArgumentException"/>.
+        /// </summary>
         [TestMethod]
         public void ConvertToMultiLinkDocument_GivenWhitespaceString_ThrowsArgumentException()
         {
@@ -64,6 +67,22 @@ namespace Nato.Cms.Models.Domain.Tests
             {
                 Assert.AreEqual("documentNumber", ex.ParamName);
             }
+        }
+
+        /// <summary>
+        /// Assert that the document number base is updated when converting to a multi-document base.
+        /// </summary>
+        [TestMethod]
+        public void ConvertToMultiLinkDocument_GivenChangeProposalGroup_SetsBaseChangeProposalGroup()
+        {
+            var documentNumber = "ML-123-456";
+            var oldDocumentNumber = "TDL-SD-1428-P516-GBR-M13";
+            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 30);
+            var changeProposal = new ChangeProposal(oldDocumentNumber, null, null, 1428, null);
+
+            changeProposal.ConvertToMultiLinkDocument(multiLinkGroup, documentNumber);
+
+            Assert.AreEqual(changeProposal.DocumentNumberBase, documentNumber);
         }
     }
 }

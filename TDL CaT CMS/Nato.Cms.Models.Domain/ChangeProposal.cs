@@ -261,19 +261,23 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Convert the document into a multi link document.
         /// </summary>
-        /// <param name="multiLinkGroup">Multi link group to attach the document to.</param>
-        /// <param name="documentNumber">Document number to change base document with.</param>
-        public void ConvertToMultiLinkDocument(ChangeProposalGroupBase multiLinkGroup, string documentNumber)
+        /// <param name="changeProposalGroup">Multi link group to attach the document to.</param>
+        /// <param name="documentNumberBase">Document number to change base document with.</param>
+        public void ConvertToMultiLinkDocument(ChangeProposalGroupBase changeProposalGroup, string documentNumberBase)
         {
-            if (multiLinkGroup == null)
+            if (changeProposalGroup == null)
             {
-                throw new ArgumentNullException($"{nameof(multiLinkGroup)}", "Multi Link Group cannot be null.");
+                throw new ArgumentNullException($"{nameof(changeProposalGroup)}", "Multi Link Group cannot be null.");
             }
 
-            if (string.IsNullOrEmpty(documentNumber) || string.IsNullOrWhiteSpace(documentNumber))
+            if (string.IsNullOrEmpty(documentNumberBase) || string.IsNullOrWhiteSpace(documentNumberBase))
             {
-                throw new ArgumentException("Document number cannot be empty or whitespace.", $"{nameof(documentNumber)}");
+                throw new ArgumentException("Document number cannot be empty or whitespace.", $"{nameof(documentNumberBase)}");
             }
+
+            //ChangeProposalGroup = changeProposalGroup;
+
+            DocumentNumberBase = documentNumberBase;
         }
 
         /// <summary>
