@@ -4,12 +4,10 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocConversionService;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests.MockModels;
 using System;
 using System.Collections.Generic;
-using System.Linq.Expressions;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
