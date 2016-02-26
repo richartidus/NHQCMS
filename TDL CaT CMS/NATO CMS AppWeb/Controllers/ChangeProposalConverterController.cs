@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -44,6 +45,17 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = GetSingleDocumentConverterViewModel(id);
             return PartialView("_ChangeProposalConverterPartialView", viewModel);
+        }
+
+        /// <summary>
+        /// TODO: finish this!
+        /// Convert the Single Document into a multi-document.
+        /// </summary>
+        /// <param name="viewModel">Data from the view.</param>
+        /// <returns>To the multi document details page.</returns>
+        public ActionResult Convert(SingleDocumentConverterViewModel viewModel)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>

@@ -2,7 +2,7 @@
 @using Nato.Cms.Domain.Services.DocumentService.Enums
 @model Nato.Cms.App.Web.Models.SingleDocumentConverterViewModel
 
-@using (Ajax.BeginForm(string.Empty, string.Empty, null, new { @class = "form-horizontal" }))
+@using (Html.BeginForm("Convert", "ChangeProposalConverter", FormMethod.Post, new { @class = "form-horizontal", @id = "converterForm" }))
 {
     @Html.ValidationSummary(true, "Unable to create new change proposal.", new { @class = "alert alert-danger" }, "strong")
 
@@ -41,6 +41,10 @@
 
         assignInputsToGlobals();
         assignEventHandlers();
+
+        $("#converterSubmit").click(function () {
+            $("#converterForm").submit();
+        });
     });
 
     function assignInputsToGlobals() {
