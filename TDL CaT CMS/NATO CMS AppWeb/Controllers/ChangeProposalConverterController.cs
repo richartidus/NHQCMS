@@ -10,7 +10,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocConversionService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -25,9 +25,9 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Service for usings documents.
+        /// Document conversion service for converting a single link document into a multi link document.
         /// </summary>
-        private readonly DocumentsService _documentService;
+        private readonly DocumentConversionService _documentConversionService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalConverterController"/> class.
@@ -44,7 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
                 : base(logger, unitOfWork, membershipService, profileService)
         {
             _unitOfWork = unitOfWork;
-            _documentService = new DocumentsService(unitOfWork);
+            _documentConversionService = new DocumentConversionService(unitOfWork);
         }
 
         /// <summary>
@@ -75,6 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
             // Get the single document from the data provided in the view model.
             var singleDocument = GetRepository<ChangeProposal>()
                 .Get(viewModel.SingleLinkChangeProposalId);
+            _documentConversionService.ConvertSingleChangeProposalToMultiGroup(viewModel.ExistingMultiLinks.Value, singleDocument);
 
             return returnValue;
         }

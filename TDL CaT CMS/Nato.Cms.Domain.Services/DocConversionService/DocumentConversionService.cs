@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Nato.Cms.Domain.Services.DocumentConversionService
+namespace Nato.Cms.Domain.Services.DocConversionService
 {
     /// <summary>
     /// Service responsible for converting a document from one type into another.
