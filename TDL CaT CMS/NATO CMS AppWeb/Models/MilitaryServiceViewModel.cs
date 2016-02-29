@@ -25,5 +25,10 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the abbreviation of the service.
         /// </summary>
         public string Abbreviation { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the view model is archived.
+        /// </summary>
+        public bool Archived { get; set; }
     }
 }

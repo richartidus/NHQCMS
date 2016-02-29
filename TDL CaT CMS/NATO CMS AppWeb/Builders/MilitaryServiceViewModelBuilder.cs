@@ -13,14 +13,25 @@ namespace Nato.Cms.App.Web.Builders
     public class MilitaryServiceViewModelBuilder
     {
         /// <summary>
-        /// View model that is to be returned to the caller.
-        /// </summary>
-        private MilitaryServiceViewModel _viewModel;
-
-        /// <summary>
         /// The military service that the <see cref="_viewModel"/> will be constructed of.
         /// </summary>
         private MilitaryService _militaryService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MilitaryServiceViewModelBuilder"/> class.
+        /// </summary>
+        private MilitaryServiceViewModelBuilder()
+        {
+        }
+
+        /// <summary>
+        /// Create and return a new builder.
+        /// </summary>
+        /// <returns>A new <see cref="MilitaryServiceViewModel"/> builder.</returns>
+        public static MilitaryServiceViewModelBuilder NewBuilder()
+        {
+            return new MilitaryServiceViewModelBuilder();
+        }
 
         /// <summary>
         /// Create a new builder and return it to the caller.
@@ -39,13 +50,13 @@ namespace Nato.Cms.App.Web.Builders
         /// <returns>View model constructed from the values provided.</returns>
         public MilitaryServiceViewModel Build()
         {
-            _viewModel = new MilitaryServiceViewModel()
+            return new MilitaryServiceViewModel()
             {
                 Id = _militaryService.Id,
                 Abbreviation = _militaryService.Abbreviation,
-                Name = _militaryService.Name
+                Name = _militaryService.Name,
+                Archived = _militaryService.Archived
             };
-            return _viewModel;
         }
     }
 }
