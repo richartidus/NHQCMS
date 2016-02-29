@@ -1,15 +1,12 @@
-﻿using Nato.Cms.Models.Domain;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using Nato.Cms.Domain.Services.Interfaces;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// A view model for a <see cref="MilitaryService"/> entity.
     /// </summary>
-    public class MilitaryServiceViewModel
+    public class MilitaryServiceViewModel : IMilitaryService
     {
         /// <summary>
         /// Gets or sets the unique identifier for the view model.
