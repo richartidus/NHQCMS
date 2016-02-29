@@ -15,7 +15,16 @@ namespace Nato.Cms.Models.Domain
         /// Initializes a new instance of the <see cref="MilitaryService"/> class.
         /// </summary>
         /// <param name="id">Id of the military service.</param>
-        protected MilitaryService(int id = 0) : base(id)
+        protected MilitaryService(int id = 0)
+            : base(id)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MilitaryService"/> class.
+        /// </summary>
+        /// <remarks>Required by Entity Framework.</remarks>
+        protected MilitaryService()
         {
         }
 
