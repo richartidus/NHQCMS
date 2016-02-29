@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Repositories to use for data access.</param>
         /// <param name="membershipService">Service to use when working with ASP.NET membership.</param>
         /// <param name="profileService">Service to use when accessing ASP.NET profile data.</param>
-        protected MilitaryServiceController(
+        public MilitaryServiceController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IMembershipService membershipService,

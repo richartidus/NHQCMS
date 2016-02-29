@@ -1,0 +1,25 @@
+﻿@model IEnumerable<Nato.Cms.Models.Domain.MilitaryService>
+@{
+    ViewBag.Title = "Military Service Management";
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    <table class="table table-hover table-middle sortable-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Abbreviation</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Abbreviation)</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
