@@ -96,7 +96,7 @@
                     </div>
                 </div>
             }
-            else if(Model.Draft == null)
+            else if (Model.Draft == null)
             {
                 <div class="form-group">
                     <div class="col-sm-10 col-md-offset-2">
@@ -144,7 +144,7 @@
                     <tbody>
 
                         @foreach (var comment in Model.Comments)
-                    {
+                        {
                             <tr>
                                 <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
                                 <td>@Html.DisplayFor(m => comment.Originator)</td>
@@ -202,7 +202,7 @@
                         <tbody>
 
                             @foreach (var comment in Model.MultiDocumentGroup.Comments)
-                        {
+                            {
                                 <tr>
                                     <td>@Html.DisplayFor(m => comment.MeetingNumber)</td>
                                     <td>@Html.DisplayFor(m => comment.Originator)</td>
@@ -221,7 +221,7 @@
                                         @if ((comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending) && comment.LatestPublishedRevison != null)
                                         {
                                             @:Revising
-                                    }
+                                        }
                                         else
                                         {
                                             @Html.DisplayFor(m => comment.LatestRevision.Status)
@@ -266,7 +266,7 @@
                     <tbody>
 
                         @foreach (var movement in Model.Movements)
-                    {
+                        {
                             <tr>
                                 <td>@Html.DisplayFor(m => movement.Section)</td>
                                 <td>@Html.DisplayFor(m => movement.Meeting)</td>
@@ -284,7 +284,7 @@
                     </tbody>
                     <tfoot>
                         @if (Model.IsGroupManager)
-                    {
+                        {
                             <tr>
                                 <td colspan="4">
                                     <button data-toggle="modal" data-target="#newMovement" class="btn btn-success" type="button">New Movement</button>
