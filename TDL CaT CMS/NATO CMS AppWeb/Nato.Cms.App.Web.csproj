@@ -167,6 +167,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
+    <Folder Include="Views\MilitaryService\" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\BundleConfig.cs" />
@@ -182,6 +183,7 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Controllers\MilitaryServiceController.cs" />
     <Compile Include="Controllers\ResetPasswordController.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalResolver.cs" />
     <Compile Include="Helpers\SharePointDocumentHelper.cs" />
