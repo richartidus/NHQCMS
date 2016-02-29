@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using Nato.Cms.App.Web.Models.Documents;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {

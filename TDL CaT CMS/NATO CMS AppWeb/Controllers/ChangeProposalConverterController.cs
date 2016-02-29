@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -21,7 +20,7 @@ namespace Nato.Cms.App.Web.Controllers
     public class ChangeProposalConverterController : CmsController
     {
         /// <summary>
-        /// Data Store.
+        /// Pipeline to the database.
         /// </summary>
         private readonly UnitOfWork _unitOfWork;
 
