@@ -54,6 +54,11 @@ namespace Nato.Cms.Domain.Services.DocConversionService
         /// <param name="multiDocumentGroup">Existing multi link to add change proposal to.</param>
         public void ConvertSingleChangeProposalToExistingMultiGroup(ChangeProposal changeProposal, MultiDocumentGroup multiDocumentGroup)
         {
+            if (changeProposal == null)
+            {
+                throw new ArgumentNullException(nameof(changeProposal), "Change Proposal cannot be null.");
+            }
+
             var generator = SetupNumberGenerator(changeProposal);
             generator.SetMultiDocumentGroup(multiDocumentGroup);
 

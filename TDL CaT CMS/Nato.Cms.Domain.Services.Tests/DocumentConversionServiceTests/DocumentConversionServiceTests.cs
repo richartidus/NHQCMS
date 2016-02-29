@@ -119,6 +119,55 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
+        /// Ensure that if the Change Proposal is null, that a null exception is thrown.
+        /// </summary>
+        [TestMethod]
+        public void ConvertSingleChangeProposalToExistingMultiGroup_OnNullChangeProposal_ThrowsArgumentNullException()
+        {
+            var documentConversionService = new DocumentConversionService(_mockUnitOfWork.Object);
+
+            try
+            {
+                documentConversionService.ConvertSingleChangeProposalToExistingMultiGroup(null, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("changeProposal", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensure that the multilink group is present in the change proposal.
+        /// </summary>
+        [TestMethod]
+        public void ConvertSingleChangeProposalToExistingMultiGroup_GivenMultiDocument_ExistsInChangeProposal()
+        {
+            // Declare test variables.
+            var changeProposal = new Mock<ChangeProposal>();
+            var revisions = GetTestRevisions();
+            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 123);
+
+            // Setup UnitOfWork.
+            var changeProposalRepo = new Mock<GenericRepository<ChangeProposal>>();
+            var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", new Nation("Test Nation"));
+            configurationItem.SetGroup(GroupModels.GetValidGroup());
+            changeProposal.Setup(proposal => proposal.Originator).Returns(new Nation("Test Nation"));
+            changeProposal.Setup(proposal => proposal.Revisions).Returns(revisions);
+            changeProposal.SetupProperty(proposal => proposal.ChangeProposalGroup);
+            changeProposal.Setup(proposal => proposal.ConfigurationItem).Returns(configurationItem);
+            changeProposalRepo.Setup(repo => repo.Save(It.IsAny<ChangeProposal>())).Callback<ChangeProposal>(cp => changeProposal.Object.ChangeProposalGroup = cp.ChangeProposalGroup);
+            _mockUnitOfWork.Setup(m => m.GetRepository<ChangeProposal>()).Returns(changeProposalRepo.Object);
+
+            // Declare and use service.
+            var conversionService = new DocumentConversionService(_mockUnitOfWork.Object);
+            conversionService.ConvertSingleChangeProposalToExistingMultiGroup(changeProposal.Object, multiLinkGroup);
+
+            // Assert group is as expected.
+            Assert.AreEqual(multiLinkGroup.Id, changeProposal.Object.ChangeProposalGroup.Id);
+        }
+
+        /// <summary>
         /// Retrieve a list of revisions, used for testing purposes.
         /// </summary>
         /// <returns>A list of test revisions.</returns>
