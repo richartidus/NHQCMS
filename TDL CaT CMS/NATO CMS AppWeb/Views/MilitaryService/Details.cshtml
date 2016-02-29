@@ -1,4 +1,4 @@
-﻿@model Nato.Cms.Models.Domain.MilitaryService
+﻿@model Nato.Cms.App.Web.Models.MilitaryServiceViewModel
 @{
     ViewBag.Title = "Update Military Service";
 }
@@ -6,10 +6,10 @@
 <h2>@ViewBag.Title</h2>
 
 <div class="row-fluid">
-    @using (Html.BeginForm(string.Empty, string.Empty, FormMethod.Post, new { @class = "form-horizontal" }))
+    @using (Html.BeginForm("Details", "MilitaryService", FormMethod.Post, new { @class = "form-horizontal" }))
     {
-        @Html.AntiForgeryToken()
 
+        @Html.HiddenFor(model => model.Id)
         <div class="form-group">
             @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
             <div class="col-md-10">
