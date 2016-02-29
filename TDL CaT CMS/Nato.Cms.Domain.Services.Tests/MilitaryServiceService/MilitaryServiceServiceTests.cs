@@ -70,12 +70,24 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
             Assert.IsFalse(exists);
         }
 
+        /// <summary>
+        /// Test that using the service to save saves a domain model with the correct properties.
+        /// </summary>
+        [TestMethod]
         public void SaveMilitaryService_GivenService_ServiceContainsProperty()
         {
+            var savedMilitaryService = default(MilitaryService);
             var mockUnitOfwork = GetTestUnitOfWork();
-            var militaryServiceToSearch = new MilitaryServiceViewModel() { Id = 5, Name = "Test Service 5" };
+            var militaryServiceToSave = new MilitaryServiceViewModel() { Id = 5, Name = "Test Service 5" };
             var service = new MilitaryServices.MilitaryServiceService(mockUnitOfwork.Object);
+            mockUnitOfwork.Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>().Save(It.IsAny<MilitaryService>())).Callback<MilitaryService>((mService) => savedMilitaryService = mService);
 
+            service.SaveMilitaryService(militaryServiceToSave);
+
+            Assert.AreEqual(savedMilitaryService.Id, militaryServiceToSave.Id);
+            Assert.AreEqual(savedMilitaryService.Name, militaryServiceToSave.Name);
+            Assert.AreEqual(savedMilitaryService.Abbreviation, militaryServiceToSave.Abbreviation);
+            Assert.AreEqual(savedMilitaryService.Archived, militaryServiceToSave.Archived);
         }
 
         /// <summary>
@@ -84,7 +96,6 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
         /// <returns>Test <see cref="UnitOfWork"/> object.</returns>
         private Mock<UnitOfWork> GetTestUnitOfWork()
         {
-            var savedMilitaryService = default(MilitaryService);
             var militaryServices = new List<MilitaryService>()
             {
                 new MilitaryService(1) { Abbreviation = "TES", Name = "Test Service 1" },
@@ -92,7 +103,6 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
                 new MilitaryService(3) { Abbreviation = "HIP", Name = "Test Service 3" }
             };
             var mockMilitaryServiceRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<MilitaryService>, MilitaryService>(militaryServices);
-            mockMilitaryServiceRepo.Setup(mockRepo => mockRepo.Save(It.IsAny<MilitaryService>())).Callback<MilitaryService>((service) => savedMilitaryService = service);
             var mockUnitOfWork = new Mock<UnitOfWork>();
             mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>()).Returns(mockMilitaryServiceRepo.Object);
             return mockUnitOfWork;
