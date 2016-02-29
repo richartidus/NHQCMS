@@ -16,7 +16,7 @@
             @foreach (var item in Model)
             {
                 <tr>
-                    <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                    <td>@Html.ActionLink(item.Name, "Details", "MilitaryService", new { @id = item.Id }, null)</td>
                     <td>@Html.DisplayFor(modelItem => item.Abbreviation)</td>
                 </tr>
             }

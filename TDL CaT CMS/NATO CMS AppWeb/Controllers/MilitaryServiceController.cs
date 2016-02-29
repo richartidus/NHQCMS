@@ -12,6 +12,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for CRUD operations for a <see cref="MilitaryService"/>.
     /// </summary>
+    [RequireSuperUser]
     public class MilitaryServiceController : CmsController
     {
         /// <summary>
@@ -34,13 +35,24 @@ namespace Nato.Cms.App.Web.Controllers
         /// A view for viewing all <see cref="MilitaryService"/> entities.
         /// </summary>
         /// <returns>Index page containing <see cref="MilitaryService"/> entities.</returns>
-        [RequireSuperUser]
         [HttpGet]
         public ActionResult Index()
         {
             var militaryServices = new List<MilitaryService>();
             militaryServices.AddRange(UnitOfWork.GetRepository<MilitaryService>().Get(true));
             return View(militaryServices);
+        }
+
+        /// <summary>
+        /// A view for viewing a single <see cref="MilitaryService"/> entity.
+        /// </summary>
+        /// <param name="id">Id of the entity to be viewed.</param>
+        /// <returns>Details page containing requested <see cref="MilitaryService"/> entity.</returns>
+        [HttpGet]
+        public ActionResult Details(int id)
+        {
+            var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
+            return View(militaryService);
         }
     }
 }
