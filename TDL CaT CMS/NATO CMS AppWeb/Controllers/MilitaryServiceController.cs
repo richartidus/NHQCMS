@@ -87,16 +87,12 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult Details(MilitaryServiceViewModel viewModel)
         {
-            var returnResult = default(ActionResult);
+            ActionResult returnResult = View(viewModel);
             ValidateMilitaryServiceViewModel(viewModel);
             if (ModelState.IsValid)
             {
                 _militaryServiceService.SaveMilitaryService(viewModel);
                 returnResult = RedirectToAction("Index");
-            }
-            else
-            {
-                returnResult = View(viewModel);
             }
 
             return returnResult;
