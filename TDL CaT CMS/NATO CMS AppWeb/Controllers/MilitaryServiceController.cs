@@ -93,7 +93,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (nameAlreadyExists)
                 {
                     ModelState.AddModelError(
-                        string.Empty,
+                        nameof(viewModel.Name),
                         $"The Name {viewModel.Name} already exists.");
                 }
 
@@ -101,7 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
                 if (abbreviationAlreadyExists)
                 {
                     ModelState.AddModelError(
-                        string.Empty,
+                        nameof(viewModel.Abbreviation),
                         $"The Abbreviation {viewModel.Abbreviation} already exists.");
                 }
 
