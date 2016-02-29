@@ -1,6 +1,6 @@
 ﻿@model Nato.Cms.Models.Domain.MilitaryService
 @{
-    ViewBag.Title = "Update Nation";
+    ViewBag.Title = "Update Military Service";
 }
 
 <h2>@ViewBag.Title</h2>
@@ -20,7 +20,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.Abbreviation, new { @class = "control-label col-md-2" })
             <div class="col-md-10">
-                @Html.TextBoxFor(model => model.Abbreviation, new { @class = "form-control", @autofocus = "autofocus" })
+                @Html.TextBoxFor(model => model.Abbreviation, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Abbreviation)
             </div>
         </div>
