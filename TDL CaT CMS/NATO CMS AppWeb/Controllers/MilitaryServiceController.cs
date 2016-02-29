@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interaction with a <see cref="MilitaryService"/> entity.
         /// </summary>
-        private readonly MilitaryServiceService _militaryServiceService;
+        private readonly MilitaryServiceService _militaryService_Service;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MilitaryServiceController"/> class.
@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            _militaryServiceService = new MilitaryServiceService(unitOfWork);
+            _militaryService_Service = new MilitaryServiceService(unitOfWork);
         }
 
         /// <summary>
@@ -87,12 +87,16 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult Details(MilitaryServiceViewModel viewModel)
         {
-            ActionResult returnResult = View(viewModel);
+            var returnResult = default(ActionResult);
             ValidateMilitaryServiceViewModel(viewModel);
             if (ModelState.IsValid)
             {
-                _militaryServiceService.SaveMilitaryService(viewModel);
+                _militaryService_Service.SaveMilitaryService(viewModel);
                 returnResult = RedirectToAction("Index");
+            }
+            else
+            {
+                returnResult = View(viewModel);
             }
 
             return returnResult;
@@ -105,12 +109,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model to validate.</param>
         private void ValidateMilitaryServiceViewModel(MilitaryServiceViewModel viewModel)
         {
-            if (_militaryServiceService.NameExists(viewModel))
+            if (_militaryService_Service.NameExists(viewModel))
             {
                 ModelState.AddModelError(nameof(viewModel.Name), $"The Name {viewModel.Name} already exists.");
             }
 
-            if (_militaryServiceService.AbbreviationExists(viewModel))
+            if (_militaryService_Service.AbbreviationExists(viewModel))
             {
                 ModelState.AddModelError(nameof(viewModel.Abbreviation), $"The Abbreviation {viewModel.Abbreviation} already exists.");
             }
