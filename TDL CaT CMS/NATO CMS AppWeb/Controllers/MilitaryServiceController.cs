@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for interaction with a <see cref="MilitaryService"/> entity.
         /// </summary>
-        private readonly MilitaryServiceService _militaryService_Service;
+        private readonly MilitaryServiceService _militaryServiceService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MilitaryServiceController"/> class.
@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            _militaryService_Service = new MilitaryServiceService(unitOfWork);
+            _militaryServiceService = new MilitaryServiceService(unitOfWork);
         }
 
         /// <summary>
@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Controllers
             ValidateMilitaryServiceViewModel(viewModel);
             if (ModelState.IsValid)
             {
-                _militaryService_Service.SaveMilitaryService(viewModel);
+                _militaryServiceService.SaveMilitaryService(viewModel);
                 returnResult = RedirectToAction("Index");
             }
             else
@@ -109,12 +109,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model to validate.</param>
         private void ValidateMilitaryServiceViewModel(MilitaryServiceViewModel viewModel)
         {
-            if (_militaryService_Service.NameExists(viewModel))
+            if (_militaryServiceService.NameExists(viewModel))
             {
                 ModelState.AddModelError(nameof(viewModel.Name), $"The Name {viewModel.Name} already exists.");
             }
 
-            if (_militaryService_Service.AbbreviationExists(viewModel))
+            if (_militaryServiceService.AbbreviationExists(viewModel))
             {
                 ModelState.AddModelError(nameof(viewModel.Abbreviation), $"The Abbreviation {viewModel.Abbreviation} already exists.");
             }
