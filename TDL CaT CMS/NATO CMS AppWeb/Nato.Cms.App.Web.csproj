@@ -198,6 +198,7 @@
     <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
+    <Compile Include="Models\MilitaryServiceViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322ExtensionNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewAc322ExtensionViewModelFactory.cs" />
