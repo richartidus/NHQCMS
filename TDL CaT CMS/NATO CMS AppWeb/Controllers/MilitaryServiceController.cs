@@ -111,17 +111,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (_militaryService_Service.NameExists(viewModel))
             {
-                ModelState.AddModelError(
-                    nameof(viewModel.Name),
-                    $"The Name {viewModel.Name} already exists.");
+                ModelState.AddModelError(nameof(viewModel.Name), $"The Name {viewModel.Name} already exists.");
             }
 
-            // If the Abbreviation already exists, add an error to the model state.
             if (_militaryService_Service.AbbreviationExists(viewModel))
             {
-                ModelState.AddModelError(
-                    nameof(viewModel.Abbreviation),
-                    $"The Abbreviation {viewModel.Abbreviation} already exists.");
+                ModelState.AddModelError(nameof(viewModel.Abbreviation), $"The Abbreviation {viewModel.Abbreviation} already exists.");
             }
         }
     }
