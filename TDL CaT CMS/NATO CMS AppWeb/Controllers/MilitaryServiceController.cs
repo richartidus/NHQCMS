@@ -4,6 +4,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MilitaryServices;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
@@ -20,6 +21,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class MilitaryServiceController : CmsController
     {
         /// <summary>
+        /// Service for interaction with a <see cref="MilitaryService"/> entity.
+        /// </summary>
+        private readonly MilitaryServiceService _militaryService_Service;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MilitaryServiceController"/> class.
         /// </summary>
         /// <param name="logger">Service for adding log entries.</param>
@@ -33,6 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
+            _militaryService_Service = new MilitaryServiceService(unitOfWork);
         }
 
         /// <summary>
@@ -72,53 +79,50 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
+        /// <summary>
+        /// The post-back action for updating a <see cref="MilitaryService"/> entity.
+        /// </summary>
+        /// <param name="viewModel">View model containing updating information.</param>
+        /// <returns>Details page containing model errors, or the index page for a <see cref="MilitaryService"/> object.</returns>
         [HttpPost]
         public ActionResult Details(MilitaryServiceViewModel viewModel)
         {
+            var returnResult = default(ActionResult);
+            ValidateMilitaryServiceViewModel(viewModel);
             if (ModelState.IsValid)
             {
-                // Check if the Name already exists in the database.
-                var nameAlreadyExists = UnitOfWork.GetRepository<MilitaryService>()
-                    .Get(militaryService => militaryService.Name.ToLower() == viewModel.Name.ToLower()
-                    && militaryService.Id != viewModel.Id)
-                    .Any();
-
-                // Check that the Abbreviation already exists in the database.
-                var abbreviationAlreadyExists = UnitOfWork.GetRepository<MilitaryService>()
-                    .Get(militaryService => militaryService.Abbreviation.ToLower() == viewModel.Abbreviation.ToLower()
-                    && militaryService.Id != viewModel.Id)
-                    .Any();
-
-                // If the Name exists, add an error to the model state.
-                if (nameAlreadyExists)
-                {
-                    ModelState.AddModelError(
-                        nameof(viewModel.Name),
-                        $"The Name {viewModel.Name} already exists.");
-                }
-
-                // If the Abbreviation already exists, add an error to the model state.
-                if (abbreviationAlreadyExists)
-                {
-                    ModelState.AddModelError(
-                        nameof(viewModel.Abbreviation),
-                        $"The Abbreviation {viewModel.Abbreviation} already exists.");
-                }
-
-                if (!nameAlreadyExists && !abbreviationAlreadyExists)
-                {
-
-                    var itemToUpdate = UnitOfWork
-                        .GetRepository<MilitaryService>()
-                        .Get(viewModel.Id);
-                    itemToUpdate.Name = viewModel.Name;
-                    itemToUpdate.Abbreviation = viewModel.Abbreviation;
-
-                    UnitOfWork.GetRepository<MilitaryService>().Save(itemToUpdate);
-                }
+                _militaryService_Service.SaveMilitaryService(viewModel);
+                returnResult = RedirectToAction("Index");
+            }
+            else
+            {
+                returnResult = View(viewModel);
             }
 
-            return View(viewModel);
+            return returnResult;
+        }
+
+        /// <summary>
+        /// Validate that the military service view model does not contain values that already exist.
+        /// If they do, add model errors to the model state.
+        /// </summary>
+        /// <param name="viewModel">View model to validate.</param>
+        private void ValidateMilitaryServiceViewModel(MilitaryServiceViewModel viewModel)
+        {
+            if (_militaryService_Service.NameExists(viewModel))
+            {
+                ModelState.AddModelError(
+                    nameof(viewModel.Name),
+                    $"The Name {viewModel.Name} already exists.");
+            }
+
+            // If the Abbreviation already exists, add an error to the model state.
+            if (_militaryService_Service.AbbreviationExists(viewModel))
+            {
+                ModelState.AddModelError(
+                    nameof(viewModel.Abbreviation),
+                    $"The Abbreviation {viewModel.Abbreviation} already exists.");
+            }
         }
     }
 }
