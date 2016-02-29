@@ -62,12 +62,13 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// TODO: finish this!
         /// Convert the Single Document into a multi-document.
         /// </summary>
         /// <param name="viewModel">Data from the view.</param>
         /// <returns>To the multi document details page.</returns>
         [ValidateAntiForgeryToken]
+        [RequireGroupPermission(Permission.GroupsManage, "SingleLinkChangeProposalId", GroupIdSource.ChangeProposalId)]
+        [HttpPost]
         public ActionResult Convert(SingleDocumentConverterViewModel viewModel)
         {
             // The Id of the Multi Document (the document details page that the user will be returned to).
