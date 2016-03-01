@@ -151,7 +151,7 @@ namespace Nato.Cms.App.Web.Controllers
                 _militaryService_Service.Archive(militaryService);
             }
 
-            return View("Index");
+            return RedirectToAction("Index");
         }
     }
 }
