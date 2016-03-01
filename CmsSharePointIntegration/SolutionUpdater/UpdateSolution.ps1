@@ -151,6 +151,7 @@ function InstallSolution($PackagePath)
         Write-Host "Finished installing solution."
 
         Install-SPSolution -Identity:$installedSolution.Name -GACDeployment -Confirm:$false
+		WaitForNoJobsOnSolution($installedSolution)
         Write-Host "Finished deploying solution."
     }
 
