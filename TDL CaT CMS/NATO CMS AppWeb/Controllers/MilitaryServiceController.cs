@@ -143,14 +143,29 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Id of the <see cref="MilitaryService"/> to archive.</param>
         /// <returns>Back to the Index page.</returns>
+        [HttpGet]
         public ActionResult Archive(int id)
         {
+            var viewModelBuilder = new MilitaryServiceViewModelBuilder();
             var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
+            var viewModel = viewModelBuilder.SetDomainModel(militaryService).Build();
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// Post back action for archiving a <see cref="MilitaryService"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing information on the military service to archive.</param>
+        /// <returns>Index page for viewing <see cref="MilitaryService"/> entities.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive (MilitaryServiceViewModel viewModel)
+        {
+            var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(viewModel.Id);
             if (militaryService != null)
             {
                 _militaryService_Service.Archive(militaryService);
             }
-
             return RedirectToAction("Index");
         }
     }
