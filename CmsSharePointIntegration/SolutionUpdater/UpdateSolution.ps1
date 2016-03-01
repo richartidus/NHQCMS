@@ -170,7 +170,7 @@ function InstallSolution($PackagePath)
 function DownloadFile($FileUri, $OutputFilename)
 {
 	Write-Host "Downloading file from: $FileUri"
-	Invoke-WebRequest -Uri $FileUri -OutFile $OutputFilename
+	Invoke-WebRequest -Uri:$FileUri -OutFile:$OutputFilename
 	Write-Host "File saved as $OutputFilename"
 
 	<#
