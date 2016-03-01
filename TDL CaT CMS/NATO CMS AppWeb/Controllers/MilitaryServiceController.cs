@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Services.MilitaryServices;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
@@ -49,18 +50,19 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var militaryServiceViewModels = new List<MilitaryServiceViewModel>();
-            var militaryServices = UnitOfWork.GetRepository<MilitaryService>().Get(true);
-            foreach (var service in militaryServices)
-            {
-                var viewModel = MilitaryServiceViewModelBuilder
-                    .NewBuilder()
-                    .CreateViewModel(service)
-                    .Build();
-                militaryServiceViewModels.Add(viewModel);
-            }
+            throw new NotImplementedException();
+            //var militaryServiceViewModels = new List<MilitaryServiceViewModel>();
+            //var militaryServices = UnitOfWork.GetRepository<MilitaryService>().Get(true);
+            //foreach (var service in militaryServices)
+            //{
+            //    var viewModel = MilitaryServiceViewModelBuilder
+            //        .NewBuilder()
+            //        .CreateViewModel(service)
+            //        .Build();
+            //    militaryServiceViewModels.Add(viewModel);
+            //}
 
-            return View(militaryServiceViewModels);
+            //return View(militaryServiceViewModels);
         }
 
         /// <summary>
@@ -71,12 +73,14 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Details(int id)
         {
-            var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
-            var viewModel = MilitaryServiceViewModelBuilder
-                .NewBuilder()
-                .CreateViewModel(militaryService)
-                .Build();
-            return View(viewModel);
+            throw new NotImplementedException();
+            // var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
+            //var viewModel = MilitaryServiceViewModelBuilder
+            //    .NewBuilder()
+            //    .CreateViewModel(militaryService)
+            //    .Build();
+            //return View(viewModel);
+
         }
 
         /// <summary>

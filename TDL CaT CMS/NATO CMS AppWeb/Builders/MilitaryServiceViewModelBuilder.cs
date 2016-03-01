@@ -1,4 +1,5 @@
-﻿using Nato.Cms.App.Web.Models;
+﻿using Nato.Cms.App.Web.Builders.Exceptions;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
@@ -13,34 +14,26 @@ namespace Nato.Cms.App.Web.Builders
     public class MilitaryServiceViewModelBuilder
     {
         /// <summary>
-        /// The military service that the <see cref="_viewModel"/> will be constructed of.
+        /// The domain model to construct the view model with.
         /// </summary>
         private MilitaryService _militaryService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MilitaryServiceViewModelBuilder"/> class.
         /// </summary>
-        private MilitaryServiceViewModelBuilder()
+        public MilitaryServiceViewModelBuilder()
         {
         }
 
         /// <summary>
-        /// Create and return a new builder.
+        /// Set the <see cref="MilitaryService"/> model.
         /// </summary>
-        /// <returns>A new <see cref="MilitaryServiceViewModel"/> builder.</returns>
-        public static MilitaryServiceViewModelBuilder NewBuilder()
+        /// <param name="model">The model to set.</param>
+        /// <returns>This object.</returns>
+        public MilitaryServiceViewModelBuilder SetViewModel(MilitaryService model)
         {
-            return new MilitaryServiceViewModelBuilder();
-        }
+            _militaryService = model;
 
-        /// <summary>
-        /// Create a new builder and return it to the caller.
-        /// </summary>
-        /// <param name="militaryService">Military service to construct view model for.</param>
-        /// <returns>Builder with the provided service stored as a value to construct a view model for.</returns>
-        public MilitaryServiceViewModelBuilder CreateViewModel(MilitaryService militaryService)
-        {
-            _militaryService = militaryService;
             return this;
         }
 
@@ -50,6 +43,7 @@ namespace Nato.Cms.App.Web.Builders
         /// <returns>View model constructed from the values provided.</returns>
         public MilitaryServiceViewModel Build()
         {
+            Validate();
             return new MilitaryServiceViewModel()
             {
                 Id = _militaryService.Id,
@@ -57,6 +51,17 @@ namespace Nato.Cms.App.Web.Builders
                 Name = _militaryService.Name,
                 Archived = _militaryService.Archived
             };
+        }
+
+        /// <summary>
+        /// Validate the setup before building.
+        /// </summary>
+        private void Validate()
+        {
+            if (_militaryService == null)
+            {
+                throw new BuilderException("The Military Service was null", nameof(_militaryService));
+            }
         }
     }
 }
