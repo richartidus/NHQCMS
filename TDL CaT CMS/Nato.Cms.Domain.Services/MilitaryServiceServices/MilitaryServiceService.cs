@@ -2,6 +2,7 @@
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Models.Domain;
 using System.Linq;
+using System;
 
 namespace Nato.Cms.Domain.Services.MilitaryServices
 {
@@ -46,7 +47,26 @@ namespace Nato.Cms.Domain.Services.MilitaryServices
         /// <param name="militaryService">The <see cref="MilitaryService"/> to archive.</param>
         public void Archive(MilitaryService militaryService)
         {
-            militaryService.Archived = true;
+            ModifyArchive(militaryService, true);
+        }
+
+        /// <summary>
+        /// Unarchive a <see cref="MilitaryService"/>.
+        /// </summary>
+        /// <param name="militaryService">The <see cref="MilitaryService"/> to un-archive.</param>
+        public void UnArchive(MilitaryService militaryService)
+        {
+            ModifyArchive(militaryService, false);
+        }
+
+        /// <summary>
+        /// Modifies the archive parameter of <see cref="MilitaryService"/>.
+        /// </summary>
+        /// <param name="militaryService">The <see cref="MilitaryService"/> to modify.</param>
+        /// <param name="status">What to set Archive to.</param>
+        private void ModifyArchive(MilitaryService militaryService, bool status)
+        {
+            militaryService.Archived = status;
             _unitOfWork.GetRepository<MilitaryService>()
                 .Save(militaryService);
         }
