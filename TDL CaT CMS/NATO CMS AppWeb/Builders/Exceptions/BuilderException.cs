@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Builders.Exceptions
         /// </summary>
         /// <param name="info">Serialization information.</param>
         /// <param name="context">Streaming context.</param>
-        protected BuilderException(SerializationInfo info, StreamingContext context)
+        public BuilderException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
         }
