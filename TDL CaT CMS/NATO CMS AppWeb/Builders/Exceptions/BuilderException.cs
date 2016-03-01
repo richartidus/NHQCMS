@@ -33,7 +33,8 @@ namespace Nato.Cms.App.Web.Builders.Exceptions
         /// </summary>
         /// <param name="message">The message to create the exception with.</param>
         /// <param name="innerException">Any inner exception to keep the stack trace.</param>
-        public BuilderException(string message, Exception innerException) : base(message, innerException)
+        public BuilderException(string message, Exception innerException)
+            : base(message, innerException)
         {
         }
 
