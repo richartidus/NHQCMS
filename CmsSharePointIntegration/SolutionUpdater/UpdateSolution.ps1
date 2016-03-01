@@ -181,8 +181,8 @@ function EnableFeature($siteUrl, $featureName)
 		$currentVersion = $enabledFeature.Version
 		Write-Host "Feature $featureName is already enabled, check for upgrading. Current version is $currentVersion."
 		$site = Get-SPSite $siteUrl
-		$feature = $site.QueryFeatures($enabledFeature.Id, $true)
-		if($feature -ne $null)
+		$featureToUpgrade = $site.QueryFeatures($enabledFeature.Id, $true)
+		foreach($feature in $featureToUpgrade)
 		{
 			Write-Host "Feature $featureName requires upgrading, upgrading."
 			$feature.Upgrade($false)
