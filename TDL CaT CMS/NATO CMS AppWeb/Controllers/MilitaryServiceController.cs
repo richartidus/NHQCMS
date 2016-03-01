@@ -166,6 +166,24 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 _militaryService_Service.Archive(militaryService);
             }
+
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Unarchive a <see cref="MilitaryService"/> entity.
+        /// </summary>
+        /// <param name="id">Id of the military service to unarchive.</param>
+        /// <returns>Index page for view <see cref="MilitaryService"/> entities.</returns>
+        [HttpGet]
+        public ActionResult UnArchive (int id)
+        {
+            var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
+            if(militaryService != null)
+            {
+                _militaryService_Service.UnArchive(militaryService);
+            }
+
             return RedirectToAction("Index");
         }
     }
