@@ -138,6 +138,26 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
+        /// Ensure that the multidocumentgroup is checked for null.
+        /// </summary>
+        [TestMethod]
+        public void ConvertSingleChangeProposalToExistingMultiGroup_OnNullMultiDocumentDroup_ThrowsArgumentNullException()
+        {
+            var documentConversionService = new DocumentConversionService(_mockUnitOfWork.Object);
+            var mockChangeProposal = new Mock<ChangeProposal>();
+
+            try
+            {
+                documentConversionService.ConvertSingleChangeProposalToExistingMultiGroup(mockChangeProposal.Object, null);
+                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("multiDocumentGroup", ex.ParamName);
+            }
+        }
+
+        /// <summary>
         /// Ensure that the multilink group is present in the change proposal.
         /// </summary>
         [TestMethod]

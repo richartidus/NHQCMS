@@ -59,6 +59,11 @@ namespace Nato.Cms.Domain.Services.DocConversionService
                 throw new ArgumentNullException(nameof(changeProposal), "Change Proposal cannot be null.");
             }
 
+            if (multiDocumentGroup == null)
+            {
+                throw new ArgumentNullException(nameof(multiDocumentGroup), "Multi Document Group cannot be null.");
+            }
+
             var generator = SetupNumberGenerator(changeProposal);
             generator.SetMultiDocumentGroup(multiDocumentGroup);
 
