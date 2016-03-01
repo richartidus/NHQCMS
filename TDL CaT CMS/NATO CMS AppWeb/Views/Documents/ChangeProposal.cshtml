@@ -317,21 +317,30 @@
         </div><!-- /.modal-dialog -->
     </div><!-- /.modal -->
 }
-@if (Model.IsGroupManager && !Model.IsCollaborator)
+@if (!Model.IsCollaborator)
 {
     <script>
         $(document).ready(function () {
             $('#newMovementBody').load(encodeURI("@Url.Action("UpdateMovementHistory", "Movements", new { Id = Model.Id })"));
+        });
+    </script>
+}
+
+@if (Model.IsGroupManager)
+{
+    <script>
+        $(document).ready(function () {
             $('#convertToMultiLink').click(function () {
                 modalHelpers.setModalProcessing($("#convertToMultiLinkModal"));
 
                 $.get('@Url.Action("GetConverterPartialView", "ChangeProposalConverter", new { id = Model.Id })', function (data) {
                     modalHelpers.setModalComplete($("#convertToMultiLinkModal"), data);
                 });
-            });
-        });
+            })
+        });;
     </script>
 }
+
 
 <script>
     $('#addNewMovementRecord').on("click", function ($modal) {
