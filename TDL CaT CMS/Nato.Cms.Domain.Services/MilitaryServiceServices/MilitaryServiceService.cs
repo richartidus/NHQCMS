@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Models.Domain;
 using System.Linq;
 
@@ -55,6 +56,7 @@ namespace Nato.Cms.Domain.Services.MilitaryServices
         /// <param name="militaryService">Military service to save to the database.</param>
         public void SaveMilitaryService(MilitaryService militaryService)
         {
+            ValidateMilitaryServiceViewModel(militaryService);
             var militaryServiceDomainModel = new MilitaryService(militaryService.Id)
             {
                 Abbreviation = militaryService.Abbreviation,
@@ -62,6 +64,30 @@ namespace Nato.Cms.Domain.Services.MilitaryServices
                 Archived = militaryService.Archived
             };
             _unitOfWork.GetRepository<MilitaryService>().Save(militaryServiceDomainModel);
+        }
+
+        /// <summary>
+        /// Validate that the military service model does not contain values that already exist.
+        /// If they do, add model errors to the model state.
+        /// </summary>
+        /// <param name="domainModel">Domain model to validate.</param>
+        private void ValidateMilitaryServiceViewModel(MilitaryService domainModel)
+        {
+            var exception = new ModelInvalidException();
+            if (NameExists(domainModel))
+            {
+                exception.ModelErrors.Add(nameof(domainModel.Name), $"The Name {domainModel.Name} already exists.");
+            }
+
+            if (AbbreviationExists(domainModel))
+            {
+               exception.ModelErrors.Add(nameof(domainModel.Abbreviation), $"The Abbreviation {domainModel.Abbreviation} already exists.");
+            }
+
+            if (exception.ModelErrors.Any())
+            {
+                throw exception;
+            }
         }
     }
 }

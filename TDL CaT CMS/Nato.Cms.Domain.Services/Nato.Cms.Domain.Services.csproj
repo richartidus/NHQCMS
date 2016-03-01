@@ -159,6 +159,7 @@
     <Compile Include="DocumentService\TemplateCreators\ITemplateCreator.cs" />
     <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
     <Compile Include="DocumentService\TemplateCreators\TemplateCreatorBase.cs" />
+    <Compile Include="Exceptions\ModelInvalidException.cs" />
     <Compile Include="GroupLogoService\GroupLogoFileSystemService.cs" />
     <Compile Include="GroupLogoService\IGroupLogoService.cs" />
     <Compile Include="ImsHeaderLogoService\FileSystem.cs" />
@@ -281,9 +282,7 @@
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.CodeFixes.dll" />
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.dll" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Interfaces\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
        Other similar extension points exist, see Microsoft.Common.targets.

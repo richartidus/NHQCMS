@@ -3,6 +3,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Services.MilitaryServices;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -85,11 +86,22 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Details(MilitaryServiceViewModel viewModel)
         {
             var returnResult = default(ActionResult);
-            ValidateMilitaryServiceViewModel(viewModel);
             if (ModelState.IsValid)
             {
-                _militaryService_Service.SaveMilitaryService(viewModel.ToDomainModel());
-                returnResult = RedirectToAction("Index");
+                try
+                {
+                    _militaryService_Service.SaveMilitaryService(viewModel.ToDomainModel());
+                    returnResult = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException ex)
+                {
+                    foreach (var modelError in ex.ModelErrors)
+                    {
+                        ModelState.AddModelError(modelError.Key, modelError.Value);
+                    }
+
+                    returnResult = View(viewModel);
+                }
             }
             else
             {
@@ -97,24 +109,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnResult;
-        }
-
-        /// <summary>
-        /// Validate that the military service view model does not contain values that already exist.
-        /// If they do, add model errors to the model state.
-        /// </summary>
-        /// <param name="viewModel">View model to validate.</param>
-        private void ValidateMilitaryServiceViewModel(MilitaryServiceViewModel viewModel)
-        {
-            if (_militaryService_Service.NameExists(viewModel.ToDomainModel()))
-            {
-                ModelState.AddModelError(nameof(viewModel.Name), $"The Name {viewModel.Name} already exists.");
-            }
-
-            if (_militaryService_Service.AbbreviationExists(viewModel.ToDomainModel()))
-            {
-                ModelState.AddModelError(nameof(viewModel.Abbreviation), $"The Abbreviation {viewModel.Abbreviation} already exists.");
-            }
         }
     }
 }
