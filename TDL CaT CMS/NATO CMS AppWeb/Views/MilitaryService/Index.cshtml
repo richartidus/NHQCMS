@@ -17,18 +17,24 @@
         <tbody>
             @foreach (var item in Model)
             {
-                <tr>
-                    @if (item.Archived)
+                    if (item.Archived)
                     {
-
+                        <tr>
+                            <td class="grayout">@item.Name</td>
+                            <td class="grayout">@item.Abbreviation</td>
+                            <td class="grayout text-right">
+                                @Html.ActionLink("Reinstate", "UnArchive", "MilitaryService", new { @id = item.Id }, new { @class = "btn btn-default reInstate"})
+                            </td>
+                        </tr>
                     }
                     else
                     {
-                        <td>@Html.ActionLink(item.Name, "Details", "MilitaryService", new { @id = item.Id }, null)</td>
-                        <td>@Html.DisplayFor(modelItem => item.Abbreviation)</td>
-                        <td class="text-right">@Html.ActionLink("Archive", "Archive", "MilitaryService", new { @id = item.Id }, new { @class = "btn btn-sm btn-default" }) </td>
+                        <tr>
+                            <td>@Html.ActionLink(item.Name, "Details", "MilitaryService", new { @id = item.Id }, null)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Abbreviation)</td>
+                            <td class="text-right">@Html.ActionLink("Archive", "Archive", "MilitaryService", new { @id = item.Id }, new { @class = "btn btn-sm btn-default" }) </td>
+                        </tr>
                     }
-                </tr>
             }
         </tbody>
     </table>
