@@ -1,7 +1,7 @@
 # Script updates the NATO CMS SharePoint solution to the latest version.
 # The script will attempt to install the 'NATO CMS SharePoint Integration.wsp' located in the same folder as this script.
 
-param([string]$PackageUri, [bool]$Confirm = $true)
+param([string]$PackageUri, [string]$SiteUrl, [bool]$Confirm = $true)
 
 #############
 # FUNCTIONS #
@@ -167,6 +167,36 @@ function InstallSolution($PackagePath)
     #>
 }
 
+function EnableFeature($siteUrl, $featureName)
+{
+	$enabledFeature = Get-SPFeature -Site:$siteUrl -Identity:$featureName -ErrorAction:SilentlyContinue
+	if($enabledFeature -eq $null)
+	{
+		Write-Host "Feature $featureName not enabled, enabling."
+		Enable-SPFeature -Url:$siteUrl -Identity:$featureName
+	}
+	else
+	{
+		Write-Host "Feature $featureName is already enabled, upgrading."
+		$enabledFeature.Upgrade($false)
+	}
+
+    <#
+    .SYNOPSIS
+    Enables/upgrades a SharePoint feature.
+
+    .DESCRIPTION
+    Enables a SharePoint feature.
+    If the feature is enabled already, upgrades it.
+
+    .PARAMETER siteUrl
+    The URL to the site collection the feature is to be enabled on.
+
+	.PARAMETER featureName
+    The identity of the feature to enable/upgrade.
+    #>
+}
+
 function DownloadFile($FileUri, $OutputFilename)
 {
 	Write-Host "Downloading file from: $FileUri"
@@ -215,3 +245,6 @@ if($installedSolution -ne $null)
 
 $currentFolder = Get-Location
 InstallSolution "$currentFolder\$solutionName"
+
+EnableFeature $SiteUrl "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature"
+EnableFeature $SiteUrl "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature"
