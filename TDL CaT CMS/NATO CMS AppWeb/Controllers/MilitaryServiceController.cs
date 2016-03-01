@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult Details(MilitaryServiceViewModel viewModel)
         {
-            var returnResult = default(ActionResult);
+            ActionResult returnResult = View(viewModel);
             if (ModelState.IsValid)
             {
                 try
@@ -99,13 +99,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         ModelState.AddModelError(modelError.Key, modelError.Value);
                     }
-
-                    returnResult = View(viewModel);
                 }
-            }
-            else
-            {
-                returnResult = View(viewModel);
             }
 
             return returnResult;

@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Services.MilitaryServices
         /// <param name="militaryService">Military service to save to the database.</param>
         public void SaveMilitaryService(MilitaryService militaryService)
         {
-            ValidateMilitaryServiceViewModel(militaryService);
+            ValidateMilitaryServiceModel(militaryService);
             var militaryServiceDomainModel = new MilitaryService(militaryService.Id)
             {
                 Abbreviation = militaryService.Abbreviation,
@@ -71,7 +71,7 @@ namespace Nato.Cms.Domain.Services.MilitaryServices
         /// If they do, add model errors to the model state.
         /// </summary>
         /// <param name="domainModel">Domain model to validate.</param>
-        private void ValidateMilitaryServiceViewModel(MilitaryService domainModel)
+        private void ValidateMilitaryServiceModel(MilitaryService domainModel)
         {
             var exception = new ModelInvalidException();
             if (NameExists(domainModel))
