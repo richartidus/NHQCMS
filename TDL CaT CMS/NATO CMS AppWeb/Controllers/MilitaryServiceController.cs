@@ -84,6 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model containing updating information.</param>
         /// <returns>Details page containing model errors, or the index page for a <see cref="MilitaryService"/> object.</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Details(MilitaryServiceViewModel viewModel)
         {
             ActionResult returnResult = View(viewModel);
@@ -119,6 +120,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Data from the view.</param>
         /// <returns>Back to the Index page.</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult New(MilitaryServiceViewModel viewModel)
         {
             ActionResult returnResult = View(viewModel);
