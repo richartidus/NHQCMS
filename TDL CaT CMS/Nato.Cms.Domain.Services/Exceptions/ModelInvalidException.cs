@@ -1,9 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Web.Mvc;
 
 namespace Nato.Cms.Domain.Services.Exceptions
 {
@@ -12,7 +8,6 @@ namespace Nato.Cms.Domain.Services.Exceptions
     /// </summary>
     public class ModelInvalidException : Exception
     {
-
         /// <summary>
         /// Initializes a new instance of the <see cref="ModelInvalidException"/> class.
         /// </summary>

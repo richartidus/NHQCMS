@@ -2,7 +2,6 @@
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Models.Domain;
 using System.Linq;
-using System;
 
 namespace Nato.Cms.Domain.Services.MilitaryServices
 {

@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Postback action for adding a new <see cref="MilitaryServiceViewModel"/>.
+        /// Post back action for adding a new <see cref="MilitaryServiceViewModel"/>.
         /// </summary>
         /// <param name="viewModel">Data from the view.</param>
         /// <returns>Back to the Index page.</returns>
@@ -151,6 +151,7 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModelBuilder = new MilitaryServiceViewModelBuilder();
             var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
             var viewModel = viewModelBuilder.SetDomainModel(militaryService).Build();
+
             return View(viewModel);
         }
 
@@ -181,7 +182,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult UnArchive (int id)
         {
             var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
-            if(militaryService != null)
+            if (militaryService != null)
             {
                 _militaryService_Service.UnArchive(militaryService);
             }
