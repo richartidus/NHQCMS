@@ -83,6 +83,26 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
         }
 
         /// <summary>
+        /// Ensure that when a <see cref="MilitaryService"/> is passed to the Archive service
+        /// that the archive field is set to true.
+        /// </summary>
+        [TestMethod]
+        public void Archive_GivenMilitaryService_SaveAsArchived()
+        {
+            var savedMilitaryService = default(MilitaryService);
+            var mockUnitOfwork = GetTestUnitOfWork();
+            var militaryServiceToSave = new MilitaryServiceViewModel() { Id = 5, Name = "Test Service 5" };
+            var service = new MilitaryServices.MilitaryServiceService(mockUnitOfwork.Object);
+            mockUnitOfwork.Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>()
+                .Save(It.IsAny<MilitaryService>()))
+                .Callback<MilitaryService>((mService) => savedMilitaryService = mService);
+
+            service.Archive(militaryServiceToSave.ToDomainModel());
+
+            Assert.IsTrue(savedMilitaryService.Archived);
+        }
+
+        /// <summary>
         /// Return a test <see cref="UnitOfWork"/> object for use in tests.
         /// </summary>
         /// <returns>Test <see cref="UnitOfWork"/> object.</returns>

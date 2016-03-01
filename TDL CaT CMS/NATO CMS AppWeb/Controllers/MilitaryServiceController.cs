@@ -137,5 +137,21 @@ namespace Nato.Cms.App.Web.Controllers
 
             return returnResult;
         }
+
+        /// <summary>
+        /// Archive the <see cref="MilitaryService"/>.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="MilitaryService"/> to archive.</param>
+        /// <returns>Back to the Index page.</returns>
+        public ActionResult Archive(int id)
+        {
+            var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
+            if (militaryService != null)
+            {
+                _militaryService_Service.Archive(militaryService);
+            }
+
+            return View("Index");
+        }
     }
 }

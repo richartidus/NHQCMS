@@ -41,6 +41,17 @@ namespace Nato.Cms.Domain.Services.MilitaryServices
         }
 
         /// <summary>
+        /// Set the <see cref="MilitaryService"/> to archived.
+        /// </summary>
+        /// <param name="militaryService">The <see cref="MilitaryService"/> to archive.</param>
+        public void Archive(MilitaryService militaryService)
+        {
+            militaryService.Archived = true;
+            _unitOfWork.GetRepository<MilitaryService>()
+                .Save(militaryService);
+        }
+
+        /// <summary>
         /// Boolean value indicating whether an abbreviation value exists within the database.
         /// </summary>
         /// <param name="militaryServiceToExclude">The military service object to exclude from searching.</param>
