@@ -102,5 +102,40 @@ namespace Nato.Cms.App.Web.Controllers
 
             return returnResult;
         }
+
+        /// <summary>
+        /// Returns a view for creating a <see cref="MilitaryService"/>.
+        /// </summary>
+        /// <returns>A view for creating a new Military Service.</returns>
+        [HttpGet]
+        public ActionResult New()
+        {
+            return View(new MilitaryServiceViewModel());
+        }
+
+        /// <summary>
+        /// Postback action for adding a new <see cref="MilitaryServiceViewModel"/>.
+        /// </summary>
+        /// <param name="viewModel">Data from the view.</param>
+        /// <returns>Back to the Index page.</returns>
+        [HttpPost]
+        public ActionResult New(MilitaryServiceViewModel viewModel)
+        {
+            ActionResult returnResult = View(viewModel);
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _militaryService_Service.SaveMilitaryService(viewModel.ToDomainModel());
+                    returnResult = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException ex)
+                {
+                    ModelState.AddModelErrors(ex.ModelErrors);
+                }
+            }
+
+            return returnResult;
+        }
     }
 }

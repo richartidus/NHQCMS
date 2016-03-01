@@ -1045,6 +1045,7 @@
     <None Include="Views\ChangeProposalConverter\_ChangeProposalConverterPartialView.cshtml" />
     <Content Include="Views\MilitaryService\Index.cshtml" />
     <Content Include="Views\MilitaryService\Details.cshtml" />
+    <Content Include="Views\MilitaryService\New.cshtml" />
     <None Include="Web.Staging.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
