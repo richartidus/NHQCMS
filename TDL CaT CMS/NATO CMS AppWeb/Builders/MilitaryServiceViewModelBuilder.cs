@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Builders
         /// </summary>
         /// <param name="model">The model to set.</param>
         /// <returns>This object.</returns>
-        public MilitaryServiceViewModelBuilder SetViewModel(MilitaryService model)
+        public MilitaryServiceViewModelBuilder SetDomainModel(MilitaryService model)
         {
             _militaryService = model;
 

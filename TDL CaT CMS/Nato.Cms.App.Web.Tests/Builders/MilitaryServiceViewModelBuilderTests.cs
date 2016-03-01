@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         {
             var builder = new MilitaryServiceViewModelBuilder();
 
-            builder.SetViewModel(GetTestMilitaryService());
+            builder.SetDomainModel(GetTestMilitaryService());
 
             Assert.AreEqual(MilitaryServiceId, builder.Build().Id);
         }
@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         {
             var builder = new MilitaryServiceViewModelBuilder();
 
-            builder.SetViewModel(GetTestMilitaryService());
+            builder.SetDomainModel(GetTestMilitaryService());
 
             Assert.AreEqual(Name, builder.Build().Name);
         }
@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         {
             var builder = new MilitaryServiceViewModelBuilder();
 
-            builder.SetViewModel(GetTestMilitaryService());
+            builder.SetDomainModel(GetTestMilitaryService());
 
             Assert.AreEqual(Abbreviation, builder.Build().Abbreviation);
         }
@@ -98,7 +98,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         {
             var builder = new MilitaryServiceViewModelBuilder();
 
-            builder.SetViewModel(GetTestMilitaryService());
+            builder.SetDomainModel(GetTestMilitaryService());
 
             Assert.AreEqual(Archived, builder.Build().Archived);
         }

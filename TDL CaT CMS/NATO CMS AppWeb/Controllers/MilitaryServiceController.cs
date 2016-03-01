@@ -50,19 +50,17 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            throw new NotImplementedException();
-            //var militaryServiceViewModels = new List<MilitaryServiceViewModel>();
-            //var militaryServices = UnitOfWork.GetRepository<MilitaryService>().Get(true);
-            //foreach (var service in militaryServices)
-            //{
-            //    var viewModel = MilitaryServiceViewModelBuilder
-            //        .NewBuilder()
-            //        .CreateViewModel(service)
-            //        .Build();
-            //    militaryServiceViewModels.Add(viewModel);
-            //}
+            var militaryServiceViewModels = new List<MilitaryServiceViewModel>();
+            var militaryServices = UnitOfWork.GetRepository<MilitaryService>().Get(true);
+            var builder = new MilitaryServiceViewModelBuilder();
+            foreach (var model in militaryServices)
+            {
+                var viewModel = builder.SetDomainModel(model)
+                    .Build();
+                militaryServiceViewModels.Add(viewModel);
+            }
 
-            //return View(militaryServiceViewModels);
+            return View(militaryServiceViewModels);
         }
 
         /// <summary>
@@ -73,14 +71,12 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Details(int id)
         {
-            throw new NotImplementedException();
-            // var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
-            //var viewModel = MilitaryServiceViewModelBuilder
-            //    .NewBuilder()
-            //    .CreateViewModel(militaryService)
-            //    .Build();
-            //return View(viewModel);
+            var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
+            var builder = new MilitaryServiceViewModelBuilder();
+            var viewModel = builder.SetDomainModel(militaryService)
+                .Build();
 
+            return View(viewModel);
         }
 
         /// <summary>
