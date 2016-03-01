@@ -4,6 +4,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
@@ -20,54 +21,45 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
     public class MilitaryServiceServiceTests
     {
         /// <summary>
-        /// Test that requesting an abbreviation check returns true if the abbreviation is present.
+        /// Test that saving with an incorrect abbreviation within the model state
+        /// throws a <see cref="ModelInvalidException"/>.
         /// </summary>
         [TestMethod]
-        public void AbbreviationExists_GivenAbbreviation_ReturnsTrueIfContains()
+        public void SaveMilitaryService_GivenAbbreviationThatExists_ThrowsModelStateException()
         {
             var mockUnitOfWork = GetTestUnitOfWork();
-            var militaryServiceToSearch = new MilitaryServiceViewModel() { Id = 1, Abbreviation = "hip" };
+            var militaryServiceToSave = new MilitaryServiceViewModel() { Id = 1, Name = "Test Service", Abbreviation = "POP" };
             var service = new MilitaryServices.MilitaryServiceService(mockUnitOfWork.Object);
-            var exists = service.AbbreviationExists(militaryServiceToSearch.ToDomainModel());
-            Assert.IsTrue(exists);
+            try
+            {
+                service.SaveMilitaryService(militaryServiceToSave.ToDomainModel());
+                Assert.Fail("Invalid Model Exception not thrown.");
+            }
+            catch (ModelInvalidException ex)
+            {
+                Assert.IsTrue(ex.ModelErrors.Any(error => error.Key == nameof(militaryServiceToSave.Abbreviation)));
+            }
         }
 
         /// <summary>
-        /// Test that requesting an abbreviation check returns false if the abbreviation is not present.
+        /// Test that saving with an incorrect name within the model state
+        /// throws a <see cref="ModelInvalidException"/>.
         /// </summary>
         [TestMethod]
-        public void AbbreviationExists_GivenAbbreviation_ReturnsFalseIfNotContains()
-        {
-            var mockUnitOfWork = GetTestUnitOfWork();
-            var militaryServiceToSearch = new MilitaryServiceViewModel() { Id = 1, Abbreviation = "TES" };
-            var service = new MilitaryServices.MilitaryServiceService(mockUnitOfWork.Object);
-            var exists = service.AbbreviationExists(militaryServiceToSearch.ToDomainModel());
-            Assert.IsFalse(exists);
-        }
-
-        /// <summary>
-        /// Test that requesting a name check returns true if the name is present.
-        /// </summary>
-        [TestMethod]
-        public void NameExists_GivenName_ReturnsTrueIfContains()
+        public void SaveMilitaryService_GivenNameThatExists_ThrowsModelStateException()
         {
             var mockUnitOfwork = GetTestUnitOfWork();
-            var militaryServiceToSearch = new MilitaryServiceViewModel() { Id = 1, Name = "Test Service 3" };
+            var militaryServiceToSave = new MilitaryServiceViewModel() { Id = 1, Abbreviation = "BLA", Name = "Test Service 2" };
             var service = new MilitaryServices.MilitaryServiceService(mockUnitOfwork.Object);
-            var exists = service.NameExists(militaryServiceToSearch.ToDomainModel());
-            Assert.IsTrue(exists);
-        }
-
-        /// <summary>
-        /// Test that requesting a name check returns false if the name is not present.
-        /// </summary>
-        public void NameExists_GivenName_ReturnsFalseIfNotContains()
-        {
-            var mockUnitOfwork = GetTestUnitOfWork();
-            var militaryServiceToSearch = new MilitaryServiceViewModel() { Id = 1, Name = "Test Service 1" };
-            var service = new MilitaryServices.MilitaryServiceService(mockUnitOfwork.Object);
-            var exists = service.NameExists(militaryServiceToSearch.ToDomainModel());
-            Assert.IsFalse(exists);
+            try
+            {
+                service.SaveMilitaryService(militaryServiceToSave.ToDomainModel());
+                Assert.Fail("Invalid Model Exception not thrown.");
+            }
+            catch (ModelInvalidException ex)
+            {
+                Assert.IsTrue(ex.ModelErrors.Any(error => error.Key == nameof(militaryServiceToSave.Name)));
+            }
         }
 
         /// <summary>
