@@ -172,7 +172,7 @@ else
 
                                 <div class="input-group" style="max-width: 450px;">
                                     <span class="input-group-addon">Actual User Type</span>
-                                    @Html.DropDownListFor(model => approvalRequest.ActualRole, approvalRequest.UserTypes, string.Empty, new { @class = "form-control" })
+                                    @Html.DropDownListFor(model => Model.ActualRole, approvalRequest.UserTypes, string.Empty, new { @class = "form-control" })
                                     <span class="input-group-btn">
                                         <button name="Action" value="Approve" class="btn btn-success"><span class="glyphicon glyphicon-ok"></span> Approve</button>
                                     </span>
