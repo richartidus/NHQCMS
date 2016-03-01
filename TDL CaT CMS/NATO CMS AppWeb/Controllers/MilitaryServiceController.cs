@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.App.Web.Builders;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
@@ -95,10 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 catch (ModelInvalidException ex)
                 {
-                    foreach (var modelError in ex.ModelErrors)
-                    {
-                        ModelState.AddModelError(modelError.Key, modelError.Value);
-                    }
+                    ModelState.AddModelErrors(ex.ModelErrors);
                 }
             }
 
