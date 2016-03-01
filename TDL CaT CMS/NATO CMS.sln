@@ -1,4 +1,5 @@
-﻿Microsoft Visual Studio Solution File, Format Version 12.00
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 14
 VisualStudioVersion = 14.0.24720.0
 MinimumVisualStudioVersion = 10.0.40219.1
@@ -9,8 +10,6 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.App.Web", "NATO CMS AppWeb\Nato.Cms.App.Web.csproj", "{3AE3988B-A593-473C-A248-174A3D4864C6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.App.Web.Tests", "Nato.Cms.App.Web.Tests\Nato.Cms.App.Web.Tests.csproj", "{53C0C85C-179A-4AAD-8F8C-F7E95575BD52}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.App.Web.Tests.Ui", "Nato.Cms.App.Web.Tests.Ui\Nato.Cms.App.Web.Tests.Ui.csproj", "{349CB3A0-5359-44FD-B62D-4631B7744130}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Models.Domain", "Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj", "{26ACE502-DCAA-4046-B780-BB67F0248A0E}"
 EndProject
@@ -69,11 +68,6 @@ Global
 		{53C0C85C-179A-4AAD-8F8C-F7E95575BD52}.Release|Any CPU.Build.0 = Release|Any CPU
 		{53C0C85C-179A-4AAD-8F8C-F7E95575BD52}.Staging|Any CPU.ActiveCfg = Staging|Any CPU
 		{53C0C85C-179A-4AAD-8F8C-F7E95575BD52}.Staging|Any CPU.Build.0 = Staging|Any CPU
-		{349CB3A0-5359-44FD-B62D-4631B7744130}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{349CB3A0-5359-44FD-B62D-4631B7744130}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{349CB3A0-5359-44FD-B62D-4631B7744130}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{349CB3A0-5359-44FD-B62D-4631B7744130}.Release|Any CPU.Build.0 = Release|Any CPU
-		{349CB3A0-5359-44FD-B62D-4631B7744130}.Staging|Any CPU.ActiveCfg = Release|Any CPU
 		{26ACE502-DCAA-4046-B780-BB67F0248A0E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{26ACE502-DCAA-4046-B780-BB67F0248A0E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{26ACE502-DCAA-4046-B780-BB67F0248A0E}.Release|Any CPU.ActiveCfg = Release|Any CPU

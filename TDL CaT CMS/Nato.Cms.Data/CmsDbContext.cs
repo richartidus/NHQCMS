@@ -106,6 +106,8 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new McmDocumentMap());
             modelBuilder.Configurations.Add(new ImsmDocumentMap());
             modelBuilder.Configurations.Add(new ImswmDocumentMap());
+            modelBuilder.Configurations.Add(new PasswordResetMap());
+            modelBuilder.Configurations.Add(new MilitaryServiceMap());
         }
 
         /// <summary>

@@ -880,6 +880,18 @@
     <Compile Include="Migrations\201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.Designer.cs">
       <DependentUpon>201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201602231627124_AddPasswordResetModel.cs" />
+    <Compile Include="Migrations\201602231627124_AddPasswordResetModel.Designer.cs">
+      <DependentUpon>201602231627124_AddPasswordResetModel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201602251659122_AddMilitaryService.cs" />
+    <Compile Include="Migrations\201602251659122_AddMilitaryService.Designer.cs">
+      <DependentUpon>201602251659122_AddMilitaryService.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201602251711335_AddMilitaryServiceToUser.cs" />
+    <Compile Include="Migrations\201602251711335_AddMilitaryServiceToUser.Designer.cs">
+      <DependentUpon>201602251711335_AddMilitaryServiceToUser.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -970,12 +982,14 @@
     <Compile Include="ModelMapping\ImsHeaderLogoMap.cs" />
     <Compile Include="ModelMapping\ImsmDocumentMap.cs" />
     <Compile Include="ModelMapping\ImstamDocumentMap.cs" />
+    <Compile Include="ModelMapping\MilitaryServiceMap.cs" />
     <Compile Include="ModelMapping\Nhqc3sDocumentModelMap.cs" />
     <Compile Include="ModelMapping\ImswmDocumentMap.cs" />
     <Compile Include="ModelMapping\McmDocumentMap.cs" />
     <Compile Include="ModelMapping\PaperMap.cs" />
     <Compile Include="ModelMapping\HomeGroupModelMap.cs" />
     <Compile Include="ModelMapping\HomePageLinkMap.cs" />
+    <Compile Include="ModelMapping\PasswordResetMap.cs" />
     <Compile Include="ModelMapping\RevisionMap.cs" />
     <Compile Include="ModelMapping\LogEntryMap.cs" />
     <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
@@ -1694,6 +1708,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.resx">
       <DependentUpon>201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602231627124_AddPasswordResetModel.resx">
+      <DependentUpon>201602231627124_AddPasswordResetModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602251659122_AddMilitaryService.resx">
+      <DependentUpon>201602251659122_AddMilitaryService.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602251711335_AddMilitaryServiceToUser.resx">
+      <DependentUpon>201602251711335_AddMilitaryServiceToUser.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

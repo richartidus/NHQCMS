@@ -176,13 +176,17 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\LessTransform.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
     <Compile Include="Controllers\ActionItemController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
     <Compile Include="Controllers\AgreeAgendaController.cs" />
+    <Compile Include="Controllers\ChangeProposalConverterController.cs" />
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Controllers\ResetPasswordController.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalResolver.cs" />
     <Compile Include="Helpers\SharePointDocumentHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
     <Compile Include="Controllers\ReviewController.cs" />
@@ -214,12 +218,17 @@
     <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
+    <Compile Include="Models\PendingAccountApprovalViewModel.cs" />
+    <Compile Include="Models\RequestResetPasswordViewModel.cs" />
+    <Compile Include="Models\ResetPasswordViewModel.cs" />
+    <Compile Include="Models\SingleDocumentConverterViewModel.cs" />
     <Compile Include="Ninject\GroupLogoServiceDependancyResolver.cs" />
     <Compile Include="Ninject\ImsHeaderLogoServiceDependancyResolver.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
+    <Content Include="Scripts\Helpers\modalHelpers.js" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\LogoController.cs" />
@@ -1027,6 +1036,13 @@
     <Content Include="Views\ImsHeaderLogo\_DeleteHeaderLogoModal.cshtml" />
     <Content Include="Views\Documents\CheckIn.cshtml" />
     <Content Include="Views\DocumentReview\_AddContributerModal.cshtml" />
+    <Content Include="Views\ResetPassword\Index.cshtml" />
+    <Content Include="Views\ResetPassword\Success.cshtml" />
+    <Content Include="Views\ResetPassword\Reset.cshtml" />
+    <None Include="Views\ChangeProposalConverter\_ChangeProposalConverterPartialView.cshtml" />
+    <None Include="Web.Staging.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -206,12 +206,6 @@ namespace Nato.Cms.App.Web.Models
         public int? AssociatedBodyId { get; set; }
 
         /// <summary>
-        /// ID of the NATO agency the user is associated with.
-        /// </summary>
-        [DisplayName("NATO Agency")]
-        public int? NatoAgencyId { get; set; }
-
-        /// <summary>
         /// The reason the user is requesting access.
         /// </summary>
         [Required]
@@ -256,11 +250,6 @@ namespace Nato.Cms.App.Web.Models
         /// List of support staff for the support staff drop-down.
         /// </summary>
         public SelectList SupportStaffs { get; set; }
-
-        /// <summary>
-        /// List of NATO agencies for the NATO agency drop-down.
-        /// </summary>
-        public SelectList NatoAgencies { get; set; }
 
         #endregion
     }

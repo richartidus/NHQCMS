@@ -18,6 +18,7 @@ using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using CmsUser = Nato.Cms.Models.Domain.User;
+using Nato.Cms.Domain.Services.RequestAccessService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -31,15 +32,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Handler to use for sending emails.
         /// </summary>
-        private readonly IMailHandler m_mailHandler;
+        private readonly IMailHandler _mailHandler;
 
         /// <summary>
         /// Service for working with URLs.
         /// </summary>
-        private readonly IUrlService m_urlService;
+        private readonly IUrlService _urlService;
 
         /// <summary>
-        /// Create a new RequestAccessController and set repository members.
+        /// Service for working with access requests.
+        /// </summary>
+        private readonly RequestAccessService _requestAccessService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RequestAccessController"/> class.
         /// </summary>
         /// <param name="logger">Service for adding log entries.</param>
         /// <param name="unitOfWork">Repositories to use for data access.</param>
@@ -56,8 +62,9 @@ namespace Nato.Cms.App.Web.Controllers
             IMailHandler mailHandler)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            m_urlService = urlService;
-            m_mailHandler = mailHandler;
+            _requestAccessService = new RequestAccessService(unitOfWork);
+            _urlService = urlService;
+            _mailHandler = mailHandler;
         }
 
         /// <summary>
@@ -81,7 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index(AccessRequestViewModel model)
         {
             var view = default(ActionResult);
-
+            model.UserType = GetCorrectUserType(model);
             var validationResult = new AccessRequestValidator(model, UnitOfWork).Validate();
 
             if (!ModelState.IsValid || !validationResult.IsValid)
@@ -102,8 +109,8 @@ namespace Nato.Cms.App.Web.Controllers
                         var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(
                             model,
                             UnitOfWork,
-                            m_urlService,
-                            m_mailHandler);
+                            _urlService,
+                            _mailHandler);
 
                         workflow.CreateRequest(model);
                         workflow.NotifySubmission();
@@ -226,30 +233,20 @@ namespace Nato.Cms.App.Web.Controllers
                 "Id",
                 "Name");
 
-            model.NatoAgencies = new SelectList(new List<SelectListItem>());
-            if (model.OrganisationId != null)
-            {
-                model.NatoAgencies = new SelectList(
-                    GetRepository<NatoAgency>()
-                        .Get(agency => agency.SeniorNatoBody.Id == model.OrganisationId)
-                        .OrderBy(natoAgency => natoAgency.Name),
-                    "Id",
-                    "Name");
-            }
-
             model.NatoNations = GetRepository<Community>().GetNatoCommunity().Nations;
 
             return model;
         }
 
         /// <summary>
-        /// Gets a list of NATO organisations from the DB with the NHQC3S organisation added to it.
+        /// Gets a list of NATO agencies from the DB with the NHQC3S organisation added to it.
         /// </summary>
-        /// <returns>List of NATO organisations.</returns>
-        private List<NatoBody> GetOrganisations()
+        /// <returns>List of NATO agencies.</returns>
+        private List<NatoAgency> GetOrganisations()
         {
-            var organisations = GetRepository<NatoBody>().Get().ToList();
-            organisations.Add(new NatoBody("NHQC3S", (int)CmsUser.NatoOrganisations.NHQC3S));
+            var organisations = GetRepository<NatoAgency>().Get().ToList();
+            var nhqc3sBody = new NatoBody("NHQC3S", (int)CmsUser.NatoOrganisations.NHQC3S);
+            organisations.Add(new NatoAgency("NHQC3S", nhqc3sBody, (int)CmsUser.NatoOrganisations.NHQC3S));
             organisations = organisations.OrderBy(natoBody => natoBody.Name).ToList();
 
             return organisations;
@@ -292,6 +289,48 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Return a JSON result as to whether a specified group contains activated users of a specific nation.
+        /// </summary>
+        /// <param name="groupId">Id of the group to check if activated users exist for.</param>
+        /// <param name="nationId">Id of the nation to check if activated users exist for within a group.</param>
+        /// <returns>Boolean value indicating whether the specified group contains activated users of a specific nation.</returns>
+        [HttpPost]
+        public JsonResult GroupContainsUsersOfNation(int groupId, int nationId)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            var nation = GetRepository<Nation>().Get(nationId);
+            var hasUsers = _requestAccessService.GroupHasUsers(group, nation);
+            var json = new
+            {
+                HasUsers = hasUsers
+            };
+
+            return Json(json);
+        }
+
+        /// <summary>
+        /// Return the correct user type for an access request, depending on whether a group has users of a specified nation.
+        /// </summary>
+        /// <param name="model">Access request provided from the view.</param>
+        /// <returns>The correct user type for an access request.</returns>
+        private Role? GetCorrectUserType(AccessRequestViewModel model)
+        {
+            var userType = model.UserType;
+            if (model.GroupId.HasValue)
+            {
+                var group = GetRepository<Group>().Get(model.GroupId.Value);
+                var nation = GetRepository<Nation>().Get(model.NationId);
+                var groupHasUsers = _requestAccessService.GroupHasUsers(group, nation);
+                if (!groupHasUsers)
+                {
+                    userType = Role.NatoHeadOfDelegation;
+                }
+            }
+
+            return userType;
         }
     }
 }

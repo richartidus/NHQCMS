@@ -1,0 +1,39 @@
+﻿@using Nato.Cms.App.Web.Models
+@model RequestResetPasswordViewModel
+
+@{
+    ViewBag.Title = "Forgot Password";
+}
+
+<div class="row-fluid">
+    <div class="col-md-4 col-md-offset-4">
+        <h2>@ViewBag.Title</h2>
+        <div class="panel panel-default">
+            @using (Html.BeginForm(null, null, FormMethod.Post, new { @class = "form-horizontal reset-password-form" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="panel-body">
+                    @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
+
+                    <p>Please provide your email address. We will send you an email containing further instructions.</p>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.Email, new { @class = "col-md-2 control-label" })
+                        <div class="col-md-10">
+                            @Html.TextBoxFor(model => model.Email, new { @class = "form-control", autofocus = "autofocus", placeholder = "Enter your email address" })
+                            @Html.ValidationMessageFor(model => model.Email)
+                        </div>
+                    </div>
+                </div>
+                <div class="panel-footer text-right">
+                    <button class="btn btn-primary" type="submit">Send Password Reset Email</button>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

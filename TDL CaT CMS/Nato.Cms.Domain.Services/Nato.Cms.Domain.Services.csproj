@@ -186,6 +186,7 @@
     <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
     <Compile Include="PermissionService\Exceptions\ReleasabilityPermissionException.cs" />
     <Compile Include="PermissionService\Exceptions\GroupPermissionException.cs" />
+    <Compile Include="RequestAccessService\RequestAccessService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\IMembershipService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\AspMembershipService.cs" />
     <Compile Include="UserService\AspNet\ProfileService\IProfileService.cs" />
@@ -200,8 +201,10 @@
     <Compile Include="UserService\Exceptions\GroupAccountNotFoundException.cs" />
     <Compile Include="UserService\Exceptions\GroupAccountExistsException.cs" />
     <Compile Include="UserService\Exceptions\PasswordRequirementException.cs" />
+    <Compile Include="UserService\Exceptions\UserNotFoundException.cs" />
     <Compile Include="UserService\Exceptions\UserNotLoggedInException.cs" />
     <Compile Include="UserService\SystemUser.cs" />
+    <Compile Include="UserService\UserPasswordReset.cs" />
     <Compile Include="WordDocumentGeneration\ActionItemStatusDocument\AiStatusListWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentFactory.cs" />

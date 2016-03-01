@@ -171,6 +171,7 @@
     </Compile>
     <Compile Include="McmDocument.cs" />
     <Compile Include="MeetingManagement\BoldItem.cs" />
+    <Compile Include="MilitaryService.cs" />
     <Compile Include="Nhqc3sDocument.cs" />
     <Compile Include="NhqGroup.cs" />
     <Compile Include="Paper.cs" />
@@ -181,6 +182,7 @@
     <Compile Include="File.cs" />
     <Compile Include="PaperDocumentType.cs" />
     <Compile Include="AccountPermission.cs" />
+    <Compile Include="PasswordReset.cs" />
     <Compile Include="Revision.cs" />
     <Compile Include="HomeGroupLinkModel.cs" />
     <Compile Include="HomeGroupModel.cs" />

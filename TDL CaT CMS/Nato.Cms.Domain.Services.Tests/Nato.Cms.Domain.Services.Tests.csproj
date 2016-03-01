@@ -90,8 +90,15 @@
     <Compile Include="PermissionService\PermissionChecker_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RecordOfMovementAndRevisionsDataBlockWriterTests.cs" />
+    <Compile Include="RequestAccessService\RequestAccessServiceTests.cs" />
+    <Compile Include="UserService\SystemUserTests.cs" />
+    <Compile Include="UserService\UserPasswordResetTests.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\NATO CMS AppWeb\Nato.Cms.App.Web.csproj">
+      <Project>{3AE3988B-A593-473C-A248-174A3D4864C6}</Project>
+      <Name>Nato.Cms.App.Web</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
       <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
       <Name>Nato.Cms.Common</Name>
@@ -107,6 +114,10 @@
     <ProjectReference Include="..\Nato.Cms.Domain.Services\Nato.Cms.Domain.Services.csproj">
       <Project>{bc9368d2-4c87-46b8-afaa-44fedb78e3a7}</Project>
       <Name>Nato.Cms.Domain.Services</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Domain.Workflows.Tests\Nato.Cms.Domain.Workflows.Tests.csproj">
+      <Project>{C1B9EAFB-7F46-453F-BDE8-8EE46EC59E66}</Project>
+      <Name>Nato.Cms.Domain.Workflows.Tests</Name>
     </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Models.Domain.Tests\Nato.Cms.Models.Domain.Tests.csproj">
       <Project>{2efe49b0-00e3-4fc2-8a6c-7b569b7ffc50}</Project>

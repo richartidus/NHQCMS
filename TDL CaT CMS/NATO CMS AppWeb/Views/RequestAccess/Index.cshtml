@@ -72,12 +72,6 @@
             </div>
 
             <div class="form-group hide">
-                @Html.LabelFor(model => model.NatoAgencyId, "NATO Agency") <small class="optional-tag">Optional</small>
-                @Html.DropDownListFor(model => model.NatoAgencyId, Model.NatoAgencies, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.NatoAgencyId)
-            </div>
-
-            <div class="form-group hide">
                 @Html.LabelFor(model => model.Organisation)
                 @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Organisation)
@@ -193,7 +187,7 @@
         </div>
 
         <div class="col-md-12">
-            <hr/>
+            <hr />
 
             @Html.ActionLink("Cancel", "LogIn", new { controller = "User" }, new { @class = "btn btn-default" })
             <button class="btn btn-primary pull-right" type="submit">Send Request <span class="glyphicon glyphicon-send" style="padding-left: 5px;"></span></button>
@@ -235,9 +229,6 @@
         /// <field name="associatedBodyInput" type="Object">jQuery object of the Associated Body input element.</field>
         var associatedBodyInput;
 
-        /// <field name="natoAgencyInput" type="Object">jQuery object of the NATO Agency input element.</field>
-        var natoAgencyInput;
-
         /// <field name="organisationInput" type="Object">jQuery object of the Organisation / Company input element.</field>
         var organisationInput;
 
@@ -253,7 +244,7 @@
         /// <field name="initialNationalities" type="String">Original HTML of the Nationality input contents at page load.</field>
         var initialNationalities;
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             /// <summary>Runs initialisation functions once the DOM is ready.</summary>
 
             assignInputsToVars();
@@ -279,7 +270,6 @@
             nationalityInput = $("#@Html.IdFor(model => model.NationId)");
             natoOrganisationInput = $("#@Html.IdFor(model => model.OrganisationId)");
             associatedBodyInput = $("#@Html.IdFor(model => model.AssociatedBodyId)");
-            natoAgencyInput = $("#@Html.IdFor(model => model.NatoAgencyId)");
             organisationInput = $("#@Html.IdFor(model => model.Organisation)");
             positionInput = $("#@Html.IdFor(model => model.Position)");
             groupInput = $("#@Html.IdFor(model => model.GroupId)");
@@ -295,23 +285,17 @@
                 titleInput,
                 natoOrganisationInput,
                 associatedBodyInput,
-                natoAgencyInput,
                 organisationInput,
                 positionInput,
                 groupInput,
                 userTypeInput
             ];
 
-            jQuery.each(inputsToCheck, function(index, input) {
+            jQuery.each(inputsToCheck, function (index, input) {
                 if (input.val() !== "" || input.hasClass("input-validation-error")) {
                     inputHelpers.showInput(input);
                 }
             });
-
-            //Extra check to make sure NATO Agency is restored since it is optional but depends on NATO Organisation.
-            if (natoOrganisationInput.val() !== "" || natoOrganisationInput.hasClass("input-validation-error")) {
-                inputHelpers.showInput(natoAgencyInput);
-            }
         }
 
         function bindEventHandlers() {
@@ -320,6 +304,8 @@
             statusInput.change(onStatusChange);
             subStatusInput.change(onSubStatusChange);
             natoOrganisationInput.change(onNatoOrganisationChange);
+            groupInput.change(onGroupChange);
+            nationalityInput.change(onGroupChange);
         }
 
         function onStatusChange() {
@@ -327,7 +313,7 @@
 
             var selectedStatus = inputHelpers.getValueAsInt(statusInput);
 
-            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, natoAgencyInput, groupInput, userTypeInput];
+            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, groupInput, userTypeInput];
             if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
                 inputsToHide.push(organisationInput, positionInput);
             }
@@ -335,18 +321,18 @@
 
             var inputsToRequire = [];
             switch (selectedStatus) {
-            case Enum.Statuses.National:
-                inputsToRequire = [subStatusInput, organisationInput, groupInput, userTypeInput, positionInput];
-                break;
-            case Enum.Statuses.NATO:
-                inputsToRequire = [subStatusInput, natoOrganisationInput, positionInput];
-                break;
-            case Enum.Statuses.Industry:
-                inputsToRequire = [titleInput, groupInput, userTypeInput, organisationInput, positionInput];
-                break;
+                case Enum.Statuses.National:
+                    inputsToRequire = [subStatusInput, organisationInput, groupInput, userTypeInput, positionInput];
+                    break;
+                case Enum.Statuses.NATO:
+                    inputsToRequire = [subStatusInput, natoOrganisationInput, positionInput];
+                    break;
+                case Enum.Statuses.Industry:
+                    inputsToRequire = [titleInput, groupInput, userTypeInput, organisationInput, positionInput];
+                    break;
             }
 
-            jQuery.each(inputsToRequire, function(index, input) {
+            jQuery.each(inputsToRequire, function (index, input) {
                 inputHelpers.showAndRequireInput(input);
             });
 
@@ -362,12 +348,12 @@
             var selectedSubStatus = inputHelpers.getValueAsInt(subStatusInput);
 
             switch (selectedSubStatus) {
-            case Enum.SubStatuses.Military:
-                inputHelpers.showAndRequireInput(rankInput);
-                break;
-            case Enum.SubStatuses.Civilian:
-                inputHelpers.showAndRequireInput(titleInput);
-                break;
+                case Enum.SubStatuses.Military:
+                    inputHelpers.showAndRequireInput(rankInput);
+                    break;
+                case Enum.SubStatuses.Civilian:
+                    inputHelpers.showAndRequireInput(titleInput);
+                    break;
             }
         }
 
@@ -382,9 +368,7 @@
                 inputHelpers.showAndRequireInput(associatedBodyInput);
                 inputHelpers.showAndRequireInput(positionInput);
             } else if (!isNaN(selectedOrganisation)) {
-                loadNatoAgenciesForBody(selectedOrganisation);
                 inputsToHide = [associatedBodyInput];
-                inputHelpers.showInput(natoAgencyInput);
                 inputHelpers.showAndRequireInput(groupInput);
                 inputHelpers.showAndRequireInput(userTypeInput);
             } else {
@@ -394,36 +378,27 @@
             inputHelpers.hideInputs(inputsToHide);
         }
 
-        function loadNatoAgenciesForBody(natoBodyId) {
-            /// <summary>Loads NATO agencies from the server for the selected NATO body.</summary>
+        function onGroupChange() {
+            /// <summary>Event handler for when the Group field is changed. Will set User Type to Head of Delegation if no users exist in the group for the nation.</summary>
 
-            inputHelpers.disableForm(requestAccessForm);
-            $("#organisation-spinner").removeClass("hide");
-
-            $.ajax({
-                method: "POST",
-                url: "@Url.Action("GetAssociatedAgencies")",
-                data: { id: natoBodyId }
-            }).done(function(response) {
-                populateNatoAgencyDropdown(response.Values);
-
-                inputHelpers.enableForm(requestAccessForm);
-                $("#organisation-spinner").addClass("hide");
-            });
-        }
-
-        function populateNatoAgencyDropdown(newAgencies) {
-            /// <summary>Updates the NATO agency drop-down with the passed agencies.</summary>
-
-            natoAgencyInput.empty();
-
-            natoAgencyInput.append("<option/>");
-
-            jQuery.each(newAgencies, function(index, agency) {
-                natoAgencyInput.append(
-                    $("<option/>").val(agency.Id).text(agency.Name)
-                );
-            });
+            var selectedGroup = inputHelpers.getValueAsInt(groupInput);
+            var selectedNationality = inputHelpers.getValueAsInt(nationalityInput);
+            if (selectedGroup && selectedNationality) {
+                $.ajax({
+                    method: "POST",
+                    url: "@Url.Action("GroupContainsUsersOfNation")",
+                    dataType: "json",
+                    data: { groupId: selectedGroup, nationId: selectedNationality }
+                }).done(function (json) {
+                    if (!json.HasUsers) {
+                        userTypeInput.val(@((int)Nato.Cms.Models.Domain.Enums.Role.NatoHeadOfDelegation));
+                        inputHelpers.applyReadonlySelectList(userTypeInput);
+                    }
+                    else {
+                        inputHelpers.removeReadonlySelectList(userTypeInput);
+                    }
+                });
+            }
         }
 
         function updateNationalityDropdown(selectedStatus) {
