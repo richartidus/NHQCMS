@@ -1,12 +1,11 @@
-﻿using Nato.Cms.Domain.Services.Interfaces;
-using Nato.Cms.Models.Domain;
+﻿using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
     /// A view model for a <see cref="MilitaryService"/> entity.
     /// </summary>
-    public class MilitaryServiceViewModel : IMilitaryService
+    public class MilitaryServiceViewModel
     {
         /// <summary>
         /// Gets or sets the unique identifier for the view model.
@@ -27,5 +26,19 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets a value indicating whether the view model is archived.
         /// </summary>
         public bool Archived { get; set; }
+
+        /// <summary>
+        /// Convert this view model to it's corresponding.
+        /// </summary>
+        /// <returns>Domain model.</returns>
+        public MilitaryService ToDomainModel()
+        {
+            return new MilitaryService(Id)
+            {
+                Name = Name,
+                Abbreviation = Abbreviation,
+                Archived = Archived
+            };
+        }
     }
 }

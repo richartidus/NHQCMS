@@ -1,5 +1,4 @@
-﻿using Microsoft.Ajax.Utilities;
-using Nato.Cms.App.Web.Builders;
+﻿using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
@@ -8,9 +7,7 @@ using Nato.Cms.Domain.Services.MilitaryServices;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
-using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -91,7 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
             ValidateMilitaryServiceViewModel(viewModel);
             if (ModelState.IsValid)
             {
-                _militaryService_Service.SaveMilitaryService(viewModel);
+                _militaryService_Service.SaveMilitaryService(viewModel.ToDomainModel());
                 returnResult = RedirectToAction("Index");
             }
             else
@@ -109,12 +106,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model to validate.</param>
         private void ValidateMilitaryServiceViewModel(MilitaryServiceViewModel viewModel)
         {
-            if (_militaryService_Service.NameExists(viewModel))
+            if (_militaryService_Service.NameExists(viewModel.ToDomainModel()))
             {
                 ModelState.AddModelError(nameof(viewModel.Name), $"The Name {viewModel.Name} already exists.");
             }
 
-            if (_militaryService_Service.AbbreviationExists(viewModel))
+            if (_militaryService_Service.AbbreviationExists(viewModel.ToDomainModel()))
             {
                 ModelState.AddModelError(nameof(viewModel.Abbreviation), $"The Abbreviation {viewModel.Abbreviation} already exists.");
             }

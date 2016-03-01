@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
             var mockUnitOfWork = GetTestUnitOfWork();
             var militaryServiceToSearch = new MilitaryServiceViewModel() { Id = 1, Abbreviation = "hip" };
             var service = new MilitaryServices.MilitaryServiceService(mockUnitOfWork.Object);
-            var exists = service.AbbreviationExists(militaryServiceToSearch);
+            var exists = service.AbbreviationExists(militaryServiceToSearch.ToDomainModel());
             Assert.IsTrue(exists);
         }
 
@@ -41,7 +41,7 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
             var mockUnitOfWork = GetTestUnitOfWork();
             var militaryServiceToSearch = new MilitaryServiceViewModel() { Id = 1, Abbreviation = "TES" };
             var service = new MilitaryServices.MilitaryServiceService(mockUnitOfWork.Object);
-            var exists = service.AbbreviationExists(militaryServiceToSearch);
+            var exists = service.AbbreviationExists(militaryServiceToSearch.ToDomainModel());
             Assert.IsFalse(exists);
         }
 
@@ -54,7 +54,7 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
             var mockUnitOfwork = GetTestUnitOfWork();
             var militaryServiceToSearch = new MilitaryServiceViewModel() { Id = 1, Name = "Test Service 3" };
             var service = new MilitaryServices.MilitaryServiceService(mockUnitOfwork.Object);
-            var exists = service.NameExists(militaryServiceToSearch);
+            var exists = service.NameExists(militaryServiceToSearch.ToDomainModel());
             Assert.IsTrue(exists);
         }
 
@@ -66,7 +66,7 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
             var mockUnitOfwork = GetTestUnitOfWork();
             var militaryServiceToSearch = new MilitaryServiceViewModel() { Id = 1, Name = "Test Service 1" };
             var service = new MilitaryServices.MilitaryServiceService(mockUnitOfwork.Object);
-            var exists = service.NameExists(militaryServiceToSearch);
+            var exists = service.NameExists(militaryServiceToSearch.ToDomainModel());
             Assert.IsFalse(exists);
         }
 
@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
             var service = new MilitaryServices.MilitaryServiceService(mockUnitOfwork.Object);
             mockUnitOfwork.Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>().Save(It.IsAny<MilitaryService>())).Callback<MilitaryService>((mService) => savedMilitaryService = mService);
 
-            service.SaveMilitaryService(militaryServiceToSave);
+            service.SaveMilitaryService(militaryServiceToSave.ToDomainModel());
 
             Assert.AreEqual(savedMilitaryService.Id, militaryServiceToSave.Id);
             Assert.AreEqual(savedMilitaryService.Name, militaryServiceToSave.Name);

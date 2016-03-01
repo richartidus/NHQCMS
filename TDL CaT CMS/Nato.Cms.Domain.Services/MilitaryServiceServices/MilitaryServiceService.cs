@@ -1,5 +1,4 @@
 ﻿using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.Interfaces;
 using Nato.Cms.Models.Domain;
 using System.Linq;
 
@@ -29,7 +28,7 @@ namespace Nato.Cms.Domain.Services.MilitaryServices
         /// </summary>
         /// <param name="militaryServiceToExclude">The military service object to exclude from searching.</param>
         /// <returns>Boolean value indicating whether an abbreviation exists within the database.</returns>
-        public bool AbbreviationExists(IMilitaryService militaryServiceToExclude)
+        public bool AbbreviationExists(MilitaryService militaryServiceToExclude)
         {
             return _unitOfWork.GetRepository<MilitaryService>()
                 .Get(militaryService => militaryService.Abbreviation.ToLower() == militaryServiceToExclude.Abbreviation.ToLower()
@@ -42,7 +41,7 @@ namespace Nato.Cms.Domain.Services.MilitaryServices
         /// </summary>
         /// <param name="militaryServiceToExclude">The military service object to exclude from searching.</param>
         /// <returns>Boolean value indicating whether a name exists within the database.</returns>
-        public bool NameExists(IMilitaryService militaryServiceToExclude)
+        public bool NameExists(MilitaryService militaryServiceToExclude)
         {
             return _unitOfWork.GetRepository<MilitaryService>()
                   .Get(militaryService => militaryService.Name.ToLower() == militaryServiceToExclude.Name.ToLower()
@@ -54,7 +53,7 @@ namespace Nato.Cms.Domain.Services.MilitaryServices
         /// Saves a military service object to the database.
         /// </summary>
         /// <param name="militaryService">Military service to save to the database.</param>
-        public void SaveMilitaryService(IMilitaryService militaryService)
+        public void SaveMilitaryService(MilitaryService militaryService)
         {
             var militaryServiceDomainModel = new MilitaryService(militaryService.Id)
             {

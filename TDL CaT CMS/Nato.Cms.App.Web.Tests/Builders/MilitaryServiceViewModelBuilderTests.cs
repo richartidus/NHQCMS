@@ -106,7 +106,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         /// <summary>
         /// Return a new <see cref="MilitaryService"/> for test cases.
         /// </summary>
-        /// <returns>Test <see cref="MilitaryService"/> for test cases. </returns>
+        /// <returns>Test <see cref="MilitaryService"/> for test cases.</returns>
         private MilitaryService GetTestMilitaryService()
         {
             return new MilitaryService(MilitaryServiceId)
