@@ -32,7 +32,7 @@
                     <tr>
                         <td>@Html.ActionLink(item.Name, "Details", "MilitaryService", new { @id = item.Id }, null)</td>
                         <td>@Html.DisplayFor(modelItem => item.Abbreviation)</td>
-                        <td class="text-right">@Html.ActionLink("Archive", "Archive", "MilitaryService", new { @id = item.Id }, new { @class = "btn btn-sm btn-default" }) </td>
+                        <td class="text-right">@Html.ActionLink("Archive", "Archive", "MilitaryService", new { @id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
                     </tr>
                 }
             }
