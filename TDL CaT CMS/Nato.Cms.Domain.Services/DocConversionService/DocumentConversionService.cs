@@ -76,7 +76,7 @@ namespace Nato.Cms.Domain.Services.DocConversionService
         /// Setup a <see cref="ChangeProposalNumberGenerator"/> for creating a number for a Multi Link Change Proposal.
         /// </summary>
         /// <param name="changeProposal">Change proposal to create number generator for.</param>
-        /// <returns>Number generator for a Multi Link Change Proposal</returns>
+        /// <returns>Number generator for a Multi Link Change Proposal.</returns>
         private ChangeProposalNumberGenerator SetupNumberGenerator(ChangeProposal changeProposal)
         {
             var generator = new ChangeProposalNumberGenerator(_unitOfWork);
