@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Models
         public bool Archived { get; set; }
 
         /// <summary>
-        /// Convert this view model to it's corresponding.
+        /// Convert this view model to it's corresponding domain model.
         /// </summary>
         /// <returns>Domain model.</returns>
         public MilitaryService ToDomainModel()
