@@ -336,7 +336,7 @@
                 $.get('@Url.Action("GetConverterPartialView", "ChangeProposalConverter", new { id = Model.Id })', function (data) {
                     modalHelpers.setModalComplete($("#convertToMultiLinkModal"), data);
                 });
-            })
+            });
         });
     </script>
 }
