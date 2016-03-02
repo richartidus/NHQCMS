@@ -83,6 +83,7 @@
     <Compile Include="MockModels\AccountModels.cs" />
     <Compile Include="MockModels\CommunityModels.cs" />
     <Compile Include="MockModels\MeetingModels.cs" />
+    <Compile Include="MockModels\MilitaryServiceModel.cs" />
     <Compile Include="MockModels\NationModels.cs" />
     <Compile Include="MockModels\ReleasabilityModels.cs" />
     <Compile Include="MockModels\RevisionModels.cs" />

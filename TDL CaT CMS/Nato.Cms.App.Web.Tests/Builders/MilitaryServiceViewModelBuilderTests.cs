@@ -2,6 +2,7 @@
 using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Builders.Exceptions;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Builders
 {
@@ -11,26 +12,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
     [TestClass]
     public class MilitaryServiceViewModelBuilderTests
     {
-        /// <summary>
-        /// Id of the test <see cref="MilitaryService"/>.
-        /// </summary>
-        private const int MilitaryServiceId = 37;
-
-        /// <summary>
-        /// Name of the test <see cref="MilitaryService"/>.
-        /// </summary>
-        private const string Name = "A Test Service";
-
-        /// <summary>
-        /// Abbreviation of the test <see cref="MilitaryService"/>.
-        /// </summary>
-        private const string Abbreviation = "ATS";
-
-        /// <summary>
-        /// Archive setting of the test <see cref="MilitaryService"/>.
-        /// </summary>
-        private const bool Archived = true;
-
         /// <summary>
         /// Ensure that on not setting the Military Service that a Builder Exception is thrown.
         /// </summary>
@@ -55,10 +36,11 @@ namespace Nato.Cms.App.Web.Tests.Builders
         public void Build_GivenMilitaryService_AssociatesId()
         {
             var builder = new MilitaryServiceViewModelBuilder();
+            var service = MilitaryServiceModel.GetValidMilitaryService(1);
 
-            builder.SetDomainModel(GetTestMilitaryService());
+            builder.SetDomainModel(service);
 
-            Assert.AreEqual(MilitaryServiceId, builder.Build().Id);
+            Assert.AreEqual(service.Id, builder.Build().Id);
         }
 
         /// <summary>
@@ -69,10 +51,11 @@ namespace Nato.Cms.App.Web.Tests.Builders
         public void Build_GivenMilitaryService_AssociatedName()
         {
             var builder = new MilitaryServiceViewModelBuilder();
+            var service = MilitaryServiceModel.GetValidMilitaryService(1);
 
-            builder.SetDomainModel(GetTestMilitaryService());
+            builder.SetDomainModel(service);
 
-            Assert.AreEqual(Name, builder.Build().Name);
+            Assert.AreEqual(service.Name, builder.Build().Name);
         }
 
         /// <summary>
@@ -83,10 +66,11 @@ namespace Nato.Cms.App.Web.Tests.Builders
         public void Build_GivenMilitaryService_AssociatesAbbreviation()
         {
             var builder = new MilitaryServiceViewModelBuilder();
+            var service = MilitaryServiceModel.GetValidMilitaryService(1);
 
-            builder.SetDomainModel(GetTestMilitaryService());
+            builder.SetDomainModel(service);
 
-            Assert.AreEqual(Abbreviation, builder.Build().Abbreviation);
+            Assert.AreEqual(service.Abbreviation, builder.Build().Abbreviation);
         }
 
         /// <summary>
@@ -97,24 +81,11 @@ namespace Nato.Cms.App.Web.Tests.Builders
         public void Build_GivenMilitaryService_AssociatesArchived()
         {
             var builder = new MilitaryServiceViewModelBuilder();
+            var service = MilitaryServiceModel.GetValidMilitaryService(1);
 
-            builder.SetDomainModel(GetTestMilitaryService());
+            builder.SetDomainModel(service);
 
-            Assert.AreEqual(Archived, builder.Build().Archived);
-        }
-
-        /// <summary>
-        /// Return a new <see cref="MilitaryService"/> for test cases.
-        /// </summary>
-        /// <returns>Test <see cref="MilitaryService"/> for test cases.</returns>
-        private MilitaryService GetTestMilitaryService()
-        {
-            return new MilitaryService(MilitaryServiceId)
-            {
-                Abbreviation = Abbreviation,
-                Name = Name,
-                Archived = Archived
-            };
+            Assert.AreEqual(service.Archived, builder.Build().Archived);
         }
     }
 }
