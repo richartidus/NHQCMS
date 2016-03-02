@@ -368,12 +368,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="endDate">End date for the collaboration</param>
         /// <param name="revision">Revision to be collaborated on</param>
         /// <param name="collaborators">People to collaborate on document</param>
+        /// <param name="user">The user making the request</param>
+        /// <param name="message">Optional message to send to the collaborators.</param>
         /// <returns>Created collaboration document</returns>
         public DocumentCollaboration StartCollaboration(
             DateTime endDate,
             Revision revision,
             IEnumerable<Collaborator> collaborators,
-            SystemUser user)
+            SystemUser user,
+            string message = default(string))
         {
             ValidateStartCollaborationParameters(endDate, revision, collaborators);
             var collaboration = CreateCollaboration(endDate, revision, collaborators);
