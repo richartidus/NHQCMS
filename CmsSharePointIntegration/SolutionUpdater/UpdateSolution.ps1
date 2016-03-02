@@ -256,5 +256,7 @@ if($installedSolution -ne $null)
 $currentFolder = Get-Location
 InstallSolution "$currentFolder\$solutionName"
 
-EnableFeature $SiteUrl "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature"
-EnableFeature $SiteUrl "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature"
+#EnableFeature $SiteUrl "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature"
+#EnableFeature $SiteUrl "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature"
+
+psconfig -cmd upgrade -inplace b2b
