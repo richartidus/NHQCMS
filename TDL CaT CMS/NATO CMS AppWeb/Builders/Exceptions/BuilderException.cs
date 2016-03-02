@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Builders.Exceptions
         /// <param name="message">The message to create the exception with.</param>
         /// <param name="paramName">Name of the parameter that caused the Exception.</param>
         public BuilderException(string message, string paramName)
-            : base($"{message}, {paramName}")
+            : base($"{message} | Parameter: {paramName}")
         {
         }
 
