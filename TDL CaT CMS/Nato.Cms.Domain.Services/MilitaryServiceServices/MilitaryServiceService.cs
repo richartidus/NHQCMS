@@ -78,8 +78,8 @@ namespace Nato.Cms.Domain.Services.MilitaryServices
         private bool AbbreviationExists(MilitaryService militaryServiceToExclude)
         {
             return _unitOfWork.GetRepository<MilitaryService>()
-                .Get(militaryService => militaryService.Abbreviation.ToLower() == militaryServiceToExclude.Abbreviation.ToLower()
-                && militaryService.Id != militaryServiceToExclude.Id)
+                .Get(militaryService => militaryService.Id != militaryServiceToExclude.Id, true)
+                .Where(militaryService => militaryService.Abbreviation.ToLower() == militaryServiceToExclude.Abbreviation.ToLower())
                 .Any();
         }
 
@@ -91,8 +91,8 @@ namespace Nato.Cms.Domain.Services.MilitaryServices
         private bool NameExists(MilitaryService militaryServiceToExclude)
         {
             return _unitOfWork.GetRepository<MilitaryService>()
-                  .Get(militaryService => militaryService.Name.ToLower() == militaryServiceToExclude.Name.ToLower()
-                  && militaryService.Id != militaryServiceToExclude.Id)
+                  .Get(militaryService => militaryService.Id != militaryServiceToExclude.Id, true)
+                  .Where(militaryService => militaryService.Name.ToLower() == militaryServiceToExclude.Name.ToLower())
                   .Any();
         }
 
