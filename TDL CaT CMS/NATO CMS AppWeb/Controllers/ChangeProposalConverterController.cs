@@ -20,11 +20,6 @@ namespace Nato.Cms.App.Web.Controllers
     public class ChangeProposalConverterController : CmsController
     {
         /// <summary>
-        /// Pipeline to the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
-        /// <summary>
         /// Document conversion service for converting a single link document into a multi link document.
         /// </summary>
         private readonly DocumentConversionService _documentConversionService;
@@ -43,7 +38,6 @@ namespace Nato.Cms.App.Web.Controllers
             IProfileService profileService)
                 : base(logger, unitOfWork, membershipService, profileService)
         {
-            _unitOfWork = unitOfWork;
             _documentConversionService = new DocumentConversionService(unitOfWork);
         }
 
@@ -71,7 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Convert(SingleDocumentConverterViewModel viewModel)
         {
             // The Id of the Multi Document (the document details page that the user will be returned to).
-            var returnValue = RedirectToAction("Document", "Documents", new { id = viewModel.SingleLinkChangeProposalId});
+            var returnValue = RedirectToAction("Document", "Documents", new { id = viewModel.SingleLinkChangeProposalId });
 
             // Get the single document from the data provided in the view model.
             var singleDocument = GetRepository<ChangeProposal>()
