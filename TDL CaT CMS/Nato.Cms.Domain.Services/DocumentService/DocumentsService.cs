@@ -376,7 +376,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             Revision revision,
             IEnumerable<Collaborator> collaborators,
             SystemUser user,
-            string message = default(string))
+            string message = "")
         {
             ValidateStartCollaborationParameters(endDate, revision, collaborators);
             var collaboration = CreateCollaboration(endDate, revision, collaborators);
