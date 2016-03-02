@@ -30,6 +30,10 @@ namespace Nato.Cms.Data.Tests
                 .Returns<Expression<Func<TModel, bool>>, bool, bool>(
                     (expression, includeArchived, trackChanges) => samples.Where(expression.Compile()));
 
+            repository.Setup(repo => repo.Get(It.IsAny<Expression<Func<TModel, bool>>>(), true, false))
+                .Returns<Expression<Func<TModel, bool>>, bool, bool>(
+                    (expression, includeArchived, trackChanges) => samples.Where(expression.Compile()));
+
             foreach (var sample in samples)
             {
                 repository.Setup(repo => repo.Get(sample.Id)).Returns(sample);

@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
         public void SaveMilitaryService_GivenAbbreviationThatExists_ThrowsModelStateException()
         {
             var mockUnitOfWork = GetTestUnitOfWork();
-            var militaryServiceToSave = new MilitaryServiceViewModel() { Id = 1, Name = "Test Service", Abbreviation = "POP" };
+            var militaryServiceToSave = new MilitaryServiceViewModel() { Id = 1, Name = "Test Service 2", Abbreviation = "POP" };
             var service = new MilitaryServices.MilitaryServiceService(mockUnitOfWork.Object);
             try
             {
