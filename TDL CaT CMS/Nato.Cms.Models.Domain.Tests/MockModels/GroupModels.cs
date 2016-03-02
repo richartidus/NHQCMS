@@ -14,7 +14,8 @@
             const int VALID_GROUP_ID = 1;
             return new CapabilityTeam(VALID_GROUP_ID, "Valid Group")
             {
-                FullName = "Valid Group Full Name"
+                FullName = "Valid Group Full Name",
+                DocumentPrefix = "VGF"
             };
         }
 

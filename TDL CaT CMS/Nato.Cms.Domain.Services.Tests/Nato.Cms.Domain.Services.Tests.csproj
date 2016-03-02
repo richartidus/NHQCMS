@@ -79,6 +79,7 @@
   </Choose>
   <ItemGroup>
     <Compile Include="DeleteImsHeaderLogoTests.cs" />
+    <Compile Include="DocumentConversionServiceTests\DocumentConversionServiceTests.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\Ims\Models\Ac322MetadataModel_Tests.cs" />
     <Compile Include="DocumentsServiceTests.cs" />
     <Compile Include="Ac322ExtensionNumberGeneratorTests.cs" />

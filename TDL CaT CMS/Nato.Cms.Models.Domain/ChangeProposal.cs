@@ -259,6 +259,28 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Convert the document into a multi link document.
+        /// </summary>
+        /// <param name="changeProposalGroup">Multi link group to attach the document to.</param>
+        /// <param name="documentNumberBase">Document number to change base document with.</param>
+        public void ConvertToMultiLinkDocument(ChangeProposalGroupBase changeProposalGroup, string documentNumberBase)
+        {
+            if (changeProposalGroup == null)
+            {
+                throw new ArgumentNullException(nameof(changeProposalGroup), "Multi Link Group cannot be null.");
+            }
+
+            if (string.IsNullOrWhiteSpace(documentNumberBase))
+            {
+                throw new ArgumentException("Document number cannot be empty or whitespace.", nameof(documentNumberBase));
+            }
+
+            ChangeProposalGroup = changeProposalGroup;
+
+            DocumentNumberBase = documentNumberBase;
+        }
+
+        /// <summary>
         /// Generates the document number for a new comment sheet (not a comment sheet revision).
         /// </summary>
         /// <param name="originator">The owner raising the comment sheet.</param>
