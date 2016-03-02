@@ -267,12 +267,12 @@ namespace Nato.Cms.Models.Domain
         {
             if (changeProposalGroup == null)
             {
-                throw new ArgumentNullException($"{nameof(changeProposalGroup)}", "Multi Link Group cannot be null.");
+                throw new ArgumentNullException(nameof(changeProposalGroup), "Multi Link Group cannot be null.");
             }
 
-            if (string.IsNullOrEmpty(documentNumberBase) || string.IsNullOrWhiteSpace(documentNumberBase))
+            if (string.IsNullOrWhiteSpace(documentNumberBase))
             {
-                throw new ArgumentException("Document number cannot be empty or whitespace.", $"{nameof(documentNumberBase)}");
+                throw new ArgumentException("Document number cannot be empty or whitespace.", nameof(documentNumberBase));
             }
 
             ChangeProposalGroup = changeProposalGroup;
