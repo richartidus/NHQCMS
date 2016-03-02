@@ -501,5 +501,10 @@ namespace Nato.Cms.Domain.Services.Tests
             }
         }
 
+        [TestMethod]
+        public void SetMessage_WhenGivenMessage_()
+        {
+            
+        }
     }
 }
