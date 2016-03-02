@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections.Specialized;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Text;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
@@ -15,45 +17,50 @@ namespace Nato.Cms.Domain.Services
         /// <summary>
         /// Responsible for sending notifications and emails to members of a Group
         /// </summary>
-        private readonly INotificationService m_notificationService;
+        private readonly INotificationService _notificationService;
 
         /// <summary>
         /// Local store of the <see cref="CollaborationChangeReason"/>
         /// </summary>
-        private CollaborationChangeReason m_changeReason = default(CollaborationChangeReason);
+        private CollaborationChangeReason _changeReason = default(CollaborationChangeReason);
 
         /// <summary>
         /// Contains the reason for document collaboration termination <see cref="CollaborationChangeReason"/>
         /// </summary>
-        private string m_changeReasonDisplayName = default(string);
+        private string _changeReasonDisplayName = default(string);
 
         /// <summary>
-        /// Holds the user that has <see cref="m_documentCollaboration"/> checked out
+        /// Holds the user that has <see cref="_documentCollaboration"/> checked out
         /// </summary>
-        private User m_CheckOutUser;
+        private User _checkOutUser;
 
         /// <summary>
         /// Contains the display text for displaying the access right to a document
         /// </summary>
-        private Collaborator m_collaborator = default(Collaborator);
+        private Collaborator _collaborator = default(Collaborator);
 
         /// <summary>
         /// Relating to the <see cref="Revision"/> under collaboration
         /// </summary>
-        private DocumentCollaboration m_documentCollaboration = default(DocumentCollaboration);
+        private DocumentCollaboration _documentCollaboration = default(DocumentCollaboration);
 
         /// <summary>
         /// Email body
         /// </summary>
-        private string m_notificationMessage = default(string);
+        private string _notificationMessage = default(string);
 
         /// <summary>
-        /// Constructor
+        /// The optional custom message to include when starting a Collaboration.
+        /// </summary>
+        private string _customMessage = default(string);
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CollaborationMailSender"/> class.
         /// </summary>
         /// <param name="notificationService">Build with <see cref="INotificationService"/> to enable sending notifications</param>
         public CollaborationMailSender(INotificationService notificationService)
         {
-            m_notificationService = notificationService;
+            _notificationService = notificationService;
         }
 
         /// <summary>
@@ -61,15 +68,15 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         public void Send()
         {
-            if (m_CheckOutUser != null)
+            if (_checkOutUser != null)
             {
-                SendNotification(m_CheckOutUser);
+                SendNotification(_checkOutUser);
             }
             else
             {
-                foreach (var collaborator in m_documentCollaboration.Collaborators)
+                foreach (var collaborator in _documentCollaboration.Collaborators)
                 {
-                    m_collaborator = collaborator;
+                    _collaborator = collaborator;
                     SendNotification(collaborator.User);
                 }
             }
@@ -82,25 +89,8 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         public void NotifyOriginator()
         {
-            SendNotification(m_documentCollaboration.OriginatorUser);
+            SendNotification(_documentCollaboration.OriginatorUser);
             ResetBuilder();
-        }
-
-        /// <summary>
-        /// Send notifications to a user
-        /// </summary>
-        /// <param name="user">User to send notifications to</param>
-        private void SendNotification(User user)
-        {
-            DetermineSetNotificationMessage();
-            m_notificationService.SendNotification(
-                user,
-                m_documentCollaboration.Revision.Document.SubmittedTo(),
-                Notification.Categories.Action,
-                m_notificationMessage,
-                "Documents",
-                "Document",
-                m_documentCollaboration.Revision.Document.Id);
         }
 
         /// <summary>
@@ -109,7 +99,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="user">Typically a Super User</param>
         public void NotifyOfAutomaticCollaborationEndFailure(User user)
         {
-            var emailHandler = m_notificationService.GetEmailHandler();
+            var emailHandler = _notificationService.GetEmailHandler();
             var email = emailHandler.NewMailMessageFromSystem(user.Email, user.AdditionalEmail);
 
             email.Subject = "[CMS System Alert] Failed to end collaborations that have expired!";
@@ -119,27 +109,14 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
-        /// Resets all the internal properties once it has build an object
-        /// </summary>
-        private void ResetBuilder()
-        {
-            m_notificationMessage = default(string);
-            m_documentCollaboration = default(DocumentCollaboration);
-            m_changeReasonDisplayName = default(string);
-            m_changeReason = default(CollaborationChangeReason);
-            m_collaborator = default(Collaborator);
-            m_CheckOutUser = default(User);
-        }
-
-        /// <summary>
         /// Set the collaboration termination reason
         /// </summary>
         /// <param name="changeReason">Reason for ending the collaboration</param>
         /// <returns>This <see cref="CollaborationMailSender"/></returns>
         public CollaborationMailSender SetReason(CollaborationChangeReason changeReason)
         {
-            m_changeReasonDisplayName = EnumHelper.GetValueDisplayName<CollaborationChangeReason>(changeReason);
-            m_changeReason = changeReason;
+            _changeReasonDisplayName = EnumHelper.GetValueDisplayName<CollaborationChangeReason>(changeReason);
+            _changeReason = changeReason;
             return this;
         }
 
@@ -148,20 +125,20 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         private void DetermineSetNotificationMessage()
         {
-            switch (m_changeReason)
+            switch (_changeReason)
             {
                 case CollaborationChangeReason.TimeExpired:
                 case CollaborationChangeReason.OriginatorStoppedCollaboration:
-                    m_notificationMessage = CollaborationEnded();
+                    _notificationMessage = CollaborationEnded();
                     break;
                 case CollaborationChangeReason.NewCollaboration:
-                    m_notificationMessage = CollaborationStarted();
+                    _notificationMessage = CollaborationStarted();
                     break;
                 case CollaborationChangeReason.OriginatorWantsToStopCollaboration:
-                    m_notificationMessage = OriginatorWantsToEndCollaboration();
+                    _notificationMessage = OriginatorWantsToEndCollaboration();
                     break;
                 default:
-                    m_notificationMessage = CollaborationActioned();
+                    _notificationMessage = CollaborationActioned();
                     break;
             }
         }
@@ -173,7 +150,7 @@ namespace Nato.Cms.Domain.Services
         /// <returns>This <see cref="CollaborationMailSender"/></returns>
         public CollaborationMailSender SetDocumentCollaboration(DocumentCollaboration documentCollaboration)
         {
-            m_documentCollaboration = documentCollaboration;
+            _documentCollaboration = documentCollaboration;
             CheckDocumentCollaboration();
             return this;
         }
@@ -187,10 +164,59 @@ namespace Nato.Cms.Domain.Services
         {
             if (user != null)
             {
-                m_CheckOutUser = user;
+                _checkOutUser = user;
             }
 
             return this;
+        }
+
+        /// <summary>
+        /// Set a custom message to send in the email to the Collaboration.
+        /// </summary>
+        /// <param name="message">The message to send.</param>
+        /// <returns>This object.</returns>
+        public CollaborationMailSender SetMessage(string message)
+        {
+            if (message == null)
+            {
+                _customMessage = string.Empty;
+            }
+
+            _customMessage = message;
+
+            return this;
+        }
+
+        /// <summary>
+        /// Resets all the internal properties once it has build an object
+        /// </summary>
+        private void ResetBuilder()
+        {
+            _notificationMessage = default(string);
+            _documentCollaboration = default(DocumentCollaboration);
+            _changeReasonDisplayName = default(string);
+            _changeReason = default(CollaborationChangeReason);
+            _collaborator = default(Collaborator);
+            _checkOutUser = default(User);
+            _customMessage = default(string);
+        }
+
+
+        /// <summary>
+        /// Send notifications to a user
+        /// </summary>
+        /// <param name="user">User to send notifications to</param>
+        private void SendNotification(User user)
+        {
+            DetermineSetNotificationMessage();
+            _notificationService.SendNotification(
+                user,
+                _documentCollaboration.Revision.Document.SubmittedTo(),
+                Notification.Categories.Action,
+                _notificationMessage,
+                "Documents",
+                "Document",
+                _documentCollaboration.Revision.Document.Id);
         }
 
         /// <summary>
@@ -198,12 +224,12 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         private void CheckDocumentCollaboration()
         {
-            if (m_documentCollaboration == null)
+            if (_documentCollaboration == null)
             {
                 throw new NullReferenceException("There are no document collaborations");
             }
 
-            if (!m_documentCollaboration.Collaborators.Any())
+            if (!_documentCollaboration.Collaborators.Any())
             {
                 throw new ArgumentException("Collaborators cannot be empty");
             }
@@ -237,8 +263,8 @@ namespace Nato.Cms.Domain.Services
         {
             return string.Format(
                 @"Collaboration on document: {0} has ended. Collaboration on document has ended for the following reason: {1}",
-                m_documentCollaboration.Revision.Document.DocumentNumber,
-                m_changeReasonDisplayName);
+                _documentCollaboration.Revision.Document.DocumentNumber,
+                _changeReasonDisplayName);
         }
 
         /// <summary>
@@ -249,8 +275,8 @@ namespace Nato.Cms.Domain.Services
         {
             return string.Format(
                 @"{0} on document: {1}. Please either check in your edited copy or discard your checkout.",
-                m_changeReasonDisplayName,
-                m_documentCollaboration.Revision.Document.DocumentNumber);
+                _changeReasonDisplayName,
+                _documentCollaboration.Revision.Document.DocumentNumber);
         }
 
         /// <summary>
@@ -259,11 +285,22 @@ namespace Nato.Cms.Domain.Services
         /// <returns>Message body</returns>
         private string CollaborationStarted()
         {
-            return string.Format(
+            var stringBuilder = new StringBuilder();
+
+            var mainBody = string.Format(
                 @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated {2} access to the document.",
-                m_documentCollaboration.Revision.Document.DocumentNumber,
-                m_documentCollaboration.TargetEndDate.ToLongDateString(),
-                GetDisplayTextForCollaborationRight(m_collaborator.CollaborationRight));
+                _documentCollaboration.Revision.Document.DocumentNumber,
+                _documentCollaboration.TargetEndDate.ToLongDateString(),
+                GetDisplayTextForCollaborationRight(_collaborator.CollaborationRight));
+
+            stringBuilder.AppendLine(mainBody);
+
+            if (!string.IsNullOrEmpty(_customMessage))
+            {
+                stringBuilder.AppendLine(_customMessage);
+            }
+
+            return stringBuilder.ToString();
         }
 
         /// <summary>
@@ -274,7 +311,7 @@ namespace Nato.Cms.Domain.Services
         {
             return string.Format(
                 "Collaboration on document: {0} has been actioned by the collaborator.",
-                m_documentCollaboration.Revision.Document.DocumentNumber);
+                _documentCollaboration.Revision.Document.DocumentNumber);
         }
 
         /// <summary>
