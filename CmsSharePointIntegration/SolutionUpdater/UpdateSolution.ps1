@@ -168,45 +168,6 @@ function InstallSolution($PackagePath)
     #>
 }
 
-function EnableFeature($siteUrl, $featureName)
-{
-	$enabledFeature = Get-SPFeature -Site:$siteUrl -Identity:$featureName -ErrorAction:SilentlyContinue
-	if($enabledFeature -eq $null)
-	{
-		Write-Host "Feature $featureName not enabled, enabling."
-		Enable-SPFeature -Url:$siteUrl -Identity:$featureName
-	}
-	else
-	{
-		Write-Host "Feature $featureName is already enabled, check whether we need to upgrade to $($enabledFeature.Version)."
-		$site = Get-SPSite $siteUrl
-		$featureToUpgrade = $site.QueryFeatures([Guid]$enabledFeature.Id.Guid, $true)
-		foreach($feature in $featureToUpgrade)
-		{
-			Write-Host "Feature $featureName is $($feature.Version), upgrading."
-			$feature.Upgrade($false)
-			$newVersion = $feature.Version
-			Write-Host "Feature $featureName upgraded to $newVersion."
-		}
-		Write-Host "Feature $featureName upgrade check complete."
-	}
-
-    <#
-    .SYNOPSIS
-    Enables/upgrades a SharePoint feature.
-
-    .DESCRIPTION
-    Enables a SharePoint feature.
-    If the feature is enabled already, upgrades it.
-
-    .PARAMETER siteUrl
-    The URL to the site collection the feature is to be enabled on.
-
-	.PARAMETER featureName
-    The identity of the feature to enable/upgrade.
-    #>
-}
-
 function DownloadFile($FileUri, $OutputFilename)
 {
 	Write-Host "Downloading file from: $FileUri"
@@ -255,8 +216,5 @@ if($installedSolution -ne $null)
 
 $currentFolder = Get-Location
 InstallSolution "$currentFolder\$solutionName"
-
-#EnableFeature $SiteUrl "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature"
-#EnableFeature $SiteUrl "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature"
 
 psconfig -cmd upgrade -inplace b2b
