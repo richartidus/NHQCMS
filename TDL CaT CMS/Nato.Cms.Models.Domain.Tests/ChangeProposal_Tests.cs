@@ -16,7 +16,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ConvertToMultiLinkDocument_GivenNullGroup_ThrowsArgumentNullException()
         {
-            var documentNumber = "TDL-SD-1428-P516-GBR-M13";
+            const string documentNumber = "TDL-SD-1428-P516-GBR-M13";
             var changeProposal = new ChangeProposal(documentNumber, null, null, 1428, null);
             try
             {
@@ -55,7 +55,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ConvertToMultiLinkDocument_GivenWhitespaceString_ThrowsArgumentException()
         {
-            var documentNumber = "        ";
+            const string documentNumber = "        ";
             var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 30);
             var changeProposal = new ChangeProposal(documentNumber, null, null, 1428, null);
             try
@@ -75,8 +75,8 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ConvertToMultiLinkDocument_GivenDocumentNumberBase_SetsDocumentBaseNumber()
         {
-            var documentNumber = "ML-123-456";
-            var oldDocumentNumber = "TDL-SD-1428-P516-GBR-M13";
+            const string documentNumber = "ML-123-456";
+            const string oldDocumentNumber = "TDL-SD-1428-P516-GBR-M13";
             var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 30);
             var changeProposal = new ChangeProposal(oldDocumentNumber, null, null, 1428, null);
 
