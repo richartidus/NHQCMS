@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
+using System.Linq;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -70,7 +71,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Details(int id)
         {
-            var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
+            var militaryService = UnitOfWork.GetRepository<MilitaryService>()
+                .Get(ms => (ms.Id == id))
+                .FirstOrDefault();
             var builder = new MilitaryServiceViewModelBuilder();
             var viewModel = builder.SetDomainModel(militaryService)
                 .Build();
@@ -162,7 +165,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Index page for viewing <see cref="MilitaryService"/> entities.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Archive (MilitaryServiceViewModel viewModel)
+        public ActionResult Archive(MilitaryServiceViewModel viewModel)
         {
             var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(viewModel.Id);
             if (militaryService != null)
@@ -179,7 +182,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the military service to unarchive.</param>
         /// <returns>Index page for view <see cref="MilitaryService"/> entities.</returns>
         [HttpGet]
-        public ActionResult UnArchive (int id)
+        public ActionResult UnArchive(int id)
         {
             var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
             if (militaryService != null)
