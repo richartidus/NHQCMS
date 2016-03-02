@@ -174,11 +174,17 @@ namespace Nato.Cms.Domain.Services
         /// Set a custom message to send in the email to the Collaboration.
         /// </summary>
         /// <param name="message">The message to send.</param>
-        public void SetMessage(string message)
+        /// <returns>This object.</returns>
+        public CollaborationMailSender SetMessage(string message)
         {
-            throw new ArgumentException("", nameof(message));
+            if (message == null)
+            {
+                throw new ArgumentException("Message cannot null.", nameof(message));
+            }
 
             _customMessage = message;
+
+            return this;
         }
 
         /// <summary>
@@ -192,6 +198,7 @@ namespace Nato.Cms.Domain.Services
             _changeReason = default(CollaborationChangeReason);
             _collaborator = default(Collaborator);
             _checkOutUser = default(User);
+            _customMessage = default(string);
         }
 
 
@@ -286,6 +293,14 @@ namespace Nato.Cms.Domain.Services
                 _documentCollaboration.TargetEndDate.ToLongDateString(),
                 GetDisplayTextForCollaborationRight(_collaborator.CollaborationRight));
 
+            stringBuilder.AppendLine(mainBody);
+
+            if (!string.IsNullOrEmpty(_customMessage))
+            {
+                stringBuilder.AppendLine(_customMessage);
+            }
+
+            return stringBuilder.ToString();
         }
 
         /// <summary>

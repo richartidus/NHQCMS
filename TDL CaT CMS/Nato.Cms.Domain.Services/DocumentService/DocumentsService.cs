@@ -517,6 +517,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     m_collaborationMailSender
                         .SetDocumentCollaboration(collaboration)
                         .SetReason(CollaborationChangeReason.NewCollaboration)
+                        .SetMessage(message)
                         .Send();
                     transaction.Commit();
                 }

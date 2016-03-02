@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Text;
 using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -12,6 +13,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -262,11 +264,15 @@ namespace Nato.Cms.Domain.Services.Tests
             var collaborator = Collaborators.First();
             bool sendNotificationCollaboratorCalled = false;
 
-            string messageContent =
+            var mainBody =
                 string.Format(
                     @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated Read only access to the document.",
                     Revision.Document.DocumentNumber,
                     EndDateForCollaboration.ToLongDateString());
+
+            var stringBuilder = new StringBuilder();
+
+            stringBuilder.AppendLine(mainBody);
 
             MockNotificationService.Setup(
                 service =>
@@ -274,7 +280,7 @@ namespace Nato.Cms.Domain.Services.Tests
                         collaborator.User,
                         Revision.Meeting.Group,
                         Notification.Categories.Action,
-                        messageContent,
+                        stringBuilder.ToString(),
                         "Documents",
                         "Document",
                         Revision.Document.Id))
@@ -288,8 +294,7 @@ namespace Nato.Cms.Domain.Services.Tests
         /// Ensure that notifications are sent to each of the collaborators
         /// </summary>
         [TestMethod]
-        public void
-            StartCollaboration_NotificationsSentToEachCollaborators_SendNotificationCallCountMatchesCollaboratorCount()
+        public void StartCollaboration_NotificationsSentToEachCollaborators_SendNotificationCallCountMatchesCollaboratorCount()
         {
             int notificationCallCount = 0;
 
@@ -494,6 +499,7 @@ namespace Nato.Cms.Domain.Services.Tests
             try
             {
                 collaborationMailBuilder.SetMessage(null);
+                Assert.Fail("ArgumentException not thrown");
             }
             catch (ArgumentException argumentException)
             {
@@ -501,10 +507,65 @@ namespace Nato.Cms.Domain.Services.Tests
             }
         }
 
+        /// <summary>
+        /// Ensure that when setting a message, that the object is returned.
+        /// </summary>
         [TestMethod]
-        public void SetMessage_WhenGivenMessage_()
+        public void SetMessage_GivenMessage_ReturnsCollaborationMailSender()
         {
-            
+            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>());
+
+            var actual = collaborationMailBuilder.SetMessage("Test Message");
+
+            Assert.IsInstanceOfType(actual, typeof(CollaborationMailSender));
+        }
+
+        /// <summary>
+        /// Ensure that the message is appended to the body of the email.
+        /// </summary>
+        [TestMethod]
+        public void SetMessage_WhenGivenMessage_MessageIsAppendedToBody()
+        {
+            var stringBuilder = new StringBuilder();
+
+            var message = "Test Message";
+
+            var mainBody =
+                string.Format(
+                    @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated Read only access to the document.",
+                    Revision.Document.DocumentNumber,
+                    EndDateForCollaboration.ToLongDateString());
+
+            stringBuilder.AppendLine(mainBody);
+            stringBuilder.AppendLine(message);
+
+            var collaborator = Collaborators.First();
+            bool correctMessageBodyWasFormed = false;
+
+            MockNotificationService.Setup(
+                service =>
+                    service.SendNotification(
+                        collaborator.User,
+                        Revision.Meeting.Group,
+                        Notification.Categories.Action,
+                        stringBuilder.ToString(),
+                        "Documents",
+                        "Document",
+                        Revision.Document.Id))
+                .Callback(() => correctMessageBodyWasFormed = true);
+
+            var collaborationMailBuilder = new CollaborationMailSender(MockNotificationService.Object);
+
+            var documentCollaboration = new DocumentCollaboration(EndDateForCollaboration, Revision);
+
+            documentCollaboration.Collaborators.Add(new Collaborator(collaborator.User, CollaborationRight.Read));
+
+            collaborationMailBuilder
+                .SetDocumentCollaboration(documentCollaboration)
+                .SetReason(CollaborationChangeReason.NewCollaboration)
+                .SetMessage(message).Send();
+
+            Assert.IsTrue(correctMessageBodyWasFormed);
         }
     }
 }
