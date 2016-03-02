@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Services
         private string m_notificationMessage = default(string);
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="CollaborationMailSender"/> class.
         /// </summary>
         /// <param name="notificationService">Build with <see cref="INotificationService"/> to enable sending notifications</param>
         public CollaborationMailSender(INotificationService notificationService)
@@ -87,23 +87,6 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
-        /// Send notifications to a user
-        /// </summary>
-        /// <param name="user">User to send notifications to</param>
-        private void SendNotification(User user)
-        {
-            DetermineSetNotificationMessage();
-            m_notificationService.SendNotification(
-                user,
-                m_documentCollaboration.Revision.Document.SubmittedTo(),
-                Notification.Categories.Action,
-                m_notificationMessage,
-                "Documents",
-                "Document",
-                m_documentCollaboration.Revision.Document.Id);
-        }
-
-        /// <summary>
         /// If the automatic collaboration ending fails, notify a given user
         /// </summary>
         /// <param name="user">Typically a Super User</param>
@@ -116,19 +99,6 @@ namespace Nato.Cms.Domain.Services
             email.Body = ExpiredCollaborationsFailedToStop();
 
             emailHandler.SendMessage(email);
-        }
-
-        /// <summary>
-        /// Resets all the internal properties once it has build an object
-        /// </summary>
-        private void ResetBuilder()
-        {
-            m_notificationMessage = default(string);
-            m_documentCollaboration = default(DocumentCollaboration);
-            m_changeReasonDisplayName = default(string);
-            m_changeReason = default(CollaborationChangeReason);
-            m_collaborator = default(Collaborator);
-            m_CheckOutUser = default(User);
         }
 
         /// <summary>
@@ -191,6 +161,37 @@ namespace Nato.Cms.Domain.Services
             }
 
             return this;
+        }
+
+        /// <summary>
+        /// Resets all the internal properties once it has build an object
+        /// </summary>
+        private void ResetBuilder()
+        {
+            m_notificationMessage = default(string);
+            m_documentCollaboration = default(DocumentCollaboration);
+            m_changeReasonDisplayName = default(string);
+            m_changeReason = default(CollaborationChangeReason);
+            m_collaborator = default(Collaborator);
+            m_CheckOutUser = default(User);
+        }
+
+
+        /// <summary>
+        /// Send notifications to a user
+        /// </summary>
+        /// <param name="user">User to send notifications to</param>
+        private void SendNotification(User user)
+        {
+            DetermineSetNotificationMessage();
+            m_notificationService.SendNotification(
+                user,
+                m_documentCollaboration.Revision.Document.SubmittedTo(),
+                Notification.Categories.Action,
+                m_notificationMessage,
+                "Documents",
+                "Document",
+                m_documentCollaboration.Revision.Document.Id);
         }
 
         /// <summary>
