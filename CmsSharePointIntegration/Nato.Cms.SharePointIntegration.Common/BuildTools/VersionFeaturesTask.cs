@@ -37,7 +37,6 @@ namespace Nato.Cms.SharePointIntegration.Common.BuildTools
 
                 Log.LogMessage(MessageImportance.Normal, string.Format("Setting feature version to: {0}", assemblyVersion));
                 feature.Version = assemblyVersion;
-                feature.Description = string.Format("{0} (Version {1})", feature.Description, assemblyVersion);
                 FeatureManager.WriteFeature(feature, fullPath);
             }
 
