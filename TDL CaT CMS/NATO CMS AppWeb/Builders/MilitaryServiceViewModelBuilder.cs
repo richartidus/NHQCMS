@@ -15,13 +15,6 @@ namespace Nato.Cms.App.Web.Builders
         private MilitaryService _militaryService;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MilitaryServiceViewModelBuilder"/> class.
-        /// </summary>
-        public MilitaryServiceViewModelBuilder()
-        {
-        }
-
-        /// <summary>
         /// Set the <see cref="MilitaryService"/> model.
         /// </summary>
         /// <param name="model">The model to set.</param>
