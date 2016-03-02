@@ -481,5 +481,25 @@ namespace Nato.Cms.Domain.Services.Tests
 
             Assert.AreSame(collaborationMailBuilder, actual);
         }
+
+        /// <summary>
+        /// Ensure that if the Set Message method is called, that the content of the message is validated
+        /// to ensure that the message is not null or empty.
+        /// </summary>
+        [TestMethod]
+        public void SetMessage_ChecksThatMessageIsNotNull_ThrowsArgumentException()
+        {
+            var collaborationMailBuilder = new CollaborationMailSender(It.IsAny<INotificationService>());
+
+            try
+            {
+                collaborationMailBuilder.SetMessage(null);
+            }
+            catch (ArgumentException argumentException)
+            {
+                Assert.AreEqual("message", argumentException.ParamName);
+            }
+        }
+
     }
 }
