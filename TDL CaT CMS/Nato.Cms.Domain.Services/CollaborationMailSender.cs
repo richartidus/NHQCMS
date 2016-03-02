@@ -164,6 +164,15 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Set a custom message to send in the email to the Collaboration.
+        /// </summary>
+        /// <param name="message">The message to send.</param>
+        public void SetMessage(string message)
+        {
+            throw new ArgumentException("", nameof(message));
+
+            _customMessage = message;
+        }
         /// Resets all the internal properties once it has build an object
         /// </summary>
         private void ResetBuilder()
@@ -260,11 +269,14 @@ namespace Nato.Cms.Domain.Services
         /// <returns>Message body</returns>
         private string CollaborationStarted()
         {
-            return string.Format(
+            var stringBuilder = new StringBuilder();
+
+            var mainBody = string.Format(
                 @"You've been invited to collaborate on document: {0}. Collaboration on this document will end on the {1}. You have been allocated {2} access to the document.",
-                m_documentCollaboration.Revision.Document.DocumentNumber,
-                m_documentCollaboration.TargetEndDate.ToLongDateString(),
-                GetDisplayTextForCollaborationRight(m_collaborator.CollaborationRight));
+                _documentCollaboration.Revision.Document.DocumentNumber,
+                _documentCollaboration.TargetEndDate.ToLongDateString(),
+                GetDisplayTextForCollaborationRight(_collaborator.CollaborationRight));
+
         }
 
         /// <summary>
