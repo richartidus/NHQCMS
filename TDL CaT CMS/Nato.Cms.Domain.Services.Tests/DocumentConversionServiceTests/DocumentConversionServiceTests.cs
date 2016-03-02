@@ -9,7 +9,7 @@ using Nato.Cms.Models.Domain.Tests.MockModels;
 using System;
 using System.Collections.Generic;
 
-namespace Nato.Cms.Domain.Services.Tests
+namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
 {
     /// <summary>
     /// Class responsible for testing the <see cref="DocumentConversionService"/> class.
