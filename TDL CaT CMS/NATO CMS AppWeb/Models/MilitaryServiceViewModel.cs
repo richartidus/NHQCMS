@@ -16,11 +16,13 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the name of the service.
         /// </summary>
+        [Required]
         public string Name { get; set; }
 
         /// <summary>
         /// Gets or sets the abbreviation of the service.
         /// </summary>
+        [Required]
         [RegularExpression(
             CommonRegex.UppercaseAlphaExpression,
             ErrorMessage = "Abbreviation is only allowed in uppercase alphabetical characters.")]
