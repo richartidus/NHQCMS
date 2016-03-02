@@ -33,7 +33,7 @@ namespace Nato.Cms.Domain.Services.DocConversionService
         {
             if (changeProposal == null)
             {
-                throw new ArgumentNullException($"{nameof(changeProposal)}", "Change Proposal cannot be null.");
+                throw new ArgumentNullException(nameof(changeProposal), "Change Proposal cannot be null.");
             }
 
             var generator = SetupNumberGenerator(changeProposal);
