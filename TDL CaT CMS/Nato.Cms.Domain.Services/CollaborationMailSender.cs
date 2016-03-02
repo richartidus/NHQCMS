@@ -179,7 +179,7 @@ namespace Nato.Cms.Domain.Services
         {
             if (message == null)
             {
-                throw new ArgumentException("Message cannot null.", nameof(message));
+                _customMessage = string.Empty;
             }
 
             _customMessage = message;
