@@ -34,13 +34,13 @@
 
 </div>
 
-<br/>
+<br />
 
 <div class="row row-margin">
 
     <div class="col-md-6">
         <div class="ui-front">
-            <input id="search" data-collaborator="" placeholder="Type Collaborators name..." type="text" class="form-control"/>
+            <input id="search" data-collaborator="" placeholder="Type Collaborators name..." type="text" class="form-control" />
         </div>
     </div>
     <div class="col-md-5">
@@ -48,10 +48,21 @@
     </div>
     <div class="col-md-1">
         <p id="addCollaborator" class="btn btn-primary">
-            <span class="glyphicon glyphicon-plus"></span> </p>
+            <span class="glyphicon glyphicon-plus"></span>
+        </p>
     </div>
 </div>
+<div class="row row-margin">
 
+    <hr />
+
+    <div class="col-md-4">
+        <label>Collaboration Message</label>
+    </div>
+    <div class="col-md-8">
+        @Html.TextAreaFor(model => model.Message, new { @class = "form-control" })
+    </div>
+</div>
 <script type="text/javascript">
 
     $(function() {
@@ -102,19 +113,19 @@
         ///<summary>Sets up the handler for the add collaborator button click event</summary>
         $("#addCollaborator").click(function() {
             $.ajax({
-                    method: "POST",
-                    contentType: "application/json",
-                    url: '@Url.Action("GetCollaboratorRow", "Collaboration")',
-                    data: JSON.stringify({
-                        userId: $("#search").data("collaborator"),
-                        collaborationRight: $("#collaborationRight").val()
-                    })
-                }
+                method: "POST",
+                contentType: "application/json",
+                url: '@Url.Action("GetCollaboratorRow", "Collaboration")',
+                data: JSON.stringify({
+                    userId: $("#search").data("collaborator"),
+                    collaborationRight: $("#collaborationRight").val()
+                })
+            }
             ).done(function(html) {
-                    $("#collaboratorList").append(html);
-                    $("#search").val("");
-                    $("#search").data("collaborator", "");
-                }
+                $("#collaboratorList").append(html);
+                $("#search").val("");
+                $("#search").data("collaborator", "");
+            }
             );
         });
 
