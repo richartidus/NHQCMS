@@ -66,9 +66,9 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The base part of the document number that will not change
+        /// Gets or sets the base part of the document number.
         /// </summary>
-        public string DocumentNumberBase { get; private set; }
+        public string DocumentNumberBase { get; protected set; }
 
         /// <summary>
         /// Revisions for this document

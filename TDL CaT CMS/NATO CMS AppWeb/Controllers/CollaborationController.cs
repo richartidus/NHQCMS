@@ -103,7 +103,8 @@ namespace Nato.Cms.App.Web.Controllers
                                 model.EndDate,
                                 document.GetUnpublishedRevision(),
                                 ConvertCollaboratorViewModels(model.Collaborators),
-                                GetCurrentUser());
+                                GetCurrentUser(),
+                                model.Message);
                             returnAction = Json(new { success = true });
                         }
                         catch (Exception ex)

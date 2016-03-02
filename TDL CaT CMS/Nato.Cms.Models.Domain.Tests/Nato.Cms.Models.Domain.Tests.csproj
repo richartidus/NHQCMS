@@ -75,6 +75,7 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="ChangeProposal_Tests.cs" />
     <Compile Include="ConfigurationItemEdition_Tests.cs" />
     <Compile Include="DgwmWorkflowTests.cs" />
     <Compile Include="DocumentsServiceBase.cs" />

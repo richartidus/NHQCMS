@@ -35,5 +35,10 @@ namespace Nato.Cms.App.Web.Models
         /// Collaborators to work on document
         /// </summary>
         public List<CollaboratorViewModel> Collaborators { get; set; }
+
+        /// <summary>
+        /// Gets or sets the custom message to send to a collaborator.
+        /// </summary>
+        public string Message { get; set; }
     }
 }
