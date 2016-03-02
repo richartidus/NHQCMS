@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Builders
         public MilitaryServiceViewModel Build()
         {
             Validate();
-            return new MilitaryServiceViewModel()
+            return new MilitaryServiceViewModel
             {
                 Id = _militaryService.Id,
                 Abbreviation = _militaryService.Abbreviation,
