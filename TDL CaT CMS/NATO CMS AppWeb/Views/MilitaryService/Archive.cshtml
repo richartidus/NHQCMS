@@ -26,13 +26,13 @@
                 </tr>
                 <tr>
                     <td>@Html.DisplayNameFor(item => item.Abbreviation)</td>
-                    <td>@Html.DisplayTextFor(item => item.Abbreviation) @Html.HiddenFor(item => item.Abbreviation)</td>
+                    <td>@Html.DisplayTextFor(item => item.Abbreviation)</td>
                 </tr>
             </tbody>
         </table>
 
         <div class="pull-right">
-            @Html.ActionLink("Cancel", "Index", "MilitaryService", new { @class = "btn btn-default" })
+            @Html.ActionLink("Cancel", "Index", "MilitaryService", null, new { @class = "btn btn-default" })
             <button type="submit" class="btn btn-warning">Archive</button>
         </div>
     }
