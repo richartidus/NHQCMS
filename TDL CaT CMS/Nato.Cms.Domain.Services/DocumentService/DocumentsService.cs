@@ -381,7 +381,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ValidateStartCollaborationParameters(endDate, revision, collaborators);
             var collaboration = CreateCollaboration(endDate, revision, collaborators);
             collaboration.SetUserWhoStartedCollaboration(user.CmsUser);
-            InitiateCollaboration(collaboration);
+            InitiateCollaboration(collaboration, message);
             return collaboration;
         }
 
@@ -505,7 +505,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Initiates the collaboration in the CMS
         /// </summary>
         /// <param name="collaboration">Collaboration to be initiated</param>
-        private void InitiateCollaboration(DocumentCollaboration collaboration)
+        /// <param name="message">The optional message to send to the Collaborators.</param>
+        private void InitiateCollaboration(DocumentCollaboration collaboration, string message)
         {
             var collaborationRepository = GetRepository<DocumentCollaboration>();
             using (var transaction = collaborationRepository.BeginTransaction())
