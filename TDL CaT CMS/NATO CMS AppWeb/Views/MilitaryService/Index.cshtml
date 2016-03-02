@@ -23,7 +23,7 @@
                         <td class="grayout">@item.Name</td>
                         <td class="grayout">@item.Abbreviation</td>
                         <td class="grayout text-right">
-                            @Html.ActionLink("Reinstate", "UnArchive", "MilitaryService", new { @id = item.Id }, new { @class = "btn btn-default reInstate" })
+                            @Html.ActionLink("Reinstate", "UnArchive", "MilitaryService", new { @id = item.Id }, new { @class = "btn btn-sm btn-default" })
                         </td>
                     </tr>
                 }
