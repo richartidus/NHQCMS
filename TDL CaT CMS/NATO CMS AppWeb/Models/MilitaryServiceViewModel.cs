@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Models.Domain;
+using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -20,6 +21,10 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the abbreviation of the service.
         /// </summary>
+        [RegularExpression(
+            CommonRegex.UppercaseAlphaExpression,
+            ErrorMessage = "Abbreviation is only allowed in uppercase alphabetical characters.")]
+        [MaxLength(MilitaryService.MaximumAbbreviationLength, ErrorMessage = "Abbreviation cannot exceed {1} characters.")]
         public string Abbreviation { get; set; }
 
         /// <summary>

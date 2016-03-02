@@ -13,6 +13,11 @@ namespace Nato.Cms.Models.Domain
     public class MilitaryService : DataStoreEntityBase
     {
         /// <summary>
+        /// Indicates the maximum length for the <see cref="MilitaryService.Abbreviation"/> property.
+        /// </summary>
+        public const int MaximumAbbreviationLength = 2;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MilitaryService"/> class.
         /// </summary>
         /// <remarks>Required by Entity Framework.</remarks>
