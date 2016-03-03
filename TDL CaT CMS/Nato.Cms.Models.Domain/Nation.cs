@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -125,7 +126,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns>True if the nation is in the releasability, false otherwise.</returns>
         public bool IsInReleasability(Releasability releasability)
         {
-            return releasability.Communities.Contains(Community) || releasability.Nations.Contains(this);
+            return Communities.Any(community => releasability.Communities.Contains(community)) || releasability.Nations.Contains(this);
         }
 
         /// <summary>

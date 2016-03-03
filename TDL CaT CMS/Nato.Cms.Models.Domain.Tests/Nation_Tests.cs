@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -137,6 +139,46 @@ namespace Nato.Cms.Models.Domain.Tests
             nation.CommunityId = communityId;
 
             Assert.AreEqual(communityId, nation.CommunityId);
+        }
+
+        /// <summary>
+        /// Ensure that the IsInReleasability method in Nation works with a list of <see cref="Community"/>.
+        /// </summary>
+        [TestMethod]
+        public void IsInReleasability_GivenReleasabilities_IsContainedInListOfCommunities()
+        {
+            var nation = GetNationWithValidCommunity();
+
+            // A Releasability containing the same community as the nation.
+            var releasability = new Releasability("Test Releasability")
+            {
+                Communities = new List<Community>
+                {
+                    CommunityModels.GetValidCommunity()
+                }
+            };
+
+            Assert.IsTrue(nation.IsInReleasability(releasability));
+        }
+
+        /// <summary>
+        /// Gets a Nation with a valid community.
+        /// </summary>
+        /// <returns>Nation with a valid community.</returns>
+        private Nation GetNationWithValidCommunity()
+        {
+            var communities = new List<Community>
+            {
+                CommunityModels.GetValidCommunity(),
+                new Community("Second Community", "DEF")
+            };
+
+            var nation = new Nation("Test")
+            {
+                Communities = communities
+            };
+
+            return nation;
         }
     }
 }
