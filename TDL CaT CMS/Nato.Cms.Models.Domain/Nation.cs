@@ -126,7 +126,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns>True if the nation is in the releasability, false otherwise.</returns>
         public bool IsInReleasability(Releasability releasability)
         {
-            return Communities.Any(community => releasability.Communities.Contains(community)) || releasability.Nations.Contains(this);
+            return Communities.Any(community => releasability.Communities.Contains(community) || releasability.Nations.Contains(this));
         }
 
         /// <summary>

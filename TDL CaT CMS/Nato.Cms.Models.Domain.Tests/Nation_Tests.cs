@@ -162,6 +162,23 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
+        /// Check if the Nation is contained in the Nations of the Releasability.
+        /// </summary>
+        [TestMethod]
+        public void IsInReleasability_GivenReleasability_EnsuresThisNationIsContainedWithinReleasability()
+        {
+            var nation = GetNationWithValidCommunity();
+
+            // Add the nation to the Releasability.
+            var releasability = new Releasability("Test Releasability")
+            {
+                Nations = new List<Nation> { nation }
+            };
+
+            Assert.IsTrue(nation.IsInReleasability(releasability));
+        }
+
+        /// <summary>
         /// Gets a Nation with a valid community.
         /// </summary>
         /// <returns>Nation with a valid community.</returns>
