@@ -1,6 +1,7 @@
 ﻿using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Nato.Cms.Domain.Services.MilitaryServices
@@ -103,20 +104,20 @@ namespace Nato.Cms.Domain.Services.MilitaryServices
         /// <param name="domainModel">Domain model to validate.</param>
         private void ValidateMilitaryServiceModel(MilitaryService domainModel)
         {
-            var exception = new ModelInvalidException();
+            var modelErrors = new Dictionary<string, string>();
             if (NameExists(domainModel))
             {
-                exception.ModelErrors.Add(nameof(domainModel.Name), $"The Name {domainModel.Name} already exists.");
+                modelErrors.Add(nameof(domainModel.Name), $"The Name {domainModel.Name} already exists.");
             }
 
             if (AbbreviationExists(domainModel))
             {
-               exception.ModelErrors.Add(nameof(domainModel.Abbreviation), $"The Abbreviation {domainModel.Abbreviation} already exists.");
+                modelErrors.Add(nameof(domainModel.Abbreviation), $"The Abbreviation {domainModel.Abbreviation} already exists.");
             }
 
-            if (exception.ModelErrors.Any())
+            if (modelErrors.Any())
             {
-                throw exception;
+                throw new ModelInvalidException(modelErrors);
             }
         }
     }
