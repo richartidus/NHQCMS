@@ -4,7 +4,7 @@ using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Nato.Cms.Domain.Services.MilitaryServices
+namespace Nato.Cms.Domain.Services.MilitaryServiceServices
 {
     /// <summary>
     /// Service for the interaction with a <see cref="MilitaryService"/> entity.

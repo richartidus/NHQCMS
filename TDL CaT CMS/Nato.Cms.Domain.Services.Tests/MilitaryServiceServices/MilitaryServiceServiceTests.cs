@@ -11,8 +11,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Nato.Cms.Domain.Services.MilitaryServiceServices;
 
-namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
+namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceServices
 {
     /// <summary>
     /// Tests for the <see cref="MilitaryServiceServiceTests"/> class.
@@ -29,7 +30,7 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
         {
             var mockUnitOfWork = GetTestUnitOfWork();
             var militaryServiceToSave = new MilitaryServiceViewModel() { Id = 1, Name = "Test Service 2", Abbreviation = "POP" };
-            var service = new MilitaryServices.MilitaryServiceService(mockUnitOfWork.Object);
+            var service = new MilitaryServiceService(mockUnitOfWork.Object);
             try
             {
                 service.SaveMilitaryService(militaryServiceToSave.ToDomainModel());
@@ -50,7 +51,7 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
         {
             var mockUnitOfwork = GetTestUnitOfWork();
             var militaryServiceToSave = new MilitaryServiceViewModel() { Id = 1, Abbreviation = "BLA", Name = "Test Service 2" };
-            var service = new MilitaryServices.MilitaryServiceService(mockUnitOfwork.Object);
+            var service = new MilitaryServiceService(mockUnitOfwork.Object);
             try
             {
                 service.SaveMilitaryService(militaryServiceToSave.ToDomainModel());
@@ -71,7 +72,7 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
             var savedMilitaryService = default(MilitaryService);
             var mockUnitOfwork = GetTestUnitOfWork();
             var militaryServiceToSave = new MilitaryServiceViewModel() { Id = 5, Name = "Test Service 5" };
-            var service = new MilitaryServices.MilitaryServiceService(mockUnitOfwork.Object);
+            var service = new MilitaryServiceService(mockUnitOfwork.Object);
             mockUnitOfwork.Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>().Save(It.IsAny<MilitaryService>())).Callback<MilitaryService>((mService) => savedMilitaryService = mService);
 
             service.SaveMilitaryService(militaryServiceToSave.ToDomainModel());
@@ -92,7 +93,7 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
             var savedMilitaryService = default(MilitaryService);
             var mockUnitOfwork = GetTestUnitOfWork();
             var militaryServiceToSave = new MilitaryServiceViewModel() { Id = 5, Name = "Test Service 5" };
-            var service = new MilitaryServices.MilitaryServiceService(mockUnitOfwork.Object);
+            var service = new MilitaryServiceService(mockUnitOfwork.Object);
             mockUnitOfwork.Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>()
                 .Save(It.IsAny<MilitaryService>()))
                 .Callback<MilitaryService>((mService) => savedMilitaryService = mService);
@@ -112,7 +113,7 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceService
             var savedMilitaryService = default(MilitaryService);
             var mockUnitOfwork = GetTestUnitOfWork();
             var militaryServiceToSave = new MilitaryServiceViewModel() { Id = 5, Name = "Test Service 5" };
-            var service = new MilitaryServices.MilitaryServiceService(mockUnitOfwork.Object);
+            var service = new MilitaryServiceService(mockUnitOfwork.Object);
             mockUnitOfwork.Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>()
                 .Save(It.IsAny<MilitaryService>()))
                 .Callback<MilitaryService>((mService) => savedMilitaryService = mService);
