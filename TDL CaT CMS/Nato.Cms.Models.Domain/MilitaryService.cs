@@ -5,7 +5,6 @@
     /// </summary>
     public class MilitaryService : DataStoreEntityBase
     {
-
         /// <summary>
         /// Indicates the maximum length for the <see cref="MilitaryService.Abbreviation"/> property.
         /// </summary>
