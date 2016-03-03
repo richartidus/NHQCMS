@@ -115,6 +115,9 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="..\SharedAssemblyInfo.cs">
+      <Link>Properties\SharedAssemblyInfo.cs</Link>
+    </Compile>
     <Compile Include="Builders\MilitaryServiceViewModelBuilderTests.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilderTests.cs" />
     <Compile Include="ConfigurationItemController_Tests.cs" />

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Elements xmlns="http://schemas.microsoft.com/sharepoint/">
-  <!-- Parent ContentType: Document Revision (SharePointTemplates\DocumentRevision) (0x010100A4227B11226946D3AE103A1282F39DF3) -->
+  <!-- Parent ContentType: Document Revision (Nato.Cms.SharePointIntegration\DocumentRevision) (0x010100A4227B11226946D3AE103A1282F39DF3) -->
   <ContentType ID="0x010100A4227B11226946D3AE103A1282F39DF3008F782F8AD37442128CDEE94166427FDA"
                Name="Information Paper"
                Group="NATO CMS Types"

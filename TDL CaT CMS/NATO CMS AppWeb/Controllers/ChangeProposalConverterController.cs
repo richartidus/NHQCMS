@@ -9,6 +9,8 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Services.DocConversionService;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -17,6 +19,11 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class ChangeProposalConverterController : CmsController
     {
+        /// <summary>
+        /// Document conversion service for converting a single link document into a multi link document.
+        /// </summary>
+        private readonly DocumentConversionService _documentConversionService;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalConverterController"/> class.
         /// </summary>
@@ -31,6 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
             IProfileService profileService)
                 : base(logger, unitOfWork, membershipService, profileService)
         {
+            _documentConversionService = new DocumentConversionService(unitOfWork);
         }
 
         /// <summary>
@@ -44,6 +52,37 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = GetSingleDocumentConverterViewModel(id);
             return PartialView("_ChangeProposalConverterPartialView", viewModel);
+        }
+
+        /// <summary>
+        /// Convert the Single Document into a multi-document.
+        /// </summary>
+        /// <param name="viewModel">Data from the view.</param>
+        /// <returns>To the multi document details page.</returns>
+        [ValidateAntiForgeryToken]
+        [RequireGroupPermission(Permission.GroupsManage, "SingleLinkChangeProposalId", GroupIdSource.ChangeProposalId)]
+        [HttpPost]
+        public ActionResult Convert(SingleDocumentConverterViewModel viewModel)
+        {
+            // The Id of the Multi Document (the document details page that the user will be returned to).
+            var returnValue = RedirectToAction("Document", "Documents", new { id = viewModel.SingleLinkChangeProposalId });
+
+            // Get the single document from the data provided in the view model.
+            var singleDocument = GetRepository<ChangeProposal>()
+                .Get(viewModel.SingleLinkChangeProposalId);
+
+            if (viewModel.ExistingMultiLinks.Value == ChangeProposalExistingMultiLink.New)
+            {
+                _documentConversionService.ConvertSingleChangeProposalToNewMultiGroup(singleDocument);
+            }
+            else
+            {
+                var multiGroup = GetRepository<MultiDocumentGroup>()
+                    .Get(viewModel.ExistingMultilinkId.Value);
+                _documentConversionService.ConvertSingleChangeProposalToExistingMultiGroup(singleDocument, multiGroup);
+            }
+
+            return returnValue;
         }
 
         /// <summary>

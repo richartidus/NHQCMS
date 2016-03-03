@@ -108,6 +108,8 @@
     </None>
     <None Include="packages.config" />
     <None Include="PowerShell Scripts\DeleteAllSubsites.ps1" />
+    <None Include="Private.AppSettings.config.sample" />
+    <None Include="Private.ConnectionStrings.config.sample" />
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

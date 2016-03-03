@@ -2,11 +2,11 @@
 @using Nato.Cms.Domain.Services.DocumentService.Enums
 @model Nato.Cms.App.Web.Models.SingleDocumentConverterViewModel
 
-@using (Ajax.BeginForm(string.Empty, string.Empty, null, new { @class = "form-horizontal" }))
+@using (Html.BeginForm("Convert", "ChangeProposalConverter", FormMethod.Post, new { @class = "form-horizontal", id = "converterForm" }))
 {
     @Html.ValidationSummary(true, "Unable to create new change proposal.", new { @class = "alert alert-danger" }, "strong")
-
     @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.SingleLinkChangeProposalId)
 
     <div class="form-group">
         @Html.LabelFor(model => model.ExistingMultiLinks, new { @class = "col-sm-5 control-label" })
@@ -41,6 +41,10 @@
 
         assignInputsToGlobals();
         assignEventHandlers();
+
+        $("#converterSubmit").click(function () {
+            $("#converterForm").submit();
+        });
     });
 
     function assignInputsToGlobals() {
@@ -57,7 +61,7 @@
             var selectedValue = inputHelpers.getValueAsInt(newExistingDocumentInput);
 
             if (selectedValue === Enum.ChangeProposalExistingMultiLink.Existing) {
-                inputHelpers.showInput(multiLinkNumbersInput);
+                inputHelpers.showAndRequireInput(multiLinkNumbersInput);
             } else {
                 inputHelpers.hideInput(multiLinkNumbersInput);
             }

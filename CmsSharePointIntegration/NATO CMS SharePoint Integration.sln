@@ -1,9 +1,21 @@
-
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 2013
-VisualStudioVersion = 12.0.31101.0
+# Visual Studio 14
+VisualStudioVersion = 14.0.24720.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.SharePointIntegration", "Nato.Cms.SharePointIntegration\Nato.Cms.SharePointIntegration.csproj", "{FFA04949-B672-4AE3-90C4-1A6B4EF9275F}"
+	ProjectSection(ProjectDependencies) = postProject
+		{72986793-1124-4FC2-9B81-8CF79DBD1FC4} = {72986793-1124-4FC2-9B81-8CF79DBD1FC4}
+	EndProjectSection
+EndProject
+Project("{F5034706-568F-408A-B7B3-4D38C6DB8A32}") = "SolutionUpdater", "SolutionUpdater\SolutionUpdater.pssproj", "{6CAFC0C6-A428-4D30-A9F9-700E829FEA51}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.SharePointIntegration.Common", "Nato.Cms.SharePointIntegration.Common\Nato.Cms.SharePointIntegration.Common.csproj", "{72986793-1124-4FC2-9B81-8CF79DBD1FC4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{02191DC4-3464-47ED-9EC4-3D8B5E74D7BA}"
+	ProjectSection(SolutionItems) = preProject
+		..\TDL CaT CMS\NATO CMS Rule Set.ruleset = ..\TDL CaT CMS\NATO CMS Rule Set.ruleset
+		SharedAssemblyInfo.cs = SharedAssemblyInfo.cs
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -18,6 +30,14 @@ Global
 		{FFA04949-B672-4AE3-90C4-1A6B4EF9275F}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FFA04949-B672-4AE3-90C4-1A6B4EF9275F}.Release|Any CPU.Build.0 = Release|Any CPU
 		{FFA04949-B672-4AE3-90C4-1A6B4EF9275F}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{6CAFC0C6-A428-4D30-A9F9-700E829FEA51}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6CAFC0C6-A428-4D30-A9F9-700E829FEA51}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6CAFC0C6-A428-4D30-A9F9-700E829FEA51}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6CAFC0C6-A428-4D30-A9F9-700E829FEA51}.Release|Any CPU.Build.0 = Release|Any CPU
+		{72986793-1124-4FC2-9B81-8CF79DBD1FC4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{72986793-1124-4FC2-9B81-8CF79DBD1FC4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{72986793-1124-4FC2-9B81-8CF79DBD1FC4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{72986793-1124-4FC2-9B81-8CF79DBD1FC4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

@@ -1,9 +1,0 @@
-Changes to code before deploying:
-1. SharePointHelper class: Change SHAREPOINT_URL to IP of the live server (https://83.218.157.252:83/)
-2. SharePointAdmin class: Change SYSTEM_ACCOUNT_PASSWORD to password used on live server (in LastPass)
-3. EmailHelper class: Change SMTP_HOST to mail.borwell.com
-4. Right-click web project, click Publish. In connection section change username in package location to your username.
-5. Log on to server as Administrator.
-6. Copy deploypackage to servers desktop.
-7. Run cmd script in deploypackage with /y switch.
-8. Copy web.config on desktop to C:\inetpub\wwwroot\CMS_App_Web

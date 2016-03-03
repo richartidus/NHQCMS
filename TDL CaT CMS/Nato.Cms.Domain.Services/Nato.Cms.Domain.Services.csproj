@@ -66,6 +66,10 @@
     <Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\SharedAssemblyInfo.cs">
+      <Link>Properties\SharedAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="DocConversionService\DocumentConversionService.cs" />
     <Compile Include="DocumentService\Enums\ShowOnNewPartialAttribute.cs" />
     <Compile Include="DocumentService\Enums\TemplateType.cs" />
     <Compile Include="DocumentService\Exceptions\PublishedPdfNotFoundException.cs" />

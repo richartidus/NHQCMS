@@ -1,4 +1,4 @@
-using Microsoft.SharePoint;
+﻿using Microsoft.SharePoint;
 using Nato.Cms.SharePointIntegration.Exceptions;
 using Nato.Cms.SharePointIntegration.Services;
 
@@ -12,20 +12,20 @@ namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEv
         /// <summary>
         /// Properties containing metadata to copy from original file to PDF converted files.
         /// </summary>
-        private static readonly string[] CMS_CONTENT_TYPE_PROPERTIES = new string[]
+        private static readonly string[] CmsContentTypeProperties = new string[]
         {
-            //Base SP properties
+            // Base SP properties
             "vti_title",                 "ContentTypeId",
 
-            //Capability team properties
+            // Capability team properties
             "DocumentGroup",             "Classification",
             "NatoEffectiveDate",         "DocumentDate",
             "Originator",                "Meeting",
             "ConfigurationItemVersion",  "DocumentNumber",
             "Releasability",             "NationalCode",
             "CoordinatedImplementation", "Revision",
-                
-            //DGWM properties
+
+            // DGWM properties
             "ActionOfficerName",         "Addressee",
             "CopyTo",                    "DocumentAnnexes",
             "DocumentAttachments",       "DocumentEnclosures",
@@ -40,10 +40,11 @@ namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEv
         /// <summary>
         /// Called when an item has been added to a Published Revisions library.
         /// </summary>
+        /// <param name="eventProperties">Properties of the triggering event.</param>
         public override void ItemAdded(SPItemEventProperties eventProperties)
         {
             base.ItemAdded(eventProperties);
-            
+
             var itemFile = eventProperties.ListItem.File;
             if (SpFileDocumentConverter.CanConvertFile(itemFile))
             {
@@ -67,7 +68,7 @@ namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEv
         /// <param name="destinationFile">File to copy properties to.</param>
         private void CopyCmsProperties(SPFile sourceFile, SPFile destinationFile)
         {
-            foreach (var property in CMS_CONTENT_TYPE_PROPERTIES)
+            foreach (var property in CmsContentTypeProperties)
             {
                 try
                 {
@@ -75,7 +76,7 @@ namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEv
                 }
                 catch (MissingPropertyException)
                 {
-                    //Content types do not have every property, so this is expected.
+                    // Content types do not have every property, so this is expected.
                 }
             }
 

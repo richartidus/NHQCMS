@@ -80,6 +80,9 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="..\SharedAssemblyInfo.cs">
+      <Link>Properties\SharedAssemblyInfo.cs</Link>
+    </Compile>
     <Compile Include="Mocks\UnitOfWorkMocks.cs" />
     <Compile Include="SpecificationBuilder_Tests.cs" />
     <Compile Include="Specification_Tests.cs" />
