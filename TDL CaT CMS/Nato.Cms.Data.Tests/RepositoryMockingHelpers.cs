@@ -25,15 +25,22 @@ namespace Nato.Cms.Data.Tests
         {
             var repository = new Mock<TRepository>();
 
+            // Setup for retrieving all samples from the mock repository.
             repository.Setup(repo => repo.Get(false)).Returns(samples);
+
+            // Setup for retrieving non-archived models from the mock repository.
             repository.Setup(repo => repo.Get(It.IsAny<Expression<Func<TModel, bool>>>(), false, false))
                 .Returns<Expression<Func<TModel, bool>>, bool, bool>(
-                    (expression, includeArchived, trackChanges) => samples.Where(expression.Compile()));
+                    (expression, includeArchived, trackChanges) => samples
+                        .Where(expression.Compile())
+                        .Where(model => !model.Archived));
 
+            // Setup for retrieving all models (including archived) from the mock repository.
             repository.Setup(repo => repo.Get(It.IsAny<Expression<Func<TModel, bool>>>(), true, false))
                 .Returns<Expression<Func<TModel, bool>>, bool, bool>(
                     (expression, includeArchived, trackChanges) => samples.Where(expression.Compile()));
 
+            // Setup for retrieving an individual model by its Id property.
             foreach (var sample in samples)
             {
                 repository.Setup(repo => repo.Get(sample.Id)).Returns(sample);
