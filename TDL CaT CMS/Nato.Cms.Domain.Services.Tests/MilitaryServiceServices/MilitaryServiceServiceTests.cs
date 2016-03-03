@@ -70,7 +70,9 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceServices
             var mockUnitOfwork = GetTestUnitOfWork();
             var militaryServiceToSave = new MilitaryServiceViewModel() { Id = 5, Name = "Test Service 5" };
             var service = new MilitaryServiceService(mockUnitOfwork.Object);
-            mockUnitOfwork.Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>().Save(It.IsAny<MilitaryService>())).Callback<MilitaryService>((mService) => savedMilitaryService = mService);
+            mockUnitOfwork
+                .Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>().Save(It.IsAny<MilitaryService>()))
+                .Callback<MilitaryService>((mService) => savedMilitaryService = mService);
 
             service.SaveMilitaryService(militaryServiceToSave.ToDomainModel());
 
@@ -132,9 +134,12 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceServices
                 new MilitaryService(2) { Abbreviation = "POP", Name = "Test Service 2" },
                 new MilitaryService(3) { Abbreviation = "HIP", Name = "Test Service 3" }
             };
-            var mockMilitaryServiceRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<MilitaryService>, MilitaryService>(militaryServices);
+            var mockMilitaryServiceRepo = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<MilitaryService>, MilitaryService>(militaryServices);
             var mockUnitOfWork = new Mock<UnitOfWork>();
-            mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>()).Returns(mockMilitaryServiceRepo.Object);
+            mockUnitOfWork
+                .Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>())
+                .Returns(mockMilitaryServiceRepo.Object);
             return mockUnitOfWork;
         }
     }
