@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Models.Domain
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Represents a service for a military entity.
@@ -35,6 +37,7 @@
         /// <summary>
         /// Gets or sets the abbreviation of the service.
         /// </summary>
+        [MaxLength(2)]
         public string Abbreviation { get; set; }
     }
 }
