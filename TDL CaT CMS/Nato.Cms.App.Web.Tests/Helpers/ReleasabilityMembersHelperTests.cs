@@ -10,15 +10,6 @@ namespace Nato.Cms.App.Web.Tests.Helpers
     [TestClass]
     public class ReleasabilityMembersHelperTests
     {
-        [TestMethod]
-        public void PopulateCommunityNations_ForNationList_ReturnsCorrectNationList()
-        {
-            var releasabilityMembersViewModel = new ReleasabilityMembersHelper(
-                    GetMockCommunity().Object,
-                    GetMockNation().Object);
-
-        }
-
         /// <summary>
         /// Mocks the Get() call of the Community Repository.
         /// </summary>
