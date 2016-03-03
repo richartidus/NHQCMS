@@ -111,7 +111,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Gets or sets the list of Communities for this Nation.
         /// </summary>
-        public virtual IEnumerable<Community> Communities { get; set; }
+        public virtual ICollection<Community> Communities { get; set; }
 
         /// <summary>
         /// Required for EF to solve the many to many between Nation and Releasability
