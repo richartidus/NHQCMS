@@ -169,6 +169,9 @@
     <Folder Include="App_Data\" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\SharedAssemblyInfo.cs">
+      <Link>Properties\SharedAssemblyInfo.cs</Link>
+    </Compile>
     <Compile Include="App_Start\BundleConfig.cs" />
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\LessTransform.cs" />
@@ -696,12 +699,13 @@
     <Content Include="NTDLIP\Views\DataLink\Delete.cshtml" />
     <Content Include="NTDLIP\Views\Platform\_DataLinks.cshtml" />
     <Content Include="NTDLIP\Views\Platform\_EditDataLinks.cshtml" />
-    <None Include="Properties\PublishProfiles\NCMS-STAGE-IIS.pubxml" />
     <Content Include="Scripts\bootstrap-toggle.js" />
     <Content Include="Scripts\Dgwm\review-action-sorter.js" />
     <Content Include="Scripts\Editors\MatrixTableEditor.js" />
     <Content Include="Scripts\Editors\ReleasabilityMembersEditor.js" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
+    <Content Include="Private.AppSettings.config.sample" />
+    <Content Include="Private.ConnectionStrings.config.sample" />
     <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
     <Content Include="Scripts\bootstrap.js" />
     <Content Include="Scripts\bootstrap.min.js" />

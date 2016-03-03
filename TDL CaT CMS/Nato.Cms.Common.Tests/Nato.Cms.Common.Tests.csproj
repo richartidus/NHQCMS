@@ -75,6 +75,9 @@
     </Otherwise>
   </Choose>
   <ItemGroup>
+    <Compile Include="..\SharedAssemblyInfo.cs">
+      <Link>Properties\SharedAssemblyInfo.cs</Link>
+    </Compile>
     <Compile Include="Helpers\EnumHelper_Tests.cs" />
     <Compile Include="Logging\NLogProxy_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

@@ -34,6 +34,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{272F9147-D1F5-4F00-AC40-052F7D4A6C93}"
 	ProjectSection(SolutionItems) = preProject
 		NATO CMS Rule Set.ruleset = NATO CMS Rule Set.ruleset
+		SharedAssemblyInfo.cs = SharedAssemblyInfo.cs
 	EndProjectSection
 EndProject
 Global

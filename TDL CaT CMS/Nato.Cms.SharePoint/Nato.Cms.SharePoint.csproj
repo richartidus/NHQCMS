@@ -68,6 +68,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\SharedAssemblyInfo.cs">
+      <Link>Properties\SharedAssemblyInfo.cs</Link>
+    </Compile>
     <Compile Include="ContentTypes\CapabilityTeamTypes\ChangeProposalContentType.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\InformationPaperSpreadsheetContentType.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\WorkingPaperSpreadsheetContentType.cs" />
