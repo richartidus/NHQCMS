@@ -15,9 +15,9 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// Return a new <see cref="MilitaryService"/> for test cases.
         /// </summary>
         /// <returns>Test <see cref="MilitaryService"/> for test cases.</returns>
-        public static MilitaryService GetValidMilitaryService(int MilitaryServiceId)
+        public static MilitaryService GetValidMilitaryService(int militaryServiceId)
         {
-            return new MilitaryService(MilitaryServiceId)
+            return new MilitaryService(militaryServiceId)
             {
                 Abbreviation = "AT",
                 Name = "A Test Service",
