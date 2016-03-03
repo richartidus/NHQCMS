@@ -307,7 +307,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void AccessRequestValidator_Validate_DuplicateEmailAddressFailsValidation()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            accessRequest.Email = "jack.madderson@borwell.com";
+            accessRequest.Email = "foo.bar@borwell.com";
 
             var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
             var result = validator.Validate();

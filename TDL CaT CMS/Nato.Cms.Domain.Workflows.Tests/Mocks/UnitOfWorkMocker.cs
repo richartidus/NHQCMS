@@ -161,11 +161,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             User user = new User(1)
             {
-                FirstName = "Jack",
-                LastName = "Madderson",
+                FirstName = "Foo",
+                LastName = "Bar",
                 Organisation = "borwell",
                 Position = "test",
-                Email = "jack.madderson@borwell.com",
+                Email = "foo.bar@borwell.com",
                 Phone = "54619169615",
                 AddressLine1 = "Malvern Hills Science Park",
                 AddressLine2 = "Unit 32",
@@ -189,7 +189,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
             var userRepo =
                 RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
-                    new List<User>() { user });
+                    new List<User> { user });
 
             return userRepo;
         }
