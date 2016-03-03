@@ -127,6 +127,7 @@
     <Compile Include="Helpers\ReleasabilityMembersHelperTests.cs" />
     <Compile Include="Helpers\WebEnumHelper_Tests.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
+    <Compile Include="JsonResultModels\CollaboratorsJsonResult.cs" />
     <Compile Include="NatoAgencyControllerTests.cs" />
     <Compile Include="MainViewControllerTests.cs" />
     <Compile Include="PlatformDetailsViewTests.cs" />
