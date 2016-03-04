@@ -192,12 +192,12 @@ namespace Nato.Cms.App.Web.Tests
                     {
                         NationsList = new List<LinkedCheckableListTableViewModel>()
                         {
-                            new LinkedCheckableListTableViewModel() { Id = 1, Label = "United Kingdom", LinkedId = 2 },
+                            new LinkedCheckableListTableViewModel() { Id = 1, Label = "United Kingdom", LinkedIds = new int[] { 2 } },
                             new LinkedCheckableListTableViewModel()
                             {
                                 Id = 2,
                                 Label = "Belgium",
-                                LinkedId = 1,
+                                LinkedIds = new int[] { 1 },
                                 Checked = true
                             }
                         }
@@ -214,10 +214,10 @@ namespace Nato.Cms.App.Web.Tests
                             {
                                 Id = 1,
                                 Label = "United Kingdom",
-                                LinkedId = 2,
+                                LinkedIds = new int[] { 2 },
                                 Checked = true
                             },
-                            new LinkedCheckableListTableViewModel() { Id = 2, Label = "Belgium", LinkedId = 1 }
+                            new LinkedCheckableListTableViewModel() { Id = 2, Label = "Belgium", LinkedIds = new int[] { 1 } }
                         }
                     }
                 }
@@ -275,10 +275,10 @@ namespace Nato.Cms.App.Web.Tests
                             {
                                 Id = 1,
                                 Label = "United Kingdom",
-                                LinkedId = 2,
+                                LinkedIds = new int[] { 2 },
                                 Checked = true
                             },
-                            new LinkedCheckableListTableViewModel() { Id = 2, Label = "Belgium", LinkedId = 1 }
+                            new LinkedCheckableListTableViewModel() { Id = 2, Label = "Belgium", LinkedIds = new int[] { 1 } }
                         }
                     }
                 },
@@ -299,14 +299,14 @@ namespace Nato.Cms.App.Web.Tests
                             {
                                 Id = 1,
                                 Label = "United Kingdom",
-                                LinkedId = 2,
+                                LinkedIds = new int[] { 2 },
                                 Checked = true
                             },
                             new LinkedCheckableListTableViewModel()
                             {
                                 Id = 2,
                                 Label = "Belgium",
-                                LinkedId = 1,
+                                LinkedIds = new int[] { 1 },
                                 Checked = true
                             }
                         }

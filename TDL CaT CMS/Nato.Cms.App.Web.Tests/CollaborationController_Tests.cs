@@ -256,7 +256,9 @@ namespace Nato.Cms.App.Web.Tests
             var document = new ChangeProposal("TDL-SD-1428-P516-GBR-M13", nation, null, 1428, null, documentId);
             var revision = RevisionModels.GetValidRevisionWithDocument(document).Object;
             revision.Meeting = MeetingModels.GetValidMeeting();
-            revision.Releasability.Communities = new List<Community>() { CommunityModels.GetValidCommunity() };
+            var community = CommunityModels.GetValidCommunity();
+            community.IsNatoCommunity = true;
+            revision.Releasability.Communities = new List<Community>() { community };
             revision.Releasability.Nations = new List<Nation>() { new Nation("Test Nation", 6666) };
             revision.SetToDraft();
             document.Revisions.Add(revision);
