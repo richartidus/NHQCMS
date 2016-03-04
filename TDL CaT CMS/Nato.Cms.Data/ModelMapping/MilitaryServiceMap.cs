@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
                 .IsRequired();
 
             Property(service => service.Abbreviation)
-                .HasMaxLength(2)
+                .HasMaxLength(MilitaryService.AbbreviationLength)
                 .IsRequired();
         }
     }
