@@ -1,43 +1,42 @@
 ﻿using System;
-using System.Text.RegularExpressions;
 using Nato.Cms.Models.Domain.Validators;
 
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Document owners are a <see cref="NatoWorkingStructureEntity"/>" who can produce documents within the CMS
+    /// Document owners are a <see cref="NatoWorkingStructureEntity"/>" who can produce documents within the CMS.
     /// </summary>
     public abstract class DocumentOwner : NatoWorkingStructureEntity
     {
         /// <summary>
-        /// Maximum length of standard abbreviation
+        /// Maximum length of standard abbreviation.
         /// </summary>
-        private readonly ushort m_Abbreviation_Max_Length;
+        private readonly ushort _abbreviationMaxLength;
 
         /// <summary>
         /// The type of abbreviation length.
         /// </summary>
-        private readonly AbbreviationLengthType m_AbbreviationLengthType;
+        private readonly AbbreviationLengthType _abbreviationLengthType;
 
         /// <summary>
         /// The regex to check for a valid abbreviation.
         /// </summary>
-        private readonly string m_AbbreviationValidRegex;
+        private readonly string _abbreviationValidRegex;
 
         /// <summary>
-        /// Member variable for <see cref="Abbreviation"/> property
+        /// Member variable for <see cref="Abbreviation"/> property.
         /// </summary>
-        private string m_Abbreviation = string.Empty;
+        private string _abbreviation = string.Empty;
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="DocumentOwner"/> class.
         /// </summary>
-        /// <param name="name">Name of the document owner</param>
-        /// <param name="abbreviationLength">Length of abbreviation</param>
-        /// <param name="abbreviationLengthType">Whether lenghth of abbreviation is max value or require number</param>
-        /// <param name="abbreviationValidRegex">Regex for validating abbreviation of document owner</param>
-        /// <param name="nameValidRegex">Regex for validating name of document owner</param>
-        /// <param name="id">Database id of the document owner</param>
+        /// <param name="name">Name of the document owner.</param>
+        /// <param name="abbreviationLength">Length of abbreviation.</param>
+        /// <param name="abbreviationLengthType">Whether lenghth of abbreviation is max value or require number.</param>
+        /// <param name="abbreviationValidRegex">Regex for validating abbreviation of document owner.</param>
+        /// <param name="nameValidRegex">Regex for validating name of document owner.</param>
+        /// <param name="id">Database id of the document owner.</param>
         protected DocumentOwner(
             string name,
             ushort abbreviationLength,
@@ -47,19 +46,19 @@ namespace Nato.Cms.Models.Domain
             int id)
             : base(name, nameValidRegex, id)
         {
-            m_Abbreviation_Max_Length = abbreviationLength;
-            m_AbbreviationLengthType = abbreviationLengthType;
-            m_AbbreviationValidRegex = abbreviationValidRegex;
+            _abbreviationMaxLength = abbreviationLength;
+            _abbreviationLengthType = abbreviationLengthType;
+            _abbreviationValidRegex = abbreviationValidRegex;
         }
 
         /// <summary>
-        /// Abbreviation of the nation
+        /// Gets or sets the abbreviation of the owner.
         /// </summary>
         public string Abbreviation
         {
             get
             {
-                return m_Abbreviation;
+                return _abbreviation;
             }
 
             set
@@ -67,15 +66,15 @@ namespace Nato.Cms.Models.Domain
                 value = value.Trim();
 
                 var abbreviationValidator = new AbbreviationValidator(
-                    m_Abbreviation_Max_Length,
-                    m_AbbreviationLengthType,
-                    m_AbbreviationValidRegex);
+                    _abbreviationMaxLength,
+                    _abbreviationLengthType,
+                    _abbreviationValidRegex);
                 if (!abbreviationValidator.Validate(value))
                 {
                     throw new ArgumentException("Abbreviation");
                 }
 
-                m_Abbreviation = value;
+                _abbreviation = value;
             }
         }
     }
