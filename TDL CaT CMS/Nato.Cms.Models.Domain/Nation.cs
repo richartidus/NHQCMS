@@ -86,7 +86,7 @@ namespace Nato.Cms.Models.Domain
                     SHORT_ABBREVIATION_LENGTH,
                     ABBREVIATION_LENGTH_TYPE,
                     VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION);
-                if (!abbreviationValidator.AbbreviationValid(value))
+                if (!abbreviationValidator.Validate(value))
                 {
                     throw new ArgumentException("ShortAbbreviation");
                 }

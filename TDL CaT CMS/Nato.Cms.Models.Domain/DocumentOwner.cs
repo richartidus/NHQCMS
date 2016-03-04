@@ -70,7 +70,7 @@ namespace Nato.Cms.Models.Domain
                     m_Abbreviation_Max_Length,
                     m_AbbreviationLengthType,
                     m_AbbreviationValidRegex);
-                if (!abbreviationValidator.AbbreviationValid(value))
+                if (!abbreviationValidator.Validate(value))
                 {
                     throw new ArgumentException("Abbreviation");
                 }

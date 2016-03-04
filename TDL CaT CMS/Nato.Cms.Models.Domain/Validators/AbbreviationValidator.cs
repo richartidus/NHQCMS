@@ -35,7 +35,7 @@ namespace Nato.Cms.Models.Domain.Validators
         /// </summary>
         /// <param name="abbreviation">The abbreviation to check.</param>
         /// <returns>Result of validation.</returns>
-        public bool AbbreviationValid(string abbreviation)
+        public bool Validate(string abbreviation)
         {
             return AbbreviationCharactersValid(abbreviation)
                    && AbbreviationLengthValid(abbreviation);
