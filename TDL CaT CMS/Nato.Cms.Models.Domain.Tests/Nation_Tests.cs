@@ -122,9 +122,9 @@ namespace Nato.Cms.Models.Domain.Tests
             var nation = new Nation("Test");
             var community = new Community("European Atlantic Partnership Council", "EAPC");
 
-            nation.Community = community;
+            nation.Communities.Add(community);
 
-            Assert.AreEqual(community.Name, nation.Community.Name);
+            Assert.IsTrue(nation.Communities.Contains(community));
         }
 
         /// <summary>
