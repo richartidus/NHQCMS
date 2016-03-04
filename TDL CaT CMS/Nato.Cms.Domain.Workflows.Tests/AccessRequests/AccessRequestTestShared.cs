@@ -146,7 +146,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var nation = new Nation("United Kingdom", 1)
             {
-                Community = new Community("North Atlantic Treaty Organisation", "NATO") { IsNatoCommunity = true }
+                Communities = new List<Community>()
+                {
+                    new Community("North Atlantic Treaty Organisation", "NATO") { IsNatoCommunity = true }
+                }
             };
             return nation;
         }
