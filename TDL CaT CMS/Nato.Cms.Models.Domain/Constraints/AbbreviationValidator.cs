@@ -1,4 +1,5 @@
-﻿using System.Text.RegularExpressions;
+﻿using System;
+using System.Text.RegularExpressions;
 
 namespace Nato.Cms.Models.Domain.Constraints
 {
@@ -34,13 +35,14 @@ namespace Nato.Cms.Models.Domain.Constraints
         /// <returns>True on valid length. False on invalid.</returns>
         private static bool AbbreviationLengthValid(string abbreviation, ushort length, AbbreviationLengthType lengthType)
         {
-            if (lengthType == AbbreviationLengthType.Required)
+            switch (lengthType)
             {
-                return abbreviation.Length == length;
-            }
-            else
-            {
-                return abbreviation.Length <= length;
+                case AbbreviationLengthType.Required:
+                    return abbreviation.Length == length;
+                case AbbreviationLengthType.Max:
+                    return abbreviation.Length <= length;
+                default:
+                    throw new NotImplementedException($"Passed {nameof(lengthType)} not implemented.");
             }
         }
 
