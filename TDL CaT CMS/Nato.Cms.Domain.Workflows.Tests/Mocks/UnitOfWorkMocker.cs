@@ -117,7 +117,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             {
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB",
-                Community = MockCommunitySetup().Object.Get().First()
+                Community = MockCommunitySetup().Object.Get().First(),
+                Communities = new List<Community>()
+                {
+                    MockCommunitySetup().Object.Get().First()
+                }
             };
 
             var nationRepo = new Mock<GenericRepository<Nation>>();
@@ -244,9 +248,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             List<Community> communities = new List<Community>()
             {
-                new Community("North Atlantic Treaty Organisation", "NATO") { IsNatoCommunity = true },
-                new Community("European Atlantic Partnership Council", "EAPC"),
-                new Community("Partnership for Peace", "PfP")
+                new Community("North Atlantic Treaty Organisation", "NATO", 1) { IsNatoCommunity = true },
+                new Community("European Atlantic Partnership Council", "EAPC", 2),
+                new Community("Partnership for Peace", "PfP", 3)
             };
 
             var mockCommunityRepo = new Mock<GenericRepository<Community>>();
