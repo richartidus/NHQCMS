@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text.RegularExpressions;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Validators;
 
@@ -9,6 +10,16 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class MilitaryService : DataStoreEntityBase
     {
+        /// <summary>
+        /// Maximum allowed length of <see cref="Name"/>.
+        /// </summary>
+        public const int NameMaxLength = 20;
+
+        /// <summary>
+        /// Regex to use when validating <see cref="Name"/>.
+        /// </summary>
+        public const string NameRegex = CommonRegex.ALPHA_SPACE_REGULAR_EXPRESSION;
+
         /// <summary>
         /// Indicates the required length for the <see cref="Abbreviation"/> property.
         /// </summary>
@@ -23,6 +34,11 @@ namespace Nato.Cms.Models.Domain
         /// The type of abbreviation length to use.
         /// </summary>
         private const AbbreviationLengthType LengthType = AbbreviationLengthType.Required;
+
+        /// <summary>
+        /// Member variable for <see cref="Name"/>.
+        /// </summary>
+        private string _name;
 
         /// <summary>
         /// Member variable for <see cref="Abbreviation"/>.
@@ -53,7 +69,36 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Gets or sets the name of the service.
         /// </summary>
-        public string Name { get; set; }
+        public string Name
+        {
+            get
+            {
+                return _name;
+            }
+
+            set
+            {
+                value = value.Trim();
+
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException($"{nameof(Name)} must contain a value.", nameof(Name));
+                }
+
+                if (value.Length > NameMaxLength)
+                {
+                    throw new ArgumentException($"{nameof(Name)} cannot exceed {NameMaxLength} characters.");
+                }
+
+                var regex = new Regex(NameRegex);
+                if (!regex.IsMatch(value))
+                {
+                    throw new ArgumentException($"{nameof(Name)} contains invalid characters.");
+                }
+
+                _name = value;
+            }
+        }
 
         /// <summary>
         /// Gets or sets the abbreviation of the service.
