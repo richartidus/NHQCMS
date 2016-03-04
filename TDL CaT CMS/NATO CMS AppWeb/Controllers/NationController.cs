@@ -108,8 +108,7 @@ namespace Nato.Cms.App.Web.Controllers
             var nation = new Nation(model.Name, model.Id)
             {
                 Abbreviation = model.Abbreviation,
-                ShortAbbreviation = model.ShortAbbreviation,
-                CommunityId = model.CommunityId
+                ShortAbbreviation = model.ShortAbbreviation
             };
 
             return nation;

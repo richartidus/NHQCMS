@@ -35,11 +35,6 @@ namespace Nato.Cms.Models.Domain
         public const string VALID_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z ]+$";
 
         /// <summary>
-        /// Member variable for <see cref="CommunityId"/> property
-        /// </summary>
-        private int m_CommunityId;
-
-        /// <summary>
         /// Member variable for <see cref="ShortAbbreviation"/> property
         /// </summary>
         private string m_ShortAbbreviation = string.Empty;
@@ -94,20 +89,6 @@ namespace Nato.Cms.Models.Domain
                 m_ShortAbbreviation = value;
             }
         }
-
-        /// <summary>
-        /// ID of the community this nation belongs to
-        /// </summary>
-        public int CommunityId
-        {
-            get { return m_CommunityId; }
-            set { m_CommunityId = value; }
-        }
-
-        /// <summary>
-        /// Navigation property to community this nation belongs to
-        /// </summary>
-        public virtual Community Community { get; set; }
 
         /// <summary>
         /// Gets or sets the list of Communities for this Nation.
