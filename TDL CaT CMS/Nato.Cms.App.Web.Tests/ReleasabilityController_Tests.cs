@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Tests
                     mockCommunities);
             mockContext.RegisterMockRepository(mockCommunityRepo.Object);
 
-            var mockNation = new Nation("United Kingdom", 1) { Community = mockCommunities.First() };
+            var mockNation = new Nation("United Kingdom", 1) { Communities = mockCommunities };
             var mockNations = new List<Nation> { mockNation };
             var mockNationsRepo =
                 RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(mockNations);
