@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -62,7 +63,7 @@ namespace Nato.Cms.App.Web.Models
         /// Name of the community the nation belongs to. Used in list view on index page.
         /// </summary>
         [DisplayName("Community")]
-        public string CommunityName { get; set; }
+        public IEnumerable<string> CommunityNames { get; set; }
 
         /// <summary>
         /// List of communities for drop-downs. This is not stored in the actual model.
