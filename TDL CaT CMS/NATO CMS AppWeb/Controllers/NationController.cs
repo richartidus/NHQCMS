@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var model = new NationViewModel();
 
-            model.Communities = GetCommunitiesList(model.CommunityId);
+            model.Communities = GetCommunitiesList();
 
             return View("New", model);
         }
