@@ -1,9 +1,12 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Data;
+using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -314,6 +317,59 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_EMAIL_ALREADY_TAKEN));
+        }
+
+        /// <summary>
+        /// Ensure that attempting to request access to a NATO body without having a NATO <see cref="Community"/> within
+        /// the <see cref="Nation.Communities"/> list provides a model error.
+        /// </summary>
+        [TestMethod]
+        public void AccessRequestValidator_ValidateNatoRequest_NationalityDoesNotContainNatoCommunity()
+        {
+            var nation = new Nation("Test Nation")
+            {
+                Communities = new List<Community>()
+                {
+                    new Community("Test Community", "TC")
+                }
+            };
+            m_UnitOfWorkMocker.Setup(unitOfWork => unitOfWork.GetRepository<Nation>().Get(It.IsAny<int>())).Returns(nation);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.Status = User.Statuses.NATO;
+            accessRequest.Email = "foo.bar@borwell.com";
+
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var result = validator.Validate();
+            Assert.IsFalse(result.IsValid);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_NON_NATO_NATIONALITY));
+        }
+
+        /// <summary>
+        /// Ensure that attempting to request access to a NATO body whilst having a NATO <see cref="Community"/> within
+        /// the <see cref="Nation.Communities"/> list does not provide a model error.
+        /// </summary>
+        [TestMethod]
+        public void AccessRequestValidator_ValidateNatoRequest_NationalityDoesContainNatoCommunity()
+        {
+            var nation = new Nation("Test Nation")
+            {
+                Communities = new List<Community>()
+                {
+                    new Community("Test Community", "TC"),
+                    new Community("Test Community 2", "TC2") { IsNatoCommunity = true }
+                }
+            };
+
+            m_UnitOfWorkMocker.Setup(unitOfWork => unitOfWork.GetRepository<Nation>().Get(It.IsAny<int>())).Returns(nation);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.Status = User.Statuses.NATO;
+            accessRequest.Email = "foo.bar@borwell.com";
+
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var result = validator.Validate();
+            Assert.IsFalse(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_NON_NATO_NATIONALITY));
         }
     }
 }
