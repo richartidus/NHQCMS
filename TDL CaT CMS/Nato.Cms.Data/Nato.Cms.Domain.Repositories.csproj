@@ -892,6 +892,9 @@
     <Compile Include="Migrations\201602251711335_AddMilitaryServiceToUser.Designer.cs">
       <DependentUpon>201602251711335_AddMilitaryServiceToUser.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201603041210350_AddMilitaryServiceValidation.cs" />
+    <Compile Include="Migrations\201603041210350_AddMilitaryServiceValidation.Designer.cs">
+      <DependentUpon>201603041210350_AddMilitaryServiceValidation.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -1719,6 +1722,8 @@
     <EmbeddedResource Include="Migrations\201602251711335_AddMilitaryServiceToUser.resx">
       <DependentUpon>201602251711335_AddMilitaryServiceToUser.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603041210350_AddMilitaryServiceValidation.resx">
+      <DependentUpon>201603041210350_AddMilitaryServiceValidation.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
