@@ -37,7 +37,6 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Gets or sets the abbreviation of the service.
         /// </summary>
-        [MaxLength(2)]
         public string Abbreviation { get; set; }
     }
 }
