@@ -8,14 +8,24 @@ namespace Nato.Cms.Models.Domain.Validators
     /// </summary>
     internal class AbbreviationValidator
     {
+        /// <summary>
+        /// Allowed length of abbreviations.
+        /// </summary>
         private readonly ushort _length;
 
+        /// <summary>
+        /// Whether abbreviation lengths must be equal to or less than/equal to.
+        /// </summary>
         private readonly AbbreviationLengthType _lengthType;
 
+        /// <summary>
+        /// Regex that abbreviations must match.
+        /// </summary>
         private readonly Regex _abbreviationRegex;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AbbreviationValidator"/> class.
+        /// <see cref="Validate"/> will use the provided parameters when validating.
         /// </summary>
         /// <param name="length">Allowed length of the abbreviations.</param>
         /// <param name="lengthType">Whether the length must be equal to or less than/equal to.</param>
