@@ -211,7 +211,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (m_EnitityUserRepresents is Nation)
             {
                 var entityAsNation = m_EnitityUserRepresents as Nation;
-                canVote = entityAsNation.Community.CanVote();
+                canVote = entityAsNation.Communities.Any(community => community.CanVote());
             }
             else if (m_EnitityUserRepresents is NatoBody)
             {
