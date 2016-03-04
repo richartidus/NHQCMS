@@ -1,0 +1,53 @@
+﻿using System.Text.RegularExpressions;
+
+namespace Nato.Cms.Models.Domain.Constraints
+{
+    internal static class AbbreviationValidator
+    {
+        /// <summary>
+        /// Validate abbreviation
+        /// </summary>
+        /// <param name="abbreviation">Abbreviation to validate</param>
+        /// <param name="length">Length abbreviation must be</param>
+        /// <returns>Result of check</returns>
+        public static bool AbbreviationValid(
+            string abbreviation,
+            ushort length,
+            AbbreviationLengthType lengthType,
+            string abbreviationRegex)
+        {
+            return AbbreviationCharactersValid(abbreviation, abbreviationRegex)
+                   && AbbreviationLengthValid(abbreviation, length, lengthType);
+        }
+
+        /// <summary>
+        /// Checks the length of an abbreviation.
+        /// </summary>
+        /// <param name="abbreviation">The abbreviation to check.</param>
+        /// <param name="length">The maximum length of the abbreviation.</param>
+        /// <param name="lengthType">Whether the abbreviation must be == or <= the passed max length.</param>
+        /// <returns>True on valid length. False on invalid.</returns>
+        private static bool AbbreviationLengthValid(string abbreviation, ushort length, AbbreviationLengthType lengthType)
+        {
+            if (lengthType == AbbreviationLengthType.Required)
+            {
+                return abbreviation.Length == length;
+            }
+            else
+            {
+                return abbreviation.Length <= length;
+            }
+        }
+
+        /// <summary>
+        /// Checks that abbreviation doesn't contain invalid characters
+        /// </summary>
+        /// <param name="abbreviation">Abbreviation to check</param>
+        /// <returns>Result of character check</returns>
+        private static bool AbbreviationCharactersValid(string abbreviation, string abbreviationRegex)
+        {
+            var regEx = new Regex(abbreviationRegex);
+            return regEx.IsMatch(abbreviation);
+        }
+    }
+}

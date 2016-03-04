@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Text.RegularExpressions;
+using Nato.Cms.Models.Domain.Constraints;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -66,7 +67,7 @@ namespace Nato.Cms.Models.Domain
                 value = value.Trim();
 
                 if (
-                    !AbbreviationValid(
+                    !AbbreviationValidator.AbbreviationValid(
                         value,
                         m_Abbreviation_Max_Length,
                         m_AbbreviationLengthType,
@@ -77,52 +78,6 @@ namespace Nato.Cms.Models.Domain
 
                 m_Abbreviation = value;
             }
-        }
-
-        /// <summary>
-        /// Validate abbreviation
-        /// </summary>
-        /// <param name="abbreviation">Abbreviation to validate</param>
-        /// <param name="length">Length abbreviation must be</param>
-        /// <returns>Result of check</returns>
-        protected bool AbbreviationValid(
-            string abbreviation,
-            ushort length,
-            AbbreviationLengthType lengthType,
-            string abbreviationRegex)
-        {
-            return AbbreviationCharactersValid(abbreviation, abbreviationRegex)
-                   && AbbreviationLengthValid(abbreviation, length, lengthType);
-        }
-
-        /// <summary>
-        /// Checks the length of an abbreviation.
-        /// </summary>
-        /// <param name="abbreviation">The abbreviation to check.</param>
-        /// <param name="length">The maximum length of the abbreviation.</param>
-        /// <param name="lengthType">Whether the abbreviation must be == or <= the passed max length.</param>
-        /// <returns>True on valid length. False on invalid.</returns>
-        private bool AbbreviationLengthValid(string abbreviation, ushort length, AbbreviationLengthType lengthType)
-        {
-            if (lengthType == AbbreviationLengthType.Required)
-            {
-                return abbreviation.Length == length;
-            }
-            else
-            {
-                return abbreviation.Length <= length;
-            }
-        }
-
-        /// <summary>
-        /// Checks that abbreviation doesn't contain invalid characters
-        /// </summary>
-        /// <param name="abbreviation">Abbreviation to check</param>
-        /// <returns>Result of character check</returns>
-        private bool AbbreviationCharactersValid(string abbreviation, string abbreviationRegex)
-        {
-            var regEx = new Regex(abbreviationRegex);
-            return regEx.IsMatch(abbreviation);
         }
     }
 

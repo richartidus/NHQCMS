@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Nato.Cms.Models.Domain.Constraints;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -81,7 +82,7 @@ namespace Nato.Cms.Models.Domain
             {
                 value = value.Trim();
                 if (
-                    !AbbreviationValid(
+                    !AbbreviationValidator.AbbreviationValid(
                         value,
                         SHORT_ABBREVIATION_LENGTH,
                         ABBREVIATION_LENGTH_TYPE,
