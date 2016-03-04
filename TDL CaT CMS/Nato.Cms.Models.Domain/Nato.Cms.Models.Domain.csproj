@@ -105,6 +105,7 @@
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Branch.cs" />
+    <Compile Include="Enums\AbbreviationLengthType.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />
     <Compile Include="Exceptions\CannotChangeRevisionStatusException.cs" />
