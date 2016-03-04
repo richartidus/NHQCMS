@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Name = nation.Name,
                         Abbreviation = nation.Abbreviation,
                         ShortAbbreviation = nation.ShortAbbreviation,
-                        CommunityName = nation.Community?.Name,
+                        CommunityNames = nation.Communities.Select(community => community.Name),
                         IsArchived = nation.Archived
                     }).OrderBy(nation => nation.Name);
 
@@ -171,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected ActionResult PrepareArchiveView(NationViewModel model)
         {
             var nation = GetRepository<Nation>().Get(model.Id);
-            model.CommunityName = nation.Community.Name;
+            model.CommunityNames = nation.Communities.Select(community => community.Name);
 
             return View(model);
         }
