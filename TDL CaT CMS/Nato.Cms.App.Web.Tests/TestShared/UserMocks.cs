@@ -86,7 +86,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
             {
                 Abbreviation = "GBR",
                 ShortAbbreviation = "UK",
-                Community = GetMockCommunity()
+                Communities = new List<Community>() { GetMockCommunity() }
             };
 
             return mockNation;
