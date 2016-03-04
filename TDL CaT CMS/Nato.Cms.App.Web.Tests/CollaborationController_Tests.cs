@@ -231,49 +231,53 @@ namespace Nato.Cms.App.Web.Tests
             }
         }
 
+        /// <summary>
+        /// Test that searching for a collaborator returns the collaborator
+        /// that is included within the community.
+        /// </summary>
         [TestMethod]
-        public void SearchForCollaborator_GivenDocument_ReturnsTheCorrectUser()
+        public void SearchForCollaborator_GivenDocument_ReturnsTheCorrectUserForCommunity()
         {
+            // Declare objects required for testing.
             const int documentId = 123;
             const string userName = "Foo Bar";
-
-            var account = new Account(1)
-            {
-                Activated = true,
-                Group = new CapabilityTeam("Blah")
-            };
-
-            var nation = new Nation("United Kingdom", 1)
-            {
-                Abbreviation = "GBR",
-                ShortAbbreviation = "GB",
-                Community = new Community("Some Community", "ABC")
-            };
-
-            var mockRepositories = UnitOfWorkMocker.MockUnitOfWork();
-            var mockDocumentRepository = new Mock<GenericRepository<Document>>();
-            var document = new ChangeProposal("TDL-SD-1428-P516-GBR-M13", nation, null, 1428, null, documentId);
-            var revision = RevisionModels.GetValidRevisionWithDocument(document).Object;
-            revision.Meeting = MeetingModels.GetValidMeeting();
-            revision.SetToDraft();
-            document.Revisions.Add(revision);
-            mockDocumentRepository.Setup(repository => repository.Get(documentId))
-                .Returns(document);
-            mockRepositories.RegisterMockRepository(mockDocumentRepository.Object);
-            mockRepositories.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup(account).Object);
-
             var accounts = new List<Account>
             {
                 AccountModels.GetValidAccount()
             };
+
+            var account = new Account(1)
+            {
+                Activated = true,
+                Group = new CapabilityTeam("Test Capability Team")
+            };
+
+            var nation = NationModels.GetValidNation();
+            var document = new ChangeProposal("TDL-SD-1428-P516-GBR-M13", nation, null, 1428, null, documentId);
+            var revision = RevisionModels.GetValidRevisionWithDocument(document).Object;
+            revision.Meeting = MeetingModels.GetValidMeeting();
+            revision.Releasability.Communities = new List<Community>() { CommunityModels.GetValidCommunity() };
+            revision.Releasability.Nations = new List<Nation>() { new Nation("Test Nation", 6666) };
+            revision.SetToDraft();
+            document.Revisions.Add(revision);
+
+            // Setup mock repositories and controller.
+            var mockRepositories = UnitOfWorkMocker.MockUnitOfWork();
             var mockAccountRepository = new Mock<GenericRepository<Account>>(MockBehavior.Loose);
+            var mockDocumentRepository = new Mock<GenericRepository<Document>>();
+            mockDocumentRepository.Setup(repository => repository.Get(documentId))
+                .Returns(document);
+            mockRepositories.RegisterMockRepository(mockDocumentRepository.Object);
+            mockRepositories.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup(account).Object);
             mockAccountRepository.Setup(repository => repository.Get(It.IsAny<bool>()))
                 .Returns(accounts);
             mockRepositories.RegisterMockRepository(mockAccountRepository.Object);
-
             var collaborationController = GetCollaborationController(mockRepositories);
 
+            // Retrieve JSON from controller action.
             var json = collaborationController.SearchForCollaborator(123, userName);
+
+            // Deserialize JSON result and Assert.
             var results = new JavaScriptSerializer().Deserialize<CollaboratorsJsonResult[]>(Json.Encode(json.Data));
             Assert.AreEqual(userName,results.First().Name);
         }
