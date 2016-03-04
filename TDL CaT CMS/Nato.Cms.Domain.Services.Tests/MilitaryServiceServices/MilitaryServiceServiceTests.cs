@@ -130,9 +130,9 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceServices
         {
             var militaryServices = new List<MilitaryService>()
             {
-                new MilitaryService(1) { Abbreviation = "TES", Name = "Test Service 1" },
-                new MilitaryService(2) { Abbreviation = "POP", Name = "Test Service 2" },
-                new MilitaryService(3) { Abbreviation = "HIP", Name = "Test Service 3" }
+                new MilitaryService("Test Service 1", "TES", 1),
+                new MilitaryService("Test Service 2", "POP", 2),
+                new MilitaryService("Test Service 3", "HIP", 3)
             };
             var mockMilitaryServiceRepo = RepositoryMockingHelpers
                 .GetMockedRepositoryWithSamples<GenericRepository<MilitaryService>, MilitaryService>(militaryServices);

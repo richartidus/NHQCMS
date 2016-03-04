@@ -41,10 +41,8 @@ namespace Nato.Cms.App.Web.Models
         /// <returns>Domain model.</returns>
         public MilitaryService ToDomainModel()
         {
-            return new MilitaryService(Id)
+            return new MilitaryService(Name, Abbreviation, Id)
             {
-                Name = Name,
-                Abbreviation = Abbreviation,
                 Archived = Archived
             };
         }

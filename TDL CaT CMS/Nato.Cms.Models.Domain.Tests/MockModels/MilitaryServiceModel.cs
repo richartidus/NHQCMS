@@ -11,10 +11,8 @@
         /// <returns>Test <see cref="MilitaryService"/> for test cases.</returns>
         public static MilitaryService GetValidMilitaryService(int militaryServiceId)
         {
-            return new MilitaryService(militaryServiceId)
+            return new MilitaryService("A Test Service", "AT", militaryServiceId)
             {
-                Abbreviation = "AT",
-                Name = "A Test Service",
                 Archived = false
             };
         }

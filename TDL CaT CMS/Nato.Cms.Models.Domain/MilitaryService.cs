@@ -14,9 +14,13 @@
         /// Initializes a new instance of the <see cref="MilitaryService"/> class.
         /// </summary>
         /// <param name="id">Id of the military service.</param>
-        public MilitaryService(int id = default(int))
+        /// <param name="name">Name of the service</param>
+        /// <param name="abbreviation">Abbreviation of the service</param>
+        public MilitaryService(string name, string abbreviation, int id = default(int))
             : base(id)
         {
+            Name = name;
+            Abbreviation = abbreviation;
         }
 
         /// <summary>
