@@ -129,7 +129,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Nations =
                             GetRepository<Nation>()
                                 .Get()
-                                .Where(n => n.Community.CanVote())
+                                .Where(n => n.Communities.Any(community => community.CanVote()))
                                 .ToDictionary(k => k.Id, v => v.Abbreviation)
                     }
                 };
@@ -578,7 +578,7 @@ namespace Nato.Cms.App.Web.Controllers
             Dictionary<int, string> nations =
                 GetRepository<Nation>()
                     .Get()
-                    .Where(n => n.Community.CanVote())
+                    .Where(n => n.Communities.Any(community => community.CanVote()))
                     .ToDictionary(k => k.Id, v => v.Abbreviation);
             documentVotingLinkIds.ForEach(d => model.Add(ConvertToVoteResultsViewModel(d, nations)));
 
