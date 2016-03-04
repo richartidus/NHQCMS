@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Models
         [RegularExpression(
             CommonRegex.UppercaseAlphaExpression,
             ErrorMessage = "Abbreviation is only allowed in uppercase alphabetical characters.")]
-        [MaxLength(MilitaryService.MaximumAbbreviationLength, ErrorMessage = "Abbreviation cannot exceed {1} characters.")]
+        [MaxLength(MilitaryService.AbbreviationLength, ErrorMessage = "Abbreviation cannot exceed {1} characters.")]
         [MinLength(2, ErrorMessage = "Abbreviation cannot be less than {1} characters.")]
         public string Abbreviation { get; set; }
 

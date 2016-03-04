@@ -8,9 +8,9 @@ namespace Nato.Cms.Models.Domain
     public class MilitaryService : DataStoreEntityBase
     {
         /// <summary>
-        /// Indicates the maximum length for the <see cref="MilitaryService.Abbreviation"/> property.
+        /// Indicates the required length for the <see cref="Abbreviation"/> property.
         /// </summary>
-        public const int MaximumAbbreviationLength = 2;
+        public const int AbbreviationLength = 2;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MilitaryService"/> class.
