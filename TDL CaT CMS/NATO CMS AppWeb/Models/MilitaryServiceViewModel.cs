@@ -17,6 +17,10 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the name of the service.
         /// </summary>
         [Required]
+        [RegularExpression(
+            MilitaryService.NameRegex,
+            ErrorMessage = "Name can only contain alphabetical characters and spaces.")]
+        [MaxLength(MilitaryService.NameMaxLength, ErrorMessage = "Name cannot exceed {1} characters.")]
         public string Name { get; set; }
 
         /// <summary>
