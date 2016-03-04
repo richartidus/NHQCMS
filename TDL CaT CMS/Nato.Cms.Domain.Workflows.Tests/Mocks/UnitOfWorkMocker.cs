@@ -111,13 +111,16 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return accRepo;
         }
 
+        /// <summary>
+        /// Returns a new Mock <see cref="Nation"/> repository with test data.
+        /// </summary>
+        /// <returns>New Mock Nation repository with test data.</returns>
         public static Mock<GenericRepository<Nation>> MockNationSetup()
         {
             Nation nation = new Nation("United Kingdom", 1)
             {
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB",
-                Community = MockCommunitySetup().Object.Get().First(),
                 Communities = new List<Community>()
                 {
                     MockCommunitySetup().Object.Get().First()
