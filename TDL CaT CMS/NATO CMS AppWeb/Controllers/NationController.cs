@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Name = nation.Name,
                         Abbreviation = nation.Abbreviation,
                         ShortAbbreviation = nation.ShortAbbreviation,
-                        CommunityName = nation.Community.Name,
+                        CommunityName = nation.Community?.Name,
                         IsArchived = nation.Archived
                     }).OrderBy(nation => nation.Name);
 

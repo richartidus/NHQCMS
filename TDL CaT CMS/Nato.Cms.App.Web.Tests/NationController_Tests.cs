@@ -167,22 +167,21 @@ namespace Nato.Cms.App.Web.Tests
             var mockNationRepo = new Mock<GenericRepository<Nation>>();
 
             var nato = new Community("North Atlantic Treaty Organisation", "NATO");
+            var communities = new List<Community>()
+            {
+                nato
+            };
 
             mockNationRepo.Setup(m => m.Get(true)).Returns(
                     new List<Nation>()
                     {
-                        new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US", Community = nato },
-                        new Nation("United Kingdom")
-                        {
-                            Abbreviation = "GBR",
-                            ShortAbbreviation = "UK",
-                            Community = nato
-                        },
-                        new Nation("Germany") { Abbreviation = "DEU", ShortAbbreviation = "DE", Community = nato },
-                        new Nation("France") { Abbreviation = "FRA", ShortAbbreviation = "FR", Community = nato },
-                        new Nation("Belgium") { Abbreviation = "BEL", ShortAbbreviation = "BE", Community = nato },
-                        new Nation("Spain") { Abbreviation = "ESP", ShortAbbreviation = "ES", Community = nato },
-                        new Nation("Italy") { Abbreviation = "ITA", ShortAbbreviation = "IT", Community = nato }
+                        new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US", Communities = communities },
+                        new Nation("United Kingdom") { Abbreviation = "GBR", ShortAbbreviation = "UK", Communities = communities },
+                        new Nation("Germany") { Abbreviation = "DEU", ShortAbbreviation = "DE", Communities = communities },
+                        new Nation("France") { Abbreviation = "FRA", ShortAbbreviation = "FR", Communities = communities },
+                        new Nation("Belgium") { Abbreviation = "BEL", ShortAbbreviation = "BE", Communities = communities },
+                        new Nation("Spain") { Abbreviation = "ESP", ShortAbbreviation = "ES", Communities = communities },
+                        new Nation("Italy") { Abbreviation = "ITA", ShortAbbreviation = "IT", Communities = communities }
                     });
             mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
             var controller = new NationController(
