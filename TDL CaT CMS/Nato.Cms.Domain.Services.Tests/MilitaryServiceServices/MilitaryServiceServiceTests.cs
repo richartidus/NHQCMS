@@ -128,7 +128,7 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceServices
         /// <returns>Test <see cref="UnitOfWork"/> object.</returns>
         private Mock<UnitOfWork> GetTestUnitOfWork()
         {
-            var militaryServices = new List<MilitaryService>()
+            var militaryServices = new List<MilitaryService>
             {
                 new MilitaryService("Test Service 1", "TES", 1),
                 new MilitaryService("Test Service 2", "POP", 2),
