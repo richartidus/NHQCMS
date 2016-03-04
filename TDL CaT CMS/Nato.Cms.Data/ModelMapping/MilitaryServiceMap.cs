@@ -1,4 +1,6 @@
-﻿using System.Data.Entity.ModelConfiguration;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using System.Data.Entity.Infrastructure.Annotations;
+using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
@@ -21,10 +23,17 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             HasKey(service => service.Id);
 
             Property(service => service.Name)
+                .HasMaxLength(MilitaryService.NameMaxLength)
+                .HasColumnAnnotation(
+                    "Index",
+                    new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
                 .IsRequired();
 
             Property(service => service.Abbreviation)
                 .HasMaxLength(MilitaryService.AbbreviationLength)
+                .HasColumnAnnotation(
+                    "Index",
+                    new IndexAnnotation(new IndexAttribute("unique_Abbreviation") { IsUnique = true }))
                 .IsRequired();
         }
     }
