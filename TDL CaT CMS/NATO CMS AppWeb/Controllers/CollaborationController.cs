@@ -279,7 +279,7 @@ namespace Nato.Cms.App.Web.Controllers
                     user =>
 
                         // Filter out users whose nations community prevents them from seeing the document based on releasability.
-                        revision.Releasability.Communities.Contains(user.Nationality.Community) ||
+                        revision.Releasability.Communities.Any(community => user.Nationality.Communities.Contains(community)) ||
                         revision.Releasability.Nations.Contains(user.Nationality))
                 .Where(
                     user =>
