@@ -8,11 +8,13 @@ namespace Nato.Cms.Models.Domain.Constraints
     internal static class AbbreviationValidator
     {
         /// <summary>
-        /// Validate abbreviation
+        /// Validates an abbreviation.
         /// </summary>
-        /// <param name="abbreviation">Abbreviation to validate</param>
-        /// <param name="length">Length abbreviation must be</param>
-        /// <returns>Result of check</returns>
+        /// <param name="abbreviation">Abbreviation to validate.</param>
+        /// <param name="length">Length of the abbreviation.</param>
+        /// <param name="lengthType">Whether the length must be matched exactly, or if it is a maximum limit.</param>
+        /// <param name="abbreviationRegex">Regex that the abbreviation must match.</param>
+        /// <returns>Result of validation.</returns>
         public static bool AbbreviationValid(
             string abbreviation,
             ushort length,
