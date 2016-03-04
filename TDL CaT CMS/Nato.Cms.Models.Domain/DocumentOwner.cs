@@ -66,12 +66,11 @@ namespace Nato.Cms.Models.Domain
             {
                 value = value.Trim();
 
-                if (
-                    !AbbreviationValidator.AbbreviationValid(
-                        value,
-                        m_Abbreviation_Max_Length,
-                        m_AbbreviationLengthType,
-                        m_AbbreviationValidRegex))
+                var abbreviationValidator = new AbbreviationValidator(
+                    m_Abbreviation_Max_Length,
+                    m_AbbreviationLengthType,
+                    m_AbbreviationValidRegex);
+                if (!abbreviationValidator.AbbreviationValid(value))
                 {
                     throw new ArgumentException("Abbreviation");
                 }
