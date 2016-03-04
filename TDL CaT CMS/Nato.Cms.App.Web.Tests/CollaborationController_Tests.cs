@@ -281,7 +281,7 @@ namespace Nato.Cms.App.Web.Tests
 
             // Deserialize JSON result and Assert.
             var results = new JavaScriptSerializer().Deserialize<CollaboratorsJsonResult[]>(Json.Encode(json.Data));
-            Assert.AreEqual(userName,results.First().Name);
+            Assert.AreEqual(userName, results.First().Name);
         }
     }
 }
