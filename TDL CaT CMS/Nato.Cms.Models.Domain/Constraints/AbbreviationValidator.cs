@@ -2,6 +2,9 @@
 
 namespace Nato.Cms.Models.Domain.Constraints
 {
+    /// <summary>
+    /// Validates abbreviations to ensure they are valid.
+    /// </summary>
     internal static class AbbreviationValidator
     {
         /// <summary>
