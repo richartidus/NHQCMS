@@ -123,7 +123,6 @@ namespace Nato.Cms.App.Web.Tests
             {
                 Abbreviation = "GBR",
                 ShortAbbreviation = "UK",
-                CommunityId = 2,
                 Name = "United Kingdom"
             };
             var controller = new NationController(

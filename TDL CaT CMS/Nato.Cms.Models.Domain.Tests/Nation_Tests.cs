@@ -128,20 +128,6 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure the CommunityId property can be correctly set/retrieved
-        /// </summary>
-        [TestMethod]
-        public void SetCommunityId_Test()
-        {
-            var communityId = 1;
-
-            var nation = new Nation("Test");
-            nation.CommunityId = communityId;
-
-            Assert.AreEqual(communityId, nation.CommunityId);
-        }
-
-        /// <summary>
         /// Ensure that the IsInReleasability method in Nation works with a list of <see cref="Community"/>.
         /// </summary>
         [TestMethod]
