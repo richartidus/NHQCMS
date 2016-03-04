@@ -90,8 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = nation.Id,
                 Name = nation.Name,
                 Abbreviation = nation.Abbreviation,
-                ShortAbbreviation = nation.ShortAbbreviation,
-                CommunityId = nation.CommunityId
+                ShortAbbreviation = nation.ShortAbbreviation
             };
 
             model.Communities = new SelectList(GetRepository<Community>().Get(), "Id", "Name", model.CommunityId);
