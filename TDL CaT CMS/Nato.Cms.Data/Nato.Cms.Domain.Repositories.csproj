@@ -893,6 +893,10 @@
     <Compile Include="Migrations\201603031140579_AddListOfCommunitiesToNation.Designer.cs">
       <DependentUpon>201603031140579_AddListOfCommunitiesToNation.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201603041555006_RemoveCommunityFromNation.cs" />
+    <Compile Include="Migrations\201603041555006_RemoveCommunityFromNation.Designer.cs">
+      <DependentUpon>201603041555006_RemoveCommunityFromNation.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1721,6 +1725,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603031140579_AddListOfCommunitiesToNation.resx">
       <DependentUpon>201603031140579_AddListOfCommunitiesToNation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603041555006_RemoveCommunityFromNation.resx">
+      <DependentUpon>201603041555006_RemoveCommunityFromNation.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
