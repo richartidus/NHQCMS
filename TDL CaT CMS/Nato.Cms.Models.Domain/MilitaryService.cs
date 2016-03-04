@@ -16,7 +16,7 @@ namespace Nato.Cms.Models.Domain
         /// Initializes a new instance of the <see cref="MilitaryService"/> class.
         /// </summary>
         /// <param name="id">Id of the military service.</param>
-        public MilitaryService(int id = 0)
+        public MilitaryService(int id = default(int))
             : base(id)
         {
         }
