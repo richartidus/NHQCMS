@@ -24,10 +24,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [RegularExpression(
-            CommonRegex.UppercaseAlphaExpression,
+            MilitaryService.AbbreviationRegex,
             ErrorMessage = "Abbreviation is only allowed in uppercase alphabetical characters.")]
+        [MinLength(MilitaryService.AbbreviationLength, ErrorMessage = "Abbreviation cannot be less than {1} characters.")]
         [MaxLength(MilitaryService.AbbreviationLength, ErrorMessage = "Abbreviation cannot exceed {1} characters.")]
-        [MinLength(2, ErrorMessage = "Abbreviation cannot be less than {1} characters.")]
         public string Abbreviation { get; set; }
 
         /// <summary>
