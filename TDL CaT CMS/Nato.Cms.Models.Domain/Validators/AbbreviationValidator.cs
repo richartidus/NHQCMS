@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Text.RegularExpressions;
 
-namespace Nato.Cms.Models.Domain.Constraints
+namespace Nato.Cms.Models.Domain.Validators
 {
     /// <summary>
     /// Validates abbreviations to ensure they are valid.

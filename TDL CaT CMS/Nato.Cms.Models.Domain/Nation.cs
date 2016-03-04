@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using Nato.Cms.Models.Domain.Constraints;
+using Nato.Cms.Models.Domain.Validators;
 
 namespace Nato.Cms.Models.Domain
 {

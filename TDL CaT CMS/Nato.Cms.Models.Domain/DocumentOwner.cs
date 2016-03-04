@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Text.RegularExpressions;
-using Nato.Cms.Models.Domain.Constraints;
+using Nato.Cms.Models.Domain.Validators;
 
 namespace Nato.Cms.Models.Domain
 {
