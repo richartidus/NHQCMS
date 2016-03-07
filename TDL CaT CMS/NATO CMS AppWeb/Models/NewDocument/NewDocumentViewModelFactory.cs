@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <returns>New view model</returns>
         public override T Build()
         {
-            var viewModel = new T
+            m_viewModelBeingBuilt = new T
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
@@ -41,7 +41,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                 OriginatorsChoice = GetOriginatorsChoiceModal()
             };
 
-            return viewModel;
+            return m_viewModelBeingBuilt;
         }
 
         /// <summary>
