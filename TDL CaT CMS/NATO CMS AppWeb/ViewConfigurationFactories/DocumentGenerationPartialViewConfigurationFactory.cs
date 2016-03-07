@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <summary>
         /// Group the document is being generated for.
         /// </summary>
-        private Group _group;
+        private readonly Group _group;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentGenerationPartialViewConfigurationFactory"/> class.
@@ -43,27 +43,27 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="currentUser">The user creating a new document.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
+        /// <param name="group">Group document is being generated from.</param>
         public DocumentGenerationPartialViewConfigurationFactory(
             UnitOfWork unitOfWork,
             SystemUser currentUser,
-            IImsHeaderLogoService imsHeaderLogoService)
+            IImsHeaderLogoService imsHeaderLogoService,
+            Group group)
         {
             _unitOfWork = unitOfWork;
             _currentUser = currentUser;
             _imsHeaderLogoService = imsHeaderLogoService;
+            _group = group;
         }
 
         /// <summary>
         /// Returns a partial view for generating a new document of a specified type.
         /// </summary>
         /// <param name="documentType">Document Type being generated.</param>
-        /// <param name="group">Group document is being generated from.</param>
         /// <returns>Appropriate Partial View.</returns>
-        public ViewConfiguration GetDocumentGenerationPartialViewConfiguration(DocumentType documentType, Group group)
+        public ViewConfiguration GetDocumentGenerationPartialViewConfiguration(DocumentType documentType)
         {
             var result = default(ViewConfiguration);
-
-            _group = group;
 
             if (DocumentTypeSubmittedToMeetings(documentType))
             {

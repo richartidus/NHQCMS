@@ -1047,10 +1047,9 @@ namespace Nato.Cms.App.Web.Controllers
             var viewConfigurator = new DocumentGenerationPartialViewConfigurationFactory(
                 UnitOfWork,
                 GetCurrentUser(),
-                _imsHeaderLogoService);
-            var viewConfigutation = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(
-                documentType,
+                _imsHeaderLogoService,
                 group);
+            var viewConfigutation = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(documentType);
             RequireCurrentUserHasGroupPermission(group, viewConfigutation.Permission);
 
             return PartialView(viewConfigutation.ViewName, viewConfigutation.Model);
