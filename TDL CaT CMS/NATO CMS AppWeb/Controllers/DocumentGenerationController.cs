@@ -317,6 +317,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets a view to create a new change proposal document.
         /// </summary>
+        /// <param name="model">Details to use when generating the change proposal.</param>
         /// <returns>View containing a form to generate a new change proposal.</returns>
         [HttpPost]
         [RequireGroupPermission(
