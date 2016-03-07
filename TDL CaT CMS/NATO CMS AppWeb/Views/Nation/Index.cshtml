@@ -33,7 +33,7 @@
                     <td class="grayout">@item.Name</td>
                     <td class="grayout">@Html.DisplayFor(modelItem => item.Abbreviation)</td>
                     <td class="grayout">@Html.DisplayFor(modelItem => item.ShortAbbreviation)</td>
-                    <td class="grayout">@Html.DisplayFor(modelItem => item.CommunityNames)</td>
+                    <td class="grayout">@Html.DisplayFor(modelItem => item.CommunityNames, "_StringList")</td>
                     <td class="grayout text-right">
                         <button class="btn btn-default reInstate" data-url="@Url.Action("Reinstate", "Nation", new { id = item.Id })">Reinstate</button>
                     </td>
