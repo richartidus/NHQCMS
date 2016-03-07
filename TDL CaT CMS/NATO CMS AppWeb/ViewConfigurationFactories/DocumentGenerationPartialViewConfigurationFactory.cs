@@ -248,7 +248,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>View configuration for creating AC/322 documents.</returns>
         private ViewConfiguration NewAc322Document()
         {
-            return new ViewConfiguration()
+            return new ViewConfiguration
             {
                 ViewName = "_NewAc322Partial",
                 Model = GetNewAc322DocumentviewModel(),
