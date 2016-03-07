@@ -202,7 +202,7 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
     - ```CMS_DB_NAME``` The name of the CMS database instance
     - ```EXTRANET_DB_SERVER``` The server name of the SQL server hosting the Extranet Collaboration Manager database instance
 
-7. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config. Then open the file in a text editor and modify the following values:
+7. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config'. Then open the file in a text editor and modify the following values:
     - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: https://example.borwell.com, the value in this field would need to be https://example.borwell.com/NHQC3S/
     - ```CMS_System_ACCOUNT_USERNAME``` The username of the account created during the ExCM setup
     - ```CMS_System_ACCOUNT_PASSWORD``` The password of the account created during the ExCM setup
@@ -228,7 +228,9 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
     ```iisreset ```
 
-13. Open Internet Explorer and navigate to the CMS App Web site (http://localhost). At the log in screen click 'Request Access', which may take some time initally as the database instance of the CMS is initilaised. Then close Internet Explorer.
+13. Remove the 'Private.AppSettings.config' file, as the content of this file is encrypted into the 'Web.config' file.
+
+14. Open Internet Explorer and navigate to the CMS App Web site (http://localhost). At the log in screen click 'Request Access', which may take some time initally as the database instance of the CMS is initilaised. Then close Internet Explorer.
 
 ### Migrate the DLWG databases
 The CMS requires the exisiting DLWG databases to migrated into the CMS database instance:
