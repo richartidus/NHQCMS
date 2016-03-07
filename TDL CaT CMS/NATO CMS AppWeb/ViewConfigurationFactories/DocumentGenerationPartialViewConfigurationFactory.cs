@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                     result = NewExternalImsDocument(NewExternalImsDocumentType.IMSM);
                     break;
                 case "MCM":
-                    result = NewExternalImsDocument(NewExternalImsDocumentType.MCM);
+                    result = NewMcmDocument();
                     break;
                 default:
                     throw new NotImplementedException(
@@ -154,6 +154,20 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             {
                 ViewName = "_NewExternalImsDocumentPartial",
                 Model = GetExternalImsDocumentViewModel(newDocumentType),
+                Permission = Permission.CreateDgwmDocument
+            };
+        }
+
+        /// <summary>
+        /// ViewConfiguration to use for new MCM documents.
+        /// </summary>
+        /// <returns>ViewConfiguration for creating MCM documents.</returns>
+        private ViewConfiguration NewMcmDocument()
+        {
+            return new ViewConfiguration
+            {
+                ViewName = "_NewMcmPartial",
+                Model = GetExternalImsDocumentViewModel(NewExternalImsDocumentType.MCM),
                 Permission = Permission.CreateDgwmDocument
             };
         }
