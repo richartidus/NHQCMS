@@ -15,7 +15,6 @@
         @Html.ValidationSummary(true, "New document could not be generated.", new { @class = "alert alert-danger" }, "strong")
 
         @Html.AntiForgeryToken()
-        @Html.HiddenFor(model => model.NewDocumentType)
 
         <div class="form-group">
             @Html.LabelFor(model => model.DocumentNumber, new { @class = "col-sm-5 control-label" })
@@ -137,54 +136,6 @@
         $("#createDocumentButton").attr("disabled", "disabled").button("creating");
     }
 
-    function DetermineDisplayActionControls() {
-        ///<summary>Determines the visibility of controls related to the action tyep select box</summary>
-
-        if ($("#@Html.IdFor(model => model.ActionType)").find('option:selected').val() === '0') {
-            inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
-            inputHelpers.hideInput($("#@Html.IdFor(model => model.Time)"));
-        } else {
-            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
-            inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.Time)"));
-        }
-    }
-
-    function SetUpActionTypeSelectListEventHandler() {
-        ///<summary>Sets up the event handlers for the action type select list</summary>
-
-        $("#@Html.IdFor(model => model.ActionType)")
-            .change(function() {
-                    DetermineDisplayActionControls();
-                }
-            );
-    }
-
-    function SetUpDateTimePicker() {
-        ///<summary>Sets up the date picker for the End of comment or silence check box</summary>
-
-        $("#@Html.IdFor(model => model.EndOfCommentOrSilence)").datepicker({
-                dateFormat: 'dd/mm/yy',
-                minDate: 0
-            })
-            .on('change', function() {
-                $("#@Html.IdFor(model => model.EndOfCommentOrSilence)").valid();
-            });
-
-        $.validator.addMethod('date', function(value, element, params) {
-            if (this.optional(element)) {
-                return true;
-            }
-
-            var ok = true;
-            try {
-                $.datepicker.parseDate('dd/mm/yy', value);
-            } catch (err) {
-                ok = false;
-            }
-            return ok;
-        });
-    }
-
     function onReleasabilityChange() {
         /// <summary>Shows/hides Originators Choice selection depending on selected releasability.</summary>
 
@@ -204,10 +155,6 @@
 
     $(document).ready(function() {
         /// <summary>Initialise the page once the DOM is ready.</summary>
-
-        DetermineDisplayActionControls();
-        SetUpActionTypeSelectListEventHandler();
-        SetUpDateTimePicker();
 
         $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
         $("#@Html.IdFor(model => model.DocumentNumber)").bind("propertychange change click keyup input paste", onDocumentDetailsChange);
