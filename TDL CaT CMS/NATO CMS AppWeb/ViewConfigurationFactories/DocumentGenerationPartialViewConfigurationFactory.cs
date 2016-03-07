@@ -1,6 +1,5 @@
 ﻿using System;
 using Nato.Cms.App.Web.Models.NewDocument;
-using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
