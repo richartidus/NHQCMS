@@ -19,7 +19,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.DocumentNumber, new { @class = "col-sm-5 control-label" })
             <div class="col-sm-7">
-                @Html.TextBoxFor(model => model.DocumentNumber, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.DocumentNumber, new { @class = "form-control", autofocus = "autofocus" })
                 @Html.ValidationMessageFor(model => model.DocumentNumber)
             </div>
         </div>
