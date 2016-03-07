@@ -3,7 +3,6 @@
 <tr data-linked_id="@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.LinkedIds))">
     <td>
         @Html.HiddenFor(model => model.Id)
-        @Html.HiddenFor(model => model.LinkedIds)
         @Html.HiddenFor(model => model.Label)
         @Html.DisplayFor(model => model.Label)
     </td>
