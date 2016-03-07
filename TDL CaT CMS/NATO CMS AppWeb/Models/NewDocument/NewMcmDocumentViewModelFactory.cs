@@ -1,0 +1,73 @@
+﻿using System;
+using System.Linq;
+using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.App.Web.Models.NewDocument
+{
+    /// <summary>
+    /// Generates and populates instances of <see cref="NewMcmDocumentViewModel"/>.
+    /// </summary>
+    public class NewMcmDocumentViewModelFactory : NewDocumentViewModelFactory<NewMcmDocumentViewModel>
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NewMcmDocumentViewModelFactory"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work to use for data access.</param>
+        /// <param name="currentUser">The user generating the document.</param>
+        public NewMcmDocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
+            : base(unitOfWork, currentUser)
+        {
+        }
+
+        public override NewMcmDocumentViewModel Build()
+        {
+            base.Build();
+
+            PopulateAdditionalSelectLists();
+
+            return m_viewModelBeingBuilt;
+        }
+
+        private void PopulateAdditionalSelectLists()
+        {
+            PopulateValidYears();
+            PopulateAvailableActionOfficers();
+        }
+
+        /// <summary>
+        /// Populates the available action offices into the select list
+        /// </summary>
+        private void PopulateAvailableActionOfficers()
+        {
+            var actionOfficers = GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
+                .Select(
+                    user =>
+                        new
+                        {
+                            Id = user.Id,
+                            DisplayName =
+                                string.Format(
+                                    "{0} {1} {2}, {3}",
+                                    user.NatoRankTitle.Name,
+                                    user.FirstName,
+                                    user.LastName,
+                                    user.Nationality.Abbreviation)
+                        });
+
+            m_viewModelBeingBuilt.ActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
+        }
+
+        /// <summary>
+        /// Populates the valid years select list
+        /// </summary>
+        private void PopulateValidYears()
+        {
+            var currentYear = DateTime.UtcNow.Year;
+            var validYears = new[] { currentYear, currentYear - 1, currentYear - 2 };
+            m_viewModelBeingBuilt.ValidYears = new SelectList(validYears, currentYear);
+        }
+    }
+}

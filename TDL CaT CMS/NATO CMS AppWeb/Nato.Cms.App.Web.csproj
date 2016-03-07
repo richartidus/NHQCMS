@@ -212,7 +212,9 @@
     <Compile Include="Models\NewDocument\NewDocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewDocumentViewModelFactoryBase.cs" />
     <Compile Include="Models\NewDocument\NewExternalImsDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewMcmDocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModelFactoryBase.cs" />
+    <Compile Include="Models\NewDocument\NewMcmDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
