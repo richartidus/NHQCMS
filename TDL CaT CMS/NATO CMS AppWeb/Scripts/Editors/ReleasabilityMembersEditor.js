@@ -2,14 +2,20 @@
 function ReleasabilityMembersEditor(editor) {
     /// <summary>Functions needed for the ReleasabilityMembersViewModel editors.</summary>
 
+    /// <field name="NATION_TABLE_SELECTOR" type="String">The selector for the nations table.</field>
+    var NATION_TABLE_SELECTOR = ".nation-table";
+
+    /// <field name="COMMUNITY_TABLE_SELECTOR" type="String">The selector for the communities table.</field>
+    var COMMUNITY_TABLE_SELECTOR = ".community-table";
+
+    /// <field name="COMMUNITY_ID_SELECTOR" type="String">The selector for the Community Id attribute on nation table rows.</field>
+    var COMMUNITY_ID_SELECTOR = "data-linked_id";
+
     /// <field name="m_self" type="Object">Reference to this object for use in event callbacks.</field>
     var m_self = this;
 
     /// <field name="m_editor" type="Object">jQuery object of the editor.</field>
     var m_editor = editor;
-
-    /// <field name="NATION_TABLE_SELECTOR" type="String">The selector for the nations table.</field>
-    var NATION_TABLE_SELECTOR = ".nation-table";
 
     this.initialiseEditor = function () {
         /// <summary>Initialises initial values and adds event handlers.</summary>
@@ -21,7 +27,7 @@ function ReleasabilityMembersEditor(editor) {
     this.setInitialValues = function () {
         /// <summary>Hides nations that are selected via a community on editor load.</summary>
 
-        $(m_editor).find(".community-table :checked").each(function () {
+        $(m_editor).find(COMMUNITY_TABLE_SELECTOR + " :checked").each(function () {
             var nationRowsToHide = m_self.getNationsInCommunity($(this).data("id"));
             nationRowsToHide.each(function()
             {
@@ -34,7 +40,7 @@ function ReleasabilityMembersEditor(editor) {
     this.addEventHandlers = function () {
         /// <summary>Attaches event handlers to the editor.</summary>
 
-        $(m_editor).find(".community-table :checkbox").click(this.onCommunityClick);
+        $(m_editor).find(COMMUNITY_TABLE_SELECTOR + " :checkbox").click(this.onCommunityClick);
     }
 
     this.onCommunityClick = function () {
@@ -64,7 +70,7 @@ function ReleasabilityMembersEditor(editor) {
         /// <param name="nation" type="object">Nation row to determine whether should be filtered.</param>
         /// <returns type="Array">Array of jQuery objects; each object is a nation row.</returns>
 
-        var ids = $(nation).attr("data-linked_id");
+        var ids = $(nation).attr(COMMUNITY_ID_SELECTOR);
         if (ids === undefined) {
             return false;
         }
