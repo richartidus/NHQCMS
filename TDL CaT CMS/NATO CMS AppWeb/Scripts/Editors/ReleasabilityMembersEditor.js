@@ -22,7 +22,9 @@ function ReleasabilityMembersEditor(editor) {
         /// <summary>Hides nations that are selected via a community on editor load.</summary>
 
         $(m_editor).find(".community-table :checked").each(function () {
-            $(m_editor).find(".nation-table").find("[data-linked_id=" + $(this).data("id") + "]").each(function () {
+            var nationRowsToHide = m_self.getNationsInCommunity($(this).data("id"));
+            nationRowsToHide.each(function()
+            {
                 $(this).toggle();
                 $(this).find(":checkbox").prop("checked", false);
             });
