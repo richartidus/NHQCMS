@@ -4,6 +4,7 @@
     @using (Ajax.BeginForm(
         "NewMcmDocument",
         "DocumentGeneration",
+        null,
         new AjaxOptions
         {
             OnBegin = "disableButton",
