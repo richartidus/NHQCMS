@@ -10,6 +10,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -62,8 +64,8 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New()
         {
             var model = new NationViewModel();
-
-            model.Communities = GetCommunitiesList();
+            var communities = GetRepository<Community>().Get();
+            model.Communities = CheckableListTableHelpers.EntitiesToCheckableList(communities, community => community.Name);
 
             return View("New", model);
         }
@@ -93,7 +95,6 @@ namespace Nato.Cms.App.Web.Controllers
                 ShortAbbreviation = nation.ShortAbbreviation
             };
 
-            model.Communities = new SelectList(GetRepository<Community>().Get(), "Id", "Name", model.CommunityId);
             return model;
         }
 
@@ -114,17 +115,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Get a SelectList of communities
-        /// </summary>
-        /// <param name="initialSelection">The option to be selected by default</param>
-        /// <returns>A SelectList of communities</returns>
-        private SelectList GetCommunitiesList(int initialSelection = 0)
-        {
-            var communityList = new SelectList(GetRepository<Community>().Get(), "Id", "Name", initialSelection);
-            return communityList;
-        }
-
-        /// <summary>
         /// Prepares a redirect action following successful creation of new entity in datastore
         /// </summary>
         /// <param name="model">Model that can be used in the redirect</param>
@@ -141,7 +131,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The prepared view</returns>
         protected ActionResult PrepareNewView(NationViewModel model)
         {
-            model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
         }
 
@@ -162,7 +151,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         protected ActionResult PrepareUpdateView(NationViewModel model)
         {
-            model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
         }
 

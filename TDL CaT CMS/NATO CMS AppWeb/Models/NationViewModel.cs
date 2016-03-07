@@ -53,22 +53,15 @@ namespace Nato.Cms.App.Web.Models
         public string ShortAbbreviation { get; set; }
 
         /// <summary>
-        /// The ID of the community the nation belongs to
+        /// The <see cref="Community"/> entities that the <see cref="Nation"/> is part of.
         /// </summary>
-        [Required]
-        [DisplayName("Community")]
-        public int CommunityId { get; set; }
+        public IEnumerable<CheckableListTableViewModel> Communities { get; set; }
 
         /// <summary>
-        /// Name of the community the nation belongs to. Used in list view on index page.
+        /// Gets or sets the name of the community the nation belongs to. Used in list view on index page.
         /// </summary>
-        [DisplayName("Community")]
+        [DisplayName("Communities")]
         public IEnumerable<string> CommunityNames { get; set; }
-
-        /// <summary>
-        /// List of communities for drop-downs. This is not stored in the actual model.
-        /// </summary>
-        public SelectList Communities { get; set; }
 
         /// <summary>
         /// Status of the Archive entry for the Nation in the database.
