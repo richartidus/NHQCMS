@@ -75,8 +75,8 @@ function ReleasabilityMembersEditor(editor) {
             return false;
         }
         else {
-            var json = $.parseJSON(ids);
-            return !$.inArray(communityId, json);
+            var json = (ids);
+            return json.indexOf(communityId) > -1;
         }
     }
 }
