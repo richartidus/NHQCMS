@@ -33,18 +33,21 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class DocumentGenerationController : CmsController
     {
-        private readonly DocumentsService m_documentsService;
+        /// <summary>
+        /// Service to use when working with documents.
+        /// </summary>
+        private readonly DocumentsService _documentsService;
 
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
+        private readonly IImsHeaderLogoService _imsHeaderLogoService;
 
         /// <summary>
-        /// Creates a new DocumentGenerationController.
+        /// Initializes a new instance of the <see cref="DocumentGenerationController"/> class.
         /// </summary>
         /// <param name="unitOfWork">UnitOfWork to use for accessing database data.</param>
-        /// <param name="notificationService">Notification service this controller will use</param>
+        /// <param name="notificationService">Notification service this controller will use.</param>
         /// <param name="membershipService">Service to use for accessing ASP.NET Membership information.</param>
         /// <param name="profileService">Service to use for accessing ASP.NET Profile information.</param>
         /// <param name="logger">Logger to write event messages to.</param>
@@ -60,19 +63,19 @@ namespace Nato.Cms.App.Web.Controllers
             IGroupLogoService groupLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            m_imsHeaderLogoService = imsHeaderLogoService;
-            m_documentsService = new DocumentsService(
+            _imsHeaderLogoService = imsHeaderLogoService;
+            _documentsService = new DocumentsService(
                 unitOfWork,
                 notificationService,
                 logger,
-                m_imsHeaderLogoService,
+                _imsHeaderLogoService,
                 groupLogoService);
         }
 
         /// <summary>
-        /// Index for document generation, gets user to select the group they wish to generate a document for
+        /// Index for document generation, gets user to select the group they wish to generate a document for.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>View to generate a document.</returns>
         public ActionResult Index()
         {
             var currentUser = GetCurrentUser();
@@ -95,10 +98,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Document types supported by the group matching the supplied id
+        /// Document types supported by the group matching the supplied id.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
+        /// <param name="id">Database ID of the group to get document types for.</param>
+        /// <returns>JSON of supported document types for a group and user.</returns>
         [RequireUserInGroup("id")]
         public JsonResult GetSupportedDocumentTypesForGroup(int id)
         {
@@ -119,18 +122,18 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Determines whether the current user is from NATO HQ Staff
+        /// Determines whether the current user is from NATO HQ Staff.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>True if current user is NATO HQ Staff. False otherwise.</returns>
         private bool CurrentUserNatoHqStaff()
         {
             return GetCurrentUser().ParticipatingEntity is SupportStaff;
         }
 
         /// <summary>
-        /// Gets the Ims document types from the database
+        /// Gets the IMS document types from the database
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Enumerable of IMS document types.</returns>
         private IEnumerable<DocumentType> GetImsDocumentTypes()
         {
             var repository = GetRepository<ImsDocumentType>();
@@ -138,10 +141,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the document types supported by the supplied group
+        /// Gets the document types supported by the supplied group.
         /// </summary>
-        /// <param name="group"></param>
-        /// <returns></returns>
+        /// <param name="group">The group to get supported document types for.</param>
+        /// <returns>Document types that are supported by the passed group.</returns>
         private IOrderedEnumerable<DocumentType> GetDocumentTypesSupportedByGroup(Group group)
         {
             return GetRepository<DocumentType>().Get(
@@ -187,13 +190,13 @@ namespace Nato.Cms.App.Web.Controllers
                 var newDocumentId = default(int);
                 if (model.CreateTemplate)
                 {
-                    newDocumentId = m_documentsService.GenerateNewWorkingPaper(
+                    newDocumentId = _documentsService.GenerateNewWorkingPaper(
                         workingPaperModel,
                         sharePointFactory.GetSharePointContext());
                 }
                 else
                 {
-                    newDocumentId = m_documentsService.CreateNewWorkingPaper(workingPaperModel);
+                    newDocumentId = _documentsService.CreateNewWorkingPaper(workingPaperModel);
                 }
 
                 result = PartialView("_RedirectToDocumentPartial", newDocumentId);
@@ -212,6 +215,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Generates a document number for a new Change Proposal.
+        /// </summary>
+        /// <param name="request">The details of the new Change Proposal being generated.</param>
+        /// <returns>JSON containing the number for a new Change Proposal.</returns>
         [RequireGroupPermission(
             Permission.ChangeProposalCreate,
             "ConfigurationItemId",
@@ -246,6 +254,11 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(result);
         }
 
+        /// <summary>
+        /// Processes a request to generate a new Information Paper.
+        /// </summary>
+        /// <param name="model">Details to use when generating the new paper.</param>
+        /// <returns>Redirect to generated document on success. Form with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult NewInformationPaper(NewCapabilityTeamDocumentViewModel model)
@@ -276,13 +289,13 @@ namespace Nato.Cms.App.Web.Controllers
                 var newDocumentId = default(int);
                 if (model.CreateTemplate)
                 {
-                    newDocumentId = m_documentsService.GenerateNewInformationPaper(
+                    newDocumentId = _documentsService.GenerateNewInformationPaper(
                         informationPaperModel,
                         sharePointFactory.GetSharePointContext());
                 }
                 else
                 {
-                    newDocumentId = m_documentsService.CreateNewInformationPaper(informationPaperModel);
+                    newDocumentId = _documentsService.CreateNewInformationPaper(informationPaperModel);
                 }
 
                 result = PartialView("_RedirectToDocumentPartial", newDocumentId);
@@ -363,13 +376,13 @@ namespace Nato.Cms.App.Web.Controllers
                 if (model.CreateTemplate)
                 {
                     newDocumentId =
-                        m_documentsService.GenerateNewChangeProposal(
+                        _documentsService.GenerateNewChangeProposal(
                             changeProposalModel,
                             sharePointFactory.GetSharePointContext()).Id;
                 }
                 else
                 {
-                    newDocumentId = m_documentsService.GenerateChangeProposal(changeProposalModel).Id;
+                    newDocumentId = _documentsService.GenerateChangeProposal(changeProposalModel).Id;
                 }
 
                 result = PartialView("_RedirectToDocumentPartial", newDocumentId);
@@ -388,10 +401,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creats a new AC322 Extension document with the supplied view model
+        /// Creats a new AC322 Extension document with the supplied view model.
         /// </summary>
-        /// <param name="model">Model to create the document with</param>
-        /// <returns>Document details view or create document view</returns>
+        /// <param name="model">Model to create the document with.</param>
+        /// <returns>Document details view or create document view.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult NewAc322Extension(NewAc322ExtensionViewModel model)
@@ -407,14 +420,14 @@ namespace Nato.Cms.App.Web.Controllers
                     var newExtension = default(Ac322Document);
                     if (model.CreateTemplate)
                     {
-                        newExtension = m_documentsService.GenerateNewAc322Extension(
+                        newExtension = _documentsService.GenerateNewAc322Extension(
                             details,
                             GetSharePointContext(),
                             GetCurrentUser());
                     }
                     else
                     {
-                        newExtension = m_documentsService.GenerateNewAc322Extension(details);
+                        newExtension = _documentsService.GenerateNewAc322Extension(details);
                     }
 
                     result = RedirectToAction("Document", "Documents", new { id = newExtension.Id });
@@ -443,10 +456,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a new AC322 document with the supplied view model
+        /// Creates a new AC322 document with the supplied view model.
         /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
+        /// <param name="model">Details to use when generating the document.</param>
+        /// <returns>Redirect to generated document details on success. Form with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult NewAc322Document(NewAc322DocumentViewModel model)
@@ -461,11 +474,11 @@ namespace Nato.Cms.App.Web.Controllers
                 var newDocument = default(Ac322Document);
                 if (model.CreateTemplate)
                 {
-                    newDocument = m_documentsService.GenerateNewAc322Document(details, GetSharePointContext());
+                    newDocument = _documentsService.GenerateNewAc322Document(details, GetSharePointContext());
                 }
                 else
                 {
-                    newDocument = m_documentsService.GenerateNewAc322Document(details);
+                    newDocument = _documentsService.GenerateNewAc322Document(details);
                 }
 
                 // create the document and create redirect action
@@ -485,9 +498,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates object with the details of the new AC322 document that needs to be generated.
+        /// Creates object with the details of the new AC/322 document that needs to be generated.
         /// </summary>
-        /// <param name="model">View model to generate details from</param>
+        /// <param name="model">View model to generate details from.</param>
+        /// <returns>Details object to use when generating new AC/322 documents.</returns>
         private NewAc322Details CreateNewAc322DocumentDetailsFromModel(NewAc322DocumentViewModel model)
         {
             var details = CreateNewImsDetailsFromModel<NewAc322Details>(model);
@@ -501,11 +515,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a new Ims details object of the specified type using the supplied model. Most properties will be populated.
+        /// Creates a new IMS details object of the specified type using the supplied model. Most properties will be populated.
         /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="model"></param>
-        /// <returns></returns>
+        /// <typeparam name="T">The type of new IMS document being created.</typeparam>
+        /// <param name="model">Details to use when generating the new IMS document.</param>
+        /// <returns>Details model for use when generating IMS documents.</returns>
         private T CreateNewImsDetailsFromModel<T>(NewImsDocumentViewModel model)
             where T : NewImsDetails, new()
         {
@@ -530,11 +544,11 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates object with the details of the new Ac322 Extension Document that needs to be generated
+        /// Creates object with the details of the new AC/322 Extension Document that needs to be generated.
         /// </summary>
-        /// <param name="model">View model to generate details from</param>
-        /// <param name="document">Ac322 Document to add document details to</param>
-        /// <returns>New object with the details of the new Ac322 Extension Document</returns>
+        /// <param name="model">View model to generate details from.</param>
+        /// <param name="document">Ac322 Document to add document details to.</param>
+        /// <returns>New object with the details of the new AC/322 Extension Document.</returns>
         private NewAc322ExtensionDetails CreateNewExtendedDocumentDetailsFromModel(
             NewAc322ExtensionViewModel model,
             Ac322Document document)
@@ -567,9 +581,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets the time that silence is due to end.
         /// </summary>
-        /// <param name="model">Model to retrieve time from</param>
-        /// <returns>The end time</returns>
-        /// <remarks>Returns null if an end time for the silence is not required</remarks>
+        /// <param name="model">Model to retrieve time from.</param>
+        /// <returns>The end time.</returns>
+        /// <remarks>Returns null if an end time for the silence is not required.</remarks>
         private DateTime? GetEndTimeForSilenceFromModel(NewImsDocumentViewModel model)
         {
             DateTime? endOfSilence = null;
@@ -586,9 +600,9 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Makes additional checks against the model to ensure it is valid
+        /// Makes additional checks against the model to ensure it is valid.
         /// </summary>
-        /// <param name="model">Model to check</param>
+        /// <param name="model">Model to check.</param>
         private void AdditionalImsValidationChecks(NewImsDocumentViewModel model)
         {
             ValidateActionTypeProperties(model);
@@ -596,9 +610,9 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks that the logo property has been set correctly
+        /// Checks that the logo property has been set correctly.
         /// </summary>
-        /// <param name="model"></param>
+        /// <param name="model">Model to check.</param>
         private void ValidateLogoProperty(NewImsDocumentViewModel model)
         {
             var viewModel = model as NewAc322DocumentBaseViewModel;
@@ -615,6 +629,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
+        /// <summary>
+        /// Checks the action type properties have been set correctly.
+        /// </summary>
+        /// <param name="model">Model to check.</param>
         private void ValidateActionTypeProperties(NewImsDocumentViewModel model)
         {
             if (model.ActionType != ImsDocumentActionType.None)
@@ -642,10 +660,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a new IMSTAM document with the supplied view model
+        /// Creates a new IMSTAM document with the supplied view model.
         /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
+        /// <param name="model">Details for the new IMSTAM document.</param>
+        /// <returns>Redirect to generated document on success. Form with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult NewImstamDocument(NewImsDocumentViewModel model)
@@ -660,11 +678,11 @@ namespace Nato.Cms.App.Web.Controllers
                 var newDocument = default(ImstamDocument);
                 if (model.CreateTemplate)
                 {
-                    newDocument = m_documentsService.GenerateNewImstamDocument(details, GetSharePointContext());
+                    newDocument = _documentsService.GenerateNewImstamDocument(details, GetSharePointContext());
                 }
                 else
                 {
-                    newDocument = m_documentsService.GenerateNewImstamDocument(details);
+                    newDocument = _documentsService.GenerateNewImstamDocument(details);
                 }
 
                 // create the document and create redirect action
@@ -684,10 +702,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a new NHQC3S document with the supplied view model
+        /// Creates a new NHQC3S document with the supplied view model.
         /// </summary>
-        /// <param name="model">Model to generate document with</param>
-        /// <returns>Result of action</returns>
+        /// <param name="model">Model to generate document with.</param>
+        /// <returns>Result of action.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult NewNhqc3sDocument(NewNhqc3sDocumentViewModel model)
@@ -702,11 +720,11 @@ namespace Nato.Cms.App.Web.Controllers
                 var newDocument = default(Nhqc3sDocument);
                 if (model.CreateTemplate)
                 {
-                    newDocument = m_documentsService.GenerateNewNhqc3sDocument(details, GetSharePointContext());
+                    newDocument = _documentsService.GenerateNewNhqc3sDocument(details, GetSharePointContext());
                 }
                 else
                 {
-                    newDocument = m_documentsService.GenerateNewNhqc3sDocument(details);
+                    newDocument = _documentsService.GenerateNewNhqc3sDocument(details);
                 }
 
                 // create the document and create redirect action
@@ -726,10 +744,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates a NewNhqcs3Details object from the view model
+        /// Creates a NewNhqcs3Details object from the view model.
         /// </summary>
-        /// <param name="model">Model to generate details from</param>
-        /// <returns>New document details</returns>
+        /// <param name="model">Model to generate details from.</param>
+        /// <returns>New document details.</returns>
         private NewNhqc3sDetails CreateNewNhqc3sDetailsFromModel(NewNhqc3sDocumentViewModel model)
         {
             var details = CreateNewImsDetailsFromModel<NewNhqc3sDetails>(model);
@@ -787,6 +805,11 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(jsonContainer);
         }
 
+        /// <summary>
+        /// Gets the partial to use for a document generation.
+        /// </summary>
+        /// <param name="request">Details of the type of document to generate.</param>
+        /// <returns>Partial view containing for to generate a document.</returns>
         [RequireUserInGroup("GroupId")]
         public ActionResult NewDocumentPartial(NewDocumentPartialViewRequest request)
         {
@@ -810,10 +833,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets appropriate partial view for request
+        /// Gets appropriate partial view for request.
         /// </summary>
-        /// <param name="request">View request data</param>
-        /// <returns></returns>
+        /// <param name="request">View request data.</param>
+        /// <returns>Correct document partial view for supplied request details.</returns>
         private ActionResult GetNewDocumentPartial(NewDocumentPartialViewRequest request)
         {
             var documentType = GetRepository<DocumentType>().Get(request.DocumentTypeId);
@@ -821,7 +844,7 @@ namespace Nato.Cms.App.Web.Controllers
             var viewConfigurator = new DocumentGenerationPartialViewConfigurationFactory(
                 UnitOfWork,
                 GetCurrentUser(),
-                m_imsHeaderLogoService);
+                _imsHeaderLogoService);
             var viewConfigutation = viewConfigurator.GetDocumentGenerationPartialViewConfiguration(
                 documentType,
                 group);
@@ -831,9 +854,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Determines and sets the models releasability if required
+        /// Determines and sets the models releasability if required.
         /// </summary>
-        /// <param name="model"></param>
+        /// <param name="model">Model to determine releasability for.</param>
+        /// <returns>The releasability for the passed model.</returns>
         private Releasability DetermineReleasabilityFromViewModel(NewDocumentViewModel model)
         {
             if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
@@ -851,10 +875,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns document number for an AC/322 Extension
+        /// Returns document number for an AC/322 Extension.
         /// </summary>
-        /// <param name="request">Request data</param>
-        /// <returns>New number, derived from the data provided</returns>
+        /// <param name="request">Request data.</param>
+        /// <returns>New number, derived from the data provided.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
         public JsonResult GetNewAc322ExtendedNumber(NewAc322ExtensionNumberJsonRequest request)
@@ -888,10 +912,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns document number for a new AC/322 document
+        /// Returns document number for a new AC/322 document.
         /// </summary>
-        /// <param name="request">Request data</param>
-        /// <returns>New number</returns>
+        /// <param name="request">Request data.</param>
+        /// <returns>New number.</returns>
         public JsonResult GetNewAc322Number(NewAc322NumberJsonRequest request)
         {
             var result = new JsonContainer();
@@ -913,10 +937,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns document number for a new AC/322 document
+        /// Returns document number for a new IMSTAM document.
         /// </summary>
-        /// <param name="request">Request data</param>
-        /// <returns>New number</returns>
+        /// <param name="year">The year the document is for.</param>
+        /// <returns>New number.</returns>
         public JsonResult GetNewImstamNumber(int year)
         {
             var result = new JsonContainer();
@@ -930,10 +954,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns document number for a new AC/322 document
+        /// Returns document number for a new NHQC3S document.
         /// </summary>
-        /// <param name="request">Request data</param>
-        /// <returns>New number</returns>
+        /// <param name="data">Request data.</param>
+        /// <returns>New number.</returns>
         public JsonResult GetNewNhqc3sNumber(NewNhqc3sNumberJsonRequest data)
         {
             var result = new JsonContainer();
@@ -953,10 +977,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Action used to generated either an IMSWM, IMSM or MCM document with the supplied view model
+        /// Action used to generated either an IMSWM, IMSM or MCM document with the supplied view model.
         /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
+        /// <param name="model">Details to generate the document using.</param>
+        /// <returns>Redirect to created document on success. Form with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult NewExternalImsDocument(NewExternalImsDocumentViewModel model)
@@ -971,11 +995,11 @@ namespace Nato.Cms.App.Web.Controllers
                 var newDocument = default(ImsDocument);
                 if (model.CreateTemplate)
                 {
-                    newDocument = m_documentsService.GenerateNewExternalImsDocument(details, GetSharePointContext());
+                    newDocument = _documentsService.GenerateNewExternalImsDocument(details, GetSharePointContext());
                 }
                 else
                 {
-                    newDocument = m_documentsService.GenerateNewExternalImsDocument(details);
+                    newDocument = _documentsService.GenerateNewExternalImsDocument(details);
                 }
 
                 // create the document and create redirect action
@@ -994,6 +1018,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Gets the document type database ID based on the document type enum.
+        /// </summary>
+        /// <param name="model">Model containing document type enum.</param>
+        /// <returns>Database ID for the selected document type.</returns>
         private int DetermineDocumentTypeIdFromEnum(NewExternalImsDocumentViewModel model)
         {
             int documentTypeId = default(int);
@@ -1015,10 +1044,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creates object containing details of the new external ims document
+        /// Creates object containing details of the new external IMS document.
         /// </summary>
-        /// <param name="model">Model to generate</param>
-        /// <returns>New document details</returns>
+        /// <param name="model">Model to generate.</param>
+        /// <returns>New document details.</returns>
         private NewExternalImsDocumentDetails CreateNewExternalImsDocumentDetails(NewExternalImsDocumentViewModel model)
         {
             var details = CreateNewImsDetailsFromModel<NewExternalImsDocumentDetails>(model);
@@ -1062,13 +1091,13 @@ namespace Nato.Cms.App.Web.Controllers
                 var newDocumentId = default(int);
                 if (model.CreateTemplate)
                 {
-                    newDocumentId = m_documentsService.GenerateNewPresentation(
+                    newDocumentId = _documentsService.GenerateNewPresentation(
                         presentationModel,
                         sharePointFactory.GetSharePointContext());
                 }
                 else
                 {
-                    newDocumentId = m_documentsService.CreateNewPresentation(presentationModel);
+                    newDocumentId = _documentsService.CreateNewPresentation(presentationModel);
                 }
 
                 result = RedirectToAction("Document", "Documents", new { id = newDocumentId });
