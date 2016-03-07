@@ -15,6 +15,7 @@
         @Html.ValidationSummary(true, "New document could not be generated.", new { @class = "alert alert-danger" }, "strong")
 
         @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.SourceSubstructureId)
 
         <div class="form-group">
             @Html.LabelFor(model => model.DocumentNumber, new { @class = "col-sm-5 control-label" })
@@ -31,8 +32,6 @@
                 @Html.ValidationMessageFor(model => model.Year)
             </div>
         </div>
-
-        @Html.HiddenFor(model => model.SourceSubstructureId)
 
         <div class="form-group">
             @Html.LabelFor(model => model.Title, new { @class = "col-sm-5 control-label" })
