@@ -8,6 +8,9 @@ function ReleasabilityMembersEditor(editor) {
     /// <field name="m_editor" type="Object">jQuery object of the editor.</field>
     var m_editor = editor;
 
+    /// <field name="NATION_TABLE_SELECTOR" type="String">The selector for the nations table.</field>
+    var NATION_TABLE_SELECTOR = ".nation-table";
+
     this.initialiseEditor = function () {
         /// <summary>Initialises initial values and adds event handlers.</summary>
 
@@ -47,10 +50,26 @@ function ReleasabilityMembersEditor(editor) {
         /// <param name="communityId" type="Number">ID of the community to find nations of.</param>
         /// <returns type="Array">Array of jQuery objects; each object is a nation row.</returns>
 
-        var NATION_TABLE_SELECTOR = ".nation-table";
-        var nationRows = $(m_editor).find(NATION_TABLE_SELECTOR).find("[data-linked_id=" + communityId + "]");
-
+        var nationRows = $(m_editor).find(NATION_TABLE_SELECTOR).find("tr").filter(function (index)
+        {
+            return FilterNationsByCommunityId(this, communityId);
+        });
         return nationRows;
+    }
+
+    function FilterNationsByCommunityId(nation, communityId) {
+        /// <summary>Filters a list of nation rows, depending on whether are part of the community provided.</summary>
+        /// <param name="nation" type="object">Nation row to determine whether should be filtered.</param>
+        /// <returns type="Array">Array of jQuery objects; each object is a nation row.</returns>
+
+        var ids = $(nation).attr("data-linked_id");
+        if (ids === undefined) {
+            return false;
+        }
+        else {
+            var json = $.parseJSON(ids);
+            return !$.inArray(communityId, json);
+        }
     }
 }
 
