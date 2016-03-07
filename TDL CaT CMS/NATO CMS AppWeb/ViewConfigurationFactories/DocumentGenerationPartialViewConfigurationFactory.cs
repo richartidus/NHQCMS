@@ -75,17 +75,17 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
                 case "Working Paper":
                     result = NewPaper(
                         "_NewWorkingPaperPartial",
-                        GetRepository<PaperDocumentType>().GetWorkingPaperType());
+                        _unitOfWork.GetRepository<PaperDocumentType>().GetWorkingPaperType());
                     break;
                 case "Information Paper":
                     result = NewPaper(
                         "_NewInformationPaperPartial",
-                        GetRepository<PaperDocumentType>().GetInformationPaperType());
+                        _unitOfWork.GetRepository<PaperDocumentType>().GetInformationPaperType());
                     break;
                 case "Presentation":
                     result = NewPaper(
                         "_NewPresentationPartial",
-                        GetRepository<PaperDocumentType>().GetPresentationType());
+                        _unitOfWork.GetRepository<PaperDocumentType>().GetPresentationType());
                     break;
                 case "Change Proposal":
                     result = NewChangeProposal();
@@ -350,17 +350,6 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             };
             var viewModel = changeProposalViewModelBuilder.Build();
             return viewModel;
-        }
-
-        /// <summary>
-        /// Get a repository
-        /// </summary>
-        /// <typeparam name="TEntity">Entity type repository to be used with</typeparam>
-        /// <returns>Generic repository</returns>
-        private GenericRepository<TEntity> GetRepository<TEntity>()
-            where TEntity : DataStoreEntityBase
-        {
-            return _unitOfWork.GetRepository<TEntity>();
         }
     }
 }
