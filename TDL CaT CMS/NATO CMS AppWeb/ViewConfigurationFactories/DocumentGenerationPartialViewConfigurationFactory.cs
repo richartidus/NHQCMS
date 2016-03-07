@@ -20,22 +20,22 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <summary>
         /// User the view is being built for.
         /// </summary>
-        private readonly SystemUser m_currentUser;
+        private readonly SystemUser _currentUser;
 
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
-        private readonly IImsHeaderLogoService m_imsHeaderLogoService;
+        private readonly IImsHeaderLogoService _imsHeaderLogoService;
 
         /// <summary>
         /// Unit of work to be used by the factory.
         /// </summary>
-        private readonly UnitOfWork m_unitOfWork;
+        private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
         /// Group the document is being generated for.
         /// </summary>
-        private Group m_Group;
+        private Group _group;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentGenerationPartialViewConfigurationFactory"/> class.
@@ -48,9 +48,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             SystemUser currentUser,
             IImsHeaderLogoService imsHeaderLogoService)
         {
-            m_unitOfWork = unitOfWork;
-            m_currentUser = currentUser;
-            m_imsHeaderLogoService = imsHeaderLogoService;
+            _unitOfWork = unitOfWork;
+            _currentUser = currentUser;
+            _imsHeaderLogoService = imsHeaderLogoService;
         }
 
         /// <summary>
@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var result = default(ViewConfiguration);
 
-            m_Group = group;
+            _group = group;
 
             if (DocumentTypeSubmittedToMeetings(documentType))
             {
@@ -122,7 +122,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>View configuration for new NHQC3S documents.</returns>
         private ViewConfiguration NewNhqc3sDocumentViewModel()
         {
-            return new ViewConfiguration()
+            return new ViewConfiguration
             {
                 ViewName = "_NewNhqc3sDocumentPartial",
                 Model = GetNewNhqc3sDocumentViewModel(),
@@ -137,10 +137,10 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private NewNhqc3sDocumentViewModel GetNewNhqc3sDocumentViewModel()
         {
             var viewModelFactory = new NewNhqc3sDocumentViewModelFactory(
-                m_unitOfWork,
-                m_currentUser)
+                _unitOfWork,
+                _currentUser)
             {
-                SourceGroup = m_Group
+                SourceGroup = _group
             };
 
             return viewModelFactory.Build();
@@ -184,10 +184,10 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             NewExternalImsDocumentType newDocumentType)
         {
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewExternalImsDocumentViewModel>(
-                m_unitOfWork,
-                m_currentUser)
+                _unitOfWork,
+                _currentUser)
             {
-                SourceGroup = m_Group
+                SourceGroup = _group
             };
 
             var viewModel = viewModelFactory.Build();
@@ -217,10 +217,10 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private NewImsDocumentViewModel GetNewImsDocumentViewModel()
         {
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewImsDocumentViewModel>(
-                m_unitOfWork,
-                m_currentUser)
+                _unitOfWork,
+                _currentUser)
             {
-                SourceGroup = m_Group
+                SourceGroup = _group
             };
 
             return viewModelFactory.Build();
@@ -263,11 +263,11 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private NewAc322DocumentViewModel GetNewAc322DocumentviewModel()
         {
             var viewModelFactory = new NewAc322DocumentViewModelFactory(
-                m_unitOfWork,
-                m_currentUser,
-                m_imsHeaderLogoService)
+                _unitOfWork,
+                _currentUser,
+                _imsHeaderLogoService)
             {
-                SourceGroup = m_Group
+                SourceGroup = _group
             };
 
             return viewModelFactory.Build();
@@ -279,7 +279,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <exception cref="NoCurrentMeetingException">Thrown if there is no current meeting.</exception>
         private void CheckGroupHasMeeting()
         {
-            var currentMeeting = m_Group.CurrentMeeting;
+            var currentMeeting = _group.CurrentMeeting;
 
             if (currentMeeting == null)
             {
@@ -312,9 +312,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>Built view model.</returns>
         private NewPaperViewModel GetPaperViewModel(PaperDocumentType paperType)
         {
-            var viewModelFactory = new NewPaperViewModelFactory(m_unitOfWork, m_currentUser)
+            var viewModelFactory = new NewPaperViewModelFactory(_unitOfWork, _currentUser)
             {
-                CapabilityTeam = m_Group,
+                CapabilityTeam = _group,
                 PaperType = paperType
             };
 
@@ -344,9 +344,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>New Change proposal view model.</returns>
         private NewChangeProposalViewModel GetNewChangeProposalViewModel()
         {
-            var changeProposalViewModelBuilder = new NewChangeProposalViewModelFactory(m_unitOfWork, m_currentUser)
+            var changeProposalViewModelBuilder = new NewChangeProposalViewModelFactory(_unitOfWork, _currentUser)
             {
-                Group = m_Group
+                Group = _group
             };
             var viewModel = changeProposalViewModelBuilder.Build();
             return viewModel;
@@ -360,7 +360,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private GenericRepository<TEntity> GetRepository<TEntity>()
             where TEntity : DataStoreEntityBase
         {
-            return m_unitOfWork.GetRepository<TEntity>();
+            return _unitOfWork.GetRepository<TEntity>();
         }
     }
 }
