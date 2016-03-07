@@ -1,4 +1,4 @@
-﻿@model Nato.Cms.App.Web.Models.NewDocument.NewExternalImsDocumentViewModel
+﻿@model Nato.Cms.App.Web.Models.NewDocument.NewMcmDocumentViewModel
 
 <div id="createDocument">
     @using (Ajax.BeginForm(
@@ -69,14 +69,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.FrenchTranslationRequired, new { @class = "col-sm-5 control-label" })
             <div class="col-sm-7">
-                @Html.DropDownListFor(model => model.FrenchTranslationRequired,
-            new SelectList(
-                new[]
-                {
-                    new { Value = "false", Text = "Not Required" },
-                    new { Value = "true", Text = "Required" }
-                }, "Value", "Text"
-                ), new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.FrenchTranslationRequired, Model.FrenchTranslationRequiredSelectList, "", new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.FrenchTranslationRequired)
             </div>
         </div>
