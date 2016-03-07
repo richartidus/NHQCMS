@@ -13,7 +13,7 @@ using Nato.Cms.Models.Domain.Exceptions;
 namespace Nato.Cms.App.Web.ViewConfigurationFactories
 {
     /// <summary>
-    /// Responsible for building an object containing information on how a view should be configured to generate a new document
+    /// Builds an object containing information on how a view should be configured to generate a new document.
     /// </summary>
     public class DocumentGenerationPartialViewConfigurationFactory
     {
@@ -33,13 +33,16 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         private readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
-        /// Group document is being generated for.
+        /// Group the document is being generated for.
         /// </summary>
         private Group m_Group;
 
         /// <summary>
-        /// Responsible for building the view that will be returned to generate a document
+        /// Initializes a new instance of the <see cref="DocumentGenerationPartialViewConfigurationFactory"/> class.
         /// </summary>
+        /// <param name="unitOfWork">Unit of Work to use for data access.</param>
+        /// <param name="currentUser">The user creating a new document.</param>
+        /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         public DocumentGenerationPartialViewConfigurationFactory(
             UnitOfWork unitOfWork,
             SystemUser currentUser,
@@ -51,11 +54,11 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Returns a partial view for generating a new document of a specified type
+        /// Returns a partial view for generating a new document of a specified type.
         /// </summary>
-        /// <param name="documentType">Document Type being generated</param>
-        /// <param name="group">Group document is being generated from</param>
-        /// <returns>Appropriate Partial View</returns>
+        /// <param name="documentType">Document Type being generated.</param>
+        /// <param name="group">Group document is being generated from.</param>
+        /// <returns>Appropriate Partial View.</returns>
         public ViewConfiguration GetDocumentGenerationPartialViewConfiguration(DocumentType documentType, Group group)
         {
             var result = default(ViewConfiguration);
@@ -114,9 +117,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Creates a new view configuration for creating a new NHQC3S document
+        /// Creates a new view configuration for creating a new NHQC3S document.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>View configuration for new NHQC3S documents.</returns>
         private ViewConfiguration NewNhqc3sDocumentViewModel()
         {
             return new ViewConfiguration()
@@ -128,9 +131,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Gets the model for the new NHQC3S document view
+        /// Gets the model for the new NHQC3S document view.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>View model for new NHQC3S documents.</returns>
         private NewNhqc3sDocumentViewModel GetNewNhqc3sDocumentViewModel()
         {
             var viewModelFactory = new NewNhqc3sDocumentViewModelFactory(
@@ -144,13 +147,13 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Creates a view configuration for creating a new IMS document of one of the following types: IMSWM,IMSM or MCM
+        /// Creates a view configuration for creating a new IMS document of one of the following types: IMSWM, IMSM or MCM.
         /// </summary>
-        /// <param name="newDocumentType"></param>
-        /// <returns></returns>
+        /// <param name="newDocumentType">Type of IMS document being created.</param>
+        /// <returns>View configuration for the provided IMS document type.</returns>
         private ViewConfiguration NewExternalImsDocument(NewExternalImsDocumentType newDocumentType)
         {
-            return new ViewConfiguration()
+            return new ViewConfiguration
             {
                 ViewName = "_NewExternalImsDocumentPartial",
                 Model = GetExternalImsDocumentViewModel(newDocumentType),
@@ -159,9 +162,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// ViewConfiguration to use for new MCM documents.
+        /// Creates a view configuration for new MCM documents.
         /// </summary>
-        /// <returns>ViewConfiguration for creating MCM documents.</returns>
+        /// <returns>View configuration for creating MCM documents.</returns>
         private ViewConfiguration NewMcmDocument()
         {
             return new ViewConfiguration
@@ -173,9 +176,10 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Gets a populated external Ims document view model
+        /// Gets a populated external IMS document view model.
         /// </summary>
-        /// <returns>View model</returns>
+        /// <param name="newDocumentType">Type of IMS document being created.</param>
+        /// <returns>View model for external IMS documents.</returns>
         private NewExternalImsDocumentViewModel GetExternalImsDocumentViewModel(
             NewExternalImsDocumentType newDocumentType)
         {
@@ -193,12 +197,12 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Creates view configuration for an IMSTAM document
+        /// Creates a view configuration for new IMSTAM documents.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>View configuration for creating IMSTAM documents.</returns>
         private ViewConfiguration NewImstamDocument()
         {
-            return new ViewConfiguration()
+            return new ViewConfiguration
             {
                 ViewName = "_NewImstamPartial",
                 Model = GetNewImsDocumentViewModel(),
@@ -207,9 +211,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Gets view model for use in new Ims document views
+        /// Gets view model for use in new IMS document views.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>View model to use when generating new IMS documents.</returns>
         private NewImsDocumentViewModel GetNewImsDocumentViewModel()
         {
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewImsDocumentViewModel>(
@@ -223,9 +227,10 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Determines whether the document type is submitted to meetings
+        /// Determines whether the document type is submitted to meetings.
         /// </summary>
-        /// <returns>Result of query</returns>
+        /// <param name="documentType">Type of document being checked.</param>
+        /// <returns>True if the document type must be submitted against a meeting, false otherwise.</returns>
         private bool DocumentTypeSubmittedToMeetings(DocumentType documentType)
         {
             bool submittedToMeetings = false;
@@ -238,9 +243,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Generates a view configuration
+        /// Creates a view configuration for new AC/322 documents.
         /// </summary>
-        /// <returns>View configuration for generating a new AC322 document</returns>
+        /// <returns>View configuration for creating AC/322 documents.</returns>
         private ViewConfiguration NewAc322Document()
         {
             return new ViewConfiguration()
@@ -254,7 +259,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <summary>
         /// Gets the view model to be displayed in the Generate AC/322 document view.
         /// </summary>
-        /// <returns>New view model</returns>
+        /// <returns>View model for AC/322 document creation.</returns>
         private NewAc322DocumentViewModel GetNewAc322DocumentviewModel()
         {
             var viewModelFactory = new NewAc322DocumentViewModelFactory(
@@ -269,9 +274,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Checks that the group has a meeting the document can be submitted to
+        /// Checks that the group has a meeting the document can be submitted to.
         /// </summary>
-        /// <exception cref="NoCurrentMeetingException">Thrown if there is no current meeting</exception>
+        /// <exception cref="NoCurrentMeetingException">Thrown if there is no current meeting.</exception>
         private void CheckGroupHasMeeting()
         {
             var currentMeeting = m_Group.CurrentMeeting;
@@ -283,13 +288,14 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Gets a view to create a new paper document.
+        /// Creates a view configuration for new Paper documents.
         /// </summary>
-        /// <param name="id">The database ID of the group the working paper is for.</param>
-        /// <returns>View containing a form to generate a new working paper.</returns>
+        /// <param name="paperPartialName">The name of the view to use.</param>
+        /// <param name="paperType">Type of paper being generated.</param>
+        /// <returns>View configuration for creating Paper documents.</returns>
         private ViewConfiguration NewPaper(string paperPartialName, PaperDocumentType paperType)
         {
-            var viewConfiguration = new ViewConfiguration()
+            var viewConfiguration = new ViewConfiguration
             {
                 Model = GetPaperViewModel(paperType),
                 ViewName = paperPartialName,
@@ -300,10 +306,10 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Produces view model for use in new paper views
+        /// Produces view model for use in new paper views.
         /// </summary>
-        /// <param name="paperType">Paper type</param>
-        /// <returns>Built view model</returns>
+        /// <param name="paperType">Paper type.</param>
+        /// <returns>Built view model.</returns>
         private NewPaperViewModel GetPaperViewModel(PaperDocumentType paperType)
         {
             var viewModelFactory = new NewPaperViewModelFactory(m_unitOfWork, m_currentUser)
@@ -317,13 +323,12 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Gets a view to create a new change proposal document.
+        /// Creates a view configuration for new Change Proposal documents.
         /// </summary>
-        /// <param name="id">The database ID of the group the change proposal is for.</param>
-        /// <returns>View containing a form to generate a new change proposal.</returns>
+        /// <returns>View configuration for creating Change Proposal documents.</returns>
         private ViewConfiguration NewChangeProposal()
         {
-            var viewConfiguration = new ViewConfiguration()
+            var viewConfiguration = new ViewConfiguration
             {
                 ViewName = "_NewChangeProposalPartial",
                 Model = GetNewChangeProposalViewModel(),
@@ -334,9 +339,9 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         }
 
         /// <summary>
-        /// Gets Change proposal view model for display in view
+        /// Gets Change proposal view model for display in view.
         /// </summary>
-        /// <returns>New Change proposal view model</returns>
+        /// <returns>New Change proposal view model.</returns>
         private NewChangeProposalViewModel GetNewChangeProposalViewModel()
         {
             var changeProposalViewModelBuilder = new NewChangeProposalViewModelFactory(m_unitOfWork, m_currentUser)
