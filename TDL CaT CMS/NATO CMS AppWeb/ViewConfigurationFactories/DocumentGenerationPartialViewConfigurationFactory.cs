@@ -169,9 +169,21 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             return new ViewConfiguration
             {
                 ViewName = "_NewMcmPartial",
-                Model = GetExternalImsDocumentViewModel(NewExternalImsDocumentType.MCM),
+                Model = GetNewMcmDocumentViewModel(),
                 Permission = Permission.CreateDgwmDocument
             };
+        }
+
+        /// <summary>
+        /// Gets a populated external MCM document view model.
+        /// </summary>
+        /// <returns>Populated MCM document view model.</returns>
+        private NewMcmDocumentViewModel GetNewMcmDocumentViewModel()
+        {
+            var viewModelFactory = new NewMcmDocumentViewModelFactory(_unitOfWork, _currentUser);
+            var viewModel = viewModelFactory.Build();
+
+            return viewModel;
         }
 
         /// <summary>
