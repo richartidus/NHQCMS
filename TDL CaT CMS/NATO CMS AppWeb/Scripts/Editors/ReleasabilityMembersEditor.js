@@ -29,8 +29,7 @@ function ReleasabilityMembersEditor(editor) {
 
         $(m_editor).find(COMMUNITY_TABLE_SELECTOR + " :checked").each(function () {
             var nationRowsToHide = m_self.getNationsInCommunity($(this).data("id"));
-            nationRowsToHide.each(function()
-            {
+            nationRowsToHide.each(function () {
                 $(this).toggle();
                 $(this).find(":checkbox").prop("checked", false);
             });
@@ -45,10 +44,18 @@ function ReleasabilityMembersEditor(editor) {
 
     this.onCommunityClick = function () {
         /// <summary>Shows/hides relevant nations when a community is selected/unselected.</summary>
+        var isSelected = this.checked;
 
         var nationRows = m_self.getNationsInCommunity($(this).data("id"));
         nationRows.each(function () {
-            $(this).toggle();
+            if (isSelected) {
+                $(this).hide();
+            }
+            else {
+                if (!NationIsSelectedByCommunity($(this))) {
+                    $(this).show();
+                }
+            }
             $(this).find(":checkbox:not(:disabled)").prop("checked", false);
         });
     }
@@ -58,8 +65,7 @@ function ReleasabilityMembersEditor(editor) {
         /// <param name="communityId" type="Number">ID of the community to find nations of.</param>
         /// <returns type="Array">Array of jQuery objects; each object is a nation row.</returns>
 
-        var nationRows = $(m_editor).find(NATION_TABLE_SELECTOR).find("tr").filter(function (index)
-        {
+        var nationRows = $(m_editor).find(NATION_TABLE_SELECTOR).find("tr").filter(function (index) {
             return FilterNationsByCommunityId(this, communityId);
         });
         return nationRows;
@@ -70,14 +76,30 @@ function ReleasabilityMembersEditor(editor) {
         /// <param name="nation" type="object">Nation row to determine whether should be filtered.</param>
         /// <returns type="Array">Array of jQuery objects; each object is a nation row.</returns>
 
+        var includeNation = false;
         var ids = $(nation).attr(COMMUNITY_ID_SELECTOR);
-        if (ids === undefined) {
-            return false;
+        if (ids) {
+            var json = JSON.parse(ids);
+            includeNation = json.indexOf(communityId) > -1;
         }
-        else {
-            var json = (ids);
-            return json.indexOf(communityId) > -1;
-        }
+        return includeNation;
+    }
+
+    function NationIsSelectedByCommunity(nation) {
+        /// <summary>Return a boolean value as to whether a nation is currently selected by a community within the view.</summary>
+        /// <param name="nation" type="object">Nation row to determine whether is being selected by a community.</param>
+        /// <returns type="Boolean">Value indicating whether the nation is currently selected by a community within the view.</summary>
+
+        var selectedCommunities = $(m_editor).find(COMMUNITY_TABLE_SELECTOR + " :checkbox").filter(function (index) {
+            var selectNation = false;
+            if (this.checked) {
+                var communityId = $(this).data("id");
+                var ids = JSON.parse($(nation).attr(COMMUNITY_ID_SELECTOR));
+                selectNation =  ids.indexOf(communityId) > -1;
+            }
+            return selectNation;
+        });
+        return selectedCommunities.length > 0;
     }
 }
 
