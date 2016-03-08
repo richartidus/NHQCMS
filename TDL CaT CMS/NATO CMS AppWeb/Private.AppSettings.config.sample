@@ -17,6 +17,12 @@ It must contain the following appSettings.
   <add key="NoReplyAddress" value="MAIL_NO_REPLY_ADDRESS" />
 
   <!-- Uploaded resource settings -->
+  <!-- Changing these values will cause images to be deleted when using Web Deploy to
+	upgrade the CMS IIS package. -->
   <add key="GroupLogoRelativeFolder" value="~/Content/img/GroupLogos" />
   <add key="ImsHeaderLogoRelativeFolder" value="~/Content/img/ImsHeaderLogo" />
+
+  <!-- Other settings -->
+  <add key="ClientValidationEnabled" value="true" />
+  <add key="UnobtrusiveJavaScriptEnabled" value="true" />
 </appSettings>

@@ -56,6 +56,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="..\SharedAssemblyInfo.cs">
+      <Link>Properties\SharedAssemblyInfo.cs</Link>
+    </Compile>
     <Compile Include="AccessRequests\AccessRequestBaseWorkflow.cs" />
     <Compile Include="AccessRequests\AccessRequestNhqc3sWorkflow.cs" />
     <Compile Include="AccessRequests\InvalidAccountStatusException.cs" />
