@@ -108,10 +108,32 @@ namespace Nato.Cms.App.Web.Controllers
             var nation = new Nation(model.Name, model.Id)
             {
                 Abbreviation = model.Abbreviation,
-                ShortAbbreviation = model.ShortAbbreviation
+                ShortAbbreviation = model.ShortAbbreviation,
+                Communities = ConvertCommunitiesListToDomainModel(model.Communities)
             };
 
             return nation;
+        }
+
+        /// <summary>
+        /// Retrieve all of the <see cref="Community"/> entities that have been selected within the view model.
+        /// </summary>
+        /// <param name="communityViewModels">View models containing which communities have been selected.</param>
+        /// <returns>All of the communities that have been selected within the view model.</returns>
+        private ICollection<Community> ConvertCommunitiesListToDomainModel(IEnumerable<CheckableListTableViewModel> communityViewModels)
+        {
+            var communities = new List<Community>();
+            var communityRepo = GetRepository<Community>();
+            foreach (var communityViewModel in communityViewModels)
+            {
+                if (communityViewModel.Checked)
+                {
+                    var community = communityRepo.Get(communityViewModel.Id);
+                    communities.Add(community);
+                }
+            }
+
+            return communities;
         }
 
         /// <summary>
@@ -168,7 +190,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Action for creating a new object of type <see cref="TEntity"/> in the datastore
+        /// Action for creating a new object of type <see cref="TEntity"/> in the data store
         /// </summary>
         /// <param name="model">Model containing details of new entity</param>
         /// <returns>Action result</returns>
