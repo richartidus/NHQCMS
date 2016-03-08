@@ -48,8 +48,12 @@ namespace Nato.Cms.App.Web.Tests
         /// </summary>
         private void PrepareSampleNationRepository()
         {
+            var nations = new List<Nation>()
+            {
+                NationModels.GetValidNation()
+            };
+            var mockNationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(nations);
             m_SampleNationRepositoryCallCount = 0;
-            var mockNationRepo = new Mock<GenericRepository<Nation>>();
             mockNationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>(
                 n => m_SampleNationRepositoryCallCount++);
             mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
