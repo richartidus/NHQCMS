@@ -341,6 +341,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
             var result = validator.Validate();
+
             Assert.IsFalse(result.IsValid);
             Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_NON_NATO_NATIONALITY));
         }
@@ -369,6 +370,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
             var result = validator.Validate();
+
             Assert.IsFalse(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_NON_NATO_NATIONALITY));
         }
     }
