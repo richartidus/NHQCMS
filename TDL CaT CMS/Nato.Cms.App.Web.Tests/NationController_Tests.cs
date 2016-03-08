@@ -131,6 +131,12 @@ namespace Nato.Cms.App.Web.Tests
                 ShortAbbreviation = "UK",
                 Name = "United Kingdom",
                 Communities = new List<CheckableListTableViewModel>()
+                {
+                    new CheckableListTableViewModel()
+                    {
+                        Checked = true
+                    }
+                }
             };
             var controller = new NationController(
                 MockObject.Get<ILogger>(),
@@ -150,7 +156,16 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NewActionFailValidation_Test()
         {
-            var viewModel = new NationViewModel();
+            var viewModel = new NationViewModel()
+            {
+                Communities = new List<CheckableListTableViewModel>()
+                {
+                    new CheckableListTableViewModel()
+                    {
+                        Checked = true
+                    }
+                }
+            };
             var controller = new NationController(
                 MockObject.Get<ILogger>(),
                 mockRepositoryFacade.Object,
@@ -349,6 +364,32 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsTrue(savedNation.Communities.Count == 1);
             Assert.AreEqual(selectedCommunity.Id, savedNation.Communities.First().Id);
+        }
+
+        /// <summary>
+        /// Tests that having no selected community generates a model error.
+        /// </summary>
+        [TestMethod]
+        public void New_GivenNoSelectedCommunity_AddsModelError()
+        {
+            var controller = new NationController(
+                It.IsAny<ILogger>(),
+                mockRepositoryFacade.Object,
+                It.IsAny<IMembershipService>(),
+                It.IsAny<IProfileService>());
+
+            var viewModel = new NationViewModel()
+            {
+                Communities = new List<CheckableListTableViewModel>()
+                {
+                    new CheckableListTableViewModel(),
+                    new CheckableListTableViewModel(),
+                    new CheckableListTableViewModel()
+                }
+            };
+            var result = controller.New(viewModel);
+            var error = controller.ViewData.ModelState[nameof(viewModel.Communities)];
+            Assert.AreEqual("A nation must have at least one Community associated.", error.Errors[0].ErrorMessage);
         }
     }
 }
