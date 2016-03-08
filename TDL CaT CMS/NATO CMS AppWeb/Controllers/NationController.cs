@@ -252,7 +252,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">View model containing information provided from the view.</param>
         private void ValidateCommunitySelected(NationViewModel model)
         {
-            if (!model.Communities.Any(community => community.Checked))
+            if (model == null || model.Communities.All(community => community.Checked == false))
             {
                 ModelState.AddModelError(nameof(model.Communities), "A nation must have at least one Community associated.");
             }

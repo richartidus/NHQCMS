@@ -227,6 +227,12 @@ namespace Nato.Cms.App.Web.Tests
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB",
                 Communities = new List<CheckableListTableViewModel>()
+                {
+                    new CheckableListTableViewModel()
+                    {
+                        Checked = true
+                    }
+                }
             };
             var controller = NewNationController(mockRepositoryFacade.Object);
 
@@ -242,7 +248,16 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdateNationModelFailsValidation_Test()
         {
-            var viewModel = new NationViewModel();
+            var viewModel = new NationViewModel()
+            {
+                Communities = new List<CheckableListTableViewModel>()
+                {
+                    new CheckableListTableViewModel()
+                    {
+                        Checked = true
+                    }
+                }
+            };
             var controller = NewNationController(mockRepositoryFacade.Object);
             controller.ModelState.AddModelError("test", "test");
 
@@ -264,7 +279,15 @@ namespace Nato.Cms.App.Web.Tests
             mockNationRepo.Setup(r => r.Save(It.IsAny<Nation>()))
                 .Throws<Exception>();
             mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
-            var viewModel = new NationViewModel() { Name = "Test", Abbreviation = "TES", ShortAbbreviation = "TE" };
+            var viewModel = new NationViewModel() {
+                Name = "Test",
+                Abbreviation = "TES",
+                ShortAbbreviation = "TE",
+                Communities = new List<CheckableListTableViewModel>
+                {
+                    new CheckableListTableViewModel()
+                }
+            };
             var controller = NewNationController(mockRepositoryFacade.Object);
 
             var actionResult = controller.Update(viewModel) as ViewResult;
