@@ -1051,9 +1051,6 @@
     <Content Include="Views\MilitaryService\Details.cshtml" />
     <Content Include="Views\MilitaryService\New.cshtml" />
     <Content Include="Views\MilitaryService\Archive.cshtml" />
-    <None Include="Web.Staging.config">
-      <DependentUpon>Web.config</DependentUpon>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
