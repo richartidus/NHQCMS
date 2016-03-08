@@ -327,8 +327,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var entity = ConvertToDomainModel(model);
-                    GetRepository<Nation>().Save(entity);
+                    var nationToUpdate = GetNationToUpdate(model);
+                    GetRepository<Nation>().Save(nationToUpdate);
                     returnView = PrepareUpdateActionSuccessRedirect(model);
                 }
                 catch (Exception ex)
@@ -343,6 +343,28 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnView;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="Nation"/> to update, constructed from a view model.
+        /// </summary>
+        /// <param name="model">View model containing information to update the entity with.</param>
+        /// <returns><see cref="Nation"/> to update, constructed from a view model.</returns>
+        private Nation GetNationToUpdate(NationViewModel model)
+        {
+            var nationToUpdate = GetRepository<Nation>().Get(model.Id);
+            nationToUpdate.Name = model.Name;
+            nationToUpdate.Abbreviation = model.Abbreviation;
+            nationToUpdate.ShortAbbreviation = model.ShortAbbreviation;
+
+            foreach (var community in nationToUpdate.Communities.ToList())
+            {
+                nationToUpdate.Communities.Remove(community);
+            }
+
+            nationToUpdate.Communities = ConvertCommunitiesListToDomainModel(model.Communities);
+
+            return nationToUpdate;
         }
 
         [HttpGet]
