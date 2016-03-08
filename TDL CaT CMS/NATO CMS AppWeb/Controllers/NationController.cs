@@ -220,10 +220,7 @@ namespace Nato.Cms.App.Web.Controllers
         public virtual ActionResult New([Bind(Exclude = "Id")] NationViewModel model)
         {
             ActionResult view;
-            if (!model.Communities.Any(community => community.Checked))
-            {
-                ModelState.AddModelError(nameof(model.Communities), "A nation must have at least one Community associated.");
-            }
+            ValidateCommunitySelected(model);
 
             if (ModelState.IsValid)
             {
@@ -246,6 +243,19 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Validate that a <see cref="Community"/> has been selected within the view model, and add
+        /// <see cref="ModelState"/> errors if not.
+        /// </summary>
+        /// <param name="model">View model containing information provided from the view.</param>
+        private void ValidateCommunitySelected(NationViewModel model)
+        {
+            if (!model.Communities.Any(community => community.Checked))
+            {
+                ModelState.AddModelError(nameof(model.Communities), "A nation must have at least one Community associated.");
+            }
         }
 
         /// <summary>
@@ -326,6 +336,7 @@ namespace Nato.Cms.App.Web.Controllers
         public virtual ActionResult Update(NationViewModel model)
         {
             ActionResult returnView;
+            ValidateCommunitySelected(model);
 
             if (ModelState.IsValid)
             {
