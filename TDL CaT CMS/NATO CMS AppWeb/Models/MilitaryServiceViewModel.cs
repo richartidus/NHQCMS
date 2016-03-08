@@ -17,6 +17,10 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the name of the service.
         /// </summary>
         [Required]
+        [RegularExpression(
+            MilitaryService.NameRegex,
+            ErrorMessage = "Name can only contain alphabetical characters and spaces.")]
+        [MaxLength(MilitaryService.NameMaxLength, ErrorMessage = "Name cannot exceed {1} characters.")]
         public string Name { get; set; }
 
         /// <summary>
@@ -24,10 +28,10 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [RegularExpression(
-            CommonRegex.UppercaseAlphaExpression,
+            MilitaryService.AbbreviationRegex,
             ErrorMessage = "Abbreviation is only allowed in uppercase alphabetical characters.")]
-        [MaxLength(MilitaryService.MaximumAbbreviationLength, ErrorMessage = "Abbreviation cannot exceed {1} characters.")]
-        [MinLength(2, ErrorMessage = "Abbreviation cannot be less than {1} characters.")]
+        [MinLength(MilitaryService.AbbreviationLength, ErrorMessage = "Abbreviation cannot be less than {1} characters.")]
+        [MaxLength(MilitaryService.AbbreviationLength, ErrorMessage = "Abbreviation cannot exceed {1} characters.")]
         public string Abbreviation { get; set; }
 
         /// <summary>
@@ -41,10 +45,8 @@ namespace Nato.Cms.App.Web.Models
         /// <returns>Domain model.</returns>
         public MilitaryService ToDomainModel()
         {
-            return new MilitaryService(Id)
+            return new MilitaryService(Name, Abbreviation, Id)
             {
-                Name = Name,
-                Abbreviation = Abbreviation,
                 Archived = Archived
             };
         }

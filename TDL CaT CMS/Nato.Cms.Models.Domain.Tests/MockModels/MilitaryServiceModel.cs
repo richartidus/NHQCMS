@@ -8,13 +8,12 @@
         /// <summary>
         /// Return a new <see cref="MilitaryService"/> for test cases.
         /// </summary>
+        /// <param name="militaryServiceId">ID to use for the military service.</param>
         /// <returns>Test <see cref="MilitaryService"/> for test cases.</returns>
         public static MilitaryService GetValidMilitaryService(int militaryServiceId)
         {
-            return new MilitaryService(militaryServiceId)
+            return new MilitaryService("A Test Service", "AT", militaryServiceId)
             {
-                Abbreviation = "AT",
-                Name = "A Test Service",
                 Archived = false
             };
         }

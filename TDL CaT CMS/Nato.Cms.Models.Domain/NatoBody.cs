@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Models.Domain
+﻿using Nato.Cms.Models.Domain.Enums;
+
+namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Represents a contributing entity within the CMS which are part of NATO.

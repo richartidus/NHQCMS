@@ -32,10 +32,8 @@ namespace Nato.Cms.Domain.Services.MilitaryServiceServices
         public void SaveMilitaryService(MilitaryService militaryService)
         {
             ValidateMilitaryServiceModel(militaryService);
-            var militaryServiceDomainModel = new MilitaryService(militaryService.Id)
+            var militaryServiceDomainModel = new MilitaryService(militaryService.Name, militaryService.Abbreviation, militaryService.Id)
             {
-                Abbreviation = militaryService.Abbreviation,
-                Name = militaryService.Name,
                 Archived = militaryService.Archived
             };
             _unitOfWork.GetRepository<MilitaryService>().Save(militaryServiceDomainModel);

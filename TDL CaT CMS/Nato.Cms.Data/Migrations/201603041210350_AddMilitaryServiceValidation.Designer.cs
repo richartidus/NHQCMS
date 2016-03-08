@@ -7,13 +7,13 @@ namespace Nato.Cms.Data.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.1-30610")]
-    public sealed partial class AddMilitaryServiceAbbreviationValidation : IMigrationMetadata
+    public sealed partial class AddMilitaryServiceValidation : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(AddMilitaryServiceAbbreviationValidation));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(AddMilitaryServiceValidation));
         
         string IMigrationMetadata.Id
         {
-            get { return "201603031452150_AddMilitaryServiceAbbreviationValidation"; }
+            get { return "201603041210350_AddMilitaryServiceValidation"; }
         }
         
         string IMigrationMetadata.Source
