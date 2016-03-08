@@ -14,6 +14,8 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Data.Tests;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -284,6 +286,70 @@ namespace Nato.Cms.App.Web.Tests
 
             Assert.IsNotNull(actionResult);
             Assert.AreEqual(actionResult.Model, viewModel);
+        }
+
+        /// <summary>
+        /// Tests that attempting to save a new Nation saves the communities correctly.
+        /// </summary>
+        [TestMethod]
+        public void New_GivenViewModel_SavesCommunitiesCorrectly()
+        {
+            var savedNation = default(Nation);
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var existingNations = new List<Nation>()
+            {
+                NationModels.GetValidNation()
+            };
+
+            var nationRepo = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(existingNations);
+            nationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>(nation => savedNation = nation);
+
+            var selectedCommunity = new Community("Example Community", "ECA", 14);
+            var communityRepo = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<Community>, Community>(
+                    new List<Community>()
+                    {
+                        selectedCommunity
+                    });
+
+            mockUnitOfWork.RegisterMockRepository(nationRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(communityRepo.Object);
+            var communitiesList = new List<CheckableListTableViewModel>()
+            {
+                new CheckableListTableViewModel()
+                {
+                    Id = selectedCommunity.Id,
+                    Checked = true,
+                    Forced = false,
+                    Label = "Example Community"
+                },
+                new CheckableListTableViewModel()
+                {
+                    Id = 2,
+                    Checked = false,
+                    Forced = false,
+                    Label = "Not Selected Community"
+                }
+            };
+
+            var nationViewModel = new NationViewModel()
+            {
+                Name = "Test Nation GBR",
+                Abbreviation = "TNG",
+                ShortAbbreviation = "TN",
+                Communities = communitiesList
+            };
+
+            var controller = new NationController(
+                It.IsAny<ILogger>(),
+                mockUnitOfWork.Object,
+                It.IsAny<IMembershipService>(),
+                It.IsAny<IProfileService>());
+
+            var returnResult = controller.New(nationViewModel);
+            Assert.IsTrue(savedNation.Communities.Count == 1);
+            Assert.AreEqual(selectedCommunity.Id, savedNation.Communities.First().Id);
         }
     }
 }
