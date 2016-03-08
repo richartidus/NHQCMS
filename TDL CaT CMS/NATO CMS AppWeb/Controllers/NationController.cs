@@ -92,10 +92,31 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = nation.Id,
                 Name = nation.Name,
                 Abbreviation = nation.Abbreviation,
-                ShortAbbreviation = nation.ShortAbbreviation
+                ShortAbbreviation = nation.ShortAbbreviation,
+                Communities = GetCommunitiesListForViewModel(nation)
             };
 
             return model;
+        }
+
+        /// <summary>
+        /// Retrieve the list of communities for a view model, derived from a domain model.
+        /// </summary>
+        /// <param name="nation">Nation to retrieve communities from.</param>
+        /// <returns>List of communities for a view model, derived from a domain model.</returns>
+        private IEnumerable<CheckableListTableViewModel> GetCommunitiesListForViewModel(Nation nation)
+        {
+            var communities = GetRepository<Community>().Get();
+            var checkedListTable = CheckableListTableHelpers.EntitiesToCheckableList(communities, community => community.Name);
+            foreach (var checkedListItem in checkedListTable)
+            {
+                if (nation.Communities.Any(community => community.Id == checkedListItem.Id))
+                {
+                    checkedListItem.Checked = true;
+                }
+            }
+
+            return checkedListTable;
         }
 
         /// <summary>
