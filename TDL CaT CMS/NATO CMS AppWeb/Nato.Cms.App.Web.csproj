@@ -1043,9 +1043,6 @@
     <Content Include="Views\ResetPassword\Reset.cshtml" />
     <None Include="Views\ChangeProposalConverter\_ChangeProposalConverterPartialView.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_StringList.cshtml" />
-    <None Include="Web.Staging.config">
-      <DependentUpon>Web.config</DependentUpon>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
