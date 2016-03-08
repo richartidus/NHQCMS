@@ -125,7 +125,8 @@ namespace Nato.Cms.App.Web.Tests
             {
                 Abbreviation = "GBR",
                 ShortAbbreviation = "UK",
-                Name = "United Kingdom"
+                Name = "United Kingdom",
+                Communities = new List<CheckableListTableViewModel>()
             };
             var controller = new NationController(
                 MockObject.Get<ILogger>(),
@@ -229,7 +230,8 @@ namespace Nato.Cms.App.Web.Tests
                 Id = 1,
                 Name = "United Kingdom",
                 Abbreviation = "GBR",
-                ShortAbbreviation = "GB"
+                ShortAbbreviation = "GB",
+                Communities = new List<CheckableListTableViewModel>()
             };
             var controller = new NationController(
                 MockObject.Get<ILogger>(),
