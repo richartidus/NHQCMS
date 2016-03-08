@@ -258,6 +258,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
             var mockCommunityRepo = new Mock<GenericRepository<Community>>();
             mockCommunityRepo.Setup(m => m.Get(false)).Returns(communities);
+            mockCommunityRepo.Setup(m => m.Get(It.IsAny<int>())).Returns<int>((id) =>
+            {
+                return communities.FirstOrDefault(community => community.Id == id);
+            });
 
             return mockCommunityRepo;
         }

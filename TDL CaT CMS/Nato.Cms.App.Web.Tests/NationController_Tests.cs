@@ -295,7 +295,6 @@ namespace Nato.Cms.App.Web.Tests
         public void New_GivenViewModel_SavesCommunitiesCorrectly()
         {
             var savedNation = default(Nation);
-            var mockUnitOfWork = new Mock<UnitOfWork>();
             var existingNations = new List<Nation>()
             {
                 NationModels.GetValidNation()
@@ -305,16 +304,9 @@ namespace Nato.Cms.App.Web.Tests
                 .GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(existingNations);
             nationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>(nation => savedNation = nation);
 
-            var selectedCommunity = new Community("Example Community", "ECA", 14);
-            var communityRepo = RepositoryMockingHelpers
-                .GetMockedRepositoryWithSamples<GenericRepository<Community>, Community>(
-                    new List<Community>()
-                    {
-                        selectedCommunity
-                    });
+            var selectedCommunity = new Community("Example Community", "ECA", 1);
 
-            mockUnitOfWork.RegisterMockRepository(nationRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(communityRepo.Object);
+            mockRepositoryFacade.RegisterMockRepository(nationRepo.Object);
             var communitiesList = new List<CheckableListTableViewModel>()
             {
                 new CheckableListTableViewModel()
@@ -343,11 +335,12 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new NationController(
                 It.IsAny<ILogger>(),
-                mockUnitOfWork.Object,
+                mockRepositoryFacade.Object,
                 It.IsAny<IMembershipService>(),
                 It.IsAny<IProfileService>());
 
             var returnResult = controller.New(nationViewModel);
+
             Assert.IsTrue(savedNation.Communities.Count == 1);
             Assert.AreEqual(selectedCommunity.Id, savedNation.Communities.First().Id);
         }
