@@ -220,6 +220,10 @@ namespace Nato.Cms.App.Web.Controllers
         public virtual ActionResult New([Bind(Exclude = "Id")] NationViewModel model)
         {
             ActionResult view;
+            if (!model.Communities.Any(community => community.Checked))
+            {
+                ModelState.AddModelError(nameof(model.Communities), "A nation must have at least one Community associated.");
+            }
 
             if (ModelState.IsValid)
             {
