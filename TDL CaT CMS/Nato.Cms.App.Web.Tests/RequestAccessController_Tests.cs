@@ -57,9 +57,9 @@ namespace Nato.Cms.App.Web.Tests
 
             var model = result.Model as AccessRequestViewModel;
             var militaryServiceItems = model.MilitaryServices.ToList();
-            Assert.IsTrue(militaryServiceItems.Count == expectedNumberOfMilitaryServices);
-            Assert.IsTrue(militaryServiceItems.First().Text == testServiceName);
-            Assert.IsTrue(militaryServiceItems.First().Value == testServiceId.ToString());
+            Assert.AreEqual(expectedNumberOfMilitaryServices, militaryServiceItems.Count);
+            Assert.AreEqual(testServiceName, militaryServiceItems.First().Text);
+            Assert.AreEqual(testServiceId.ToString(), militaryServiceItems.First().Value);
         }
 
         /// <summary>
