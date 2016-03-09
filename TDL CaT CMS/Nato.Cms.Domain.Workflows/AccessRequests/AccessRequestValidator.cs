@@ -4,6 +4,7 @@ using System.Linq.Expressions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Data;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -76,6 +77,17 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Error shown when all address line fields are left blank.
         /// </summary>
         public const string ERROR_NON_NATO_NATIONALITY = "The selected nationality is not allowed when Status is NATO.";
+
+        /// <summary>
+        /// Error shown when the military service field is required but missing.
+        /// </summary>
+        public const string ErrorMilitaryServiceRequired = "Military Service is required.";
+
+        /// <summary>
+        /// Error shown when the requested military service does not exist.
+        /// </summary>
+        public const string ErrorMilitaryServiceNotExist = "Military Service does not exist.";
+
 
         /// <summary>
         /// The request to be validated.
@@ -287,6 +299,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     ValidateTitleField();
                     break;
                 case User.SubStatuses.Military:
+                    ValidateMilitaryServiceField();
                     ValidateRankField();
                     break;
                 case null:
@@ -299,6 +312,29 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                         GetFieldName<IAccessRequest, User.SubStatuses?>(field => field.SubStatus),
                         ERROR_SUBSTATUS_INVALID);
                     break;
+            }
+        }
+
+        /// <summary>
+        /// Validate the military service field to make sure it is required.
+        /// </summary>
+        private void ValidateMilitaryServiceField()
+        {
+            if (m_accessRequest.MilitaryServiceId.HasValue)
+            {
+                var repo = m_unitOfWork.GetRepository<MilitaryService>();
+                try
+                {
+                    repo.Get(m_accessRequest.MilitaryServiceId.Value);
+                }
+                catch (EntityNotFoundException)
+                {
+                    m_result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.MilitaryServiceId), ErrorMilitaryServiceNotExist);
+                }
+            }
+            else
+            {
+                m_result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.MilitaryServiceId), ErrorMilitaryServiceRequired);
             }
         }
 
