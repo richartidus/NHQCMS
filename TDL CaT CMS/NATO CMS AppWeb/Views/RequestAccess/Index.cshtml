@@ -34,6 +34,12 @@
                 @Html.ValidationMessageFor(model => model.RankId)
             </div>
 
+            <div class="form-group">
+                @Html.LabelFor(model => model.MilitaryServiceId)
+                @Html.DropDownListFor(model => model.MilitaryServiceId, Model.MilitaryServices, string.Empty, new { @class = "form-control"})
+                @Html.ValidationMessageFor(model => model.MilitaryServiceId)
+            </div>
+
             <div class="form-group hide">
                 @Html.LabelFor(model => model.TitleId)
                 @Html.DropDownListFor(model => model.TitleId, Model.Titles, string.Empty, new { @class = "form-control" })
