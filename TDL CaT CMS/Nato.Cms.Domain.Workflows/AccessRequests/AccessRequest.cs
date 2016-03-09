@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Models.Domain;
+﻿using System;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
@@ -161,5 +162,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// The reason the user is requesting access.
         /// </summary>
         public string Reason { get; set; }
+
+        /// <summary>
+        /// Gets or sets the military service the user is identified by.
+        /// </summary>
+        public int? MilitaryServiceId { get; set; }
     }
 }
