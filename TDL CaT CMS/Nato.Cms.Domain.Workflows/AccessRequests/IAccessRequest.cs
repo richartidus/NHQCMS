@@ -34,6 +34,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         int? GroupId { get; set; }
 
         /// <summary>
+        /// Database ID of the <see cref="MilitaryService"/> the request to join is for.
+        /// </summary>
+        int? MilitaryServiceId { get; set; }
+
+        /// <summary>
         /// Role the user is requesting within the group.
         /// </summary>
         Role? UserType { get; set; }
