@@ -896,6 +896,10 @@
     <Compile Include="Migrations\201603091036055_AddConfigurationMessage.Designer.cs">
       <DependentUpon>201603091036055_AddConfigurationMessage.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201603041210350_AddMilitaryServiceValidation.cs" />
+    <Compile Include="Migrations\201603041210350_AddMilitaryServiceValidation.Designer.cs">
+      <DependentUpon>201603041210350_AddMilitaryServiceValidation.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1725,6 +1729,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603091036055_AddConfigurationMessage.resx">
       <DependentUpon>201603091036055_AddConfigurationMessage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603041210350_AddMilitaryServiceValidation.resx">
+      <DependentUpon>201603041210350_AddMilitaryServiceValidation.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
