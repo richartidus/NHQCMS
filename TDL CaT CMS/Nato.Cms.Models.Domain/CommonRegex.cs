@@ -39,5 +39,10 @@
         /// Regular expression to validate for numbers and spaces.
         /// </summary>
         public const string NUMERIC_SPACE_REGULAR_EXPRESSION = @"^[0-9\s]+$";
+
+        /// <summary>
+        /// Regular expression to validate for uppercase alphabetical entries.
+        /// </summary>
+        public const string UppercaseAlphaExpression = @"^[A-Z]+$";
     }
 }

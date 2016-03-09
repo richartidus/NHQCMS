@@ -1,0 +1,47 @@
+﻿@model IEnumerable<Nato.Cms.App.Web.Models.MilitaryServiceViewModel>
+@{
+    ViewBag.Title = "Military Service Management";
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    <p>@Html.ActionLink("New...", "New")</p>
+    <table class="table table-hover table-middle sortable-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Abbreviation</th>
+                <th class="dt-no-sort"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                if (item.Archived)
+                {
+                    <tr>
+                        <td class="grayout">@item.Name</td>
+                        <td class="grayout">@item.Abbreviation</td>
+                        <td class="grayout text-right">
+                            @Html.ActionLink("Reinstate", "UnArchive", "MilitaryService", new { @id = item.Id }, new { @class = "btn btn-sm btn-default" })
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    <tr>
+                        <td>@Html.ActionLink(item.Name, "Details", "MilitaryService", new { @id = item.Id }, null)</td>
+                        <td>@Html.DisplayFor(modelItem => item.Abbreviation)</td>
+                        <td class="text-right">@Html.ActionLink("Archive", "Archive", "MilitaryService", new { @id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
