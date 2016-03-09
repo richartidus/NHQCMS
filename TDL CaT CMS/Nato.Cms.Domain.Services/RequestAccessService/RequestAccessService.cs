@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using System.Linq;
 
 namespace Nato.Cms.Domain.Services.RequestAccessService
@@ -24,12 +25,12 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
         }
 
         /// <summary>
-        /// Return a value indicating whether a <see cref="Group"/> of a specific <see cref="Nation"/> has active users.
+        /// Return a value indicating whether a <see cref="Group"/> of a specific <see cref="Nation"/> has active users (that are not Group Managers).
         /// </summary>
         /// <param name="group">Group to determine whether has active users.</param>
         /// <param name="nation">Nation to determine whether has active users.</param>
         /// <returns>Boolean value indicating whether a <see cref="Group"> has active users.</see>/></returns>
-        public bool GroupHasUsers(Group group, Nation nation)
+        public bool GroupHasUsersExcludingGroupManagers(Group group, Nation nation)
         {
             bool groupHasUsers = false;
             if (group != null && nation != null)
@@ -38,6 +39,7 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
                   .Get(account => account.Group.Id == group.Id)
                   .Where(account => account.User.Nationality.Id == nation.Id)
                   .Where(account => account.Status == Account.AccountStatus.Activated)
+                  .Where(account => account.Role != Role.GroupManager)
                   .Any();
             }
 

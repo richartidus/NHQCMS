@@ -1035,7 +1035,7 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList GetUserTypesForRequest(Group group, Nation nation)
         {
             var userTypes = default(SelectList);
-            var groupHasUsers = _requestAccessService.GroupHasUsers(group, nation);
+            var groupHasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
             if (groupHasUsers)
             {
                 userTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
@@ -1057,7 +1057,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var userType = model.UserType;
             var group = GetRepository<Group>().Get(model.GroupId);
-            var groupHasUsers = _requestAccessService.GroupHasUsers(group, GetCurrentUser().Nationality);
+            var groupHasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, GetCurrentUser().Nationality);
             if (!groupHasUsers)
             {
                 userType = Role.NatoHeadOfDelegation;

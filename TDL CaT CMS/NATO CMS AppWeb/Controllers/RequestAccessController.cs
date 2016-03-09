@@ -302,7 +302,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var group = GetRepository<Group>().Get(groupId);
             var nation = GetRepository<Nation>().Get(nationId);
-            var hasUsers = _requestAccessService.GroupHasUsers(group, nation);
+            var hasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
             var json = new
             {
                 HasUsers = hasUsers
@@ -323,7 +323,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = GetRepository<Group>().Get(model.GroupId.Value);
                 var nation = GetRepository<Nation>().Get(model.NationId);
-                var groupHasUsers = _requestAccessService.GroupHasUsers(group, nation);
+                var groupHasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
                 if (!groupHasUsers)
                 {
                     userType = Role.NatoHeadOfDelegation;
