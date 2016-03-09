@@ -43,7 +43,16 @@ namespace Nato.Cms.Data.Tests
             // Setup for retrieving an individual model by its Id property.
             foreach (var sample in samples)
             {
-                repository.Setup(repo => repo.Get(sample.Id)).Returns(sample);
+                repository.Setup(repo => repo.Get(It.IsAny<int>())).Returns<int>(
+                    (id) =>
+                    {
+                        var sampleToReturn = samples.Where(s => s.Id == id).FirstOrDefault();
+                        if (sampleToReturn == null)
+                        {
+                            throw new EntityNotFoundException();
+                        }
+                        return sampleToReturn;
+                    });
             }
 
             return repository;
