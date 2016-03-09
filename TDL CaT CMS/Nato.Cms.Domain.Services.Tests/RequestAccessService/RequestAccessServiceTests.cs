@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             var mockUnitOfWork = new Mock<UnitOfWork>();
             var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
 
-            var groupHasUsers = requestAccessService.GroupHasUsers(null, new Nation("Test Nation"));
+            var groupHasUsers = requestAccessService.GroupHasUsersExcludingGroupManagers(null, new Nation("Test Nation"));
 
             Assert.IsFalse(groupHasUsers);
         }
@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             var mockUnitOfWork = new Mock<UnitOfWork>();
             var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
 
-            var groupHasUsers = requestAccessService.GroupHasUsers(new NhqGroup(0, "Test Group"), null);
+            var groupHasUsers = requestAccessService.GroupHasUsersExcludingGroupManagers(new NhqGroup(0, "Test Group"), null);
 
             Assert.IsFalse(groupHasUsers);
         }
@@ -67,7 +67,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>()).Returns(mockGroupRepository);
             var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
 
-            var groupHasUsers = requestAccessService.GroupHasUsers(group, nation);
+            var groupHasUsers = requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
 
             Assert.IsTrue(groupHasUsers);
         }
@@ -96,7 +96,36 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>()).Returns(mockGroupRepository);
             var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
 
-            var groupHasUsers = requestAccessService.GroupHasUsers(group, nation);
+            var groupHasUsers = requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
+
+            Assert.IsFalse(groupHasUsers);
+        }
+
+        /// <summary>
+        /// Test that when a group does contain a user within a specific nation but they are Group Manager, the method returns false.
+        /// </summary>
+        [TestMethod]
+        public void GroupHasUsers_GivenNationAndGroupWithCorrectSampleHoD_ReturnsFalse()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var group = new NhqGroup(3, "New Test Group");
+            var nation = new Nation("Test Nation");
+
+            var user = new User(1)
+            {
+                Nationality = nation
+            };
+
+            var accounts = new List<Account>
+            {
+               GetTestAccount(group, user, Account.AccountStatus.Activated, Models.Domain.Enums.Role.GroupManager)
+            };
+
+            var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts).Object;
+            mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>()).Returns(mockGroupRepository);
+            var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
+
+            var groupHasUsers = requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
 
             Assert.IsFalse(groupHasUsers);
         }
@@ -107,14 +136,16 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
         /// <param name="group">Group that the account is linked to.</param>
         /// <param name="user">User that the account is linked to.</param>
         /// <param name="accountStatus">The current status of the account.</param>
+        /// <param name="accountRole">Role that the account is linked to.</param>
         /// <returns>A test <see cref="Account"/> class.</returns>
-        private Account GetTestAccount(Group group, User user, Account.AccountStatus accountStatus)
+        private Account GetTestAccount(Group group, User user, Account.AccountStatus accountStatus, Models.Domain.Enums.Role accountRole = default(Models.Domain.Enums.Role))
         {
             return new Account
             {
                 Group = group,
                 User = user,
-                Status = accountStatus
+                Status = accountStatus,
+                Role = accountRole
             };
         }
     }
