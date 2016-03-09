@@ -13,8 +13,6 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class AccessRequestViewModel : IAccessRequest
     {
-        #region Properties
-
         /// <summary>
         /// Gets or sets all nations that are a part of NATO.
         /// Used in JavaScript to filter Nationality select lists.
@@ -218,10 +216,6 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Military Service")]
         public int? MilitaryServiceId { get; set; }
 
-        #endregion
-
-        #region SelectLists
-
         /// <summary>
         /// Gets or sets the list of groups for group drop-down.
         /// </summary>
@@ -261,7 +255,5 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the list of <see cref="MilitaryService"/> entities for the Military Services drop-down.
         /// </summary>
         public SelectList MilitaryServices { get; set; }
-
-        #endregion
     }
 }
