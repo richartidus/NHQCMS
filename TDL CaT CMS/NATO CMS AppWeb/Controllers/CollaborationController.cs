@@ -45,18 +45,13 @@ namespace Nato.Cms.App.Web.Controllers
             IGroupLogoService groupLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            DocumentsService = new DocumentsService(
-                unitOfWork,
-                notificationService,
-                logger,
-                imsHeaderLogoService,
-                groupLogoService);
+            CollaborationService = new CollaborationService(unitOfWork, new CollaborationMailSender(notificationService), logger);
         }
 
         /// <summary>
         /// Document service the controller will use
         /// </summary>
-        private DocumentsService DocumentsService { get; set; }
+        private CollaborationService CollaborationService { get; set; }
 
         /// <summary>
         /// Returns view for starting a collaboration phase for the document
@@ -99,7 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
-                            DocumentsService.StartCollaboration(
+                            CollaborationService.StartCollaboration(
                                 model.EndDate,
                                 document.GetUnpublishedRevision(),
                                 ConvertCollaboratorViewModels(model.Collaborators),
@@ -325,7 +320,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 if (Request.IsLocal)
                 {
-                    DocumentsService.EndElapsedCollaborations();
+                    CollaborationService.EndElapsedCollaborations();
                 }
                 else
                 {
@@ -336,7 +331,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    DocumentsService.AlertSuperUsersOfFailure();
+                    CollaborationService.AlertSuperUsersOfFailure();
                     Logger.LogUnhandledException(exception);
                 }
                 catch
@@ -464,7 +459,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var documentCollaboration in documentCollaborations)
             {
-                DocumentsService.EndCollaboration(
+                CollaborationService.EndCollaboration(
                     documentCollaboration,
                     CollaborationChangeReason.OriginatorStoppedCollaboration);
             }
@@ -493,7 +488,7 @@ namespace Nato.Cms.App.Web.Controllers
                     UnitOfWork,
                     Logger);
 
-                DocumentsService.NotifyIntensionToStopCollabotation(
+                CollaborationService.NotifyIntensionToStopCollabotation(
                     documentCollaboration,
                     CollaborationChangeReason.OriginatorWantsToStopCollaboration,
                     systemUser.CmsUser);
