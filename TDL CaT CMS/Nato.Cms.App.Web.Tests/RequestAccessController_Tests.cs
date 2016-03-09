@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using System.Linq;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -38,6 +39,28 @@ namespace Nato.Cms.App.Web.Tests
             Assert.IsNotNull(result);
             Assert.AreEqual("Index", result.ViewName);
             Assert.IsInstanceOfType(result.Model, typeof(AccessRequestViewModel));
+        }
+
+        /// <summary>
+        /// Makes sure that the <see cref="RequestAccessController.Index()"/> method returns
+        /// the request access form, with the correct <see cref="MilitaryService"/> select list.
+        /// </summary>
+        [TestMethod]
+        public void Index_GivenRequestForIndexPage_ReturnsModelWithMilitaryServices()
+        {
+            const string testServiceName = "Test Service";
+            const int testServiceId = 1;
+            const int expectedNumberOfMilitaryServices = 1;
+            var controller = GetController();
+
+            var result = controller.Index() as ViewResult;
+
+            var model = result.Model as AccessRequestViewModel;
+            var militaryServiceItems = model.MilitaryServices.ToList();
+            Assert.IsTrue(militaryServiceItems.Count == expectedNumberOfMilitaryServices);
+            Assert.IsTrue(militaryServiceItems.First().Text == testServiceName);
+            Assert.IsTrue(militaryServiceItems.First().Value == testServiceId.ToString());
+
         }
 
         /// <summary>
@@ -143,6 +166,7 @@ namespace Nato.Cms.App.Web.Tests
 
             mockUnitOfWork.RegisterMockRepository(GetMockUserRepoWithMockTransaction().Object);
             mockUnitOfWork.RegisterMockRepository(GetMockCommunityRepository());
+            mockUnitOfWork.RegisterMockRepository(GetMockMilitaryServiceRepository());
             var mockUrlService = new Mock<IUrlService>();
             var mockMailHandler = new Mock<IMailHandler>();
             var mockLogger = new Mock<ILogger>();
@@ -170,6 +194,22 @@ namespace Nato.Cms.App.Web.Tests
             };
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples
                 <GenericRepository<Community>, Community>(sampleCommunities);
+
+            return mockRepository.Object;
+        }
+
+        /// <summary>
+        /// Gets a repository with mocked <see cref="MilitaryService"/> entities.
+        /// </summary>
+        /// <returns>Repository with mocked <see cref="MilitaryService"/> entities.</returns>
+        private static GenericRepository<MilitaryService> GetMockMilitaryServiceRepository()
+        {
+            var sampleServices = new List<MilitaryService>
+            {
+                new MilitaryService("Test Service", "TS", 1)
+            };
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples
+                <GenericRepository<MilitaryService>, MilitaryService>(sampleServices);
 
             return mockRepository.Object;
         }
