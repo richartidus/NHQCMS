@@ -55,6 +55,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             };
             var repo = RepositoryMockingHelpers
                 .GetMockedRepositoryWithSamples<GenericRepository<MilitaryService>, MilitaryService>(militaryServices);
+
             return repo;
         }
 
