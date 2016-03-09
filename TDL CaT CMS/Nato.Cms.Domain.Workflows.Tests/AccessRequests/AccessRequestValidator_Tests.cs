@@ -69,7 +69,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(validationResult.IsValid);
             Assert.AreEqual(1, validationResult.GlobalErrors.Count);
-            Assert.IsTrue(validationResult.GlobalErrors.Contains(AccessRequestValidator.ERROR_ADDRESS_LINE_REQUIRED));
+            Assert.IsTrue(validationResult.GlobalErrors.Contains(AccessRequestValidator.ErrorAddressLineRequired));
         }
 
         /// <summary>
@@ -86,7 +86,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_STATUS_INVALID));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorStatusInvalid));
         }
 
         /// <summary>
@@ -104,7 +104,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_TITLE_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorTitleRequired));
         }
 
         /// <summary>
@@ -123,7 +123,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_SUBSTATUS_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorSubstatusRequired));
         }
 
         /// <summary>
@@ -141,7 +141,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_SUBSTATUS_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorSubstatusRequired));
         }
 
         /// <summary>
@@ -161,7 +161,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_TITLE_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorTitleRequired));
         }
 
         /// <summary>
@@ -181,7 +181,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_RANK_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorRankRequired));
         }
 
         /// <summary>
@@ -200,7 +200,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_SUBSTATUS_INVALID));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorSubstatusInvalid));
         }
 
         /// <summary>
@@ -217,7 +217,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_ORGANISATION_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorOrganisationRequired));
         }
 
         /// <summary>
@@ -235,8 +235,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(2, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_GROUP_REQUIRED));
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_USERTYPE_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorGroupRequired));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorUserTypeRequired));
         }
 
         /// <summary>
@@ -255,7 +255,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_NATOORGANISATION_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorNatoOrganisationRequired));
         }
 
         /// <summary>
@@ -275,7 +275,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(1, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_SUPPORTSTAFF_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorSupportStaffRequired));
         }
 
         /// <summary>
@@ -296,8 +296,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.AreEqual(2, result.InvalidFields.Count);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_GROUP_REQUIRED));
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_USERTYPE_REQUIRED));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorGroupRequired));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorUserTypeRequired));
         }
 
         /// <summary>
@@ -313,7 +313,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ERROR_EMAIL_ALREADY_TAKEN));
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorEmailAlreadyTaken));
         }
     }
 }
