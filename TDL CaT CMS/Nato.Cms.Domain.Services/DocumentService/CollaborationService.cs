@@ -7,8 +7,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -69,39 +67,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Initiates the collaboration in the CMS
-        /// </summary>
-        /// <param name="collaboration">Collaboration to be initiated</param>
-        /// <param name="message">The optional message to send to the Collaborators.</param>
-        private void InitiateCollaboration(DocumentCollaboration collaboration, string message)
-        {
-            var collaborationRepository = _unitOfWork.GetRepository<DocumentCollaboration>();
-            using (var transaction = collaborationRepository.BeginTransaction())
-            {
-                try
-                {
-                    collaborationRepository.Save(collaboration);
-                    _collaborationMailSender
-                        .SetDocumentCollaboration(collaboration)
-                        .SetReason(CollaborationChangeReason.NewCollaboration)
-                        .SetMessage(message)
-                        .Send();
-                    transaction.Commit();
-                }
-                catch (SmtpException smtpException)
-                {
-                    transaction.Rollback();
-                    HandleException("An error occurred attempting to send email notifications.", smtpException);
-                }
-                catch (Exception exception)
-                {
-                    transaction.Rollback();
-                    HandleException("An error occurred while starting the collaboration.", exception);
-                }
-            }
-        }
-
-        /// <summary>
         /// Send notification to super users if the automatic termination of collaboration fails
         /// </summary>
         public void AlertSuperUsersOfFailure()
@@ -152,41 +117,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Helper function to handle exceptions thrown during system actions.
-        /// Logs the error in the database and returns and application exception message to be shown to the user
+        /// Send a message to a collaborator that the originator wishes to end the collaboration.
         /// </summary>
-        /// <param name="applicationExceptionMessage">The message that will be contained within the <see cref="ApplicationException"/>.</param>
-        /// <param name="causeOfError">Exception that is being handled.</param>
-        private void HandleException(string applicationExceptionMessage, Exception causeOfError)
-        {
-            var errorId = _logger.LogUnhandledException(causeOfError);
-            const string errorMessageBody =
-                "{0} If the problem persists please contact system support. Error Reference: {1}.";
-            throw new ApplicationException(string.Format(errorMessageBody, applicationExceptionMessage, errorId));
-        }
-
-        /// <summary>
-        /// Factory method that creates the collaboration
-        /// </summary>
-        /// <param name="endDate"></param>
-        /// <param name="revision"></param>
-        /// <param name="collaborators"></param>
-        /// <returns></returns>
-        private static DocumentCollaboration CreateCollaboration(
-            DateTime endDate,
-            Revision revision,
-            IEnumerable<Collaborator> collaborators)
-        {
-            var collaboration = new DocumentCollaboration(endDate, revision);
-            collaboration.Revision.SetToUnderCollaboration();
-            AddCollaboratorsToCollaboration(collaborators, collaboration);
-            return collaboration;
-        }
-
-        /// <summary>
-        /// Send a message to a collaborator that the originator wishes to end the collaboration
-        /// </summary>
-        public void NotifyIntensionToStopCollabotation(
+        /// <param name="documentCollaboration">Collaboration that is to be ended.</param>
+        /// <param name="reason">The reason that the caller wishes to end the collaboration.</param>
+        /// <param name="userCheckedOutTo">The user that the collaboration's document is checked out to currently.</param>
+        public void NotifyIntentionToStopCollaboration(
             DocumentCollaboration documentCollaboration,
             CollaborationChangeReason reason,
             User userCheckedOutTo)
@@ -196,21 +132,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 .SetReason(reason)
                 .SetCheckedOutUser(userCheckedOutTo)
                 .Send();
-        }
-
-        /// <summary>
-        /// Adds the collaborators to the collaboration
-        /// </summary>
-        /// <param name="collaborators"></param>
-        /// <param name="collaboration"></param>
-        private static void AddCollaboratorsToCollaboration(
-            IEnumerable<Collaborator> collaborators,
-            DocumentCollaboration collaboration)
-        {
-            foreach (var collaborator in collaborators)
-            {
-                collaboration.Collaborators.Add(collaborator);
-            }
         }
 
         /// <summary>
@@ -227,6 +148,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
             foreach (var collaboration in itemUnderCollaboration)
             {
                 EndCollaboration(collaboration, CollaborationChangeReason.TimeExpired);
+            }
+        }
+
+        /// <summary>
+        /// Adds collaborators to the collaboration.
+        /// </summary>
+        /// <param name="collaborators">Collaborators to add to the collaboration process.</param>
+        /// <param name="collaboration">Collaboration to add the collaboration to.</param>
+        private static void AddCollaboratorsToCollaboration(
+            IEnumerable<Collaborator> collaborators,
+            DocumentCollaboration collaboration)
+        {
+            foreach (var collaborator in collaborators)
+            {
+                collaboration.Collaborators.Add(collaborator);
             }
         }
 
@@ -272,6 +208,71 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (numberOfDuplicatedCollaborators > 0)
             {
                 throw new ArgumentException("The list of collaborators contains duplicates", "collaborators");
+            }
+        }
+
+        /// <summary>
+        /// Factory method that creates the collaboration.
+        /// </summary>
+        /// <param name="endDate">The end date that the collaboration is set to.</param>
+        /// <param name="revision">The document revision that the collaboration has been started for.</param>
+        /// <param name="collaborators">The list of users that are involved in the collaboration.</param>
+        /// <returns>New collaboration, constructed from the objects provided.</returns>
+        private static DocumentCollaboration CreateCollaboration(
+            DateTime endDate,
+            Revision revision,
+            IEnumerable<Collaborator> collaborators)
+        {
+            var collaboration = new DocumentCollaboration(endDate, revision);
+            collaboration.Revision.SetToUnderCollaboration();
+            AddCollaboratorsToCollaboration(collaborators, collaboration);
+            return collaboration;
+        }
+
+        /// <summary>
+        /// Helper function to handle exceptions thrown during system actions.
+        /// Logs the error in the database and returns and application exception message to be shown to the user
+        /// </summary>
+        /// <param name="applicationExceptionMessage">The message that will be contained within the <see cref="ApplicationException"/>.</param>
+        /// <param name="causeOfError">Exception that is being handled.</param>
+        private void HandleException(string applicationExceptionMessage, Exception causeOfError)
+        {
+            var errorId = _logger.LogUnhandledException(causeOfError);
+            const string errorMessageBody =
+                "{0} If the problem persists please contact system support. Error Reference: {1}.";
+            throw new ApplicationException(string.Format(errorMessageBody, applicationExceptionMessage, errorId));
+        }
+
+        /// <summary>
+        /// Initiates the collaboration in the CMS
+        /// </summary>
+        /// <param name="collaboration">Collaboration to be initiated</param>
+        /// <param name="message">The optional message to send to the Collaborators.</param>
+        private void InitiateCollaboration(DocumentCollaboration collaboration, string message)
+        {
+            var collaborationRepository = _unitOfWork.GetRepository<DocumentCollaboration>();
+            using (var transaction = collaborationRepository.BeginTransaction())
+            {
+                try
+                {
+                    collaborationRepository.Save(collaboration);
+                    _collaborationMailSender
+                        .SetDocumentCollaboration(collaboration)
+                        .SetReason(CollaborationChangeReason.NewCollaboration)
+                        .SetMessage(message)
+                        .Send();
+                    transaction.Commit();
+                }
+                catch (SmtpException smtpException)
+                {
+                    transaction.Rollback();
+                    HandleException("An error occurred attempting to send email notifications.", smtpException);
+                }
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+                    HandleException("An error occurred while starting the collaboration.", exception);
+                }
             }
         }
     }

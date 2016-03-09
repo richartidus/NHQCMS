@@ -488,7 +488,7 @@ namespace Nato.Cms.App.Web.Controllers
                     UnitOfWork,
                     Logger);
 
-                CollaborationService.NotifyIntensionToStopCollabotation(
+                CollaborationService.NotifyIntentionToStopCollaboration(
                     documentCollaboration,
                     CollaborationChangeReason.OriginatorWantsToStopCollaboration,
                     systemUser.CmsUser);
