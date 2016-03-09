@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using System.Linq;
 
 namespace Nato.Cms.Domain.Services.RequestAccessService
@@ -38,7 +39,7 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
                   .Get(account => account.Group.Id == group.Id)
                   .Where(account => account.User.Nationality.Id == nation.Id)
                   .Where(account => account.Status == Account.AccountStatus.Activated)
-                  .Where(account => account.Role != Models.Domain.Enums.Role.GroupManager)
+                  .Where(account => account.Role != Role.GroupManager)
                   .Any();
             }
 

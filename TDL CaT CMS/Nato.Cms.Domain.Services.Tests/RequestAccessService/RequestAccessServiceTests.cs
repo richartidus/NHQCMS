@@ -4,6 +4,7 @@ using Nato.Cms.Data;
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
@@ -118,7 +119,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 
             var accounts = new List<Account>
             {
-               GetTestAccount(group, user, Account.AccountStatus.Activated, Models.Domain.Enums.Role.GroupManager)
+               GetTestAccount(group, user, Account.AccountStatus.Activated, Role.GroupManager)
             };
 
             var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts).Object;
@@ -138,7 +139,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
         /// <param name="accountStatus">The current status of the account.</param>
         /// <param name="accountRole">Role that the account is linked to.</param>
         /// <returns>A test <see cref="Account"/> class.</returns>
-        private Account GetTestAccount(Group group, User user, Account.AccountStatus accountStatus, Models.Domain.Enums.Role accountRole = default(Models.Domain.Enums.Role))
+        private Account GetTestAccount(Group group, User user, Account.AccountStatus accountStatus, Role accountRole = default(Role))
         {
             return new Account
             {
