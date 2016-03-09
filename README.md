@@ -1,0 +1,92 @@
+# NATO - CMS
+The NATO Content Management System (CMS) is a ASP.NET web application that utilises SharePoint 2013 infrastructure to provide version control for the documentation supporting Configuration Items, such as Change Proposals with Comment Sheets, Information Papers and Working Papers. The CMS provides defined workflows to generate these documents and allows NATO members to manage these documents through meetings and voting workflows.
+
+## Development Environment
+The following tooling/applications are required to build, run and test the project:
+- Visual Studio 2015 with C# 6.0, .NET Framework 4.5 with ASP.NET and IIS Express
+- SQL Server 2014 (Provided by `DEV-MSSQL14`)
+- SharePoint 2013 (Provided by `NAT001-DEV-SP`)
+
+Before you can build/test/run the project, you will need to configure the following files:
+- Copy the file 'Private.AppSettings.config.sample' to 'Private.AppSettings.config' within the 'Nato.Cms.App.Web' project and fill out the following values:
+  - `SHAREPOINT_NHQC3S_URL` set to `http://nat001-dev-sp/sites/XXX/NHQC3S` (where `XXX` is your initials)
+  - `CMS_System_ACCOUNT_USERNAME` set to `cms@nato.systems.ltd`
+  - `CMS_System_ACCOUNT_PASSWORD` set to `B0rw3ll!`
+  - `LOG_FOLDER` set to `C:\Logs`
+  - `SMTP_SERVER_NAME` set to `localhost`
+  - `MAIL_NO_REPLY_ADDRESS` set to `noreply@dev.nato.systems.ltd`
+ 
+- Copy the file 'Private.ConnectionStrings.config.sample' to 'Private.ConnectionStrings.config' within the 'Nato.Cms.App.Web' project and fill out the following values:
+  - `CMS_DB_SERVER` set to `localhost`
+  - `CMS_DB_NAME` set to `CMS`
+  - `EXTRANET_DB_SERVER` set to `DEV-MSSQL14`
+
+### How to build
+#### Web Application and Tooling
+The project's Web Application and Tooling can be built using Visual Studio's built-in tooling.
+
+#### SharePoint Solution
+The project's SharePoint Solution requires SharePoint 2013 to be installed locally on the developer's machine. As this is a major resource hog, the `DEV-SP13` Virtual Machine hosted on `WATCHKEEPER` provides a pre-configured development environment to carry out this development. Developers are able to use Remote Desktop to access this development environment using their Windows Credentials.
+
+### How to test
+#### Unit Testing
+The project utilises the Unit Test Framework provided by .NET Framework. Visual Studio provides built-in tooling to run these unit tests within the developer's local environment.
+
+#### Factory Acceptance Testing (FAT)
+Details on how to perform the FAT are described in ~~`doc/TEST_FAT.md`~~.
+
+The testing environment hosted on `NAT001-TEST` provides a replicated environment of the customer's production environment. It has been initialised with an actual dataset provided by the customer, which allows them to evaluate new releases of the project before it is installed in their own production environment.
+
+Details on how to deploy a release of the project are described in the `How to deploy to staging` section. **Please replace `NAT001-STAGE` with `NAT001-TEST` whilst following these instructions.**
+
+The testing environment can be accessed internally at: 
+- [http://nat001-test:8080/nato/cms](http://nat001-test:8080/nato/cms)
+
+### How to run
+The project can be run locally using Visual Studio's built-in tooling.
+
+Details on how to use the project are described in ~~`doc/GUIDE_USER.md`~~.
+
+The master environment hosted on `NAT001-MASTER` is automatically updated by Jenkins CI with the latest version of the project that is available in the `master` branch.
+
+The master environment can be accessed internally at: 
+- [http://nat001-master:8080/nato/cms](http://nat001-master:8080/nato/cms)
+
+### How to install
+Details on how to install the project are described in `doc/GUIDE_INSTALL.md`
+
+## Staging Environment
+The staging environment hosted on `NAT001-STAGE` provides a replicated environment of the customer's production environment. It has been initialised with an actual dataset provided by the customer, which allows them to evaluate new releases of the project before it is installed in their own production environment.
+
+The staging environment can be accessed internally at: 
+- [http://nat001-stage:8080/nato/cms](http://nat001-stage:8080/nato/cms)
+
+### How to deploy to staging
+The Virtual Machine `NAT001-STAGE` hosted on `WATCHKEEPER` hosts the staging environment for this project.
+
+Before we deploy to the staging environment, we need to create a new release of the project to deploy. Release creation is an automated process performed by the Jenkins CI job [NAT001-CMS-RELEASE](http://v-ci/view/NAT001/job/NAT001-CMS-RELEASE/build).
+
+Once you have generated a release, log into `WATCHKEEPER` and create a snapshot of the current system state (label the snapshot `BEFORE-vX.X.X` where `X.X.X` is the release version that you are about to deploy).
+
+Once the snapshot has been created you may choose to restore the Virtual Machine to the initial `READY` snapshot, as this will restore the Virtual Machine to a state where the database has been initialised but has no modifications applied.
+
+You are now ready to deploy the new release to the staging environment. Please follow the `Upgrade Instructions` as described in `doc/GUIDE_INSTALL.md`.
+
+Once the deployment is complete, create a snapshot of the new system state (label the snapshot `AFTER-vX.X.X` where `X.X.X` is the release version that you have deployed).
+
+### How to perform a customer demostration
+Customers can access the staging environment by using the follow external web address:
+
+- [https://customers.borwell.com/nato/cms](hhttps://customers.borwell.com/nato/cms)
+
+They will need to use their borwell Intranet credentials to login through our external firewall before they can access staging environment.
+
+## Useful Links
+### Project links
+- [SharePoint: Project Site](https://share.borwell.com/customers/nato/cms)
+- [Jira: Project Overview for Warranty Period](https://v-jira/projects/NAT001)
+- [Jira: Project Overview for 2016 Maintenance Contract](https://v-jira/projects/NAT002)
+- [Jenkins CI: Build View](http://v-ci/view/NAT001)
+
+### Developer links
+- [Software Development Guides](https://share.borwell.com/bms/softwareguides)
