@@ -892,6 +892,10 @@
     <Compile Include="Migrations\201602251711335_AddMilitaryServiceToUser.Designer.cs">
       <DependentUpon>201602251711335_AddMilitaryServiceToUser.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201603091036055_AddConfigurationMessage.cs" />
+    <Compile Include="Migrations\201603091036055_AddConfigurationMessage.Designer.cs">
+      <DependentUpon>201603091036055_AddConfigurationMessage.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201603041210350_AddMilitaryServiceValidation.cs" />
     <Compile Include="Migrations\201603041210350_AddMilitaryServiceValidation.Designer.cs">
       <DependentUpon>201603041210350_AddMilitaryServiceValidation.cs</DependentUpon>
@@ -976,6 +980,7 @@
     <Compile Include="ModelMapping\AgendaReleasabilityMap.cs" />
     <Compile Include="ModelMapping\BranchModelMap.cs" />
     <Compile Include="ModelMapping\CmsGlobalRoleMap.cs" />
+    <Compile Include="ModelMapping\CollaborationMessageMap.cs" />
     <Compile Include="ModelMapping\DgwmWorfklowMap.cs" />
     <Compile Include="ModelMapping\DocumentCollaborationMap.cs" />
     <Compile Include="ModelMapping\DocumentTypeMap.cs" />
@@ -1721,6 +1726,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201602251711335_AddMilitaryServiceToUser.resx">
       <DependentUpon>201602251711335_AddMilitaryServiceToUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603091036055_AddConfigurationMessage.resx">
+      <DependentUpon>201603091036055_AddConfigurationMessage.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603041210350_AddMilitaryServiceValidation.resx">
       <DependentUpon>201603041210350_AddMilitaryServiceValidation.cs</DependentUpon>
