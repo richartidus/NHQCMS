@@ -212,6 +212,12 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Reason for Request")]
         public string Reason { get; set; }
 
+        /// <summary>
+        /// Gets or sets the military service the user has selected
+        /// </summary>
+        [DisplayName("Military Service")]
+        public int? MilitaryServiceId { get; set; }
+
         #endregion
 
         #region SelectLists
@@ -250,6 +256,11 @@ namespace Nato.Cms.App.Web.Models
         /// List of support staff for the support staff drop-down.
         /// </summary>
         public SelectList SupportStaffs { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of <see cref="MilitaryService"/> entities for the Military Services drop-down.
+        /// </summary>
+        public SelectList MilitaryServices { get; set; }
 
         #endregion
     }
