@@ -100,6 +100,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             var nationality = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
             var country = UnitOfWork.GetRepository<Nation>().Get(request.CountryId);
 
+            var militaryService =
+                (request.SubStatus == User.SubStatuses.Military)
+                ? UnitOfWork.GetRepository<MilitaryService>().Get(request.MilitaryServiceId.Value)
+                : null;
+
             var userModel = new User
             {
                 Status = (User.Statuses)request.Status,
@@ -110,6 +115,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 Nationality = nationality,
                 AssociatedBody = GetAssociatedBodyFromRequest(request),
                 NatoAgency = GetNatoAgency(request.OrganisationId),
+                MilitaryService = militaryService,
                 Organisation = GetOrganisation(request),
                 Position = request.Position,
                 Email = request.Email,
