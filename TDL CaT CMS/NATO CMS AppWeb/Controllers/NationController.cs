@@ -145,12 +145,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var communities = new List<Community>();
             var communityRepo = GetRepository<Community>();
-            foreach (var communityViewModel in communityViewModels)
+            if (communityViewModels != null)
             {
-                if (communityViewModel.Checked)
+                foreach (var communityViewModel in communityViewModels)
                 {
-                    var community = communityRepo.Get(communityViewModel.Id);
-                    communities.Add(community);
+                    if (communityViewModel.Checked)
+                    {
+                        var community = communityRepo.Get(communityViewModel.Id);
+                        communities.Add(community);
+                    }
                 }
             }
 
