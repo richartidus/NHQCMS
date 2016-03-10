@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models
         /// <param name="collaboration">Collaboration to construct the view model with.</param>
         public CollaborationSummaryViewModel(DocumentCollaboration collaboration)
         {
-            Messages = collaboration.CollaborationMessages;
+            Messages = collaboration.CollaborationMessages.OrderByDescending(message => message.TimeSubmitted);
             Collaboration = collaboration;
         }
 
