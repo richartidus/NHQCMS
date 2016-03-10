@@ -19,16 +19,22 @@ namespace Nato.Cms.App.Web.Models
         {
             Messages = collaboration.CollaborationMessages.OrderByDescending(message => message.TimeSubmitted);
             Collaboration = collaboration;
+            NewMessageViewModel = new NewCollaborationMessageViewModel(collaboration);
         }
 
         /// <summary>
-        /// Gets the messages that have been submitted to a collaboration.
+        /// Gets or sets the messages that have been submitted to a collaboration.
         /// </summary>
-        public IEnumerable<CollaborationMessage> Messages { get; private set; }
+        public IEnumerable<CollaborationMessage> Messages { get; set; }
 
         /// <summary>
-        /// Gets the collaboration that the model is composed of.
+        /// Gets or sets the view model for submitting a new message for the collaboration.
         /// </summary>
-        public DocumentCollaboration Collaboration { get; private set; }
+        public NewCollaborationMessageViewModel NewMessageViewModel { get; set; }
+
+        /// <summary>
+        /// Gets or sets the collaboration that the model is composed of.
+        /// </summary>
+        public DocumentCollaboration Collaboration { get; set; }
     }
 }
