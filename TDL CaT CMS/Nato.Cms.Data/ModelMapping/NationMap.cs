@@ -19,7 +19,7 @@ namespace Nato.Cms.Data.ModelMapping
                 .HasColumnAnnotation(
                     "Index",
                     new IndexAnnotation(new IndexAttribute("unique_ShortAbbreviation") { IsUnique = true }))
-                .HasMaxLength(Nation.SHORT_ABBREVIATION_LENGTH);
+                .HasMaxLength(Nation.ShortAbbreviationLength);
         }
     }
 }

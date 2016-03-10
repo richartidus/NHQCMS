@@ -163,6 +163,7 @@
     <Compile Include="DocumentService\TemplateCreators\ITemplateCreator.cs" />
     <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
     <Compile Include="DocumentService\TemplateCreators\TemplateCreatorBase.cs" />
+    <Compile Include="Exceptions\ModelInvalidException.cs" />
     <Compile Include="GroupLogoService\GroupLogoFileSystemService.cs" />
     <Compile Include="GroupLogoService\IGroupLogoService.cs" />
     <Compile Include="ImsHeaderLogoService\FileSystem.cs" />
@@ -171,6 +172,7 @@
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoFileSystemService.cs" />
     <Compile Include="ImsHeaderLogoService\NotUniqueException.cs" />
+    <Compile Include="MilitaryServiceServices\MilitaryServiceService.cs" />
     <Compile Include="PermissionService\Documents\BaseDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\CapabilityTeamDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\DocumentPermissionServiceFactory.cs" />

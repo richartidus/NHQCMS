@@ -54,6 +54,11 @@ namespace Nato.Cms.Models.Domain
         public virtual ICollection<Collaborator> Collaborators { get; private set; }
 
         /// <summary>
+        /// Messages submitted within the collaboration.
+        /// </summary>
+        public virtual ICollection<CollaborationMessage> CollaborationMessages { get; set; }
+
+        /// <summary>
         /// Set the user who started the collaboration
         /// </summary>
         public void SetUserWhoStartedCollaboration(User user)
