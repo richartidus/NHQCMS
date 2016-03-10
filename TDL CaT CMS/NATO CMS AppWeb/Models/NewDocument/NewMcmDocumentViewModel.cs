@@ -1,7 +1,7 @@
-﻿using System.ComponentModel;
+﻿using Nato.Cms.Models.Domain;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
-using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
