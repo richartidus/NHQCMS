@@ -1,0 +1,105 @@
+﻿using Nato.Cms.App.Web.Builders.Exceptions;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.App.Web.Models.NewDocument.Builder
+{
+    /// <summary>
+    /// Builds a <see cref="NewMcmDocumentDetails"/> from a <see cref="NewMcmDocumentViewModel"/>.
+    /// </summary>
+    public class NewMcmDocumentViewModelToDetailsModelBuilder
+    {
+        /// <summary>
+        /// Unit of work to use for data access.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
+
+        /// <summary>
+        /// User creating the new document.
+        /// </summary>
+        private SystemUser _creatingUser;
+
+        /// <summary>
+        /// View model to use as the source of the document details.
+        /// </summary>
+        private NewMcmDocumentViewModel _viewModel;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NewMcmDocumentViewModelToDetailsModelBuilder"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work to use for data access.</param>
+        public NewMcmDocumentViewModelToDetailsModelBuilder(UnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        /// <summary>
+        /// Sets the view model to retrieve document details from.
+        /// </summary>
+        /// <param name="viewModel">View model containing document details.</param>
+        /// <returns>Builder with set view model.</returns>
+        public NewMcmDocumentViewModelToDetailsModelBuilder UsingViewModel(NewMcmDocumentViewModel viewModel)
+        {
+            _viewModel = viewModel;
+            return this;
+        }
+
+        /// <summary>
+        /// Sets the user creating the new document.
+        /// </summary>
+        /// <param name="creatingUser">User to use as the document creator.</param>
+        /// <returns>Builder with set creator.</returns>
+        public NewMcmDocumentViewModelToDetailsModelBuilder CreatedBy(SystemUser creatingUser)
+        {
+            _creatingUser = creatingUser;
+            return this;
+        }
+
+        /// <summary>
+        /// Builds the document details model.
+        /// </summary>
+        /// <returns>Populated <see cref="NewMcmDocumentDetails"/>.</returns>
+        public NewMcmDocumentDetails Build()
+        {
+            Validate();
+
+            var classification = _unitOfWork.GetRepository<Classification>().Get(_viewModel.ClassificationId);
+            var releasability = _unitOfWork.GetRepository<Releasability>().Get(_viewModel.ReleasabilityId.Value);
+            var actionOfficer = _unitOfWork.GetRepository<User>().Get(_viewModel.ActionOfficerId.Value);
+
+            return new NewMcmDocumentDetails
+            {
+                Classification = classification,
+                Releasability = releasability,
+                Year = _viewModel.Year,
+                DocumentCreator = _creatingUser.CmsUser,
+                DocumentNumber = _viewModel.DocumentNumber,
+                Title = _viewModel.Title,
+                ActionOfficer = actionOfficer,
+                FrenchTranslationRequired = _viewModel.FrenchTranslationRequired.Value,
+                Remarks = _viewModel.Remarks
+            };
+        }
+
+        /// <summary>
+        /// Validates the current state of the builder.
+        /// </summary>
+        /// <exception cref="BuilderException">
+        /// Thrown if the builder is not the correct state to call <see cref="Build"/>.
+        /// </exception>
+        private void Validate()
+        {
+            if (_viewModel == default(NewMcmDocumentViewModel))
+            {
+                throw new BuilderException($"{nameof(UsingViewModel)} has not been called.", nameof(_viewModel));
+            }
+
+            if (_creatingUser == default(SystemUser))
+            {
+                throw new BuilderException($"{nameof(CreatedBy)} has not been called.", nameof(_creatingUser));
+            }
+        }
+    }
+}

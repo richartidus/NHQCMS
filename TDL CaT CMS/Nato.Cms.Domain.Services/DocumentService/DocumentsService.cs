@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Models;
+using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
 using Nato.Cms.Domain.Services.DocumentService.TemplateCreators;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
@@ -1146,6 +1147,66 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Generates a new MCM document in the database.
+        /// </summary>
+        /// <param name="details">Data to use when generating the new document.</param>
+        /// <returns>Newly created MCM document.</returns>
+        public McmDocument GenerateNewMcmDocument(NewMcmDocumentDetails details)
+        {
+            var mcmDocument = new McmDocument(
+                details.Year,
+                GetNhqc3sGroup(), // Substructure for MCM documents is always NHQC3S.
+                details.DocumentCreator,
+                details.DocumentNumber,
+                details.DocumentCreator.GetParticipatingEntity(),
+                GetRepository<ImsDocumentType>().GetMcmDocumentType())
+            {
+                Title = details.Title,
+                ActionOfficer = details.ActionOfficer,
+                FrenchTranslationRequired = details.FrenchTranslationRequired,
+                Remarks = details.Remarks
+            };
+
+            // Generate the initial draft revision.
+            mcmDocument.NewRevision(details.Classification, details.Releasability);
+
+            GetRepository<McmDocument>().Save(mcmDocument);
+            return mcmDocument;
+        }
+
+        /// <summary>
+        /// Generate a new MCM document in the database and within SharePoint.
+        /// </summary>
+        /// <param name="details">Data to use when generating the new document.</param>
+        /// <param name="sharePointContext">Context to use to communicate with SharePoint.</param>
+        /// <returns>Newly created MCM document.</returns>
+        public McmDocument GenerateNewMcmDocument(NewMcmDocumentDetails details, ClientContext sharePointContext)
+        {
+            var mcmDocument = GenerateNewMcmDocument(details);
+
+            var revision = mcmDocument.GetUnpublishedRevision();
+            var fileType = GetRepository<FileType>().GetDocx();
+
+            var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(
+                revision.DocumentNumberForRevision);
+            var file = new File(escapedFilename, fileType, details.DocumentCreator);
+            revision.AttachFile(file);
+
+            var contentTypeId = GetImsContentTypeId(mcmDocument.Type);
+            var paperCreator = new WordprocessingCreator(sharePointContext, contentTypeId, revision);
+
+            GetRepository<McmDocument>().Save(mcmDocument);
+
+            var sharePointDraftCreator = new SharePointDraftCreator(sharePointContext, m_logger);
+            sharePointDraftCreator.SaveDraft(
+                revision,
+                paperCreator.GenerateStream(),
+                GetRepository<FileType>().GetDocx());
+
+            return mcmDocument;
+        }
+
+        /// <summary>
         /// Creates the correct IMS document from the details provided
         /// </summary>
         /// <param name="details">Details of the document</param>
@@ -1176,15 +1237,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         details.DocumentNumber,
                         details.DocumentCreator.GetParticipatingEntity(),
                         documentTypeRepository.GetImswmDocumentType());
-                    break;
-                case NewExternalImsDocumentType.MCM:
-                    imsDocument = new McmDocument(
-                        details.Year,
-                        nhqc3sGroup,
-                        details.DocumentCreator,
-                        details.DocumentNumber,
-                        details.DocumentCreator.GetParticipatingEntity(),
-                        documentTypeRepository.GetMcmDocumentType());
                     break;
             }
 

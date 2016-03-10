@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.App.Web.Models.NewDocument;
+using Nato.Cms.App.Web.Models.NewDocument.Builder;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.App.Web.ViewConfigurationFactories;
 using Nato.Cms.Common.Logging;
@@ -763,6 +764,48 @@ namespace Nato.Cms.App.Web.Controllers
                         DocumentTypeId = DetermineDocumentTypeIdFromEnum(model),
                         GroupId = model.SourceSubstructureId
                     });
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Creates a new MCM document using the supplied details.
+        /// </summary>
+        /// <param name="model">Details to use when creating the new document.</param>
+        /// <returns>Redirect to created document on success. Form with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult NewMcmDocument(NewMcmDocumentViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                var builder = new NewMcmDocumentViewModelToDetailsModelBuilder(UnitOfWork)
+                    .CreatedBy(GetCurrentUser())
+                    .UsingViewModel(model)
+                    .Build();
+
+                var newDocument = default(ImsDocument);
+                if (model.CreateTemplate)
+                {
+                    newDocument = _documentsService.GenerateNewMcmDocument(builder, GetSharePointContext());
+                }
+                else
+                {
+                    newDocument = _documentsService.GenerateNewMcmDocument(builder);
+                }
+
+                result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
+            }
+            else
+            {
+                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest
+                {
+                    DocumentTypeId = GetRepository<ImsDocumentType>().GetMcmDocumentType().Id,
+                    GroupId = model.GroupId
+                });
             }
 
             return result;
