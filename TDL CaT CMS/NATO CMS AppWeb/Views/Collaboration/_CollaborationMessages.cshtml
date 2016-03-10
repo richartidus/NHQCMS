@@ -28,7 +28,21 @@
                 <h4 class="modal-title">Add Collaboration Message</h4>
             </div>
             <div class="modal-body">
-                Something will happen here.
+                <div class="row-fluid">
+                    <div class="alert alert-info" role="alert">
+                        <strong>Warning -</strong>
+                        <span>This message will be shown to all members of the collaboration.</span>
+                    </div>
+                </div>
+                <div class="form-horizontal">
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.NewMessageViewModel.Message, new { @class = "col-sm-2 control-label" })
+                        <div class="col-sm-10">
+                            @Html.TextAreaFor(model => model.NewMessageViewModel.Message,
+                           new { @style = "height: 100px;", @placeholder = "Enter Message Here...", @class = "form-control text-area no-resize" })
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
