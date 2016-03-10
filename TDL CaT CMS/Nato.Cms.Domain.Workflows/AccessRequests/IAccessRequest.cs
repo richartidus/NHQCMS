@@ -9,132 +9,137 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     public interface IAccessRequest
     {
         /// <summary>
-        /// Status of the user (e.g. NATO, National). Nullable so select lists can default to blank.
+        /// Gets or sets the Status of the user (e.g. NATO, National). Nullable so select lists can default to blank.
         /// </summary>
         User.Statuses? Status { get; set; }
 
         /// <summary>
-        /// Status of the user within their primary status (e.g. Military, Civilian).
+        /// Gets or sets the Status of the user within their primary status (e.g. Military, Civilian).
         /// </summary>
         User.SubStatuses? SubStatus { get; set; }
 
         /// <summary>
-        /// Database ID of the NATO Organisation the request is for.
+        /// Gets or sets the Database ID of the NATO Organisation the request is for.
         /// </summary>
         int? OrganisationId { get; set; }
 
         /// <summary>
-        /// Database ID of the Support Staff group the request is for.
+        /// Gets or sets the Database ID of the Support Staff group the request is for.
         /// </summary>
         int? AssociatedBodyId { get; set; }
 
         /// <summary>
-        /// Database ID of the group the request to join is for.
+        /// Gets or sets the Database ID of the group the request to join is for.
         /// </summary>
         int? GroupId { get; set; }
 
         /// <summary>
-        /// Role the user is requesting within the group.
+        /// Gets or sets the Database ID of the <see cref="MilitaryService"/> the request to join is for.
+        /// </summary>
+        int? MilitaryServiceId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Role the user is requesting within the group.
         /// </summary>
         Role? UserType { get; set; }
 
         /// <summary>
-        /// Database ID of the users rank.
+        /// Gets or sets the Database ID of the users rank.
         /// </summary>
         int? RankId { get; set; }
 
         /// <summary>
-        /// Database ID of the users title.
+        /// Gets or sets the Database ID of the users title.
         /// </summary>
         int? TitleId { get; set; }
 
         /// <summary>
-        /// Users last name.
+        /// Gets or sets the Users last name.
         /// </summary>
         string LastName { get; set; }
 
         /// <summary>
-        /// Users first name.
+        /// Gets or sets the Users first name.
         /// </summary>
         string FirstName { get; set; }
 
         /// <summary>
-        /// Database ID of the users nationality.
+        /// Gets or sets the Database ID of the users nationality.
         /// </summary>
         int NationId { get; set; }
 
         /// <summary>
-        /// Organisation/company the user belongs to.
+        /// Gets or sets the Organisation/company the user belongs to.
         /// </summary>
         string Organisation { get; set; }
 
         /// <summary>
-        /// Users position within their organisation/company.
+        /// Gets or sets the Users position within their organisation/company.
         /// </summary>
         string Position { get; set; }
 
         /// <summary>
-        /// Users primary email address.
+        /// Gets or sets the Users primary email address.
         /// </summary>
         string Email { get; set; }
 
         /// <summary>
-        /// Users secondary email address.
+        /// Gets or sets the Users secondary email address.
         /// </summary>
         string AdditionalEmail { get; set; }
 
         /// <summary>
-        /// Users NATO / National Communications Network number.
+        /// Gets or sets the Users NATO / National Communications Network number.
         /// </summary>
         string NsnDsn { get; set; }
 
         /// <summary>
-        /// Users phone number.
+        /// Gets or sets the Users phone number.
         /// </summary>
         string Phone { get; set; }
 
         /// <summary>
-        /// Users fax number.
+        /// Gets or sets the Users fax number.
         /// </summary>
         string Fax { get; set; }
 
         /// <summary>
-        /// 1st line of the users address.
+        /// Gets or sets the 1st line of the users address.
         /// </summary>
         string AddressLine1 { get; set; }
 
         /// <summary>
-        /// 2nd line of the users address.
+        /// Gets or sets the 2nd line of the users address.
         /// </summary>
         string AddressLine2 { get; set; }
 
         /// <summary>
-        /// 3rd line of the users address.
+        /// Gets or sets the 3rd line of the users address.
         /// </summary>
         string AddressLine3 { get; set; }
 
         /// <summary>
-        /// City user is in.
+        /// Gets or sets the City user is in.
         /// </summary>
         string City { get; set; }
 
         /// <summary>
-        /// State/country user is in.
+        /// Gets or sets the State/country user is in.
         /// </summary>
         string State { get; set; }
 
         /// <summary>
-        /// Zip/post code user is in.
+        /// Gets or sets the Zip/post code user is in.
         /// </summary>
         string ZipCode { get; set; }
 
         /// <summary>
-        /// Country user is in.
+        /// Gets or sets the country user is in.
         /// </summary>
         int CountryId { get; set; }
 
         /// <summary>
-        /// The reason the user is requesting access.
+        /// Gets or sets the reason the user is requesting access.
         /// </summary>
         string Reason { get; set; }
     }

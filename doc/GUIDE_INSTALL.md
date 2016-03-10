@@ -349,7 +349,29 @@ The 'Nato.Cms.App.Web.deploy' package provides the ASP.NET application required 
 
 4. Run the following command to upgrade the 'Nato.Cms.App.Web.deploy': ```Nato.Cms.App.Web.deploy.cmd /y```
 
-5. Check that the upgrade was successfully deployed by logging into the SharePoint 2013 Central Administration and navigating to the System Settings -> Farm Management -> Manage farm solutions.
+5. Open the IIS Manager, then 'Sites' and the right click on the 'CMS App Web' and click 'Explore'
+
+6. Rename the 'Private.AppSettings.config.sample' to 'Private.AppSettings.config'. Then open the file in a text editor and modify the following values:
+    - ```SHAREPOINT_NHQC3S_URL``` The URL to the SharePoint site collection created previous, with '/NHQC3S' appened to the end. For example if the team site was created at the address: https://example.borwell.com, the value in this field would need to be https://example.borwell.com/NHQC3S/
+    - ```CMS_System_ACCOUNT_USERNAME``` The username of the account created during the ExCM setup
+    - ```CMS_System_ACCOUNT_PASSWORD``` The password of the account created during the ExCM setup
+    - ```LOG_FOLDER``` The folder which fill contain a log file should the database logging fail.  This must not include the trailing slash (e.g. C:\Logs\NCMS)
+    - ```SMTP_SERVER_NAME``` The address of the SMTP server to be used to send system emails
+    - ```MAIL_NO_REPLY_ADDRESS``` The email address that will be used to send system emails from (e.g. noreply@borwell.com)
+
+7. Open the 'Command Prompt' and navigate to 'C:\Windows\Microsoft.NET\Framework64\v4.0.30319'
+
+8. Run the following command to encrypt the appSettings section of the web.config file:
+
+    ```aspnet_regiis -pe "appSettings" -site "CMS App Web" -app "/"```
+
+9. Run the following command to restart the IIS site:
+
+    ```iisreset ```
+
+10. Remove the 'Private.AppSettings.config' file, as the content of this file is encrypted into the 'Web.config' file.
+
+11. Check that the upgrade was successfully deployed by logging into the CMS App Web site.
 
 ### Final steps
 The CMS upgrade is complete. You can now open Internet Explorer and navigate to the CMS application web site.

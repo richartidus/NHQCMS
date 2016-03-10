@@ -30,11 +30,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [StringLength(
-            Nation.ABBREVIATION_LENGTH,
+            Nation.AbbreviationLength,
             ErrorMessage = "Invalid Abbreviation length",
-            MinimumLength = Nation.ABBREVIATION_LENGTH)]
+            MinimumLength = Nation.AbbreviationLength)]
         [RegularExpression(
-            Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,
+            Nation.ValidAbbreviationCharactersRegularExpression,
             ErrorMessage = "Abbreviation can only contain upper characters from the Latin alphabet")]
         public string Abbreviation { get; set; }
 
@@ -44,11 +44,11 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [DisplayName("Short Abbreviation")]
         [StringLength(
-            Nation.SHORT_ABBREVIATION_LENGTH,
+            Nation.ShortAbbreviationLength,
             ErrorMessage = "Invalid short abbreviation length",
-            MinimumLength = Nation.SHORT_ABBREVIATION_LENGTH)]
+            MinimumLength = Nation.ShortAbbreviationLength)]
         [RegularExpression(
-            Nation.VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,
+            Nation.ValidAbbreviationCharactersRegularExpression,
             ErrorMessage = "Short abbreviation can only contain upper characters from the Latin alphabet")]
         public string ShortAbbreviation { get; set; }
 
