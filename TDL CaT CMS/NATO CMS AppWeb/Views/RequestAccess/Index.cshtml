@@ -35,6 +35,12 @@
             </div>
 
             <div class="form-group hide">
+                @Html.LabelFor(model => model.MilitaryServiceId)
+                @Html.DropDownListFor(model => model.MilitaryServiceId, Model.MilitaryServices, string.Empty, new { @class = "form-control"})
+                @Html.ValidationMessageFor(model => model.MilitaryServiceId)
+            </div>
+
+            <div class="form-group hide">
                 @Html.LabelFor(model => model.TitleId)
                 @Html.DropDownListFor(model => model.TitleId, Model.Titles, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.TitleId)
@@ -241,6 +247,9 @@
         /// <field name="userTypeInput" type="Object">jQuery object of the User Type input element.</field>
         var userTypeInput;
 
+        /// <field name="militaryServiceInput" type="Object">jQuery object of the Military Service input element.</field>
+        var militaryServiceInput;
+
         /// <field name="initialNationalities" type="String">Original HTML of the Nationality input contents at page load.</field>
         var initialNationalities;
 
@@ -274,6 +283,7 @@
             positionInput = $("#@Html.IdFor(model => model.Position)");
             groupInput = $("#@Html.IdFor(model => model.GroupId)");
             userTypeInput = $("#@Html.IdFor(model => model.UserType)");
+            militaryServiceInput = $("#@Html.IdFor(model => model.MilitaryServiceId)");
         }
 
         function showInputsWithValues() {
@@ -288,7 +298,8 @@
                 organisationInput,
                 positionInput,
                 groupInput,
-                userTypeInput
+                userTypeInput,
+                militaryServiceInput
             ];
 
             jQuery.each(inputsToCheck, function (index, input) {
@@ -313,7 +324,7 @@
 
             var selectedStatus = inputHelpers.getValueAsInt(statusInput);
 
-            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, groupInput, userTypeInput];
+            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, groupInput, userTypeInput, militaryServiceInput];
             if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
                 inputsToHide.push(organisationInput, positionInput);
             }
@@ -342,7 +353,7 @@
         function onSubStatusChange() {
             /// <summary>Event handler for when the SubStatus field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
-            var inputsToHide = [rankInput, titleInput];
+            var inputsToHide = [rankInput, titleInput, militaryServiceInput];
             inputHelpers.hideInputs(inputsToHide);
 
             var selectedSubStatus = inputHelpers.getValueAsInt(subStatusInput);
@@ -350,6 +361,7 @@
             switch (selectedSubStatus) {
                 case Enum.SubStatuses.Military:
                     inputHelpers.showAndRequireInput(rankInput);
+                    inputHelpers.showAndRequireInput(militaryServiceInput);
                     break;
                 case Enum.SubStatuses.Civilian:
                     inputHelpers.showAndRequireInput(titleInput);
