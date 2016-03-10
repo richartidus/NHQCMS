@@ -36,9 +36,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public NewAc322ExtensionViewModelFactory(
             UnitOfWork unitOfWork,
             SystemUser currentUser,
+            Group sourceGroup,
             Ac322Document document,
             IImsHeaderLogoService imsHeaderLogoService)
-            : base(unitOfWork, currentUser)
+            : base(unitOfWork, currentUser, sourceGroup)
         {
             if (document == null)
             {
@@ -54,7 +55,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             var documentViewFactory = new NewDocumentViewModelFactory<NewAc322ExtensionViewModel>(
                 m_unitOfWork,
-                m_currentUser);
+                m_currentUser,
+                _sourceGroup);
             m_viewModelBeingBuilt = documentViewFactory.Build();
             m_viewModelBeingBuilt.Ac322DocumentId = m_BaseAc322Document.Id;
             m_viewModelBeingBuilt.ActionType = m_BaseAc322Document.ActionType;

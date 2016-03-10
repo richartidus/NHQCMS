@@ -25,15 +25,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
-        public NewImsDocumentViewModelFactoryBase(UnitOfWork unitOfWork, SystemUser currentUser)
-            : base(unitOfWork, currentUser)
+        public NewImsDocumentViewModelFactoryBase(UnitOfWork unitOfWork, SystemUser currentUser, Group sourceGroup)
+            : base(unitOfWork, currentUser, sourceGroup)
         {
         }
-
-        /// <summary>
-        /// Group that is the source of the document
-        /// </summary>
-        public Group SourceGroup { get; set; }
 
         /// <summary>
         /// Builds a new document view model
@@ -44,7 +39,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             SetupViewModel();
             PopulateViewModelSelectLists();
 
-            m_viewModelBeingBuilt.SourceSubstructureId = SourceGroup.Id;
+            m_viewModelBeingBuilt.SourceSubstructureId = _sourceGroup.Id;
 
             return m_viewModelBeingBuilt;
         }
@@ -54,7 +49,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void SetupViewModel()
         {
-            var documentViewFactory = new NewDocumentViewModelFactory<T>(m_unitOfWork, m_currentUser);
+            var documentViewFactory = new NewDocumentViewModelFactory<T>(m_unitOfWork, m_currentUser, _sourceGroup);
 
             var viewModel = documentViewFactory.Build();
 

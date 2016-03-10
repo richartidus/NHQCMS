@@ -29,8 +29,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public NewAc322DocumentViewModelFactory(
             UnitOfWork unitOfWork,
             SystemUser currentUser,
+            Group sourceGroup,
             IImsHeaderLogoService imsHeaderLogoService)
-            : base(unitOfWork, currentUser)
+            : base(unitOfWork, currentUser, sourceGroup)
         {
             m_imsHeaderLogoService = imsHeaderLogoService;
         }
@@ -54,10 +55,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewAc322DocumentViewModel>(
                 m_unitOfWork,
-                m_currentUser)
-            {
-                SourceGroup = SourceGroup
-            };
+                m_currentUser,
+                _sourceGroup);
 
             var viewModel = documentViewFactory.Build();
 

@@ -137,10 +137,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var viewModelFactory = new NewNhqc3sDocumentViewModelFactory(
                 _unitOfWork,
-                _currentUser)
-            {
-                SourceGroup = _group
-            };
+                _currentUser,
+                _group);
 
             return viewModelFactory.Build();
         }
@@ -180,7 +178,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>Populated MCM document view model.</returns>
         private NewMcmDocumentViewModel GetNewMcmDocumentViewModel()
         {
-            var viewModelFactory = new NewMcmDocumentViewModelFactory(_unitOfWork, _currentUser);
+            var viewModelFactory = new NewMcmDocumentViewModelFactory(_unitOfWork, _currentUser, _group);
             var viewModel = viewModelFactory.Build();
 
             return viewModel;
@@ -196,10 +194,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewExternalImsDocumentViewModel>(
                 _unitOfWork,
-                _currentUser)
-            {
-                SourceGroup = _group
-            };
+                _currentUser,
+                _group);
 
             var viewModel = viewModelFactory.Build();
             viewModel.NewDocumentType = newDocumentType;
@@ -229,10 +225,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         {
             var viewModelFactory = new NewImsDocumentViewModelFactoryBase<NewImsDocumentViewModel>(
                 _unitOfWork,
-                _currentUser)
-            {
-                SourceGroup = _group
-            };
+                _currentUser,
+                _group);
 
             return viewModelFactory.Build();
         }
@@ -276,10 +270,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
             var viewModelFactory = new NewAc322DocumentViewModelFactory(
                 _unitOfWork,
                 _currentUser,
-                _imsHeaderLogoService)
-            {
-                SourceGroup = _group
-            };
+                _group,
+                _imsHeaderLogoService);
 
             return viewModelFactory.Build();
         }
@@ -323,9 +315,8 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>Built view model.</returns>
         private NewPaperViewModel GetPaperViewModel(PaperDocumentType paperType)
         {
-            var viewModelFactory = new NewPaperViewModelFactory(_unitOfWork, _currentUser)
+            var viewModelFactory = new NewPaperViewModelFactory(_unitOfWork, _currentUser, _group)
             {
-                CapabilityTeam = _group,
                 PaperType = paperType
             };
 
@@ -355,10 +346,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <returns>New Change proposal view model.</returns>
         private NewChangeProposalViewModel GetNewChangeProposalViewModel()
         {
-            var changeProposalViewModelBuilder = new NewChangeProposalViewModelFactory(_unitOfWork, _currentUser)
-            {
-                Group = _group
-            };
+            var changeProposalViewModelBuilder = new NewChangeProposalViewModelFactory(_unitOfWork, _currentUser, _group);
             var viewModel = changeProposalViewModelBuilder.Build();
             return viewModel;
         }

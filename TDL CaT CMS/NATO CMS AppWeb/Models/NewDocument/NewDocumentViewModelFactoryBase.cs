@@ -21,6 +21,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         protected readonly UnitOfWork m_unitOfWork;
 
+        protected readonly Group _sourceGroup;
+
         /// <summary>
         /// The view model the factory is currently building
         /// </summary>
@@ -31,16 +33,12 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
-        protected NewDocumentViewModelFactoryBase(UnitOfWork unitOfWork, SystemUser currentUser)
+        protected NewDocumentViewModelFactoryBase(UnitOfWork unitOfWork, SystemUser currentUser, Group sourceGroup)
         {
             m_currentUser = currentUser;
             m_unitOfWork = unitOfWork;
+            _sourceGroup = sourceGroup;
         }
-
-        /// <summary>
-        /// Source group from which the document is being generated from
-        /// </summary>
-        public Group SourceGroup { get; set; }
 
         /// <summary>
         /// Builds a new document view model

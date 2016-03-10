@@ -20,8 +20,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work factory will use</param>
         /// <param name="currentUser">The user attempting to view the generate document page</param>
-        public NewNhqc3sDocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
-            : base(unitOfWork, currentUser)
+        public NewNhqc3sDocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, Group sourceGroup)
+            : base(unitOfWork, currentUser, sourceGroup)
         {
         }
 
@@ -44,10 +44,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewNhqc3sDocumentViewModel>(
                 m_unitOfWork,
-                m_currentUser)
-            {
-                SourceGroup = SourceGroup
-            };
+                m_currentUser,
+                _sourceGroup);
 
             var viewModel = documentViewFactory.Build();
 

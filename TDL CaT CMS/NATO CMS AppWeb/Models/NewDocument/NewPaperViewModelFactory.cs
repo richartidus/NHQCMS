@@ -17,15 +17,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
-        public NewPaperViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
-            : base(unitOfWork, currentUser)
+        public NewPaperViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, Group sourceGroup)
+            : base(unitOfWork, currentUser, sourceGroup)
         {
         }
-
-        /// <summary>
-        /// Capability team the paper is for
-        /// </summary>
-        public Group CapabilityTeam { get; set; }
 
         /// <summary>
         /// Type of paper being generated
@@ -52,10 +47,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private NewPaperViewModel BuildPaperViewModel()
         {
             var capabilityTeamDocumentViewModelFactory =
-                new NewCapabilityTeamDocumentViewModelFactory<NewPaperViewModel>(m_unitOfWork, m_currentUser)
-                {
-                    CapabilityTeam = CapabilityTeam
-                };
+                new NewCapabilityTeamDocumentViewModelFactory<NewPaperViewModel>(m_unitOfWork, m_currentUser, _sourceGroup);
 
             var viewModel = capabilityTeamDocumentViewModelFactory.Build();
             return viewModel;
@@ -70,7 +62,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             var numberGenerator = new PaperNumberGenerator(m_unitOfWork);
             numberGenerator.SetPaperType(PaperType)
                 .SetOriginator(m_currentUser.CmsUser.GetParticipatingEntity())
-                .SetMeeting(CapabilityTeam.CurrentMeeting);
+                .SetMeeting(_sourceGroup.CurrentMeeting);
 
             return string.Format("{0}-", numberGenerator.GetNumber());
         }
