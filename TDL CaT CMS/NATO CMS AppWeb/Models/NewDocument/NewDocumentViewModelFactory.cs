@@ -38,7 +38,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
                 OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
-                OriginatorsChoice = GetOriginatorsChoiceModal()
+                OriginatorsChoice = GetOriginatorsChoiceModal(),
+                GroupId = _sourceGroup.Id
             };
 
             return m_viewModelBeingBuilt;
