@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.CollaborationSummaryViewModel
+﻿@using Nato.Cms.App.Web.Helpers
+@model Nato.Cms.App.Web.Models.CollaborationSummaryViewModel
 <div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Collaboration Summary</h3>
@@ -6,16 +7,16 @@
     <div class="panel-body">
         @foreach (var message in Model.Messages)
         {
-            <div class="row">
+            <div class="row-fluid">
                 <div class="col-md-2">
-                    <strong>@message.Author.FirstName</strong>
+                    <strong>@UserHelper.GetFullUserName(message.Author)</strong>
                 </div>
-                <div class="col-md-2 col-md-offset-4">
-                    <small>@message.TimeSubmitted</small>
+                <div class="col-md-10">
+                    <p class="text-right"><small>@message.TimeSubmitted.ToString("dd-MMM-yyyy HH:mm")</small></p>
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-4">
+                <div class="col-md-10">
                     <p>@message.Message</p>
                 </div>
             </div>
