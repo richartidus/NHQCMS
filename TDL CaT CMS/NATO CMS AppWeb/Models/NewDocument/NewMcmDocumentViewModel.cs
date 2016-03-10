@@ -11,12 +11,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     public class NewMcmDocumentViewModel : NewDocumentViewModel
     {
         /// <summary>
-        /// Gets or sets the database ID of the substucture the document targets.
-        /// </summary>
-        [Required]
-        public int SourceSubstructureId { get; set; }
-
-        /// <summary>
         /// Gets or sets the document number to generate the document with.
         /// </summary>
         [Required]

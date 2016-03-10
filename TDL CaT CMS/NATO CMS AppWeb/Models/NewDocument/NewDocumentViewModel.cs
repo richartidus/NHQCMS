@@ -28,6 +28,15 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         }
 
         /// <summary>
+        /// Gets or sets the database ID of the group the document is being generated under.
+        /// </summary>
+        /// <remarks>
+        /// This ID is used in the view only.
+        /// </remarks>
+        [Required]
+        public int GroupId { get; set; }
+
+        /// <summary>
         /// The classification of the new working paper.
         /// </summary>
         [Required]

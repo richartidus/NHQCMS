@@ -183,6 +183,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var viewModelFactory = new NewAc322ExtensionViewModelFactory(
                     UnitOfWork,
                     GetCurrentUser(),
+                    document.SubmittedTo(),
                     document,
                     m_imsHeaderLogoService);
                 var viewModel = viewModelFactory.Build();
