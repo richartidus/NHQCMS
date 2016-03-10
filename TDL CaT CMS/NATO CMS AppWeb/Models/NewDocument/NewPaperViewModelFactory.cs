@@ -47,7 +47,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private NewPaperViewModel BuildPaperViewModel()
         {
             var capabilityTeamDocumentViewModelFactory =
-                new NewCapabilityTeamDocumentViewModelFactory<NewPaperViewModel>(m_unitOfWork, m_currentUser, _sourceGroup);
+                new NewCapabilityTeamDocumentViewModelFactory<NewPaperViewModel>(UnitOfWork, CurrentUser, SourceGroup);
 
             var viewModel = capabilityTeamDocumentViewModelFactory.Build();
             return viewModel;
@@ -59,10 +59,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <returns>Document Number prefix</returns>
         private string GetDocumentnumberPrefix()
         {
-            var numberGenerator = new PaperNumberGenerator(m_unitOfWork);
+            var numberGenerator = new PaperNumberGenerator(UnitOfWork);
             numberGenerator.SetPaperType(PaperType)
-                .SetOriginator(m_currentUser.CmsUser.GetParticipatingEntity())
-                .SetMeeting(_sourceGroup.CurrentMeeting);
+                .SetOriginator(CurrentUser.CmsUser.GetParticipatingEntity())
+                .SetMeeting(SourceGroup.CurrentMeeting);
 
             return string.Format("{0}-", numberGenerator.GetNumber());
         }

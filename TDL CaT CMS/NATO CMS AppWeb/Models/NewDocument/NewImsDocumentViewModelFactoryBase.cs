@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             SetupViewModel();
             PopulateViewModelSelectLists();
 
-            m_viewModelBeingBuilt.SourceSubstructureId = _sourceGroup.Id;
+            m_viewModelBeingBuilt.SourceSubstructureId = SourceGroup.Id;
 
             return m_viewModelBeingBuilt;
         }
@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void SetupViewModel()
         {
-            var documentViewFactory = new NewDocumentViewModelFactory<T>(m_unitOfWork, m_currentUser, _sourceGroup);
+            var documentViewFactory = new NewDocumentViewModelFactory<T>(UnitOfWork, CurrentUser, SourceGroup);
 
             var viewModel = documentViewFactory.Build();
 
@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void PopulateAvailableActionOfficers()
         {
-            var actionOfficers = GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
+            var actionOfficers = UnitOfWork.GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
                 .Select(
                     user =>
                         new

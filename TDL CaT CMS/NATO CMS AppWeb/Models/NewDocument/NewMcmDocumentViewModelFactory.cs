@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
 
             PopulateAdditionalSelectLists();
 
-            return m_viewModelBeingBuilt;
+            return ViewModelBeingBuilt;
         }
 
         private void PopulateAdditionalSelectLists()
@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void PopulateAvailableActionOfficers()
         {
-            var actionOfficers = GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
+            var actionOfficers = UnitOfWork.GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
                 .Select(
                     user =>
                         new
@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                                     user.Nationality.Abbreviation)
                         });
 
-            m_viewModelBeingBuilt.ActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
+            ViewModelBeingBuilt.ActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
         }
 
         /// <summary>
@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             var currentYear = DateTime.UtcNow.Year;
             var validYears = new[] { currentYear, currentYear - 1, currentYear - 2 };
-            m_viewModelBeingBuilt.ValidYears = new SelectList(validYears, currentYear);
+            ViewModelBeingBuilt.ValidYears = new SelectList(validYears, currentYear);
         }
     }
 }

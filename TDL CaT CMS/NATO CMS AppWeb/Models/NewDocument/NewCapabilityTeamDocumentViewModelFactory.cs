@@ -23,11 +23,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument
 
         public override T Build()
         {
-            var documentFactory = new NewDocumentViewModelFactory<T>(m_unitOfWork, m_currentUser, _sourceGroup);
+            var documentFactory = new NewDocumentViewModelFactory<T>(UnitOfWork, CurrentUser, SourceGroup);
             var viewModel = documentFactory.Build();
 
-            viewModel.GroupId = _sourceGroup.Id;
-            viewModel.GroupName = _sourceGroup.Name;
+            viewModel.GroupId = SourceGroup.Id;
+            viewModel.GroupName = SourceGroup.Name;
 
             return viewModel;
         }

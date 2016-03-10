@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public override NewChangeProposalViewModel Build()
         {
             var capabilityTeamViewModelFactory =
-                new NewCapabilityTeamDocumentViewModelFactory<NewChangeProposalViewModel>(m_unitOfWork, m_currentUser, _sourceGroup);
+                new NewCapabilityTeamDocumentViewModelFactory<NewChangeProposalViewModel>(UnitOfWork, CurrentUser, SourceGroup);
 
             var viewModel = capabilityTeamViewModelFactory.Build();
 
@@ -45,8 +45,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <returns>SelectList of configuration items ordered by name.</returns>
         private SelectList GetConfigurationItemsSelectList()
         {
-            var configurationItems = GetRepository<ConfigurationItem>()
-                .Get(configurationItem => configurationItem.Group.Id == _sourceGroup.Id);
+            var configurationItems = UnitOfWork.GetRepository<ConfigurationItem>()
+                .Get(configurationItem => configurationItem.Group.Id == SourceGroup.Id);
 
             var configurationItemsList = new SelectList(
                 configurationItems.OrderBy(configurationItem => configurationItem.Name),
@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private SelectList GetExistingMultiLinkNumbersSelectList()
         {
             var existingMlList = new SelectList(
-                GetRepository<MultiDocumentGroup>().Get()
+                UnitOfWork.GetRepository<MultiDocumentGroup>().Get()
                     .OrderByDescending(multiDocumentGroup => multiDocumentGroup.Number),
                 "Id",
                 "Number");

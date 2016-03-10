@@ -54,29 +54,29 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public override NewAc322ExtensionViewModel Build()
         {
             var documentViewFactory = new NewDocumentViewModelFactory<NewAc322ExtensionViewModel>(
-                m_unitOfWork,
-                m_currentUser,
-                _sourceGroup);
-            m_viewModelBeingBuilt = documentViewFactory.Build();
-            m_viewModelBeingBuilt.Ac322DocumentId = m_BaseAc322Document.Id;
-            m_viewModelBeingBuilt.ActionType = m_BaseAc322Document.ActionType;
-            m_viewModelBeingBuilt.SubType = m_BaseAc322Document.SubType;
-            m_viewModelBeingBuilt.ActionOfficerId = m_BaseAc322Document.ActionOfficer.Id;
-            m_viewModelBeingBuilt.ActionSheetRequired = m_BaseAc322Document.ActionSheetRequired;
-            m_viewModelBeingBuilt.Addressee = m_BaseAc322Document.Addressee;
-            m_viewModelBeingBuilt.ClassificationId = m_BaseAc322Document.Classification.Id;
-            m_viewModelBeingBuilt.EndOfCommentOrSilence = m_BaseAc322Document.EndOfCommentOrSilence.HasValue
+                UnitOfWork,
+                CurrentUser,
+                SourceGroup);
+            ViewModelBeingBuilt = documentViewFactory.Build();
+            ViewModelBeingBuilt.Ac322DocumentId = m_BaseAc322Document.Id;
+            ViewModelBeingBuilt.ActionType = m_BaseAc322Document.ActionType;
+            ViewModelBeingBuilt.SubType = m_BaseAc322Document.SubType;
+            ViewModelBeingBuilt.ActionOfficerId = m_BaseAc322Document.ActionOfficer.Id;
+            ViewModelBeingBuilt.ActionSheetRequired = m_BaseAc322Document.ActionSheetRequired;
+            ViewModelBeingBuilt.Addressee = m_BaseAc322Document.Addressee;
+            ViewModelBeingBuilt.ClassificationId = m_BaseAc322Document.Classification.Id;
+            ViewModelBeingBuilt.EndOfCommentOrSilence = m_BaseAc322Document.EndOfCommentOrSilence.HasValue
                 ? m_BaseAc322Document.EndOfCommentOrSilence.Value.Date
                 : default(DateTime);
-            m_viewModelBeingBuilt.FrenchTranslationRequired = m_BaseAc322Document.FrenchTranslationRequired;
-            m_viewModelBeingBuilt.ReleasabilityId = m_BaseAc322Document.Releasability.Id;
-            m_viewModelBeingBuilt.Remarks = m_BaseAc322Document.Remarks;
-            m_viewModelBeingBuilt.Time = m_BaseAc322Document.EndOfCommentOrSilence.HasValue
+            ViewModelBeingBuilt.FrenchTranslationRequired = m_BaseAc322Document.FrenchTranslationRequired;
+            ViewModelBeingBuilt.ReleasabilityId = m_BaseAc322Document.Releasability.Id;
+            ViewModelBeingBuilt.Remarks = m_BaseAc322Document.Remarks;
+            ViewModelBeingBuilt.Time = m_BaseAc322Document.EndOfCommentOrSilence.HasValue
                 ? m_BaseAc322Document.EndOfCommentOrSilence.Value.ToShortTimeString()
                 : null;
-            m_viewModelBeingBuilt.Title = m_BaseAc322Document.Title;
+            ViewModelBeingBuilt.Title = m_BaseAc322Document.Title;
             PopulateViewModelSelectLists();
-            return m_viewModelBeingBuilt;
+            return ViewModelBeingBuilt;
         }
 
         /// <summary>
@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void PopulateDocumentTypes()
         {
-            m_viewModelBeingBuilt.SubTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Ac322DocumentSubType>(
+            ViewModelBeingBuilt.SubTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Ac322DocumentSubType>(
                 typeof(ShowOnNewAc322ExtendedDocumentAttribute));
         }
 
@@ -103,15 +103,15 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void PopulateImsHeaderLogos()
         {
-            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322DocumentType();
+            var ac322DocumentType = UnitOfWork.GetRepository<ImsDocumentType>().GetAc322DocumentType();
             var imsHeaderLogos = m_imsHeaderLogoService.GetImsHeaderLogosForDocumentType(ac322DocumentType);
 
-            m_viewModelBeingBuilt.ImsHeaderLogos = new SelectList(imsHeaderLogos, "Id", "DisplayName");
+            ViewModelBeingBuilt.ImsHeaderLogos = new SelectList(imsHeaderLogos, "Id", "DisplayName");
         }
 
         private void PopulateAvailableActionOfficers()
         {
-            var actionOfficers = GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
+            var actionOfficers = UnitOfWork.GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
                 .Select(
                     user =>
                         new
@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                                     user.Nationality.Abbreviation)
                         });
 
-            m_viewModelBeingBuilt.ActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
+            ViewModelBeingBuilt.ActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
         }
     }
 }
