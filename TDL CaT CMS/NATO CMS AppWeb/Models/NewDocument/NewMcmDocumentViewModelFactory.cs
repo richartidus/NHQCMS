@@ -17,20 +17,27 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
         /// <param name="currentUser">The user generating the document.</param>
+        /// <param name="sourceGroup">The group the new document is originating from.</param>
         public NewMcmDocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, Group sourceGroup)
             : base(unitOfWork, currentUser, sourceGroup)
         {
         }
 
+        /// <summary>
+        /// Builds the <see cref="NewMcmDocumentViewModel"/>.
+        /// </summary>
+        /// <returns>Built view model.</returns>
         public override NewMcmDocumentViewModel Build()
         {
             base.Build();
-
             PopulateAdditionalSelectLists();
 
             return ViewModelBeingBuilt;
         }
 
+        /// <summary>
+        /// Populates additional <see cref="SelectList"/> properties in the view model.
+        /// </summary>
         private void PopulateAdditionalSelectLists()
         {
             PopulateValidYears();
@@ -38,30 +45,30 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         }
 
         /// <summary>
-        /// Populates the available action offices into the select list
+        /// Populates the available action offices into the select list.
         /// </summary>
         private void PopulateAvailableActionOfficers()
         {
-            var actionOfficers = UnitOfWork.GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
-                .Select(
-                    user =>
-                        new
-                        {
-                            Id = user.Id,
-                            DisplayName =
-                                string.Format(
-                                    "{0} {1} {2}, {3}",
-                                    user.NatoRankTitle.Name,
-                                    user.FirstName,
-                                    user.LastName,
-                                    user.Nationality.Abbreviation)
-                        });
+            var actionOfficers = UnitOfWork
+                .GetRepository<User>()
+                .Get(user => user.AssociatedBody is SupportStaff)
+                .Select(user =>
+                    new
+                    {
+                        user.Id,
+                        DisplayName = string.Format(
+                            "{0} {1} {2}, {3}",
+                            user.NatoRankTitle.Name,
+                            user.FirstName,
+                            user.LastName,
+                            user.Nationality.Abbreviation)
+                    });
 
             ViewModelBeingBuilt.ActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
         }
 
         /// <summary>
-        /// Populates the valid years select list
+        /// Populates the valid years select list.
         /// </summary>
         private void PopulateValidYears()
         {
