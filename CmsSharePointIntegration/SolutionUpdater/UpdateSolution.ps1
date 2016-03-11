@@ -224,6 +224,42 @@ function ToggleWebFeature($FeatureDisplayName, $RootWeb){
     #>
 }
 
+function GetRootWebContainingTemplate($TemplateName)
+{
+    $allFarmSites = Get-SPSite
+
+    $rootWeb = $null
+    foreach($farmSite in $farmSites)
+    {
+        if(($farmSite.AllWebs | Select -ExpandProperty "WebTemplate") -contains "NCMS")
+        {
+            $rootWeb = $farmSite.RootWeb
+        }
+    }
+
+    if($rootWeb -ne $null)
+    {
+        Write-Host "Found root web $($rootWeb.Url)."
+    }
+    else
+    {
+        Write-Host "Could not find a web containing the template '$TemplateName'."
+    }
+
+    return $rootWeb
+
+	<#
+    .SYNOPSIS
+    Get root web by template.
+
+    .DESCRIPTION
+    Finds a root web by searching all sub webs for a matching template.
+
+    .PARAMETER TemplateName
+    Base name of the template to search for.
+    #>
+}
+
 ###################
 # START OF SCRIPT #
 ###################
@@ -239,6 +275,12 @@ if($Confirm -eq $true)
 	{
 		Exit
 	}
+}
+
+$rootWeb = GetRootWebContainingTemplate "NCMS"
+if($rootWeb -eq $null)
+{
+    Exit
 }
 
 if ($PackageUri -eq "" -and $PackageUri -eq [String]::Empty)
@@ -261,4 +303,4 @@ InstallSolution "$currentFolder\$solutionName"
 
 psconfig -cmd upgrade -inplace b2b
 
-ToggleFeature "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" "http://nat001-master"
+ToggleFeature "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" $rootWeb.Url
