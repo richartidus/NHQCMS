@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         /// </summary>
         /// <param name="viewModel">View model containing document details.</param>
         /// <returns>Builder with set view model.</returns>
-        public NewMcmDocumentViewModelToDetailsModelBuilder UsingViewModel(NewMcmDocumentViewModel viewModel)
+        public NewMcmDocumentViewModelToDetailsModelBuilder SetViewModel(NewMcmDocumentViewModel viewModel)
         {
             _viewModel = viewModel;
             return this;
@@ -93,7 +93,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         {
             if (_viewModel == default(NewMcmDocumentViewModel))
             {
-                throw new BuilderException($"{nameof(UsingViewModel)} has not been called.", nameof(_viewModel));
+                throw new BuilderException($"{nameof(SetViewModel)} has not been called.", nameof(_viewModel));
             }
 
             if (_creatingUser == default(SystemUser))
