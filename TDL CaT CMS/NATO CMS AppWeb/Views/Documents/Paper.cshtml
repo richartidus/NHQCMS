@@ -89,4 +89,11 @@
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
 
+@if (Model.CollaborationSummary != null)
+{
+    Html.RenderPartial("~/Views/Collaboration/_CollaborationMessages.cshtml", Model.CollaborationSummary);
+}
+
+
 @{ Html.RenderPartial("_RevisionPartial", Model); }
+
