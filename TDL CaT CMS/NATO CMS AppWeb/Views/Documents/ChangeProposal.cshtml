@@ -297,6 +297,12 @@
         </div>
     }
 }
+
+@if (Model.CollaborationSummary != null)
+{
+    Html.RenderPartial("~/Views/Collaboration/_CollaborationMessages.cshtml", Model.CollaborationSummary);
+}
+
 @if (Model.MultiDocumentGroup == null)
 {
     <div class="modal fade" tabindex="-1" role="dialog" id="convertToMultiLinkModal">
