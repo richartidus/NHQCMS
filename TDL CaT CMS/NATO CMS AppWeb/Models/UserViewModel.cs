@@ -241,6 +241,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the military service the user is identified by.
         /// </summary>
+        [Display(Name = "Military Service")]
         public MilitaryService MilitaryService { get; set; }
 
         /// <summary>

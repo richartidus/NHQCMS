@@ -5,13 +5,19 @@
 
     <div class="panel panel-default">
         <div class="panel-heading">Name</div>
-
         <table class="table table-bordered">
             <tbody>
             <tr>
                 <td>@Html.DisplayNameFor(model => model.RankTitle)</td>
                 <td>@Html.DisplayFor(model => model.RankTitle)</td>
             </tr>
+            @if(Model.MilitaryService != null)
+            {
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.MilitaryService)</td>
+                    <td>@Html.DisplayFor(model => model.MilitaryService.Name)</td>
+                </tr>
+            }
             <tr>
                 <td>@Html.DisplayNameFor(model => model.LastName)</td>
                 <td>@Html.DisplayFor(model => model.LastName)</td>

@@ -363,6 +363,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Position = user.Position,
                     RankId = user.NatoRankTitle.Id,
                     RankTitleId = user.NatoRankTitle.Id,
+                    MilitaryServiceId = user.MilitaryService?.Id,
+                    MilitaryService = user.MilitaryService,
                     State = user.State,
                     Status = user.Status,
                     AddressLine3 = user.AddressLine3,
