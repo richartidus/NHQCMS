@@ -189,6 +189,41 @@ function DownloadFile($FileUri, $OutputFilename)
     #>
 }
 
+function ToggleWebFeature($FeatureDisplayName, $RootWeb){
+	$feature = Get-SPFeature | Where-Object { $_.DisplayName -eq $FeatureDisplayName }
+	$allWebsUnderRoot = Get-SPWeb -Site $RootWeb -Limit All
+
+	foreach($web in $allWebsUnderRoot)
+	{
+		if(($web.Features | Select -ExpandProperty "DefinitionId") -contains $feature.Id)
+		{
+			Write-Host "Toggling feature '" + $feature.Name + "' on web '" + $web.Name + "'..." -NoNewline
+			Disable-SPFeature $feature.Id -Url $web.Url -Confirm:$false
+			Enable-SPFeature $feature.Id -Url $web.Url -Confirm:$false
+			Write-Host " Done."
+		}
+		else
+		{
+			Write-Host "Web '" + $web.Name + "' does not contain feature '" + $feature.Name + "'."
+		}
+	}
+
+	<#
+    .SYNOPSIS
+    Toggles a web feature.
+
+    .DESCRIPTION
+    Disables and re-enables a feature that has a scope of Web.
+
+    .PARAMETER FeatureDisplayName
+    Display name of the feature to toggle.
+
+	.PARAMETER RootWeb
+	URL to the root web to look for the feature within.
+	Webs within the root web will also be searched.
+    #>
+}
+
 ###################
 # START OF SCRIPT #
 ###################
@@ -225,3 +260,5 @@ $currentFolder = Get-Location
 InstallSolution "$currentFolder\$solutionName"
 
 psconfig -cmd upgrade -inplace b2b
+
+ToggleFeature "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" "http://nat001-master"
