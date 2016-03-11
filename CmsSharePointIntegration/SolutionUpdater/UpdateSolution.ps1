@@ -232,7 +232,7 @@ function GetRootWebContainingTemplate($TemplateName)
     $rootWeb = $null
     foreach($farmSite in $farmSites)
     {
-        if(($farmSite.AllWebs | Select -ExpandProperty "WebTemplate") -contains "NCMS")
+        if(($farmSite.AllWebs | Select -ExpandProperty "WebTemplate") -contains $TemplateName)
         {
             $rootWeb = $farmSite.RootWeb
         }
