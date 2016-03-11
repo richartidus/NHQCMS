@@ -197,14 +197,14 @@ function ToggleWebFeature($FeatureDisplayName, $RootWeb){
 	{
 		if(($web.Features | Select -ExpandProperty "DefinitionId") -contains $feature.Id)
 		{
-			Write-Host "Toggling feature '" + $feature.Name + "' on web '" + $web.Name + "'..." -NoNewline
+			Write-Host "Toggling feature $($feature.DisplayName) on web $($web.Url)..." -NoNewline
 			Disable-SPFeature $feature.Id -Url $web.Url -Confirm:$false
 			Enable-SPFeature $feature.Id -Url $web.Url -Confirm:$false
 			Write-Host " Done."
 		}
 		else
 		{
-			Write-Host "Web '" + $web.Name + "' does not contain feature '" + $feature.Name + "'."
+			Write-Host "Web $($web.Url) does not contain feature $($feature.DisplayName)."
 		}
 	}
 
