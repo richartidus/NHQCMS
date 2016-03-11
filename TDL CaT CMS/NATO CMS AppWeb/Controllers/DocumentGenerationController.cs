@@ -369,7 +369,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Creats a new AC322 Extension document with the supplied view model.
+        /// Creates a new AC322 Extension document with the supplied view model.
         /// </summary>
         /// <param name="model">Model to create the document with.</param>
         /// <returns>Document details view or create document view.</returns>
