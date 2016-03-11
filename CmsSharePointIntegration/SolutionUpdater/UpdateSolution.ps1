@@ -283,7 +283,7 @@ if($rootWeb -eq $null)
     Exit
 }
 
-if ($PackageUri -eq "" -and $PackageUri -eq [String]::Empty)
+if($PackageUri -eq "" -and $PackageUri -eq [String]::Empty)
 {
     Write-Host "Skipping package download, using local package."
 }
