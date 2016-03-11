@@ -522,6 +522,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var rankTitleId = GetRankTitleId(model);
             var rankOrTitle = GetRepository<NatoRankTitle>().Get(rankTitleId);
+            var militaryService = model.MilitaryServiceId != null
+                ? GetRepository<MilitaryService>().Get(model.MilitaryServiceId.Value)
+                : null;
 
             var nationality = GetRepository<Nation>().Get(model.NationId);
             var country = GetRepository<Nation>().Get(model.CountryId);
@@ -529,6 +532,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.Status = model.Status.Value;
             user.SubStatus = model.SubStatus;
 
+            user.MilitaryService = militaryService;
             user.NatoRankTitle = rankOrTitle;
             user.LastName = model.LastName;
             user.FirstName = model.FirstName;
