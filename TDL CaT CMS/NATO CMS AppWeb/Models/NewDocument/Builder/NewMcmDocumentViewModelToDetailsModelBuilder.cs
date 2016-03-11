@@ -91,14 +91,40 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         /// </exception>
         private void Validate()
         {
+            ValidateViewModel();
+
+            if (_creatingUser == default(SystemUser))
+            {
+                throw new BuilderException($"{nameof(SetCreatedBy)} has not been called.", nameof(_creatingUser));
+            }
+        }
+
+        /// <summary>
+        /// Validates the view model in the builder.
+        /// </summary>
+        /// <exception cref="BuilderException">
+        /// Thrown if the view model is invalid or contains invalid property values.
+        /// </exception>
+        private void ValidateViewModel()
+        {
             if (_viewModel == default(NewMcmDocumentViewModel))
             {
                 throw new BuilderException($"{nameof(SetViewModel)} has not been called.", nameof(_viewModel));
             }
 
-            if (_creatingUser == default(SystemUser))
+            if (!_viewModel.ReleasabilityId.HasValue)
             {
-                throw new BuilderException($"{nameof(SetCreatedBy)} has not been called.", nameof(_creatingUser));
+                throw new BuilderException("View model parameter is null.", nameof(_viewModel.ReleasabilityId));
+            }
+
+            if (!_viewModel.ActionOfficerId.HasValue)
+            {
+                throw new BuilderException("View model parameter is null.", nameof(_viewModel.ActionOfficerId));
+            }
+
+            if (!_viewModel.FrenchTranslationRequired.HasValue)
+            {
+                throw new BuilderException("View model parameter is null.", nameof(_viewModel.FrenchTranslationRequired));
             }
         }
     }
