@@ -244,8 +244,8 @@ namespace Nato.Cms.App.Web.Models
         public MilitaryService MilitaryService { get; set; }
 
         /// <summary>
-        /// The selected military service that the user is identified by.
+        /// Gets or sets the selected military service that the user is identified by.
         /// </summary>
-        public int? MilitareServiceId { get; set; }
+        public int? MilitaryServiceId { get; set; }
     }
 }
