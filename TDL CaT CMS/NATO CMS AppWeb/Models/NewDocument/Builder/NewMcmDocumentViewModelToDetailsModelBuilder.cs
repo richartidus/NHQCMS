@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         /// </summary>
         /// <param name="creatingUser">User to use as the document creator.</param>
         /// <returns>Builder with set creator.</returns>
-        public NewMcmDocumentViewModelToDetailsModelBuilder CreatedBy(SystemUser creatingUser)
+        public NewMcmDocumentViewModelToDetailsModelBuilder SetCreatedBy(SystemUser creatingUser)
         {
             _creatingUser = creatingUser;
             return this;
@@ -98,7 +98,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
 
             if (_creatingUser == default(SystemUser))
             {
-                throw new BuilderException($"{nameof(CreatedBy)} has not been called.", nameof(_creatingUser));
+                throw new BuilderException($"{nameof(SetCreatedBy)} has not been called.", nameof(_creatingUser));
             }
         }
     }

@@ -783,8 +783,8 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var builder = new NewMcmDocumentViewModelToDetailsModelBuilder(UnitOfWork)
-                    .CreatedBy(GetCurrentUser())
                     .UsingViewModel(model)
+                    .SetCreatedBy(GetCurrentUser())
                     .Build();
 
                 var newDocument = default(ImsDocument);
