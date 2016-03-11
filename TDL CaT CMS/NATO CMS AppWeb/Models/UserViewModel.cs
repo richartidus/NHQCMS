@@ -241,12 +241,17 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the military service the user is identified by.
         /// </summary>
-        [Display(Name = "Military Service")]
         public MilitaryService MilitaryService { get; set; }
 
         /// <summary>
         /// Gets or sets the selected military service that the user is identified by.
         /// </summary>
+        [Display(Name = "Military Service")]
         public int? MilitaryServiceId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of <see cref="MilitaryService"/> entities that the user can choose from.
+        /// </summary>
+        public SelectList MilitaryServices { get; set; }
     }
 }

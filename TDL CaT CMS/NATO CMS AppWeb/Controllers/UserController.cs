@@ -325,6 +325,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             model.Nations = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
+            model.MilitaryServices = new SelectList(GetRepository<MilitaryService>().Get().OrderBy(service => service.Name), "Id", "Name");
+
             return model;
         }
 
@@ -905,6 +907,7 @@ namespace Nato.Cms.App.Web.Controllers
                 FirstName = entity.FirstName,
                 LastName = entity.LastName,
                 RankId = rankId,
+                MilitaryServiceId = entity.MilitaryService?.Id,
                 TitleId = titleId,
                 NationId = entity.Nationality.Id,
                 NsnDsn = entity.NsnDsn,
@@ -1014,6 +1017,7 @@ namespace Nato.Cms.App.Web.Controllers
                     AddressLine2 = user.AddressLine2,
                     Id = user.Id,
                     LastName = user.LastName,
+                    MilitaryServiceId = user.MilitaryService?.Id,
                     NationId = user.Nationality.Id,
                     NsnDsn = user.NsnDsn,
                     Organisation = user.Organisation,
