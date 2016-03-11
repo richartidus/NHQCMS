@@ -2,7 +2,7 @@
 @model Nato.Cms.App.Web.Models.StandardImsDocumentViewModel
 
 <h2>Document Details</h2>
-<div class=" panel panel-primary">
+<div class="panel panel-primary">
     <div class="panel-heading">
         <h3 class="panel-title">Summary</h3>
     </div>
@@ -87,5 +87,11 @@
 {
     Html.RenderPartial("_DetailsDraftPartial", Model.Draft);
 }
+
+@if (Model.CollaborationSummary != null)
+{
+    Html.RenderPartial("~/Views/Collaboration/_CollaborationMessages.cshtml", Model.CollaborationSummary);
+}
+
 
 @{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }
