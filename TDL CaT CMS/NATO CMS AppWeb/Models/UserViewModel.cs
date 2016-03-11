@@ -237,5 +237,15 @@ namespace Nato.Cms.App.Web.Models
         /// Whether the user this object represents is the same as the logged in user.
         /// </summary>
         public bool IsCurrentUser { get; set; }
+
+        /// <summary>
+        /// Gets or sets the military service the user is identified by.
+        /// </summary>
+        public MilitaryService MilitaryService { get; set; }
+
+        /// <summary>
+        /// The selected military service that the user is identified by.
+        /// </summary>
+        public int? MilitareServiceId { get; set; }
     }
 }
