@@ -189,7 +189,8 @@ function DownloadFile($FileUri, $OutputFilename)
     #>
 }
 
-function ToggleWebFeature($FeatureDisplayName, $RootWeb){
+function ToggleWebFeature($FeatureDisplayName, $RootWeb)
+{
 	$feature = Get-SPFeature | Where-Object { $_.DisplayName -eq $FeatureDisplayName }
 	$allWebsUnderRoot = Get-SPWeb -Site $RootWeb -Limit All
 
