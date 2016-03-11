@@ -1046,7 +1046,7 @@
     <Content Include="Views\ResetPassword\Index.cshtml" />
     <Content Include="Views\ResetPassword\Success.cshtml" />
     <Content Include="Views\ResetPassword\Reset.cshtml" />
-    <None Include="Views\ChangeProposalConverter\_ChangeProposalConverterPartialView.cshtml" />
+    <Content Include="Views\ChangeProposalConverter\_ChangeProposalConverterPartialView.cshtml" />
     <Content Include="Views\MilitaryService\Index.cshtml" />
     <Content Include="Views\MilitaryService\Details.cshtml" />
     <Content Include="Views\MilitaryService\New.cshtml" />
