@@ -526,7 +526,7 @@ input[type="checkbox"].input-validation-error {
 }
 
 .text-area {
-    max-width:none;
+    max-width: none;
 }
 
 .no-resize {
