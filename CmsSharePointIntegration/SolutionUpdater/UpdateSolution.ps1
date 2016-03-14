@@ -199,7 +199,7 @@ function UpgradeSiteFeature($FeatureDisplayName, $Site)
     Write-Host "Finished upgrading; now on version: $($Site.Features[$siteFeatureDefinition.Id].Version)."
 }
 
-function ToggleWebFeature($FeatureDisplayName, $RootWeb)
+function UpgradeWebFeature($FeatureDisplayName, $RootWeb)
 {
 	$feature = Get-SPFeature | Where-Object { $_.DisplayName -eq $FeatureDisplayName }
 	$allWebsUnderRoot = Get-SPWeb -Site $RootWeb -Limit All
@@ -211,6 +211,7 @@ function ToggleWebFeature($FeatureDisplayName, $RootWeb)
 			Write-Host "Toggling feature $($feature.DisplayName) on web $($web.Url)..." -NoNewline
 			Disable-SPFeature $feature.Id -Url $web.Url -Confirm:$false
 			Enable-SPFeature $feature.Id -Url $web.Url -Confirm:$false
+            $web.Features[$feature.Id].Upgrade($false)
 			Write-Host " Done."
 		}
 		else
@@ -312,7 +313,6 @@ if($installedSolution -ne $null)
 $currentFolder = Get-Location
 InstallSolution "$currentFolder\$solutionName"
 
-
-ToggleFeature "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" $rootWeb.Url
 UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature" -Site $rootWeb.Site
 UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature" -Site $rootWeb.Site
+UpgradeWebFeature "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" $rootWeb.Url
