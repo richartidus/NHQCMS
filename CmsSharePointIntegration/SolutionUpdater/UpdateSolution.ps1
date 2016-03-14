@@ -230,7 +230,7 @@ function GetRootWebContainingTemplate($TemplateName)
     $allFarmSites = Get-SPSite
 
     $rootWeb = $null
-    foreach($farmSite in $farmSites)
+    foreach($farmSite in $allFarmSites)
     {
         if(($farmSite.AllWebs | Select -ExpandProperty "WebTemplate") -contains $TemplateName)
         {
