@@ -402,7 +402,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else
                 {
-                    result = RedirectToAction("Extension", "Documents", new { @id = model.Ac322DocumentId });
+                    result = RedirectToAction("Extension", "Documents", new { id = model.Ac322DocumentId });
                 }
             }
             catch (EntityNotFoundException ex)
@@ -899,7 +899,7 @@ namespace Nato.Cms.App.Web.Controllers
                 type =>
                     type.IsDeprecated == false
                     && type.CanCreate
-                    && type.GroupTypeSubmissibleTo == @group.GroupType)
+                    && type.GroupTypeSubmissibleTo == group.GroupType)
                 .OrderBy(type => type.Name);
         }
 
