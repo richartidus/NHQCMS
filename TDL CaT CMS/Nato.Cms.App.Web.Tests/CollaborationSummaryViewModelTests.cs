@@ -27,14 +27,14 @@ namespace Nato.Cms.App.Web.Tests
                 {
                     Message = "This is a test collaboration message.",
                     Author = UserModels.GetValidUser(),
-                    TimeSubmitted = new System.DateTime(2016, 01, 01, 10, 30, 0)
+                    TimeSubmitted = new DateTime(2016, 01, 01, 10, 30, 0)
                 },
 
                 new CollaborationMessage()
                 {
                     Message = "This is a another test collaboration message.",
                     Author = UserModels.GetValidUser(),
-                    TimeSubmitted = new System.DateTime(2016, 01, 01, 8, 30, 0)
+                    TimeSubmitted = new DateTime(2016, 01, 01, 8, 30, 0)
                 }
             };
 
