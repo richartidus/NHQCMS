@@ -286,6 +286,25 @@ function GetRootWebContainingTemplate($TemplateName)
     #>
 }
 
+function WriteTitle($Title)
+{
+    Write-Host
+    Write-Host ("=" * ($Title.Length + 2))
+    Write-Host " $Title "
+    Write-Host ("=" * ($Title.Length + 2))
+
+    <#
+    .SYNOPSIS
+    Writes a title.
+
+    .DESCRIPTION
+    Writes a string to the console formatted to look like a title or heading.
+
+    .PARAMETER Title
+    String to use as a title.
+    #>
+}
+
 ###################
 # START OF SCRIPT #
 ###################
@@ -303,12 +322,7 @@ if($Confirm -eq $true)
 	}
 }
 
-$rootWeb = GetRootWebContainingTemplate "NCMS"
-if($rootWeb -eq $null)
-{
-    Exit
-}
-
+WriteTitle "Stage 1 - Retrieving Package"
 if($PackageUri -eq "" -and $PackageUri -eq [String]::Empty)
 {
     Write-Host "Skipping package download, using local package."
@@ -318,15 +332,27 @@ else
     DownloadFile $PackageUri $solutionName
 }
 
+WriteTitle "Stage 2 - Removing any Existing Packages"
 $installedSolution = Get-SPSolution -Identity:$solutionName -ErrorAction:SilentlyContinue
 if($installedSolution -ne $null)
 {
     FullUninstallSolution $installedSolution
 }
 
+WriteTitle "Stage 3 - Installing Package"
 $currentFolder = Get-Location
 InstallSolution "$currentFolder\$solutionName"
 
+WriteTitle "Stage 4 - Checking for Existing Installation"
+$rootWeb = GetRootWebContainingTemplate "NCMS"
+if($rootWeb -eq $null)
+{
+    Write-Host "Existing installation not found. Skipping upgrading and exiting."
+    Exit
+}
+
+WriteTitle "Stage 5 - Upgrading Existing Features"
 UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature" -Site $rootWeb.Site
 UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature" -Site $rootWeb.Site
-UpgradeWebFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" -Site $rootWeb.Url
+UpgradeWebFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" -RootWeb $rootWeb.Url
+Write-Host "Finished."
