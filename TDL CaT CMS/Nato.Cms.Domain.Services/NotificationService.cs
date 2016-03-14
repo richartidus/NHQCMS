@@ -161,7 +161,7 @@ namespace Nato.Cms.Domain.Services
             {
                 var notificationMessage = string.Format(
                     "Draft {0} document '{1}' has been checked in by {2} {3}.",
-                    document.Type.Name,
+                    document.DocumentNumber,
                     document.Title,
                     userCheckingIn.FirstName,
                     userCheckingIn.LastName);
@@ -193,7 +193,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage =
                     string.Format(
                         "{1} {2} has requested that draft document '{0}' should be published.",
-                        document.Title,
+                        document.DocumentNumber,
                         userRequestingPublish.FirstName,
                         userRequestingPublish.LastName);
 

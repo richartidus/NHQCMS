@@ -21,6 +21,11 @@ namespace Nato.Cms.Domain.Services.Tests
     [TestClass]
     public class NotificationServiceTests
     {
+        /// <summary>
+        /// The message that was sent via a <see cref="IMailHandler"/>.
+        /// </summary>
+        private MailMessage _sentMessage;
+
         public Mock<UnitOfWork> MockRepositoryFacade { get; private set; }
 
         /// <summary>
@@ -39,26 +44,9 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void NotifyDraftCheckedOut_GivenDocument_EmailContainsTheDocumentNumber()
         {
-            var sentMessage = default(MailMessage);
-            var mockMailHandler = NewMockMailHandler();
-            mockMailHandler
-                .Setup(handler => handler.SendMessage(It.IsAny<MailMessage>()))
-                .Callback<MailMessage>((message) => sentMessage = message);
-
-            var mockUrlService = new Mock<IUrlService>();
+            var document = NewDocument();
             var systemUser = SystemUserModels.GetValidSystemUser();
-            var notificationService = new NotificationService(MockRepositoryFacade.Object, mockMailHandler.Object, mockUrlService.Object);
-
-            var accounts = new List<Account>()
-            {
-                AccountModels.GetValidAccount()
-            };
-            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
-            MockRepositoryFacade.RegisterMockRepository(userRepo.Object);
-
-            var document = new Paper("13232323232", DocumentOwnerModel.GetValidNatoBody(1), new PaperDocumentType("Test Type", false), 1);
-            document.NewRevision(MeetingModels.GetValidMeeting(), new Classification("blah", false, 1), ReleasabilityModels.GetValidReleasability());
-
+            var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
                 "Draft document '{0}' has been checked out by {1} {2}.",
                 document.DocumentNumber,
@@ -67,7 +55,7 @@ namespace Nato.Cms.Domain.Services.Tests
 
             notificationService.NotifyDraftCheckedOut(document, systemUser);
 
-            Assert.IsTrue(sentMessage.Body.Contains(expectedMessage));
+            Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
         }
 
         /// <summary>
@@ -77,26 +65,9 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void NotifyDraftCheckOutDiscarded_GivenDocument_EmailContainsTheDocumentNumber()
         {
-            var sentMessage = default(MailMessage);
-            var mockMailHandler = NewMockMailHandler();
-            mockMailHandler
-                .Setup(handler => handler.SendMessage(It.IsAny<MailMessage>()))
-                .Callback<MailMessage>((message) => sentMessage = message);
-
-            var mockUrlService = new Mock<IUrlService>();
+            var document = NewDocument();
             var systemUser = SystemUserModels.GetValidSystemUser();
-            var notificationService = new NotificationService(MockRepositoryFacade.Object, mockMailHandler.Object, mockUrlService.Object);
-
-            var accounts = new List<Account>()
-            {
-                AccountModels.GetValidAccount()
-            };
-            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
-            MockRepositoryFacade.RegisterMockRepository(userRepo.Object);
-
-            var document = new Paper("13232323232", DocumentOwnerModel.GetValidNatoBody(1), new PaperDocumentType("Test Type", false), 1);
-            document.NewRevision(MeetingModels.GetValidMeeting(), new Classification("blah", false, 1), ReleasabilityModels.GetValidReleasability());
-
+            var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
                         "The check out on draft document '{0}' has been discarded by {1} {2}.",
                         document.DocumentNumber,
@@ -105,7 +76,83 @@ namespace Nato.Cms.Domain.Services.Tests
 
             notificationService.NotifyDraftCheckOutDiscarded(document, systemUser);
 
-            Assert.IsTrue(sentMessage.Body.Contains(expectedMessage));
+            Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
+        }
+
+        /// <summary>
+        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckedIn(Document, SystemUser)"/>
+        /// method is called.
+        /// </summary>
+        [TestMethod]
+        public void NotifyDraftCheckedIn_GivenDocument_EmailContainsTheDocumentNumber()
+        {
+            var document = NewDocument();
+            var systemUser = SystemUserModels.GetValidSystemUser();
+            var notificationService = NewNotificationServiceForDocumentStatusChanging();
+            var expectedMessage = string.Format(
+                    "Draft {0} document '{1}' has been checked in by {2} {3}.",
+                    document.DocumentNumber,
+                    document.Title,
+                    systemUser.FirstName,
+                    systemUser.LastName);
+
+            notificationService.NotifyDraftCheckedIn(document, systemUser);
+
+            Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
+        }
+
+        [TestMethod]
+        public void NotifyDraftPublishRequest_GivenDocument_EmailContainsTheDocumentNumber()
+        {
+            var document = NewDocument();
+            var systemUser = SystemUserModels.GetValidSystemUser();
+            var notificationService = NewNotificationServiceForDocumentStatusChanging();
+            var expectedMessage = string.Format(
+                        "{1} {2} has requested that draft document '{0}' should be published.",
+                        document.DocumentNumber,
+                        systemUser.FirstName,
+                        systemUser.LastName);
+
+            notificationService.NotifyDraftPublishRequest(document, systemUser);
+
+            Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage.Trim()));
+        }
+
+        /// <summary>
+        /// Creates a test document for testing purposes.
+        /// </summary>
+        /// <returns>New test document.</returns>
+        private Document NewDocument()
+        {
+            var document = new Paper("13232323232", DocumentOwnerModel.GetValidNatoBody(1), new PaperDocumentType("Test Type", false), 1);
+            document.NewRevision(MeetingModels.GetValidMeeting(), new Classification("New Classification", false, 1), ReleasabilityModels.GetValidReleasability());
+
+            return document;
+        }
+
+        /// <summary>
+        /// Create a notification service for changing a <see cref="Document"/> entity's status.
+        /// </summary>
+        /// <returns>New notification service for changing a <see cref="Document"/> entity's status.</returns>
+        private NotificationService NewNotificationServiceForDocumentStatusChanging()
+        {
+            var mockMailHandler = NewMockMailHandler();
+            mockMailHandler
+                .Setup(handler => handler.SendMessage(It.IsAny<MailMessage>()))
+                .Callback<MailMessage>((message) => _sentMessage = message);
+
+            var mockUrlService = new Mock<IUrlService>();
+            var notificationService = new NotificationService(MockRepositoryFacade.Object, mockMailHandler.Object, mockUrlService.Object);
+            var account = AccountModels.GetValidAccount();
+            account.Role = Models.Domain.Enums.Role.NatoHeadOfDelegation;
+            var accounts = new List<Account>()
+            {
+                account
+            };
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
+            MockRepositoryFacade.RegisterMockRepository(userRepo.Object);
+
+            return notificationService;
         }
 
         /// <summary>
