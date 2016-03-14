@@ -315,4 +315,4 @@ InstallSolution "$currentFolder\$solutionName"
 
 UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature" -Site $rootWeb.Site
 UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature" -Site $rootWeb.Site
-UpgradeWebFeature "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" $rootWeb.Url
+UpgradeWebFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" -Site $rootWeb.Url
