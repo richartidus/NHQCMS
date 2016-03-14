@@ -27,7 +27,10 @@ namespace Nato.Cms.Domain.Services.Tests
         /// </summary>
         private MailMessage _sentMessage;
 
-        public Mock<UnitOfWork> MockRepositoryFacade { get; private set; }
+        /// <summary>
+        /// Mock Unit Of Work to simulate interactions with the database.
+        /// </summary>
+        public Mock<UnitOfWork> MockUnitOfWork { get; private set; }
 
         /// <summary>
         /// Ran before each test is executed.
@@ -35,7 +38,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestInitialize]
         public void InitaliseTests()
         {
-            MockRepositoryFacade = UnitOfWorkMocker.MockUnitOfWork();
+            MockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
         }
 
         /// <summary>
@@ -193,7 +196,7 @@ namespace Nato.Cms.Domain.Services.Tests
                 .Callback<MailMessage>((message) => _sentMessage = message);
 
             var mockUrlService = new Mock<IUrlService>();
-            var notificationService = new NotificationService(MockRepositoryFacade.Object, mockMailHandler.Object, mockUrlService.Object);
+            var notificationService = new NotificationService(MockUnitOfWork.Object, mockMailHandler.Object, mockUrlService.Object);
             var account = AccountModels.GetValidAccount();
             account.Role = Models.Domain.Enums.Role.NatoHeadOfDelegation;
             var accounts = new List<Account>()
@@ -201,7 +204,7 @@ namespace Nato.Cms.Domain.Services.Tests
                 account
             };
             var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
-            MockRepositoryFacade.RegisterMockRepository(userRepo.Object);
+            MockUnitOfWork.RegisterMockRepository(userRepo.Object);
 
             return notificationService;
         }
@@ -217,6 +220,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var mockMailHandler = new Mock<IMailHandler>();
             mockMailHandler.Setup(handler => handler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
                 .Returns(new MailMessage());
+
             return mockMailHandler;
         }
     }
