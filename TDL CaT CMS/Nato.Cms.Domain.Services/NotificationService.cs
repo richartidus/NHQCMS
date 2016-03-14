@@ -103,7 +103,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage =
                     string.Format(
                         "The check out on draft document '{0}' has been discarded by {1} {2}.",
-                        document.Title,
+                        document.DocumentNumber,
                         userDiscardingCheckOut.FirstName,
                         userDiscardingCheckOut.LastName);
 
