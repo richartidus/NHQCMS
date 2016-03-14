@@ -568,7 +568,6 @@ namespace Nato.Cms.App.Web.Models.Documents
                 {
                     collaborationViewModel = new CollaborationSummaryViewModel(revision.ActiveCollaboration);
                 }
-
             }
 
             return collaborationViewModel;
