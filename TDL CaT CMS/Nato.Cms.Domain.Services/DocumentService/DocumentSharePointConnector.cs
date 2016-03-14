@@ -719,8 +719,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var timePassed = currentTime - startTime;
                 secondsSinceFirstCheck = timePassed.TotalSeconds;
             }
- while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT
-                     && revision.File.Type.Id != pdfFileType.Id);
+            while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT
+                   && revision.File.Type.Id != pdfFileType.Id);
 
             if (revision.File.Type.Id != pdfFileType.Id)
             {

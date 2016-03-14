@@ -22,8 +22,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
-        public NewDocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
-            : base(unitOfWork, currentUser)
+        public NewDocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, Group sourceGroup)
+            : base(unitOfWork, currentUser, sourceGroup)
         {
         }
 
@@ -33,15 +33,16 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <returns>New view model</returns>
         public override T Build()
         {
-            var viewModel = new T
+            ViewModelBeingBuilt = new T
             {
                 Classifications = GetClassificationsSelectList(),
                 Releasabilities = GetReleasabilitiesSelectList(),
                 OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice(),
-                OriginatorsChoice = GetOriginatorsChoiceModal()
+                OriginatorsChoice = GetOriginatorsChoiceModal(),
+                GroupId = SourceGroup.Id
             };
 
-            return viewModel;
+            return ViewModelBeingBuilt;
         }
 
         /// <summary>
@@ -59,7 +60,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                     releasabilityMembersHelper.PopulateCommunityNations(
                         new ReleasabilityMembersViewModel(),
                         GetRepository<Community>().GetNatoCommunity(),
-                        m_currentUser.Nationality)
+                        CurrentUser.Nationality)
             };
             return originatorsChoiceViewModelModal;
         }
@@ -70,7 +71,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <returns></returns>
         private SelectList GetReleasabilitiesSelectList()
         {
-            var releasabilityHelper = new ReleasabilityHelper(m_currentUser, GetRepository<Releasability>());
+            var releasabilityHelper = new ReleasabilityHelper(CurrentUser, GetRepository<Releasability>());
             return releasabilityHelper.GetReleasabilitiesSelectList();
         }
 
@@ -96,7 +97,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private GenericRepository<TEntity> GetRepository<TEntity>()
             where TEntity : DataStoreEntityBase
         {
-            return m_unitOfWork.GetRepository<TEntity>();
+            return UnitOfWork.GetRepository<TEntity>();
         }
     }
 }

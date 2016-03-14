@@ -25,15 +25,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
-        public NewImsDocumentViewModelFactoryBase(UnitOfWork unitOfWork, SystemUser currentUser)
-            : base(unitOfWork, currentUser)
+        public NewImsDocumentViewModelFactoryBase(UnitOfWork unitOfWork, SystemUser currentUser, Group sourceGroup)
+            : base(unitOfWork, currentUser, sourceGroup)
         {
         }
-
-        /// <summary>
-        /// Group that is the source of the document
-        /// </summary>
-        public Group SourceGroup { get; set; }
 
         /// <summary>
         /// Builds a new document view model
@@ -54,7 +49,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void SetupViewModel()
         {
-            var documentViewFactory = new NewDocumentViewModelFactory<T>(m_unitOfWork, m_currentUser);
+            var documentViewFactory = new NewDocumentViewModelFactory<T>(UnitOfWork, CurrentUser, SourceGroup);
 
             var viewModel = documentViewFactory.Build();
 
@@ -82,7 +77,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void PopulateAvailableActionOfficers()
         {
-            var actionOfficers = GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
+            var actionOfficers = UnitOfWork.GetRepository<User>().Get(user => user.AssociatedBody is SupportStaff)
                 .Select(
                     user =>
                         new

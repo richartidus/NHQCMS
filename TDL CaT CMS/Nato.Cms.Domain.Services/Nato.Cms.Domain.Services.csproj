@@ -77,6 +77,7 @@
     <Compile Include="DocumentService\MetadataSynchronization\Ims\Models\Ac322MetadataModel.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncException.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\MetadataSyncFactory.cs" />
+    <Compile Include="DocumentService\Models\IMS\NewMcmDocumentDetails.cs" />
     <Compile Include="DocumentService\Models\PresentationModel.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\BaseCapabilityTeamDocumentMetadataMapper.cs" />
     <Compile Include="DocumentService\SharePointMetadataMappers\CapabilityTeamDocumentMappers\ChangeProposalMetadataMapper.cs" />

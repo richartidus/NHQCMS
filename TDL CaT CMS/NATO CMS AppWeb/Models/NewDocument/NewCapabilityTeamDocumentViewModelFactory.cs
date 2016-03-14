@@ -16,23 +16,18 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
-        public NewCapabilityTeamDocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
-            : base(unitOfWork, currentUser)
+        public NewCapabilityTeamDocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, Group sourceGroup)
+            : base(unitOfWork, currentUser, sourceGroup)
         {
         }
 
-        /// <summary>
-        /// Capability team the document originates from
-        /// </summary>
-        public Group CapabilityTeam { get; set; }
-
         public override T Build()
         {
-            var documentFactory = new NewDocumentViewModelFactory<T>(m_unitOfWork, m_currentUser);
+            var documentFactory = new NewDocumentViewModelFactory<T>(UnitOfWork, CurrentUser, SourceGroup);
             var viewModel = documentFactory.Build();
 
-            viewModel.GroupId = CapabilityTeam.Id;
-            viewModel.GroupName = CapabilityTeam.Name;
+            viewModel.GroupId = SourceGroup.Id;
+            viewModel.GroupName = SourceGroup.Name;
 
             return viewModel;
         }
