@@ -1,0 +1,87 @@
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.Common.Mail;
+using Nato.Cms.Data;
+using Nato.Cms.Data.Tests;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.Tests.MockModels;
+using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Tests.MockModels;
+using System.Collections.Generic;
+using System.Net.Mail;
+
+namespace Nato.Cms.Domain.Services.Tests
+{
+    /// <summary>
+    /// Unit tests for the <see cref="NotificationService"/>.
+    /// </summary>
+    [TestClass]
+    public class NotificationServiceTests
+    {
+        public Mock<UnitOfWork> MockRepositoryFacade { get; private set; }
+
+        /// <summary>
+        /// Ran before each test is executed.
+        /// </summary>
+        [TestInitialize]
+        public void InitaliseTests()
+        {
+            MockRepositoryFacade = UnitOfWorkMocker.MockUnitOfWork();
+        }
+
+        /// <summary>
+        /// Ensure that the email body uses the Document Number for reference.
+        /// </summary>
+        [TestMethod]
+        public void NotifyDraftCheckedOut_GivenDocument_EmailContainsTheDocumentNumber()
+        {
+            var sentMessage = default(MailMessage);
+            var mockMailHandler = NewMockMailHandler();
+            mockMailHandler
+                .Setup(handler => handler.SendMessage(It.IsAny<MailMessage>()))
+                .Callback<MailMessage>((message) => sentMessage = message);
+
+            var mockUrlService = new Mock<IUrlService>();
+            var systemUser = SystemUserModels.GetValidSystemUser();
+            var notificationService = new NotificationService(MockRepositoryFacade.Object, mockMailHandler.Object, mockUrlService.Object);
+
+            var accounts = new List<Account>()
+            {
+                AccountModels.GetValidAccount()
+            };
+
+            var document = new Paper("13232323232", DocumentOwnerModel.GetValidNatoBody(1), new PaperDocumentType("Test Type", false), 1);
+            document.NewRevision(MeetingModels.GetValidMeeting(), new Classification("blah", false, 1), ReleasabilityModels.GetValidReleasability());
+
+            var expectedMessage = string.Format(
+                "Draft document '{0}' has been checked out by {1} {2}.",
+                document.DocumentNumber,
+                systemUser.FirstName,
+                systemUser.LastName);
+
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
+            MockRepositoryFacade.RegisterMockRepository(userRepo.Object);
+
+            notificationService.NotifyDraftCheckedOut(document, systemUser);
+
+            Assert.IsTrue(sentMessage.Body.Contains(expectedMessage));
+        }
+
+        /// <summary>
+        /// Create a new mock mail handler, with the <see cref="IMailHandler.NewMailMessageFromSystem(string, string)"/> mocked to return a default
+        /// instance of the <see cref="MailMessage"/> class.
+        /// </summary>
+        /// <returns>New mock mail handler, with the <see cref="IMailHandler.NewMailMessageFromSystem(string, string)"/> mocked to return a default
+        /// instance of the <see cref="MailMessage"/> class.</returns>
+        private Mock<IMailHandler> NewMockMailHandler()
+        {
+            var mockMailHandler = new Mock<IMailHandler>();
+            mockMailHandler.Setup(handler => handler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
+                .Returns(new MailMessage());
+            return mockMailHandler;
+        }
+    }
+}

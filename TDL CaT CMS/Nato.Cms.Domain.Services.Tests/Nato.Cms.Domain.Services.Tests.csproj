@@ -89,6 +89,7 @@
     <Compile Include="MilitaryServiceServices\MilitaryServiceServiceTests.cs" />
     <Compile Include="MockModels\SystemUserModels.cs" />
     <Compile Include="MvcUrlServiceTests.cs" />
+    <Compile Include="NotificationServiceTests.cs" />
     <Compile Include="PermissionService\PermissionChecker_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="RecordOfMovementAndRevisionsDataBlockWriterTests.cs" />
