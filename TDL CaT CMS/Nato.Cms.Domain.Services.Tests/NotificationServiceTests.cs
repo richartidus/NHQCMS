@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests.MockModels;
+using System;
 using System.Collections.Generic;
 using System.Net.Mail;
 
@@ -101,6 +102,10 @@ namespace Nato.Cms.Domain.Services.Tests
             Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
         }
 
+        /// <summary>
+        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftPublishRequest(Document, SystemUser)"/>
+        /// method is called.
+        /// </summary>
         [TestMethod]
         public void NotifyDraftPublishRequest_GivenDocument_EmailContainsTheDocumentNumber()
         {
@@ -119,13 +124,36 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
+        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftPublish(Document)"/>
+        /// method is called.
+        /// </summary>
+        [TestMethod]
+        public void NotifyDraftPublish_GivenDocument_EmailContainsTheDocumentNumber()
+        {
+            var document = NewDocument();
+            var notificationService = NewNotificationServiceForDocumentStatusChanging();
+            var expectedMessage = string.Format(
+                    "{0} has published '{1}' to the {2} group.",
+                    document.Originator.Name,
+                    document.DocumentNumber,
+                    document.GetLatestRevision().Meeting.Group.Name);
+
+            notificationService.NotifyDraftPublish(document);
+
+            Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage.Trim()));
+        }
+
+        /// <summary>
         /// Creates a test document for testing purposes.
         /// </summary>
         /// <returns>New test document.</returns>
         private Document NewDocument()
         {
             var document = new Paper("13232323232", DocumentOwnerModel.GetValidNatoBody(1), new PaperDocumentType("Test Type", false), 1);
-            document.NewRevision(MeetingModels.GetValidMeeting(), new Classification("New Classification", false, 1), ReleasabilityModels.GetValidReleasability());
+            var meeting = new Meeting(1, new DateTime(1999, 2, 1), new DateTime(2000, 2, 3), GroupModels.GetValidGroup());
+            document.NewRevision(meeting, new Classification("New Classification", false, 1), ReleasabilityModels.GetValidReleasability());
+            document.Draft.SetToApproved(DateTime.UtcNow);
+            document.NewRevision(meeting, new Classification("New Classification", false, 1), ReleasabilityModels.GetValidReleasability());
 
             return document;
         }
