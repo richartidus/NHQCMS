@@ -10,6 +10,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -47,7 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Name = nation.Name,
                         Abbreviation = nation.Abbreviation,
                         ShortAbbreviation = nation.ShortAbbreviation,
-                        CommunityName = nation.Community.Name,
+                        CommunityNames = nation.Communities.Select(community => community.Name),
                         IsArchived = nation.Archived
                     }).OrderBy(nation => nation.Name);
 
@@ -62,8 +64,8 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New()
         {
             var model = new NationViewModel();
-
-            model.Communities = GetCommunitiesList(model.CommunityId);
+            var communities = GetRepository<Community>().Get();
+            model.Communities = CheckableListTableHelpers.EntitiesToCheckableList(communities, community => community.Name);
 
             return View("New", model);
         }
@@ -91,11 +93,30 @@ namespace Nato.Cms.App.Web.Controllers
                 Name = nation.Name,
                 Abbreviation = nation.Abbreviation,
                 ShortAbbreviation = nation.ShortAbbreviation,
-                CommunityId = nation.CommunityId
+                Communities = GetCommunitiesListForViewModel(nation)
             };
 
-            model.Communities = new SelectList(GetRepository<Community>().Get(), "Id", "Name", model.CommunityId);
             return model;
+        }
+
+        /// <summary>
+        /// Retrieve the list of communities for a view model, derived from a domain model.
+        /// </summary>
+        /// <param name="nation">Nation to retrieve communities from.</param>
+        /// <returns>List of communities for a view model, derived from a domain model.</returns>
+        private IEnumerable<CheckableListTableViewModel> GetCommunitiesListForViewModel(Nation nation)
+        {
+            var communities = GetRepository<Community>().Get();
+            var checkedListTable = CheckableListTableHelpers.EntitiesToCheckableList(communities, community => community.Name);
+            foreach (var checkedListItem in checkedListTable)
+            {
+                if (nation.Communities.Any(community => community.Id == checkedListItem.Id))
+                {
+                    checkedListItem.Checked = true;
+                }
+            }
+
+            return checkedListTable;
         }
 
         /// <summary>
@@ -109,21 +130,34 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Abbreviation = model.Abbreviation,
                 ShortAbbreviation = model.ShortAbbreviation,
-                CommunityId = model.CommunityId
+                Communities = ConvertCommunitiesListToDomainModel(model.Communities)
             };
 
             return nation;
         }
 
         /// <summary>
-        /// Get a SelectList of communities
+        /// Retrieve all of the <see cref="Community"/> entities that have been selected within the view model.
         /// </summary>
-        /// <param name="initialSelection">The option to be selected by default</param>
-        /// <returns>A SelectList of communities</returns>
-        private SelectList GetCommunitiesList(int initialSelection = 0)
+        /// <param name="communityViewModels">View models containing which communities have been selected.</param>
+        /// <returns>All of the communities that have been selected within the view model.</returns>
+        private ICollection<Community> ConvertCommunitiesListToDomainModel(IEnumerable<CheckableListTableViewModel> communityViewModels)
         {
-            var communityList = new SelectList(GetRepository<Community>().Get(), "Id", "Name", initialSelection);
-            return communityList;
+            var communities = new List<Community>();
+            var communityRepo = GetRepository<Community>();
+            if (communityViewModels != null)
+            {
+                foreach (var communityViewModel in communityViewModels)
+                {
+                    if (communityViewModel.Checked)
+                    {
+                        var community = communityRepo.Get(communityViewModel.Id);
+                        communities.Add(community);
+                    }
+                }
+            }
+
+            return communities;
         }
 
         /// <summary>
@@ -143,7 +177,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The prepared view</returns>
         protected ActionResult PrepareNewView(NationViewModel model)
         {
-            model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
         }
 
@@ -164,14 +197,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         protected ActionResult PrepareUpdateView(NationViewModel model)
         {
-            model.Communities = GetCommunitiesList(model.CommunityId);
             return View(model);
         }
 
         protected ActionResult PrepareArchiveView(NationViewModel model)
         {
             var nation = GetRepository<Nation>().Get(model.Id);
-            model.CommunityName = nation.Community.Name;
+            model.CommunityNames = nation.Communities.Select(community => community.Name);
 
             return View(model);
         }
@@ -182,7 +214,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Action for creating a new object of type <see cref="TEntity"/> in the datastore
+        /// Action for creating a new object of type <see cref="TEntity"/> in the data store
         /// </summary>
         /// <param name="model">Model containing details of new entity</param>
         /// <returns>Action result</returns>
@@ -191,6 +223,7 @@ namespace Nato.Cms.App.Web.Controllers
         public virtual ActionResult New([Bind(Exclude = "Id")] NationViewModel model)
         {
             ActionResult view;
+            ValidateCommunitySelected(model);
 
             if (ModelState.IsValid)
             {
@@ -213,6 +246,19 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Validate that a <see cref="Community"/> has been selected within the view model, and add
+        /// <see cref="ModelState"/> errors if not.
+        /// </summary>
+        /// <param name="model">View model containing information provided from the view.</param>
+        private void ValidateCommunitySelected(NationViewModel model)
+        {
+            if (model == null || model.Communities.All(community => community.Checked == false))
+            {
+                ModelState.AddModelError(nameof(model.Communities), "A nation must have at least one Community associated.");
+            }
         }
 
         /// <summary>
@@ -293,13 +339,14 @@ namespace Nato.Cms.App.Web.Controllers
         public virtual ActionResult Update(NationViewModel model)
         {
             ActionResult returnView;
+            ValidateCommunitySelected(model);
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var entity = ConvertToDomainModel(model);
-                    GetRepository<Nation>().Save(entity);
+                    var nationToUpdate = GetNationToUpdate(model);
+                    GetRepository<Nation>().Save(nationToUpdate);
                     returnView = PrepareUpdateActionSuccessRedirect(model);
                 }
                 catch (Exception ex)
@@ -314,6 +361,28 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnView;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="Nation"/> to update, constructed from a view model.
+        /// </summary>
+        /// <param name="model">View model containing information to update the entity with.</param>
+        /// <returns><see cref="Nation"/> to update, constructed from a view model.</returns>
+        private Nation GetNationToUpdate(NationViewModel model)
+        {
+            var nationToUpdate = GetRepository<Nation>().Get(model.Id);
+            nationToUpdate.Name = model.Name;
+            nationToUpdate.Abbreviation = model.Abbreviation;
+            nationToUpdate.ShortAbbreviation = model.ShortAbbreviation;
+
+            foreach (var community in nationToUpdate.Communities.ToList())
+            {
+                nationToUpdate.Communities.Remove(community);
+            }
+
+            nationToUpdate.Communities = ConvertCommunitiesListToDomainModel(model.Communities);
+
+            return nationToUpdate;
         }
 
         [HttpGet]

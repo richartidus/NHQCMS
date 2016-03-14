@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -120,23 +122,66 @@ namespace Nato.Cms.Models.Domain.Tests
             var nation = new Nation("Test");
             var community = new Community("European Atlantic Partnership Council", "EAPC");
 
-            nation.Community = community;
+            nation.Communities.Add(community);
 
-            Assert.AreEqual(community.Name, nation.Community.Name);
+            Assert.IsTrue(nation.Communities.Contains(community));
         }
 
         /// <summary>
-        /// Make sure the CommunityId property can be correctly set/retrieved
+        /// Ensure that the IsInReleasability method in Nation works with a list of <see cref="Community"/>.
         /// </summary>
         [TestMethod]
-        public void SetCommunityId_Test()
+        public void IsInReleasability_GivenReleasabilities_IsContainedInListOfCommunities()
         {
-            var communityId = 1;
+            var nation = GetNationWithValidCommunity();
 
-            var nation = new Nation("Test");
-            nation.CommunityId = communityId;
+            // A Releasability containing the same community as the nation.
+            var releasability = new Releasability("Test Releasability")
+            {
+                Communities = new List<Community>
+                {
+                    CommunityModels.GetValidCommunity()
+                }
+            };
 
-            Assert.AreEqual(communityId, nation.CommunityId);
+            Assert.IsTrue(nation.IsInReleasability(releasability));
+        }
+
+        /// <summary>
+        /// Check if the Nation is contained in the Nations of the Releasability.
+        /// </summary>
+        [TestMethod]
+        public void IsInReleasability_GivenReleasability_EnsuresThisNationIsContainedWithinReleasability()
+        {
+            var nation = GetNationWithValidCommunity();
+
+            // Add the nation to the Releasability.
+            var releasability = new Releasability("Test Releasability")
+            {
+                Nations = new List<Nation> { nation }
+            };
+
+            Assert.IsTrue(nation.IsInReleasability(releasability));
+        }
+
+        /// <summary>
+        /// Gets a Nation with a valid community.
+        /// </summary>
+        /// <returns>Nation with a valid community.</returns>
+        private Nation GetNationWithValidCommunity()
+        {
+            var communities = new List<Community>
+            {
+                CommunityModels.GetValidCommunity(),
+                new Community("Second Community", "DEF")
+            };
+
+            var nation = new Nation("Test")
+            {
+                Communities = communities
+            };
+
+            return nation;
         }
     }
 }

@@ -39,19 +39,19 @@ namespace Nato.Cms.App.Web.Helpers
         /// <typeparam name="T">The source entity type.</typeparam>
         /// <param name="entities">The source entities to convert.</param>
         /// <param name="labelProperty">The property to use as a label in views.</param>
-        /// <param name="linkedEntityProperty">The property containing the object the source object is linked to.</param>
+        /// <param name="linkedEntityIds">The ids the source object is linked to.</param>
         /// <returns>List of LinkedCheckableListTableViewModel for use in views.</returns>
         public static List<LinkedCheckableListTableViewModel> EntitiesToLinkedCheckableList<T>(
             IEnumerable<T> entities,
             Func<T, string> labelProperty,
-            Func<T, IDataStoreEntity> linkedEntityProperty)
+            Func<T, IEnumerable<int>> linkedEntityIds)
             where T : IDataStoreEntity
         {
             var linkedCheckableList = entities.Select(
                 entity => new LinkedCheckableListTableViewModel
                 {
                     Id = entity.Id,
-                    LinkedId = linkedEntityProperty(entity).Id,
+                    LinkedIds = linkedEntityIds(entity),
                     Label = labelProperty(entity)
                 });
 

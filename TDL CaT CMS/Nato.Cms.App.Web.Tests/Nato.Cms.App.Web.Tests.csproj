@@ -132,6 +132,7 @@
     <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
     <Compile Include="MockModels\MilitaryServiceViewModels.cs" />
     <Compile Include="ModelTests\MilitaryServiceViewModelTests.cs" />
+    <Compile Include="JsonResultModels\CollaboratorsJsonResult.cs" />
     <Compile Include="NatoAgencyControllerTests.cs" />
     <Compile Include="MainViewControllerTests.cs" />
     <Compile Include="PlatformDetailsViewTests.cs" />

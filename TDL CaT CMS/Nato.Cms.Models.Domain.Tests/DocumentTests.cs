@@ -165,7 +165,6 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Helper method that adds a revision to the supplied document
         /// </summary>
         /// <param name="document">Document to add revision for</param>
-        /// <param name="revisionNumber">Revision number of the new revision</param>
         private void AddDraftRevisionToDocument(CapabilityTeamDocument document)
         {
             var newRevision = document.NewRevision(Meeting, Classification, Releasability);
