@@ -18,6 +18,19 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         }
 
         /// <summary>
+        /// Gets a mock revision that can be further edited, containing its document.
+        /// </summary>
+        /// <param name="document">Document that is contained within the revision.</param>
+        /// <returns>Mock revision that can be further edited, containing its document.</returns>
+        public static Mock<Revision> GetValidRevisionWithDocument(Document document)
+        {
+            var revision = GetValidRevisionMock();
+            revision.Setup(rev => rev.Document).Returns(document);
+
+            return revision;
+        }
+
+        /// <summary>
         /// Gets a mock of a revision that can be further edited
         /// </summary>
         /// <returns></returns>

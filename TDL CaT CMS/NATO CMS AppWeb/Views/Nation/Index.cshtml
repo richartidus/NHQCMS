@@ -19,7 +19,7 @@
             <th>@Html.DisplayNameFor(model => model.Name)</th>
             <th>@Html.DisplayNameFor(model => model.Abbreviation)</th>
             <th>@Html.DisplayNameFor(model => model.ShortAbbreviation)</th>
-            <th>@Html.DisplayNameFor(model => model.CommunityName)</th>
+            <th>@Html.DisplayNameFor(model => model.CommunityNames)</th>
             <th class="dt-no-sort"></th>
         </tr>
         </thead>
@@ -33,9 +33,9 @@
                     <td class="grayout">@item.Name</td>
                     <td class="grayout">@Html.DisplayFor(modelItem => item.Abbreviation)</td>
                     <td class="grayout">@Html.DisplayFor(modelItem => item.ShortAbbreviation)</td>
-                    <td class="grayout">@Html.DisplayFor(modelItem => item.CommunityName)</td>
+                    <td class="grayout">@Html.DisplayFor(modelItem => item.CommunityNames, "_StringList")</td>
                     <td class="grayout text-right">
-                        <button class="btn btn-default reInstate" data-url="@Url.Action("Reinstate", "Nation", new { id = item.Id })">Reinstate</button>
+                        <button class="btn btn-sm btn-default reInstate" data-url="@Url.Action("Reinstate", "Nation", new { id = item.Id })">Reinstate</button>
                     </td>
                 </tr>
             }
@@ -45,7 +45,7 @@
                     <td>@Html.ActionLink(item.Name, "Update", "Nation", new { item.Id }, null)</td>
                     <td>@Html.DisplayFor(modelItem => item.Abbreviation)</td>
                     <td>@Html.DisplayFor(modelItem => item.ShortAbbreviation)</td>
-                    <td>@Html.DisplayFor(modelItem => item.CommunityName)</td>
+                    <td>@Html.DisplayFor(modelItem => item.CommunityNames, "_StringList")</td>
                     <td class="text-right">@Html.ActionLink("Archive", "Archive", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
                 </tr>
             }

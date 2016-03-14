@@ -86,6 +86,11 @@ textarea {
     vertical-align: middle !important;
 }
 
+/* Rule to make lists in a table cell vertically aligned correctly. */
+.table > tbody > tr > td > ul {
+    margin-bottom: 0;
+}
+
 /* Scrollable drop-down menu for long menus */
 /* See: http://stackoverflow.com/questions/19227496/scrollable-menu-with-bootstrap-3-menu-expanding-its-container-when-it-should-n */
 .scrollable-menu {

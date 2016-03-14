@@ -65,7 +65,7 @@ namespace Nato.Cms.App.Web.Helpers
             viewModel.NationsList = CheckableListTableHelpers.EntitiesToLinkedCheckableList(
                 nations,
                 nation => nation.Name,
-                nation => nation.Community);
+                nation => nation.Communities.Select(community => community.Id));
             if (forcedNation != null)
             {
                 CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.NationsList, forcedNation);

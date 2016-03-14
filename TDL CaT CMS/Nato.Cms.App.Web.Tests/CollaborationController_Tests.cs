@@ -1,11 +1,15 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Web.Helpers;
 using System.Web.Mvc;
+using System.Web.Script.Serialization;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Tests.Helpers;
+using Nato.Cms.App.Web.Tests.JsonResultModels;
 using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
@@ -18,6 +22,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -224,6 +229,59 @@ namespace Nato.Cms.App.Web.Tests
             {
                 // Nothing to do here, expected behavior was observed
             }
+        }
+
+        /// <summary>
+        /// Test that searching for a collaborator returns the collaborator
+        /// that is included within the community.
+        /// </summary>
+        [TestMethod]
+        public void SearchForCollaborator_GivenDocument_ReturnsTheCorrectUserForCommunity()
+        {
+            // Declare objects required for testing.
+            const int documentId = 123;
+            const string userName = "Foo Bar";
+            var accounts = new List<Account>
+            {
+                AccountModels.GetValidAccount()
+            };
+
+            var account = new Account(1)
+            {
+                Activated = true,
+                Group = new CapabilityTeam("Test Capability Team")
+            };
+
+            var nation = NationModels.GetValidNation();
+            var document = new ChangeProposal("TDL-SD-1428-P516-GBR-M13", nation, null, 1428, null, documentId);
+            var revision = RevisionModels.GetValidRevisionWithDocument(document).Object;
+            revision.Meeting = MeetingModels.GetValidMeeting();
+            var community = CommunityModels.GetValidCommunity();
+            community.IsNatoCommunity = true;
+            revision.Releasability.Communities = new List<Community>() { community };
+            revision.Releasability.Nations = new List<Nation>() { new Nation("Test Nation", 6666) };
+            revision.SetToDraft();
+            document.Revisions.Add(revision);
+
+            // Setup mock repositories and controller.
+            var mockRepositories = UnitOfWorkMocker.MockUnitOfWork();
+            var mockAccountRepository = new Mock<GenericRepository<Account>>(MockBehavior.Loose);
+            var mockDocumentRepository = new Mock<GenericRepository<Document>>();
+            mockDocumentRepository.Setup(repository => repository.Get(documentId))
+                .Returns(document);
+            mockRepositories.RegisterMockRepository(mockDocumentRepository.Object);
+            mockRepositories.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup(account).Object);
+            mockAccountRepository.Setup(repository => repository.Get(It.IsAny<bool>()))
+                .Returns(accounts);
+            mockRepositories.RegisterMockRepository(mockAccountRepository.Object);
+            var collaborationController = GetCollaborationController(mockRepositories);
+
+            // Retrieve JSON from controller action.
+            var json = collaborationController.SearchForCollaborator(123, userName);
+
+            // Deserialize JSON result and Assert.
+            var results = new JavaScriptSerializer().Deserialize<CollaboratorsJsonResult[]>(Json.Encode(json.Data));
+            Assert.AreEqual(userName, results.First().Name);
         }
     }
 }

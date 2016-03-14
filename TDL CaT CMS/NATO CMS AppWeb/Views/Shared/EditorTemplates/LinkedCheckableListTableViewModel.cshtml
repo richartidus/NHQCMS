@@ -1,9 +1,8 @@
 ﻿@model Nato.Cms.App.Web.Models.LinkedCheckableListTableViewModel
 
-<tr data-linked_id="@Html.DisplayFor(model => model.LinkedId)">
+<tr data-linked_id="@Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.LinkedIds))">
     <td>
         @Html.HiddenFor(model => model.Id)
-        @Html.HiddenFor(model => model.LinkedId)
         @Html.HiddenFor(model => model.Label)
         @Html.DisplayFor(model => model.Label)
     </td>

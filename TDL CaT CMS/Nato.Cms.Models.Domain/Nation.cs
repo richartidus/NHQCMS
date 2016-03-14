@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Validators;
+using System.Linq;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -95,14 +96,9 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Gets or sets ID of the community this nation belongs to.
+        /// Gets or sets the list of Communities for this Nation.
         /// </summary>
-        public int CommunityId { get; set; }
-
-        /// <summary>
-        /// Gets or sets community this nation belongs to.
-        /// </summary>
-        public virtual Community Community { get; set; }
+        public virtual ICollection<Community> Communities { get; set; } = new List<Community>();
 
         /// <summary>
         /// Gets or sets releasabilities the nation belongs to.
@@ -119,7 +115,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns>True if the nation is in the releasability, false otherwise.</returns>
         public bool IsInReleasability(Releasability releasability)
         {
-            return releasability.Communities.Contains(Community) || releasability.Nations.Contains(this);
+            return Communities.Any(community => releasability.Communities.Contains(community) || releasability.Nations.Contains(this));
         }
 
         /// <summary>
