@@ -144,6 +144,30 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
+        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftRejection(Document, SystemUser, string)"/>
+        /// method is called.
+        /// </summary>
+        [TestMethod]
+        public void NotifyDraftRejection_GivenDocument_EmailContainsTheDocumentNumber()
+        {
+            var reason = "There was a spelling mistake";
+            var document = NewDocument();
+            var systemUser = SystemUserModels.GetValidSystemUser();
+            var notificationService = NewNotificationServiceForDocumentStatusChanging();
+            var expectedMessage = string.Format(
+                        "{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" +
+                        Environment.NewLine + "{3}",
+                        document.DocumentNumber,
+                        systemUser.FirstName,
+                        systemUser.LastName,
+                        reason);
+
+            notificationService.NotifyDraftRejection(document, systemUser, reason);
+
+            Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage.Trim()));
+        }
+
+        /// <summary>
         /// Creates a test document for testing purposes.
         /// </summary>
         /// <returns>New test document.</returns>

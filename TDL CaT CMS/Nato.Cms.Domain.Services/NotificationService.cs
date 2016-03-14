@@ -254,7 +254,7 @@ namespace Nato.Cms.Domain.Services
                     string.Format(
                         "{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" +
                         Environment.NewLine + "{3}",
-                        document.Title,
+                        document.DocumentNumber,
                         userRejectingDraft.FirstName,
                         userRejectingDraft.LastName,
                         reason);
