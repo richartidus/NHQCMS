@@ -91,9 +91,8 @@ namespace Nato.Cms.Domain.Services.Tests
             var systemUser = SystemUserModels.GetValidSystemUser();
             var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
-                    "Draft {0} document '{1}' has been checked in by {2} {3}.",
+                    "Draft document '{0}' has been checked in by {1} {2}.",
                     document.DocumentNumber,
-                    document.Title,
                     systemUser.FirstName,
                     systemUser.LastName);
 
