@@ -161,7 +161,8 @@ namespace Nato.Cms.Domain.Services
             foreach (var userToNotify in usersToNotify)
             {
                 var notificationMessage = string.Format(
-                    "Draft document '{0}' has been checked in by {1} {2}.",
+                    "Draft {0} document '{1}' has been checked in by {2} {3}.",
+                    document.Type.Name,
                     document.Title,
                     userCheckingIn.FirstName,
                     userCheckingIn.LastName);
