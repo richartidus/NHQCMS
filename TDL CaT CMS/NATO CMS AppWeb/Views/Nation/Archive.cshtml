@@ -33,8 +33,8 @@
                 <td>@Html.DisplayTextFor(item => item.ShortAbbreviation) @Html.HiddenFor(item => item.ShortAbbreviation)</td>
             </tr>
             <tr>
-                <td>@Html.DisplayNameFor(item => item.CommunityName)</td>
-                <td>@Html.DisplayTextFor(item => item.CommunityName) @Html.HiddenFor(item => item.CommunityId)</td>
+                <td>@Html.DisplayNameFor(item => item.Communities)</td>
+                <td>@Html.DisplayFor(item => item.CommunityNames, "_StringList")</td>
             </tr>
             </tbody>
         </table>

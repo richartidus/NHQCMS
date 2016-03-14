@@ -111,13 +111,20 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return accRepo;
         }
 
+        /// <summary>
+        /// Returns a new Mock <see cref="Nation"/> repository with test data.
+        /// </summary>
+        /// <returns>New Mock Nation repository with test data.</returns>
         public static Mock<GenericRepository<Nation>> MockNationSetup()
         {
             Nation nation = new Nation("United Kingdom", 1)
             {
                 Abbreviation = "GBR",
                 ShortAbbreviation = "GB",
-                Community = MockCommunitySetup().Object.Get().First()
+                Communities = new List<Community>()
+                {
+                    MockCommunitySetup().Object.Get().First()
+                }
             };
 
             var nationRepo = new Mock<GenericRepository<Nation>>();
@@ -161,11 +168,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             User user = new User(1)
             {
-                FirstName = "Jack",
-                LastName = "Madderson",
+                FirstName = "Foo",
+                LastName = "Bar",
                 Organisation = "borwell",
                 Position = "test",
-                Email = "jack.madderson@borwell.com",
+                Email = "foo.bar@borwell.com",
                 Phone = "54619169615",
                 AddressLine1 = "Malvern Hills Science Park",
                 AddressLine2 = "Unit 32",
@@ -189,7 +196,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
             var userRepo =
                 RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
-                    new List<User>() { user });
+                    new List<User> { user });
 
             return userRepo;
         }
@@ -244,13 +251,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             List<Community> communities = new List<Community>()
             {
-                new Community("North Atlantic Treaty Organisation", "NATO") { IsNatoCommunity = true },
-                new Community("European Atlantic Partnership Council", "EAPC"),
-                new Community("Partnership for Peace", "PfP")
+                new Community("North Atlantic Treaty Organisation", "NATO", 1) { IsNatoCommunity = true },
+                new Community("European Atlantic Partnership Council", "EAPC", 2),
+                new Community("Partnership for Peace", "PfP", 3)
             };
 
             var mockCommunityRepo = new Mock<GenericRepository<Community>>();
             mockCommunityRepo.Setup(m => m.Get(false)).Returns(communities);
+            mockCommunityRepo.Setup(m => m.Get(It.IsAny<int>())).Returns<int>((id) =>
+            {
+                return communities.FirstOrDefault(community => community.Id == id);
+            });
 
             return mockCommunityRepo;
         }

@@ -273,7 +273,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             if (m_accessRequest.NationId != 0)
             {
                 var selectedNationality = m_unitOfWork.GetRepository<Nation>().Get(m_accessRequest.NationId);
-                if (!selectedNationality.Community.IsNatoCommunity)
+                if (!selectedNationality.Communities.Any(community => community.IsNatoCommunity))
                 {
                     m_result.AddFieldError(
                         GetFieldName<IAccessRequest, int>(field => field.NationId),

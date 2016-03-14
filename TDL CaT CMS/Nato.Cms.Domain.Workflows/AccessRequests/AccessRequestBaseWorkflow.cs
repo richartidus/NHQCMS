@@ -347,7 +347,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>The correct role for the request.</returns>
         protected Role GetNatoOrLimitedRole(Nation nationality, Role targetRole)
         {
-            if (!nationality.Community.IsNatoCommunity)
+            if (!nationality.Communities.Any(community => community.IsNatoCommunity))
             {
                 targetRole = GetLimitedRole(targetRole);
             }

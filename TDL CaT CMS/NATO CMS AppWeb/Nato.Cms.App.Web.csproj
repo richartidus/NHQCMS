@@ -1051,6 +1051,7 @@
     <Content Include="Views\MilitaryService\Details.cshtml" />
     <Content Include="Views\MilitaryService\New.cshtml" />
     <Content Include="Views\MilitaryService\Archive.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_StringList.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
