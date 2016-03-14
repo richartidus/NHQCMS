@@ -189,6 +189,16 @@ function DownloadFile($FileUri, $OutputFilename)
     #>
 }
 
+function UpgradeSiteFeature($FeatureDisplayName, $Site)
+{
+    Write-Host "Upgrading feature '$FeatureDisplayName' on '$Site'..."
+    $siteFeatureDefinition = Get-SPFeature -Site $Site -Limit ALL | Where-Object { $_.Scope -eq "SITE" -and $_.DisplayName -eq $FeatureDisplayName }
+
+    Write-Host "Current version: $($Site.Features[$siteFeatureDefinition.Id].Version)."
+    $Site.Features[$siteFeatureDefinition.Id].Upgrade($false)
+    Write-Host "Finished upgrading; now on version: $($Site.Features[$siteFeatureDefinition.Id].Version)."
+}
+
 function ToggleWebFeature($FeatureDisplayName, $RootWeb)
 {
 	$feature = Get-SPFeature | Where-Object { $_.DisplayName -eq $FeatureDisplayName }
@@ -302,6 +312,7 @@ if($installedSolution -ne $null)
 $currentFolder = Get-Location
 InstallSolution "$currentFolder\$solutionName"
 
-psconfig -cmd upgrade -inplace b2b
 
 ToggleFeature "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" $rootWeb.Url
+UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature" -Site $rootWeb.Site
+UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature" -Site $rootWeb.Site
