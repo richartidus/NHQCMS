@@ -33,7 +33,8 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that the email body uses the Document Number for reference.
+        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckedOut(Document, SystemUser)"/>
+        /// method is called.
         /// </summary>
         [TestMethod]
         public void NotifyDraftCheckedOut_GivenDocument_EmailContainsTheDocumentNumber()
@@ -52,6 +53,8 @@ namespace Nato.Cms.Domain.Services.Tests
             {
                 AccountModels.GetValidAccount()
             };
+            var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
+            MockRepositoryFacade.RegisterMockRepository(userRepo.Object);
 
             var document = new Paper("13232323232", DocumentOwnerModel.GetValidNatoBody(1), new PaperDocumentType("Test Type", false), 1);
             document.NewRevision(MeetingModels.GetValidMeeting(), new Classification("blah", false, 1), ReleasabilityModels.GetValidReleasability());
@@ -62,10 +65,45 @@ namespace Nato.Cms.Domain.Services.Tests
                 systemUser.FirstName,
                 systemUser.LastName);
 
+            notificationService.NotifyDraftCheckedOut(document, systemUser);
+
+            Assert.IsTrue(sentMessage.Body.Contains(expectedMessage));
+        }
+
+        /// <summary>
+        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckOutDiscarded(Document, SystemUser)"/>
+        /// method is called.
+        /// </summary>
+        [TestMethod]
+        public void NotifyDraftCheckOutDiscarded_GivenDocument_EmailContainsTheDocumentNumber()
+        {
+            var sentMessage = default(MailMessage);
+            var mockMailHandler = NewMockMailHandler();
+            mockMailHandler
+                .Setup(handler => handler.SendMessage(It.IsAny<MailMessage>()))
+                .Callback<MailMessage>((message) => sentMessage = message);
+
+            var mockUrlService = new Mock<IUrlService>();
+            var systemUser = SystemUserModels.GetValidSystemUser();
+            var notificationService = new NotificationService(MockRepositoryFacade.Object, mockMailHandler.Object, mockUrlService.Object);
+
+            var accounts = new List<Account>()
+            {
+                AccountModels.GetValidAccount()
+            };
             var userRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
             MockRepositoryFacade.RegisterMockRepository(userRepo.Object);
 
-            notificationService.NotifyDraftCheckedOut(document, systemUser);
+            var document = new Paper("13232323232", DocumentOwnerModel.GetValidNatoBody(1), new PaperDocumentType("Test Type", false), 1);
+            document.NewRevision(MeetingModels.GetValidMeeting(), new Classification("blah", false, 1), ReleasabilityModels.GetValidReleasability());
+
+            var expectedMessage = string.Format(
+                        "The check out on draft document '{0}' has been discarded by {1} {2}.",
+                        document.DocumentNumber,
+                        systemUser.FirstName,
+                        systemUser.LastName);
+
+            notificationService.NotifyDraftCheckOutDiscarded(document, systemUser);
 
             Assert.IsTrue(sentMessage.Body.Contains(expectedMessage));
         }
