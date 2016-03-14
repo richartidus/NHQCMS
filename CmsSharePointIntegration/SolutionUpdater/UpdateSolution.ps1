@@ -205,7 +205,7 @@ function ToggleWebFeature($FeatureDisplayName, $RootWeb)
 		}
 		else
 		{
-			Write-Host "Web $($web.Url) does not contain feature $($feature.DisplayName)."
+			Write-Host "Web $($web.Url) does not contain feature $($feature.DisplayName). Skipping."
 		}
 	}
 
