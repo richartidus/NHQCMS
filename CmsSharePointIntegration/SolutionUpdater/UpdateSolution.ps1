@@ -197,6 +197,20 @@ function UpgradeSiteFeature($FeatureDisplayName, $Site)
     Write-Host "Current version: $($Site.Features[$siteFeatureDefinition.Id].Version)."
     $Site.Features[$siteFeatureDefinition.Id].Upgrade($false)
     Write-Host "Finished upgrading; now on version: $($Site.Features[$siteFeatureDefinition.Id].Version)."
+
+    <#
+    .SYNOPSIS
+    Upgrades a site feature.
+
+    .DESCRIPTION
+    Upgrades a feature that has a scope of Site.
+
+    .PARAMETER FeatureDisplayName
+    Display name of the feature to upgrade.
+
+	.PARAMETER Site
+	The SharePoint Site containing the feature.
+    #>
 }
 
 function UpgradeWebFeature($FeatureDisplayName, $RootWeb)
@@ -222,13 +236,13 @@ function UpgradeWebFeature($FeatureDisplayName, $RootWeb)
 
 	<#
     .SYNOPSIS
-    Toggles a web feature.
+    Upgrades a web feature.
 
     .DESCRIPTION
-    Disables and re-enables a feature that has a scope of Web.
+    Disables and re-enables a feature that has a scope of Web, and also upgrades it.
 
     .PARAMETER FeatureDisplayName
-    Display name of the feature to toggle.
+    Display name of the feature to upgrade.
 
 	.PARAMETER RootWeb
 	URL to the root web to look for the feature within.
