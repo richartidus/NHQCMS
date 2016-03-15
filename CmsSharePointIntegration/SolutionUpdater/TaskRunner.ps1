@@ -58,7 +58,7 @@ else
 
 $taskDefinition = RegisterTask $instanceGuid
 Start-ScheduledTask -InputObject $taskDefinition
-WaitForTask $TaskName
-Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false
+WaitForTask $instanceGuid
+Unregister-ScheduledTask -TaskName $instanceGuid -Confirm:$false
 
 Get-Content ".\$instanceGuid.log"
