@@ -5,6 +5,7 @@ using System.Web.Mvc;
 using System.Xml.Linq;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common;
 using Nato.Cms.Common.Logging;
@@ -34,16 +35,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Group Id.</param>
         /// <returns>Returns the Movement Record for the given meeting via the <see cref="MovementRecord"/> action.</returns>
+        /// <param name="groupId">The group Id to filter for.</param>
         [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "groupId")]
         public ActionResult Index(int groupId)
         {
-            var newestMeetingForGroup = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == groupId).Select(m => m.Start).Max();
+            var helper = new MeetingDropdownHelper(UnitOfWork);
+            var newestMeetingForGroup = helper.GetMeetingsAfterCutOffDate()
+                .Where(m => m.Group.Id == groupId).Select(m => m.Start).Max();
 
-            var meetingId = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == groupId)
-                .Where(m => m.Start == newestMeetingForGroup)
-                .FirstOrDefault().Id;
+            var meetingId = helper
+                .GetMeetingsAfterCutOffDate()
+                .Where(m => m.Group.Id == groupId)
+                .FirstOrDefault(m => m.Start == newestMeetingForGroup).Id;
             return RedirectToAction("MovementRecord", new { id = meetingId });
         }
 
