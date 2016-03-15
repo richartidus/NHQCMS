@@ -245,7 +245,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Meeting = meeting
             };
 
-            viewModel.Meetings = GetMeetingsForGroup(meeting.Group.Id);
+            viewModel.Meetings = GetMeetingsSinceGivenTimeForGroup(meeting.Group.Id);
             viewModel.CurrentMeetingId = id;
             viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name +
                                       " Meeting Change Proposal Movement Record";
@@ -486,11 +486,14 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a select list of the meetings associated with a group.
+        /// Returns a select list of the meetings associated with a group, since the point at which meetings
+        /// are now counted.
         /// </summary>
         /// <param name="groupId">Id of the <see cref="Group"/>that the meetings should be retrieved for.</param>
         /// <returns>List of meetings since a given date/time.</returns>
-        private SelectList GetMeetingsForGroup(int groupId)
+        /// <remarks>For the exact time that meetings are now counted from,
+        /// see <see cref="MeetingDropdownHelper._meetingDateTimeCutoff"/>.</remarks>
+        private SelectList GetMeetingsSinceGivenTimeForGroup(int groupId)
         {
             var meetingListHelper = new MeetingDropdownHelper(UnitOfWork);
             var meetings = meetingListHelper.GetMeetingsAfterCutOffDate()
