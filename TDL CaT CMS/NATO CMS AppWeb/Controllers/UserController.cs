@@ -325,6 +325,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             model.Nations = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
+            model.MilitaryServices = new SelectList(GetRepository<MilitaryService>().Get().OrderBy(service => service.Name), "Id", "Name");
+
             return model;
         }
 
@@ -363,6 +365,8 @@ namespace Nato.Cms.App.Web.Controllers
                     Position = user.Position,
                     RankId = user.NatoRankTitle.Id,
                     RankTitleId = user.NatoRankTitle.Id,
+                    MilitaryServiceId = user.MilitaryService?.Id,
+                    MilitaryService = user.MilitaryService,
                     State = user.State,
                     Status = user.Status,
                     AddressLine3 = user.AddressLine3,
@@ -518,6 +522,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var rankTitleId = GetRankTitleId(model);
             var rankOrTitle = GetRepository<NatoRankTitle>().Get(rankTitleId);
+            var militaryService = model.MilitaryServiceId != null
+                ? GetRepository<MilitaryService>().Get(model.MilitaryServiceId.Value)
+                : null;
 
             var nationality = GetRepository<Nation>().Get(model.NationId);
             var country = GetRepository<Nation>().Get(model.CountryId);
@@ -525,6 +532,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.Status = model.Status.Value;
             user.SubStatus = model.SubStatus;
 
+            user.MilitaryService = militaryService;
             user.NatoRankTitle = rankOrTitle;
             user.LastName = model.LastName;
             user.FirstName = model.FirstName;
@@ -903,6 +911,7 @@ namespace Nato.Cms.App.Web.Controllers
                 FirstName = entity.FirstName,
                 LastName = entity.LastName,
                 RankId = rankId,
+                MilitaryServiceId = entity.MilitaryService?.Id,
                 TitleId = titleId,
                 NationId = entity.Nationality.Id,
                 NsnDsn = entity.NsnDsn,
@@ -1012,6 +1021,7 @@ namespace Nato.Cms.App.Web.Controllers
                     AddressLine2 = user.AddressLine2,
                     Id = user.Id,
                     LastName = user.LastName,
+                    MilitaryServiceId = user.MilitaryService?.Id,
                     NationId = user.Nationality.Id,
                     NsnDsn = user.NsnDsn,
                     Organisation = user.Organisation,

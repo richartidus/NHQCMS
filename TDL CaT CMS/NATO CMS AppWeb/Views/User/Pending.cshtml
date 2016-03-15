@@ -71,7 +71,17 @@ else
                                     <td>Group</td>
                                     <td>@approvalRequest.Account.Group.Name</td>
                                 </tr>
-
+                                <tr>
+                                    <td>Rank / Title</td>
+                                    <td>@approvalRequest.Account.User.NatoRankTitle</td>
+                                </tr>
+                                @if (approvalRequest.Account.User.MilitaryService != null)
+                                {
+                                    <tr>
+                                        <td>Military Service</td>
+                                        <td>@approvalRequest.Account.User.MilitaryService.Name</td>
+                                    </tr>
+                                }
                                 <tr>
                                     <td>Last Name</td>
                                     <td>@approvalRequest.Account.User.LastName</td>
@@ -217,7 +227,17 @@ else
                                     <td>Group</td>
                                     <td>@approvalRequest.Account.Group.Name</td>
                                 </tr>
-
+                                <tr>
+                                    <td>Rank / Title</td>
+                                    <td>@approvalRequest.Account.User.NatoRankTitle</td>
+                                </tr>
+                                @if (approvalRequest.Account.User.MilitaryService != null)
+                                {
+                                    <tr>
+                                        <td>Military Service</td>
+                                        <td>@approvalRequest.Account.User.MilitaryService.Name</td>
+                                    </tr>
+                                }
                                 <tr>
                                     <td>Last Name</td>
                                     <td>@approvalRequest.Account.User.LastName</td>
@@ -371,7 +391,17 @@ else
                                     <td>Group</td>
                                     <td>@approvalRequest.Account.Group.Name</td>
                                 </tr>
-
+                                <tr>
+                                    <td>Rank / Title</td>
+                                    <td>@approvalRequest.Account.User.NatoRankTitle</td>
+                                </tr>
+                                @if (approvalRequest.Account.User.MilitaryService != null)
+                                {
+                                    <tr>
+                                        <td>Military Service</td>
+                                        <td>@approvalRequest.Account.User.MilitaryService.Name</td>
+                                    </tr>
+                                }
                                 <tr>
                                     <td>Last Name</td>
                                     <td>@approvalRequest.Account.User.LastName</td>

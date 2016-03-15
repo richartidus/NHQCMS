@@ -36,6 +36,12 @@
             </div>
 
             <div class="form-group hide">
+                @Html.LabelFor(model => model.MilitaryServiceId)
+                @Html.DropDownListFor(model => model.MilitaryServiceId, Model.MilitaryServices, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.MilitaryServiceId)
+            </div>
+
+            <div class="form-group hide">
                 @Html.LabelFor(model => model.TitleId)
                 @Html.DropDownListFor(model => model.TitleId, Model.Titles, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.TitleId)
@@ -186,6 +192,9 @@
         /// <field name="nsnInput" type="Object">jQuery object of the NSN/DSN input element.</field>
         var nsnInput;
 
+        /// <field name="militaryServiceInput" type="Object">jQuery object of the Military Service input element.</field>
+        var militaryServiceInput;
+
         $(document).ready(function() {
             /// <summary>Runs initialisation functions once the DOM is ready.</summary>
 
@@ -202,6 +211,7 @@
             rankInput = $("#@Html.IdFor(model => model.RankId)");
             titleInput = $("#@Html.IdFor(model => model.TitleId)");
             nsnInput = $("#@Html.IdFor(model => model.NsnDsn)");
+            militaryServiceInput = $("#@Html.IdFor(model => model.MilitaryServiceId)");
         }
 
         function showInputsWithValues() {
@@ -211,7 +221,8 @@
                 subStatusInput,
                 rankInput,
                 titleInput,
-                nsnInput
+                nsnInput,
+                militaryServiceInput
             ];
 
             inputsToCheck.forEach(function(input) {
@@ -261,6 +272,7 @@
             switch (selectedSubStatus) {
             case Enum.SubStatuses.Military:
                 showAndRequireInput(rankInput);
+                showAndRequireInput(militaryServiceInput);
                 break;
             case Enum.SubStatuses.Civilian:
                 showAndRequireInput(titleInput);
@@ -283,7 +295,8 @@
 
             var inputsToReset = [
                 rankInput,
-                titleInput
+                titleInput,
+                militaryServiceInput
             ];
 
             if (includeSubStatus) {

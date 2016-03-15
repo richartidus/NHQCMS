@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -121,6 +122,10 @@ namespace Nato.Cms.App.Web.Tests
             var mock = UnitOfWorkMocker.MockUnitOfWork();
             mock.RegisterMockRepository(userRepository.Object);
 
+            var militaryRepository = new Mock<GenericRepository<MilitaryService>>();
+            militaryRepository.Setup(repo => repo.Get(false))
+                .Returns(new List<MilitaryService>() { new MilitaryService("Test Service", "TS", 1) });
+            mock.RegisterMockRepository(militaryRepository.Object);
             var mockLogger = new Mock<ILogger>();
 
             var controller = new UserController(
