@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -384,8 +385,7 @@ namespace Nato.Cms.App.Web.Controllers
             IEnumerable<MeetingActionItem> actionItemsForMeeting,
             Meeting meeting)
         {
-            var minimumMeetingDate = new DateTime(2011, 10, 16);
-            var meetings = GetMeetingsSinceGivenTime(minimumMeetingDate, meeting.Group.Id);
+            var meetings = GetMeetingsSinceGivenTimeForGroup(meeting.Group.Id);
             var actionItems = CreateActionItemResponseViewModel(actionItemsForMeeting);
             var group = GetRepository<Group>().Get(meeting.Group.Id);
             var actionItemListViewModel = new ActionItemListViewModel
@@ -665,20 +665,24 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// For switching views based on a given meeting, only show meetings since a given time.
+        /// Returns a select list of the meetings associated with a group, since the point at which meetings
+        /// are now counted.
         /// </summary>
-        /// <param name="minimumMeetingDate">Any date after the period given.</param>
-        /// <returns>A Select List for displaying in Razor drop down views.</returns>
-        private SelectList GetMeetingsSinceGivenTime(DateTime minimumMeetingDate, int groupId)
+        /// <param name="groupId">Id of the <see cref="Group"/>that the meetings should be retrieved for.</param>
+        /// <returns>List of meetings since a given date/time.</returns>
+        /// <remarks>For the exact time that meetings are now counted from,
+        /// see <see cref="MeetingDropdownHelper._meetingDateTimeCutoff"/>.</remarks>
+        private SelectList GetMeetingsSinceGivenTimeForGroup(int groupId)
         {
-            var meetings = new SelectList(
-                GetRepository<Meeting>()
-                    .Get(m => m.Group.Id == groupId)
-                    .Where(m => m.Start > minimumMeetingDate)
-                    .OrderByDescending(m => m.Number),
+            var meetingListHelper = new MeetingDropdownHelper(UnitOfWork);
+            var meetings = meetingListHelper.GetMeetingsAfterCutOffDate()
+                .Where(meeting => meeting.GroupId == groupId);
+            var meetingsSelectList = new SelectList(
+                meetings,
                 "Id",
                 "Number");
-            return meetings;
+
+            return meetingsSelectList;
         }
 
         /// <summary>
