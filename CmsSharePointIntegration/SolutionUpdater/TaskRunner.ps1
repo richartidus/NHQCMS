@@ -24,7 +24,7 @@ function DownloadFile($FileUri, $OutputFilename)
 function RegisterTask($TaskName)
 {
     $guid = [Guid]::NewGuid()
-	$action = New-ScheduledTaskAction -Execute PowerShell.exe -Argument "powershell -c '.\UpdateSolution.ps1 -Confirm:0' -Verbose >> .\$TaskName.log 2>&1" -WorkingDirectory (Get-Location).Path
+	$action = New-ScheduledTaskAction -Execute PowerShell.exe -Argument "powershell -c '.\UpdateSolution.ps1 -Confirm:0 -TaskGuid:$TaskName' -Verbose >> .\$TaskName.log 2>&1" -WorkingDirectory (Get-Location).Path
 	$taskDefinition = New-ScheduledTask -Action $action
 	$task = Register-ScheduledTask -TaskName $TaskName -InputObject $taskDefinition
 	return $task
@@ -45,6 +45,8 @@ function WaitForTask($TaskName)
 ###################
 
 $instanceGuid = [Guid]::NewGuid()
+Write-Host "Using $instanceGuid for tasks and log files."
+
 $solutionName = 'NATO CMS SharePoint Integration.wsp'
 $updateScriptName = 'UpdateSolution.ps1'
 

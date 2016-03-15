@@ -1,7 +1,7 @@
 # Script updates the NATO CMS SharePoint solution to the latest version.
 # The script will attempt to install the 'NATO CMS SharePoint Integration.wsp' located in the same folder as this script.
 
-param([bool]$Confirm = $true)
+param([bool]$Confirm = $true, [string]$TaskGuid = $null)
 
 #############
 # FUNCTIONS #
@@ -324,4 +324,12 @@ WriteTitle "Stage 4 - Upgrading Existing Features"
 UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature" -Site $rootWeb.Site
 UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature" -Site $rootWeb.Site
 UpgradeWebFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" -RootWeb $rootWeb.Url
+Write-Host "Finished Upgrade."
+
+if($TaskGuid -ne "" -or $TaskGuid -ne [String]::Empty)
+{
+    Write-Host "Writing success file $TaskGuid.success."
+	New-Item -ItemType File ($TaskGuid + ".success")
+}
+
 Write-Host "Finished."
