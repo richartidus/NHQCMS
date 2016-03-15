@@ -71,3 +71,8 @@ if((Test-Path ".\$instanceGuid.success") -eq $false)
     Write-Host "Cannot find success file, marking build as failure."
     exit 1
 }
+
+Remove-Item ".\$solutionName"
+Remove-Item ".\$updateScriptName"
+Remove-Item ".\$instanceGuid.log"
+Remove-Item ".\$instanceGuid.success"
