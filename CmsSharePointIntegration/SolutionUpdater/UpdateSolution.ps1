@@ -1,7 +1,7 @@
 # Script updates the NATO CMS SharePoint solution to the latest version.
 # The script will attempt to install the 'NATO CMS SharePoint Integration.wsp' located in the same folder as this script.
 
-param([bool]$Confirm = $true, [string]$PackageUri = $null)
+param([bool]$Confirm = $true)
 
 #############
 # FUNCTIONS #
@@ -168,27 +168,6 @@ function InstallSolution($PackagePath)
     #>
 }
 
-function DownloadFile($FileUri, $OutputFilename)
-{
-	Write-Host "Downloading file from: $FileUri"
-	Invoke-WebRequest -Uri:$FileUri -OutFile:$OutputFilename
-	Write-Host "File saved as $OutputFilename"
-
-	<#
-    .SYNOPSIS
-    Downloads a file.
-
-    .DESCRIPTION
-    Downloads a file from the provided URI to the directory the script is running from.
-
-    .PARAMETER FileUri
-    The URI of the file to download.
-
-	.PARAMETER OutputFilename
-	The filename to give the retrieved file.
-    #>
-}
-
 function UpgradeSiteFeature($FeatureDisplayName, $Site)
 {
     Write-Host "Upgrading feature '$FeatureDisplayName' on '$Site'..."
@@ -322,28 +301,18 @@ if($Confirm -eq $true)
 	}
 }
 
-WriteTitle "Stage 1 - Retrieving Package"
-if($PackageUri -eq "" -and $PackageUri -eq [String]::Empty)
-{
-    Write-Host "Skipping package download, using local package."
-}
-else
-{
-    DownloadFile $PackageUri $solutionName
-}
-
-WriteTitle "Stage 2 - Removing any Existing Packages"
+WriteTitle "Stage 1 - Removing any Existing Packages"
 $installedSolution = Get-SPSolution -Identity:$solutionName -ErrorAction:SilentlyContinue
 if($installedSolution -ne $null)
 {
     FullUninstallSolution $installedSolution
 }
 
-WriteTitle "Stage 3 - Installing Package"
+WriteTitle "Stage 2 - Installing Package"
 $currentFolder = Get-Location
 InstallSolution "$currentFolder\$solutionName"
 
-WriteTitle "Stage 4 - Checking for Existing Installation"
+WriteTitle "Stage 3 - Checking for Existing Installation"
 $rootWeb = GetRootWebContainingTemplate "NCMS"
 if($rootWeb -eq $null)
 {
@@ -351,7 +320,7 @@ if($rootWeb -eq $null)
     Exit
 }
 
-WriteTitle "Stage 5 - Upgrading Existing Features"
+WriteTitle "Stage 4 - Upgrading Existing Features"
 UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature" -Site $rootWeb.Site
 UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature" -Site $rootWeb.Site
 UpgradeWebFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" -RootWeb $rootWeb.Url

@@ -1,0 +1,64 @@
+param([string]$PackageUri = $null)
+
+function DownloadFile($FileUri, $OutputFilename)
+{
+	Write-Host "Downloading file from: $FileUri"
+	Invoke-WebRequest -Uri:$FileUri -OutFile:$OutputFilename
+	Write-Host "File saved as $OutputFilename"
+
+	<#
+    .SYNOPSIS
+    Downloads a file.
+
+    .DESCRIPTION
+    Downloads a file from the provided URI to the directory the script is running from.
+
+    .PARAMETER FileUri
+    The URI of the file to download.
+
+	.PARAMETER OutputFilename
+	The filename to give the retrieved file.
+    #>
+}
+
+function RegisterTask($TaskName)
+{
+    $guid = [Guid]::NewGuid()
+	$action = New-ScheduledTaskAction -Execute PowerShell.exe -Argument "powershell -c '.\UpdateSolution.ps1 -Confirm:0' -Verbose >> .\$TaskName.log 2>&1" -WorkingDirectory (Get-Location).Path
+	$taskDefinition = New-ScheduledTask -Action $action
+	$task = Register-ScheduledTask -TaskName $TaskName -InputObject $taskDefinition
+	return $task
+}
+
+function WaitForTask($TaskName)
+{
+	do {
+		$task = Get-ScheduledTask -TaskName $TaskName
+		Write-Host "." -NoNewline
+		Start-Sleep -Seconds:1
+	}
+	while($task.State -eq "Running")
+}
+
+###################
+# START OF SCRIPT #
+###################
+
+$instanceGuid = [Guid]::NewGuid()
+$solutionName = 'NATO CMS SharePoint Integration.wsp'
+
+if($PackageUri -eq "" -and $PackageUri -eq [String]::Empty)
+{
+    Write-Host "Skipping package download, using local package."
+}
+else
+{
+    DownloadFile $PackageUri $solutionName
+}
+
+$taskDefinition = RegisterTask $instanceGuid
+Start-ScheduledTask -InputObject $taskDefinition
+WaitForTask $TaskName
+Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false
+
+Get-Content ".\$instanceGuid.log"
