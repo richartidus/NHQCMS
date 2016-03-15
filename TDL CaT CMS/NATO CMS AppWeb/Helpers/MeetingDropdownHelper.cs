@@ -29,11 +29,10 @@ namespace Nato.Cms.App.Web.Helpers
         /// Get meetings that are not planned.
         /// </summary>
         /// <returns>A list of meetings that are not planned.</returns>
-        public List<Meeting> GetMeetings()
+        public IEnumerable<Meeting> GetMeetings()
         {
             return _unitOfWork.GetRepository<Meeting>().Get()
-                .Where(meeting => meeting.Status != MeetingStatus.Planned)
-                .ToList();
+                .Where(meeting => meeting.Status != MeetingStatus.Planned);
         }
     }
 }

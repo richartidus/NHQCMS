@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             listOfMeetings.First().Status = MeetingStatus.Planned;
             var helper = new MeetingDropdownHelper(MockRepositoryFacade.Object);
 
-            List<Meeting> meetings = helper.GetMeetings();
+            var meetings = helper.GetMeetings();
 
             if (meetings.Any(meeting => meeting.Status == MeetingStatus.Planned))
             {
@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         /// Example list of meetings that could come back from the Database.
         /// </summary>
         /// <returns>Two meetings.</returns>
-        private static List<Meeting> GetListOfMeetings()
+        private static IEnumerable<Meeting> GetListOfMeetings()
         {
             var listOfMeetings = new List<Meeting>
             {
