@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             ViewModel.Meetings =
                 new SelectList(
-                    GetRepository<Meeting>().Get(m => m.Group.Id == Group.Id).OrderByDescending(m => m.End),
+                    meetingHelper.GetMeetingsWithoutCutOffDate(),
                     "Id",
                     "Number");
         }
