@@ -370,6 +370,9 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 model = RemoveChangeProposalsWithNoVotes(model);
+                model.Documents = model.Documents.OrderBy(document => document.Value.Name)
+                    .ToDictionary(document => document.Key, document => document.Value);
+
                 returnValue = View("ConfirmVotes", model);
             }
 
