@@ -180,27 +180,27 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             if (endDate.Date < DateTime.UtcNow.Date)
             {
-                throw new ArgumentException("Collaboration cannot be set to end before today", "endDate");
+                throw new ArgumentException("Collaboration cannot be set to end before today", nameof(endDate));
             }
 
             if (revision == null)
             {
-                throw new ArgumentNullException("revision");
+                throw new ArgumentNullException(nameof(revision));
             }
 
             if (revision.Status != RevisionStatus.Draft)
             {
-                throw new ArgumentException("Revision must be in draft to start collaboration", "revision");
+                throw new ArgumentException("Revision must be in draft to start collaboration", nameof(revision));
             }
 
             if (collaborators == null)
             {
-                throw new ArgumentNullException("collaborators");
+                throw new ArgumentNullException(nameof(collaborators));
             }
 
             if (!collaborators.Any())
             {
-                throw new ArgumentException("Cannot start collaboration without collaborators", "collaborators");
+                throw new ArgumentException("Cannot start collaboration without collaborators", nameof(collaborators));
             }
 
             var numberOfDuplicatedCollaborators = collaborators.GroupBy(collaborator => collaborator.User.Id)
@@ -208,7 +208,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             if (numberOfDuplicatedCollaborators > 0)
             {
-                throw new ArgumentException("The list of collaborators contains duplicates", "collaborators");
+                throw new ArgumentException("The list of collaborators contains duplicates", nameof(collaborators));
             }
         }
 
