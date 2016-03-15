@@ -46,6 +46,7 @@ function WaitForTask($TaskName)
 
 $instanceGuid = [Guid]::NewGuid()
 $solutionName = 'NATO CMS SharePoint Integration.wsp'
+$updateScriptName = 'UpdateSolution.ps1'
 
 if($PackageUri -eq "" -and $PackageUri -eq [String]::Empty)
 {
@@ -53,7 +54,8 @@ if($PackageUri -eq "" -and $PackageUri -eq [String]::Empty)
 }
 else
 {
-    DownloadFile $PackageUri $solutionName
+    DownloadFile ($PackageUri + $solutionName) $solutionName
+	DownloadFile ($PackageUri + $updateScriptName) $updateScriptName
 }
 
 $taskDefinition = RegisterTask $instanceGuid
