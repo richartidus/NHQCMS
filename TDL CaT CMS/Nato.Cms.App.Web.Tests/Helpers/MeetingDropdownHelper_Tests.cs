@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Linq.Expressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Helpers;
@@ -21,6 +20,11 @@ namespace Nato.Cms.App.Web.Tests.Helpers
     public class MeetingDropdownHelper_Tests
     {
         /// <summary>
+        /// Only return Meetings on or after this date.
+        /// </summary>
+        private readonly DateTime _meetingDateTimeCutoff = new DateTime(2011, 10, 16);
+
+        /// <summary>
         /// Gets or sets the mock unit of work.
         /// </summary>
         private Mock<UnitOfWork> MockRepositoryFacade { get; set; }
@@ -31,15 +35,9 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         [TestMethod]
         public void GetMeetings_PlannedMeetings_AreNotIncluded()
         {
+            SetupMockedUnitOfWork(new Mock<GenericRepository<Meeting>>());
             var listOfMeetings = GetListOfMeetings();
             listOfMeetings.First().Status = MeetingStatus.Planned;
-
-            var meetingRepository = new Mock<GenericRepository<Meeting>>();
-            meetingRepository
-                .Setup(repo => repo.Get(It.IsAny<bool>()))
-                .Returns(listOfMeetings);
-            MockRepositoryFacade = UnitOfWorkMocker.MockUnitOfWork();
-            MockRepositoryFacade.RegisterMockRepository(meetingRepository.Object);
             var helper = new MeetingDropdownHelper(MockRepositoryFacade.Object);
 
             List<Meeting> meetings = helper.GetMeetings();
@@ -57,13 +55,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         public void GetMeetings_FetchesMeetings_FromDatabase()
         {
             var meetingRepository = new Mock<GenericRepository<Meeting>>();
-            MockRepositoryFacade = UnitOfWorkMocker.MockUnitOfWork();
-
-            meetingRepository
-                .Setup(repo => repo.Get(It.IsAny<bool>()))
-                .Returns(GetListOfMeetings());
-
-            MockRepositoryFacade.RegisterMockRepository(meetingRepository.Object);
+            SetupMockedUnitOfWork(meetingRepository);
 
             new MeetingDropdownHelper(MockRepositoryFacade.Object).GetMeetings();
 
@@ -83,6 +75,19 @@ namespace Nato.Cms.App.Web.Tests.Helpers
                 new Meeting(2, new DateTime(1999, 1, 1), new DateTime(1999, 2, 2), GroupModels.GetValidGroup())
             };
             return listOfMeetings;
+        }
+
+        /// <summary>
+        /// Populate the MockRepositoryFacade with a mocked repository.
+        /// </summary>
+        /// <param name="meetingRepository">The Mocked Meeting repository.</param>
+        private void SetupMockedUnitOfWork(Mock<GenericRepository<Meeting>> meetingRepository)
+        {
+            meetingRepository
+                .Setup(repo => repo.Get(It.IsAny<bool>()))
+                .Returns(GetListOfMeetings());
+            MockRepositoryFacade = UnitOfWorkMocker.MockUnitOfWork();
+            MockRepositoryFacade.RegisterMockRepository(meetingRepository.Object);
         }
     }
 }

@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDropdownHelper"/> class.
         /// </summary>
-        /// <param name="unitOfWork">Pipline to the database.</param>
+        /// <param name="unitOfWork">Pipeline to the database.</param>
         public MeetingDropdownHelper(UnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
