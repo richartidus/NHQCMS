@@ -176,10 +176,10 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetMeetings(int id)
         {
             var meetingsViewModel = new List<MeetingViewModel>();
-            var filterDate = new DateTime(2011, 10, 16);
             var group = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault().Group.Id;
+            var helper = new MeetingDropdownHelper(UnitOfWork);
             var meetingsForGroup =
-                GetRepository<Meeting>().Get(m => m.Group.Id == group).Where(m => m.Start > filterDate);
+                helper.GetMeetingsAfterCutOffDate().Where(m => m.Group.Id == group);
             foreach (var meeting in meetingsForGroup)
             {
                 meetingsViewModel.Add(
