@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "groupId")]
         public ActionResult Index(int groupId)
         {
-            var helper = new MeetingDropdownHelper(UnitOfWork);
+            var helper = new MeetingSelectListHelper(UnitOfWork);
             var newestMeetingForGroup = helper.GetMeetingsAfterCutOffDate()
                 .Where(m => m.Group.Id == groupId).Select(m => m.Start).Max();
 
@@ -492,10 +492,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId">Id of the <see cref="Group"/>that the meetings should be retrieved for.</param>
         /// <returns>List of meetings since a given date/time.</returns>
         /// <remarks>For the exact time that meetings are now counted from,
-        /// see <see cref="MeetingDropdownHelper._meetingDateTimeCutoff"/>.</remarks>
+        /// see <see cref="MeetingSelectListHelper._meetingDateTimeCutoff"/>.</remarks>
         private SelectList GetMeetingsSinceGivenTimeForGroup(int groupId)
         {
-            var meetingListHelper = new MeetingDropdownHelper(UnitOfWork);
+            var meetingListHelper = new MeetingSelectListHelper(UnitOfWork);
             var meetings = meetingListHelper.GetMeetingsAfterCutOffDate()
                 .Where(meeting => meeting.GroupId == groupId);
             var meetingsSelectList = new SelectList(

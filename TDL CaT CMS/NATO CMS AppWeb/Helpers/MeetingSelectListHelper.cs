@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Helpers
     /// <summary>
     /// Responsible for ensuring drop down selections don't list planned meetings.
     /// </summary>
-    public class MeetingDropdownHelper
+    public class MeetingSelectListHelper
     {
         /// <summary>
         /// Pipeline to the database.
@@ -23,10 +23,10 @@ namespace Nato.Cms.App.Web.Helpers
         private readonly DateTime _meetingDateTimeCutoff = new DateTime(2011, 10, 16);
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="MeetingDropdownHelper"/> class.
+        /// Initializes a new instance of the <see cref="MeetingSelectListHelper"/> class.
         /// </summary>
         /// <param name="unitOfWork">Pipeline to the database.</param>
-        public MeetingDropdownHelper(UnitOfWork unitOfWork)
+        public MeetingSelectListHelper(UnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }

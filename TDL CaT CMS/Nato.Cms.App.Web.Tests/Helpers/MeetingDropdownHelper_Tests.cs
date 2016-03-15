@@ -14,7 +14,7 @@ using Nato.Cms.Models.Domain.Tests.MockModels;
 namespace Nato.Cms.App.Web.Tests.Helpers
 {
     /// <summary>
-    /// Unit tests for the <see cref="MeetingDropdownHelper"/>.
+    /// Unit tests for the <see cref="MeetingSelectListHelper"/>.
     /// </summary>
     [TestClass]
     public class MeetingDropdownHelper_Tests
@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         {
             SetupMockedUnitOfWork(new Mock<GenericRepository<Meeting>>());
 
-            var helper = new MeetingDropdownHelper(MockRepositoryFacade.Object);
+            var helper = new MeetingSelectListHelper(MockRepositoryFacade.Object);
 
             var meetings = helper.GetMeetingsAfterCutOffDate();
 
@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             var meetingRepository = new Mock<GenericRepository<Meeting>>();
             SetupMockedUnitOfWork(meetingRepository);
 
-            new MeetingDropdownHelper(MockRepositoryFacade.Object).GetMeetingsAfterCutOffDate();
+            new MeetingSelectListHelper(MockRepositoryFacade.Object).GetMeetingsAfterCutOffDate();
 
             meetingRepository.Verify(
                 repo => repo.Get(It.IsAny<bool>()), Times.Once);
@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         public void GetMeetingsAfterCutOffDate_FetchesMeetings_OnlyAfterCertainDate()
         {
             SetupMockedUnitOfWork(new Mock<GenericRepository<Meeting>>());
-            var helper = new MeetingDropdownHelper(MockRepositoryFacade.Object);
+            var helper = new MeetingSelectListHelper(MockRepositoryFacade.Object);
 
             var meetings = helper.GetMeetingsAfterCutOffDate();
 
@@ -83,7 +83,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         public void GetMeetingsWithoutCutOffDate_FetchesMeetings_WithoutCutOffDate()
         {
             SetupMockedUnitOfWork(new Mock<GenericRepository<Meeting>>());
-            var helper = new MeetingDropdownHelper(MockRepositoryFacade.Object);
+            var helper = new MeetingSelectListHelper(MockRepositoryFacade.Object);
 
             var meetings = helper.GetMeetingsWithoutCutOffDate();
 
@@ -97,7 +97,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         public void GetMeetingsWithoutCutOffDate_GivenMeetings_OrderByDescending()
         {
             SetupMockedUnitOfWork(new Mock<GenericRepository<Meeting>>());
-            var helper = new MeetingDropdownHelper(MockRepositoryFacade.Object);
+            var helper = new MeetingSelectListHelper(MockRepositoryFacade.Object);
 
             var meetings = helper.GetMeetingsWithoutCutOffDate();
 

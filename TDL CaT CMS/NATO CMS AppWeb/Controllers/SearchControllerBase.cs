@@ -122,7 +122,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void PopulateMeetingSelectList()
         {
-            var meetingHelper = new MeetingDropdownHelper(UnitOfWork);
+            var meetingHelper = new MeetingSelectListHelper(UnitOfWork);
 
             ViewModel.Meetings =
                 new SelectList(

@@ -177,7 +177,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var meetingsViewModel = new List<MeetingViewModel>();
             var group = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault().Group.Id;
-            var helper = new MeetingDropdownHelper(UnitOfWork);
+            var helper = new MeetingSelectListHelper(UnitOfWork);
             var meetingsForGroup =
                 helper.GetMeetingsAfterCutOffDate().Where(m => m.Group.Id == group);
             foreach (var meeting in meetingsForGroup)

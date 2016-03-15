@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
             ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(id);
             MovementHistoryViewModel viewModel = default(MovementHistoryViewModel);
 
-            var meetingHelper = new MeetingDropdownHelper(UnitOfWork);
+            var meetingHelper = new MeetingSelectListHelper(UnitOfWork);
 
             var meetings =
                 new SelectList(
