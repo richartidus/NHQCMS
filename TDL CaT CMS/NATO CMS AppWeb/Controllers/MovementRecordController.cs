@@ -245,7 +245,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Meeting = meeting
             };
 
-            viewModel.Meetings = GetMeetingsSinceGivenTime(filterDate, meeting.Group.Id);
+            viewModel.Meetings = GetMeetingsForGroup(meeting.Group.Id);
             viewModel.CurrentMeetingId = id;
             viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name +
                                       " Meeting Change Proposal Movement Record";
@@ -486,20 +486,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Generates the meeting numbers.
+        /// Returns a select list of the meetings associated with a group.
         /// </summary>
-        /// <param name="minimumMeetingDate">Date of the oldest meeting to be returned.</param>
+        /// <param name="groupId">Id of the <see cref="Group"/>that the meetings should be retrieved for.</param>
         /// <returns>List of meetings since a given date/time.</returns>
-        private SelectList GetMeetingsSinceGivenTime(DateTime minimumMeetingDate, int groupId)
+        private SelectList GetMeetingsForGroup(int groupId)
         {
-            var meetings = new SelectList(
-                GetRepository<Meeting>()
-                    .Get(m => m.Group.Id == groupId)
-                    .Where(m => m.Start > minimumMeetingDate)
-                    .OrderByDescending(m => m.Number),
+            var meetingListHelper = new MeetingDropdownHelper(UnitOfWork);
+            var meetings = meetingListHelper.GetMeetingsAfterCutOffDate()
+                .Where(meeting => meeting.GroupId == groupId);
+            var meetingsSelectList = new SelectList(
+                meetings,
                 "Id",
                 "Number");
-            return meetings;
+
+            return meetingsSelectList;
         }
 
         /// <summary>
