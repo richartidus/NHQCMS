@@ -33,11 +33,10 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         /// Ensure that when returning meetings, that none of the Planned meetings are returned.
         /// </summary>
         [TestMethod]
-        public void GetMeetings_PlannedMeetings_AreNotIncluded()
+        public void GetMeetings_FetchesMeetings_PlannedMeetingsAreNotIncluded()
         {
             SetupMockedUnitOfWork(new Mock<GenericRepository<Meeting>>());
-            var listOfMeetings = GetListOfMeetings();
-            listOfMeetings.First().Status = MeetingStatus.Planned;
+
             var helper = new MeetingDropdownHelper(MockRepositoryFacade.Object);
 
             var meetings = helper.GetMeetings();
@@ -64,16 +63,42 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         }
 
         /// <summary>
+        /// Ensure that meetings are only returned after the specified date.
+        /// </summary>
+        [TestMethod]
+        public void GetMeetings_FetchesMeetings_OnlyAfterCertainDate()
+        {
+            SetupMockedUnitOfWork(new Mock<GenericRepository<Meeting>>());
+            var helper = new MeetingDropdownHelper(MockRepositoryFacade.Object);
+
+            var meetings = helper.GetMeetings();
+
+            Assert.IsFalse(meetings.Any(meeting => meeting.Start < _meetingDateTimeCutoff));
+        }
+
+        /// <summary>
         /// Example list of meetings that could come back from the Database.
         /// </summary>
         /// <returns>Two meetings.</returns>
         private static IEnumerable<Meeting> GetListOfMeetings()
         {
+            var somePlannedMeeting = new Meeting(
+                1,
+                new DateTime(2011, 10, 11),
+                new DateTime(2011, 10, 20),
+                GroupModels.GetValidGroup())
+            {
+                Status = MeetingStatus.Planned
+            };
+
             var listOfMeetings = new List<Meeting>
             {
-                new Meeting(1, new DateTime(1999, 1, 1), new DateTime(1999, 2, 2), GroupModels.GetValidGroup()),
-                new Meeting(2, new DateTime(1999, 1, 1), new DateTime(1999, 2, 2), GroupModels.GetValidGroup())
+                somePlannedMeeting,
+                new Meeting(2, new DateTime(2011, 11, 11), new DateTime(2011, 11, 20), GroupModels.GetValidGroup()),
+                new Meeting(3, new DateTime(1999, 12, 11), new DateTime(1999, 12, 20), GroupModels.GetValidGroup())
+
             };
+
             return listOfMeetings;
         }
 

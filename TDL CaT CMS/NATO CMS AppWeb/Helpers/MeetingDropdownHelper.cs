@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
@@ -17,6 +18,11 @@ namespace Nato.Cms.App.Web.Helpers
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
+        /// Only return Meetings on or after this date.
+        /// </summary>
+        private readonly DateTime _meetingDateTimeCutoff = new DateTime(2011, 10, 16);
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MeetingDropdownHelper"/> class.
         /// </summary>
         /// <param name="unitOfWork">Pipeline to the database.</param>
@@ -32,7 +38,8 @@ namespace Nato.Cms.App.Web.Helpers
         public IEnumerable<Meeting> GetMeetings()
         {
             return _unitOfWork.GetRepository<Meeting>().Get()
-                .Where(meeting => meeting.Status != MeetingStatus.Planned);
+                .Where(meeting => meeting.Status != MeetingStatus.Planned &&
+                meeting.Start >= _meetingDateTimeCutoff);
         }
     }
 }
