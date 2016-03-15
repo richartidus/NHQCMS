@@ -110,7 +110,9 @@
     </When>
     <Otherwise>
       <ItemGroup>
-        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework" />
+        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework">
+          <Private>False</Private>
+        </Reference>
       </ItemGroup>
     </Otherwise>
   </Choose>
@@ -128,6 +130,7 @@
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute_Tests.cs" />
     <Compile Include="Helpers\CmsGlobalRoleHelper_Tests.cs" />
     <Compile Include="Helpers\MockPermissionObjectsHelper.cs" />
+    <Compile Include="Helpers\MeetingDropdownHelper_Tests.cs" />
     <Compile Include="Helpers\WebEnumHelper_Tests.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
     <Compile Include="MockModels\MilitaryServiceViewModels.cs" />
