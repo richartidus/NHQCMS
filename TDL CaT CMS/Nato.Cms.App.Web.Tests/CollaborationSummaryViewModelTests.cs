@@ -30,9 +30,16 @@ namespace Nato.Cms.App.Web.Tests
                     TimeSubmitted = new DateTime(2016, 01, 01, 10, 30, 0)
                 },
 
-                new CollaborationMessage
+               new CollaborationMessage
                 {
                     Message = "This is a another test collaboration message.",
+                    Author = UserModels.GetValidUser(),
+                    TimeSubmitted = new DateTime(2015, 01, 01, 8, 30, 0)
+                },
+
+                new CollaborationMessage
+                {
+                    Message = "This is yet a another test collaboration message.",
                     Author = UserModels.GetValidUser(),
                     TimeSubmitted = new DateTime(2016, 01, 01, 8, 30, 0)
                 }
@@ -43,8 +50,9 @@ namespace Nato.Cms.App.Web.Tests
                 CollaborationMessages = collaborationMessages
             };
 
+            var collaborationViewModel = new CollaborationSummaryViewModel(collaboration);
             var expectedCollaborationMessages = collaborationMessages.OrderByDescending(message => message.TimeSubmitted).ToList();
-            CollectionAssert.AreEqual(expectedCollaborationMessages, collaboration.CollaborationMessages.ToList());
+            CollectionAssert.AreEqual(expectedCollaborationMessages, collaborationViewModel.Messages.ToList());
         }
     }
 }
