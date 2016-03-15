@@ -84,6 +84,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Ends the collaboration in the CMS
         /// </summary>
         /// <param name="documentCollaboration">List of collaborations to update in the database</param>
+        /// <param name="reason">Reason that the collaboration has ended.</param>
         public void EndCollaboration(DocumentCollaboration documentCollaboration, CollaborationChangeReason reason)
         {
             var collaborationRepository = _unitOfWork.GetRepository<DocumentCollaboration>();
