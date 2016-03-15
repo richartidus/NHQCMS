@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
@@ -121,6 +122,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void PopulateMeetingSelectList()
         {
+            var meetingHelper = new MeetingDropdownHelper(UnitOfWork);
+
             ViewModel.Meetings =
                 new SelectList(
                     GetRepository<Meeting>().Get(m => m.Group.Id == Group.Id).OrderByDescending(m => m.End),

@@ -32,14 +32,24 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
-        /// Get meetings that are not planned.
+        /// Get meetings that are not planned and are after.
         /// </summary>
         /// <returns>A list of meetings that are not planned.</returns>
-        public IEnumerable<Meeting> GetMeetings()
+        public IEnumerable<Meeting> GetMeetingsAfterCutOffDate()
+        {
+            return GetMeetingsWithoutCutOffDate()
+                .Where(meeting => meeting.Start >= _meetingDateTimeCutoff);
+        }
+
+        /// <summary>
+        /// Get the meetings but without applying the cut off date.
+        /// </summary>
+        /// <returns>All the meetings that are not planned.</returns>
+        public IEnumerable<Meeting> GetMeetingsWithoutCutOffDate()
         {
             return _unitOfWork.GetRepository<Meeting>().Get()
-                .Where(meeting => meeting.Status != MeetingStatus.Planned &&
-                meeting.Start >= _meetingDateTimeCutoff);
+                .Where(meeting => meeting.Status != MeetingStatus.Planned)
+                .OrderByDescending(m => m.End);
         }
     }
 }

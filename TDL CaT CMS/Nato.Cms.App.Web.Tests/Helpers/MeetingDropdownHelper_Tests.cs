@@ -33,13 +33,13 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         /// Ensure that when returning meetings, that none of the Planned meetings are returned.
         /// </summary>
         [TestMethod]
-        public void GetMeetings_FetchesMeetings_PlannedMeetingsAreNotIncluded()
+        public void GetMeetingsAfterCutOffDate_FetchesMeetings_PlannedMeetingsAreNotIncluded()
         {
             SetupMockedUnitOfWork(new Mock<GenericRepository<Meeting>>());
 
             var helper = new MeetingDropdownHelper(MockRepositoryFacade.Object);
 
-            var meetings = helper.GetMeetings();
+            var meetings = helper.GetMeetingsAfterCutOffDate();
 
             if (meetings.Any(meeting => meeting.Status == MeetingStatus.Planned))
             {
@@ -51,12 +51,12 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         /// Check that Meetings are returned from the database.
         /// </summary>
         [TestMethod]
-        public void GetMeetings_FetchesMeetings_FromDatabase()
+        public void GetMeetingsAfterCutOffDate_FetchesMeetings_FromDatabase()
         {
             var meetingRepository = new Mock<GenericRepository<Meeting>>();
             SetupMockedUnitOfWork(meetingRepository);
 
-            new MeetingDropdownHelper(MockRepositoryFacade.Object).GetMeetings();
+            new MeetingDropdownHelper(MockRepositoryFacade.Object).GetMeetingsAfterCutOffDate();
 
             meetingRepository.Verify(
                 repo => repo.Get(It.IsAny<bool>()), Times.Once);
@@ -66,21 +66,60 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         /// Ensure that meetings are only returned after the specified date.
         /// </summary>
         [TestMethod]
-        public void GetMeetings_FetchesMeetings_OnlyAfterCertainDate()
+        public void GetMeetingsAfterCutOffDate_FetchesMeetings_OnlyAfterCertainDate()
         {
             SetupMockedUnitOfWork(new Mock<GenericRepository<Meeting>>());
             var helper = new MeetingDropdownHelper(MockRepositoryFacade.Object);
 
-            var meetings = helper.GetMeetings();
+            var meetings = helper.GetMeetingsAfterCutOffDate();
 
             Assert.IsFalse(meetings.Any(meeting => meeting.Start < _meetingDateTimeCutoff));
+        }
+
+        /// <summary>
+        /// Ensure that older meetings are returned when GetMeetings are called.
+        /// </summary>
+        [TestMethod]
+        public void GetMeetingsWithoutCutOffDate_FetchesMeetings_WithoutCutOffDate()
+        {
+            SetupMockedUnitOfWork(new Mock<GenericRepository<Meeting>>());
+            var helper = new MeetingDropdownHelper(MockRepositoryFacade.Object);
+
+            var meetings = helper.GetMeetingsWithoutCutOffDate();
+
+            Assert.IsTrue(meetings.Any(meeting => meeting.Start < _meetingDateTimeCutoff));
+        }
+
+        /// <summary>
+        /// Ensure that the meetings returned are ordered by descending.
+        /// </summary>
+        [TestMethod]
+        public void GetMeetingsWithoutCutOffDate_GivenMeetings_OrderByDescending()
+        {
+            SetupMockedUnitOfWork(new Mock<GenericRepository<Meeting>>());
+            var helper = new MeetingDropdownHelper(MockRepositoryFacade.Object);
+
+            var meetings = helper.GetMeetingsWithoutCutOffDate();
+
+            var endDate = DateTime.MaxValue;
+            foreach (var meeting in meetings)
+            {
+                if (meeting.End < endDate)
+                {
+                    endDate = meeting.End;
+                }
+                else
+                {
+                    Assert.Fail("Not ordered in descending order.");
+                }
+            }
         }
 
         /// <summary>
         /// Example list of meetings that could come back from the Database.
         /// </summary>
         /// <returns>Two meetings.</returns>
-        private static IEnumerable<Meeting> GetListOfMeetings()
+        private IEnumerable<Meeting> GetListOfMeetings()
         {
             var somePlannedMeeting = new Meeting(
                 1,
@@ -94,9 +133,8 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             var listOfMeetings = new List<Meeting>
             {
                 somePlannedMeeting,
-                new Meeting(2, new DateTime(2011, 11, 11), new DateTime(2011, 11, 20), GroupModels.GetValidGroup()),
-                new Meeting(3, new DateTime(1999, 12, 11), new DateTime(1999, 12, 20), GroupModels.GetValidGroup())
-
+                new Meeting(3, new DateTime(1999, 12, 11), new DateTime(1999, 12, 20), GroupModels.GetValidGroup()),
+                new Meeting(2, new DateTime(2011, 11, 11), new DateTime(2011, 11, 20), GroupModels.GetValidGroup())
             };
 
             return listOfMeetings;
