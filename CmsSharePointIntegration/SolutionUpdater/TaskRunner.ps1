@@ -52,6 +52,7 @@ function RegisterTask($TaskName)
 
 function WaitForTask($TaskName)
 {
+	Write-Host "Waiting for task $TaskName to complete" -NoNewline
 	do {
 		$task = Get-ScheduledTask -TaskName $TaskName
 		Write-Host "." -NoNewline
