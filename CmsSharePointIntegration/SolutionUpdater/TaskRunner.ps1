@@ -114,17 +114,17 @@ if($PackageUri -eq "" -and $PackageUri -eq [String]::Empty)
 }
 else
 {
-    DownloadFile ($PackageUri + $solutionName) $solutionName
-	DownloadFile ($PackageUri + $updateScriptName) $updateScriptName
+    DownloadFile -FileUri ($PackageUri + $solutionName) -OutputFilename $solutionName
+	DownloadFile -FileUri ($PackageUri + $updateScriptName) -OutputFilename $updateScriptName
 }
 
-$taskDefinition = RegisterTask $instanceGuid
+$taskDefinition = RegisterTask -TaskName $instanceGuid
 Start-ScheduledTask -InputObject $taskDefinition
-WaitForTask $instanceGuid
-Unregister-ScheduledTask -TaskName $instanceGuid -Confirm:$false
+WaitForTask -TaskName $instanceGuid
+Unregister-ScheduledTask -TaskName $instanceGuid -Confirm $false
 
-Get-Content ".\$instanceGuid.log"
-if((Test-Path ".\$instanceGuid.success") -eq $false)
+Get-Content -Path ".\$instanceGuid.log"
+if((Test-Path -Path ".\$instanceGuid.success") -eq $false)
 {
     throw "Cannot find success file, marking build as failure."
 }
