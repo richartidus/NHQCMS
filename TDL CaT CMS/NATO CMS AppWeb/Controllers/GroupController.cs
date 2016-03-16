@@ -111,8 +111,18 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Adds support groups to the view bag for use in select lists.
+        /// Only shows support staff that have groups assigned.
         /// </summary>
         private void AddSupportGroupsToViewBag()
+        {
+            ViewBag.SupportStaffSelection = GetSupportStaffWithoutGroups();
+        }
+
+        /// <summary>
+        /// Get the support staff that do not have a <see cref="Group"/> association.
+        /// </summary>
+        /// <returns>List of Support staff that do not have a Group.</returns>
+        private IEnumerable<SupportStaff> GetSupportStaffWithoutGroups()
         {
             var supportStaffWithGroups = GetRepository<Group>()
                 .Get()
@@ -123,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(supportStaff => !supportStaffWithGroups.Any(group => group.Id == supportStaff.Id))
                 .Select(m => new { Id = m.Id, Name = m.Name });
 
-            ViewBag.SupportStaffSelection = supportStaffWithoutGroups;
+            return supportStaffWithGroups;
         }
 
         /// <summary>
