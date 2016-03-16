@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.Tests
         private MailMessage _sentMessage;
 
         /// <summary>
-        /// Mock Unit Of Work to simulate interactions with the database.
+        /// Gets mock Unit Of Work to simulate interactions with the database.
         /// </summary>
         public Mock<UnitOfWork> MockUnitOfWork { get; private set; }
 
