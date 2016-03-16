@@ -238,7 +238,7 @@ function GetRootWebsContainingTemplate($TemplateName)
     {
         if(($farmSite.AllWebs | Select -ExpandProperty "WebTemplate") -contains $TemplateName)
         {
-			Write-Host "Found root web $($rootWeb.Url)."
+			Write-Host "Found root web $($farmSite.Url)."
             $rootWebs.Add($farmSite.RootWeb) | Out-Null
         }
     }
