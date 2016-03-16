@@ -114,8 +114,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddSupportGroupsToViewBag()
         {
-            var supportGroups = GetRepository<SupportStaff>().Get().Select(m => new { Id = m.Id, Name = m.Name });
-            ViewBag.SupportStaffSelection = supportGroups;
+            var supportStaffWithGroups = GetRepository<Group>()
+                .Get()
+                .Select(group => new SupportStaff(group.SupportStaff.Name, group.SupportStaff.Id));
+
+            var supportStaffWithoutGroups = GetRepository<SupportStaff>()
+                .Get()
+                .Where(supportStaff => !supportStaffWithGroups.Any(group => group.Id == supportStaff.Id))
+                .Select(m => new { Id = m.Id, Name = m.Name });
+
+            ViewBag.SupportStaffSelection = supportStaffWithoutGroups;
         }
 
         /// <summary>
