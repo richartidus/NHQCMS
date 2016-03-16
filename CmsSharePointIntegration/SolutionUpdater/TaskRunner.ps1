@@ -1,7 +1,7 @@
 # Script begins an update of the SharePoint solution using a scheduled task.
 # This script is used by CI so the package can be deployed on a remote machine.
 
-param([string]$PackageUri = $null)
+param([string]$Username, [string]$Password, [string]$PackageUri = $null)
 
 #############
 # FUNCTIONS #
@@ -27,7 +27,7 @@ function DownloadFile($FileUri, $OutputFilename)
     #>
 }
 
-function RegisterTask($TaskName)
+function RegisterTask($TaskName, $Username, $Password)
 {
     $guid = [Guid]::NewGuid()
 	$action = New-ScheduledTaskAction `
@@ -35,7 +35,7 @@ function RegisterTask($TaskName)
 		-Argument "PowerShell.exe -WindowStyle Hidden -Command '.\UpdateSolution.ps1 -Confirm:0 -TaskGuid:$TaskName' >> .\$TaskName.log 2>&1" `
 		-WorkingDirectory (Get-Location).Path
 	$taskDefinition = New-ScheduledTask -Action $action
-	$task = Register-ScheduledTask -TaskName $TaskName -InputObject $taskDefinition
+	$task = Register-ScheduledTask -TaskName $TaskName -InputObject $taskDefinition -User $Username -Password $Password
 	return $task
 
 	<#
@@ -118,7 +118,7 @@ else
 	DownloadFile -FileUri ($PackageUri + $updateScriptName) -OutputFilename $updateScriptName
 }
 
-$taskDefinition = RegisterTask -TaskName $instanceGuid
+$taskDefinition = RegisterTask -TaskName $instanceGuid -Username $Username -Password $Password
 Start-ScheduledTask -InputObject $taskDefinition
 WaitForTask -TaskName $instanceGuid
 Unregister-ScheduledTask -TaskName $instanceGuid -Confirm $false
