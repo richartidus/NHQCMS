@@ -229,33 +229,30 @@ function UpgradeWebFeature($FeatureDisplayName, $RootWeb)
     #>
 }
 
-function GetRootWebContainingTemplate($TemplateName)
+function GetRootWebsContainingTemplate($TemplateName)
 {
     $allFarmSites = Get-SPSite
 
-    $rootWeb = $null
+    $rootWebs = @()
     foreach($farmSite in $allFarmSites)
     {
         if(($farmSite.AllWebs | Select -ExpandProperty "WebTemplate") -contains $TemplateName)
         {
-            $rootWeb = $farmSite.RootWeb
+			Write-Host "Found root web $($rootWeb.Url)."
+            $rootWebs.Add($farmSite.RootWeb)
         }
     }
 
-    if($rootWeb -ne $null)
+    if($rootWebs.Count -le 0)
     {
-        Write-Host "Found root web $($rootWeb.Url)."
-    }
-    else
-    {
-        Write-Host "Could not find a web containing the template '$TemplateName'."
+        Write-Host "Could not find any web(s) containing the template '$TemplateName'."
     }
 
-    return $rootWeb
+    return $rootWebs
 
 	<#
     .SYNOPSIS
-    Get root web by template.
+    Get root web(s) by template.
 
     .DESCRIPTION
     Finds a root web by searching all sub webs for a matching template.
@@ -313,17 +310,20 @@ $currentFolder = Get-Location
 InstallSolution "$currentFolder\$solutionName"
 
 WriteTitle "Stage 3 - Checking for Existing Installation"
-$rootWeb = GetRootWebContainingTemplate "NCMS"
-if($rootWeb -eq $null)
+$rootWebs = GetRootWebsContainingTemplate "NCMS"
+if($rootWebs.Count -le 0)
 {
     Write-Host "Existing installation not found. Skipping upgrading and exiting."
     Exit
 }
 
 WriteTitle "Stage 4 - Upgrading Existing Features"
-UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature" -Site $rootWeb.Site
-UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature" -Site $rootWeb.Site
-UpgradeWebFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" -RootWeb $rootWeb.Url
+foreach($rootWeb in $rootWebs)
+{
+	UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature" -Site $rootWeb.Site
+	UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature" -Site $rootWeb.Site
+	UpgradeWebFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" -RootWeb $rootWeb.Url
+}
 Write-Host "Finished upgrade."
 
 if($TaskGuid -ne "" -or $TaskGuid -ne [String]::Empty)
