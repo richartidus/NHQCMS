@@ -111,11 +111,30 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Adds support groups to the view bag for use in select lists.
+        /// Only shows support staff that have groups assigned.
         /// </summary>
         private void AddSupportGroupsToViewBag()
         {
-            var supportGroups = GetRepository<SupportStaff>().Get().Select(m => new { Id = m.Id, Name = m.Name });
-            ViewBag.SupportStaffSelection = supportGroups;
+            ViewBag.SupportStaffSelection = GetSupportStaffWithoutGroups()
+                .Select(m => new { Id = m.Id, Name = m.Name });
+        }
+
+        /// <summary>
+        /// Get the support staff that do not have a <see cref="Group"/> association.
+        /// </summary>
+        /// <returns>List of Support staff that do not have a Group.</returns>
+        private ICollection<SupportStaff> GetSupportStaffWithoutGroups()
+        {
+            var supportStaffWithGroups = GetRepository<Group>()
+                .Get()
+                .Select(group => new SupportStaff(group.SupportStaff.Name, group.SupportStaff.Id));
+
+            var supportStaffWithoutGroups = GetRepository<SupportStaff>()
+                .Get()
+                .Where(supportStaff => !supportStaffWithGroups.Any(group => group.Id == supportStaff.Id))
+                .ToList();
+
+            return supportStaffWithoutGroups;
         }
 
         /// <summary>
@@ -308,7 +327,14 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 AddErrorToModelState<GroupViewModel>(
                     m => m.DocumentPrefix,
-                    "Only groups with no group type can have no document prefix");
+                    "Only groups with no group type can have no document prefix.");
+            }
+
+            if (!GetSupportStaffWithoutGroups().Any(supportStaff => supportStaff.Id == model.SupportStaffId))
+            {
+                ModelState.AddModelError(
+                    nameof(model.SupportStaffId),
+                    "Cannot select a Support Staff that has an associated group.");
             }
         }
 
