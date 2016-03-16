@@ -37,9 +37,11 @@ namespace Nato.Cms.App.Web.Controllers
 
             var meetingHelper = new MeetingSelectListHelper(UnitOfWork);
 
+            var group = changeProposal.Revisions.First().Meeting.Group;
+
             var meetings =
                 new SelectList(
-                    meetingHelper.GetMeetingsWithoutCutOffDate(),
+                    meetingHelper.GetMeetingsWithoutCutOffDate().Where(meeting => meeting.Group.Id == group.Id),
                     "Id",
                     "Number");
             var sections = BuildSectionSelectList();

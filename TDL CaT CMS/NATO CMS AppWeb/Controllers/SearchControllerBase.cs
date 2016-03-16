@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             ViewModel.Meetings =
                 new SelectList(
-                    meetingHelper.GetMeetingsWithoutCutOffDate(),
+                    meetingHelper.GetMeetingsWithoutCutOffDate().Where(meeting => meeting.Group.Id == Group.Id),
                     "Id",
                     "Number");
         }
