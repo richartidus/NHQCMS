@@ -115,14 +115,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddSupportGroupsToViewBag()
         {
-            ViewBag.SupportStaffSelection = GetSupportStaffWithoutGroups();
+            ViewBag.SupportStaffSelection = GetSupportStaffWithoutGroups()
+                .Select(m => new { Id = m.Id, Name = m.Name });
         }
 
         /// <summary>
         /// Get the support staff that do not have a <see cref="Group"/> association.
         /// </summary>
         /// <returns>List of Support staff that do not have a Group.</returns>
-        private IEnumerable<SupportStaff> GetSupportStaffWithoutGroups()
+        private ICollection<SupportStaff> GetSupportStaffWithoutGroups()
         {
             var supportStaffWithGroups = GetRepository<Group>()
                 .Get()
@@ -131,9 +132,9 @@ namespace Nato.Cms.App.Web.Controllers
             var supportStaffWithoutGroups = GetRepository<SupportStaff>()
                 .Get()
                 .Where(supportStaff => !supportStaffWithGroups.Any(group => group.Id == supportStaff.Id))
-                .Select(m => new { Id = m.Id, Name = m.Name });
+                .ToList();
 
-            return supportStaffWithGroups;
+            return supportStaffWithoutGroups;
         }
 
         /// <summary>
@@ -326,7 +327,14 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 AddErrorToModelState<GroupViewModel>(
                     m => m.DocumentPrefix,
-                    "Only groups with no group type can have no document prefix");
+                    "Only groups with no group type can have no document prefix.");
+            }
+
+            if (!GetSupportStaffWithoutGroups().Any(supportStaff => supportStaff.Id == model.SupportStaffId))
+            {
+                ModelState.AddModelError(
+                    nameof(model.SupportStaffId),
+                    "Cannot select a Support Staff that has an associated group.");
             }
         }
 
