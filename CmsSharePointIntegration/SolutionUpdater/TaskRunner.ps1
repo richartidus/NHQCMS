@@ -122,7 +122,7 @@ else
 $taskDefinition = RegisterTask -TaskName $instanceGuid -Username $Username -Password $Password
 Start-ScheduledTask -InputObject $taskDefinition
 WaitForTask -TaskName $instanceGuid
-Unregister-ScheduledTask -TaskName $instanceGuid -Confirm $false
+Unregister-ScheduledTask -TaskName $instanceGuid -Confirm:$false
 
 Get-Content -Path ".\$instanceGuid.log"
 if((Test-Path -Path ".\$instanceGuid.success") -eq $false)
