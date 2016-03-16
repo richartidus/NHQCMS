@@ -30,8 +30,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <CodeAnalysisRuleSet>
-    </CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSet>..\..\TDL CaT CMS\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
     <DocumentationFile>bin\Release\Nato.Cms.SharePointIntegration.Common.XML</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
