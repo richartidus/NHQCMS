@@ -130,3 +130,4 @@ if((Test-Path ".\$instanceGuid.success") -eq $false)
 }
 
 Cleanup -SolutionName $solutionName -UpdateScriptName $updateScriptName -LogBaseName $instanceGuid
+Write-Host "Finished."
