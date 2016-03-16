@@ -151,8 +151,8 @@ namespace Nato.Cms.Models.Domain
             get
             {
                 return Revisions.SingleOrDefault(
-                revision => revision.Status == RevisionStatus.Draft
-                || revision.Status == RevisionStatus.UnderCollaboration);
+                    revision => revision.Status == RevisionStatus.Draft
+                        || revision.Status == RevisionStatus.UnderCollaboration);
             }
         }
 
