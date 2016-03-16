@@ -102,7 +102,6 @@ function Cleanup($SolutionName, $UpdateScriptName, $LogBaseName)
 ###################
 # START OF SCRIPT #
 ###################
-$scriptName = $MyInvocation.MyCommand.Name
 $solutionName = 'NATO CMS SharePoint Integration.wsp'
 $updateScriptName = 'UpdateSolution.ps1'
 
@@ -131,4 +130,4 @@ if((Test-Path -Path ".\$instanceGuid.success") -eq $false)
 }
 
 Cleanup -SolutionName $solutionName -UpdateScriptName $updateScriptName -LogBaseName $instanceGuid
-Write-Host "Finished $scriptName."
+Write-Host "Finished task runner script."

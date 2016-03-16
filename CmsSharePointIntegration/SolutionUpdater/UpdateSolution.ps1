@@ -289,7 +289,6 @@ function WriteTitle($Title)
 ###################
 EnsureSnapinLoaded "Microsoft.SharePoint.PowerShell"
 
-$scriptName = $MyInvocation.MyCommand.Name
 $solutionName = 'NATO CMS SharePoint Integration.wsp'
 
 if($Confirm -eq $true)
@@ -325,7 +324,7 @@ WriteTitle "Stage 4 - Upgrading Existing Features"
 UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature" -Site $rootWeb.Site
 UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature" -Site $rootWeb.Site
 UpgradeWebFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" -RootWeb $rootWeb.Url
-Write-Host "Finished Upgrade."
+Write-Host "Finished upgrade."
 
 if($TaskGuid -ne "" -or $TaskGuid -ne [String]::Empty)
 {
@@ -333,4 +332,4 @@ if($TaskGuid -ne "" -or $TaskGuid -ne [String]::Empty)
 	New-Item -ItemType File ($TaskGuid + ".success")
 }
 
-Write-Host "Finished $scriptName."
+Write-Host "Finished update solution script."
