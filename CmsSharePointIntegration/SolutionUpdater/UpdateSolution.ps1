@@ -239,7 +239,7 @@ function GetRootWebsContainingTemplate($TemplateName)
         if(($farmSite.AllWebs | Select -ExpandProperty "WebTemplate") -contains $TemplateName)
         {
 			Write-Host "Found root web $($farmSite.Url)."
-            $rootWebs.Add($farmSite.RootWeb) | Out-Null
+            [void]$rootWebs.Add($farmSite.RootWeb)
         }
     }
 
@@ -248,7 +248,7 @@ function GetRootWebsContainingTemplate($TemplateName)
         Write-Host "Could not find any web(s) containing the template '$TemplateName'."
     }
 
-    return $rootWebs
+    return ,$rootWebs
 
 	<#
     .SYNOPSIS
