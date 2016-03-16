@@ -72,6 +72,32 @@ function WaitForTask($TaskName)
     #>
 }
 
+function Cleanup($SolutionName, $UpdateScriptName, $LogBaseName)
+{
+	Remove-Item ".\$SolutionName"
+	Remove-Item ".\$UpdateScriptName"
+	Remove-Item ".\$LogBaseName.log"
+	Remove-Item ".\$LogBaseName.success"
+
+	<#
+    .SYNOPSIS
+    Cleans up created files.
+
+    .DESCRIPTION
+    Removes any files created by the task script.
+	Logs are also removed as they are written to the console for CI to store.
+
+    .PARAMETER SolutionName
+    Name of the SharePoint solution file to delete.
+
+	.PARAMETER UpdateScriptName
+	Name of the updater script file to delete.
+
+	.PARAMETER LogBaseName
+	Base name (without extension) of the log file names to delete.
+    #>
+}
+
 ###################
 # START OF SCRIPT #
 ###################
@@ -103,7 +129,4 @@ if((Test-Path ".\$instanceGuid.success") -eq $false)
     throw "Cannot find success file, marking build as failure."
 }
 
-Remove-Item ".\$solutionName"
-Remove-Item ".\$updateScriptName"
-Remove-Item ".\$instanceGuid.log"
-Remove-Item ".\$instanceGuid.success"
+Cleanup -SolutionName $solutionName -UpdateScriptName $updateScriptName -LogBaseName $instanceGuid
