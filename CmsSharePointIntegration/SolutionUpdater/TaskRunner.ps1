@@ -102,12 +102,11 @@ function Cleanup($SolutionName, $UpdateScriptName, $LogBaseName)
 ###################
 # START OF SCRIPT #
 ###################
+$solutionName = 'NATO CMS SharePoint Integration.wsp'
+$updateScriptName = 'UpdateSolution.ps1'
 
 $instanceGuid = [Guid]::NewGuid()
 Write-Host "Using $instanceGuid for tasks and log files."
-
-$solutionName = 'NATO CMS SharePoint Integration.wsp'
-$updateScriptName = 'UpdateSolution.ps1'
 
 if($PackageUri -eq "" -and $PackageUri -eq [String]::Empty)
 {
