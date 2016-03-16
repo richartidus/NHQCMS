@@ -66,7 +66,7 @@ WaitForTask $instanceGuid
 Unregister-ScheduledTask -TaskName $instanceGuid -Confirm:$false
 
 Get-Content ".\$instanceGuid.log"
-if((Test-Path ".\$instanceGuid.success") -eq $true)
+if((Test-Path ".\$instanceGuid.success") -eq $false)
 {
     throw "Cannot find success file, marking build as failure."
 }
