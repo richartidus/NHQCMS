@@ -1,5 +1,11 @@
+# Script begins an update of the SharePoint solution using a scheduled task.
+# This script is used by CI so the package can be deployed on a remote machine.
+
 param([string]$PackageUri = $null)
 
+#############
+# FUNCTIONS #
+#############
 function DownloadFile($FileUri, $OutputFilename)
 {
 	Write-Host "Downloading file from: $FileUri"
@@ -28,6 +34,17 @@ function RegisterTask($TaskName)
 	$taskDefinition = New-ScheduledTask -Action $action
 	$task = Register-ScheduledTask -TaskName $TaskName -InputObject $taskDefinition
 	return $task
+
+	<#
+    .SYNOPSIS
+    Registers a task.
+
+    .DESCRIPTION
+    Creates a task in the task scheduler to update the SharePoint solution.
+
+    .PARAMETER TaskName
+    Name to use for the task.
+    #>
 }
 
 function WaitForTask($TaskName)
@@ -38,6 +55,18 @@ function WaitForTask($TaskName)
 		Start-Sleep -Seconds:1
 	}
 	while($task.State -eq "Running")
+
+	<#
+    .SYNOPSIS
+    Waits for a task to complete.
+
+    .DESCRIPTION
+    Waits for a task to stop being in the Running state.
+	Writes dots to the console while waiting.
+
+    .PARAMETER TaskName
+    Name of the task to check the status of.
+    #>
 }
 
 ###################
