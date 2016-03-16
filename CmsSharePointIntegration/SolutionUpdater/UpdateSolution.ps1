@@ -289,6 +289,7 @@ function WriteTitle($Title)
 ###################
 EnsureSnapinLoaded "Microsoft.SharePoint.PowerShell"
 
+$scriptName = $MyInvocation.MyCommand.Name
 $solutionName = 'NATO CMS SharePoint Integration.wsp'
 
 if($Confirm -eq $true)
@@ -332,4 +333,4 @@ if($TaskGuid -ne "" -or $TaskGuid -ne [String]::Empty)
 	New-Item -ItemType File ($TaskGuid + ".success")
 }
 
-Write-Host "Finished."
+Write-Host "Finished $scriptName."
