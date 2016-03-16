@@ -35,8 +35,7 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
     <UseVSHostingProcess>false</UseVSHostingProcess>
-    <CodeAnalysisRuleSet>
-    </CodeAnalysisRuleSet>
+    <CodeAnalysisRuleSet>..\..\TDL CaT CMS\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
     <DocumentationFile>bin\Release\Nato.Cms.SharePointIntegration.XML</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup>
