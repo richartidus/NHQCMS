@@ -210,6 +210,10 @@
     @(Html.GetEnums<CmsUser.Statuses>())
     @(Html.GetEnums<CmsUser.SubStatuses>())
     @(Html.GetEnums<CmsUser.NatoOrganisations>())
+    @{
+        var groupManagerName = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Role>(Role.GroupManager);
+        var natoUserName = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Role>(Role.NatoUser);
+    }
 
     <script type="text/javascript">
         /// <field name="requestAccessForm" type="Object">jQuery object of the Request Access form element.</field>
@@ -348,7 +352,7 @@
                     data: { supportStaffId: selectedSupportStaff }
                 }).done(function (result) {
                     showGroupManagerSelectList(result);
-                });
+                    });
             }
             else {
                 inputHelpers.hideInput(userTypeInput);
@@ -359,7 +363,7 @@
             /// <summary>Modify the User Input field to show the 'Group Manager' value, depending on the JSON result provided.</summary>
             /// <param name="result" type="String">The JSON result to determine whether to show the 'Group Manager' option.</param>
 
-            appendSelectListItem(userTypeInput, @((int)Role.GroupManager), "Group Manager");
+            appendSelectListItem(userTypeInput, @((int)Role.GroupManager), "@groupManagerName")
 
             if (!result.HasGroupManager) {
                 removeSelectListItem(userTypeInput, @((int)Role.NatoHeadOfDelegation));
@@ -370,7 +374,7 @@
             else
             {
                 removeSelectListItem(userTypeInput, @((int)Role.NatoHeadOfDelegation));
-                appendSelectListItem(userTypeInput, @((int)Role.NatoUser), "User");
+                appendSelectListItem(userTypeInput, @((int)Role.NatoUser), "@natoUserName");
                 inputHelpers.removeReadonlySelectList(userTypeInput);
             }
         }
