@@ -66,7 +66,7 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
             if (supportStaff != null)
             {
                 var groupWithSupportStaff = _unitOfWork.GetRepository<Group>()
-                    .Get(group => group.SupportStaff == supportStaff)
+                    .Get(group => group.SupportStaff.Id == supportStaff.Id)
                     .FirstOrDefault();
 
                 if (groupWithSupportStaff != null)
