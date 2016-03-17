@@ -1,5 +1,4 @@
-﻿using Nato.Cms.Models.Domain;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 
@@ -14,11 +13,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Gets or sets the sequence number to generate the document with.
         /// </summary>
         [Required]
-        [Display(Name = "Sequence Number")]
-        [RegularExpression(
-            CommonRegex.UPPERCASE_ALPHA_NUMERIC_HYPHEN_REGULAR_EXPRESSION,
-            ErrorMessage = "Sequence number can only contain upper case letters, numbers and hyphens.")]
-        public string SequenceNumber { get; set; }
+        [DisplayName("Sequence Number")]
+        [Range(0, 9999)] // Prevent negatives and numbers greater than 4 digits.
+        public int? SequenceNumber { get; set; }
 
         /// <summary>
         /// Gets or sets the year of the document.
