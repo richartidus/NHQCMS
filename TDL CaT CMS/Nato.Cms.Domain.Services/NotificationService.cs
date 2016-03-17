@@ -103,7 +103,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage =
                     string.Format(
                         "The check out on draft document '{0}' has been discarded by {1} {2}.",
-                        document.Title,
+                        document.DocumentNumber,
                         userDiscardingCheckOut.FirstName,
                         userDiscardingCheckOut.LastName);
 
@@ -132,7 +132,7 @@ namespace Nato.Cms.Domain.Services
             {
                 var notificationMessage = string.Format(
                     "Draft document '{0}' has been checked out by {1} {2}.",
-                    document.Title,
+                    document.DocumentNumber,
                     userCheckingOut.FirstName,
                     userCheckingOut.LastName);
 
@@ -161,7 +161,7 @@ namespace Nato.Cms.Domain.Services
             {
                 var notificationMessage = string.Format(
                     "Draft document '{0}' has been checked in by {1} {2}.",
-                    document.Title,
+                    document.DocumentNumber,
                     userCheckingIn.FirstName,
                     userCheckingIn.LastName);
 
@@ -192,7 +192,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage =
                     string.Format(
                         "{1} {2} has requested that draft document '{0}' should be published.",
-                        document.Title,
+                        document.DocumentNumber,
                         userRequestingPublish.FirstName,
                         userRequestingPublish.LastName);
 
@@ -220,9 +220,8 @@ namespace Nato.Cms.Domain.Services
             foreach (var userToNotify in usersToNotify)
             {
                 var notificationMessage = string.Format(
-                    "{0} has published '{1}' ({2}) to the {3} group.",
+                    "{0} has published '{1}' to the {2} group.",
                     document.Originator.Name,
-                    document.Title,
                     document.DocumentNumber,
                     latestRevision.Meeting.Group.Name);
 
@@ -254,7 +253,7 @@ namespace Nato.Cms.Domain.Services
                     string.Format(
                         "{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" +
                         Environment.NewLine + "{3}",
-                        document.Title,
+                        document.DocumentNumber,
                         userRejectingDraft.FirstName,
                         userRejectingDraft.LastName,
                         reason);

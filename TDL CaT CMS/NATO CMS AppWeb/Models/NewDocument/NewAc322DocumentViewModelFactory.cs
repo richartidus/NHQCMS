@@ -29,8 +29,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public NewAc322DocumentViewModelFactory(
             UnitOfWork unitOfWork,
             SystemUser currentUser,
+            Group sourceGroup,
             IImsHeaderLogoService imsHeaderLogoService)
-            : base(unitOfWork, currentUser)
+            : base(unitOfWork, currentUser, sourceGroup)
         {
             m_imsHeaderLogoService = imsHeaderLogoService;
         }
@@ -44,7 +45,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             SetupViewModel();
             PopulateViewModelSelectLists();
 
-            return m_viewModelBeingBuilt;
+            return ViewModelBeingBuilt;
         }
 
         /// <summary>
@@ -53,15 +54,13 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void SetupViewModel()
         {
             var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewAc322DocumentViewModel>(
-                m_unitOfWork,
-                m_currentUser)
-            {
-                SourceGroup = SourceGroup
-            };
+                UnitOfWork,
+                CurrentUser,
+                SourceGroup);
 
             var viewModel = documentViewFactory.Build();
 
-            m_viewModelBeingBuilt = viewModel;
+            ViewModelBeingBuilt = viewModel;
         }
 
         /// <summary>
@@ -81,7 +80,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void PopulateTemplateTypes()
         {
-            m_viewModelBeingBuilt.TemplateTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(
+            ViewModelBeingBuilt.TemplateTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<TemplateType>(
                 typeof(ShowOnNewPartialAttribute));
         }
 
@@ -90,10 +89,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void PopulateImsHeaderLogos()
         {
-            var ac322DocumentType = GetRepository<ImsDocumentType>().GetAc322DocumentType();
+            var ac322DocumentType = UnitOfWork.GetRepository<ImsDocumentType>().GetAc322DocumentType();
             var imsHeaderLogos = m_imsHeaderLogoService.GetImsHeaderLogosForDocumentType(ac322DocumentType);
 
-            m_viewModelBeingBuilt.ImsHeaderLogos = new SelectList(imsHeaderLogos, "Id", "DisplayName");
+            ViewModelBeingBuilt.ImsHeaderLogos = new SelectList(imsHeaderLogos, "Id", "DisplayName");
         }
 
         /// <summary>
@@ -101,7 +100,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         private void PopulateDocumentTypes()
         {
-            m_viewModelBeingBuilt.SubTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Ac322DocumentSubType>(
+            ViewModelBeingBuilt.SubTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Ac322DocumentSubType>(
                 typeof(ShowOnNewAc322DocumentAttribute));
         }
 
@@ -111,10 +110,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateTargetSubstructures()
         {
             var targetSubstructures =
-                GetRepository<Group>()
+                UnitOfWork.GetRepository<Group>()
                     .Get(group => @group.GroupType == GroupType.Board || @group.GroupType == GroupType.CAP);
 
-            m_viewModelBeingBuilt.TargetSubstructures = new SelectList(targetSubstructures, "Id", "Name");
+            ViewModelBeingBuilt.TargetSubstructures = new SelectList(targetSubstructures, "Id", "Name");
         }
 
         /// <summary>
@@ -123,10 +122,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateCommunities()
         {
             var communities =
-                GetRepository<Community>()
+                UnitOfWork.GetRepository<Community>()
                     .Get(community => community.IsNatoCommunity || community.Abbreviation == "EAPC");
 
-            m_viewModelBeingBuilt.Communities = new SelectList(communities, "Id", "Abbreviation");
+            ViewModelBeingBuilt.Communities = new SelectList(communities, "Id", "Abbreviation");
         }
     }
 }

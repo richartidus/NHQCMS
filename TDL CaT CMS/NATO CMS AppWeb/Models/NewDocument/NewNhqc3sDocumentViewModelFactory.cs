@@ -20,8 +20,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work factory will use</param>
         /// <param name="currentUser">The user attempting to view the generate document page</param>
-        public NewNhqc3sDocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
-            : base(unitOfWork, currentUser)
+        public NewNhqc3sDocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, Group sourceGroup)
+            : base(unitOfWork, currentUser, sourceGroup)
         {
         }
 
@@ -43,11 +43,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void SetupViewModel()
         {
             var documentViewFactory = new NewImsDocumentViewModelFactoryBase<NewNhqc3sDocumentViewModel>(
-                m_unitOfWork,
-                m_currentUser)
-            {
-                SourceGroup = SourceGroup
-            };
+                UnitOfWork,
+                CurrentUser,
+                SourceGroup);
 
             var viewModel = documentViewFactory.Build();
 
@@ -68,7 +66,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private void PopulateBranches()
         {
             var targetSubstructures =
-                GetRepository<Branch>()
+                UnitOfWork.GetRepository<Branch>()
                     .Get();
 
             m_viewModelBeingBuilt.Branches = new SelectList(targetSubstructures, "Id", "Name");

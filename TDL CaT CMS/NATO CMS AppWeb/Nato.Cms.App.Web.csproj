@@ -207,6 +207,7 @@
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\MilitaryServiceViewModel.cs" />
     <Compile Include="Models\NewCollaborationMessageViewModel.cs" />
+    <Compile Include="Models\NewDocument\Builder\NewMcmDocumentViewModelToDetailsModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322ExtensionNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewAc322ExtensionViewModelFactory.cs" />
@@ -219,7 +220,9 @@
     <Compile Include="Models\NewDocument\NewDocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewDocumentViewModelFactoryBase.cs" />
     <Compile Include="Models\NewDocument\NewExternalImsDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewMcmDocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewImsDocumentViewModelFactoryBase.cs" />
+    <Compile Include="Models\NewDocument\NewMcmDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModel.cs" />
     <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModelFactory.cs" />
     <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
@@ -1049,6 +1052,7 @@
     <Content Include="Views\ResetPassword\Success.cshtml" />
     <Content Include="Views\ResetPassword\Reset.cshtml" />
     <Content Include="Views\ChangeProposalConverter\_ChangeProposalConverterPartialView.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewMcmPartial.cshtml" />
     <Content Include="Views\MilitaryService\Index.cshtml" />
     <Content Include="Views\MilitaryService\Details.cshtml" />
     <Content Include="Views\MilitaryService\New.cshtml" />

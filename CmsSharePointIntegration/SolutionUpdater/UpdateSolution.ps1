@@ -1,7 +1,7 @@
 # Script updates the NATO CMS SharePoint solution to the latest version.
 # The script will attempt to install the 'NATO CMS SharePoint Integration.wsp' located in the same folder as this script.
 
-param([bool]$Confirm = $true, [string]$PackageUri = $null)
+param([bool]$Confirm = $true, [string]$TaskGuid = $null)
 
 #############
 # FUNCTIONS #
@@ -168,24 +168,116 @@ function InstallSolution($PackagePath)
     #>
 }
 
-function DownloadFile($FileUri, $OutputFilename)
+function UpgradeSiteFeature($FeatureDisplayName, $Site)
 {
-	Write-Host "Downloading file from: $FileUri"
-	Invoke-WebRequest -Uri:$FileUri -OutFile:$OutputFilename
-	Write-Host "File saved as $OutputFilename"
+    Write-Host "Upgrading feature '$FeatureDisplayName' on '$Site'..."
+    $siteFeatureDefinition = Get-SPFeature -Site $Site -Limit ALL | Where-Object { $_.Scope -eq "SITE" -and $_.DisplayName -eq $FeatureDisplayName }
+
+    Write-Host "Current version: $($Site.Features[$siteFeatureDefinition.Id].Version)."
+    $Site.Features[$siteFeatureDefinition.Id].Upgrade($false)
+    Write-Host "Finished upgrading; now on version: $($Site.Features[$siteFeatureDefinition.Id].Version)."
+
+    <#
+    .SYNOPSIS
+    Upgrades a site feature.
+
+    .DESCRIPTION
+    Upgrades a feature that has a scope of Site.
+
+    .PARAMETER FeatureDisplayName
+    Display name of the feature to upgrade.
+
+	.PARAMETER Site
+	The SharePoint Site containing the feature.
+    #>
+}
+
+function UpgradeWebFeature($FeatureDisplayName, $RootWeb)
+{
+	$feature = Get-SPFeature | Where-Object { $_.DisplayName -eq $FeatureDisplayName }
+	$allWebsUnderRoot = Get-SPWeb -Site $RootWeb -Limit All
+
+	foreach($web in $allWebsUnderRoot)
+	{
+		if(($web.Features | Select -ExpandProperty "DefinitionId") -contains $feature.Id)
+		{
+			Write-Host "Toggling feature $($feature.DisplayName) on web $($web.Url)..." -NoNewline
+			Disable-SPFeature $feature.Id -Url $web.Url -Confirm:$false
+			Enable-SPFeature $feature.Id -Url $web.Url -Confirm:$false
+            $web.Features[$feature.Id].Upgrade($false)
+			Write-Host " Done."
+		}
+		else
+		{
+			Write-Host "Web $($web.Url) does not contain feature $($feature.DisplayName). Skipping."
+		}
+	}
 
 	<#
     .SYNOPSIS
-    Downloads a file.
+    Upgrades a web feature.
 
     .DESCRIPTION
-    Downloads a file from the provided URI to the directory the script is running from.
+    Disables and re-enables a feature that has a scope of Web, and also upgrades it.
 
-    .PARAMETER FileUri
-    The URI of the file to download.
+    .PARAMETER FeatureDisplayName
+    Display name of the feature to upgrade.
 
-	.PARAMETER OutputFilename
-	The filename to give the retrieved file.
+	.PARAMETER RootWeb
+	URL to the root web to look for the feature within.
+	Webs within the root web will also be searched.
+    #>
+}
+
+function GetRootWebsContainingTemplate($TemplateName)
+{
+    $allFarmSites = Get-SPSite
+
+    $rootWebs = New-Object System.Collections.ArrayList
+    foreach($farmSite in $allFarmSites)
+    {
+        if(($farmSite.AllWebs | Select -ExpandProperty "WebTemplate") -contains $TemplateName)
+        {
+			Write-Host "Found root web $($farmSite.Url)."
+            [void]$rootWebs.Add($farmSite.RootWeb)
+        }
+    }
+
+    if($rootWebs.Count -le 0)
+    {
+        Write-Host "Could not find any web(s) containing the template '$TemplateName'."
+    }
+
+    return ,$rootWebs
+
+	<#
+    .SYNOPSIS
+    Get root web(s) by template.
+
+    .DESCRIPTION
+    Finds a root web by searching all sub webs for a matching template.
+
+    .PARAMETER TemplateName
+    Base name of the template to search for.
+    #>
+}
+
+function WriteTitle($Title)
+{
+    Write-Host
+    Write-Host ("=" * ($Title.Length + 2))
+    Write-Host " $Title "
+    Write-Host ("=" * ($Title.Length + 2))
+
+    <#
+    .SYNOPSIS
+    Writes a title.
+
+    .DESCRIPTION
+    Writes a string to the console formatted to look like a title or heading.
+
+    .PARAMETER Title
+    String to use as a title.
     #>
 }
 
@@ -206,22 +298,38 @@ if($Confirm -eq $true)
 	}
 }
 
-if ($PackageUri -eq "" -and $PackageUri -eq [String]::Empty)
-{
-    Write-Host "Skipping package download, using local package."
-}
-else
-{
-    DownloadFile $PackageUri $solutionName
-}
-
+WriteTitle "Stage 1 - Removing any Existing Packages"
 $installedSolution = Get-SPSolution -Identity:$solutionName -ErrorAction:SilentlyContinue
 if($installedSolution -ne $null)
 {
     FullUninstallSolution $installedSolution
 }
 
+WriteTitle "Stage 2 - Installing Package"
 $currentFolder = Get-Location
 InstallSolution "$currentFolder\$solutionName"
 
-psconfig -cmd upgrade -inplace b2b
+WriteTitle "Stage 3 - Checking for Existing Installation"
+$rootWebs = GetRootWebsContainingTemplate "NCMS"
+if($rootWebs.Count -le 0)
+{
+    Write-Host "Existing installation not found. Skipping upgrading and exiting."
+    Exit
+}
+
+WriteTitle "Stage 4 - Upgrading Existing Features"
+foreach($rootWeb in $rootWebs)
+{
+	UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationSiteFeature" -Site $rootWeb.Site
+	UpgradeSiteFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationDgwmFeature" -Site $rootWeb.Site
+	UpgradeWebFeature -FeatureDisplayName "Nato.Cms.SharePointIntegration_CmsIntegrationWebFeature" -RootWeb $rootWeb.Url
+}
+Write-Host "Finished upgrade."
+
+if($TaskGuid -ne "" -or $TaskGuid -ne [String]::Empty)
+{
+    Write-Host "Writing success file $TaskGuid.success."
+	New-Item -ItemType File ($TaskGuid + ".success")
+}
+
+Write-Host "Finished update solution script."

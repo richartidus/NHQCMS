@@ -16,15 +16,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
-        public NewChangeProposalViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser)
-            : base(unitOfWork, currentUser)
+        public NewChangeProposalViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, Group sourceGroup)
+            : base(unitOfWork, currentUser, sourceGroup)
         {
         }
-
-        /// <summary>
-        /// Capability team the change proposal is for
-        /// </summary>
-        public Group Group { get; set; }
 
         /// <summary>
         /// Builds the view model that will be used in the generate change proposal view
@@ -33,10 +28,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public override NewChangeProposalViewModel Build()
         {
             var capabilityTeamViewModelFactory =
-                new NewCapabilityTeamDocumentViewModelFactory<NewChangeProposalViewModel>(m_unitOfWork, m_currentUser)
-                {
-                    CapabilityTeam = Group
-                };
+                new NewCapabilityTeamDocumentViewModelFactory<NewChangeProposalViewModel>(UnitOfWork, CurrentUser, SourceGroup);
 
             var viewModel = capabilityTeamViewModelFactory.Build();
 
@@ -53,8 +45,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <returns>SelectList of configuration items ordered by name.</returns>
         private SelectList GetConfigurationItemsSelectList()
         {
-            var configurationItems = GetRepository<ConfigurationItem>()
-                .Get(configurationItem => configurationItem.Group.Id == Group.Id);
+            var configurationItems = UnitOfWork.GetRepository<ConfigurationItem>()
+                .Get(configurationItem => configurationItem.Group.Id == SourceGroup.Id);
 
             var configurationItemsList = new SelectList(
                 configurationItems.OrderBy(configurationItem => configurationItem.Name),
@@ -70,7 +62,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         private SelectList GetExistingMultiLinkNumbersSelectList()
         {
             var existingMlList = new SelectList(
-                GetRepository<MultiDocumentGroup>().Get()
+                UnitOfWork.GetRepository<MultiDocumentGroup>().Get()
                     .OrderByDescending(multiDocumentGroup => multiDocumentGroup.Number),
                 "Id",
                 "Number");

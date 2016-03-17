@@ -1,62 +1,53 @@
-﻿using Nato.Cms.Data;
-using Nato.Cms.Domain.Repositories;
+﻿using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
     /// <summary>
-    /// Factory that builds a new document view model
+    /// Factory that builds a new document view model.
     /// </summary>
+    /// <typeparam name="T">View model the factory will build.</typeparam>
     public abstract class NewDocumentViewModelFactoryBase<T>
         where T : NewDocumentViewModel, new()
     {
         /// <summary>
-        /// User requesting the view model
+        /// Initializes a new instance of the <see cref="NewDocumentViewModelFactoryBase{T}"/> class.
         /// </summary>
-        protected readonly SystemUser m_currentUser;
-
-        /// <summary>
-        /// Unit of work to use in building the view model
-        /// </summary>
-        protected readonly UnitOfWork m_unitOfWork;
-
-        /// <summary>
-        /// The view model the factory is currently building
-        /// </summary>
-        protected T m_viewModelBeingBuilt;
-
-        /// <summary>
-        /// Factory that builds a new document view model
-        /// </summary>
-        /// <param name="unitOfWork">Unit of work to be used by the factory</param>
-        /// <param name="currentUser">User the view is for</param>
-        protected NewDocumentViewModelFactoryBase(UnitOfWork unitOfWork, SystemUser currentUser)
+        /// <param name="unitOfWork">Unit of work to be used by the factory.</param>
+        /// <param name="currentUser">User the view is for.</param>
+        /// <param name="sourceGroup">Group the document is being submitted from.</param>
+        protected NewDocumentViewModelFactoryBase(UnitOfWork unitOfWork, SystemUser currentUser, Group sourceGroup)
         {
-            m_currentUser = currentUser;
-            m_unitOfWork = unitOfWork;
+            CurrentUser = currentUser;
+            UnitOfWork = unitOfWork;
+            SourceGroup = sourceGroup;
         }
 
         /// <summary>
-        /// Source group from which the document is being generated from
+        /// Gets unit of work to use in building the view model.
         /// </summary>
-        public Group SourceGroup { get; set; }
+        protected UnitOfWork UnitOfWork { get; }
 
         /// <summary>
-        /// Builds a new document view model
+        /// Gets the user requesting the view model.
         /// </summary>
-        /// <returns>New view model</returns>
+        protected SystemUser CurrentUser { get; private set; }
+
+        /// <summary>
+        /// Gets the group the document is being submitted from.
+        /// </summary>
+        protected Group SourceGroup { get; private set; }
+
+        /// <summary>
+        /// Gets or sets the view model the factory is currently building.
+        /// </summary>
+        protected T ViewModelBeingBuilt { get; set; }
+
+        /// <summary>
+        /// Builds a new document view model.
+        /// </summary>
+        /// <returns>New view model.</returns>
         public abstract T Build();
-
-        /// <summary>
-        /// Get a repository
-        /// </summary>
-        /// <typeparam name="TEntity">Entity type repository to be used with</typeparam>
-        /// <returns>Generic repository</returns>
-        protected GenericRepository<TEntity> GetRepository<TEntity>()
-            where TEntity : DataStoreEntityBase
-        {
-            return m_unitOfWork.GetRepository<TEntity>();
-        }
     }
 }

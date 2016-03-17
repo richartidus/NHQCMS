@@ -148,7 +148,12 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public Revision Draft
         {
-            get { return Revisions.SingleOrDefault(revision => revision.Status == RevisionStatus.Draft); }
+            get
+            {
+                return Revisions.SingleOrDefault(
+                    revision => revision.Status == RevisionStatus.Draft
+                        || revision.Status == RevisionStatus.UnderCollaboration);
+            }
         }
 
         /// <summary>
