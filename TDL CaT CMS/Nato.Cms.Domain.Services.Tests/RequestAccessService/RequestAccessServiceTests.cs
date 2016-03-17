@@ -5,6 +5,7 @@ using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using System;
 using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
@@ -143,6 +144,20 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             var groupHasUsers = requestAccessService.SupportStaffGroupHasGroupManager(null);
 
             Assert.IsFalse(groupHasUsers);
+        }
+
+        [TestMethod]
+        public void RequestAccessService_GivenNull_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var requestAccessService = new Services.RequestAccessService.RequestAccessService(null);
+                Assert.Fail("Argument Null Exception not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("unitOfWork", ex.ParamName);
+            }
         }
 
         /// <summary>
