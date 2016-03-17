@@ -19,17 +19,20 @@
         @Html.HiddenFor(m => m.GroupId)
 
         <div class="form-horizontal">
-            <table class="table table-bordered">
-                <tr>
-                    <th>DLCP Number</th>
-                    <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Title)</th>
-                    <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Section)</th>
-                    @for (int i = 0; i < Model.Movements.Count; i++)
-                    {
-                        <th class="middle">@Html.DisplayFor(m => m.Movements[i].Name)</th>
-                    }
-                    <th>Confirmed</th>
-                </tr>
+            <table class="table table-bordered sortable-table">
+                <thead>
+                    <tr>
+                        <th>CP Number</th>
+                        <th>@Html.DisplayNameFor(m => m.Documents.First().Value.Title)</th>
+                        <th class="middle">@Html.DisplayNameFor(m => m.Documents.First().Value.Section)</th>
+                        @for (int i = 0; i < Model.Movements.Count; i++)
+                        {
+                            <th class="middle dt-no-sort">@Html.DisplayFor(m => m.Movements[i].Name)</th>
+                        }
+                        <th class="middle dt-no-sort">Confirmed</th>
+                    </tr>
+                </thead>
+                <tbody>
                 @{
                     for (int i = 0; i < Model.VotedMovementIds.Count; i++)
                     {
@@ -152,3 +155,10 @@
         $('#confirmVoteModal').modal().show();
     };
 </script>
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
