@@ -2,6 +2,7 @@
 using Nato.Cms.Models.Domain;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -28,9 +29,18 @@ namespace Nato.Cms.App.Web.Helpers
         /// Get all the Support Staff that do not have an association to a Group.
         /// </summary>
         /// <returns>List of Support Staff that do not have an association to a Group.</returns>
-        private IEnumerable<SupportStaff> GetSupportStaffWithoutGroups()
+        public IEnumerable<SupportStaff> GetSupportStaffWithoutGroups()
         {
-            throw new NotImplementedException();
+            var supportStaffWithGroups = _unitOfWork.GetRepository<Group>()
+                .Get()
+                .Select(group => new SupportStaff(group.SupportStaff.Name, group.SupportStaff.Id));
+
+            var supportStaffWithoutGroups = _unitOfWork.GetRepository<SupportStaff>()
+                .Get()
+                .Where(supportStaff => !supportStaffWithGroups.Any(group => group.Id == supportStaff.Id))
+                .ToList();
+
+            return supportStaffWithoutGroups;
         }
     }
 }
