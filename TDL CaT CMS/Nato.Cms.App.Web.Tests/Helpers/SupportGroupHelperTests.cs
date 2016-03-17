@@ -30,12 +30,10 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             var groupsWithSupportStaff = GetGroupsWithSupportStaff(supportStaffWithGroup);
             var supportStaffs = GetSupportStaffs();
             supportStaffs.Add(supportStaffWithGroup);
-
             var supportStaffRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<SupportStaff>, SupportStaff>(supportStaffs);
             var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groupsWithSupportStaff);
             mockUnitOfWork.RegisterMockRepository(supportStaffRepo.Object);
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
-
             var supportStaffHelper = new SupportGroupHelper(mockUnitOfWork.Object);
 
             var supportStaffWithoutGroups = supportStaffHelper.GetSupportStaffWithoutGroups();
@@ -54,12 +52,8 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             var groupsWithSupportStaff = GetGroupsWithSupportStaff(supportStaffWithGroup);
             var supportStaffs = GetSupportStaffs();
             supportStaffs.Add(supportStaffWithGroup);
-
-            var supportStaffRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<SupportStaff>, SupportStaff>(supportStaffs);
             var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groupsWithSupportStaff);
-            mockUnitOfWork.RegisterMockRepository(supportStaffRepo.Object);
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
-
             var supportStaffHelper = new SupportGroupHelper(mockUnitOfWork.Object);
 
             var supportStaffsWithGroups = supportStaffHelper.GetSupportStaffWithGroups();
