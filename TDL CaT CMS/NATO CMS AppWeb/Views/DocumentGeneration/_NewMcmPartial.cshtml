@@ -117,12 +117,14 @@
 </div>
 
 @Scripts.Render("~/bundles/jqueryval")
+@Scripts.Render("~/bundles/sprintf.js")
 <script type="text/javascript">
     function onDocumentDetailsChange() {
         ///<summary>Sets the document number displayed if the populated fields allow it</summary>
 
-        var sequenceNumber = $("#@Html.IdFor(model => model.SequenceNumber)").val();
-        $("#DocumentNumberValue").text(sequenceNumber);
+        var sequenceNumber = inputHelpers.getValueAsInt($("#@Html.IdFor(model => model.SequenceNumber)"));
+        var documentNumber = sprintf("MCM-%04i-YEAR", sequenceNumber);
+        $("#DocumentNumberValue").text(documentNumber);
     }
 
     function disableButton() {
