@@ -22,7 +22,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using Nato.Cms.Domain.Services.RequestAccessService;
-using Nato.Cms.Domain.Services.SupportStaffService;
+using Nato.Cms.Domain.Services.SupportStaffServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {

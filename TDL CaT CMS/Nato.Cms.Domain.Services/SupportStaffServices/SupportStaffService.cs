@@ -3,7 +3,7 @@ using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Nato.Cms.Domain.Services.SupportStaffService
+namespace Nato.Cms.Domain.Services.SupportStaffServices
 {
     /// <summary>
     /// Responsible for retrieving Support Group entities.

@@ -1,6 +1,4 @@
-﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.App.Web.Helpers;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using Moq;
@@ -9,15 +7,15 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Data;
 using System.Linq;
-using Nato.Cms.Domain.Services.SupportStaffService;
+using Nato.Cms.Domain.Services.SupportStaffServices;
 
-namespace Nato.Cms.App.Web.Tests.Helpers
+namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
 {
     /// <summary>
     /// Test class for the <see cref="SupportStaffService"/> class.
     /// </summary>
     [TestClass]
-    public class SupportGroupHelperTests
+    public class SupportGroupServiceTests
     {
         /// <summary>
         /// Ensure that the helper has a way to return <see cref="SupportStaff"/>
