@@ -30,9 +30,7 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         /// <returns>List of Support Staff that do not have an association to a Group.</returns>
         public IEnumerable<SupportStaff> GetSupportStaffWithoutGroups()
         {
-            var supportStaffWithGroups = _unitOfWork.GetRepository<Group>()
-                .Get()
-                .Select(group => new SupportStaff(group.SupportStaff.Name, group.SupportStaff.Id));
+            var supportStaffWithGroups = GetSupportStaffWithGroups();
 
             var supportStaffWithoutGroups = _unitOfWork.GetRepository<SupportStaff>()
                 .Get()
