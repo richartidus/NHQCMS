@@ -165,6 +165,35 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             Assert.IsTrue(grouphasManager);
         }
 
+        [TestMethod]
+        public void SupportStaffGroupHasManager_GivenGroupWithoutGroupManager_ReturnsFalse()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var group = new CapabilityTeam(1, "Test Group") { SupportStaff = supportStaff };
+            var groups = new List<Group>()
+            {
+               group
+            };
+
+            var accounts = new List<Account>()
+            {
+                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.Administrator },
+                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.NatoHeadOfDelegation }
+            };
+
+            var mockAccountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
+            var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groups);
+            mockUnitOfWork.RegisterMockRepository(mockAccountRepository.Object);
+            mockUnitOfWork.RegisterMockRepository(mockGroupRepository.Object);
+
+            var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
+
+            var grouphasManager = requestAccessService.SupportStaffGroupHasGroupManager(supportStaff);
+
+            Assert.IsFalse(grouphasManager);
+        }
+
         /// <summary>
         /// Ensure that providing null in place of a <see cref="SupportStaff"/> returns false.
         /// </summary>
