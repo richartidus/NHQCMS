@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
                 Releasability = releasability,
                 Year = _viewModel.Year,
                 DocumentCreator = _creatingUser.CmsUser,
-                DocumentNumber = _viewModel.DocumentNumber,
+                DocumentNumber = _viewModel.SequenceNumber,
                 Title = _viewModel.Title,
                 ActionOfficer = actionOfficer,
                 FrenchTranslationRequired = _viewModel.FrenchTranslationRequired.Value,

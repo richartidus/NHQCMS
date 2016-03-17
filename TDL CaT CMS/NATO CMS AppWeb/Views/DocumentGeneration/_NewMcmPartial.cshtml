@@ -19,10 +19,10 @@
         @Html.HiddenFor(model => model.GroupId)
 
         <div class="form-group">
-            @Html.LabelFor(model => model.DocumentNumber, new { @class = "col-sm-5 control-label" })
+            @Html.LabelFor(model => model.SequenceNumber, new { @class = "col-sm-5 control-label" })
             <div class="col-sm-7">
-                @Html.TextBoxFor(model => model.DocumentNumber, new { @class = "form-control", autofocus = "autofocus" })
-                @Html.ValidationMessageFor(model => model.DocumentNumber)
+                @Html.TextBoxFor(model => model.SequenceNumber, new { @class = "form-control", autofocus = "autofocus" })
+                @Html.ValidationMessageFor(model => model.SequenceNumber)
             </div>
         </div>
 
@@ -121,8 +121,8 @@
     function onDocumentDetailsChange() {
         ///<summary>Sets the document number displayed if the populated fields allow it</summary>
 
-        var documentNumber = $("#@Html.IdFor(model => model.DocumentNumber)").val();
-        $("#DocumentNumberValue").text(documentNumber);
+        var sequenceNumber = $("#@Html.IdFor(model => model.SequenceNumber)").val();
+        $("#DocumentNumberValue").text(sequenceNumber);
     }
 
     function disableButton() {
@@ -150,6 +150,6 @@
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
         $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
-        $("#@Html.IdFor(model => model.DocumentNumber)").bind("propertychange change click keyup input paste", onDocumentDetailsChange);
+        $("#@Html.IdFor(model => model.SequenceNumber)").bind("propertychange change click keyup input paste", onDocumentDetailsChange);
     });
 </script>
