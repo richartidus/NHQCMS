@@ -38,13 +38,19 @@
             DocumentType type,
             int id = default(int),
             Ac322Document relatedDocument = null)
-            : base(year, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
+            : base(targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {
+            Year = year;
             Owner = owner;
             Number = number;
             SubType = subType;
             RelatedDocument = relatedDocument;
         }
+
+        /// <summary>
+        /// Year of the document
+        /// </summary>
+        public int Year { get; private set; }
 
         /// <summary>
         /// The Related Document, for use by Extended Ac322 Documents.

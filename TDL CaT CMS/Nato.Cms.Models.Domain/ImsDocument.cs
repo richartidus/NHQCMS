@@ -27,7 +27,6 @@ namespace Nato.Cms.Models.Domain
         /// <param name="year">Year document was generated</param>
         /// <param name="targetSubstructure">Group document is being submitted to</param>
         protected ImsDocument(
-            int year,
             Group targetSubstructure,
             User originatingUser,
             string documentNumberBase,
@@ -36,15 +35,9 @@ namespace Nato.Cms.Models.Domain
             int id = default(int))
             : base(documentNumberBase, originator, type, id)
         {
-            Year = year;
             TargetSubstructure = targetSubstructure;
             OriginatingUser = originatingUser;
         }
-
-        /// <summary>
-        /// Year of the document
-        /// </summary>
-        public int Year { get; private set; }
 
         /// <summary>
         /// Whether French translation is required

@@ -924,7 +924,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public McmDocument GenerateNewMcmDocument(NewMcmDocumentDetails details)
         {
             var mcmDocument = new McmDocument(
-                details.Year,
                 GetNhqc3sGroup(), // Substructure for MCM documents is always NHQC3S.
                 details.DocumentCreator,
                 details.DocumentNumber,
@@ -992,7 +991,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 case NewExternalImsDocumentType.IMSM:
                     imsDocument = new ImsmDocument(
-                        details.Year,
                         nhqc3sGroup,
                         details.DocumentCreator,
                         details.DocumentNumber,
@@ -1001,7 +999,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     break;
                 case NewExternalImsDocumentType.IMSWM:
                     imsDocument = new ImswmDocument(
-                        details.Year,
                         nhqc3sGroup,
                         details.DocumentCreator,
                         details.DocumentNumber,
