@@ -196,6 +196,7 @@
     <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
+    <Compile Include="Models\CollaborationSummaryViewModel.cs" />
     <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
@@ -205,6 +206,7 @@
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\MilitaryServiceViewModel.cs" />
+    <Compile Include="Models\NewCollaborationMessageViewModel.cs" />
     <Compile Include="Models\NewDocument\Builder\NewMcmDocumentViewModelToDetailsModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
     <Compile Include="Models\NewDocument\NewAc322ExtensionNumberJsonRequest.cs" />
@@ -1056,6 +1058,7 @@
     <Content Include="Views\MilitaryService\New.cshtml" />
     <Content Include="Views\MilitaryService\Archive.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_StringList.cshtml" />
+    <Content Include="Views\Collaboration\_CollaborationMessages.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

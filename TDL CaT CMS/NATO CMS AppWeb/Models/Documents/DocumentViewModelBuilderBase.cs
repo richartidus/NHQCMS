@@ -547,9 +547,29 @@ namespace Nato.Cms.App.Web.Models.Documents
         private void AddUserInformationToViewModel()
         {
             m_ViewModel.IsCollaborator = UserIsCollaborator();
+            m_ViewModel.CollaborationSummary = GetCollaborationSummaryViewModel();
             m_ViewModel.IsFromOriginator = m_User.CmsUser.GetParticipatingEntity().Id == m_Document.Originator.Id;
             m_ViewModel.IsGroupManager =
                 m_User.GetGroupsWithRole(Role.GroupManager).Contains(m_latestRevision.Document.SubmittedTo());
+        }
+
+        /// <summary>
+        /// Retrieve the summary view model for a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <returns>Summary view model for a <see cref="DocumentCollaboration"/>.</returns>
+        private CollaborationSummaryViewModel GetCollaborationSummaryViewModel()
+        {
+            var collaborationViewModel = default(CollaborationSummaryViewModel);
+            if (m_ViewModel.IsCollaborator)
+            {
+                var revision = m_Document.GetUnpublishedRevision();
+                if (revision != null)
+                {
+                    collaborationViewModel = new CollaborationSummaryViewModel(revision.ActiveCollaboration);
+                }
+            }
+
+            return collaborationViewModel;
         }
 
         /// <summary>

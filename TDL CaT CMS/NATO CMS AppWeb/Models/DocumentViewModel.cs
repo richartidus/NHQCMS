@@ -45,6 +45,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         public bool IsCollaborator { get; set; }
 
+        /// <summary>
+        /// Gets or sets the summary of the collaboration.
+        /// </summary>
+        public CollaborationSummaryViewModel CollaborationSummary { get; set; }
+
         public IEnumerable<RevisionViewModel> Revisions
         {
             get { return m_revisions; }

@@ -47,6 +47,11 @@ namespace Nato.Cms.Models.Domain.Tests
         protected DocumentsService DocumentsService { get; set; }
 
         /// <summary>
+        /// Get or sets the collaboration service for use in tests.
+        /// </summary>
+        protected CollaborationService CollaborationService { get; set; }
+
+        /// <summary>
         /// Initialise tests
         /// </summary>
         [TestInitialize]
@@ -142,6 +147,11 @@ namespace Nato.Cms.Models.Domain.Tests
                 mockLogger.Object,
                 new Mock<IImsHeaderLogoService>().Object,
                 new Mock<IGroupLogoService>().Object);
+
+            CollaborationService = new CollaborationService(
+                unitOfWorkMock.Object,
+                new CollaborationMailSender(MockNotificationService.Object),
+                mockLogger.Object);
         }
 
         /// <summary>

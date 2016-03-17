@@ -120,6 +120,7 @@
     </Compile>
     <Compile Include="Builders\MilitaryServiceViewModelBuilderTests.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilderTests.cs" />
+    <Compile Include="CollaborationSummaryViewModelTests.cs" />
     <Compile Include="ConfigurationItemController_Tests.cs" />
     <Compile Include="ConfigurationItemEditionController_Tests.cs" />
     <Compile Include="ConfigurationItemModelConverter_Tests.cs" />
