@@ -117,6 +117,10 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new StyleBundle("~/Content/font-awesome")
                     .IncludeWithCssRewriteUrlTransform("~/Content/font-awesome.css"));
+
+            bundles.Add(
+                new ScriptBundle("~/bundles/sprintf.js")
+                .Include("~/Scripts/sprintf.js-1.0.3/src/sprintf.js"));
         }
     }
 }

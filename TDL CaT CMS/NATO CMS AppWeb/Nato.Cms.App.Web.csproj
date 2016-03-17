@@ -713,6 +713,13 @@
     <Content Include="Scripts\Dgwm\review-action-sorter.js" />
     <Content Include="Scripts\Editors\MatrixTableEditor.js" />
     <Content Include="Scripts\Editors\ReleasabilityMembersEditor.js" />
+    <Content Include="Scripts\sprintf.js-1.0.3\demo\angular.html" />
+    <Content Include="Scripts\sprintf.js-1.0.3\dist\angular-sprintf.min.js" />
+    <Content Include="Scripts\sprintf.js-1.0.3\dist\sprintf.min.js" />
+    <Content Include="Scripts\sprintf.js-1.0.3\gruntfile.js" />
+    <Content Include="Scripts\sprintf.js-1.0.3\src\angular-sprintf.js" />
+    <Content Include="Scripts\sprintf.js-1.0.3\src\sprintf.js" />
+    <Content Include="Scripts\sprintf.js-1.0.3\test\test.js" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
     <Content Include="Private.AppSettings.config.sample" />
     <Content Include="Private.ConnectionStrings.config.sample" />
@@ -1059,6 +1066,15 @@
     <Content Include="Views\MilitaryService\Archive.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_StringList.cshtml" />
     <Content Include="Views\Collaboration\_CollaborationMessages.cshtml" />
+    <Content Include="Scripts\sprintf.js-1.0.3\.gitignore" />
+    <Content Include="Scripts\sprintf.js-1.0.3\bower.json" />
+    <Content Include="Scripts\sprintf.js-1.0.3\dist\angular-sprintf.min.js.map" />
+    <Content Include="Scripts\sprintf.js-1.0.3\dist\angular-sprintf.min.map" />
+    <Content Include="Scripts\sprintf.js-1.0.3\dist\sprintf.min.js.map" />
+    <Content Include="Scripts\sprintf.js-1.0.3\dist\sprintf.min.map" />
+    <Content Include="Scripts\sprintf.js-1.0.3\LICENSE" />
+    <Content Include="Scripts\sprintf.js-1.0.3\package.json" />
+    <Content Include="Scripts\sprintf.js-1.0.3\README.md" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
