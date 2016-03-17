@@ -44,6 +44,30 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         }
 
         /// <summary>
+        /// Ensure that Support Staff without group associations are filtered out.
+        /// </summary>
+        [TestMethod]
+        public void GetSupportStaffWithGroups_GivenListWithoutGroups_FiltersOutSupportStaffWithoutGroupAssociation()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var supportStaffWithGroup = new SupportStaff("Example Support Staff", 1);
+            var groupsWithSupportStaff = GetGroupsWithSupportStaff(supportStaffWithGroup);
+            var supportStaffs = GetSupportStaffs();
+            supportStaffs.Add(supportStaffWithGroup);
+
+            var supportStaffRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<SupportStaff>, SupportStaff>(supportStaffs);
+            var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groupsWithSupportStaff);
+            mockUnitOfWork.RegisterMockRepository(supportStaffRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
+
+            var supportStaffHelper = new SupportGroupHelper(mockUnitOfWork.Object);
+
+            var supportStaffsWithGroups = supportStaffHelper.GetSupportStaffWithGroups();
+
+            Assert.IsFalse(supportStaffsWithGroups.Contains(supportStaffs.First()));
+        }
+
+        /// <summary>
         /// Get a list of <see cref="Group"/> entities that have <see cref="SupportStaff"/> association.
         /// </summary>
         /// <param name="supportStaff">Support Staff to use as associated entity for the groups.</param>

@@ -42,5 +42,18 @@ namespace Nato.Cms.App.Web.Helpers
 
             return supportStaffWithoutGroups;
         }
+
+        /// <summary>
+        /// Get all the Support staff that have an association to a Group.
+        /// </summary>
+        /// <returns>List of Support Staff that have an association to a Group.</returns>
+        public IEnumerable<SupportStaff> GetSupportStaffWithGroups()
+        {
+            var supportStaffWithGroups = _unitOfWork.GetRepository<Group>()
+                .Get()
+                .Select(group => new SupportStaff(group.SupportStaff.Name, group.SupportStaff.Id));
+
+            return supportStaffWithGroups;
+        }
     }
 }
