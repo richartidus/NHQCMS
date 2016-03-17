@@ -227,11 +227,7 @@ namespace Nato.Cms.App.Web.Controllers
             model.Nations = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
             model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
-            model.SupportStaffs = new SelectList(
-                GetRepository<SupportStaff>().Get()
-                    .OrderBy(supportStaff => supportStaff.Name),
-                "Id",
-                "Name");
+            model.SupportStaffs = GetSupportStaffSelectList();
 
             model.NatoNations = GetRepository<Community>().GetNatoCommunity().Nations;
 
@@ -242,6 +238,20 @@ namespace Nato.Cms.App.Web.Controllers
                 "Name");
 
             return model;
+        }
+
+        /// <summary>
+        /// Get a select list of <see cref="SupportStaff"/> entities, that have a group association.
+        /// </summary>
+        /// <returns>A select list of <see cref="SupportStaff"/> entities, that have a group association.</returns>
+        private SelectList GetSupportStaffSelectList()
+        {
+            var supportStaffHelper = new SupportGroupHelper(UnitOfWork);
+            return new SelectList(
+                    supportStaffHelper.GetSupportStaffWithGroups()
+                    .OrderBy(supportStaff => supportStaff.Name),
+                "Id",
+                "Name");
         }
 
         /// <summary>
