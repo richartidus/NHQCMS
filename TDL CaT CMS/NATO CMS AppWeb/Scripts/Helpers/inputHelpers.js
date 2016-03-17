@@ -58,9 +58,11 @@ var inputHelpers = {
 
         if (show) {
             formGroup.removeClass("hide");
+            input.trigger('show');
         }
         else {
             formGroup.addClass("hide");
+            input.trigger('hide');
         }
     },
 
@@ -157,6 +159,6 @@ var inputHelpers = {
 
         inputHelpers.removeReadonlyElement(dropDownListElement);
         dropDownListElement.find(':not(:selected)').attr('disabled', false);
-        dropDownListElement.find(':not(:selected)').removeattr('readonly');
+        dropDownListElement.find(':not(:selected)').removeAttr('readonly');
     }
 };
