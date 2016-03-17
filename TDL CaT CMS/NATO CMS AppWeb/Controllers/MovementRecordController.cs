@@ -232,25 +232,23 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Contains the model for the Movement Record.
+        /// Returns a populated view-model for the Movement Record.
         /// </summary>
         /// <param name="id">Meeting Id related to the Movement Record to be returned.</param>
-        /// <returns>Movement Record View Model.</returns>
+        /// <returns>Movement Record view-model.</returns>
         private MovementRecordViewModel PopulateViewModel(int id)
         {
             var meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
-            var filterDate = new DateTime(2011, 10, 16);
-            var viewModel = new MovementRecordViewModel()
+            var viewModel = new MovementRecordViewModel
             {
-                Meeting = meeting
+                Meeting = meeting,
+                Meetings = GetMeetingsSinceGivenTimeForGroup(meeting.Group.Id),
+                CurrentMeetingId = id,
+                DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name +
+                                " Meeting Change Proposal Movement Record"
             };
-
-            viewModel.Meetings = GetMeetingsSinceGivenTimeForGroup(meeting.Group.Id);
-            viewModel.CurrentMeetingId = id;
-            viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name +
-                                      " Meeting Change Proposal Movement Record";
-
             PopulateMovementRecord(viewModel, GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault());
+
             return viewModel;
         }
 
