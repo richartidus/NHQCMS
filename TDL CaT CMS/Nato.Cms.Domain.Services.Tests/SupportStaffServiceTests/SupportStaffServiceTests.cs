@@ -38,6 +38,7 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
             var supportStaffWithoutGroups = supportStaffService.GetSupportStaffWithoutGroups();
 
             Assert.IsFalse(supportStaffWithoutGroups.Contains(supportStaffWithGroup));
+            Assert.IsTrue(supportStaffWithoutGroups.Contains(supportStaffs.First()));
         }
 
         /// <summary>
@@ -58,6 +59,7 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
             var supportStaffsWithGroups = supportStaffHelper.GetSupportStaffWithGroups();
 
             Assert.IsFalse(supportStaffsWithGroups.Contains(supportStaffs.First()));
+            Assert.IsTrue(supportStaffsWithGroups.Contains(supportStaffWithGroup));
         }
 
         /// <summary>
