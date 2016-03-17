@@ -5,6 +5,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Data;
+using Nato.Cms.App;
+using Nato.Cms.Domain.Services.SupportStaffService;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -88,6 +90,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         public const string ErrorMilitaryServiceNotExist = "Military Service does not exist.";
 
+        /// <summary>
+        /// Error shown when the requested support staff is invalid.
+        /// </summary>
+        public const string ErrorInvalidSupportStaff = "The selected Support Staff is invalid.";
 
         /// <summary>
         /// The request to be validated.
@@ -201,11 +207,22 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateSupportStaffField()
         {
+            var supportStaffService = new SupportStaffService(m_unitOfWork);
             if (m_accessRequest.AssociatedBodyId == null)
             {
                 m_result.AddFieldError(
                     GetFieldName<IAccessRequest, int?>(field => field.AssociatedBodyId),
                     ErrorSupportStaffRequired);
+            }
+            else
+            {
+                var supportStaffsWithGroup = supportStaffService.GetSupportStaffWithGroups();
+                if (!supportStaffsWithGroup.Any(supportStaff => supportStaff.Id == m_accessRequest.AssociatedBodyId.Value))
+                {
+                    m_result.AddFieldError(
+                        GetFieldName<IAccessRequest, int?>(field => field.AssociatedBodyId),
+                        ErrorInvalidSupportStaff);
+                }
             }
         }
 
