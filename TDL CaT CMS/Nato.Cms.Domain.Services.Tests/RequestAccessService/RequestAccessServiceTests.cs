@@ -3,8 +3,10 @@ using Moq;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 using System;
 using System.Collections.Generic;
 
@@ -133,6 +135,37 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
         }
 
         /// <summary>
+        /// Ensure that if the Support Staff group has a group manager, the method returns true.
+        /// </summary>
+        [TestMethod]
+        public void SupportStaffGroupHasGroupManager_GivenGroupWithGroupManager_ReturnsTrue()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var group = new CapabilityTeam(1, "Test Group") { SupportStaff = supportStaff };
+            var groups = new List<Group>()
+            {
+               group
+            };
+
+            var accounts = new List<Account>()
+            {
+                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.GroupManager }
+            };
+
+            var mockAccountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
+            var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groups);
+            mockUnitOfWork.RegisterMockRepository(mockAccountRepository.Object);
+            mockUnitOfWork.RegisterMockRepository(mockGroupRepository.Object);
+
+            var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
+
+            var grouphasManager = requestAccessService.SupportStaffGroupHasGroupManager(supportStaff);
+
+            Assert.IsTrue(grouphasManager);
+        }
+
+        /// <summary>
         /// Ensure that providing null in place of a <see cref="SupportStaff"/> returns false.
         /// </summary>
         [TestMethod]
@@ -146,6 +179,9 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             Assert.IsFalse(groupHasUsers);
         }
 
+        /// <summary>
+        /// Ensure that providing null as a constructor argument throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
         [TestMethod]
         public void RequestAccessService_GivenNull_ThrowsArgumentNullException()
         {
