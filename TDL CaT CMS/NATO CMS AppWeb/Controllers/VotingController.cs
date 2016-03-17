@@ -370,7 +370,6 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 model = RemoveChangeProposalsWithNoVotes(model);
-
                 returnValue = View("ConfirmVotes", model);
             }
 
