@@ -119,12 +119,31 @@
 @Scripts.Render("~/bundles/jqueryval")
 @Scripts.Render("~/bundles/sprintf.js")
 <script type="text/javascript">
+    /// <field name="sequenceNumberInput" type="Object">jQuery object of the Sequence Number input element.</field>
+    var sequenceNumberInput;
+
+    function assignInputsToVars() {
+        sequenceNumberInput = $("#@Html.IdFor(model => model.SequenceNumber)");
+    }
+
     function onDocumentDetailsChange() {
         ///<summary>Sets the document number displayed if the populated fields allow it</summary>
 
-        var sequenceNumber = inputHelpers.getValueAsInt($("#@Html.IdFor(model => model.SequenceNumber)"));
-        var documentNumber = sprintf("MCM-%04i-YEAR", sequenceNumber);
-        $("#DocumentNumberValue").text(documentNumber);
+        if (validateDocumentNumberInputs()) {
+            var sequenceNumber = inputHelpers.getValueAsInt(sequenceNumberInput);
+            var documentNumber = sprintf("MCM-%04i-YEAR", sequenceNumber);
+            $("#DocumentNumberValue").text(documentNumber);
+        } else {
+            $("#DocumentNumberValue").empty();
+        }
+    }
+
+    function validateDocumentNumberInputs() {
+        var sequenceNumber = inputHelpers.getValueAsInt(sequenceNumberInput);
+        if (isNaN(sequenceNumber) || sequenceNumber < 0 || sequenceNumber > 9999) {
+            return false;
+        }
+        return true;
     }
 
     function disableButton() {
@@ -151,7 +170,8 @@
     $(document).ready(function() {
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
+        assignInputsToVars();
         $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
-        $("#@Html.IdFor(model => model.SequenceNumber)").bind("propertychange change click keyup input paste", onDocumentDetailsChange);
+        sequenceNumberInput.bind("propertychange change click keyup input paste", onDocumentDetailsChange);
     });
 </script>
