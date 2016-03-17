@@ -21,7 +21,7 @@
         <div class="form-group">
             @Html.LabelFor(model => model.SequenceNumber, new { @class = "col-sm-5 control-label" })
             <div class="col-sm-7">
-                @Html.TextBoxFor(model => model.SequenceNumber, new { @class = "form-control", autofocus = "autofocus" })
+                @Html.EditorFor(model => model.SequenceNumber, new { htmlAttributes = new { @class = "form-control", autofocus = "autofocus" }})
                 @Html.ValidationMessageFor(model => model.SequenceNumber)
             </div>
         </div>
