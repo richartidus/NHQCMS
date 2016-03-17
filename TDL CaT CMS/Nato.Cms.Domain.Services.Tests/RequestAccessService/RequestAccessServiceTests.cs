@@ -165,6 +165,9 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             Assert.IsTrue(grouphasManager);
         }
 
+        /// <summary>
+        /// Ensure that if the group does not contain a group manager, false is returned.
+        /// </summary>
         [TestMethod]
         public void SupportStaffGroupHasManager_GivenGroupWithoutGroupManager_ReturnsFalse()
         {
