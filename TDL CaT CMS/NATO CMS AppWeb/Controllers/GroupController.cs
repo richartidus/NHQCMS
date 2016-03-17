@@ -22,6 +22,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using Nato.Cms.Domain.Services.RequestAccessService;
+using Nato.Cms.Domain.Services.SupportStaffService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -115,8 +116,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddSupportGroupsToViewBag()
         {
-            var supportGroupHelper = new SupportGroupHelper(UnitOfWork);
-            ViewBag.SupportStaffSelection = supportGroupHelper.GetSupportStaffWithoutGroups()
+            var supportGroupService = new SupportStaffService(UnitOfWork);
+            ViewBag.SupportStaffSelection = supportGroupService.GetSupportStaffWithoutGroups()
                 .Select(m => new { Id = m.Id, Name = m.Name });
         }
 
@@ -306,7 +307,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
         private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
         {
-            var supportGroupHelper = new SupportGroupHelper(UnitOfWork);
+            var supportGroupHelper = new SupportStaffService(UnitOfWork);
 
             if (model.GroupType != GroupType.None && string.IsNullOrEmpty(model.DocumentPrefix))
             {

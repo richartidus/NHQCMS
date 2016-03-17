@@ -19,6 +19,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using CmsUser = Nato.Cms.Models.Domain.User;
 using Nato.Cms.Domain.Services.RequestAccessService;
+using Nato.Cms.Domain.Services.SupportStaffService;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -246,9 +247,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>A select list of <see cref="SupportStaff"/> entities, that have a group association.</returns>
         private SelectList GetSupportStaffSelectList()
         {
-            var supportStaffHelper = new SupportGroupHelper(UnitOfWork);
+            var supportStaffService = new SupportStaffService(UnitOfWork);
             return new SelectList(
-                    supportStaffHelper.GetSupportStaffWithGroups()
+                    supportStaffService.GetSupportStaffWithGroups()
                     .OrderBy(supportStaff => supportStaff.Name),
                 "Id",
                 "Name");

@@ -191,6 +191,7 @@
     <Compile Include="PermissionService\Exceptions\ReleasabilityPermissionException.cs" />
     <Compile Include="PermissionService\Exceptions\GroupPermissionException.cs" />
     <Compile Include="RequestAccessService\RequestAccessService.cs" />
+    <Compile Include="SupportStaffService\SupportStaffService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\IMembershipService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\AspMembershipService.cs" />
     <Compile Include="UserService\AspNet\ProfileService\IProfileService.cs" />

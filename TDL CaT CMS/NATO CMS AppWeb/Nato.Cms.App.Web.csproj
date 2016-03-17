@@ -194,7 +194,6 @@
     <Compile Include="Helpers\SharePointDocumentHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
     <Compile Include="Controllers\ReviewController.cs" />
-    <Compile Include="Helpers\SupportGroupHelper.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />

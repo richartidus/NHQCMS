@@ -1,15 +1,14 @@
 ﻿using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Nato.Cms.App.Web.Helpers
+namespace Nato.Cms.Domain.Services.SupportStaffService
 {
     /// <summary>
-    /// Responsible for retrieving Support Group entities for use in the front end.
+    /// Responsible for retrieving Support Group entities.
     /// </summary>
-    public class SupportGroupHelper
+    public class SupportStaffService
     {
         /// <summary>
         /// Pipeline to the database.
@@ -17,10 +16,10 @@ namespace Nato.Cms.App.Web.Helpers
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SupportGroupHelper"/> class.
+        /// Initializes a new instance of the <see cref="SupportStaffService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Pipeline to the database.</param>
-        public SupportGroupHelper(UnitOfWork unitOfWork)
+        public SupportStaffService(UnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }

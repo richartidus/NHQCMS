@@ -9,11 +9,12 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Data;
 using System.Linq;
+using Nato.Cms.Domain.Services.SupportStaffService;
 
 namespace Nato.Cms.App.Web.Tests.Helpers
 {
     /// <summary>
-    /// Test class for the <see cref="SupportGroupHelper"/> class.
+    /// Test class for the <see cref="SupportStaffService"/> class.
     /// </summary>
     [TestClass]
     public class SupportGroupHelperTests
@@ -34,9 +35,9 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groupsWithSupportStaff);
             mockUnitOfWork.RegisterMockRepository(supportStaffRepo.Object);
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
-            var supportStaffHelper = new SupportGroupHelper(mockUnitOfWork.Object);
+            var supportStaffService = new SupportStaffService(mockUnitOfWork.Object);
 
-            var supportStaffWithoutGroups = supportStaffHelper.GetSupportStaffWithoutGroups();
+            var supportStaffWithoutGroups = supportStaffService.GetSupportStaffWithoutGroups();
 
             Assert.IsFalse(supportStaffWithoutGroups.Contains(supportStaffWithGroup));
         }
@@ -54,7 +55,7 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             supportStaffs.Add(supportStaffWithGroup);
             var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groupsWithSupportStaff);
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
-            var supportStaffHelper = new SupportGroupHelper(mockUnitOfWork.Object);
+            var supportStaffHelper = new SupportStaffService(mockUnitOfWork.Object);
 
             var supportStaffsWithGroups = supportStaffHelper.GetSupportStaffWithGroups();
 
