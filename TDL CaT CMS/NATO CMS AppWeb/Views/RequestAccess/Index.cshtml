@@ -1,4 +1,5 @@
 ﻿@using Nato.Cms.App.Web.Helpers
+@using Nato.Cms.Models.Domain.Enums
 @using CmsUser = Nato.Cms.Models.Domain.User
 
 @model Nato.Cms.App.Web.Models.AccessRequestViewModel
@@ -36,7 +37,7 @@
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.MilitaryServiceId)
-                @Html.DropDownListFor(model => model.MilitaryServiceId, Model.MilitaryServices, string.Empty, new { @class = "form-control"})
+                @Html.DropDownListFor(model => model.MilitaryServiceId, Model.MilitaryServices, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.MilitaryServiceId)
             </div>
 
@@ -253,14 +254,23 @@
         /// <field name="initialNationalities" type="String">Original HTML of the Nationality input contents at page load.</field>
         var initialNationalities;
 
+        /// <field name="initialUserTypes" type="String">Original HTML of the User Type input contents at page load.</field.
+        var initialUserTypes;
+
         $(document).ready(function () {
             /// <summary>Runs initialisation functions once the DOM is ready.</summary>
 
             assignInputsToVars();
             storeNationalityInitialState();
+            storeUserTypeInitialState();
             showInputsWithValues();
             bindEventHandlers();
         });
+
+        function storeUserTypeInitialState() {
+            /// <summary>Stores the current HTML of the User Type input into the initialUserTypes variable.</summary>
+            initialUserTypes = userTypeInput.html();
+        }
 
         function storeNationalityInitialState() {
             /// <summary>Stores the current HTML of the Nationality input into the intialNationalities variable.</summary>
@@ -317,6 +327,77 @@
             natoOrganisationInput.change(onNatoOrganisationChange);
             groupInput.change(onGroupChange);
             nationalityInput.change(onGroupChange);
+            associatedBodyInput.change(onSupportStaffChange);
+            associatedBodyInput.on('hide', function()
+            {
+                userTypeInput.html(initialUserTypes);
+                inputHelpers.removeReadonlySelectList(userTypeInput);
+            });
+        }
+
+        function onSupportStaffChange() {
+            /// <summary>Event handler for when the Support Staff field is changed. Shows other inputs depending on selection.</summary>
+
+            var selectedSupportStaff = inputHelpers.getValueAsInt(associatedBodyInput);
+            if (!isNaN(selectedSupportStaff)) {
+                inputHelpers.showAndRequireInput(userTypeInput);
+                $.ajax({
+                    method: "POST",
+                    url: "@Url.Action("SupportStaffGroupHasGroupManager")",
+                    dataType: "json",
+                    data: { supportStaffId: selectedSupportStaff }
+                }).done(function (result) {
+                    showGroupManagerSelectList(result);
+                });
+            }
+            else {
+                inputHelpers.hideInput(userTypeInput);
+            }
+        }
+
+        function showGroupManagerSelectList(result) {
+            /// <summary>Modify the User Input field to show the 'Group Manager' value, depending on the JSON result provided.</summary>
+            /// <param name="result" type="String">The JSON result to determine whether to show the 'Group Manager' option.</param>
+
+            appendSelectListItem(userTypeInput, @((int)Role.GroupManager), "Group Manager");
+
+            if (!result.HasGroupManager) {
+                removeSelectListItem(userTypeInput, @((int)Role.NatoHeadOfDelegation));
+                removeSelectListItem(userTypeInput, @((int)Role.NatoUser));
+                userTypeInput.val(@((int)Role.GroupManager));
+                inputHelpers.applyReadonlySelectList(userTypeInput);
+            }
+            else
+            {
+                removeSelectListItem(userTypeInput, @((int)Role.NatoHeadOfDelegation));
+                appendSelectListItem(userTypeInput, @((int)Role.NatoUser), "User");
+                inputHelpers.removeReadonlySelectList(userTypeInput);
+            }
+        }
+
+        function removeSelectListItem(selectList, value){
+            /// <summary>Remove an option from an input select list.</summary>
+            /// <param name="selectList" type="Object">The jQuery select list object to remove item from.</param>
+            /// <param name="value" type="String">The value of the item to remove.</param>
+
+            selectList.find('option[value="'+ value + '"]').remove();
+        }
+
+        function appendSelectListItem(selectList, value, itemName) {
+            /// <summary>Append a option to an input select list, if one does not exist already.</summary>
+            /// <param name="selectList" type="Object">The jQuery select list object to append item to.</param>
+            /// <param name="value" type="String">The value of the appended select list item.</param>
+            /// <param name="itemName" type="String">The text that will be shown for the appended item.</param>
+
+            var groupManagerValue = selectList.find('option[value="'+ value +'"]').length > 0;
+
+            if(groupManagerValue === false)
+            {
+                selectList.append($('<option>', {
+                    value: value,
+                    text: itemName
+                }));
+            }
         }
 
         function onStatusChange() {
@@ -403,7 +484,7 @@
                     data: { groupId: selectedGroup, nationId: selectedNationality }
                 }).done(function (json) {
                     if (!json.HasUsers) {
-                        userTypeInput.val(@((int)Nato.Cms.Models.Domain.Enums.Role.NatoHeadOfDelegation));
+                        userTypeInput.val(@((int)Role.NatoHeadOfDelegation));
                         inputHelpers.applyReadonlySelectList(userTypeInput);
                     }
                     else {
