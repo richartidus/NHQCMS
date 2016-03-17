@@ -908,6 +908,10 @@
     <Compile Include="Migrations\201603041555006_RemoveCommunityFromNation.Designer.cs">
       <DependentUpon>201603041555006_RemoveCommunityFromNation.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201603171602580_MoveYearFromBaseImsDocument.cs" />
+    <Compile Include="Migrations\201603171602580_MoveYearFromBaseImsDocument.Designer.cs">
+      <DependentUpon>201603171602580_MoveYearFromBaseImsDocument.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1746,6 +1750,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603041555006_RemoveCommunityFromNation.resx">
       <DependentUpon>201603041555006_RemoveCommunityFromNation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603171602580_MoveYearFromBaseImsDocument.resx">
+      <DependentUpon>201603171602580_MoveYearFromBaseImsDocument.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
