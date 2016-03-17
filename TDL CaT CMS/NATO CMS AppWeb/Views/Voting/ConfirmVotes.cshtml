@@ -39,17 +39,17 @@
                         <tr id="@Model.Documents.ElementAt(i).Key">
                             <td>
                                 @Model.Documents.ElementAt(i).Value.Name
-                                <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key"/>
+                                <input class="hidden" name="Documents[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
                             </td>
                             <td>
                                 @Model.Documents.ElementAt(i).Value.DocumentTitle
-                                <input class="hidden" name="Documents[@i].Value.DocumentTitle" value="@Model.Documents.ElementAt(i).Value.DocumentTitle"/>
-                                <input class="hidden" name="Documents[@i].Value.RevisionId" value="@Model.Documents.ElementAt(i).Value.RevisionId"/>
+                                <input class="hidden" name="Documents[@i].Value.DocumentTitle" value="@Model.Documents.ElementAt(i).Value.DocumentTitle" />
+                                <input class="hidden" name="Documents[@i].Value.RevisionId" value="@Model.Documents.ElementAt(i).Value.RevisionId" />
                             </td>
                             <td class="middle">
                                 @Model.Documents.ElementAt(i).Value.Section
-                                <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section"/>
-                                <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId"/>
+                                <input class="hidden" name="Documents[@i].Value.Section" value="@Model.Documents.ElementAt(i).Value.Section" />
+                                <input class="hidden" name="Documents[@i].Value.MovementId" value="@Model.Documents.ElementAt(i).Value.SectionId" />
                             </td>
                             @foreach (MovementData move in Model.Movements)
                             {
@@ -66,14 +66,15 @@
                                     }
                                 </td>
                             }
-                            <td class="middle form-group">
-                                <input class="hidden" name="ConfirmedVotes[@i].Key" value="@Model.Documents.ElementAt(i).Key"/>
-                                <input type="checkbox" name="ConfirmedVotes[@i].Value" value="true"/>
-                                <input type="hidden" name="ConfirmedVotes[@i].Value" value="false"/>
+                            <td class="middle">
+                                <input class="hidden" name="ConfirmedVotes[@i].Key" value="@Model.Documents.ElementAt(i).Key" />
+                                <input type="checkbox" name="ConfirmedVotes[@i].Value" value="true" />
+                                <input type="hidden" name="ConfirmedVotes[@i].Value" value="false" />
                             </td>
                         </tr>
                     }
                 }
+                </tbody>
             </table>
             <div class="form-group">
                 @for (int i = 0; i < Model.VotedMovementIds.Count; i++)
