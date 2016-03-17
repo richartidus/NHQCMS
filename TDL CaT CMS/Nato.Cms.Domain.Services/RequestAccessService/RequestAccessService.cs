@@ -56,19 +56,22 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
         public bool SupportStaffGroupHasGroupManager(SupportStaff supportStaff)
         {
             bool hasGroupManager = false;
-            var groupWithSupportStaff = _unitOfWork.GetRepository<Group>()
-                .Get(group => group.SupportStaff == supportStaff)
-                .FirstOrDefault();
 
-            if (groupWithSupportStaff != null)
+            if (supportStaff != null)
             {
-                hasGroupManager = _unitOfWork.GetRepository<Account>()
-                  .Get(account => account.Group.Id == groupWithSupportStaff.Id)
-                  .Where(account => account.Status == Account.AccountStatus.Activated)
-                  .Where(account => account.Role == Role.GroupManager)
-                  .Any();
-            }
+                var groupWithSupportStaff = _unitOfWork.GetRepository<Group>()
+                    .Get(group => group.SupportStaff == supportStaff)
+                    .FirstOrDefault();
 
+                if (groupWithSupportStaff != null)
+                {
+                    hasGroupManager = _unitOfWork.GetRepository<Account>()
+                      .Get(account => account.Group.Id == groupWithSupportStaff.Id)
+                      .Where(account => account.Status == Account.AccountStatus.Activated)
+                      .Where(account => account.Role == Role.GroupManager)
+                      .Any();
+                }
+            }
             return hasGroupManager;
         }
     }

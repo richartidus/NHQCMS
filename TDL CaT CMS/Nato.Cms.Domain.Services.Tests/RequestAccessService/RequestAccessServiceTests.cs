@@ -132,6 +132,20 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
         }
 
         /// <summary>
+        /// Ensure that providing null in place of a <see cref="SupportStaff"/> returns false.
+        /// </summary>
+        [TestMethod]
+        public void SupportStaffGroupHasGroupManager_GivenNull_ReturnsFalse()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
+
+            var groupHasUsers = requestAccessService.SupportStaffGroupHasGroupManager(null);
+
+            Assert.IsFalse(groupHasUsers);
+        }
+
+        /// <summary>
         /// Retrieve a test <see cref="Account"/> class for use within the test scenario.
         /// </summary>
         /// <param name="group">Group that the account is linked to.</param>
