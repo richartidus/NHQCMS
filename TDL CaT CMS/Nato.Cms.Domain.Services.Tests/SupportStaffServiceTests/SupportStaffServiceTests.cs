@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
     /// Test class for the <see cref="SupportStaffService"/> class.
     /// </summary>
     [TestClass]
-    public class SupportGroupServiceTests
+    public class SupportStaffServiceTests
     {
         /// <summary>
         /// Ensure that the helper has a way to return <see cref="SupportStaff"/>
