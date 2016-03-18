@@ -487,6 +487,7 @@ input[type="checkbox"].input-validation-error {
 .votedTo {
     background-color: yellowgreen;
 }
+
 .availableToVote {
     background-color: Highlight;
 }
@@ -536,4 +537,8 @@ input[type="checkbox"].input-validation-error {
 
 .no-resize {
     resize: none;
+}
+
+div.checkbox label {
+    margin-right: 1em;
 }
