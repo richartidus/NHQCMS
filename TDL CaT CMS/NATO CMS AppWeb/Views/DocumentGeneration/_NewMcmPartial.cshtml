@@ -141,7 +141,8 @@
 
         if (validateDocumentNumberInputs()) {
             var sequenceNumber = inputHelpers.getValueAsInt(sequenceNumberInput);
-            var documentNumber = sprintf("MCM-%04i-YEAR", sequenceNumber);
+            var year = inputHelpers.getValueAsInt(yearInput);
+            var documentNumber = sprintf("MCM-%04i-%i", sequenceNumber, year);
             $("#DocumentNumberValue").text(documentNumber);
         } else {
             $("#DocumentNumberValue").empty();
@@ -149,11 +150,17 @@
     }
 
     function validateDocumentNumberInputs() {
-        var sequenceNumber = inputHelpers.getValueAsInt(sequenceNumberInput);
-        if (isNaN(sequenceNumber) || sequenceNumber < 0 || sequenceNumber > 9999) {
-            return false;
+        /// <summary>Validates fields required to generate a document number.</summary>
+        /// <returns type="Boolean">True if fields valid, false otherwise.</returns>
+
+        var validInputs = false;
+
+        if (sequenceNumberInput.val() !== "" && yearInput.val() !== "") {
+            validInputs = inputHelpers.validateInput(sequenceNumberInput)
+                && inputHelpers.validateInput(yearInput);
         }
-        return true;
+
+        return validInputs;
     }
 
     function disableButton() {
@@ -183,5 +190,6 @@
         assignInputsToVars();
         releasabilityInput.change(onReleasabilityChange);
         sequenceNumberInput.bind("propertychange change click keyup input paste", onDocumentDetailsChange);
+        yearInput.bind("propertychange change click keyup input paste", onDocumentDetailsChange);
     });
 </script>
