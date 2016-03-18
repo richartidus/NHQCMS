@@ -1,0 +1,47 @@
+﻿<table class="dataTable table" id="logTable">
+    <thead>
+        <tr>
+            <th>Time</th>
+            <th>Level</th>
+            <th>Message</th>
+            <th>Error Reference</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+    $(function () {
+        var data = [
+    {
+        "Time": "2016-03-15 09:22:43.763",
+        "Level": "Error",
+        "Message": "Something went very wrong.",
+        "ErrorReference": "A21-34-239234923",
+    },
+    {
+        "Time": "2016-04-15 09:10:43.763",
+        "Level": "Error",
+        "Message": "Something went very wrong. It's broke even more things.",
+        "ErrorReference": "A21-34-239234923",
+    }
+        ];
+        $("#logTable").DataTable({
+            data: data,
+            columns: [
+                { data: "Time" },
+                { data: "Level" },
+                { data: "Message" },
+                { data: "ErrorReference" }
+                ]
+
+        });
+    });
+</script>
+
+@section styles{
+    @Styles.Render("~/Content/DataTables")
+}
+@section scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+}
