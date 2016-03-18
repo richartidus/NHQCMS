@@ -159,9 +159,9 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 
             var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
 
-            var grouphasManager = requestAccessService.SupportStaffGroupHasGroupManager(supportStaff);
+            var groupHasManager = requestAccessService.SupportStaffGroupHasGroupManager(supportStaff);
 
-            Assert.IsTrue(grouphasManager);
+            Assert.IsTrue(groupHasManager);
         }
 
         /// <summary>
@@ -191,9 +191,9 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 
             var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
 
-            var grouphasManager = requestAccessService.SupportStaffGroupHasGroupManager(supportStaff);
+            var groupHasManager = requestAccessService.SupportStaffGroupHasGroupManager(supportStaff);
 
-            Assert.IsFalse(grouphasManager);
+            Assert.IsFalse(groupHasManager);
         }
 
         /// <summary>
