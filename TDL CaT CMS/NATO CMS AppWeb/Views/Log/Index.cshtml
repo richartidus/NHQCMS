@@ -1,15 +1,50 @@
-﻿<table class="dataTable table" id="logTable">
-    <thead>
-        <tr>
-            <th>Time</th>
-            <th>Level</th>
-            <th>Message</th>
-            <th>Error Reference</th>
-        </tr>
-    </thead>
-    <tbody></tbody>
-</table>
+﻿<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Log Filter</h3>
+    </div>
+    <div class="panel-body">
+        <div class="form form-horizontal">
+            <div class="form-group">
+                <label for="startDateTime" class="col-sm-2 control-label">Date From</label>
+                <div class='input-group date col-sm-3' id='startDateTime'>
+                    <input type='text' class="form-control no-max-width" />
+                    <span class="input-group-addon">
+                        <span class="glyphicon glyphicon-calendar"></span>
+                    </span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="endDateTime" class="col-sm-2 control-label">Date To</label>
+                <div class='input-group date col-sm-3' id='endDateTime'>
+                    <input type='text' class="form-control no-max-width" />
+                    <span class="input-group-addon">
+                        <span class="glyphicon glyphicon-calendar"></span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
+<hr />
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Log Entries</h3>
+    </div>
+    <div class="panel-body">
+        <table class="dataTable table" id="logTable">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Level</th>
+                    <th>Message</th>
+                    <th>Error Reference</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+</div>
 <script>
     $(function () {
         var data = [
@@ -33,15 +68,29 @@
                 { data: "Level" },
                 { data: "Message" },
                 { data: "ErrorReference" }
-                ]
+            ]
+        });
 
+        $('#startDateTime').datetimepicker();
+        $('#endDateTime').datetimepicker({
+            useCurrent: false
+        });
+        $("#startDateTime").on("dp.change", function (e) {
+            $('#endDateTime').data("DateTimePicker").minDate(e.date);
+        });
+        $("#endDateTime").on("dp.change", function (e) {
+            $('#startDateTime').data("DateTimePicker").maxDate(e.date);
         });
     });
 </script>
 
+
 @section styles{
     @Styles.Render("~/Content/DataTables")
+    @Styles.Render("~/Content/dateTimePickerStyles")
 }
+
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
+    @Scripts.Render("~/bundles/dateTimePickerScripts")
 }
