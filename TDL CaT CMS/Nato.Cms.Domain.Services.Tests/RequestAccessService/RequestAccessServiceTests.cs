@@ -3,8 +3,10 @@ using Moq;
 using Nato.Cms.Data;
 using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using System;
 using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
@@ -129,6 +131,100 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             var groupHasUsers = requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
 
             Assert.IsFalse(groupHasUsers);
+        }
+
+        /// <summary>
+        /// Ensure that if the Support Staff group has a group manager, the method returns true.
+        /// </summary>
+        [TestMethod]
+        public void SupportStaffGroupHasGroupManager_GivenGroupWithGroupManager_ReturnsTrue()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var group = new CapabilityTeam(1, "Test Group") { SupportStaff = supportStaff };
+            var groups = new List<Group>
+            {
+               group
+            };
+
+            var accounts = new List<Account>
+            {
+                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.GroupManager }
+            };
+
+            var mockAccountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
+            var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groups);
+            mockUnitOfWork.RegisterMockRepository(mockAccountRepository.Object);
+            mockUnitOfWork.RegisterMockRepository(mockGroupRepository.Object);
+
+            var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
+
+            var groupHasManager = requestAccessService.SupportStaffGroupHasGroupManager(supportStaff);
+
+            Assert.IsTrue(groupHasManager);
+        }
+
+        /// <summary>
+        /// Ensure that if the group does not contain a group manager, false is returned.
+        /// </summary>
+        [TestMethod]
+        public void SupportStaffGroupHasManager_GivenGroupWithoutGroupManager_ReturnsFalse()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var group = new CapabilityTeam(1, "Test Group") { SupportStaff = supportStaff };
+            var groups = new List<Group>
+            {
+               group
+            };
+
+            var accounts = new List<Account>
+            {
+                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.Administrator },
+                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.NatoHeadOfDelegation }
+            };
+
+            var mockAccountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
+            var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groups);
+            mockUnitOfWork.RegisterMockRepository(mockAccountRepository.Object);
+            mockUnitOfWork.RegisterMockRepository(mockGroupRepository.Object);
+
+            var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
+
+            var groupHasManager = requestAccessService.SupportStaffGroupHasGroupManager(supportStaff);
+
+            Assert.IsFalse(groupHasManager);
+        }
+
+        /// <summary>
+        /// Ensure that providing null in place of a <see cref="SupportStaff"/> returns false.
+        /// </summary>
+        [TestMethod]
+        public void SupportStaffGroupHasGroupManager_GivenNull_ReturnsFalse()
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var requestAccessService = new Services.RequestAccessService.RequestAccessService(mockUnitOfWork.Object);
+
+            var groupHasUsers = requestAccessService.SupportStaffGroupHasGroupManager(null);
+
+            Assert.IsFalse(groupHasUsers);
+        }
+
+        /// <summary>
+        /// Ensure that providing null as a constructor argument throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void RequestAccessService_GivenNull_ThrowsArgumentNullException()
+        {
+            try
+            {
+                var requestAccessService = new Services.RequestAccessService.RequestAccessService(null);
+                Assert.Fail("Argument Null Exception not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("unitOfWork", ex.ParamName);
+            }
         }
 
         /// <summary>
