@@ -119,10 +119,16 @@
 @Scripts.Render("~/bundles/jqueryval")
 @Scripts.Render("~/bundles/sprintf.js")
 <script type="text/javascript">
+    /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
+    var releasabilityInput;
+
     /// <field name="sequenceNumberInput" type="Object">jQuery object of the Sequence Number input element.</field>
     var sequenceNumberInput;
 
     function assignInputsToVars() {
+        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+
+        releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
         sequenceNumberInput = $("#@Html.IdFor(model => model.SequenceNumber)");
     }
 
@@ -171,7 +177,7 @@
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
         assignInputsToVars();
-        $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
+        releasabilityInput.change(onReleasabilityChange);
         sequenceNumberInput.bind("propertychange change click keyup input paste", onDocumentDetailsChange);
     });
 </script>
