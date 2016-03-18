@@ -142,12 +142,12 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             var mockUnitOfWork = new Mock<UnitOfWork>();
             var supportStaff = new SupportStaff("Test Support Staff", 1);
             var group = new CapabilityTeam(1, "Test Group") { SupportStaff = supportStaff };
-            var groups = new List<Group>()
+            var groups = new List<Group>
             {
                group
             };
 
-            var accounts = new List<Account>()
+            var accounts = new List<Account>
             {
                 new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.GroupManager }
             };
@@ -173,12 +173,12 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             var mockUnitOfWork = new Mock<UnitOfWork>();
             var supportStaff = new SupportStaff("Test Support Staff", 1);
             var group = new CapabilityTeam(1, "Test Group") { SupportStaff = supportStaff };
-            var groups = new List<Group>()
+            var groups = new List<Group>
             {
                group
             };
 
-            var accounts = new List<Account>()
+            var accounts = new List<Account>
             {
                 new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.Administrator },
                 new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.NatoHeadOfDelegation }
