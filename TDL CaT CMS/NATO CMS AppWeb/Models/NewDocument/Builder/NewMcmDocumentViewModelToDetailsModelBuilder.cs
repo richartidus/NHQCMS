@@ -122,6 +122,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
                 throw new BuilderException("View model parameter is null.", nameof(_viewModel.ActionOfficerId));
             }
 
+            if (!_viewModel.SequenceNumber.HasValue)
+            {
+                throw new BuilderException("View model parameter is null.", nameof(_viewModel.SequenceNumber));
+            }
+
             if (!_viewModel.FrenchTranslationRequired.HasValue)
             {
                 throw new BuilderException("View model parameter is null.", nameof(_viewModel.FrenchTranslationRequired));
