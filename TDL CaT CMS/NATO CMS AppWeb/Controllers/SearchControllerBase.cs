@@ -2,7 +2,6 @@
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
@@ -122,11 +121,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void PopulateMeetingSelectList()
         {
-            var meetingHelper = new MeetingSelectListHelper(UnitOfWork);
-
+            var group = GetRepository<Group>().Get(ViewModel.GroupId);
             ViewModel.Meetings =
                 new SelectList(
-                    meetingHelper.GetMeetingsWithoutCutOffDate().Where(meeting => meeting.Group.Id == Group.Id),
+                    group.GetAllOpenAndClosedMeetings(),
                     "Id",
                     "Number");
         }

@@ -39,15 +39,12 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "groupId")]
         public ActionResult Index(int groupId)
         {
-            var helper = new MeetingSelectListHelper(UnitOfWork);
-            var newestMeetingForGroup = helper.GetMeetingsAfterCutOffDate()
-                .Where(m => m.Group.Id == groupId).Select(m => m.Start).Max();
+            var group = GetRepository<Group>().Get(groupId);
+            var newestMeetingForGroup = group.GetAllNewOpenAndClosedMeetings()
+                .OrderByDescending(meeting => meeting.Start)
+                .FirstOrDefault();
 
-            var meetingId = helper
-                .GetMeetingsAfterCutOffDate()
-                .Where(m => m.Group.Id == groupId)
-                .FirstOrDefault(m => m.Start == newestMeetingForGroup).Id;
-            return RedirectToAction("MovementRecord", new { id = meetingId });
+            return RedirectToAction("MovementRecord", new { id = newestMeetingForGroup.Id });
         }
 
         [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "id", GroupIdSource.MeetingId)]
@@ -238,11 +235,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Movement Record view-model.</returns>
         private MovementRecordViewModel PopulateViewModel(int id)
         {
-            var meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
+            var meeting = GetRepository<Meeting>().Get(id);
             var viewModel = new MovementRecordViewModel
             {
                 Meeting = meeting,
-                Meetings = GetMeetingsSinceGivenTimeForGroup(meeting.Group.Id),
+                Meetings = GetMeetingsSinceGivenTimeForGroup(meeting.Group),
                 CurrentMeetingId = id,
                 DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name +
                                 " Meeting Change Proposal Movement Record"
@@ -491,13 +488,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of meetings since a given date/time.</returns>
         /// <remarks>For the exact time that meetings are now counted from,
         /// see <see cref="MeetingSelectListHelper._meetingDateTimeCutoff"/>.</remarks>
-        private SelectList GetMeetingsSinceGivenTimeForGroup(int groupId)
+        private SelectList GetMeetingsSinceGivenTimeForGroup(Group group)
         {
-            var meetingListHelper = new MeetingSelectListHelper(UnitOfWork);
-            var meetings = meetingListHelper.GetMeetingsAfterCutOffDate()
-                .Where(meeting => meeting.GroupId == groupId);
             var meetingsSelectList = new SelectList(
-                meetings,
+                group.GetAllNewOpenAndClosedMeetings(),
                 "Id",
                 "Number");
 

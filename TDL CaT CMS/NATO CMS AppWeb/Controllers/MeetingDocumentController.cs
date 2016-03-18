@@ -176,11 +176,8 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult GetMeetings(int id)
         {
             var meetingsViewModel = new List<MeetingViewModel>();
-            var group = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault().Group.Id;
-            var helper = new MeetingSelectListHelper(UnitOfWork);
-            var meetingsForGroup =
-                helper.GetMeetingsAfterCutOffDate().Where(m => m.Group.Id == group);
-            foreach (var meeting in meetingsForGroup)
+            var group = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault().Group;
+            foreach (var meeting in group.GetAllOpenAndClosedMeetings())
             {
                 meetingsViewModel.Add(
                     new MeetingViewModel

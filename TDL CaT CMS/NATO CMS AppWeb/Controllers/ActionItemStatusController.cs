@@ -385,9 +385,8 @@ namespace Nato.Cms.App.Web.Controllers
             IEnumerable<MeetingActionItem> actionItemsForMeeting,
             Meeting meeting)
         {
-            var meetings = GetMeetingsSinceGivenTimeForGroup(meeting.Group.Id);
+            var meetings = GetMeetingsSinceGivenTimeForGroup(meeting.Group);
             var actionItems = CreateActionItemResponseViewModel(actionItemsForMeeting);
-            var group = GetRepository<Group>().Get(meeting.Group.Id);
             var actionItemListViewModel = new ActionItemListViewModel
             {
                 ActionItems = actionItems.OrderByDescending(a => a.MeetingNumber),
@@ -668,17 +667,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns a select list of the meetings associated with a group, since the point at which meetings
         /// are now counted.
         /// </summary>
-        /// <param name="groupId">Id of the <see cref="Group"/>that the meetings should be retrieved for.</param>
+        /// <param name="group">The group to return Meetings for.</param>
         /// <returns>List of meetings since a given date/time.</returns>
-        /// <remarks>For the exact time that meetings are now counted from,
-        /// see <see cref="MeetingSelectListHelper._meetingDateTimeCutoff"/>.</remarks>
-        private SelectList GetMeetingsSinceGivenTimeForGroup(int groupId)
+        private SelectList GetMeetingsSinceGivenTimeForGroup(Group group)
         {
-            var meetingListHelper = new MeetingSelectListHelper(UnitOfWork);
-            var meetings = meetingListHelper.GetMeetingsAfterCutOffDate()
-                .Where(meeting => meeting.GroupId == groupId);
             var meetingsSelectList = new SelectList(
-                meetings,
+                group.GetAllNewOpenAndClosedMeetings(),
                 "Id",
                 "Number");
 

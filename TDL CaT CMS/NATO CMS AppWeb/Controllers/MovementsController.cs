@@ -35,13 +35,11 @@ namespace Nato.Cms.App.Web.Controllers
             ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(id);
             MovementHistoryViewModel viewModel = default(MovementHistoryViewModel);
 
-            var meetingHelper = new MeetingSelectListHelper(UnitOfWork);
-
             var group = changeProposal.Revisions.First().Meeting.Group;
 
             var meetings =
                 new SelectList(
-                    meetingHelper.GetMeetingsWithoutCutOffDate().Where(meeting => meeting.Group.Id == group.Id),
+                    group.GetAllOpenAndClosedMeetings(),
                     "Id",
                     "Number");
             var sections = BuildSectionSelectList();
