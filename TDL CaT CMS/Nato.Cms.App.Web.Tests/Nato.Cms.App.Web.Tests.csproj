@@ -130,7 +130,6 @@
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute_Tests.cs" />
     <Compile Include="Helpers\CmsGlobalRoleHelper_Tests.cs" />
     <Compile Include="Helpers\MockPermissionObjectsHelper.cs" />
-    <Compile Include="Helpers\MeetingDropdownHelper_Tests.cs" />
     <Compile Include="Helpers\WebEnumHelper_Tests.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
     <Compile Include="MockModels\MilitaryServiceViewModels.cs" />
