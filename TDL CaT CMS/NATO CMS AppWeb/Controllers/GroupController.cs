@@ -22,6 +22,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using Nato.Cms.Domain.Services.RequestAccessService;
+using Nato.Cms.Domain.Services.SupportStaffServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -115,26 +116,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void AddSupportGroupsToViewBag()
         {
-            ViewBag.SupportStaffSelection = GetSupportStaffWithoutGroups()
+            var supportGroupService = new SupportStaffService(UnitOfWork);
+            ViewBag.SupportStaffSelection = supportGroupService.GetSupportStaffWithoutGroups()
                 .Select(m => new { Id = m.Id, Name = m.Name });
-        }
-
-        /// <summary>
-        /// Get the support staff that do not have a <see cref="Group"/> association.
-        /// </summary>
-        /// <returns>List of Support staff that do not have a Group.</returns>
-        private ICollection<SupportStaff> GetSupportStaffWithoutGroups()
-        {
-            var supportStaffWithGroups = GetRepository<Group>()
-                .Get()
-                .Select(group => new SupportStaff(group.SupportStaff.Name, group.SupportStaff.Id));
-
-            var supportStaffWithoutGroups = GetRepository<SupportStaff>()
-                .Get()
-                .Where(supportStaff => !supportStaffWithGroups.Any(group => group.Id == supportStaff.Id))
-                .ToList();
-
-            return supportStaffWithoutGroups;
         }
 
         /// <summary>
@@ -323,6 +307,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
         private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
         {
+            var supportGroupHelper = new SupportStaffService(UnitOfWork);
+
             if (model.GroupType != GroupType.None && string.IsNullOrEmpty(model.DocumentPrefix))
             {
                 AddErrorToModelState<GroupViewModel>(
@@ -330,7 +316,7 @@ namespace Nato.Cms.App.Web.Controllers
                     "Only groups with no group type can have no document prefix.");
             }
 
-            if (!GetSupportStaffWithoutGroups().Any(supportStaff => supportStaff.Id == model.SupportStaffId))
+            if (!supportGroupHelper.GetSupportStaffWithoutGroups().Any(supportStaff => supportStaff.Id == model.SupportStaffId))
             {
                 ModelState.AddModelError(
                     nameof(model.SupportStaffId),
