@@ -125,11 +125,15 @@
     /// <field name="sequenceNumberInput" type="Object">jQuery object of the Sequence Number input element.</field>
     var sequenceNumberInput;
 
+    /// <field name="yearInput" type="Object">jQuery object of the Year input element.</field>
+    var yearInput;
+
     function assignInputsToVars() {
         /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
 
         releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
         sequenceNumberInput = $("#@Html.IdFor(model => model.SequenceNumber)");
+        yearInput = $("#@Html.IdFor(model => model.Year)");
     }
 
     function onDocumentDetailsChange() {
