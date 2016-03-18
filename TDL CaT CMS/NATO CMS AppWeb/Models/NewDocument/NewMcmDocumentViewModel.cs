@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -14,7 +15,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         [Required]
         [DisplayName("Sequence Number")]
-        [Range(0, 9999)] // Prevent negatives and numbers greater than 4 digits.
+        [Range(
+            McmDocument.SequenceNumberMinimum,
+            McmDocument.SequenceNumberMaximum)] // Prevent negatives and numbers greater than 4 digits.
         public int? SequenceNumber { get; set; }
 
         /// <summary>

@@ -6,6 +6,16 @@
     public class McmDocument : ImsDocument
     {
         /// <summary>
+        /// The minimum value for the sequence number part of the document number.
+        /// </summary>
+        public const int SequenceNumberMinimum = 1;
+
+        /// <summary>
+        /// The maximum value for the sequence number part of the document number.
+        /// </summary>
+        public const int SequenceNumberMaximum = 9999;
+
+        /// <summary>
         /// EF constructor
         /// </summary>
         protected McmDocument()
