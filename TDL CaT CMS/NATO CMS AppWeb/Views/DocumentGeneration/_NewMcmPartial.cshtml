@@ -189,7 +189,7 @@
 
         assignInputsToVars();
         releasabilityInput.change(onReleasabilityChange);
-        sequenceNumberInput.bind("propertychange change click keyup input paste", onDocumentDetailsChange);
-        yearInput.bind("propertychange change click keyup input paste", onDocumentDetailsChange);
+        sequenceNumberInput.change(onDocumentDetailsChange);
+        yearInput.change(onDocumentDetailsChange);
     });
 </script>
