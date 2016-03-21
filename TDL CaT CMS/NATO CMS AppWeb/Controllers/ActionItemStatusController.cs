@@ -385,7 +385,7 @@ namespace Nato.Cms.App.Web.Controllers
             IEnumerable<MeetingActionItem> actionItemsForMeeting,
             Meeting meeting)
         {
-            var meetings = GetMeetingsSinceGivenTimeForGroup(meeting.Group);
+            var meetings = GetMeetingsListForGroupAfterCutOff(meeting.Group);
             var actionItems = CreateActionItemResponseViewModel(actionItemsForMeeting);
             var actionItemListViewModel = new ActionItemListViewModel
             {
@@ -669,7 +669,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="group">The group to return Meetings for.</param>
         /// <returns>List of meetings since a given date/time.</returns>
-        private SelectList GetMeetingsSinceGivenTimeForGroup(Group group)
+        private SelectList GetMeetingsListForGroupAfterCutOff(Group group)
         {
             var meetingsSelectList = new SelectList(
                 group.GetAllNewOpenAndClosedMeetings(),
