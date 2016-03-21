@@ -26,6 +26,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 using Nato.Cms.SharePoint;
+using Nato.Cms.SharePoint.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -778,10 +779,19 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult NewMcmDocument(NewMcmDocumentViewModel model)
         {
-            var result = default(ActionResult);
-
-            if (ModelState.IsValid)
+            var result = GetNewDocumentPartial(new NewDocumentPartialViewRequest
             {
+                DocumentTypeId = GetRepository<ImsDocumentType>().GetMcmDocumentType().Id,
+                GroupId = model.GroupId
+            });
+
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    throw new ModelStateException();
+                }
+
                 var builder = new NewMcmDocumentViewModelToDetailsModelBuilder(UnitOfWork)
                     .SetCreatedBy(GetCurrentUser())
                     .SetViewModel(model)
@@ -799,13 +809,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                 result = PartialView("_RedirectToDocumentPartial", newDocument.Id);
             }
-            else
+            catch (Exception exception)
             {
-                result = GetNewDocumentPartial(new NewDocumentPartialViewRequest
-                {
-                    DocumentTypeId = GetRepository<ImsDocumentType>().GetMcmDocumentType().Id,
-                    GroupId = model.GroupId
-                });
+                HandleNewMcmDocumentException(exception);
             }
 
             return result;
@@ -867,6 +873,28 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Handles exceptions thrown in <see cref="NewMcmDocument"/>.
+        /// </summary>
+        /// <param name="exceptionThrown">Exception that was thrown.</param>
+        private void HandleNewMcmDocumentException(Exception exceptionThrown)
+        {
+            if (exceptionThrown is DocumentAlreadyExistsException)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "The document number is already in use. " +
+                    "Ensure that the combination of Sequence Number and Year is unique.");
+            }
+
+            // Don't handle ModelStateException. Errors are already added for ModelState by MVC.
+            else if (!(exceptionThrown is ModelStateException))
+            {
+                // Unknown exception, log it and show generic error message.
+                LogExceptionAndAddToModelStateError(exceptionThrown);
+            }
         }
 
         /// <summary>
