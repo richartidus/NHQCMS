@@ -4,6 +4,8 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 using System;
 
 namespace Nato.Cms.Domain.Services.Tests.DocumentService
@@ -40,15 +42,34 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void AddMessageToCollaboration_GivenNullCollaboration_ThrowsArgumentNullException()
         {
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender, It.IsAny<ILogger>());
             try
             {
-                var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender, It.IsAny<ILogger>());
                 collaborationService.AddMessageToCollaboration(null, "This is a message", It.IsAny<SystemUser>());
                 Assert.Fail("Argument Null Exception not thrown.");
             }
             catch (ArgumentNullException ex)
             {
                 Assert.AreEqual("collaboration", ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensure that providing null instead of a system user throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void AddMessageToCollaboration_GivenNullSystemUser_ThrowsArgumentNullException()
+        {
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender, It.IsAny<ILogger>());
+            var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision());
+            try
+            {
+                collaborationService.AddMessageToCollaboration(collaboration, "This is a message", null);
+                Assert.Fail("Argument Null Exception not thrown.");
+            }
+            catch (ArgumentNullException ex)
+            {
+                Assert.AreEqual("user", ex.ParamName);
             }
         }
     }

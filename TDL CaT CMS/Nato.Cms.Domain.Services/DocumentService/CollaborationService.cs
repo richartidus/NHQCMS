@@ -164,6 +164,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 throw new ArgumentNullException(nameof(collaboration), "Collaboration cannot be null.");
             }
+
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "User cannot be null.");
+            }
         }
 
         /// <summary>
