@@ -437,6 +437,35 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Add a message to a collaboration.
+        /// </summary>
+        /// <param name="viewModel">View model containing information that will construct the message.</param>
+        /// <returns>View or JSON data containing the success or failures of the request.</returns>
+        [HttpPost]
+        public ActionResult AddMessage(NewCollaborationMessageViewModel viewModel)
+        {
+            ActionResult returnResult = PartialView("_NewcollaborationMessageModalBody", viewModel);
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var collaboration = GetRepository<DocumentCollaboration>().Get(viewModel.Collaboration.Id);
+                    CollaborationService.AddMessageToCollaboration(collaboration, viewModel.Message, GetCurrentUser());
+                    returnResult = Json(new { success = true });
+                }
+                catch (Exception ex)
+                {
+                    var errorReference = Logger.LogUnhandledException(ex);
+                    ModelState.AddModelError(
+                        string.Empty,
+                        string.Format("An error has occured. Please contact your system administrator. Error Reference - {0}", errorReference));
+                }
+            }
+
+            return returnResult;
+        }
+
+        /// <summary>
         /// Given a document, discard any checkout.
         /// </summary>
         /// <param name="document">The document to discard checkout for.</param>
