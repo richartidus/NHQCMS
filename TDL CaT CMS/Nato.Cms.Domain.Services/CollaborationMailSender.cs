@@ -208,18 +208,23 @@ namespace Nato.Cms.Domain.Services
         public void NotifyCollaboratorsOfNewMessage(CollaborationMessage message, IEnumerable<Collaborator> collaborators)
         {
             var emailHandler = _notificationService.GetEmailHandler();
-            var authorName = string.Format("{0} {1}", message.Author.FirstName, message.Author.LastName);
+            var authorName = $"{message.Author.FirstName} {message.Author.LastName}";
             foreach (var collaborator in collaborators)
             {
-                var email = emailHandler.NewMailMessageFromSystem(collaborator.User.Email, collaborator.User.AdditionalEmail);
-                email.Subject = NewCollaborationMessageSubject;
-                email.Body = string.Format(
+                _notificationMessage = string.Format(
                     NewCollaborationMessageBody,
                     authorName,
-                    _documentCollaboration.Revision.Document.DocumentNumber,
+                    message.Collaboration.Revision.Document.DocumentNumber,
                     message.TimeSubmitted.ToLongTimeString());
 
-                emailHandler.SendMessage(email);
+                _notificationService.SendNotification(
+                collaborator.User,
+                message.Collaboration.Revision.Document.SubmittedTo(),
+                Notification.Categories.Information,
+                _notificationMessage,
+                "Documents",
+                "Document",
+                message.Collaboration.Revision.Document.Id);
             }
         }
 
