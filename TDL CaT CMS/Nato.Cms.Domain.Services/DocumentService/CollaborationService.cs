@@ -63,6 +63,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var collaboration = CreateCollaboration(endDate, revision, collaborators);
             collaboration.SetUserWhoStartedCollaboration(user.CmsUser);
             InitiateCollaboration(collaboration, message);
+            AddMessageToCollaboration(collaboration, message, user);
             return collaboration;
         }
 
@@ -160,15 +161,33 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="user">The user who created the message.</param>
         public void AddMessageToCollaboration(DocumentCollaboration collaboration, string message, SystemUser user)
         {
-            if (collaboration == null)
+            ValidateCollaboration(collaboration);
+            ValidateUser(user);
+            if (!string.IsNullOrWhiteSpace(message))
             {
-                throw new ArgumentNullException(nameof(collaboration), "Collaboration cannot be null.");
-            }
+                var collaborationMessage = new CollaborationMessage()
+                {
+                    Author = user.CmsUser,
+                    Collaboration = collaboration,
+                    Message = message,
+                    TimeSubmitted = DateTime.UtcNow
+                };
 
-            if (user == null)
-            {
-                throw new ArgumentNullException(nameof(user), "User cannot be null.");
+                SaveCollaborationMessage(collaborationMessage);
             }
+        }
+
+        /// <summary>
+        /// Save the collaboration message and notify the users of the collaboration.
+        /// </summary>
+        /// <param name="message">Collaboration Message to save and notify users for.</param>
+        private void SaveCollaborationMessage(CollaborationMessage message)
+        {
+            var collaborators = message.Collaboration.Collaborators;
+            collaborators.Add(new Collaborator(message.Collaboration.OriginatorUser, CollaborationRight.ReadWrite));
+            var collaborationMessageRepo = _unitOfWork.GetRepository<CollaborationMessage>();
+            collaborationMessageRepo.Save(message);
+            _collaborationMailSender.NotifyCollaboratorsOfNewMessage(message, collaborators);
         }
 
         /// <summary>
@@ -293,6 +312,31 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     transaction.Rollback();
                     HandleException("An error occurred while starting the collaboration.", exception);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Validate that a <see cref="DocumentCollaboration"/> object is in a state that can be used
+        /// by the service.
+        /// </summary>
+        /// <param name="collaboration">Collaboration object to validate.</param>
+        private void ValidateCollaboration(DocumentCollaboration collaboration)
+        {
+            if (collaboration == null)
+            {
+                throw new ArgumentNullException(nameof(collaboration), "Collaboration cannot be null.");
+            }
+        }
+
+        /// <summary>
+        /// Validate that a <see cref="SystemUser"/> object is in a state that can be used by the service.
+        /// </summary>
+        /// <param name="user">User object to validate.</param>
+        private void ValidateUser(SystemUser user)
+        {
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "User cannot be null.");
             }
         }
     }

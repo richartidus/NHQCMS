@@ -1,9 +1,12 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Logging;
+using Nato.Cms.Data;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.Tests.MockModels;
 using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests.MockModels;
 using System;
@@ -71,6 +74,25 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             {
                 Assert.AreEqual("user", ex.ParamName);
             }
+        }
+
+        /// <summary>
+        /// Ensure that providing an empty string as a message does not save the message.
+        /// </summary>
+        [TestMethod]
+        public void AddMessageToCollaboration_GivenEmptyString_DoesNotSaveMessage()
+        {
+            var saveCalled = false;
+            var documentCollaborationRepo = new Mock<GenericRepository<DocumentCollaboration>>();
+            documentCollaborationRepo.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
+                .Callback<DocumentCollaboration>((documentCollaboration) => saveCalled = true);
+            _unitOfWork.RegisterMockRepository(documentCollaborationRepo.Object);
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender, It.IsAny<ILogger>());
+            var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision());
+
+            collaborationService.AddMessageToCollaboration(collaboration, "", SystemUserModels.GetValidSystemUser());
+
+            Assert.IsFalse(saveCalled);
         }
     }
 }
