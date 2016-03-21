@@ -121,9 +121,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void PopulateMeetingSelectList()
         {
+            var group = GetRepository<Group>().Get(ViewModel.GroupId);
             ViewModel.Meetings =
                 new SelectList(
-                    GetRepository<Meeting>().Get(m => m.Group.Id == Group.Id).OrderByDescending(m => m.End),
+                    group.GetAllOpenAndClosedMeetings(),
                     "Id",
                     "Number");
         }

@@ -19,6 +19,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using CmsUser = Nato.Cms.Models.Domain.User;
 using Nato.Cms.Domain.Services.RequestAccessService;
+using Nato.Cms.Domain.Services.SupportStaffServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -227,11 +228,7 @@ namespace Nato.Cms.App.Web.Controllers
             model.Nations = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
             model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
-            model.SupportStaffs = new SelectList(
-                GetRepository<SupportStaff>().Get()
-                    .OrderBy(supportStaff => supportStaff.Name),
-                "Id",
-                "Name");
+            model.SupportStaffs = GetSupportStaffSelectList();
 
             model.NatoNations = GetRepository<Community>().GetNatoCommunity().Nations;
 
@@ -242,6 +239,20 @@ namespace Nato.Cms.App.Web.Controllers
                 "Name");
 
             return model;
+        }
+
+        /// <summary>
+        /// Get a select list of <see cref="SupportStaff"/> entities, that have a group association.
+        /// </summary>
+        /// <returns>A select list of <see cref="SupportStaff"/> entities, that have a group association.</returns>
+        private SelectList GetSupportStaffSelectList()
+        {
+            var supportStaffService = new SupportStaffService(UnitOfWork);
+            return new SelectList(
+                    supportStaffService.GetSupportStaffWithGroups()
+                    .OrderBy(supportStaff => supportStaff.Name),
+                "Id",
+                "Name");
         }
 
         /// <summary>
@@ -315,6 +326,22 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return Json(json);
+        }
+
+        /// <summary>
+        /// Returns a JSON result as to whether a specified support staffs associated group has a Group Manager.
+        /// </summary>
+        /// <param name="supportStaffId">The Id of the <see cref="SupportStaff"/> to check.</param>
+        /// <returns>True or False depending on the outcome.</returns>
+        public JsonResult SupportStaffGroupHasGroupManager(int supportStaffId)
+        {
+            var supportStaff = GetRepository<SupportStaff>().Get(supportStaffId);
+            var result = new
+            {
+                HasGroupManager = _requestAccessService.SupportStaffGroupHasGroupManager(supportStaff)
+            };
+
+            return Json(result, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>

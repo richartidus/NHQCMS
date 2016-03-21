@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -384,10 +385,9 @@ namespace Nato.Cms.App.Web.Controllers
             IEnumerable<MeetingActionItem> actionItemsForMeeting,
             Meeting meeting)
         {
-            var minimumMeetingDate = new DateTime(2011, 10, 16);
-            var meetings = GetMeetingsSinceGivenTime(minimumMeetingDate, meeting.Group.Id);
+            var meetingListHelper = new MeetingListHelper();
+            var meetings = meetingListHelper.GetListOfNewMeetingsForGroup(meeting.Group);
             var actionItems = CreateActionItemResponseViewModel(actionItemsForMeeting);
-            var group = GetRepository<Group>().Get(meeting.Group.Id);
             var actionItemListViewModel = new ActionItemListViewModel
             {
                 ActionItems = actionItems.OrderByDescending(a => a.MeetingNumber),
@@ -662,23 +662,6 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(m => m.Group)
                 .FirstOrDefault();
             return group;
-        }
-
-        /// <summary>
-        /// For switching views based on a given meeting, only show meetings since a given time.
-        /// </summary>
-        /// <param name="minimumMeetingDate">Any date after the period given.</param>
-        /// <returns>A Select List for displaying in Razor drop down views.</returns>
-        private SelectList GetMeetingsSinceGivenTime(DateTime minimumMeetingDate, int groupId)
-        {
-            var meetings = new SelectList(
-                GetRepository<Meeting>()
-                    .Get(m => m.Group.Id == groupId)
-                    .Where(m => m.Start > minimumMeetingDate)
-                    .OrderByDescending(m => m.Number),
-                "Id",
-                "Number");
-            return meetings;
         }
 
         /// <summary>

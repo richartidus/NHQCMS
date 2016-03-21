@@ -5,6 +5,7 @@ using System.Web.Mvc;
 using System.Xml.Linq;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common;
 using Nato.Cms.Common.Logging;
@@ -32,19 +33,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// If no Meeting Id is supplied to the Index route, then the user is redirected to the latest meeting.
         /// </summary>
-        /// <param name="id">Group Id.</param>
+        /// <param name="groupId">The group Id to filter for.</param>
         /// <returns>Returns the Movement Record for the given meeting via the <see cref="MovementRecord"/> action.</returns>
         [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "groupId")]
         public ActionResult Index(int groupId)
         {
-            var newestMeetingForGroup = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == groupId).Select(m => m.Start).Max();
+            var group = GetRepository<Group>().Get(groupId);
+            var newestMeetingForGroup = group.GetAllNewOpenAndClosedMeetings()
+                .OrderByDescending(meeting => meeting.Start)
+                .FirstOrDefault();
 
-            var meetingId = GetRepository<Meeting>()
-                .Get(m => m.Group.Id == groupId)
-                .Where(m => m.Start == newestMeetingForGroup)
-                .FirstOrDefault().Id;
-            return RedirectToAction("MovementRecord", new { id = meetingId });
+            return RedirectToAction("MovementRecord", new { id = newestMeetingForGroup.Id });
         }
 
         [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "id", GroupIdSource.MeetingId)]
@@ -229,25 +228,24 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Contains the model for the Movement Record.
+        /// Returns a populated view-model for the Movement Record.
         /// </summary>
         /// <param name="id">Meeting Id related to the Movement Record to be returned.</param>
-        /// <returns>Movement Record View Model.</returns>
+        /// <returns>Movement Record view-model.</returns>
         private MovementRecordViewModel PopulateViewModel(int id)
         {
-            var meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
-            var filterDate = new DateTime(2011, 10, 16);
-            var viewModel = new MovementRecordViewModel()
+            var meeting = GetRepository<Meeting>().Get(id);
+            var meetingListHelper = new MeetingListHelper();
+            var viewModel = new MovementRecordViewModel
             {
-                Meeting = meeting
+                Meeting = meeting,
+                Meetings = meetingListHelper.GetListOfNewMeetingsForGroup(meeting.Group),
+                CurrentMeetingId = id,
+                DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name +
+                                " Meeting Change Proposal Movement Record"
             };
-
-            viewModel.Meetings = GetMeetingsSinceGivenTime(filterDate, meeting.Group.Id);
-            viewModel.CurrentMeetingId = id;
-            viewModel.DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name +
-                                      " Meeting Change Proposal Movement Record";
-
             PopulateMovementRecord(viewModel, GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault());
+
             return viewModel;
         }
 
@@ -480,23 +478,6 @@ namespace Nato.Cms.App.Web.Controllers
             return movements.OrderByDescending(m => m.MovedTime)
                 .ThenByDescending(m => m.Section.MovementOrder)
                 .FirstOrDefault();
-        }
-
-        /// <summary>
-        /// Generates the meeting numbers.
-        /// </summary>
-        /// <param name="minimumMeetingDate">Date of the oldest meeting to be returned.</param>
-        /// <returns>List of meetings since a given date/time.</returns>
-        private SelectList GetMeetingsSinceGivenTime(DateTime minimumMeetingDate, int groupId)
-        {
-            var meetings = new SelectList(
-                GetRepository<Meeting>()
-                    .Get(m => m.Group.Id == groupId)
-                    .Where(m => m.Start > minimumMeetingDate)
-                    .OrderByDescending(m => m.Number),
-                "Id",
-                "Number");
-            return meetings;
         }
 
         /// <summary>
