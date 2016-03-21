@@ -6,6 +6,8 @@ using System.Text;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Services.UserService;
+using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Services
 {
@@ -14,6 +16,17 @@ namespace Nato.Cms.Domain.Services
     /// </summary>
     public class CollaborationMailSender
     {
+        /// <summary>
+        /// The subject line for when a new collaboration message has been created.
+        /// </summary>
+        private const string NewCollaborationMessageSubject = "[CMS System Alert] New Collaboration Message";
+
+        /// <summary>
+        /// The email content for when a new collaboraiton message has been created.
+        /// </summary>
+        private const string NewCollaborationMessageBody =
+            @"{0} has added a new message for the collaboration on document: {1}, at {2}.";
+
         /// <summary>
         /// Responsible for sending notifications and emails to members of a Group
         /// </summary>
@@ -185,6 +198,29 @@ namespace Nato.Cms.Domain.Services
             _customMessage = message;
 
             return this;
+        }
+
+        /// <summary>
+        /// Notify all collaborators of a collaboration that a new message has been added.
+        /// </summary>
+        /// <param name="message">Message that has been added to the collaboration.</param>
+        /// <param name="collaborators">Collaborators that are to be notified.</param>
+        public void NotifyCollaboratorsOfNewMessage(CollaborationMessage message, IEnumerable<Collaborator> collaborators)
+        {
+            var emailHandler = _notificationService.GetEmailHandler();
+            var authorName = string.Format("{0} {1}", message.Author.FirstName, message.Author.LastName);
+            foreach (var collaborator in collaborators)
+            {
+                var email = emailHandler.NewMailMessageFromSystem(collaborator.User.Email, collaborator.User.AdditionalEmail);
+                email.Subject = NewCollaborationMessageSubject;
+                email.Body = string.Format(
+                    NewCollaborationMessageBody,
+                    authorName,
+                    _documentCollaboration.Revision.Document.DocumentNumber,
+                    message.TimeSubmitted.ToLongTimeString());
+
+                emailHandler.SendMessage(email);
+            }
         }
 
         /// <summary>
