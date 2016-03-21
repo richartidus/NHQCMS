@@ -385,7 +385,8 @@ namespace Nato.Cms.App.Web.Controllers
             IEnumerable<MeetingActionItem> actionItemsForMeeting,
             Meeting meeting)
         {
-            var meetings = GetMeetingsListForGroupAfterCutOff(meeting.Group);
+            var meetingListHelper = new MeetingListHelper();
+            var meetings = meetingListHelper.GetListOfNewMeetingsForGroup(meeting.Group);
             var actionItems = CreateActionItemResponseViewModel(actionItemsForMeeting);
             var actionItemListViewModel = new ActionItemListViewModel
             {
