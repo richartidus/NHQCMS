@@ -477,8 +477,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
             catch (ServerException exception)
             {
-                if (exception.ServerErrorCode == SharePointErrorCode.DIRECTORY_NOT_FOUND
-                    || exception.ServerErrorCode == SharePointErrorCode.FILE_NOT_FOUND)
+                if (exception.ServerErrorCode == SharePointErrorCode.DirectoryNotFound
+                    || exception.ServerErrorCode == SharePointErrorCode.FileNotFound)
                 {
                     CheckInDraftAndCreateFileModel(draftRevision, fileType, fileStream, checkInComment, author);
                 }
@@ -617,7 +617,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
             catch (ServerException ex)
             {
-                if (ex.ServerErrorCode == SharePointErrorCode.COULD_NOT_OPEN_FILE)
+                if (ex.ServerErrorCode == SharePointErrorCode.CouldNotOpenFile)
                 {
                     throw new RevisionFileNotFoundException(ex.Message);
                 }

@@ -764,7 +764,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ServerException exception)
             {
-                if (exception.ServerErrorCode == SharePointErrorCode.FILE_CHECKED_OUT)
+                if (exception.ServerErrorCode == SharePointErrorCode.FileCheckedOut)
                 {
                     var errorView = new ErrorAlertView
                     {
@@ -1050,7 +1050,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (ServerException exception)
             {
-                if (exception.ServerErrorCode == SharePointErrorCode.FILE_NOT_CHECKED_OUT_TO_USER)
+                if (exception.ServerErrorCode == SharePointErrorCode.FileNotCheckedOutToUser)
                 {
                     var errorView = new ErrorAlertView
                     {
