@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.SharePoint.Exceptions;
 using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.SharePoint
@@ -12,15 +13,15 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// Context to use when working with SharePoint.
         /// </summary>
-        private readonly ClientContext m_context;
+        private readonly ClientContext _context;
 
         /// <summary>
-        /// Creates a new instance of the SharePoint file handler.
+        /// Initializes a new instance of the <see cref="SharePointFileHandler"/> class.
         /// </summary>
         /// <param name="context">The context to execute operations as.</param>
         public SharePointFileHandler(ClientContext context)
         {
-            m_context = context;
+            _context = context;
         }
 
         /// <summary>
@@ -41,7 +42,23 @@ namespace Nato.Cms.SharePoint
             };
 
             var createdFile = list.RootFolder.Files.Add(fileCreationInformation);
-            m_context.ExecuteQuery();
+
+            try
+            {
+                _context.ExecuteQuery();
+            }
+            catch (ServerException serverException)
+            {
+                switch (serverException.ServerErrorCode)
+                {
+                    case ClientErrorCodes.DocAlreadyExists:
+                        throw new DocumentAlreadyExistsException(serverException);
+                    default:
+                        // Don't know what this error is, rethrow it.
+                        throw;
+                }
+            }
+
             return createdFile;
         }
     }
