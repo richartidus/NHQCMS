@@ -99,43 +99,48 @@
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
     @Scripts.Render("~/bundles/dateTimePickerScripts")
+
+    <script>
+        $(function () {
+            var data = [
+                {
+                    "Time": "2016-03-15 09:22:43.763",
+                    "Level": "Error",
+                    "Message": "Something went very wrong.",
+                    "ErrorReference": "A21-34-239234923"
+                },
+                {
+                    "Time": "2016-04-15 09:10:43.763",
+                    "Level": "Error",
+                    "Message": "Something went very wrong. It's broke even more things.",
+                    "ErrorReference": "A21-34-239234923"
+                }
+            ];
+
+            $("#logTable").DataTable({
+                data: data,
+                columns: [
+                    { data: "Time" },
+                    { data: "Level" },
+                    { data: "Message" },
+                    { data: "ErrorReference" }
+                ]
+            });
+
+            var dateTimePickerOptions = {
+                useCurrent: false,
+                sideBySide: true,
+                format: "DD/MM/YYYY HH:mm:ss"
+            };
+            $("#startDateTime").datetimepicker(dateTimePickerOptions);
+            $("#endDateTime").datetimepicker(dateTimePickerOptions);
+
+            $("#startDateTime").on("dp.change", function (event) {
+                $("#endDateTime").data("DateTimePicker").minDate(event.date);
+            });
+            $("#endDateTime").on("dp.change", function (event) {
+                $("#startDateTime").data("DateTimePicker").maxDate(event.date);
+            });
+        });
+    </script>
 }
-
-<script>
-    $(function () {
-        var data = [
-    {
-        "Time": "2016-03-15 09:22:43.763",
-        "Level": "Error",
-        "Message": "Something went very wrong.",
-        "ErrorReference": "A21-34-239234923",
-    },
-    {
-        "Time": "2016-04-15 09:10:43.763",
-        "Level": "Error",
-        "Message": "Something went very wrong. It's broke even more things.",
-        "ErrorReference": "A21-34-239234923",
-    }
-        ];
-        $("#logTable").DataTable({
-            data: data,
-            columns: [
-                { data: "Time" },
-                { data: "Level" },
-                { data: "Message" },
-                { data: "ErrorReference" }
-            ]
-        });
-
-        $('#startDateTime').datetimepicker();
-        $('#endDateTime').datetimepicker({
-            useCurrent: false
-        });
-        $("#startDateTime").on("dp.change", function (e) {
-            $('#endDateTime').data("DateTimePicker").minDate(e.date);
-        });
-        $("#endDateTime").on("dp.change", function (e) {
-            $('#startDateTime').data("DateTimePicker").maxDate(e.date);
-        });
-    });
-</script>
