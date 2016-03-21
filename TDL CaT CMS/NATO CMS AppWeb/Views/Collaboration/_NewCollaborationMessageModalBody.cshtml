@@ -1,0 +1,9 @@
+﻿@model Nato.Cms.App.Web.Models.NewCollaborationMessageViewModel
+<div class="form-group">
+    @Html.LabelFor(model => model.Message, new { @class = "col-sm-2 control-label" })
+    <div class="col-sm-10">
+        @Html.HiddenFor(model => Model.Collaboration.Id)
+        @Html.TextAreaFor(model => model.Message,
+                           new { @style = "height: 100px;", @placeholder = "Enter Message Here...", @class = "form-control text-area no-resize" })
+    </div>
+</div>

@@ -1060,6 +1060,7 @@
     <Content Include="Views\MilitaryService\Archive.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_StringList.cshtml" />
     <Content Include="Views\Collaboration\_CollaborationMessages.cshtml" />
+    <Content Include="Views\Collaboration\_NewCollaborationMessageModalBody.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
