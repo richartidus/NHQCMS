@@ -117,6 +117,14 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new StyleBundle("~/Content/font-awesome")
                     .IncludeWithCssRewriteUrlTransform("~/Content/font-awesome.css"));
+
+            bundles.Add(
+                new ScriptBundle("~/bundles/dateTimePicker").Include(
+                    "~/Scripts/moment.js",
+                    "~/Scripts/bootstrap-datetimepicker.js"));
+            bundles.Add(
+                new StyleBundle("~/Content/dateTimePicker").IncludeWithCssRewriteUrlTransform(
+                    "~/Content/bootstrap-datetimepicker.css"));
         }
     }
 }
