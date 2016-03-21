@@ -9,14 +9,14 @@ namespace Nato.Cms.Models.Domain
     public class DocumentCollaboration : DataStoreEntityBase
     {
         /// <summary>
-        /// Constructor for EF
+        /// Initializes a new instance of the <see cref="DocumentCollaboration"/> class.
         /// </summary>
-        protected DocumentCollaboration()
+        public DocumentCollaboration()
         {
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="DocumentCollaboration"/> class.
         /// </summary>
         /// <param name="endDate">End date of the collaboration</param>
         /// <param name="revision">Revision of document to be collaborated on</param>
