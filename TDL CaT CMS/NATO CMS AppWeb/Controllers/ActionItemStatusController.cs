@@ -664,22 +664,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a select list of the meetings associated with a group, since the point at which meetings
-        /// are now counted.
-        /// </summary>
-        /// <param name="group">The group to return Meetings for.</param>
-        /// <returns>List of meetings since a given date/time.</returns>
-        private SelectList GetMeetingsListForGroupAfterCutOff(Group group)
-        {
-            var meetingsSelectList = new SelectList(
-                group.GetAllNewOpenAndClosedMeetings(),
-                "Id",
-                "Number");
-
-            return meetingsSelectList;
-        }
-
-        /// <summary>
         /// Return information relating to the user that is currently logged in.
         /// </summary>
         /// <returns><see cref="SystemUser"/> information about the current logged in user.</returns>

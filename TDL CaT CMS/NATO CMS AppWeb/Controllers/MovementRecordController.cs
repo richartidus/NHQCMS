@@ -33,9 +33,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// If no Meeting Id is supplied to the Index route, then the user is redirected to the latest meeting.
         /// </summary>
-        /// <param name="id">Group Id.</param>
-        /// <returns>Returns the Movement Record for the given meeting via the <see cref="MovementRecord"/> action.</returns>
         /// <param name="groupId">The group Id to filter for.</param>
+        /// <returns>Returns the Movement Record for the given meeting via the <see cref="MovementRecord"/> action.</returns>
         [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "groupId")]
         public ActionResult Index(int groupId)
         {
@@ -236,10 +235,11 @@ namespace Nato.Cms.App.Web.Controllers
         private MovementRecordViewModel PopulateViewModel(int id)
         {
             var meeting = GetRepository<Meeting>().Get(id);
+            var meetingListHelper = new MeetingListHelper();
             var viewModel = new MovementRecordViewModel
             {
                 Meeting = meeting,
-                Meetings = GetMeetingsSinceGivenTimeForGroup(meeting.Group),
+                Meetings = meetingListHelper.GetListOfNewMeetingsForGroup(meeting.Group),
                 CurrentMeetingId = id,
                 DocumentTitle = NumberOrdinal.Ordinal(meeting.Number) + " " + meeting.Group.Name +
                                 " Meeting Change Proposal Movement Record"
@@ -478,24 +478,6 @@ namespace Nato.Cms.App.Web.Controllers
             return movements.OrderByDescending(m => m.MovedTime)
                 .ThenByDescending(m => m.Section.MovementOrder)
                 .FirstOrDefault();
-        }
-
-        /// <summary>
-        /// Returns a select list of the meetings associated with a group, since the point at which meetings
-        /// are now counted.
-        /// </summary>
-        /// <param name="groupId">Id of the <see cref="Group"/>that the meetings should be retrieved for.</param>
-        /// <returns>List of meetings since a given date/time.</returns>
-        /// <remarks>For the exact time that meetings are now counted from,
-        /// see <see cref="MeetingSelectListHelper._meetingDateTimeCutoff"/>.</remarks>
-        private SelectList GetMeetingsSinceGivenTimeForGroup(Group group)
-        {
-            var meetingsSelectList = new SelectList(
-                group.GetAllNewOpenAndClosedMeetings(),
-                "Id",
-                "Number");
-
-            return meetingsSelectList;
         }
 
         /// <summary>
