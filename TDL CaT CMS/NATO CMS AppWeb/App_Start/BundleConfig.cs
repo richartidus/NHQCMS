@@ -122,6 +122,7 @@ namespace Nato.Cms.App.Web
                 new ScriptBundle("~/bundles/dateTimePickerScripts").Include(
                     "~/Scripts/moment.min.js",
                     "~/Scripts/bootstrap-datetimepicker.min.js"));
+
             bundles.Add(
                 new StyleBundle("~/Content/dateTimePickerStyles").IncludeWithCssRewriteUrlTransform(
                     "~/Content/bootstrap-datetimepicker.min.css"));
