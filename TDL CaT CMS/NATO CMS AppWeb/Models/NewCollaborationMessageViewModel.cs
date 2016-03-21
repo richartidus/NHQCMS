@@ -28,5 +28,11 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         public string Message { get; set; }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NewCollaborationMessageViewModel"/> class.
+        /// </summary>
+        public NewCollaborationMessageViewModel()
+        { }
     }
 }
