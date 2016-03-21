@@ -153,6 +153,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Add a message to a collaboration.
+        /// </summary>
+        /// <param name="collaboration">The collaboration to add the message to.</param>
+        /// <param name="message">Message to add to the collaboration.</param>
+        /// <param name="user">The user who created the message.</param>
+        public void AddMessageToCollaboration(DocumentCollaboration collaboration, string message, SystemUser user)
+        {
+            if (collaboration == null)
+            {
+                throw new ArgumentNullException(nameof(collaboration), "Collaboration cannot be null.");
+            }
+        }
+
+        /// <summary>
         /// Adds collaborators to the collaboration.
         /// </summary>
         /// <param name="collaborators">Collaborators to add to the collaboration process.</param>
