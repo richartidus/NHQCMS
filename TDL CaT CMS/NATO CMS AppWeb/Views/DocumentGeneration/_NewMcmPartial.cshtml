@@ -136,7 +136,7 @@
         yearInput = $("#@Html.IdFor(model => model.Year)");
     }
 
-    function onDocumentDetailsChange() {
+    function updateDocumentNumber() {
         ///<summary>Sets the document number displayed if the populated fields allow it</summary>
 
         if (validateDocumentNumberInputs()) {
@@ -189,7 +189,11 @@
 
         assignInputsToVars();
         releasabilityInput.change(onReleasabilityChange);
-        sequenceNumberInput.change(onDocumentDetailsChange);
-        yearInput.change(onDocumentDetailsChange);
+        sequenceNumberInput.change(updateDocumentNumber);
+        yearInput.change(updateDocumentNumber);
+
+        // Update document number on load so it shows if this is a returned form
+        // with the fields already populated.
+        updateDocumentNumber();
     });
 </script>
