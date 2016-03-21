@@ -5,7 +5,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Responsible for viewing Logs.
     /// </summary>
-    public class LogController : Controller
+    public class LogsController : Controller
     {
         /// <summary>
         /// View for viewing logs.

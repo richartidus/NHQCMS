@@ -187,7 +187,7 @@
     <Compile Include="Controllers\CloseMeetingController.cs" />
     <Compile Include="Controllers\CmsGlobalRoleController.cs" />
     <Compile Include="Controllers\CollaborationController.cs" />
-    <Compile Include="Controllers\LogController.cs" />
+    <Compile Include="Controllers\LogsController.cs" />
     <Compile Include="Controllers\MilitaryServiceController.cs" />
     <Compile Include="Controllers\ResetPasswordController.cs" />
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
@@ -1065,7 +1065,7 @@
     <Content Include="Views\MilitaryService\Archive.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_StringList.cshtml" />
     <Content Include="Views\Collaboration\_CollaborationMessages.cshtml" />
-    <Content Include="Views\Log\Index.cshtml" />
+    <Content Include="Views\Logs\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
