@@ -38,6 +38,11 @@ namespace Nato.Cms.Models.Domain
         private Group m_Parent = default(Group);
 
         /// <summary>
+        /// Only return Meetings on or after this date.
+        /// </summary>
+        private readonly DateTime _meetingDateTimeCutoff = new DateTime(2011, 10, 16);
+
+        /// <summary>
         /// Constructor for EF
         /// </summary>
         protected Group()
@@ -195,6 +200,28 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Returns all the open and closed meetings for this Group.
+        /// </summary>
+        /// <returns>A list of meetings that are not planned.</returns>
+        public IEnumerable<Meeting> GetAllOpenAndClosedMeetings()
+        {
+            return Meetings
+                .Where(meeting => meeting.Status != MeetingStatus.Planned)
+                .OrderByDescending(m => m.End);
+        }
+
+        /// <summary>
+        /// Returns all the open and closed meetings for this group where the Meeting start date is on or after
+        /// 16 October 2011 (new Meetings).
+        /// </summary>
+        /// <returns>A list of new meetings that are not planned.</returns>
+        public IEnumerable<Meeting> GetAllNewOpenAndClosedMeetings()
+        {
+            return GetAllOpenAndClosedMeetings()
+                .Where(meeting => meeting.Start >= _meetingDateTimeCutoff);
+        }
+
+        /// <summary>
         /// Whether the group has an active current meeting.
         /// </summary>
         public bool HasCurrentMeeting
@@ -298,7 +325,7 @@ namespace Nato.Cms.Models.Domain
             {
                 throw new ArgumentException("Child cannot be null", "child");
             }
-            else if (!Children.Contains(child))
+            if (!Children.Contains(child))
             {
                 throw new ArgumentException("Group does not contain this child", "child");
             }
@@ -310,6 +337,8 @@ namespace Nato.Cms.Models.Domain
 
             m_children.Remove(child);
         }
+
+
 
         /// <summary>
         /// Gets the name of the Group.

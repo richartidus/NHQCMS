@@ -3,6 +3,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Data;
@@ -34,11 +35,11 @@ namespace Nato.Cms.App.Web.Controllers
             ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(id);
             MovementHistoryViewModel viewModel = default(MovementHistoryViewModel);
 
-            var groupId = changeProposal.Revisions.First().Meeting.Group.Id;
+            var group = changeProposal.Revisions.First().Meeting.Group;
 
             var meetings =
                 new SelectList(
-                    GetRepository<Meeting>().Get(m => m.Group.Id == groupId).OrderByDescending(m => m.End),
+                    group.GetAllOpenAndClosedMeetings(),
                     "Id",
                     "Number");
             var sections = BuildSectionSelectList();
