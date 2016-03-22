@@ -57,6 +57,15 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public int? SequenceNumber { get; set; }
 
         /// <summary>
+        /// Gets or sets the TTE number of the document.
+        /// </summary>
+        [DisplayName("TTE Number")]
+        [Range(
+            McmDocument.TteNumberMinimum,
+            McmDocument.TteNumberMaximum)] // Prevent negatives and numbers greater than 6 digits.
+        public int? TteNumber { get; set; }
+
+        /// <summary>
         /// Gets or sets a list of valid years the user can select from.
         /// </summary>
         public SelectList ValidYears { get; set; }
