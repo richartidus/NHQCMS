@@ -449,7 +449,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var collaboration = GetRepository<DocumentCollaboration>().Get(viewModel.Collaboration.Id);
+                    var collaboration = GetRepository<DocumentCollaboration>().Get(viewModel.CollaborationId);
                     CollaborationService.AddMessageToCollaboration(collaboration, viewModel.Message, GetCurrentUser());
                     returnResult = Json(new { success = true });
                 }

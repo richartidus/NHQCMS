@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Models.Domain;
+using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models
@@ -14,7 +15,12 @@ namespace Nato.Cms.App.Web.Models
         /// <param name="collaboration">Collaboration that the message will be submitted to.</param>
         public NewCollaborationMessageViewModel(DocumentCollaboration collaboration)
         {
-            Collaboration = collaboration;
+            if (collaboration == null)
+            {
+                throw new ArgumentNullException(nameof(collaboration), "Collaboration cannot be null.");
+            }
+
+            CollaborationId = collaboration.Id;
         }
 
         /// <summary>
@@ -25,10 +31,10 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
-        /// Gets or sets the collaboration that the message is to be submitted to.
+        /// Gets or sets the Id of the collaboration that the message is to be submitted to.
         /// </summary>
         [Required]
-        public DocumentCollaboration Collaboration { get; set; }
+        public int CollaborationId { get; set; }
 
         /// <summary>
         /// Gets or sets the content of the message to be submitted.
