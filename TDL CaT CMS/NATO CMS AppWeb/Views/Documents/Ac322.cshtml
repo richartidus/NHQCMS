@@ -122,7 +122,7 @@
 
 @if (Model.CollaborationSummary != null)
 {
-    Html.RenderPartial("~/Views/Collaboration/_CollaborationMessages.cshtml", Model.CollaborationSummary);
+    Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessages.cshtml", Model.CollaborationSummary);
 }
 
 @{ Html.RenderPartial("_ImsDocumentReviewPanelPartial", Model); }

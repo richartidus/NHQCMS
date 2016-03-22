@@ -1059,8 +1059,9 @@
     <Content Include="Views\MilitaryService\New.cshtml" />
     <Content Include="Views\MilitaryService\Archive.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_StringList.cshtml" />
-    <Content Include="Views\Collaboration\_CollaborationMessages.cshtml" />
-    <Content Include="Views\Collaboration\_NewCollaborationMessageModalBody.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_NewCollaborationMessageModalBody.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_NewCollaborationMessageModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

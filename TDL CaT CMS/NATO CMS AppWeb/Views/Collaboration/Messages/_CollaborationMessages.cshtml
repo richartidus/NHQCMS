@@ -1,0 +1,40 @@
+﻿@using Nato.Cms.App.Web.Helpers
+@model Nato.Cms.App.Web.Models.CollaborationSummaryViewModel
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">Collaboration Messages</h3>
+    </div>
+    <div class="panel-body">
+        @if (!Model.Messages.Any())
+        {
+            <div class="alert alert-info" role="alert">
+                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+                <strong>No messages to show -</strong>
+                <span>Add a message to show to other members of the collaboration.-</span>
+            </div>
+        }
+        @foreach (var message in Model.Messages)
+        {
+            <div class="well">
+                <p>
+                    <strong>@UserHelper.GetFullUserName(message.Author)</strong>
+                    <small class="pull-right">@message.TimeSubmitted.ToString("dd-MMM-yyyy HH:mm")</small>
+                </p>
+                <span>@message.Message</span>
+            </div>
+        }
+    </div>
+    <div class="panel-footer">
+        <button class="btn btn-default" data-toggle="modal" data-target="#addMessageModal">Add Message</button>
+    </div>
+</div>
+@{Html.RenderPartial("~/Views/Collaboration/Messages/_NewCollaborationMessageModal.cshtml", Model);}
+<script type="text/javascript">
+    function closeModalOnSuccess(data) {
+        if (data.success) {
+            $("#addMessageModal").modal("hide");
+            location.reload(true);
+        }
+    }
+</script>
+
