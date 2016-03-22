@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Mail sender used to mail collaboration participants.
         /// </summary>
-        private readonly CollaborationMailSender _collaborationMailSender;
+        private readonly ICollaborationMailSender _collaborationMailSender;
 
         /// <summary>
         /// Used for logging messages.
@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="mailSender">Mail sender used to mail collaboration participants.</param>
         /// <param name="logger">Logger for logging messages that occur within the class.</param>
-        public CollaborationService(UnitOfWork unitOfWork, CollaborationMailSender mailSender, ILogger logger)
+        public CollaborationService(UnitOfWork unitOfWork, ICollaborationMailSender mailSender, ILogger logger)
         {
             _unitOfWork = unitOfWork;
             _collaborationMailSender = mailSender;
