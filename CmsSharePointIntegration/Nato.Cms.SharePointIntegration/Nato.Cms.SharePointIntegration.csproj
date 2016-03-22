@@ -233,6 +233,9 @@
     <None Include="SiteColumns\DGWM\DocumentTo\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{076a7c37-d9ab-4a37-99cf-0eb772ef7347}</SharePointProjectItemId>
     </None>
+    <None Include="SiteColumns\DGWM\TteNumber\SharePointProjectItem.spdata">
+      <SharePointProjectItemId>{3ad035fc-50cd-494d-bfeb-60e56ae66783}</SharePointProjectItemId>
+    </None>
     <None Include="SiteColumns\DocumentGroup\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{1a73f02f-7d40-4f55-a272-e726983c92a3}</SharePointProjectItemId>
     </None>
@@ -361,6 +364,7 @@
     <Content Include="SiteColumns\DGWM\SilenceProcedure\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentSubject\Elements.xml" />
     <Content Include="SiteColumns\DGWM\DocumentTo\Elements.xml" />
+    <Content Include="SiteColumns\DGWM\TteNumber\Elements.xml" />
     <Content Include="SiteColumns\DocumentGroup\Elements.xml" />
     <Content Include="SiteColumns\Meeting\Elements.xml" />
     <Content Include="SiteColumns\NationalCode\Elements.xml" />

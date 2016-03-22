@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Elements xmlns="http://schemas.microsoft.com/sharepoint/">  
+  <Field
+       ID="{99b1565a-a135-434a-9cc3-24f48d72316a}"
+       Name="TteNumber"
+       DisplayName="TTE Number"
+       Type="Text"
+       Required="FALSE"
+       Group="NATO CMS Columns - DGWM"
+       SourceID="http://schemas.microsoft.com/sharepoint/v3">
+  </Field>
+</Elements>
