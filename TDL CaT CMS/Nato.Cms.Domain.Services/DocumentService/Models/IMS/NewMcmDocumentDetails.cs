@@ -8,14 +8,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models.IMS
     public class NewMcmDocumentDetails : DocumentModel
     {
         /// <summary>
-        /// Sets the sequence number part of the <see cref="DocumentNumber"/>.
+        /// Gets or sets the action officer.
         /// </summary>
-        public int SequenceNumber { private get; set; }
+        public User ActionOfficer { get; set; }
 
         /// <summary>
-        /// Sets the year of the document.
+        /// Gets or sets the <see cref="User"/> creating the document.
         /// </summary>
-        public int Year { private get; set; }
+        public User DocumentCreator { get; set; }
 
         /// <summary>
         /// Gets the document number to use.
@@ -25,11 +25,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models.IMS
         /// <see cref="Year"/> properties, using the format "MCM-[Sequence Number (4 digits)]-[Year]".
         /// </remarks>
         public string DocumentNumber => $"MCM-{SequenceNumber.ToString("0000")}-{Year}";
-
-        /// <summary>
-        /// Gets or sets the action officer.
-        /// </summary>
-        public User ActionOfficer { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether French translation is required.
@@ -42,8 +37,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models.IMS
         public string Remarks { get; set; }
 
         /// <summary>
-        /// Gets or sets the <see cref="User"/> creating the document.
+        /// Sets the sequence number part of the <see cref="DocumentNumber"/>.
         /// </summary>
-        public User DocumentCreator { get; set; }
+        public int SequenceNumber { private get; set; }
+
+        /// <summary>
+        /// Sets the year of the document.
+        /// </summary>
+        public int Year { private get; set; }
     }
 }
