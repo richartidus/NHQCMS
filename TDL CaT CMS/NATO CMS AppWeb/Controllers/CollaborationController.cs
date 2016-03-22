@@ -18,6 +18,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
+using Nato.Cms.App.Web.Filters.Authorization;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -441,6 +442,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">View model containing information that will construct the message.</param>
         /// <returns>View or JSON data containing the success or failures of the request.</returns>
+        [RequireUserInCollaboration("CollaborationId")]
         [HttpPost]
         public ActionResult AddMessage(NewCollaborationMessageViewModel viewModel)
         {
