@@ -183,7 +183,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="message">Collaboration Message to save and notify users for.</param>
         private void SaveCollaborationMessage(CollaborationMessage message)
         {
-            var collaborators = message.Collaboration.Collaborators;
+            var collaborators = new List<Collaborator>(message.Collaboration.Collaborators);
             collaborators.Add(new Collaborator(message.Collaboration.OriginatorUser, CollaborationRight.ReadWrite));
             var collaborationMessageRepo = _unitOfWork.GetRepository<CollaborationMessage>();
             collaborationMessageRepo.Save(message);
