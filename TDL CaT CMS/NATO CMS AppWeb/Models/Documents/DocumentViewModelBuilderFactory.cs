@@ -3,13 +3,16 @@ using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
+    /// <summary>
+    /// Factory that returns the correct view model builder for a document.
+    /// </summary>
     internal class DocumentViewModelBuilderFactory
     {
         /// <summary>
         /// Creates a view builder for the supplied document
         /// </summary>
-        /// <param name="document"></param>
-        /// <returns></returns>
+        /// <param name="document">Document to get the builder for.</param>
+        /// <returns>Builder for the provided document.</returns>
         public IDocumentViewModelBuilder GetBuilder(Document document)
         {
             if (document is ChangeProposal)
