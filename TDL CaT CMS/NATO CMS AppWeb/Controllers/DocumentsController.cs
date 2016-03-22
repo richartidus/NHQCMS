@@ -44,35 +44,35 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Send mail and notifications regarding collaboration
         /// </summary>
-        private readonly CollaborationMailSender m_collaborationMailBuilder;
+        private readonly CollaborationMailSender _collaborationMailBuilder;
 
         /// <summary>
         /// Service to check the permissions between the current user and a document.
         /// </summary>
-        private readonly DocumentPermissionServiceFactory m_documentPermissionServiceFactory;
+        private readonly DocumentPermissionServiceFactory _documentPermissionServiceFactory;
 
         /// <summary>
         /// Service to use when working with documents.
         /// </summary>
-        private readonly DocumentsService m_documentsService;
+        private readonly DocumentsService _documentsService;
 
         /// <summary>
         /// Service for handling mail messages.
         /// </summary>
-        private readonly IMailHandler m_mailHandler;
+        private readonly IMailHandler _mailHandler;
 
         /// <summary>
         /// Service for generating system URLs.
         /// </summary>
-        private readonly IUrlService m_urlService;
+        private readonly IUrlService _urlService;
 
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
-        private IImsHeaderLogoService m_imsHeaderLogoService;
+        private IImsHeaderLogoService _imsHeaderLogoService;
 
         /// <summary>
-        /// Creates a new instance of the Documents controller.
+        /// Initializes a new instance of the <see cref="DocumentsController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for working with DB data.</param>
@@ -95,20 +95,156 @@ namespace Nato.Cms.App.Web.Controllers
             IGroupLogoService groupLogoService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
-            m_mailHandler = mailHandler;
-            m_urlService = urlService;
-            m_documentsService = new DocumentsService(
+            _mailHandler = mailHandler;
+            _urlService = urlService;
+            _documentsService = new DocumentsService(
                 UnitOfWork,
                 notificationService,
                 Logger,
                 imsHeaderLogoService,
                 groupLogoService);
-            m_documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
+            _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
                 unitOfWork,
                 PermissionChecker,
                 GetCurrentUser());
-            m_collaborationMailBuilder = new CollaborationMailSender(notificationService);
-            m_imsHeaderLogoService = imsHeaderLogoService;
+            _collaborationMailBuilder = new CollaborationMailSender(notificationService);
+            _imsHeaderLogoService = imsHeaderLogoService;
+        }
+
+        /// <summary>
+        /// Form to check a draft in to a document.
+        /// </summary>
+        /// <param name="id">Database ID of the document to check in to.</param>
+        /// <returns>Draft upload view.</returns>
+        [HttpGet]
+        public ActionResult CheckIn(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var documentCheckingInTo = GetRepository<Document>().Get(id);
+
+                var documentPermissionService =
+                    _documentPermissionServiceFactory.GetServiceForDocument(documentCheckingInTo);
+                if (!documentPermissionService.CanEditDraft(documentCheckingInTo))
+                {
+                    throw new MissingPermissionException(
+                        "User does not have permission to check in a draft of document ID: " + documentCheckingInTo.Id);
+                }
+
+                if (!documentCheckingInTo.HasDraft)
+                {
+                    throw new RevisionNotFoundException("Document does not contain a draft revision.");
+                }
+
+                result = View("CheckIn", new CheckInViewModel(documentCheckingInTo));
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Unable to find the requested document to check in to.");
+            }
+            catch (RevisionNotFoundException)
+            {
+                result = HttpNotFound("Unable to find a draft revision in the document to check in to.");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Checks in a draft document.
+        /// </summary>
+        /// <param name="model">Model containing the draft document to check in.</param>
+        /// <returns>Redirect to document with TempData on success, error view otherwise.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult CheckIn(CheckInViewModel model)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    throw new ModelStateException();
+                }
+
+                var documentCheckingIn = GetRepository<Document>().Get(model.DocumentId);
+                model.PopulateInformationProperties(documentCheckingIn);
+
+                var documentPermissionService =
+                    _documentPermissionServiceFactory.GetServiceForDocument(documentCheckingIn);
+                if (!documentPermissionService.CanEditDraft(documentCheckingIn))
+                {
+                    throw new MissingPermissionException(
+                        "User does not have permission to check in a draft of document ID: " + documentCheckingIn.Id);
+                }
+
+                if (!documentCheckingIn.HasDraft)
+                {
+                    throw new RevisionNotFoundException("Document does not contain a draft revision.");
+                }
+
+                if (!CheckUploadedFile(model.UploadedFile))
+                {
+                    throw new InvalidFileTypeException("Uploaded file is in an invalid file format.");
+                }
+
+                var documentSharePointConnector = new DocumentSharePointConnector(
+                    GetSharePointContext(),
+                    UnitOfWork,
+                    Logger);
+                documentSharePointConnector.CheckInDraft(
+                    documentCheckingIn.Draft,
+                    model.UploadedFile,
+                    model.CheckInMessage,
+                    GetCurrentUser());
+
+                var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
+                notificationService.NotifyDraftCheckedIn(documentCheckingIn, GetCurrentUser());
+                NotifyOriginator(documentCheckingIn);
+
+                TempData["CheckInSuccess"] = true;
+                result = RedirectToAction("Document", new { id = model.DocumentId });
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode == SharePointErrorCode.FileNotCheckedOutToUser)
+                {
+                    var errorView = new ErrorAlertView
+                    {
+                        Title = "Document Not Checked In",
+                        Message = "The draft cannot be checked in as it has already been checked in."
+                    };
+                    result = errorView.ErrorViewResult;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Unable to find requested entity.");
+            }
+            catch (RevisionNotFoundException)
+            {
+                result = HttpNotFound("Unable to find a draft revision in the document to check in to.");
+            }
+            catch (InvalidFileTypeException)
+            {
+                AddErrorToModelState<CheckInViewModel>(
+                    viewModel => viewModel.UploadedFile,
+                    "Uploaded file is in an invalid format.");
+                result = View("CheckIn", model);
+            }
+            catch (ModelStateException)
+            {
+                result = View("CheckIn", model);
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -122,7 +258,7 @@ namespace Nato.Cms.App.Web.Controllers
             var result = default(ActionResult);
             var requestedDocument = GetRepository<Document>().Get(id);
 
-            var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(requestedDocument);
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument);
             documentPermissionService.RequireViewDocumentPermission(requestedDocument);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
@@ -157,6 +293,116 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Checks the draft revision of a document out of SharePoint to the current user.
+        /// </summary>
+        /// <param name="id">The ID of the document within the database.</param>
+        /// <returns>Redirect to Document details page with success message in TempData. Error view otherwise.</returns>
+        [HttpGet]
+        public ActionResult DraftCheckOut(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var documentCheckingOut = GetRepository<Document>().Get(id);
+
+                var documentPermissionService =
+                    _documentPermissionServiceFactory.GetServiceForDocument(documentCheckingOut);
+                if (!documentPermissionService.CanEditDraft(documentCheckingOut))
+                {
+                    throw new MissingPermissionException(
+                        "User does not have permission to discard draft of document ID: " + documentCheckingOut.Id);
+                }
+
+                var currentUser = GetCurrentUser();
+
+                var documentSharePointConnector = new DocumentSharePointConnector(
+                    GetSharePointContext(),
+                    UnitOfWork,
+                    Logger);
+                documentSharePointConnector.DraftCheckOut(documentCheckingOut, currentUser);
+
+                var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
+                notificationService.NotifyDraftCheckedOut(documentCheckingOut, currentUser);
+
+                TempData["CheckOutSuccess"] = true;
+                result = RedirectToAction("Document", new { id });
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode == SharePointErrorCode.FileCheckedOut)
+                {
+                    var errorView = new ErrorAlertView
+                    {
+                        Title = "Document Not Checked Out",
+                        Message = "The draft cannot be checked out as it has already been checked out."
+                    };
+                    result = errorView.ErrorViewResult;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+            catch (RevisionNotFoundException)
+            {
+                result = HttpNotFound("Requested document does not contain a draft revision.");
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Requested item could not be found.");
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Discards a draft checkout for the current user.
+        /// </summary>
+        /// <param name="id">Database ID of the document to discard the draft checkout of.</param>
+        /// <returns>Redirect to documents on success with TempData, or error view on failure.</returns>
+        [HttpGet]
+        public ActionResult DraftDiscardCheckOut(int id)
+        {
+            var result = default(ActionResult);
+
+            try
+            {
+                var documentDiscarding = GetRepository<Document>().Get(id);
+
+                var documentPermissionService =
+                    _documentPermissionServiceFactory.GetServiceForDocument(documentDiscarding);
+                if (!documentPermissionService.CanEditDraft(documentDiscarding))
+                {
+                    throw new MissingPermissionException(
+                        "User does not have permission to discard draft of document ID: " + documentDiscarding.Id);
+                }
+
+                var currentUser = GetCurrentUser();
+
+                var documentSharePointConnector = new DocumentSharePointConnector(
+                    GetSharePointContext(),
+                    UnitOfWork,
+                    Logger);
+                documentSharePointConnector.DraftDiscardCheckOut(documentDiscarding, GetCurrentUser());
+
+                var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
+                notificationService.NotifyDraftCheckOutDiscarded(documentDiscarding, currentUser);
+
+                NotifyOriginator(documentDiscarding);
+
+                TempData["DiscardCheckOutSuccess"] = true;
+                result = RedirectToAction("Document", new { id });
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound("Requested item could not be found.");
+            }
+
+            return result;
+        }
+
+        /// <summary>
         /// Returns a view for creating an extension for a document
         /// </summary>
         /// <param name="id">Id of the document to create an extension for</param>
@@ -168,7 +414,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Ac322Document>().Get(id);
-                var permissionService = m_documentPermissionServiceFactory.GetServiceForDocument(document);
+                var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document);
                 permissionService.RequiresDocumentPermission(document, Permission.NewDgwmDocumentRevision);
 
                 if (document.GetUnpublishedRevision() != null)
@@ -184,7 +430,7 @@ namespace Nato.Cms.App.Web.Controllers
                     GetCurrentUser(),
                     document.SubmittedTo(),
                     document,
-                    m_imsHeaderLogoService);
+                    _imsHeaderLogoService);
                 var viewModel = viewModelFactory.Build();
                 return View("Extension", viewModel);
             }
@@ -208,227 +454,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a view containing a table of draft documents.
-        /// </summary>
-        /// <param name="id">Database ID of the group to get the drafts for.</param>
-        /// <returns>View containing a table of draft documents the current user can view.</returns>
-        [HttpGet]
-        [RequireUserInGroup("id")]
-        [GroupSideBar("id")]
-        public ActionResult Unpublished(int id)
-        {
-            var result = default(ActionResult);
-
-            try
-            {
-                var group = GetRepository<Group>().Get(id);
-
-                var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
-
-                var unpublishedRevisions = documentLoader.GetUnpublishedRevisionsForUser(group, GetCurrentUser());
-                unpublishedRevisions = unpublishedRevisions.OrderBy(revision => revision.Document.Title);
-
-                result = View("Unpublished", GetDocumentDraftListViewModel(group, unpublishedRevisions));
-            }
-            catch (EntityNotFoundException)
-            {
-                result = HttpNotFound("Requested item could not be found.");
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Gets a form to create a new revision for a document.
-        /// </summary>
-        /// <param name="id">The ID of the document to create the new revision for.</param>
-        /// <returns>View containing form to create a new revision.</returns>
-        [HttpGet]
-        [GroupSideBar("id", GroupIdSource.DocumentId)]
-        public ActionResult NewRevision(int id)
-        {
-            var result = default(ActionResult);
-
-            try
-            {
-                var documentBeingRevised = GetRepository<CapabilityTeamDocument>().Get(id);
-
-                var documentPermissionService =
-                    m_documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised);
-                documentPermissionService.RequiresDocumentPermissionFromProperty(
-                    documentBeingRevised,
-                    document => document.NewRevisionPermission);
-
-                var group = documentBeingRevised.SubmittedTo() as CapabilityTeam;
-
-                documentBeingRevised.CheckIsRevisable(group.CurrentMeeting);
-
-                var viewModel = new NewRevisionViewModel
-                {
-                    DocumentId = documentBeingRevised.Id,
-                    ClassificationId = documentBeingRevised.Classification.Id,
-                };
-                PopulateNewRevisionViewModelCommonFields(viewModel, documentBeingRevised);
-
-                result = View("NewRevision", viewModel);
-            }
-            catch (CannotReviseDocumentException)
-            {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Document Not Revisable",
-                    Message = "The document already has a document in the draft/pending process."
-                };
-                result = errorView.ErrorViewResult;
-            }
-            catch (NoCurrentMeetingException)
-            {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "No Current Meeting",
-                    Message = "The group this document belongs to does not have a current meeting."
-                };
-                result = errorView.ErrorViewResult;
-            }
-            catch (EntityNotFoundException)
-            {
-                result = HttpNotFound(string.Format("Document ID {0} was not found.", id));
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Builds the model used by the releasability view model editor for.
-        /// </summary>
-        /// <param name="document"></param>
-        /// <returns></returns>
-        private EditorForReleasabilityViewModel BuildReleasabiltyModelForDocument(Document document)
-        {
-            var releasabilityViewModel = new EditorForReleasabilityViewModel();
-
-            releasabilityViewModel.ReleasabilityId = document.Releasability.Id;
-
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
-            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
-            {
-                Members =
-                    releasabilityMembersHelper.PopulateCommunityNations(
-                        new ReleasabilityMembersViewModel(),
-                        GetRepository<Community>().GetNatoCommunity(),
-                        GetCurrentUser().Nationality)
-            };
-
-            releasabilityViewModel.OriginatorsChoiceReleasability =
-                GetRepository<Releasability>().GetOriginatorsChoice();
-            releasabilityViewModel.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
-            releasabilityViewModel.OriginatorsChoice = originatorsChoiceViewModelModal;
-
-            return releasabilityViewModel;
-        }
-
-        /// <summary>
-        /// Handles creation of a new revision for a document.
-        /// </summary>
-        /// <param name="model">Data to use when creating the new revision.</param>
-        /// <returns>View with error on failure, redirect to document page on success.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [GroupSideBar("WorkFlowId", GroupIdSource.DocumentId)]
-        public ActionResult NewRevision([Bind(Exclude = "Id")] NewRevisionViewModel model)
-        {
-            var result = default(ActionResult);
-
-            var documentBeingRevised = default(CapabilityTeamDocument);
-            try
-            {
-                documentBeingRevised = GetRepository<CapabilityTeamDocument>().Get(model.DocumentId);
-
-                var documentPermissionService =
-                    m_documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised);
-                documentPermissionService.RequiresDocumentPermissionFromProperty(
-                    documentBeingRevised,
-                    document => document.NewRevisionPermission);
-
-                if (!ModelState.IsValid)
-                {
-                    throw new ModelStateException();
-                }
-
-                var classification = GetRepository<Classification>().Get(model.ClassificationId);
-                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
-                var documentRevisioner = new DocumentRevisioner(
-                    documentBeingRevised,
-                    UnitOfWork,
-                    GetSharePointContext(),
-                    Logger);
-                documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability, GetCurrentUser());
-
-                result = RedirectToAction("Document", new { id = model.DocumentId });
-            }
-            catch (CannotReviseDocumentException exception)
-            {
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Unable to Revise Document",
-                    Message = exception.Message
-                };
-                result = errorView.ErrorViewResult;
-            }
-            catch (ModelStateException)
-            {
-                PopulateNewRevisionViewModelCommonFields(model, documentBeingRevised);
-                result = View("NewRevision", model);
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Gets the document releasability from the post back data.
-        /// </summary>
-        /// <param name="releasabilityInformation"></param>
-        /// <returns>The chosen releasbility</returns>
-        private Releasability GetDocumentReleasabilityFromPostBackData(
-            EditorForReleasabilityViewModel releasabilityInformation)
-        {
-            var releasabilityRepository = GetRepository<Releasability>();
-            var selectedReleasability = releasabilityRepository.Get((int)releasabilityInformation.ReleasabilityId);
-
-            bool userPickedOriginatorsChoice =
-                selectedReleasability.Equals(releasabilityRepository.GetOriginatorsChoice());
-
-            if (userPickedOriginatorsChoice)
-            {
-                selectedReleasability = SaveNewReleasabilityFromOriginatorChoiceData(releasabilityInformation);
-                releasabilityInformation.ReleasabilityId = selectedReleasability.Id;
-            }
-
-            return selectedReleasability;
-        }
-
-        /// <summary>
-        /// Generates a new releasability
-        /// </summary>
-        /// <param name="releasabilityInformation"></param>
-        /// <returns>The releasability saved in the database</returns>
-        private Releasability SaveNewReleasabilityFromOriginatorChoiceData(
-            EditorForReleasabilityViewModel releasabilityInformation)
-        {
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
-            var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
-                .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(
-                    releasabilityInformation.OriginatorsChoice.Members);
-            GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
-
-            return generatedOriginatorsChoiceReleasability;
-        }
-
-        /// <summary>
         /// Gets a form to create a new comment sheet.
         /// </summary>
         /// <param name="id">Database ID of the Change Proposal the comment sheet is for.</param>
@@ -443,7 +468,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var changeProposal = GetRepository<ChangeProposal>().Get(id);
 
-                var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(changeProposal);
+                var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(changeProposal);
                 documentPermissionService.RequiresDocumentPermission(
                     changeProposal,
                     Permission.ChangeProposalCommentSheetGenerate);
@@ -496,7 +521,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 changeProposal = GetRepository<ChangeProposal>().Get(model.DocumentId);
 
-                var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(changeProposal);
+                var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(changeProposal);
                 documentPermissionService.RequiresDocumentPermission(
                     changeProposal,
                     Permission.ChangeProposalCommentSheetGenerate);
@@ -509,7 +534,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
                 var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
 
-                var commentSheetId = m_documentsService.RaiseCommentSheet(
+                var commentSheetId = _documentsService.RaiseCommentSheet(
                     changeProposal,
                     GetCurrentUser().CmsUser,
                     classification,
@@ -552,7 +577,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(id);
 
-                var documentPermissionService = m_documentPermissionServiceFactory
+                var documentPermissionService = _documentPermissionServiceFactory
                     .GetServiceForDocument(changeProposalGroup.ChangeProposals.First());
                 documentPermissionService.RequiresDocumentPermission(
                     changeProposalGroup.ChangeProposals.First(),
@@ -607,7 +632,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(model.MultiLinkGroupId);
 
-                var documentPermissionService = m_documentPermissionServiceFactory
+                var documentPermissionService = _documentPermissionServiceFactory
                     .GetServiceForDocument(changeProposalGroup.ChangeProposals.First());
                 documentPermissionService.RequiresDocumentPermission(
                     changeProposalGroup.ChangeProposals.First(),
@@ -621,7 +646,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
                 var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
 
-                var commentSheetId = m_documentsService.RaiseMultiLinkCommentSheet(
+                var commentSheetId = _documentsService.RaiseMultiLinkCommentSheet(
                     changeProposalGroup,
                     GetCurrentUser().CmsUser,
                     classification,
@@ -650,182 +675,257 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Populates NewCommentViewModel properties which are not sent back by the browser.
+        /// Gets a form to create a new revision for a document.
         /// </summary>
-        /// <param name="model">The view model to populate.</param>
-        /// <param name="document">The document to use to populate document properties.</param>
-        private void PopulateNewCommentViewModelFields(NewCommentViewModel model, Document document)
-        {
-            model.DocumentId = document.Id;
-            model.DocumentNumber = document.DocumentNumber;
-            PopulateNewCommentBaseViewModelFields(model, document);
-        }
-
-        /// <summary>
-        /// Populates NewMultiLinkCommentViewModel properties which are not sent back by the browser.
-        /// </summary>
-        /// <param name="model">The view model to populate.</param>
-        /// <param name="group">The group to use to populate multi link properties.</param>
-        private void PopulateNewMultiLinkCommentViewModelFields(
-            NewMultiLinkCommentViewModel model,
-            ChangeProposalGroupBase group)
-        {
-            model.MultiLinkGroupId = group.Id;
-            model.MultiLinkGroupNumber = group.DocumentNumberPrefix;
-
-            // TODO: This assumes that all the change proposals in a group will have the same
-            PopulateNewCommentBaseViewModelFields(model, group.ChangeProposals.First());
-        }
-
-        /// <summary>
-        /// Populates NewCommentBaseViewModel properties which are not sent back by the browser.
-        /// </summary>
-        /// <param name="model">The view model to populate.</param>
-        private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model, Document document)
-        {
-            model.Classifications = GetClassificationsSelectList();
-            model.Releasability = BuildReleasabiltyModelForDocument(document);
-        }
-
-        /// <summary>
-        /// Populates NewRevisionViewModel properties which are not sent back by the browser.
-        /// </summary>
-        /// <param name="model">The view model to populate.</param>
-        /// <param name="document">The document to use to populate document properties.</param>
-        private void PopulateNewRevisionViewModelCommonFields(NewRevisionViewModel model, Document document)
-        {
-            model.DocumentId = document.Id;
-            model.DocumentNumber = document.DocumentNumber;
-            model.Classifications = GetClassificationsSelectList();
-            model.Releasability = BuildReleasabiltyModelForDocument(document);
-        }
-
-        /// <summary>
-        /// Gets a SelectList of classifications ordered by name.
-        /// </summary>
-        /// <returns>SelectList of classifications ordered by name.</returns>
-        private SelectList GetClassificationsSelectList()
-        {
-            var classificationsList = new SelectList(
-                GetRepository<Classification>().Get()
-                    .OrderBy(classification => classification.Name),
-                "Id",
-                "Name");
-            return classificationsList;
-        }
-
-        /// <summary>
-        /// Gets the select list of releasabilties relevant to document
-        /// </summary>
-        /// <param name="document">Document to produce select list for</param>
-        /// <returns>Generated select list</returns>
-        private SelectList GetReleasabilitiesSelectListForDocument(Document document)
-        {
-            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-            return releasabilityHelper.GetReleasabilitiesSelectListForDocument(document);
-        }
-
-        /// <summary>
-        /// Checks the draft revision of a document out of SharePoint to the current user.
-        /// </summary>
-        /// <param name="id">The ID of the document within the database.</param>
-        /// <returns>Redirect to Document details page with success message in TempData. Error view otherwise.</returns>
+        /// <param name="id">The ID of the document to create the new revision for.</param>
+        /// <returns>View containing form to create a new revision.</returns>
         [HttpGet]
-        public ActionResult DraftCheckOut(int id)
+        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        public ActionResult NewRevision(int id)
         {
             var result = default(ActionResult);
 
             try
             {
-                var documentCheckingOut = GetRepository<Document>().Get(id);
+                var documentBeingRevised = GetRepository<CapabilityTeamDocument>().Get(id);
 
                 var documentPermissionService =
-                    m_documentPermissionServiceFactory.GetServiceForDocument(documentCheckingOut);
-                if (!documentPermissionService.CanEditDraft(documentCheckingOut))
+                    _documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised);
+                documentPermissionService.RequiresDocumentPermissionFromProperty(
+                    documentBeingRevised,
+                    document => document.NewRevisionPermission);
+
+                var group = documentBeingRevised.SubmittedTo() as CapabilityTeam;
+
+                documentBeingRevised.CheckIsRevisable(group.CurrentMeeting);
+
+                var viewModel = new NewRevisionViewModel
                 {
-                    throw new MissingPermissionException(
-                        "User does not have permission to discard draft of document ID: " + documentCheckingOut.Id);
+                    DocumentId = documentBeingRevised.Id,
+                    ClassificationId = documentBeingRevised.Classification.Id,
+                };
+                PopulateNewRevisionViewModelCommonFields(viewModel, documentBeingRevised);
+
+                result = View("NewRevision", viewModel);
+            }
+            catch (CannotReviseDocumentException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "Document Not Revisable",
+                    Message = "The document already has a document in the draft/pending process."
+                };
+                result = errorView.ErrorViewResult;
+            }
+            catch (NoCurrentMeetingException)
+            {
+                var errorView = new ErrorAlertView
+                {
+                    Title = "No Current Meeting",
+                    Message = "The group this document belongs to does not have a current meeting."
+                };
+                result = errorView.ErrorViewResult;
+            }
+            catch (EntityNotFoundException)
+            {
+                result = HttpNotFound(string.Format("Document ID {0} was not found.", id));
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Handles creation of a new revision for a document.
+        /// </summary>
+        /// <param name="model">Data to use when creating the new revision.</param>
+        /// <returns>View with error on failure, redirect to document page on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [GroupSideBar("WorkFlowId", GroupIdSource.DocumentId)]
+        public ActionResult NewRevision([Bind(Exclude = "Id")] NewRevisionViewModel model)
+        {
+            var result = default(ActionResult);
+
+            var documentBeingRevised = default(CapabilityTeamDocument);
+            try
+            {
+                documentBeingRevised = GetRepository<CapabilityTeamDocument>().Get(model.DocumentId);
+
+                var documentPermissionService =
+                    _documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised);
+                documentPermissionService.RequiresDocumentPermissionFromProperty(
+                    documentBeingRevised,
+                    document => document.NewRevisionPermission);
+
+                if (!ModelState.IsValid)
+                {
+                    throw new ModelStateException();
                 }
 
-                var currentUser = GetCurrentUser();
-
-                var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(),
+                var classification = GetRepository<Classification>().Get(model.ClassificationId);
+                var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
+                var documentRevisioner = new DocumentRevisioner(
+                    documentBeingRevised,
                     UnitOfWork,
+                    GetSharePointContext(),
                     Logger);
-                documentSharePointConnector.DraftCheckOut(documentCheckingOut, currentUser);
+                documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability, GetCurrentUser());
 
-                var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-                notificationService.NotifyDraftCheckedOut(documentCheckingOut, currentUser);
-
-                TempData["CheckOutSuccess"] = true;
-                result = RedirectToAction("Document", new { id });
+                result = RedirectToAction("Document", new { id = model.DocumentId });
             }
-            catch (ServerException exception)
+            catch (CannotReviseDocumentException exception)
             {
-                if (exception.ServerErrorCode == SharePointErrorCode.FileCheckedOut)
+                var errorView = new ErrorAlertView
                 {
-                    var errorView = new ErrorAlertView
+                    Title = "Unable to Revise Document",
+                    Message = exception.Message
+                };
+                result = errorView.ErrorViewResult;
+            }
+            catch (ModelStateException)
+            {
+                PopulateNewRevisionViewModelCommonFields(model, documentBeingRevised);
+                result = View("NewRevision", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Publish a draft document to its group.
+        /// </summary>
+        /// <param name="id">Database ID of the document containing a draft.</param>
+        /// <returns>Redirect to document view on success, error view otherwise.</returns>
+        public ActionResult PublishDraft(int id)
+        {
+            var documentPublishing = GetRepository<Document>().Get(id);
+
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(documentPublishing);
+            documentPermissionService.RequiresDocumentPermissionFromProperty(
+                documentPublishing,
+                document => document.PublishRejectPermission);
+
+            var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(
+                GetSharePointContext(),
+                UnitOfWork,
+                Logger,
+                documentPublishing);
+            documentWorkflow.Publish();
+
+            var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
+            notificationService.NotifyDraftPublish(documentPublishing);
+
+            TempData["PublishSuccess"] = true;
+            return RedirectToAction("Document", new { id });
+        }
+
+        /// <summary>
+        /// Reject a draft that has been requested to be published.
+        /// </summary>
+        /// <param name="model">Model containing data about the draft to reject.</param>
+        /// <returns>Redirect to document details with outcome in TempData.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public PartialViewResult RejectDraft(DraftRejectionViewModel model)
+        {
+            var result = default(PartialViewResult);
+
+            using (var transaction = GetRepository<Revision>().BeginTransaction())
+            {
+                try
+                {
+                    if (!ModelState.IsValid)
                     {
-                        Title = "Document Not Checked Out",
-                        Message = "The draft cannot be checked out as it has already been checked out."
-                    };
-                    result = errorView.ErrorViewResult;
+                        throw new ModelStateException();
+                    }
+
+                    var draftToReject = GetRepository<Document>().Get(model.Id).GetUnpublishedRevision();
+
+                    var documentPermissionService =
+                        _documentPermissionServiceFactory.GetServiceForDocument(draftToReject.Document);
+                    documentPermissionService.RequiresDocumentPermissionFromProperty(
+                        draftToReject.Document,
+                        document => document.PublishRejectPermission);
+
+                    draftToReject.SetToDraft();
+                    GetRepository<Revision>().Save(draftToReject);
+
+                    var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
+                    notificationService.NotifyDraftRejection(draftToReject.Document, GetCurrentUser(), model.Reason);
+
+                    transaction.Commit();
+
+                    result = PartialView("RejectDraftModal/_RejectDraftModalSuccessPartial", model);
                 }
-                else
+                catch (ModelStateException)
                 {
-                    throw;
+                    result = PartialView("RejectDraftModal/_RejectDraftModalFormPartial", model);
                 }
-            }
-            catch (RevisionNotFoundException)
-            {
-                result = HttpNotFound("Requested document does not contain a draft revision.");
-            }
-            catch (EntityNotFoundException)
-            {
-                result = HttpNotFound("Requested item could not be found.");
+                catch (Exception exception)
+                {
+                    transaction.Rollback();
+
+                    var errorId = Logger.LogUnhandledException(exception);
+                    ModelState.AddModelError(
+                        string.Empty,
+                        "An unknown error occurred. If problems persist contact system support. Error reference: " +
+                        errorId);
+
+                    result = PartialView("RejectDraftModal/_RejectDraftModalFormPartial", model);
+                }
             }
 
             return result;
         }
 
         /// <summary>
-        /// Discards a draft checkout for the current user.
+        /// Send a request for a draft document to be published.
         /// </summary>
-        /// <param name="id">Database ID of the document to discard the draft checkout of.</param>
-        /// <returns>Redirect to documents on success with TempData, or error view on failure.</returns>
+        /// <param name="id">ID of the document containing the draft to be published.</param>
+        /// <returns>Redirect to document page on success.</returns>
+        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        public ActionResult RequestPublish(int id)
+        {
+            var draftRevision = GetRepository<Document>().Get(id).GetUnpublishedRevision();
+
+            var documentPermissionService =
+                _documentPermissionServiceFactory.GetServiceForDocument(draftRevision.Document);
+            documentPermissionService.RequiresDocumentPermissionFromProperty(
+                draftRevision.Document,
+                document => document.RequestPublishPermission);
+
+            draftRevision.SetToApprovalPending();
+            GetRepository<Revision>().Save(draftRevision);
+
+            var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
+            notificationService.NotifyDraftPublishRequest(draftRevision.Document, GetCurrentUser());
+
+            TempData["RequestPublishSuccess"] = true;
+            return RedirectToAction("Document", new { id });
+        }
+
+        /// <summary>
+        /// Gets a view containing a table of draft documents.
+        /// </summary>
+        /// <param name="id">Database ID of the group to get the drafts for.</param>
+        /// <returns>View containing a table of draft documents the current user can view.</returns>
         [HttpGet]
-        public ActionResult DraftDiscardCheckOut(int id)
+        [RequireUserInGroup("id")]
+        [GroupSideBar("id")]
+        public ActionResult Unpublished(int id)
         {
             var result = default(ActionResult);
 
             try
             {
-                var documentDiscarding = GetRepository<Document>().Get(id);
+                var group = GetRepository<Group>().Get(id);
 
-                var documentPermissionService =
-                    m_documentPermissionServiceFactory.GetServiceForDocument(documentDiscarding);
-                if (!documentPermissionService.CanEditDraft(documentDiscarding))
-                {
-                    throw new MissingPermissionException(
-                        "User does not have permission to discard draft of document ID: " + documentDiscarding.Id);
-                }
+                var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
 
-                var currentUser = GetCurrentUser();
+                var unpublishedRevisions = documentLoader.GetUnpublishedRevisionsForUser(group, GetCurrentUser());
+                unpublishedRevisions = unpublishedRevisions.OrderBy(revision => revision.Document.Title);
 
-                var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(),
-                    UnitOfWork,
-                    Logger);
-                documentSharePointConnector.DraftDiscardCheckOut(documentDiscarding, GetCurrentUser());
-
-                var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-                notificationService.NotifyDraftCheckOutDiscarded(documentDiscarding, currentUser);
-
-                NotifyOriginator(documentDiscarding);
-
-                TempData["DiscardCheckOutSuccess"] = true;
-                result = RedirectToAction("Document", new { id });
+                result = View("Unpublished", GetDocumentDraftListViewModel(group, unpublishedRevisions));
             }
             catch (EntityNotFoundException)
             {
@@ -833,28 +933,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// If the document is under collaboration, notify the documents originator that the
-        /// document status has been updated
-        /// </summary>
-        /// <param name="document">Document that has been updated</param>
-        private void NotifyOriginator(Document document)
-        {
-            var documentCollaboration = document.GetUnpublishedRevision().ActiveCollaboration;
-
-            if (documentCollaboration == null)
-            {
-                return;
-            }
-
-            if (documentCollaboration.OriginatorUser.Id != GetCurrentUser().CmsUser.Id)
-            {
-                m_collaborationMailBuilder
-                    .SetDocumentCollaboration(documentCollaboration)
-                    .NotifyOriginator();
-            }
         }
 
         /// <summary>
@@ -878,7 +956,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var documentPermissionService =
-                    m_documentPermissionServiceFactory.GetServiceForDocument(requestedDocument);
+                    _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument);
                 if (!documentPermissionService.CanViewDraft(requestedDocument))
                 {
                     throw new MissingPermissionException(
@@ -904,6 +982,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Downloads the requested document revision.
+        /// </summary>
+        /// <param name="id">Database ID of the revision to download.</param>
+        /// <returns>File stream of the requested revision document.</returns>
         [HttpGet]
         public ActionResult ViewRevision(int id)
         {
@@ -914,7 +997,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var revision = GetRepository<Revision>().Get(id);
 
                 var documentPermissionService =
-                    m_documentPermissionServiceFactory.GetServiceForDocument(revision.Document);
+                    _documentPermissionServiceFactory.GetServiceForDocument(revision.Document);
                 documentPermissionService.RequiresDocumentPermissionFromProperty(
                     revision.Document,
                     document => document.ViewPublishedRevisionPermission);
@@ -951,158 +1034,51 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Form to check a draft in to a document.
+        /// Builds the model used by the releasability view model editor for.
         /// </summary>
-        /// <param name="id">Database ID of the document to check in to.</param>
-        /// <returns>Draft upload view.</returns>
-        [HttpGet]
-        public ActionResult CheckIn(int id)
+        /// <param name="document">Document to build the releasability model for.</param>
+        /// <returns>Built releasability model.</returns>
+        private EditorForReleasabilityViewModel BuildReleasabiltyModelForDocument(Document document)
         {
-            var result = default(ActionResult);
+            var releasabilityViewModel = new EditorForReleasabilityViewModel();
 
-            try
+            releasabilityViewModel.ReleasabilityId = document.Releasability.Id;
+
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
+                GetRepository<Community>(),
+                GetRepository<Nation>());
+            var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
-                var documentCheckingInTo = GetRepository<Document>().Get(id);
-
-                var documentPermissionService =
-                    m_documentPermissionServiceFactory.GetServiceForDocument(documentCheckingInTo);
-                if (!documentPermissionService.CanEditDraft(documentCheckingInTo))
-                {
-                    throw new MissingPermissionException(
-                        "User does not have permission to check in a draft of document ID: " + documentCheckingInTo.Id);
-                }
-
-                if (!documentCheckingInTo.HasDraft)
-                {
-                    throw new RevisionNotFoundException("Document does not contain a draft revision.");
-                }
-
-                result = View("CheckIn", new CheckInViewModel(documentCheckingInTo));
-            }
-            catch (EntityNotFoundException)
-            {
-                result = HttpNotFound("Unable to find the requested document to check in to.");
-            }
-            catch (RevisionNotFoundException)
-            {
-                result = HttpNotFound("Unable to find a draft revision in the document to check in to.");
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Checks in a draft document.
-        /// </summary>
-        /// <param name="model">Model containing the draft document to check in.</param>
-        /// <returns>Redirect to document with TempData on success, error view otherwise.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult CheckIn(CheckInViewModel model)
-        {
-            var result = default(ActionResult);
-
-            try
-            {
-                if (!ModelState.IsValid)
-                {
-                    throw new ModelStateException();
-                }
-
-                var documentCheckingIn = GetRepository<Document>().Get(model.DocumentId);
-                model.PopulateInformationProperties(documentCheckingIn);
-
-                var documentPermissionService =
-                    m_documentPermissionServiceFactory.GetServiceForDocument(documentCheckingIn);
-                if (!documentPermissionService.CanEditDraft(documentCheckingIn))
-                {
-                    throw new MissingPermissionException(
-                        "User does not have permission to check in a draft of document ID: " + documentCheckingIn.Id);
-                }
-
-                if (!documentCheckingIn.HasDraft)
-                {
-                    throw new RevisionNotFoundException("Document does not contain a draft revision.");
-                }
-
-                if (!CheckUploadedFile(model.UploadedFile))
-                {
-                    throw new InvalidFileTypeException("Uploaded file is in an invalid file format.");
-                }
-
-                var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(),
-                    UnitOfWork,
-                    Logger);
-                documentSharePointConnector.CheckInDraft(
-                    documentCheckingIn.Draft,
-                    model.UploadedFile,
-                    model.CheckInMessage,
-                    GetCurrentUser());
-
-                var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-                notificationService.NotifyDraftCheckedIn(documentCheckingIn, GetCurrentUser());
-                NotifyOriginator(documentCheckingIn);
-
-                TempData["CheckInSuccess"] = true;
-                result = RedirectToAction("Document", new { id = model.DocumentId });
-            }
-            catch (ServerException exception)
-            {
-                if (exception.ServerErrorCode == SharePointErrorCode.FileNotCheckedOutToUser)
-                {
-                    var errorView = new ErrorAlertView
-                    {
-                        Title = "Document Not Checked In",
-                        Message = "The draft cannot be checked in as it has already been checked in."
-                    };
-                    result = errorView.ErrorViewResult;
-                }
-                else
-                {
-                    throw;
-                }
-            }
-            catch (EntityNotFoundException)
-            {
-                result = HttpNotFound("Unable to find requested entity.");
-            }
-            catch (RevisionNotFoundException)
-            {
-                result = HttpNotFound("Unable to find a draft revision in the document to check in to.");
-            }
-            catch (InvalidFileTypeException)
-            {
-                AddErrorToModelState<CheckInViewModel>(
-                    viewModel => viewModel.UploadedFile,
-                    "Uploaded file is in an invalid format.");
-                result = View("CheckIn", model);
-            }
-            catch (ModelStateException)
-            {
-                result = View("CheckIn", model);
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Gets the view model for the Drafts table view.
-        /// </summary>
-        /// <param name="group">The group the drafts table is for.</param>
-        /// <param name="draftRevisions">Draft revisions to use in the table.</param>
-        /// <returns>View model containing passed draft revisions.</returns>
-        private UnpublishedDocumentListViewModel GetDocumentDraftListViewModel(
-            Group group,
-            IEnumerable<Revision> draftRevisions)
-        {
-            var viewModel = new UnpublishedDocumentListViewModel
-            {
-                Group = group.Name,
-                UnpublishedDocuments = ConvertRevisionsToDocumentDraftViewModels(draftRevisions)
+                Members =
+                    releasabilityMembersHelper.PopulateCommunityNations(
+                        new ReleasabilityMembersViewModel(),
+                        GetRepository<Community>().GetNatoCommunity(),
+                        GetCurrentUser().Nationality)
             };
 
-            return viewModel;
+            releasabilityViewModel.OriginatorsChoiceReleasability =
+                GetRepository<Releasability>().GetOriginatorsChoice();
+            releasabilityViewModel.Releasabilities = GetReleasabilitiesSelectListForDocument(document);
+            releasabilityViewModel.OriginatorsChoice = originatorsChoiceViewModelModal;
+
+            return releasabilityViewModel;
+        }
+
+        /// <summary>
+        /// Checks to make sure an uploaded file has an extension/content type recognised by the system.
+        /// </summary>
+        /// <param name="file">The uploaded file to verify.</param>
+        /// <returns>True if file type is in the system, false otherwise.</returns>
+        private bool CheckUploadedFile(HttpPostedFileBase file)
+        {
+            var fileExtension = DocumentSharePointConnector.GetFileExtension(file.FileName);
+            var isValid = GetRepository<FileType>().Get(
+                fileType =>
+                    fileType.ContentType == file.ContentType
+                    && fileType.Extension == fileExtension)
+                .Any();
+
+            return isValid;
         }
 
         /// <summary>
@@ -1129,133 +1105,163 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks to make sure an uploaded file has an extension/content type recognised by the system.
+        /// Gets a SelectList of classifications ordered by name.
         /// </summary>
-        /// <param name="file">The uploaded file to verify.</param>
-        /// <returns>True if file type is in the system, false otherwise.</returns>
-        private bool CheckUploadedFile(HttpPostedFileBase file)
+        /// <returns>SelectList of classifications ordered by name.</returns>
+        private SelectList GetClassificationsSelectList()
         {
-            var fileExtension = DocumentSharePointConnector.GetFileExtension(file.FileName);
-            var isValid = GetRepository<FileType>().Get(
-                fileType =>
-                    fileType.ContentType == file.ContentType
-                    && fileType.Extension == fileExtension)
-                .Any();
-
-            return isValid;
+            var classificationsList = new SelectList(
+                GetRepository<Classification>().Get()
+                    .OrderBy(classification => classification.Name),
+                "Id",
+                "Name");
+            return classificationsList;
         }
 
         /// <summary>
-        /// Send a request for a draft document to be published.
+        /// Gets the view model for the Drafts table view.
         /// </summary>
-        /// <param name="id">ID of the document containing the draft to be published.</param>
-        /// <returns>Redirect to document page on success.</returns>
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
-        public ActionResult RequestPublish(int id)
+        /// <param name="group">The group the drafts table is for.</param>
+        /// <param name="draftRevisions">Draft revisions to use in the table.</param>
+        /// <returns>View model containing passed draft revisions.</returns>
+        private UnpublishedDocumentListViewModel GetDocumentDraftListViewModel(
+            Group group,
+            IEnumerable<Revision> draftRevisions)
         {
-            var draftRevision = GetRepository<Document>().Get(id).GetUnpublishedRevision();
-
-            var documentPermissionService =
-                m_documentPermissionServiceFactory.GetServiceForDocument(draftRevision.Document);
-            documentPermissionService.RequiresDocumentPermissionFromProperty(
-                draftRevision.Document,
-                document => document.RequestPublishPermission);
-
-            draftRevision.SetToApprovalPending();
-            GetRepository<Revision>().Save(draftRevision);
-
-            var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-            notificationService.NotifyDraftPublishRequest(draftRevision.Document, GetCurrentUser());
-
-            TempData["RequestPublishSuccess"] = true;
-            return RedirectToAction("Document", new { id });
-        }
-
-        /// <summary>
-        /// Publish a draft document to its group.
-        /// </summary>
-        /// <param name="id">Database ID of the document containing a draft.</param>
-        /// <returns>Redirect to document view on success, error view otherwise.</returns>
-        public ActionResult PublishDraft(int id)
-        {
-            var documentPublishing = GetRepository<Document>().Get(id);
-
-            var documentPermissionService = m_documentPermissionServiceFactory.GetServiceForDocument(documentPublishing);
-            documentPermissionService.RequiresDocumentPermissionFromProperty(
-                documentPublishing,
-                document => document.PublishRejectPermission);
-
-            var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(
-                GetSharePointContext(),
-                UnitOfWork,
-                Logger,
-                documentPublishing);
-            documentWorkflow.Publish();
-
-            var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-            notificationService.NotifyDraftPublish(documentPublishing);
-
-            TempData["PublishSuccess"] = true;
-            return RedirectToAction("Document", new { id });
-        }
-
-        /// <summary>
-        /// Reject a draft that has been requested to be published.
-        /// </summary>
-        /// <param name="model">Model containing data about the draft to reject.</param>
-        /// <returns>Redirect to document details with outcome in TempData.</returns>
-        [HttpPost]
-        [ValidateAjaxAntiForgeryToken]
-        public PartialViewResult RejectDraft(DraftRejectionViewModel model)
-        {
-            var result = default(PartialViewResult);
-
-            using (var transaction = GetRepository<Revision>().BeginTransaction())
+            var viewModel = new UnpublishedDocumentListViewModel
             {
-                try
-                {
-                    if (!ModelState.IsValid)
-                    {
-                        throw new ModelStateException();
-                    }
+                Group = group.Name,
+                UnpublishedDocuments = ConvertRevisionsToDocumentDraftViewModels(draftRevisions)
+            };
 
-                    var draftToReject = GetRepository<Document>().Get(model.Id).GetUnpublishedRevision();
+            return viewModel;
+        }
 
-                    var documentPermissionService =
-                        m_documentPermissionServiceFactory.GetServiceForDocument(draftToReject.Document);
-                    documentPermissionService.RequiresDocumentPermissionFromProperty(
-                        draftToReject.Document,
-                        document => document.PublishRejectPermission);
+        /// <summary>
+        /// Gets the document releasability from the post back data.
+        /// </summary>
+        /// <param name="releasabilityInformation">Model to get releasability from.</param>
+        /// <returns>The chosen releasbility.</returns>
+        private Releasability GetDocumentReleasabilityFromPostBackData(
+            EditorForReleasabilityViewModel releasabilityInformation)
+        {
+            var releasabilityRepository = GetRepository<Releasability>();
+            var selectedReleasability = releasabilityRepository.Get((int)releasabilityInformation.ReleasabilityId);
 
-                    draftToReject.SetToDraft();
-                    GetRepository<Revision>().Save(draftToReject);
+            bool userPickedOriginatorsChoice =
+                selectedReleasability.Equals(releasabilityRepository.GetOriginatorsChoice());
 
-                    var notificationService = new NotificationService(UnitOfWork, m_mailHandler, m_urlService);
-                    notificationService.NotifyDraftRejection(draftToReject.Document, GetCurrentUser(), model.Reason);
-
-                    transaction.Commit();
-
-                    result = PartialView("RejectDraftModal/_RejectDraftModalSuccessPartial", model);
-                }
-                catch (ModelStateException)
-                {
-                    result = PartialView("RejectDraftModal/_RejectDraftModalFormPartial", model);
-                }
-                catch (Exception exception)
-                {
-                    transaction.Rollback();
-
-                    var errorId = Logger.LogUnhandledException(exception);
-                    ModelState.AddModelError(
-                        string.Empty,
-                        "An unknown error occurred. If problems persist contact system support. Error reference: " +
-                        errorId);
-
-                    result = PartialView("RejectDraftModal/_RejectDraftModalFormPartial", model);
-                }
+            if (userPickedOriginatorsChoice)
+            {
+                selectedReleasability = SaveNewReleasabilityFromOriginatorChoiceData(releasabilityInformation);
+                releasabilityInformation.ReleasabilityId = selectedReleasability.Id;
             }
 
-            return result;
+            return selectedReleasability;
+        }
+
+        /// <summary>
+        /// Gets the select list of releasabilties relevant to document
+        /// </summary>
+        /// <param name="document">Document to produce select list for</param>
+        /// <returns>Generated select list</returns>
+        private SelectList GetReleasabilitiesSelectListForDocument(Document document)
+        {
+            var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
+            return releasabilityHelper.GetReleasabilitiesSelectListForDocument(document);
+        }
+
+        /// <summary>
+        /// If the document is under collaboration, notify the documents originator that the
+        /// document status has been updated
+        /// </summary>
+        /// <param name="document">Document that has been updated</param>
+        private void NotifyOriginator(Document document)
+        {
+            var documentCollaboration = document.GetUnpublishedRevision().ActiveCollaboration;
+
+            if (documentCollaboration == null)
+            {
+                return;
+            }
+
+            if (documentCollaboration.OriginatorUser.Id != GetCurrentUser().CmsUser.Id)
+            {
+                _collaborationMailBuilder
+                    .SetDocumentCollaboration(documentCollaboration)
+                    .NotifyOriginator();
+            }
+        }
+
+        /// <summary>
+        /// Populates NewCommentBaseViewModel properties which are not sent back by the browser.
+        /// </summary>
+        /// <param name="model">The view model to populate.</param>
+        /// <param name="document">Document to get releasability from.</param>
+        private void PopulateNewCommentBaseViewModelFields(NewCommentBaseViewModel model, Document document)
+        {
+            model.Classifications = GetClassificationsSelectList();
+            model.Releasability = BuildReleasabiltyModelForDocument(document);
+        }
+
+        /// <summary>
+        /// Populates NewCommentViewModel properties which are not sent back by the browser.
+        /// </summary>
+        /// <param name="model">The view model to populate.</param>
+        /// <param name="document">The document to use to populate document properties.</param>
+        private void PopulateNewCommentViewModelFields(NewCommentViewModel model, Document document)
+        {
+            model.DocumentId = document.Id;
+            model.DocumentNumber = document.DocumentNumber;
+            PopulateNewCommentBaseViewModelFields(model, document);
+        }
+
+        /// <summary>
+        /// Populates NewMultiLinkCommentViewModel properties which are not sent back by the browser.
+        /// </summary>
+        /// <param name="model">The view model to populate.</param>
+        /// <param name="group">The group to use to populate multi link properties.</param>
+        private void PopulateNewMultiLinkCommentViewModelFields(
+            NewMultiLinkCommentViewModel model,
+            ChangeProposalGroupBase group)
+        {
+            model.MultiLinkGroupId = group.Id;
+            model.MultiLinkGroupNumber = group.DocumentNumberPrefix;
+
+            // TODO: This assumes that all the change proposals in a group will have the same
+            PopulateNewCommentBaseViewModelFields(model, group.ChangeProposals.First());
+        }
+
+        /// <summary>
+        /// Populates NewRevisionViewModel properties which are not sent back by the browser.
+        /// </summary>
+        /// <param name="model">The view model to populate.</param>
+        /// <param name="document">The document to use to populate document properties.</param>
+        private void PopulateNewRevisionViewModelCommonFields(NewRevisionViewModel model, Document document)
+        {
+            model.DocumentId = document.Id;
+            model.DocumentNumber = document.DocumentNumber;
+            model.Classifications = GetClassificationsSelectList();
+            model.Releasability = BuildReleasabiltyModelForDocument(document);
+        }
+
+        /// <summary>
+        /// Generates a new releasability
+        /// </summary>
+        /// <param name="releasabilityInformation">Model to get releasability from.</param>
+        /// <returns>The releasability saved in the database</returns>
+        private Releasability SaveNewReleasabilityFromOriginatorChoiceData(
+            EditorForReleasabilityViewModel releasabilityInformation)
+        {
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
+                GetRepository<Community>(),
+                GetRepository<Nation>());
+            var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
+                .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(
+                    releasabilityInformation.OriginatorsChoice.Members);
+            GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
+
+            return generatedOriginatorsChoiceReleasability;
         }
     }
 }
