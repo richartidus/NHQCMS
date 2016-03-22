@@ -524,26 +524,23 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             var collaboration = draftRevision.ActiveCollaboration;
 
-            if (collaboration != null)
-            {
-                draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
+            draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
 
-                foreach (var collaborator in collaboration.Collaborators)
-                {
-                    draftViewModel.Collaborators.Add(
-                        new CollaboratorViewModel()
-                        {
-                            UserId = collaborator.User.Id,
-                            DisplayName =
-                                string.Format(
-                                    "{0} {1} {2}, {3}",
-                                    collaborator.User.NatoRankTitle.Name,
-                                    collaborator.User.FirstName,
-                                    collaborator.User.LastName,
-                                    collaborator.User.Nationality.Abbreviation),
-                            CollaborationRight = collaborator.CollaborationRight
-                        });
-                }
+            foreach (var collaborator in collaboration.Collaborators)
+            {
+                draftViewModel.Collaborators.Add(
+                    new CollaboratorViewModel()
+                    {
+                        UserId = collaborator.User.Id,
+                        DisplayName =
+                            string.Format(
+                                "{0} {1} {2}, {3}",
+                                collaborator.User.NatoRankTitle.Name,
+                                collaborator.User.FirstName,
+                                collaborator.User.LastName,
+                                collaborator.User.Nationality.Abbreviation),
+                        CollaborationRight = collaborator.CollaborationRight
+                    });
             }
         }
 
