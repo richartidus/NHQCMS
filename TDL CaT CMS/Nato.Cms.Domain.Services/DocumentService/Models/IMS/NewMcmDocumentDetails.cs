@@ -8,14 +8,23 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models.IMS
     public class NewMcmDocumentDetails : DocumentModel
     {
         /// <summary>
-        /// Gets or sets the document number to use.
+        /// Sets the sequence number part of the <see cref="DocumentNumber"/>.
         /// </summary>
-        public string DocumentNumber { get; set; }
+        public int SequenceNumber { private get; set; }
 
         /// <summary>
-        /// Gets or sets the year of the document.
+        /// Sets the year of the document.
         /// </summary>
-        public int Year { get; set; }
+        public int Year { private get; set; }
+
+        /// <summary>
+        /// Gets the document number to use.
+        /// </summary>
+        /// <remarks>
+        /// MCM document numbers are generated from the <see cref="SequenceNumber"/> and
+        /// <see cref="Year"/> properties, using the format "MCM-[Sequence Number (4 digits)]-[Year]".
+        /// </remarks>
+        public string DocumentNumber => $"MCM-{SequenceNumber.ToString("0000")}-{Year}";
 
         /// <summary>
         /// Gets or sets the action officer.

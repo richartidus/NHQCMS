@@ -19,10 +19,10 @@
         @Html.HiddenFor(model => model.GroupId)
 
         <div class="form-group">
-            @Html.LabelFor(model => model.DocumentNumber, new { @class = "col-sm-5 control-label" })
+            @Html.LabelFor(model => model.SequenceNumber, new { @class = "col-sm-5 control-label" })
             <div class="col-sm-7">
-                @Html.TextBoxFor(model => model.DocumentNumber, new { @class = "form-control", autofocus = "autofocus" })
-                @Html.ValidationMessageFor(model => model.DocumentNumber)
+                @Html.EditorFor(model => model.SequenceNumber, new { htmlAttributes = new { @class = "form-control", autofocus = "autofocus" }})
+                @Html.ValidationMessageFor(model => model.SequenceNumber)
             </div>
         </div>
 
@@ -117,12 +117,50 @@
 </div>
 
 @Scripts.Render("~/bundles/jqueryval")
+@Scripts.Render("~/bundles/sprintf.js")
 <script type="text/javascript">
-    function onDocumentDetailsChange() {
+    /// <field name="releasabilityInput" type="Object">jQuery object of the Releasability input element.</field>
+    var releasabilityInput;
+
+    /// <field name="sequenceNumberInput" type="Object">jQuery object of the Sequence Number input element.</field>
+    var sequenceNumberInput;
+
+    /// <field name="yearInput" type="Object">jQuery object of the Year input element.</field>
+    var yearInput;
+
+    function assignInputsToVars() {
+        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+
+        releasabilityInput = $("#@Html.IdFor(model => model.ReleasabilityId)");
+        sequenceNumberInput = $("#@Html.IdFor(model => model.SequenceNumber)");
+        yearInput = $("#@Html.IdFor(model => model.Year)");
+    }
+
+    function updateDocumentNumber() {
         ///<summary>Sets the document number displayed if the populated fields allow it</summary>
 
-        var documentNumber = $("#@Html.IdFor(model => model.DocumentNumber)").val();
-        $("#DocumentNumberValue").text(documentNumber);
+        if (validateDocumentNumberInputs()) {
+            var sequenceNumber = inputHelpers.getValueAsInt(sequenceNumberInput);
+            var year = inputHelpers.getValueAsInt(yearInput);
+            var documentNumber = sprintf("MCM-%04i-%i", sequenceNumber, year);
+            $("#DocumentNumberValue").text(documentNumber);
+        } else {
+            $("#DocumentNumberValue").empty();
+        }
+    }
+
+    function validateDocumentNumberInputs() {
+        /// <summary>Validates fields required to generate a document number.</summary>
+        /// <returns type="Boolean">True if fields valid, false otherwise.</returns>
+
+        var validInputs = false;
+
+        if (sequenceNumberInput.val() !== "" && yearInput.val() !== "") {
+            validInputs = inputHelpers.validateInput(sequenceNumberInput)
+                && inputHelpers.validateInput(yearInput);
+        }
+
+        return validInputs;
     }
 
     function disableButton() {
@@ -149,7 +187,13 @@
     $(document).ready(function() {
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
-        $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
-        $("#@Html.IdFor(model => model.DocumentNumber)").bind("propertychange change click keyup input paste", onDocumentDetailsChange);
+        assignInputsToVars();
+        releasabilityInput.change(onReleasabilityChange);
+        sequenceNumberInput.change(updateDocumentNumber);
+        yearInput.change(updateDocumentNumber);
+
+        // Update document number on load so it shows if this is a returned form
+        // with the fields already populated.
+        updateDocumentNumber();
     });
 </script>

@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
                 Releasability = releasability,
                 Year = _viewModel.Year,
                 DocumentCreator = _creatingUser.CmsUser,
-                DocumentNumber = _viewModel.DocumentNumber,
+                SequenceNumber = _viewModel.SequenceNumber.Value,
                 Title = _viewModel.Title,
                 ActionOfficer = actionOfficer,
                 FrenchTranslationRequired = _viewModel.FrenchTranslationRequired.Value,
@@ -120,6 +120,11 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
             if (!_viewModel.ActionOfficerId.HasValue)
             {
                 throw new BuilderException("View model parameter is null.", nameof(_viewModel.ActionOfficerId));
+            }
+
+            if (!_viewModel.SequenceNumber.HasValue)
+            {
+                throw new BuilderException("View model parameter is null.", nameof(_viewModel.SequenceNumber));
             }
 
             if (!_viewModel.FrenchTranslationRequired.HasValue)
