@@ -14,40 +14,43 @@ using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
+    /// <summary>
+    /// Methods for mocking <see cref="DocumentsService"/>.
+    /// </summary>
     public class DocumentsServiceBase
     {
         /// <summary>
-        /// Collaborators to use in test
+        /// Gets or sets collaborators to use in tests.
         /// </summary>
         protected ICollection<Collaborator> Collaborators { get; set; }
 
         /// <summary>
-        /// Document collaboration mock used by the document service.
+        /// Gets or sets document collaboration mock used by the document service.
         /// </summary>
         protected Mock<GenericRepository<DocumentCollaboration>> MockDocumentCollaborationRepository { get; set; }
 
         /// <summary>
-        /// Common end date for use in tests
+        /// Gets or sets common end date for use in tests.
         /// </summary>
         protected DateTime EndDateForCollaboration { get; set; }
 
         /// <summary>
-        /// Common revision for use in tests
+        /// Gets or sets common revision for use in tests.
         /// </summary>
         protected Revision Revision { get; set; }
 
         /// <summary>
-        /// Mock notification service for use in tests
+        /// Gets or sets mock notification service for use in tests.
         /// </summary>
         protected Mock<INotificationService> MockNotificationService { get; set; }
 
         /// <summary>
-        /// Common documents service for use in tests
+        /// Gets or sets common documents service for use in tests.
         /// </summary>
         protected DocumentsService DocumentsService { get; set; }
 
         /// <summary>
-        /// Get or sets the collaboration service for use in tests.
+        /// Gets or sets the collaboration service for use in tests.
         /// </summary>
         protected CollaborationService CollaborationService { get; set; }
 
@@ -156,10 +159,11 @@ namespace Nato.Cms.Models.Domain.Tests
         /// <summary>
         /// Factory method to create a collaborator for use in tests
         /// </summary>
-        /// <param name="firstName"></param>
-        /// <param name="surname"></param>
-        /// <param name="right"></param>
-        /// <returns></returns>
+        /// <param name="id">Id of the User that is a collaborator.</param>
+        /// <param name="firstName">First name of the user.</param>
+        /// <param name="surname">Last name of the user.</param>
+        /// <param name="right">Users rights on the collaboration.</param>
+        /// <returns>Created collaborator.</returns>
         protected Collaborator CreateCollaborator(int id, string firstName, string surname, CollaborationRight right)
         {
             return new Collaborator(
