@@ -1,15 +1,4 @@
-﻿using System.Web.Mvc;
-using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Data;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
-using Ninject;
-using Nato.Cms.Models.Domain;
-using System.Linq;
-using System;
-using Nato.Cms.Common.Logging;
+﻿using System;
 
 namespace Nato.Cms.App.Web.Filters.Authorization
 {
