@@ -6,6 +6,8 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.SupportStaffServices;
+using Nato.Cms.Domain.Services.RequestAccessService;
+using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -93,6 +95,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Error shown when the requested support staff is invalid.
         /// </summary>
         public const string ErrorInvalidSupportStaff = "The selected Support Staff is invalid.";
+
+        /// <summary>
+        /// Error shown when the user has selected 'NHQC3S', but not a user type.
+        /// </summary>
+        public const string ErrorNHQ3CSUserTypeRequired = "User Type is required for NHQC3S users.";
+
+        /// <summary>
+        /// Error shown when the user has not selected an allowed NHQC3S user type.
+        /// </summary>
+        public const string ErrorNHQ3CSIncorrectUserType = "User Type for NHQC3S user is incorrect.";
 
         /// <summary>
         /// The request to be validated.
@@ -194,10 +206,53 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     break;
                 case (int)User.NatoOrganisations.NHQC3S:
                     ValidateSupportStaffField();
+                    ValidateNHQC3SUserTypeField();
                     break;
                 default:
                     ValidateGroupUserTypeFields();
                     break;
+            }
+        }
+
+        /// <summary>
+        /// Validate the User Type field when the NHQC3S Organisation is selected.
+        /// </summary>
+        private void ValidateNHQC3SUserTypeField()
+        {
+            var accessRequestService = new RequestAccessService(m_unitOfWork);
+            var allowedRoles = new List<Role>()
+                {
+                    Role.GroupManager,
+                    Role.NatoUser
+                };
+
+            if (m_accessRequest.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            {
+                if (m_accessRequest.UserType == null)
+                {
+                    m_result.AddFieldError(
+                        GetFieldName<IAccessRequest, Role?>(field => field.UserType),
+                        ErrorNHQ3CSUserTypeRequired);
+                }
+            }
+
+            if (!allowedRoles.Any(role => role == m_accessRequest.UserType))
+            {
+                m_result.AddFieldError(
+                    GetFieldName<IAccessRequest, Role?>(field => field.UserType),
+                    ErrorNHQ3CSIncorrectUserType);
+            }
+
+            if (m_accessRequest.AssociatedBodyId != null)
+            {
+                var supportStaff = m_unitOfWork.GetRepository<SupportStaff>().Get(m_accessRequest.AssociatedBodyId.Value);
+                if (!accessRequestService.SupportStaffGroupHasGroupManager(supportStaff)
+                    && m_accessRequest.UserType != Role.GroupManager)
+                {
+                    m_result.AddFieldError(
+                    GetFieldName<IAccessRequest, Role?>(field => field.UserType),
+                    ErrorNHQ3CSIncorrectUserType);
+                }
             }
         }
 
