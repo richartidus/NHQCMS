@@ -255,13 +255,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 }
                 else
                 {
-                    if (!allowedRoles.Any(role => role == _accessRequest.UserType))
-                    {
-                        _result.AddFieldError(
-                            GetFieldName<IAccessRequest, Role?>(field => field.UserType),
-                            ErrorNHQ3CSIncorrectUserType);
-                    }
-
                     if (_accessRequest.AssociatedBodyId != null)
                     {
                         var supportStaff = _unitOfWork.GetRepository<SupportStaff>().Get(_accessRequest.AssociatedBodyId.Value);
@@ -271,6 +264,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                             _result.AddFieldError(
                             GetFieldName<IAccessRequest, Role?>(field => field.UserType),
                             ErrorNHQ3CSIncorrectUserType);
+                        }
+                        else
+                        {
+                            if (!allowedRoles.Any(role => role == _accessRequest.UserType))
+                            {
+                                _result.AddFieldError(
+                                    GetFieldName<IAccessRequest, Role?>(field => field.UserType),
+                                    ErrorNHQ3CSIncorrectUserType);
+                            }
                         }
                     }
                 }

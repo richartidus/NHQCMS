@@ -355,6 +355,28 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures that a User Type must either be a Group Manager or a User when selecting
+        /// NHQ3CS within the NATO Organisation.
+        /// </summary>
+        [TestMethod]
+        public void RequireUserIsEitherGroupManagerOrUserOnNhqc3sOrganisation_Test()
+        {
+            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
+            invalidModel.Status = User.Statuses.NATO;
+            invalidModel.SubStatus = User.SubStatuses.Civilian;
+            invalidModel.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            invalidModel.AssociatedBodyId = supportStaff.Id;
+            invalidModel.UserType = Models.Domain.Enums.Role.Industry;
+            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorNHQ3CSIncorrectUserType));
+        }
+
+        /// <summary>
         /// Ensures group and user type are required when a non-NHQC3S NATO organisation is chosen.
         /// </summary>
         [TestMethod]
