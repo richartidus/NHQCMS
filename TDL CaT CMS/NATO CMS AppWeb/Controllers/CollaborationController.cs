@@ -444,7 +444,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult AddMessage(NewCollaborationMessageViewModel viewModel)
         {
-            ActionResult returnResult = PartialView("_NewcollaborationMessageModalBody", viewModel);
+            ActionResult returnResult = PartialView("~/Views/Collaboration/Messages/_NewCollaborationMessageModalBody.cshtml", viewModel);
             if (ModelState.IsValid)
             {
                 var transaction = GetRepository<DocumentCollaboration>().BeginTransaction();
