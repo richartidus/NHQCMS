@@ -49,7 +49,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// Initializes a new instance of the <see cref="DocumentGenerationController"/> class.
         /// </summary>
         /// <param name="unitOfWork">UnitOfWork to use for accessing database data.</param>
-        /// <param name="notificationService">Notification service this controller will use.</param>
         /// <param name="membershipService">Service to use for accessing ASP.NET Membership information.</param>
         /// <param name="profileService">Service to use for accessing ASP.NET Profile information.</param>
         /// <param name="logger">Logger to write event messages to.</param>
@@ -58,7 +57,6 @@ namespace Nato.Cms.App.Web.Controllers
         public DocumentGenerationController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            INotificationService notificationService,
             IMembershipService membershipService,
             IProfileService profileService,
             IImsHeaderLogoService imsHeaderLogoService,
@@ -68,7 +66,6 @@ namespace Nato.Cms.App.Web.Controllers
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentsService = new DocumentsService(
                 unitOfWork,
-                notificationService,
                 logger,
                 _imsHeaderLogoService,
                 groupLogoService);

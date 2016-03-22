@@ -99,7 +99,6 @@ namespace Nato.Cms.App.Web.Controllers
             _urlService = urlService;
             _documentsService = new DocumentsService(
                 UnitOfWork,
-                notificationService,
                 Logger,
                 imsHeaderLogoService,
                 groupLogoService);
