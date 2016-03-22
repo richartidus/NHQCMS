@@ -3,7 +3,7 @@
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Represents an MCM Document
+    /// Represents an MCM Document.
     /// </summary>
     public class McmDocument : ImsDocument
     {
@@ -34,21 +34,14 @@ namespace Nato.Cms.Models.Domain
         private int? _tteNumber;
 
         /// <summary>
-        /// EF constructor
+        /// Initializes a new instance of the <see cref="McmDocument"/> class.
         /// </summary>
-        protected McmDocument()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="originatingUser">User that created the document</param>
-        /// <param name="documentNumberBase">Immutable part of the document number</param>
-        /// <param name="originator">Originator of the document</param>
-        /// <param name="type">Type of document</param>
-        /// <param name="id">Id of the document</param>
-        /// <param name="targetSubstructure">Group document is being submitted to</param>
+        /// <param name="originatingUser">User that created the document.</param>
+        /// <param name="documentNumberBase">Immutable part of the document number.</param>
+        /// <param name="originator">Originator of the document.</param>
+        /// <param name="type">Type of document.</param>
+        /// <param name="id">Id of the document.</param>
+        /// <param name="targetSubstructure">Group document is being submitted to.</param>
         public McmDocument(
             Group targetSubstructure,
             User originatingUser,
@@ -57,6 +50,14 @@ namespace Nato.Cms.Models.Domain
             DocumentType type,
             int id = default(int))
             : base(targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="McmDocument"/> class.
+        /// </summary>
+        /// <remarks>Constructor for Entity Framework.</remarks>
+        protected McmDocument()
         {
         }
 
