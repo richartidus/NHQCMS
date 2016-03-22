@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
@@ -367,7 +368,40 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.SubStatus = User.SubStatuses.Civilian;
             invalidModel.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = supportStaff.Id;
-            invalidModel.UserType = Models.Domain.Enums.Role.Industry;
+            invalidModel.UserType = Role.Industry;
+            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorNHQ3CSIncorrectUserType));
+        }
+
+        /// <summary>
+        /// Ensure that when the NHQC3S Support Staff does not have a group manager in its associated group,
+        /// the user must become a group manager.
+        /// </summary>
+        [TestMethod]
+        public void RequireUserIsGroupManagerWhenNHQC3SSupportStaffGroupDoesNotHaveManager_Test()
+        {
+            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var groups = new List<Group>()
+            {
+                new NhqGroup(1, "Test Group") { SupportStaff = supportStaff }
+            };
+
+            var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groups);
+            m_UnitOfWorkMocker.Setup(unitOfWork => unitOfWork.GetRepository<SupportStaff>().Get(It.IsAny<int>()))
+                .Returns(supportStaff);
+            m_UnitOfWorkMocker.RegisterMockRepository(groupRepo.Object);
+
+            var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
+            invalidModel.Status = User.Statuses.NATO;
+            invalidModel.SubStatus = User.SubStatuses.Civilian;
+            invalidModel.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            invalidModel.AssociatedBodyId = supportStaff.Id;
+            invalidModel.UserType = Role.NatoUser;
+
             var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
 
             var result = validator.Validate();
