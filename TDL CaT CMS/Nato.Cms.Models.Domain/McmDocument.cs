@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Models.Domain
+﻿using System;
+
+namespace Nato.Cms.Models.Domain
 {
     /// <summary>
     /// Represents an MCM Document
@@ -14,6 +16,22 @@
         /// The maximum value for the sequence number part of the document number.
         /// </summary>
         public const int SequenceNumberMaximum = 9999;
+
+        /// <summary>
+        /// The minimum value for the <see cref="TteNumber"/> property.
+        /// </summary>
+        public const int TteNumberMinimum = 0;
+
+        /// <summary>
+        /// The maximum value for the <see cref="TteNumber"/> property.
+        /// </summary>
+        /// <remarks>TTE number cannot exceed 6 digits.</remarks>
+        public const int TteNumberMaximum = 999999;
+
+        /// <summary>
+        /// Member variable for the <see cref="TteNumber"/> property.
+        /// </summary>
+        private int? _tteNumber;
 
         /// <summary>
         /// EF constructor
@@ -40,6 +58,34 @@
             int id = default(int))
             : base(targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {
+        }
+
+        /// <summary>
+        /// Gets or sets the TTE number of the document.
+        /// </summary>
+        /// <remarks>
+        /// - Optional and can be null.
+        /// - Must be positive.
+        /// - Cannot exceed 6 digits.
+        /// </remarks>
+        public int? TteNumber
+        {
+            get
+            {
+                return _tteNumber;
+            }
+
+            set
+            {
+                if (value < TteNumberMinimum || value > TteNumberMaximum)
+                {
+                    throw new ArgumentOutOfRangeException(
+                        nameof(TteNumber),
+                        $"{nameof(TteNumber)} must be between {TteNumberMinimum} and {TteNumberMaximum}.");
+                }
+
+                _tteNumber = value;
+            }
         }
     }
 }
