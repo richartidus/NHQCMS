@@ -60,7 +60,13 @@
         <label>Collaboration Message</label>
     </div>
     <div class="col-md-8">
-        @Html.TextAreaFor(model => model.Message, new { @class = "form-control" })
+        @Html.TextAreaFor(model => model.Message, new
+   {
+       @class = "form-control no-max-width",
+       @style = "height: 100px;",
+       @placeholder = "Enter Message Here...",
+       @autofocus = true
+   })
     </div>
 </div>
 <script type="text/javascript">
