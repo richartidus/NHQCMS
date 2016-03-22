@@ -1,7 +1,7 @@
-﻿using Nato.Cms.Models.Domain;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -11,14 +11,14 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     public class NewMcmDocumentViewModel : NewDocumentViewModel
     {
         /// <summary>
-        /// Gets or sets the document number to generate the document with.
+        /// Gets or sets the sequence number to generate the document with.
         /// </summary>
         [Required]
-        [Display(Name = "Document Number")]
-        [RegularExpression(
-            CommonRegex.UPPERCASE_ALPHA_NUMERIC_HYPHEN_REGULAR_EXPRESSION,
-            ErrorMessage = "Document number can only contain upper case letters, numbers and hyphens.")]
-        public string DocumentNumber { get; set; }
+        [DisplayName("Sequence Number")]
+        [Range(
+            McmDocument.SequenceNumberMinimum,
+            McmDocument.SequenceNumberMaximum)] // Prevent negatives and numbers greater than 4 digits.
+        public int? SequenceNumber { get; set; }
 
         /// <summary>
         /// Gets or sets the year of the document.

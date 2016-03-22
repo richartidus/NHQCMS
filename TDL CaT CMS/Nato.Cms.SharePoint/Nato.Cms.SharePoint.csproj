@@ -93,6 +93,7 @@
     <Compile Include="ContentTypes\SharePointContentType.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\CommentSheetContentType.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\WorkingPaperContentType.cs" />
+    <Compile Include="Exceptions\DocumentAlreadyExistsException.cs" />
     <Compile Include="Exceptions\SharePointSiteExistsException.cs" />
     <Compile Include="Extensions\ClientContextExtensions.cs" />
     <Compile Include="SharePointFileExtensions.cs" />

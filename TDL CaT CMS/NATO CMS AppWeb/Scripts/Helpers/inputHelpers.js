@@ -73,6 +73,23 @@ var inputHelpers = {
         input.val("");
     },
 
+    validateInput: function (input) {
+        /// <summary>Executes validation on a single input.</summary>
+        /// <param name="input" type="Object">jQuery object of the input to validate.</param>
+        /// <returns type="Boolean">True if valid, false otherwise.</returns>
+
+        var validator = inputHelpers.getInputForm(input).validate();
+        return validator.element(input);
+    },
+
+    getInputForm: function (input) {
+        /// <summary>Gets the nearest form element above an input.</summary>
+        /// <param name="input" type="Object">jQuery object of the input to get the form of.</param>
+        /// <returns type="Object">Closest form element to the input.</returns>
+
+        return input.closest("form");
+    },
+
     getValueAsInt: function (field) {
         /// <summary>Gets the value of the passed input as an integer.</summary>
         /// <param name="field" type="Object">jQuery object of the input field containing the value.</param>

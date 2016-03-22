@@ -34,11 +34,17 @@
             DocumentOwner originator,
             DocumentType type,
             int id = default(int))
-            : base(year, targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
+            : base(targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {
+            Year = year;
             Number = sequentialNumber;
             Branch = branch;
         }
+
+        /// <summary>
+        /// Year of the document
+        /// </summary>
+        public int Year { get; private set; }
 
         /// <summary>
         /// Sequential number of the document
