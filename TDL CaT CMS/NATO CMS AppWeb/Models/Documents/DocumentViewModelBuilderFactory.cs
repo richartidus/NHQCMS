@@ -31,7 +31,13 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 return new Ac322DocumentViewModelBuilder();
             }
-            else if (document is ImsDocument)
+
+            if (document is McmDocument)
+            {
+                return new McmDocumentViewModelBuilder();
+            }
+
+            if (document is ImsDocument)
             {
                 return new StandardImsDocumentViewModelBuilder();
             }
