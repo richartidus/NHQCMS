@@ -933,7 +933,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 Title = details.Title,
                 ActionOfficer = details.ActionOfficer,
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
-                Remarks = details.Remarks
+                Remarks = details.Remarks,
+                TteNumber = details.TteNumber
             };
 
             // Generate the initial draft revision.

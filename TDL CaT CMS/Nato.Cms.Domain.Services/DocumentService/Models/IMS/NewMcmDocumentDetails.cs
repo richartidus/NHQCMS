@@ -42,6 +42,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models.IMS
         public int SequenceNumber { private get; set; }
 
         /// <summary>
+        /// Gets or sets the TTE number of the document.
+        /// </summary>
+        public int? TteNumber { get; set; }
+
+        /// <summary>
         /// Sets the year of the document.
         /// </summary>
         public int Year { private get; set; }
