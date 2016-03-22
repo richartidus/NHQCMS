@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         /// <summary>
         /// Mail sender for the collaboration service.
         /// </summary>
-        private CollaborationMailSender _mailSender;
+        private Mock<ICollaborationMailSender> _mailSender;
 
         /// <summary>
         /// Method run on each test initialisation. Create a new <see cref="UnitOfWork"/> object.
@@ -36,7 +36,8 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         public void InitializeTest()
         {
             _unitOfWork = new Mock<UnitOfWork>();
-            _mailSender = new CollaborationMailSender(It.IsAny<INotificationService>());
+
+            _mailSender = new Mock<ICollaborationMailSender>();
         }
 
         /// <summary>
@@ -45,7 +46,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void AddMessageToCollaboration_GivenNullCollaboration_ThrowsArgumentNullException()
         {
-            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender, It.IsAny<ILogger>());
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
             try
             {
                 collaborationService.AddMessageToCollaboration(null, "This is a message", It.IsAny<SystemUser>());
@@ -63,7 +64,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void AddMessageToCollaboration_GivenNullSystemUser_ThrowsArgumentNullException()
         {
-            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender, It.IsAny<ILogger>());
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
             var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision());
             try
             {
@@ -87,12 +88,33 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             documentCollaborationRepo.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
                 .Callback<DocumentCollaboration>((documentCollaboration) => saveCalled = true);
             _unitOfWork.RegisterMockRepository(documentCollaborationRepo.Object);
-            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender, It.IsAny<ILogger>());
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
             var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision());
 
             collaborationService.AddMessageToCollaboration(collaboration, "", SystemUserModels.GetValidSystemUser());
 
             Assert.IsFalse(saveCalled);
         }
+
+        [TestMethod]
+        public void AddMessageToCollaboration_GivenEmptyString_SavesMessageWithIntendedProperties()
+        {
+            var collaborationMessageContent = "This is an example message that is be added to the collaboration.";
+            var messageUser = SystemUserModels.GetValidSystemUser();
+            var itemToBeSaved = default(CollaborationMessage);
+            var collaborationMessageRepo = new Mock<GenericRepository<CollaborationMessage>>();
+            collaborationMessageRepo.Setup(repo => repo.Save(It.IsAny<CollaborationMessage>()))
+                .Callback<CollaborationMessage>((message) => itemToBeSaved = message);
+            _unitOfWork.RegisterMockRepository(collaborationMessageRepo.Object);
+            var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
+            var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision());
+
+            collaborationService.AddMessageToCollaboration(collaboration, collaborationMessageContent, messageUser);
+
+            Assert.AreEqual(collaborationMessageContent, itemToBeSaved.Message);
+            Assert.AreEqual(messageUser.CmsUser.Id, itemToBeSaved.Author.Id);
+            Assert.AreEqual(collaboration, itemToBeSaved.Collaboration);
+        }
+
     }
 }

@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Services
     /// <summary>
     /// Responsible for sending collaboration notifications
     /// </summary>
-    public class CollaborationMailSender
+    public class CollaborationMailSender : ICollaborationMailSender
     {
         /// <summary>
         /// The subject line for when a new collaboration message has been created.
