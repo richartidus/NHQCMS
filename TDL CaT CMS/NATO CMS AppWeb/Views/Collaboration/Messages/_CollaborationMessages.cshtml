@@ -30,6 +30,8 @@
 @{Html.RenderPartial("~/Views/Collaboration/Messages/_NewCollaborationMessageModal.cshtml", Model);}
 <script type="text/javascript">
     function closeModalOnSuccess(data) {
+        /// <summary>Hides the modal when the request for a new message has been successful.</summary>
+        /// <param name="data" type="Object">Result returned from the server after the request.</summary.
         if (data.success) {
             $("#addMessageModal").modal("hide");
             location.reload(true);
