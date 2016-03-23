@@ -464,9 +464,7 @@ namespace Nato.Cms.App.Web.Controllers
                         var errorReference = Logger.LogUnhandledException(ex);
                         ModelState.AddModelError(
                             string.Empty,
-                            string.Format(
-                                "An error has occurred. Please contact your System Administrator. \n Error Reference - {0}",
-                                errorReference));
+                            $"An error has occurred. Please contact your System Administrator.\nError Reference - {errorReference}");
                         transaction.Rollback();
                     }
                 }
