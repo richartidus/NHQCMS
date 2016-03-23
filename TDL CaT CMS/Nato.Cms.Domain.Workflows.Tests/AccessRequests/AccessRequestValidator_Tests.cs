@@ -179,7 +179,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
-            Assert.AreEqual(1, result.InvalidFields.Count);
             Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorSubstatusRequired));
         }
 
@@ -217,7 +216,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
-            Assert.AreEqual(1, result.InvalidFields.Count);
             Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorTitleRequired));
         }
 
@@ -255,7 +253,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
-            Assert.AreEqual(1, result.InvalidFields.Count);
             Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorSubstatusInvalid));
         }
 
