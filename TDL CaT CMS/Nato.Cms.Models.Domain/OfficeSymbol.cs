@@ -10,6 +10,11 @@ namespace Nato.Cms.Models.Domain
     public class OfficeSymbol : DataStoreEntityBase
     {
         /// <summary>
+        /// Maximum length for <see cref="Name"/>.
+        /// </summary>
+        public const int NameMaxLength = 10;
+
+        /// <summary>
         /// Member variable for the <see cref="Name"/> property.
         /// </summary>
         private string _name;
@@ -48,6 +53,13 @@ namespace Nato.Cms.Models.Domain
                 {
                     throw new ArgumentException(
                         $"Value must match the regex expression: {CommonRegex.UppercaseAlphaNumericExpression}",
+                        nameof(Name));
+                }
+
+                if (value.Length > NameMaxLength)
+                {
+                    throw new ArgumentException(
+                        $"Value cannot exceed {NameMaxLength} characters.",
                         nameof(Name));
                 }
 

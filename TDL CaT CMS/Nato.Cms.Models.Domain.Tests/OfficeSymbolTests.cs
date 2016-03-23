@@ -72,6 +72,25 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
+        /// Ensures that the constructor throws if name is too long.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_GivenNameWithInvalidLength_Throws()
+        {
+            var invalidLongName = new string('A', OfficeSymbol.NameMaxLength + 1);
+
+            try
+            {
+                new OfficeSymbol(invalidLongName);
+                Assert.Fail($"{nameof(ArgumentException)} was not thrown.");
+            }
+            catch (ArgumentException)
+            {
+                // Expected.
+            }
+        }
+
+        /// <summary>
         /// Ensure that the <see cref="OfficeSymbol.Name"/> property allows valid names.
         /// </summary>
         [TestMethod]
@@ -133,6 +152,26 @@ namespace Nato.Cms.Models.Domain.Tests
             officeSymbol.Name = validNameWithWhitespace;
 
             Assert.AreEqual(validName, officeSymbol.Name);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="OfficeSymbol.Name"/> throws if the value is too long.
+        /// </summary>
+        [TestMethod]
+        public void Name_GivenInvalidLength_Throws()
+        {
+            var officeSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
+            var invalidLongName = new string('A', OfficeSymbol.NameMaxLength + 1);
+
+            try
+            {
+                officeSymbol.Name = invalidLongName;
+                Assert.Fail($"{nameof(ArgumentException)} was not thrown.");
+            }
+            catch (ArgumentException)
+            {
+                // Expected.
+            }
         }
     }
 }
