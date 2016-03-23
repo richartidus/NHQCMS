@@ -44,5 +44,10 @@
         /// Regular expression to validate for uppercase alphabetical entries.
         /// </summary>
         public const string UppercaseAlphaExpression = @"^[A-Z]+$";
+
+        /// <summary>
+        /// Regular expression to validate for upper case characters and numerical.
+        /// </summary>
+        public const string UppercaseAlphaNumericExpression = "^[A-Z0-9]+$";
     }
 }
