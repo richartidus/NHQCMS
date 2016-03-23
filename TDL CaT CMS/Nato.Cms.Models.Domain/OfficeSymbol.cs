@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text.RegularExpressions;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -36,9 +37,18 @@ namespace Nato.Cms.Models.Domain
 
             set
             {
-                if (value == null)
+                if (string.IsNullOrWhiteSpace(value))
                 {
-                    throw new ArgumentNullException(nameof(Name));
+                    throw new ArgumentException("Value cannot be null or whitespace.", nameof(Name));
+                }
+
+                value = value.Trim();
+
+                if (!Regex.IsMatch(value, CommonRegex.UppercaseAlphaNumericExpression))
+                {
+                    throw new ArgumentException(
+                        $"Value must match the regex expression: {CommonRegex.UppercaseAlphaNumericExpression}",
+                        nameof(Name));
                 }
 
                 _name = value;

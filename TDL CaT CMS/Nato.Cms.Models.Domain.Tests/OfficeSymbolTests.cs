@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -13,30 +14,61 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Ensure that the constructor correctly sets the <see cref="OfficeSymbol.Name"/> property.
         /// </summary>
         [TestMethod]
-        public void Constructor_GivenValidName_StoresName()
+        public void Constructor_GivenValidNames_StoresName()
         {
-            const string validName = "ISB";
+            var validNames = new[]
+            {
+                "ISB",
+                "C3TGB",
+                "SC3IB"
+            };
 
-            var officeSymbol = new OfficeSymbol(validName);
-
-            Assert.AreEqual(validName, officeSymbol.Name);
+            foreach (var validName in validNames)
+            {
+                var officeSymbol = new OfficeSymbol(validName);
+                Assert.AreEqual(validName, officeSymbol.Name);
+            }
         }
 
         /// <summary>
-        /// Ensures that the constructor throws if a null name is provided.
+        /// Ensures that the constructor throws if an invalid name is provided.
         /// </summary>
         [TestMethod]
-        public void Constructor_GivenNullName_Throws()
+        public void Constructor_GivenInvalidNames_Throws()
         {
-            try
+            var invalidNames = new[]
             {
-                new OfficeSymbol(null);
-                Assert.Fail($"{nameof(ArgumentNullException)} was not thrown.");
-            }
-            catch (ArgumentNullException)
+                null,
+                string.Empty,
+                "    "
+            };
+
+            foreach (var invalidName in invalidNames)
             {
-                // Expected.
+                try
+                {
+                    new OfficeSymbol(invalidName);
+                    Assert.Fail($"{nameof(ArgumentException)} was not thrown for the name '{invalidName}'.");
+                }
+                catch (ArgumentException)
+                {
+                    // Expected.
+                }
             }
+        }
+
+        /// <summary>
+        /// Ensures that the name passed to the constructor has whitespace removed from around it.
+        /// </summary>
+        [TestMethod]
+        public void Constructor_GivenValidNameWithWhitespace_TrimsWhitespace()
+        {
+            var validName = OfficeSymbolModels.GetValidOfficeSymbol().Name;
+            var validNameWithWhitespace = $"   {validName}   ";
+
+            var officeSymbol = new OfficeSymbol(validNameWithWhitespace);
+
+            Assert.AreEqual(validName, officeSymbol.Name);
         }
     }
 }
