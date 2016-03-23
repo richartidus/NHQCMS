@@ -1,0 +1,25 @@
+﻿namespace Nato.Cms.Models.Domain
+{
+    /// <summary>
+    /// Represents a NATO Office Symbol.
+    /// </summary>
+    /// <remarks>A NATO user must have an office symbol.</remarks>
+    public class OfficeSymbol : DataStoreEntityBase
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OfficeSymbol"/> class.
+        /// </summary>
+        /// <param name="name">The name of the office.</param>
+        /// <param name="id">Database ID for the office.</param>
+        public OfficeSymbol(string name, int id = 0)
+            : base(id)
+        {
+            Name = name;
+        }
+
+        /// <summary>
+        /// Gets or sets the name of the office.
+        /// </summary>
+        public string Name { get; set; }
+    }
+}

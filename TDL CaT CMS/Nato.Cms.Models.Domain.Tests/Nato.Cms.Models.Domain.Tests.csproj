@@ -108,6 +108,7 @@
     <Compile Include="NatoBody_Tests.cs" />
     <Compile Include="DocumentOwnerSpecification.cs" />
     <Compile Include="DocumentOwner_TestsBase.cs" />
+    <Compile Include="OfficeSymbolTests.cs" />
     <Compile Include="SupportStaff_Tests.cs" />
     <Compile Include="Nation_Tests.cs" />
     <Compile Include="Account_Tests.cs" />
