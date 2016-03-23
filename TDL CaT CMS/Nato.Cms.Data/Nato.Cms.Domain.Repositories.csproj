@@ -912,6 +912,10 @@
     <Compile Include="Migrations\201603171602580_MoveYearFromBaseImsDocument.Designer.cs">
       <DependentUpon>201603171602580_MoveYearFromBaseImsDocument.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201603231514211_AddOfficeSymbol.cs" />
+    <Compile Include="Migrations\201603231514211_AddOfficeSymbol.Designer.cs">
+      <DependentUpon>201603231514211_AddOfficeSymbol.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1007,6 +1011,7 @@
     <Compile Include="ModelMapping\Nhqc3sDocumentModelMap.cs" />
     <Compile Include="ModelMapping\ImswmDocumentMap.cs" />
     <Compile Include="ModelMapping\McmDocumentMap.cs" />
+    <Compile Include="ModelMapping\OfficeSymbolMap.cs" />
     <Compile Include="ModelMapping\PaperMap.cs" />
     <Compile Include="ModelMapping\HomeGroupModelMap.cs" />
     <Compile Include="ModelMapping\HomePageLinkMap.cs" />
@@ -1753,6 +1758,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603171602580_MoveYearFromBaseImsDocument.resx">
       <DependentUpon>201603171602580_MoveYearFromBaseImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603231514211_AddOfficeSymbol.resx">
+      <DependentUpon>201603231514211_AddOfficeSymbol.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
