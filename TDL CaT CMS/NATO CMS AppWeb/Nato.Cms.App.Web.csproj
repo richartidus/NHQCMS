@@ -1073,6 +1073,7 @@
     <Content Include="Views\MilitaryService\Details.cshtml" />
     <Content Include="Views\MilitaryService\New.cshtml" />
     <Content Include="Views\MilitaryService\Archive.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_StringList.cshtml" />
     <Content Include="Views\Logs\Index.cshtml" />
     <Content Include="Scripts\sprintf.js-1.0.3\.gitignore" />
     <Content Include="Scripts\sprintf.js-1.0.3\bower.json" />
