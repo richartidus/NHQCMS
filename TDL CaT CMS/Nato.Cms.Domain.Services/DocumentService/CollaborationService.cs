@@ -165,7 +165,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ValidateUser(user);
             if (!string.IsNullOrWhiteSpace(message))
             {
-                var collaborationMessage = new CollaborationMessage()
+                var collaborationMessage = new CollaborationMessage
                 {
                     Author = user.CmsUser,
                     Collaboration = collaboration,
