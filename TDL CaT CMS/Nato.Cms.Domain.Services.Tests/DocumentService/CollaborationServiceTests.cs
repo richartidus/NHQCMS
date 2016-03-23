@@ -50,7 +50,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             try
             {
                 collaborationService.AddMessageToCollaboration(null, "This is a message", It.IsAny<SystemUser>());
-                Assert.Fail("Argument Null Exception not thrown.");
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException ex)
             {
