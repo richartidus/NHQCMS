@@ -31,6 +31,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="OfficeSymbol"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework.</remarks>
+        protected OfficeSymbol()
+        {
+        }
+
+        /// <summary>
         /// Gets or sets the name of the office.
         /// </summary>
         public string Name
