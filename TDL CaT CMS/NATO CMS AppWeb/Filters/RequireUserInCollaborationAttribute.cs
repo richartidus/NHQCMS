@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.App.Web.Filters.Authorization
+namespace Nato.Cms.App.Web.Filters
 {
     /// <summary>
     /// Authorize attribute to require the current user be a member of the collaboration.
