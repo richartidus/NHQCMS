@@ -578,7 +578,7 @@ namespace Nato.Cms.Domain.Services.Tests
             };
 
             collaborationMailSender.NotifyCollaboratorsOfNewMessage(collaborationMessage, collaborators);
-            var emailSentToAllCollaborators = collaborators.Any(collaborator => collaborationsSentTo.Any(user => user.Id == collaborator.User.Id));
+            var emailSentToAllCollaborators = collaborators.All(collaborator => collaborationsSentTo.Any(user => user.Id == collaborator.User.Id));
             Assert.IsTrue(emailSentToAllCollaborators);
         }
 
