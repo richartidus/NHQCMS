@@ -145,7 +145,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// <returns>Mocked group for TDL CaT.</returns>
         public static CapabilityTeam GetMockGroup()
         {
-            var mockGroup = new CapabilityTeam(1, "TDL CaT")
+            var mockGroup = new CapabilityTeam("TDL CaT", 1)
             {
                 Accounts = new List<Account>()
             };

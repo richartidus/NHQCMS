@@ -31,12 +31,12 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="CapabilityTeam"/> class.
         /// </summary>
-        /// <param name="id">Id of the object</param>
         /// <param name="name">Name of the group</param>
-        public CapabilityTeam(int id, string name)
-            : base(id, name)
+        /// <param name="id">Id of the object</param>
+        public CapabilityTeam(string name, int id)
+            : base(name, id)
         {
         }
 

@@ -384,7 +384,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var supportStaff = new SupportStaff("Test Support Staff", 1);
             var groups = new List<Group>()
             {
-                new NhqGroup(1, "Test Group") { SupportStaff = supportStaff }
+                new NhqGroup("Test Group", 1) { SupportStaff = supportStaff }
             };
 
             var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groups);
@@ -443,6 +443,63 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorEmailAlreadyTaken));
+        }
+
+        /// <summary>
+        /// Ensure that an access request which requests access to a group that does not have any users (excluding a
+        /// group manager), provides an error if the user does not choose Head of Delegation.
+        /// </summary>
+        [TestMethod]
+        public void Validate_GivenIncorrectUserTypeForNonNhqc3sThatHasNoUsers_ReturnsError()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.OrganisationId = 4;
+            accessRequest.GroupId = 1;
+            accessRequest.UserType = Role.NatoUser;
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorIncorrectUserType));
+        }
+
+        /// <summary>
+        /// Ensure that an access request which requests access to a group that does not have any users (excluding
+        /// a group manager), does not provide an error if the user chooses Head of Delegation.
+        /// </summary>
+        [TestMethod]
+        public void Validate_GivenCorrectUserTypeForNonNhqc3sThatHasNoUsers_DoesNotReturnError()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.OrganisationId = 4;
+            accessRequest.GroupId = 1;
+            accessRequest.UserType = Role.NatoHeadOfDelegation;
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorIncorrectUserType));
+        }
+
+        [TestMethod]
+        public void Validate_GivenIncorrectUserTypeForNonNhqc3sThatHasUsers_ReturnsError()
+        {
+            var groups = new List<Group>()
+            {
+                new NhqGroup("Example Group", 1)
+            };
+            var groupRepo = new Mock<GenericRepository<Group>>();
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.OrganisationId = 3;
+            accessRequest.GroupId = 2;
+            accessRequest.UserType = Role.GroupManager;
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+
+            var result = validator.Validate();
+
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorIncorrectUserType));
         }
 
         /// <summary>

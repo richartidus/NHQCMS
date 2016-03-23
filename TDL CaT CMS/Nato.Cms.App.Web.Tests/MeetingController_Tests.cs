@@ -129,7 +129,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestInitialize]
         public void InitaliseTests()
         {
-            m_SampleGroup = new CapabilityTeam(1, "TDL CaT");
+            m_SampleGroup = new CapabilityTeam("TDL CaT", 1);
             m_sampleHostNation = new Nation("United Kingdom", 1) { Abbreviation = "GBR", ShortAbbreviation = "GB" };
             MockRepositoryFacade = UnitOfWorkMocker.MockUnitOfWork();
             PrepareMeetingRepository();
@@ -226,7 +226,7 @@ namespace Nato.Cms.App.Web.Tests
         public void IndexAction_Test()
         {
             var groupRepo = new Mock<GenericRepository<Group>>();
-            groupRepo.Setup(gr => gr.Get(It.IsAny<int>())).Returns(new NhqGroup(1, "Test"));
+            groupRepo.Setup(gr => gr.Get(It.IsAny<int>())).Returns(new NhqGroup("Test", 1));
             MockRepositoryFacade.RegisterMockRepository(groupRepo.Object);
             var controller = new MeetingController(
                 MockObject.Get<ILogger>(),

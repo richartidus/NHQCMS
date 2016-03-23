@@ -6,19 +6,19 @@
     public class NhqGroup : Group
     {
         /// <summary>
-        /// Represents a NATO HQ group
+        /// Initializes a new instance of the <see cref="NhqGroup"/> class.
         /// </summary>
-        protected NhqGroup()
+        /// <param name="id">The id of the group.</param>
+        /// <param name="name">The name of the group.</param>
+        public NhqGroup(string name, int id)
+            : base(name, id)
         {
         }
 
         /// <summary>
         /// Represents a NATO HQ group
         /// </summary>
-        /// <param name="id"></param>
-        /// <param name="name"></param>
-        public NhqGroup(int id, string name)
-            : base(id, name)
+        protected NhqGroup()
         {
         }
 
