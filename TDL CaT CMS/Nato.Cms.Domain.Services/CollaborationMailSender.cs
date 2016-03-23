@@ -210,13 +210,13 @@ namespace Nato.Cms.Domain.Services
                     message.TimeSubmitted.ToLongTimeString());
 
                 _notificationService.SendNotification(
-                collaborator.User,
-                message.Collaboration.Revision.Document.SubmittedTo(),
-                Notification.Categories.Information,
-                _notificationMessage,
-                "Documents",
-                "Document",
-                message.Collaboration.Revision.Document.Id);
+                    collaborator.User,
+                    message.Collaboration.Revision.Document.SubmittedTo(),
+                    Notification.Categories.Information,
+                    _notificationMessage,
+                    "Documents",
+                    "Document",
+                    message.Collaboration.Revision.Document.Id);
             }
         }
 
