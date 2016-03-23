@@ -200,7 +200,6 @@ namespace Nato.Cms.Domain.Services
         /// <param name="collaborators">Collaborators that are to be notified.</param>
         public void NotifyCollaboratorsOfNewMessage(CollaborationMessage message, IEnumerable<Collaborator> collaborators)
         {
-            var emailHandler = _notificationService.GetEmailHandler();
             var authorName = $"{message.Author.FirstName} {message.Author.LastName}";
             foreach (var collaborator in collaborators)
             {
