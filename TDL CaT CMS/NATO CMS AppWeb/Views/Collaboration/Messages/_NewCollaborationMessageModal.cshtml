@@ -7,7 +7,7 @@
                 <h4 class="modal-title">Add Collaboration Message</h4>
             </div>
             @using (Ajax.BeginForm("AddMessage", "Collaboration", FormMethod.Post,
-            new AjaxOptions()
+            new AjaxOptions
             {
                 HttpMethod = "post",
                 InsertionMode = InsertionMode.Replace,
@@ -19,7 +19,6 @@
                     <div class="row-fluid">
                         <div class="alert alert-info" role="alert">
                             <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-                            <strong>Warning -</strong>
                             <span>This message will be shown to all members of the collaboration.</span>
                         </div>
                     </div>
