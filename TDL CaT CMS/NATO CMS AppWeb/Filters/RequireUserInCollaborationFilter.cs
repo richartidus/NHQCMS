@@ -95,7 +95,7 @@ namespace Nato.Cms.App.Web.Filters
         /// </summary>
         /// <returns>Boolean value indicating whether the user is authorized or not.</returns>
         /// <param name="context">The context the authorization is running in.</param>
-        /// <param name="unitOfWork">The unit of work that the </param>
+        /// <param name="unitOfWork">The unit of work that is used for database interaction.</param>
         private bool UserIsAuthorised(AuthorizationContext context, UnitOfWork unitOfWork)
         {
             var id = Convert.ToInt32(context.Controller.ValueProvider.GetValue(_idProperty).AttemptedValue);
