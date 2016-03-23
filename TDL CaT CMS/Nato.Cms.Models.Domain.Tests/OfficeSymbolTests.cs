@@ -35,7 +35,8 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             null,
             string.Empty,
-            "    "
+            "    ",
+            "not a valid name"
         };
 
         /// <summary>
