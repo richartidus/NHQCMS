@@ -10,7 +10,7 @@ namespace Nato.Cms.App.Web.Filters
         /// <summary>
         /// Initializes a new instance of the <see cref="RequireUserInCollaborationAttribute"/> class.
         /// </summary>
-        /// <param name="collaborationProperty">The Id of the collaboration that the user is required to be a member of.</param>
+        /// <param name="collaborationProperty">The name of the id property of the collaboration that the user is required to be a member of.</param>
         public RequireUserInCollaborationAttribute(string collaborationProperty)
         {
             CollaborationProperty = collaborationProperty;
