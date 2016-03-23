@@ -3,7 +3,7 @@
     /// <summary>
     /// Test class for classes that derive from the <see cref="DocumentOwner"/> class.
     /// </summary>
-    public static class DocumentOwnerModel
+    public static class DocumentOwnerModels
     {
         /// <summary>
         /// Return a valid new <see cref="NatoBody"/> for test cases.
@@ -13,6 +13,15 @@
         public static NatoBody GetValidNatoBody(int natoBodyId)
         {
             return new NatoBody("New Body", natoBodyId);
+        }
+
+        /// <summary>
+        /// Gets a <see cref="SupportStaff"/> which is considered to be valid in tests.
+        /// </summary>
+        /// <returns>Support staff that is considered valid in tests.</returns>
+        public static SupportStaff GetValidSupportStaff()
+        {
+            return new SupportStaff("A Support Staff", 1);
         }
     }
 }

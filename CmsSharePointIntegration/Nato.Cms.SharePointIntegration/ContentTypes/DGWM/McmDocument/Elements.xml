@@ -10,6 +10,7 @@
       <FieldRef ID="{6f30e42d-1f08-4bda-8dca-c6ecd4743434}" DisplayName="Document Enclosures" Required="FALSE" Name="DocumentEnclosures" />
       <FieldRef ID="{cc7761d5-4307-435e-a17a-2126a5deda61}" DisplayName="Copy To" Required="FALSE" Name="CopyTo" />
       <FieldRef ID="{474bb98e-2a4e-4c9c-a6f8-d73c6d1f7499}" DisplayName="Action Officer Name" Required="TRUE" Name="ActionOfficerName" />
+      <FieldRef ID="{99b1565a-a135-434a-9cc3-24f48d72316a}" DisplayName="TTE Number" Required="FALSE" Name="TteNumber" />
     </FieldRefs>
     <DocumentTemplate TargetName="~site/OfficeDocuments/Templates/DGWM/MCM.docx" />
   </ContentType>

@@ -79,7 +79,8 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
                 Title = _viewModel.Title,
                 ActionOfficer = actionOfficer,
                 FrenchTranslationRequired = _viewModel.FrenchTranslationRequired.Value,
-                Remarks = _viewModel.Remarks
+                Remarks = _viewModel.Remarks,
+                TteNumber = _viewModel.TteNumber
             };
         }
 
