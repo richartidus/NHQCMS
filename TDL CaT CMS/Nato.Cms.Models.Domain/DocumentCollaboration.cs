@@ -11,7 +11,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentCollaboration"/> class.
         /// </summary>
-        public DocumentCollaboration()
+        protected DocumentCollaboration()
         {
         }
 
@@ -20,7 +20,6 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         /// <param name="endDate">End date of the collaboration</param>
         /// <param name="revision">Revision of document to be collaborated on</param>
-        /// <param name="collaborators">Collaborators working on the document</param>
         public DocumentCollaboration(DateTime endDate, Revision revision)
         {
             TargetEndDate = endDate;
