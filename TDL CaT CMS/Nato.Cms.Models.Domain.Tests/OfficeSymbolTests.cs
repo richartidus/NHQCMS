@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Models.Domain.Tests.MockModels;
 
@@ -11,19 +12,45 @@ namespace Nato.Cms.Models.Domain.Tests
     public class OfficeSymbolTests
     {
         /// <summary>
+        /// Array of valid values for <see cref="OfficeSymbol.Name"/>.
+        /// </summary>
+        private static readonly string[] ValidNames =
+        {
+            "ISB",
+            "C3TGB",
+            "SC3IB"
+        };
+
+        /// <summary>
+        /// Valid value for <see cref="OfficeSymbol.Name"/> but has whitespace surrounding it.
+        /// </summary>
+        /// <remarks>Uses the first item in <see cref="ValidNames"/> as the valid name.</remarks>
+        private static readonly string ValidNameWithWhitespace =
+            $"   {ValidNames.First()}   ";
+
+        /// <summary>
+        /// Array of invalid values for <see cref="OfficeSymbol.Name"/>.
+        /// </summary>
+        private static readonly string[] InvalidNames =
+        {
+            null,
+            string.Empty,
+            "    "
+        };
+
+        /// <summary>
+        /// Invalid length string for <see cref="OfficeSymbol.Name"/>.
+        /// </summary>
+        private static readonly string InvalidLongName =
+            new string('A', OfficeSymbol.NameMaxLength + 1);
+
+        /// <summary>
         /// Ensure that the constructor correctly sets the <see cref="OfficeSymbol.Name"/> property.
         /// </summary>
         [TestMethod]
         public void Constructor_GivenValidNames_StoresName()
         {
-            var validNames = new[]
-            {
-                "ISB",
-                "C3TGB",
-                "SC3IB"
-            };
-
-            foreach (var validName in validNames)
+            foreach (var validName in ValidNames)
             {
                 var officeSymbol = new OfficeSymbol(validName);
                 Assert.AreEqual(validName, officeSymbol.Name);
@@ -36,14 +63,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void Constructor_GivenInvalidNames_Throws()
         {
-            var invalidNames = new[]
-            {
-                null,
-                string.Empty,
-                "    "
-            };
-
-            foreach (var invalidName in invalidNames)
+            foreach (var invalidName in InvalidNames)
             {
                 try
                 {
@@ -63,12 +83,9 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void Constructor_GivenValidNameWithWhitespace_TrimsWhitespace()
         {
-            var validName = OfficeSymbolModels.GetValidOfficeSymbol().Name;
-            var validNameWithWhitespace = $"   {validName}   ";
+            var officeSymbol = new OfficeSymbol(ValidNameWithWhitespace);
 
-            var officeSymbol = new OfficeSymbol(validNameWithWhitespace);
-
-            Assert.AreEqual(validName, officeSymbol.Name);
+            Assert.AreEqual(ValidNames.First(), officeSymbol.Name);
         }
 
         /// <summary>
@@ -77,11 +94,9 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void Constructor_GivenNameWithInvalidLength_Throws()
         {
-            var invalidLongName = new string('A', OfficeSymbol.NameMaxLength + 1);
-
             try
             {
-                new OfficeSymbol(invalidLongName);
+                new OfficeSymbol(InvalidLongName);
                 Assert.Fail($"{nameof(ArgumentException)} was not thrown.");
             }
             catch (ArgumentException)
@@ -97,14 +112,8 @@ namespace Nato.Cms.Models.Domain.Tests
         public void Name_GivenValidNames_StoresName()
         {
             var officeSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
-            var validNames = new[]
-            {
-                "ISB",
-                "C3TGB",
-                "SC3IB"
-            };
 
-            foreach (var validName in validNames)
+            foreach (var validName in ValidNames)
             {
                 officeSymbol.Name = validName;
                 Assert.AreEqual(validName, officeSymbol.Name);
@@ -118,14 +127,8 @@ namespace Nato.Cms.Models.Domain.Tests
         public void Name_GivenInvalidNames_Throws()
         {
             var officeSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
-            var invalidNames = new[]
-            {
-                null,
-                string.Empty,
-                "    "
-            };
 
-            foreach (var invalidName in invalidNames)
+            foreach (var invalidName in InvalidNames)
             {
                 try
                 {
@@ -146,12 +149,10 @@ namespace Nato.Cms.Models.Domain.Tests
         public void Name_GivenValidNameWithWhitespace_TrimsWhitespace()
         {
             var officeSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
-            var validName = OfficeSymbolModels.GetValidOfficeSymbol().Name;
-            var validNameWithWhitespace = $"   {validName}   ";
 
-            officeSymbol.Name = validNameWithWhitespace;
+            officeSymbol.Name = ValidNameWithWhitespace;
 
-            Assert.AreEqual(validName, officeSymbol.Name);
+            Assert.AreEqual(ValidNames.First(), officeSymbol.Name);
         }
 
         /// <summary>
@@ -161,11 +162,10 @@ namespace Nato.Cms.Models.Domain.Tests
         public void Name_GivenInvalidLength_Throws()
         {
             var officeSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
-            var invalidLongName = new string('A', OfficeSymbol.NameMaxLength + 1);
 
             try
             {
-                officeSymbol.Name = invalidLongName;
+                officeSymbol.Name = InvalidLongName;
                 Assert.Fail($"{nameof(ArgumentException)} was not thrown.");
             }
             catch (ArgumentException)
