@@ -450,23 +450,25 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult returnResult = PartialView("~/Views/Collaboration/Messages/_NewCollaborationMessageModalBody.cshtml", viewModel);
             if (ModelState.IsValid)
             {
-                var transaction = GetRepository<DocumentCollaboration>().BeginTransaction();
-                try
+                using (var transaction = GetRepository<DocumentCollaboration>().BeginTransaction())
                 {
-                    var collaboration = GetRepository<DocumentCollaboration>().Get(viewModel.CollaborationId);
-                    CollaborationService.AddMessageToCollaboration(collaboration, viewModel.Message, GetCurrentUser());
-                    returnResult = Json(new { success = true });
-                    transaction.Commit();
-                }
-                catch (Exception ex)
-                {
-                    var errorReference = Logger.LogUnhandledException(ex);
-                    ModelState.AddModelError(
-                        string.Empty,
-                        string.Format(
-                            "An error has occurred. Please contact your System Administrator. \n Error Reference - {0}",
-                            errorReference));
-                    transaction.Rollback();
+                    try
+                    {
+                        var collaboration = GetRepository<DocumentCollaboration>().Get(viewModel.CollaborationId);
+                        CollaborationService.AddMessageToCollaboration(collaboration, viewModel.Message, GetCurrentUser());
+                        returnResult = Json(new { success = true });
+                        transaction.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        var errorReference = Logger.LogUnhandledException(ex);
+                        ModelState.AddModelError(
+                            string.Empty,
+                            string.Format(
+                                "An error has occurred. Please contact your System Administrator. \n Error Reference - {0}",
+                                errorReference));
+                        transaction.Rollback();
+                    }
                 }
             }
 
