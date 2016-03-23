@@ -15,12 +15,7 @@ namespace Nato.Cms.Domain.Services
     public class CollaborationMailSender : ICollaborationMailSender
     {
         /// <summary>
-        /// The subject line for when a new collaboration message has been created.
-        /// </summary>
-        private const string NewCollaborationMessageSubject = "[CMS System Alert] New Collaboration Message";
-
-        /// <summary>
-        /// The email content for when a new collaboraiton message has been created.
+        /// The email content for when a new collaboration message has been created.
         /// </summary>
         private const string NewCollaborationMessageBody =
             @"{0} has added a new message for the collaboration on document: {1}, at {2}.";
