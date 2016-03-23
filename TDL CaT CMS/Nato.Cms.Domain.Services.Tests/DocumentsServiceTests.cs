@@ -562,7 +562,7 @@ namespace Nato.Cms.Domain.Services.Tests
             .Callback<User, Group, Notification.Categories, string, string, string, int?>(
                 (user, group, category, message, controller, action, actionId) => collaborationsSentTo.Add(user));
 
-            var revision = RevisionModels.GetValidRevisionWithDocument(GetTestDocument());
+            var revision = RevisionModels.GetValidRevisionWithDocument(DocumentModels.GetValidAc322DocumentModel(1));
             var collaborationMailSender = new CollaborationMailSender(notificationService.Object);
             var collaborationMessage = new CollaborationMessage()
             {
@@ -598,24 +598,6 @@ namespace Nato.Cms.Domain.Services.Tests
                 It.IsAny<string>(),
                 It.IsAny<string>(),
                 It.IsAny<int>()));
-        }
-
-        /// <summary>
-        /// Return a test document.
-        /// </summary>
-        /// <returns>Test document for use within unit tests. </returns>
-        private Ac322Document GetTestDocument()
-        {
-            return new Ac322Document(
-                    1,
-                    1,
-                    Ac322DocumentSubType.Addendum,
-                    CommunityModels.GetValidCommunity(),
-                    GroupModels.GetValidGroup(),
-                    UserModels.GetValidUser(),
-                    "Bl2342342342",
-                     new NatoBody("Test", 1),
-                     new PaperDocumentType("Type", false));
         }
     }
 }
