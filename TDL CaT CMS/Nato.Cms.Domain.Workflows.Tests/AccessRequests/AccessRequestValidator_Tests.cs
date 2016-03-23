@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -17,6 +18,21 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     [TestClass]
     public class AccessRequestValidator_Tests
     {
+        /// <summary>
+        /// List of Nation entities which are to be returned by <see cref="UnitOfWork"/> interaction.
+        /// </summary>
+        private List<Nation> _nationRepoEntities;
+
+        /// <summary>
+        /// List of Group entities which are to be returned by <see cref="UnitOfWork"/> interaction.
+        /// </summary>
+        private List<Group> _groupRepoEntities;
+
+        /// <summary>
+        /// List of Account entities which are to be returned by <see cref="UnitOfWork"/> interaction.
+        /// </summary>
+        private List<Account> _accountRepoEntities;
+
         /// <summary>
         /// Mock unit of work
         /// </summary>
@@ -40,6 +56,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             m_UnitOfWorkMocker.RegisterMockRepository<User>(UnitOfWorkMocker.MockUserSetup().Object);
             m_UnitOfWorkMocker.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
             m_UnitOfWorkMocker.RegisterMockRepository(GetMockMilitaryServiceRepo().Object);
+            _nationRepoEntities = new List<Nation>();
+            _accountRepoEntities = new List<Account>();
+            _groupRepoEntities = new List<Group>();
         }
 
         /// <summary>
@@ -447,7 +466,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
         /// <summary>
         /// Ensure that an access request which requests access to a group that does not have any users (excluding a
-        /// group manager), provides an error if the user does not choose Head of Delegation.
+        /// group manager), provides an error if the user does not choose <see cref="Role.NatoHeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
         public void Validate_GivenIncorrectUserTypeForNonNhqc3sThatHasNoUsers_ReturnsError()
@@ -466,7 +485,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
         /// <summary>
         /// Ensure that an access request which requests access to a group that does not have any users (excluding
-        /// a group manager), does not provide an error if the user chooses Head of Delegation.
+        /// a group manager), does not provide an error if the user chooses <see cref="Role.NatoHeadOfDelegation"/>
         /// </summary>
         [TestMethod]
         public void Validate_GivenCorrectUserTypeForNonNhqc3sThatHasNoUsers_DoesNotReturnError()
@@ -482,18 +501,37 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             Assert.IsFalse(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorIncorrectUserType));
         }
 
+        /// <summary>
+        /// Ensure that an access request which requests access to a group that has users, provides an
+        /// error if the user attempts to choose a role other than <see cref="Role.NatoHeadOfDelegation"/> or
+        /// <see cref="Role.NatoUser"/>.
+        /// </summary>
         [TestMethod]
         public void Validate_GivenIncorrectUserTypeForNonNhqc3sThatHasUsers_ReturnsError()
         {
-            var groups = new List<Group>()
+            _groupRepoEntities.Add(new NhqGroup("Example Group", 1));
+            _nationRepoEntities.Add(new Nation("Test Nation", 1));
+            var user = new User(1) { Nationality = _nationRepoEntities.First() };
+            var account = new Account(1)
             {
-                new NhqGroup("Example Group", 1)
+                Group = _groupRepoEntities.First(),
+                Status = Account.AccountStatus.Activated,
+                Role = Role.NatoUser,
+                User = user
             };
-            var groupRepo = new Mock<GenericRepository<Group>>();
+            _accountRepoEntities.Add(account);
+
+            var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(_groupRepoEntities);
+            var nationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(_nationRepoEntities);
+            var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(_accountRepoEntities);
+
+            m_UnitOfWorkMocker.RegisterMockRepository(nationRepo.Object);
+            m_UnitOfWorkMocker.RegisterMockRepository(groupRepo.Object);
+            m_UnitOfWorkMocker.RegisterMockRepository(accountRepo.Object);
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = 3;
-            accessRequest.GroupId = 2;
+            accessRequest.GroupId = 1;
             accessRequest.UserType = Role.GroupManager;
             var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
 
