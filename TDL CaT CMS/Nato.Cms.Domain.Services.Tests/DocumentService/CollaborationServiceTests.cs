@@ -83,21 +83,21 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         [TestMethod]
         public void AddMessageToCollaboration_GivenEmptyString_DoesNotSaveMessage()
         {
-            var saveCalled = false;
             var documentCollaborationRepo = new Mock<GenericRepository<DocumentCollaboration>>();
-            documentCollaborationRepo.Setup(repo => repo.Save(It.IsAny<DocumentCollaboration>()))
-                .Callback<DocumentCollaboration>((documentCollaboration) => saveCalled = true);
             _unitOfWork.RegisterMockRepository(documentCollaborationRepo.Object);
             var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
             var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision());
 
             collaborationService.AddMessageToCollaboration(collaboration, string.Empty, SystemUserModels.GetValidSystemUser());
 
-            Assert.IsFalse(saveCalled);
+            documentCollaborationRepo.Verify(repo => repo.Save(It.IsAny<DocumentCollaboration>()), Times.Never);
         }
 
+        /// <summary>
+        /// Ensure that providing a message saves the message with intended properties.
+        /// </summary>
         [TestMethod]
-        public void AddMessageToCollaboration_GivenEmptyString_SavesMessageWithIntendedProperties()
+        public void AddMessageToCollaboration_GivenMessage_SavesMessageWithIntendedProperties()
         {
             var collaborationMessageContent = "This is an example message that is be added to the collaboration.";
             var messageUser = SystemUserModels.GetValidSystemUser();
