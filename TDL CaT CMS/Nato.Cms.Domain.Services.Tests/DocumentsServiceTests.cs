@@ -591,13 +591,13 @@ namespace Nato.Cms.Domain.Services.Tests
         private ISetup<INotificationService> SetupSendNotificationService(Mock<INotificationService> mock)
         {
             return mock.Setup(service => service.SendNotification(
-            It.IsAny<User>(),
-            It.IsAny<Group>(),
-            It.IsAny<Notification.Categories>(),
-            It.IsAny<string>(),
-            It.IsAny<string>(),
-            It.IsAny<string>(),
-            It.IsAny<int>()));
+                It.IsAny<User>(),
+                It.IsAny<Group>(),
+                It.IsAny<Notification.Categories>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<int>()));
         }
 
         /// <summary>
