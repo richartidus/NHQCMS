@@ -1,6 +1,7 @@
 ﻿@model Nato.Cms.App.Web.Models.NewCollaborationMessageViewModel
 <div class="form-group">
     <div class="col-md-12">
+        @Html.AntiForgeryToken()
         @Html.ValidationSummary(false, string.Empty, new { @class = "alert alert-danger" })
     </div>
     @Html.LabelFor(model => model.Message, new { @class = "col-sm-2 control-label" })

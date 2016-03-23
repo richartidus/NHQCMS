@@ -444,6 +444,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View or JSON data containing the success or failures of the request.</returns>
         [RequireUserInCollaboration("CollaborationId")]
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult AddMessage(NewCollaborationMessageViewModel viewModel)
         {
             ActionResult returnResult = PartialView("~/Views/Collaboration/Messages/_NewCollaborationMessageModalBody.cshtml", viewModel);
