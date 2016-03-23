@@ -1,12 +1,10 @@
 ﻿using System;
-using System.Collections.Specialized;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Domain.Services.UserService;
 using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Services
