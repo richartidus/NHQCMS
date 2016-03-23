@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.Filters
                     {
                         Title = "Access Denied",
                         Message =
-                            "You are not a member of the required group or do not have the required role to access this page."
+                            "You are not a member of the requested collaboration."
                     };
 
                     filterContext.Result = errorAlert.ErrorViewResult;
