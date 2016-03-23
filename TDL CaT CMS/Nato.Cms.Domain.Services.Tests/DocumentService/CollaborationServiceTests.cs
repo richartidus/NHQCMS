@@ -91,7 +91,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
             var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision());
 
-            collaborationService.AddMessageToCollaboration(collaboration, "", SystemUserModels.GetValidSystemUser());
+            collaborationService.AddMessageToCollaboration(collaboration, string.Empty, SystemUserModels.GetValidSystemUser());
 
             Assert.IsFalse(saveCalled);
         }
