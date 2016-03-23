@@ -37,7 +37,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            return View();
+            var symbols = GetRepository<OfficeSymbol>().Get();
+            return View(symbols);
         }
     }
 }
