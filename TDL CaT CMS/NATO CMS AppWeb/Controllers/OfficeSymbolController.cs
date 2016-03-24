@@ -153,5 +153,15 @@ namespace Nato.Cms.App.Web.Controllers
 
             return result;
         }
+
+        /// <summary>
+        /// Gets a list of all archived <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <returns>View containing table of results.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            return View(_officeSymbolService.GetInactiveSymbols());
+        }
     }
 }
