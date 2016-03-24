@@ -12,7 +12,7 @@ namespace Nato.Cms.Data.Migrations
                 c => new
                     {
                         Id = c.Int(nullable: false, identity: true),
-                        Name = c.String(nullable: false, maxLength: 10),
+                        Name = c.String(nullable: false, maxLength: 25),
                         Archived = c.Boolean(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
