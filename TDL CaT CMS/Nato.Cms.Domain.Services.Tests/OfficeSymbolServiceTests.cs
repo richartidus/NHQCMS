@@ -33,7 +33,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that the <see cref="OfficeSymbolService.Save"/> method throws if a the
+        /// Ensure that the <see cref="OfficeSymbolService.Save"/> method throws if the
         /// <see cref="OfficeSymbol.Name"/> is already in the data store.
         /// </summary>
         [TestMethod]
