@@ -3,6 +3,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
@@ -15,6 +16,11 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class OfficeSymbolController : CmsController
     {
+        /// <summary>
+        /// Service to work with <see cref="OfficeSymbol"/> objects.
+        /// </summary>
+        private readonly OfficeSymbolService _officeSymbolService;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="OfficeSymbolController"/> class.
         /// </summary>
@@ -29,6 +35,7 @@ namespace Nato.Cms.App.Web.Controllers
             IProfileService profileService)
             : base(logger, unitOfWork, membershipService, profileService)
         {
+            _officeSymbolService = new OfficeSymbolService(GetRepository<OfficeSymbol>());
         }
 
         /// <summary>
