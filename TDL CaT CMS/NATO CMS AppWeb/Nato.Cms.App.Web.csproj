@@ -231,6 +231,7 @@
     <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
+    <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\ArchiveOfficeSymbolViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModel.cs" />
     <Compile Include="Models\PendingAccountApprovalViewModel.cs" />
@@ -1089,6 +1090,7 @@
     <Content Include="Views\OfficeSymbol\Index.cshtml" />
     <Content Include="Views\OfficeSymbol\New.cshtml" />
     <Content Include="Views\OfficeSymbol\Archive.cshtml" />
+    <None Include="Views\OfficeSymbol\Update.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

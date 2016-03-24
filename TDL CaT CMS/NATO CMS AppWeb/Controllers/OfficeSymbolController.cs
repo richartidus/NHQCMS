@@ -114,5 +114,17 @@ namespace Nato.Cms.App.Web.Controllers
 
             return RedirectToAction("Index");
         }
+
+        /// <summary>
+        /// Gets the view to update an <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="id">Database ID of the office symbol to update.</param>
+        /// <returns>Form to update the symbol.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var officeSymbol = _officeSymbolService.GetActiveSymbol(id);
+            return View(new UpdateOfficeSymbolViewModel(officeSymbol));
+        }
     }
 }

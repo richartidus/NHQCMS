@@ -26,7 +26,7 @@
             @foreach (var officeSymbol in Model)
             {
                 <tr>
-                    <td>@officeSymbol.Name</td>
+                    <td>@Html.ActionLink(officeSymbol.Name, "Update", new { id = officeSymbol.Id })</td>
                     <td class="text-right">
                         @Html.ActionLink(
                             "Archive",
