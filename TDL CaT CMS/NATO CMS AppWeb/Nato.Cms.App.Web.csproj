@@ -231,6 +231,7 @@
     <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
+    <Compile Include="Models\OfficeSymbols\ArchiveOfficeSymbolViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModel.cs" />
     <Compile Include="Models\PendingAccountApprovalViewModel.cs" />
     <Compile Include="Models\RequestResetPasswordViewModel.cs" />
@@ -1087,6 +1088,7 @@
     <Content Include="Scripts\sprintf.js-1.0.3\README.md" />
     <Content Include="Views\OfficeSymbol\Index.cshtml" />
     <Content Include="Views\OfficeSymbol\New.cshtml" />
+    <Content Include="Views\OfficeSymbol\Archive.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

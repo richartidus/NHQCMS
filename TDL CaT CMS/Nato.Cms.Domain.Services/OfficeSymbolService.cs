@@ -36,6 +36,16 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Archives an <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="officeSymbol">The office symbol to archive.</param>
+        /// <param name="archived">True to archive, false to unarchive.</param>
+        public void Archive(OfficeSymbol officeSymbol, bool archived = true)
+        {
+            _officeSymbolRepository.Archive(officeSymbol);
+        }
+
+        /// <summary>
         /// Ensures that a <see cref="OfficeSymbol"/> is in a valid state to be committed
         /// to a data store.
         /// </summary>
