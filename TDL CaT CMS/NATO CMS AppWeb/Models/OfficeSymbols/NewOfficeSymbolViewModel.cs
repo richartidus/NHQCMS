@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         /// </summary>
         [Required]
         [MaxLength(
-            Cms.Models.Domain.OfficeSymbol.NameMaxLength,
+            OfficeSymbol.NameMaxLength,
             ErrorMessage = "{0} cannot exceed {1} characters.")]
         [RegularExpression(
             CommonRegex.UppercaseAlphaNumericHyphenAmpersandExpression,
