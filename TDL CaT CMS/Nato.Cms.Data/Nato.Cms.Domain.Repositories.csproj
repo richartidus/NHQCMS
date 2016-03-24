@@ -912,6 +912,10 @@
     <Compile Include="Migrations\201603171602580_MoveYearFromBaseImsDocument.Designer.cs">
       <DependentUpon>201603171602580_MoveYearFromBaseImsDocument.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201603221002342_AddTteNumberToMcmDocument.cs" />
+    <Compile Include="Migrations\201603221002342_AddTteNumberToMcmDocument.Designer.cs">
+      <DependentUpon>201603221002342_AddTteNumberToMcmDocument.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201603231514211_AddOfficeSymbol.cs" />
     <Compile Include="Migrations\201603231514211_AddOfficeSymbol.Designer.cs">
       <DependentUpon>201603231514211_AddOfficeSymbol.cs</DependentUpon>
@@ -1758,6 +1762,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603171602580_MoveYearFromBaseImsDocument.resx">
       <DependentUpon>201603171602580_MoveYearFromBaseImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603221002342_AddTteNumberToMcmDocument.resx">
+      <DependentUpon>201603221002342_AddTteNumberToMcmDocument.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603231514211_AddOfficeSymbol.resx">
       <DependentUpon>201603231514211_AddOfficeSymbol.cs</DependentUpon>

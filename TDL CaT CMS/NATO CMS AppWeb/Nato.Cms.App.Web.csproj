@@ -204,10 +204,12 @@
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
+    <Compile Include="Models\Documents\McmDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\StandardImsDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
+    <Compile Include="Models\McmDocumentViewModel.cs" />
     <Compile Include="Models\MilitaryServiceViewModel.cs" />
     <Compile Include="Models\NewCollaborationMessageViewModel.cs" />
     <Compile Include="Models\NewDocument\Builder\NewMcmDocumentViewModelToDetailsModelBuilder.cs" />
@@ -1087,6 +1089,7 @@
     <Content Include="Scripts\sprintf.js-1.0.3\LICENSE" />
     <Content Include="Scripts\sprintf.js-1.0.3\package.json" />
     <Content Include="Scripts\sprintf.js-1.0.3\README.md" />
+    <Content Include="Views\Documents\McmDocument.cshtml" />
     <Content Include="Views\OfficeSymbol\Index.cshtml" />
     <Content Include="Views\OfficeSymbol\New.cshtml" />
     <Content Include="Views\OfficeSymbol\Archive.cshtml" />
