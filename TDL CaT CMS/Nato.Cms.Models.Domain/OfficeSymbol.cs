@@ -12,7 +12,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Maximum length for <see cref="Name"/>.
         /// </summary>
-        public const int NameMaxLength = 10;
+        public const int NameMaxLength = 25;
 
         /// <summary>
         /// Member variable for the <see cref="Name"/> property.
@@ -57,10 +57,10 @@ namespace Nato.Cms.Models.Domain
 
                 value = value.Trim();
 
-                if (!Regex.IsMatch(value, CommonRegex.UppercaseAlphaNumericExpression))
+                if (!Regex.IsMatch(value, CommonRegex.UppercaseAlphaNumericHyphenAmpersandExpression))
                 {
                     throw new ArgumentException(
-                        $"Value must match the regex expression: {CommonRegex.UppercaseAlphaNumericExpression}",
+                        $"Value must match the regex expression: {CommonRegex.UppercaseAlphaNumericHyphenAmpersandExpression}",
                         nameof(Name));
                 }
 

@@ -16,9 +16,26 @@ namespace Nato.Cms.Models.Domain.Tests
         /// </summary>
         private static readonly string[] ValidNames =
         {
-            "ISB",
-            "C3TGB",
-            "SC3IB"
+            "CMC",
+            "CMC-DCMC",
+            "IMS-OPS",
+            "IMS-O&P-COB",
+            "IMS-O&P-DD",
+            "IMAS-CS-CPPB-P&PS",
+            "IMS-L&R-I&FB-FS",
+            "IMS-L&R-I&FB-IS",
+            "IMS-L&R-MB-PES",
+            "IMS-EXCO",
+            "IMS-INT-DSS",
+            "IMS-L&R-MED",
+            "IMS-DGIMS",
+            "IMS-CMC",
+            "NHQC3S-EXCO",
+            "NHQC3S-ISB",
+            "NHQC3S-SC3IB",
+            "NHQC3S-IACDB",
+            "NHQC3S-ORPB",
+            "NHQC3S-PPAB"
         };
 
         /// <summary>

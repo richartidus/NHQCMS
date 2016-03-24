@@ -46,8 +46,8 @@
         public const string UppercaseAlphaExpression = @"^[A-Z]+$";
 
         /// <summary>
-        /// Regular expression to validate for upper case characters and numerical.
+        /// Regular expression to validate for upper case characters, numbers, hyphens and ampersands.
         /// </summary>
-        public const string UppercaseAlphaNumericExpression = "^[A-Z0-9]+$";
+        public const string UppercaseAlphaNumericHyphenAmpersandExpression = @"^[A-Z0-9\-&]+$";
     }
 }
