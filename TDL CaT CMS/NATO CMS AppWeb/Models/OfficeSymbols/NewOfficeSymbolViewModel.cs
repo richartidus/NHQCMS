@@ -19,5 +19,14 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
             CommonRegex.UppercaseAlphaNumericHyphenAmpersandExpression,
             ErrorMessage = "{0} may only contain upper case letters, numbers, hyphens and ampersands.")]
         public string Name { get; set; }
+
+        /// <summary>
+        /// Converts the view model to a <see cref="OfficeSymbol"/> domain model.
+        /// </summary>
+        /// <returns>View model as a domain model.</returns>
+        public OfficeSymbol ToDomainModel()
+        {
+            return new OfficeSymbol(Name);
+        }
     }
 }
