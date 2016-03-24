@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Data;
@@ -86,6 +87,70 @@ namespace Nato.Cms.Domain.Services.Tests
             officeSymbolService.Archive(unarchivedSymbol);
 
             mockRepository.Verify(repository => repository.Archive(unarchivedSymbol), Times.Once);
+        }
+
+        /// <summary>
+        /// Ensure that the <see cref="OfficeSymbolService.GetActiveSymbol"/> method returns
+        /// the symbol when an unarchived ID is provided.
+        /// </summary>
+        [TestMethod]
+        public void GetActiveSymbol_ActiveId_Returns()
+        {
+            var expectedSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
+            var sampleSymbols = new[] { expectedSymbol };
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(sampleSymbols);
+            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            var officeSymbol = officeSymbolService.GetActiveSymbol(expectedSymbol.Id);
+
+            Assert.AreEqual(expectedSymbol, officeSymbol);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="OfficeSymbolService.GetActiveSymbol"/> throws if
+        /// the ID of an archived symbol is provided.
+        /// </summary>
+        [TestMethod]
+        public void GetActiveSymbol_InactiveId_Throws()
+        {
+            var inactiveSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
+            inactiveSymbol.Archived = true;
+            var sampleSymbols = new[] { inactiveSymbol };
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(sampleSymbols);
+            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            try
+            {
+                officeSymbolService.GetActiveSymbol(inactiveSymbol.Id);
+                Assert.Fail($"{nameof(EntityNotFoundException)} not thrown.");
+            }
+            catch (EntityNotFoundException)
+            {
+                // Expected.
+            }
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="OfficeSymbolService.GetActiveSymbol"/> throws if
+        /// a non-existent ID is provided.
+        /// </summary>
+        [TestMethod]
+        public void GetActiveSymbol_NonExistentId_Throws()
+        {
+            const int nonExistentId = 1234;
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(
+                new List<OfficeSymbol>());
+            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            try
+            {
+                officeSymbolService.GetActiveSymbol(nonExistentId);
+                Assert.Fail($"{nameof(EntityNotFoundException)} not thrown.");
+            }
+            catch (EntityNotFoundException)
+            {
+                // Expected.
+            }
         }
     }
 }

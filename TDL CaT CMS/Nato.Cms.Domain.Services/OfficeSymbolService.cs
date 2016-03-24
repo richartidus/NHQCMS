@@ -7,7 +7,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.Domain.Services
 {
     /// <summary>
-    /// Service for working with instances of <see cref="OfficeSymbol"/>
+    /// Service for working with instances of <see cref="OfficeSymbol"/>.
     /// </summary>
     public class OfficeSymbolService
     {
@@ -23,6 +23,28 @@ namespace Nato.Cms.Domain.Services
         public OfficeSymbolService(GenericRepository<OfficeSymbol> officeSymbolRepository)
         {
             _officeSymbolRepository = officeSymbolRepository;
+        }
+
+        /// <summary>
+        /// Gets an active (unarchived) <see cref="OfficeSymbol"/> from the repository.
+        /// </summary>
+        /// <param name="id">Data store ID of the symbol to retrieve.</param>
+        /// <returns>Retrieved symbol.</returns>
+        public OfficeSymbol GetActiveSymbol(int id)
+        {
+            var activeSymbol = _officeSymbolRepository
+                .Get(officeSymbol =>
+                    officeSymbol.Id == id
+                    && !officeSymbol.Archived)
+                .SingleOrDefault();
+
+            if (activeSymbol == null)
+            {
+                throw new EntityNotFoundException(
+                    $"Unable to find an unarchived {nameof(OfficeSymbol)} with the ID {id}.");
+            }
+
+            return activeSymbol;
         }
 
         /// <summary>
