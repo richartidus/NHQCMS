@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Models;
@@ -178,6 +179,28 @@ namespace Nato.Cms.Domain.Services.Tests
             {
                 // Expected.
             }
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="OfficeSymbolService.GetInactiveSymbols"/> method
+        /// only returns archived entities.
+        /// </summary>
+        [TestMethod]
+        public void GetInactiveSymbols_ReturnsArchivedOnly()
+        {
+            var expectedSymbol = OfficeSymbolModels.GetValidOfficeSymbol(10);
+            expectedSymbol.Archived = true;
+            var sampleSymbols = new[]
+            {
+                OfficeSymbolModels.GetValidOfficeSymbol(20),
+                expectedSymbol
+            };
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(sampleSymbols);
+            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            var inactiveSymbols = officeSymbolService.GetInactiveSymbols();
+
+            Assert.IsNotNull(inactiveSymbols.Single(inactiveSymbol => inactiveSymbol == expectedSymbol));
         }
     }
 }

@@ -48,6 +48,16 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Get all <see cref="OfficeSymbol"/> entities that have their <see cref="DataStoreEntityBase.Archived"/>
+        /// property set to true.
+        /// </summary>
+        /// <returns>All archived symbols.</returns>
+        public IEnumerable<OfficeSymbol> GetInactiveSymbols()
+        {
+            return _officeSymbolRepository.Get(officeSymbol => officeSymbol.Archived, true);
+        }
+
+        /// <summary>
         /// Saves changes to a new or modified <see cref="OfficeSymbol"/> to the repository.
         /// </summary>
         /// <param name="officeSymbol">The new or modified symbol.</param>
