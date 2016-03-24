@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Models.OfficeSymbol
+namespace Nato.Cms.App.Web.Models.OfficeSymbols
 {
     /// <summary>
     /// View model for creating a new <see cref="OfficeSymbol"/>.

@@ -231,7 +231,7 @@
     <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
-    <Compile Include="Models\OfficeSymbol\NewOfficeSymbolViewModel.cs" />
+    <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModel.cs" />
     <Compile Include="Models\PendingAccountApprovalViewModel.cs" />
     <Compile Include="Models\RequestResetPasswordViewModel.cs" />
     <Compile Include="Models\ResetPasswordViewModel.cs" />
