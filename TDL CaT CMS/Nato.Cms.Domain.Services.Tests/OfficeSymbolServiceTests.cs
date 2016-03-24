@@ -74,6 +74,33 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
+        /// Ensure that the <see cref="OfficeSymbolService.Save"/> method throws if the
+        /// <see cref="OfficeSymbol.Name"/> is already in the data store but in an archived state.
+        /// </summary>
+        [TestMethod]
+        public void Save_DuplicateNameOnArchived_Throws()
+        {
+            var archivedSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
+            archivedSymbol.Archived = true;
+            var existingSymbols = new[] { archivedSymbol };
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(existingSymbols);
+            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            // Need to use a different ID (duplicate name is allowed if same object).
+            var officeSymbol = OfficeSymbolModels.GetValidOfficeSymbol(2);
+
+            try
+            {
+                officeSymbolService.Save(officeSymbol);
+                Assert.Fail($"{nameof(ModelStateException)} was not thrown.");
+            }
+            catch (ModelInvalidException)
+            {
+                // Expected.
+            }
+        }
+
+        /// <summary>
         /// Ensure that the <see cref="OfficeSymbolService.Archive"/> method archives models.
         /// </summary>
         [TestMethod]

@@ -95,9 +95,9 @@ namespace Nato.Cms.Domain.Services
         private bool DuplicateExists(OfficeSymbol modifiedSymbol)
         {
             return _officeSymbolRepository
-                .Get(existingSymbol =>
-                    existingSymbol.Id != modifiedSymbol.Id
-                    && existingSymbol.Name == modifiedSymbol.Name)
+                .Get(
+                    existingSymbol => existingSymbol.Id != modifiedSymbol.Id && existingSymbol.Name == modifiedSymbol.Name,
+                    true)
                 .Any();
         }
     }
