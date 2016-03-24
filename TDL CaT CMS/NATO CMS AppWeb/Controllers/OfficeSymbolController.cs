@@ -1,9 +1,11 @@
 ﻿using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
@@ -57,6 +59,33 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New()
         {
             return View();
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="viewModel">Details to create the new symbol from.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult New(NewOfficeSymbolViewModel viewModel)
+        {
+            ActionResult result = View(viewModel);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _officeSymbolService.Save(viewModel.ToDomainModel());
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException modelInvalidException)
+                {
+                    ModelState.AddModelErrors(modelInvalidException.ModelErrors);
+                }
+            }
+
+            return result;
         }
     }
 }
