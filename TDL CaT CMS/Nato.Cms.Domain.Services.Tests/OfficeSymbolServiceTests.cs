@@ -102,10 +102,10 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that the <see cref="OfficeSymbolService.Archive"/> method archives models.
+        /// Ensure that the <see cref="OfficeSymbolService.Archive"/> method can archive models.
         /// </summary>
         [TestMethod]
-        public void Archive_GivenObject_Archives()
+        public void Archive_GivenTrueArchive_Archives()
         {
             var unarchivedSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
             var existingSymbols = new[] { unarchivedSymbol };
@@ -114,7 +114,23 @@ namespace Nato.Cms.Domain.Services.Tests
 
             officeSymbolService.Archive(unarchivedSymbol);
 
-            mockRepository.Verify(repository => repository.Archive(unarchivedSymbol), Times.Once);
+            mockRepository.Verify(repository => repository.Archive(unarchivedSymbol, true), Times.Once);
+        }
+
+        /// <summary>
+        /// Ensure that the <see cref="OfficeSymbolService.Archive"/> method can unarchive models.
+        /// </summary>
+        [TestMethod]
+        public void Archive_GivenFalseArchive_Unarchives()
+        {
+            var unarchivedSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
+            var existingSymbols = new[] { unarchivedSymbol };
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(existingSymbols);
+            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            officeSymbolService.Archive(unarchivedSymbol, false);
+
+            mockRepository.Verify(repository => repository.Archive(unarchivedSymbol, false), Times.Once);
         }
 
         /// <summary>
