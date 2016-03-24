@@ -40,5 +40,15 @@ namespace Nato.Cms.App.Web.Controllers
             var symbols = GetRepository<OfficeSymbol>().Get();
             return View(symbols);
         }
+
+        /// <summary>
+        /// Gets the view to create a new <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <returns>Form to create a new symbol.</returns>
+        [HttpGet]
+        public ActionResult New()
+        {
+            return View();
+        }
     }
 }

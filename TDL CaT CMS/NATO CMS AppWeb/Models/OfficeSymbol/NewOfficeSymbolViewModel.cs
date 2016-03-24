@@ -1,0 +1,23 @@
+﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.App.Web.Models.OfficeSymbol
+{
+    /// <summary>
+    /// View model for creating a new <see cref="OfficeSymbol"/>.
+    /// </summary>
+    public class NewOfficeSymbolViewModel
+    {
+        /// <summary>
+        /// Gets or sets the name of the new symbol.
+        /// </summary>
+        [Required]
+        [MaxLength(
+            Cms.Models.Domain.OfficeSymbol.NameMaxLength,
+            ErrorMessage = "{0} cannot exceed {1} characters.")]
+        [RegularExpression(
+            CommonRegex.UppercaseAlphaNumericHyphenAmpersandExpression,
+            ErrorMessage = "{0} may only contain upper case letters, numbers, hyphens and ampersands.")]
+        public string Name { get; set; }
+    }
+}
