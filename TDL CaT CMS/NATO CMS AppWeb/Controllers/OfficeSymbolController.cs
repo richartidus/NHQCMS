@@ -126,5 +126,32 @@ namespace Nato.Cms.App.Web.Controllers
             var officeSymbol = _officeSymbolService.GetActiveSymbol(id);
             return View(new UpdateOfficeSymbolViewModel(officeSymbol));
         }
+
+        /// <summary>
+        /// Processes a request to update an <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="viewModel">Details to update the symbol with.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(UpdateOfficeSymbolViewModel viewModel)
+        {
+            ActionResult result = View(viewModel);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _officeSymbolService.Save(viewModel.ToDomainModel());
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException modelInvalidException)
+                {
+                    ModelState.AddModelErrors(modelInvalidException.ModelErrors);
+                }
+            }
+
+            return result;
+        }
     }
 }
