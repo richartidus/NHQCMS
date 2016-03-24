@@ -1091,6 +1091,7 @@
     <Content Include="Views\OfficeSymbol\New.cshtml" />
     <Content Include="Views\OfficeSymbol\Archive.cshtml" />
     <Content Include="Views\OfficeSymbol\Archived.cshtml" />
+    <Content Include="Views\OfficeSymbol\Reinstate.cshtml" />
     <Content Include="Views\OfficeSymbol\Update.cshtml" />
   </ItemGroup>
   <ItemGroup>

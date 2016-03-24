@@ -163,5 +163,32 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return View(_officeSymbolService.GetInactiveSymbols());
         }
+
+        /// <summary>
+        /// Reinstate an existing <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the symbol to reinstate.</param>
+        /// <returns>Confirmation view to reinstate symbol.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedSymbol = GetRepository<OfficeSymbol>().Get(id);
+            return View(new ArchiveOfficeSymbolViewModel(archivedSymbol));
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="model">Details of the symbol to reinstate.</param>
+        /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(ArchiveOfficeSymbolViewModel model)
+        {
+            var officeSymbol = GetRepository<OfficeSymbol>().Get(model.Id);
+            _officeSymbolService.Archive(officeSymbol, false);
+
+            return RedirectToAction("Archived");
+        }
     }
 }
