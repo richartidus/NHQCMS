@@ -97,9 +97,10 @@ namespace Nato.Cms.Domain.Services.Tests
                 officeSymbolService.Save(officeSymbol);
                 Assert.Fail($"{nameof(ModelStateException)} was not thrown.");
             }
-            catch (ModelInvalidException)
+            catch (ModelInvalidException modelInvalidException)
             {
-                // Expected.
+                Assert.IsNotNull(modelInvalidException.ModelErrors.SingleOrDefault(modelError =>
+                    modelError.Key == nameof(OfficeSymbol.Name)));
             }
         }
 
@@ -170,9 +171,11 @@ namespace Nato.Cms.Domain.Services.Tests
                 officeSymbolService.GetActiveSymbol(inactiveSymbol.Id);
                 Assert.Fail($"{nameof(EntityNotFoundException)} not thrown.");
             }
-            catch (EntityNotFoundException)
+            catch (EntityNotFoundException entityNotFoundException)
             {
-                // Expected.
+                Assert.AreEqual(
+                    $"Unable to find an unarchived {nameof(OfficeSymbol)} with the ID {inactiveSymbol.Id}.",
+                    entityNotFoundException.Message);
             }
         }
 
