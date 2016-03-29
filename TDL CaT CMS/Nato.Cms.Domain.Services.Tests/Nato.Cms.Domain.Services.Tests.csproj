@@ -101,7 +101,7 @@
     <Compile Include="UserService\UserPasswordResetTests.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\NATO CMS AppWeb\Nato.Cms.App.Web.csproj">
+    <ProjectReference Include="..\Nato.Cms.App.Web\Nato.Cms.App.Web.csproj">
       <Project>{3AE3988B-A593-473C-A248-174A3D4864C6}</Project>
       <Name>Nato.Cms.App.Web</Name>
     </ProjectReference>

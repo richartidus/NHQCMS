@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Common", "Nato.Cms
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Common.Tests", "Nato.Cms.Common.Tests\Nato.Cms.Common.Tests.csproj", "{0F905847-DEE0-443A-A4E2-B203A7B3F027}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.App.Web", "NATO CMS AppWeb\Nato.Cms.App.Web.csproj", "{3AE3988B-A593-473C-A248-174A3D4864C6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.App.Web", "Nato.Cms.App.Web\Nato.Cms.App.Web.csproj", "{3AE3988B-A593-473C-A248-174A3D4864C6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.App.Web.Tests", "Nato.Cms.App.Web.Tests\Nato.Cms.App.Web.Tests.csproj", "{53C0C85C-179A-4AAD-8F8C-F7E95575BD52}"
 EndProject
