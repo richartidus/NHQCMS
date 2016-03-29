@@ -93,7 +93,7 @@
       <Project>{5E46CC01-6596-4143-ADAF-810F5BB94C88}</Project>
       <Name>Nato.Cms.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Data.Tests\Nato.Cms.Domain.Repositories.Tests.csproj">
+    <ProjectReference Include="..\Nato.Cms.Domain.Repositories.Tests\Nato.Cms.Domain.Repositories.Tests.csproj">
       <Project>{29de14d7-c848-459f-9e70-81066e2e9813}</Project>
       <Name>Nato.Cms.Domain.Repositories.Tests</Name>
     </ProjectReference>
