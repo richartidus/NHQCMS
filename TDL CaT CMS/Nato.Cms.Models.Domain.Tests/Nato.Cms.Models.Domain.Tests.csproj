@@ -88,7 +88,9 @@
     <Compile Include="MockModels\AccountModels.cs" />
     <Compile Include="MockModels\CommunityModels.cs" />
     <Compile Include="MockModels\DocumentModels.cs" />
-    <Compile Include="MockModels\DocumentOwnerModel.cs" />
+    <Compile Include="MockModels\DocumentOwnerModels.cs" />
+    <Compile Include="MockModels\DocumentTypeModels.cs" />
+    <Compile Include="MockModels\McmDocumentModels.cs" />
     <Compile Include="MockModels\MeetingModels.cs" />
     <Compile Include="MockModels\MilitaryServiceModel.cs" />
     <Compile Include="MockModels\NationModels.cs" />
@@ -119,6 +121,7 @@
     <Compile Include="DgwmDocumentCommentLineTests.cs" />
     <Compile Include="DgwmWorkflowProcess_Tests.cs" />
     <Compile Include="PasswordResetTests.cs" />
+    <Compile Include="McmDocumentTests.cs" />
     <Compile Include="User_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DatabaseEntityBase_Tests.cs" />
