@@ -88,9 +88,9 @@ namespace Nato.Cms.Models.Domain.Tests
                     new OfficeSymbol(invalidName);
                     Assert.Fail($"{nameof(ArgumentException)} was not thrown for the name '{invalidName}'.");
                 }
-                catch (ArgumentException)
+                catch (ArgumentException argumentException)
                 {
-                    // Expected.
+                    Assert.AreEqual(nameof(OfficeSymbol.Name), argumentException.ParamName);
                 }
             }
         }
@@ -117,9 +117,9 @@ namespace Nato.Cms.Models.Domain.Tests
                 new OfficeSymbol(InvalidLongName);
                 Assert.Fail($"{nameof(ArgumentException)} was not thrown.");
             }
-            catch (ArgumentException)
+            catch (ArgumentException argumentException)
             {
-                // Expected.
+                Assert.AreEqual(nameof(OfficeSymbol.Name), argumentException.ParamName);
             }
         }
 
@@ -153,9 +153,9 @@ namespace Nato.Cms.Models.Domain.Tests
                     officeSymbol.Name = invalidName;
                     Assert.Fail($"{nameof(ArgumentException)} was not thrown for the name '{invalidName}'.");
                 }
-                catch (ArgumentException)
+                catch (ArgumentException argumentException)
                 {
-                    // Expected.
+                    Assert.AreEqual(nameof(OfficeSymbol.Name), argumentException.ParamName);
                 }
             }
         }
@@ -186,9 +186,9 @@ namespace Nato.Cms.Models.Domain.Tests
                 officeSymbol.Name = InvalidLongName;
                 Assert.Fail($"{nameof(ArgumentException)} was not thrown.");
             }
-            catch (ArgumentException)
+            catch (ArgumentException argumentException)
             {
-                // Expected.
+                Assert.AreEqual(nameof(OfficeSymbol.Name), argumentException.ParamName);
             }
         }
     }
