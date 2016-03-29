@@ -11,9 +11,9 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.App.Web", "NATO CM
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.App.Web.Tests", "Nato.Cms.App.Web.Tests\Nato.Cms.App.Web.Tests.csproj", "{53C0C85C-179A-4AAD-8F8C-F7E95575BD52}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Models.Domain", "Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj", "{26ACE502-DCAA-4046-B780-BB67F0248A0E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Models", "Nato.Cms.Models.Domain\Nato.Cms.Domain.Models.csproj", "{26ACE502-DCAA-4046-B780-BB67F0248A0E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Models.Domain.Tests", "Nato.Cms.Models.Domain.Tests\Nato.Cms.Models.Domain.Tests.csproj", "{2EFE49B0-00E3-4FC2-8A6C-7B569B7FFC50}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Models.Tests", "Nato.Cms.Models.Domain.Tests\Nato.Cms.Domain.Models.Tests.csproj", "{2EFE49B0-00E3-4FC2-8A6C-7B569B7FFC50}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Repositories", "Nato.Cms.Data\Nato.Cms.Domain.Repositories.csproj", "{D89E4B3C-73EA-450F-A217-B271F1BA80D2}"
 EndProject

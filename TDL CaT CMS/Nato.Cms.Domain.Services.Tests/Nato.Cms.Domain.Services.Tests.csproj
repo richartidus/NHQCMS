@@ -125,13 +125,13 @@
       <Project>{C1B9EAFB-7F46-453F-BDE8-8EE46EC59E66}</Project>
       <Name>Nato.Cms.Domain.Workflows.Tests</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Models.Domain.Tests\Nato.Cms.Models.Domain.Tests.csproj">
+    <ProjectReference Include="..\Nato.Cms.Models.Domain.Tests\Nato.Cms.Domain.Models.Tests.csproj">
       <Project>{2efe49b0-00e3-4fc2-8a6c-7b569b7ffc50}</Project>
-      <Name>Nato.Cms.Models.Domain.Tests</Name>
+      <Name>Nato.Cms.Domain.Models.Tests</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
+    <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Domain.Models.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
-      <Name>Nato.Cms.Models.Domain</Name>
+      <Name>Nato.Cms.Domain.Models</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

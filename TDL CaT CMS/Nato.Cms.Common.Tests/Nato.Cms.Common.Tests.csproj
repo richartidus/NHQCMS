@@ -88,9 +88,9 @@
       <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
       <Name>Nato.Cms.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
+    <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Domain.Models.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
-      <Name>Nato.Cms.Models.Domain</Name>
+      <Name>Nato.Cms.Domain.Models</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
