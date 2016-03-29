@@ -40,20 +40,16 @@ namespace Nato.Cms.Data.Tests
                 .Returns<Expression<Func<TModel, bool>>, bool, bool>(
                     (expression, includeArchived, trackChanges) => samples.Where(expression.Compile()));
 
-            // Setup for retrieving an individual model by its Id property.
-            foreach (var sample in samples)
-            {
-                repository.Setup(repo => repo.Get(It.IsAny<int>())).Returns<int>(
-                    (id) =>
+            repository.Setup(repo => repo.Get(It.IsAny<int>())).Returns<int>(
+                id =>
+                {
+                    var sampleToReturn = samples.FirstOrDefault(sample => sample.Id == id);
+                    if (sampleToReturn == null)
                     {
-                        var sampleToReturn = samples.Where(s => s.Id == id).FirstOrDefault();
-                        if (sampleToReturn == null)
-                        {
-                            throw new EntityNotFoundException();
-                        }
-                        return sampleToReturn;
-                    });
-            }
+                        throw new EntityNotFoundException();
+                    }
+                    return sampleToReturn;
+                });
 
             return repository;
         }

@@ -1,0 +1,34 @@
+﻿@model Nato.Cms.App.Web.Models.OfficeSymbols.ArchiveOfficeSymbolViewModel
+@{
+    ViewBag.Title = "Archive NATO Office Symbol";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="row-fluid">
+    <p>Are you sure you want to archive this NATO Office Symbol?</p>
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true)
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.Id)
+
+        <table class="table table-bordered table-striped">
+            <colgroup>
+                <col class="col-xs-1"/>
+                <col class="col-xs-7"/>
+            </colgroup>
+            <tbody>
+            <tr>
+                <td>@Html.DisplayNameFor(item => item.Name)</td>
+                <td>@Html.DisplayFor(item => item.Name)</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="pull-right">
+            @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-default" })
+            <button type="submit" class="btn btn-warning">Archive</button>
+        </div>
+    }
+</div>

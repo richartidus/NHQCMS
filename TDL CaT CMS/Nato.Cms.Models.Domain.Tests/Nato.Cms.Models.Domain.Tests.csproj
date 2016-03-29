@@ -93,6 +93,7 @@
     <Compile Include="MockModels\MeetingModels.cs" />
     <Compile Include="MockModels\MilitaryServiceModel.cs" />
     <Compile Include="MockModels\NationModels.cs" />
+    <Compile Include="MockModels\OfficeSymbolModels.cs" />
     <Compile Include="MockModels\ReleasabilityModels.cs" />
     <Compile Include="MockModels\RevisionModels.cs" />
     <Compile Include="MockModels\UserModels.cs" />
@@ -110,6 +111,7 @@
     <Compile Include="NatoBody_Tests.cs" />
     <Compile Include="DocumentOwnerSpecification.cs" />
     <Compile Include="DocumentOwner_TestsBase.cs" />
+    <Compile Include="OfficeSymbolTests.cs" />
     <Compile Include="SupportStaff_Tests.cs" />
     <Compile Include="Nation_Tests.cs" />
     <Compile Include="Account_Tests.cs" />
