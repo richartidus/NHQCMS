@@ -201,8 +201,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                         if (!UserTypeIsCorrect())
                         {
                             _result.AddFieldError(
-                        GetFieldName<IAccessRequest, Role?>(field => field.UserType),
-                        ErrorIncorrectUserType);
+                                GetFieldName<IAccessRequest, Role?>(field => field.UserType),
+                                ErrorIncorrectUserType);
                         }
                     }
                 }
@@ -324,8 +324,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                             && _accessRequest.UserType != Role.GroupManager)
                         {
                             _result.AddFieldError(
-                            GetFieldName<IAccessRequest, Role?>(field => field.UserType),
-                            ErrorNHQ3CSIncorrectUserType);
+                                GetFieldName<IAccessRequest, Role?>(field => field.UserType),
+                                ErrorNHQ3CSIncorrectUserType);
                         }
                         else
                         {
