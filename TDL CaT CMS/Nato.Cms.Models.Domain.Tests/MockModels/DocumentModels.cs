@@ -22,7 +22,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
                 GroupModels.GetValidGroup(),
                 UserModels.GetValidUser(),
                 "Bl2342342342",
-                DocumentOwnerModel.GetValidNatoBody(1),
+                DocumentOwnerModels.GetValidNatoBody(1),
                 new PaperDocumentType("Type", false),
                 id);
         }
