@@ -250,12 +250,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = User.SubStatuses.Military;
+            invalidModel.MilitaryServiceId = 1;
             invalidModel.RankId = null;
             var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(1, result.InvalidFields.Count);
             Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorRankRequired));
         }
 
