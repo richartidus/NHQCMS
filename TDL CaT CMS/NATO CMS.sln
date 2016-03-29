@@ -15,7 +15,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Models", "N
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Models.Tests", "Nato.Cms.Models.Domain.Tests\Nato.Cms.Domain.Models.Tests.csproj", "{2EFE49B0-00E3-4FC2-8A6C-7B569B7FFC50}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Repositories", "Nato.Cms.Data\Nato.Cms.Domain.Repositories.csproj", "{D89E4B3C-73EA-450F-A217-B271F1BA80D2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Repositories", "Nato.Cms.Domain.Repositories\Nato.Cms.Domain.Repositories.csproj", "{D89E4B3C-73EA-450F-A217-B271F1BA80D2}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.SharePoint", "Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj", "{FC8F83C4-443B-4665-ACB8-935B1066E8AA}"
 EndProject
