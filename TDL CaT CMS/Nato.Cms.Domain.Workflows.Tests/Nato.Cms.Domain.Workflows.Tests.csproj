@@ -105,7 +105,7 @@
       <Project>{BC9368D2-4C87-46B8-AFAA-44FEDB78E3A7}</Project>
       <Name>Nato.Cms.Domain.Services</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Domain.Models.csproj">
+    <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Domain.Models</Name>
     </ProjectReference>
