@@ -1,0 +1,194 @@
+﻿using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models.OfficeSymbols;
+using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.Exceptions;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    /// <summary>
+    /// Controller for actions related to <see cref="OfficeSymbol"/>.
+    /// </summary>
+    [RequireSuperUser]
+    public class OfficeSymbolController : CmsController
+    {
+        /// <summary>
+        /// Service to work with <see cref="OfficeSymbol"/> objects.
+        /// </summary>
+        private readonly OfficeSymbolService _officeSymbolService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OfficeSymbolController"/> class.
+        /// </summary>
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Unit of Work to use for data access.</param>
+        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
+        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
+        public OfficeSymbolController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+            _officeSymbolService = new OfficeSymbolService(GetRepository<OfficeSymbol>());
+        }
+
+        /// <summary>
+        /// Gets a list of all available <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <returns>View containing table of results.</returns>
+        [HttpGet]
+        public ActionResult Index()
+        {
+            var symbols = GetRepository<OfficeSymbol>().Get();
+            return View(symbols);
+        }
+
+        /// <summary>
+        /// Gets the view to create a new <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <returns>Form to create a new symbol.</returns>
+        [HttpGet]
+        public ActionResult New()
+        {
+            return View();
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="viewModel">Details to create the new symbol from.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult New(NewOfficeSymbolViewModel viewModel)
+        {
+            ActionResult result = View(viewModel);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _officeSymbolService.Save(viewModel.ToDomainModel());
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException modelInvalidException)
+                {
+                    ModelState.AddModelErrors(modelInvalidException.ModelErrors);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Archives an existing <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the symbol to archive.</param>
+        /// <returns>Confirmation view to archive symbol.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
+        {
+            var unarchivedSymbol = _officeSymbolService.GetActiveSymbol(id);
+            return View(new ArchiveOfficeSymbolViewModel(unarchivedSymbol));
+        }
+
+        /// <summary>
+        /// Processes a request to archive a <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="model">Details of the symbol to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(ArchiveOfficeSymbolViewModel model)
+        {
+            var officeSymbol = _officeSymbolService.GetActiveSymbol(model.Id);
+            _officeSymbolService.Archive(officeSymbol);
+
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Gets the view to update an <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="id">Database ID of the office symbol to update.</param>
+        /// <returns>Form to update the symbol.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var officeSymbol = _officeSymbolService.GetActiveSymbol(id);
+            return View(new UpdateOfficeSymbolViewModel(officeSymbol));
+        }
+
+        /// <summary>
+        /// Processes a request to update an <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="viewModel">Details to update the symbol with.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(UpdateOfficeSymbolViewModel viewModel)
+        {
+            ActionResult result = View(viewModel);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _officeSymbolService.Save(viewModel.ToDomainModel());
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException modelInvalidException)
+                {
+                    ModelState.AddModelErrors(modelInvalidException.ModelErrors);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets a list of all archived <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <returns>View containing table of results.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            return View(_officeSymbolService.GetInactiveSymbols());
+        }
+
+        /// <summary>
+        /// Reinstate an existing <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the symbol to reinstate.</param>
+        /// <returns>Confirmation view to reinstate symbol.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedSymbol = GetRepository<OfficeSymbol>().Get(id);
+            return View(new ArchiveOfficeSymbolViewModel(archivedSymbol));
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="model">Details of the symbol to reinstate.</param>
+        /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(ArchiveOfficeSymbolViewModel model)
+        {
+            var officeSymbol = GetRepository<OfficeSymbol>().Get(model.Id);
+            _officeSymbolService.Archive(officeSymbol, false);
+
+            return RedirectToAction("Archived");
+        }
+    }
+}

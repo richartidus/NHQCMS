@@ -6,7 +6,9 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -16,6 +18,21 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     [TestClass]
     public class AccessRequestValidator_Tests
     {
+        /// <summary>
+        /// List of Nation entities which are to be returned by <see cref="UnitOfWork"/> interaction.
+        /// </summary>
+        private List<Nation> _nationRepoEntities;
+
+        /// <summary>
+        /// List of Group entities which are to be returned by <see cref="UnitOfWork"/> interaction.
+        /// </summary>
+        private List<Group> _groupRepoEntities;
+
+        /// <summary>
+        /// List of Account entities which are to be returned by <see cref="UnitOfWork"/> interaction.
+        /// </summary>
+        private List<Account> _accountRepoEntities;
+
         /// <summary>
         /// Mock unit of work
         /// </summary>
@@ -39,6 +56,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             m_UnitOfWorkMocker.RegisterMockRepository<User>(UnitOfWorkMocker.MockUserSetup().Object);
             m_UnitOfWorkMocker.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
             m_UnitOfWorkMocker.RegisterMockRepository(GetMockMilitaryServiceRepo().Object);
+            _nationRepoEntities = new List<Nation>();
+            _accountRepoEntities = new List<Account>();
+            _groupRepoEntities = new List<Group>();
         }
 
         /// <summary>
@@ -230,12 +250,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = User.SubStatuses.Military;
+            invalidModel.MilitaryServiceId = 1;
             invalidModel.RankId = null;
             var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
 
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
+            Assert.AreEqual(1, result.InvalidFields.Count);
             Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorRankRequired));
         }
 
@@ -334,6 +356,82 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures that a User Type is required when the NHQC3S Organisation is selected.
+        /// </summary>
+        [TestMethod]
+        public void RequireUserTypeOnNhqc3sOrganisation_Test()
+        {
+            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
+            invalidModel.Status = User.Statuses.NATO;
+            invalidModel.SubStatus = User.SubStatuses.Civilian;
+            invalidModel.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            invalidModel.AssociatedBodyId = supportStaff.Id;
+            invalidModel.UserType = null;
+            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorNHQ3CSUserTypeRequired));
+        }
+
+        /// <summary>
+        /// Ensures that a User Type must either be a Group Manager or a User when selecting
+        /// NHQ3CS within the NATO Organisation.
+        /// </summary>
+        [TestMethod]
+        public void RequireUserIsEitherGroupManagerOrUserOnNhqc3sOrganisation_Test()
+        {
+            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
+            invalidModel.Status = User.Statuses.NATO;
+            invalidModel.SubStatus = User.SubStatuses.Civilian;
+            invalidModel.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            invalidModel.AssociatedBodyId = supportStaff.Id;
+            invalidModel.UserType = Role.Industry;
+            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorNHQ3CSIncorrectUserType));
+        }
+
+        /// <summary>
+        /// Ensure that when the NHQC3S Support Staff does not have a group manager in its associated group,
+        /// the user must become a group manager.
+        /// </summary>
+        [TestMethod]
+        public void RequireUserIsGroupManagerWhenNHQC3SSupportStaffGroupDoesNotHaveManager_Test()
+        {
+            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var groups = new List<Group>()
+            {
+                new NhqGroup("Test Group", 1) { SupportStaff = supportStaff }
+            };
+
+            var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groups);
+            m_UnitOfWorkMocker.Setup(unitOfWork => unitOfWork.GetRepository<SupportStaff>().Get(It.IsAny<int>()))
+                .Returns(supportStaff);
+            m_UnitOfWorkMocker.RegisterMockRepository(groupRepo.Object);
+
+            var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
+            invalidModel.Status = User.Statuses.NATO;
+            invalidModel.SubStatus = User.SubStatuses.Civilian;
+            invalidModel.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            invalidModel.AssociatedBodyId = supportStaff.Id;
+            invalidModel.UserType = Role.NatoUser;
+
+            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorNHQ3CSIncorrectUserType));
+        }
+
+        /// <summary>
         /// Ensures group and user type are required when a non-NHQC3S NATO organisation is chosen.
         /// </summary>
         [TestMethod]
@@ -369,6 +467,82 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsFalse(result.IsValid);
             Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorEmailAlreadyTaken));
+        }
+
+        /// <summary>
+        /// Ensure that an access request which requests access to a group that does not have any users (excluding a
+        /// group manager), provides an error if the user does not choose <see cref="Role.NatoHeadOfDelegation"/>.
+        /// </summary>
+        [TestMethod]
+        public void Validate_GivenIncorrectUserTypeForNonNhqc3sThatHasNoUsers_ReturnsError()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.OrganisationId = 4;
+            accessRequest.GroupId = 1;
+            accessRequest.UserType = Role.NatoUser;
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorIncorrectUserType));
+        }
+
+        /// <summary>
+        /// Ensure that an access request which requests access to a group that does not have any users (excluding
+        /// a group manager), does not provide an error if the user chooses <see cref="Role.NatoHeadOfDelegation"/>
+        /// </summary>
+        [TestMethod]
+        public void Validate_GivenCorrectUserTypeForNonNhqc3sThatHasNoUsers_DoesNotReturnError()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.OrganisationId = 4;
+            accessRequest.GroupId = 1;
+            accessRequest.UserType = Role.NatoHeadOfDelegation;
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorIncorrectUserType));
+        }
+
+        /// <summary>
+        /// Ensure that an access request which requests access to a group that has users, provides an
+        /// error if the user attempts to choose a role other than <see cref="Role.NatoHeadOfDelegation"/> or
+        /// <see cref="Role.NatoUser"/>.
+        /// </summary>
+        [TestMethod]
+        public void Validate_GivenIncorrectUserTypeForNonNhqc3sThatHasUsers_ReturnsError()
+        {
+            _groupRepoEntities.Add(new NhqGroup("Example Group", 1));
+            _nationRepoEntities.Add(new Nation("Test Nation", 1));
+            var user = new User(1) { Nationality = _nationRepoEntities.First() };
+            var account = new Account(1)
+            {
+                Group = _groupRepoEntities.First(),
+                Status = Account.AccountStatus.Activated,
+                Role = Role.NatoUser,
+                User = user
+            };
+            _accountRepoEntities.Add(account);
+
+            var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(_groupRepoEntities);
+            var nationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(_nationRepoEntities);
+            var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(_accountRepoEntities);
+
+            m_UnitOfWorkMocker.RegisterMockRepository(nationRepo.Object);
+            m_UnitOfWorkMocker.RegisterMockRepository(groupRepo.Object);
+            m_UnitOfWorkMocker.RegisterMockRepository(accountRepo.Object);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.OrganisationId = 3;
+            accessRequest.GroupId = 1;
+            accessRequest.UserType = Role.GroupManager;
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+
+            var result = validator.Validate();
+
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorIncorrectUserType));
         }
 
         /// <summary>

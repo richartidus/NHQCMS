@@ -189,6 +189,7 @@
     <Compile Include="Controllers\CollaborationController.cs" />
     <Compile Include="Controllers\LogsController.cs" />
     <Compile Include="Controllers\MilitaryServiceController.cs" />
+    <Compile Include="Controllers\OfficeSymbolController.cs" />
     <Compile Include="Controllers\ResetPasswordController.cs" />
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalResolver.cs" />
@@ -234,6 +235,9 @@
     <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
+    <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModel.cs" />
+    <Compile Include="Models\OfficeSymbols\ArchiveOfficeSymbolViewModel.cs" />
+    <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModel.cs" />
     <Compile Include="Models\PendingAccountApprovalViewModel.cs" />
     <Compile Include="Models\RequestResetPasswordViewModel.cs" />
     <Compile Include="Models\ResetPasswordViewModel.cs" />
@@ -1090,6 +1094,12 @@
     <Content Include="Views\Documents\McmDocument.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NewCollaborationMessageModalBody.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NewCollaborationMessageModal.cshtml" />
+    <Content Include="Views\OfficeSymbol\Index.cshtml" />
+    <Content Include="Views\OfficeSymbol\New.cshtml" />
+    <Content Include="Views\OfficeSymbol\Archive.cshtml" />
+    <Content Include="Views\OfficeSymbol\Archived.cshtml" />
+    <Content Include="Views\OfficeSymbol\Reinstate.cshtml" />
+    <Content Include="Views\OfficeSymbol\Update.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

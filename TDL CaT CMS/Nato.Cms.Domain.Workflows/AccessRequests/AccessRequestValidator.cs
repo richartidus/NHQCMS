@@ -6,6 +6,8 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Data;
 using Nato.Cms.Domain.Services.SupportStaffServices;
+using Nato.Cms.Domain.Services.RequestAccessService;
+using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -95,27 +97,61 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorInvalidSupportStaff = "The selected Support Staff is invalid.";
 
         /// <summary>
+        /// Error shown when the user has selected 'NHQC3S', but not a user type.
+        /// </summary>
+        public const string ErrorNHQ3CSUserTypeRequired = "User Type is required for NHQC3S users.";
+
+        /// <summary>
+        /// Error shown when the user has not selected an allowed NHQC3S user type.
+        /// </summary>
+        public const string ErrorNHQ3CSIncorrectUserType = "User Type for NHQC3S user is incorrect.";
+
+        /// <summary>
+        /// Error shown when the user has chosen a user type that is not allowed for the request.
+        /// </summary>
+        public const string ErrorIncorrectUserType = "User Type is incorrect.";
+
+        /// <summary>
         /// The request to be validated.
         /// </summary>
-        private readonly IAccessRequest m_accessRequest;
+        private readonly IAccessRequest _accessRequest;
 
         /// <summary>
         /// The result of the validation.
         /// </summary>
-        private readonly AccessRequestValidationResult m_result;
-
-        private readonly UnitOfWork m_unitOfWork;
+        private readonly AccessRequestValidationResult _result;
 
         /// <summary>
-        /// Creates a new validator for Request Access view models.
+        /// Unit of Work used for database interaction.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
+
+        /// <summary>
+        /// Request access service for performing operations related to requesting access to the system.
+        /// </summary>
+        private readonly RequestAccessService _requestAccessService;
+
+        /// <summary>
+        /// The roles that non-NHQC3s user types are allowed to use.
+        /// </summary>
+        private readonly IEnumerable<Role> _allowedNonNhqc3sUserTypes = new List<Role> { Role.NatoHeadOfDelegation, Role.NatoUser };
+
+        /// <summary>
+        /// The roles that NHQC3s user types are allowed to use.
+        /// </summary>
+        private readonly IEnumerable<Role> _allowedNhqc3sUserTypes = new List<Role> { Role.GroupManager, Role.NatoUser };
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AccessRequestValidator"/> class.
         /// </summary>
         /// <param name="viewModel">The access request to be validated.</param>
         /// <param name="unitOfWork">Unit of work this validator will use to make checks in the database</param>
         public AccessRequestValidator(IAccessRequest viewModel, UnitOfWork unitOfWork)
         {
-            m_accessRequest = viewModel;
-            m_result = new AccessRequestValidationResult();
-            m_unitOfWork = unitOfWork;
+            _accessRequest = viewModel;
+            _result = new AccessRequestValidationResult();
+            _unitOfWork = unitOfWork;
+            _requestAccessService = new RequestAccessService(_unitOfWork);
         }
 
         /// <summary>
@@ -128,252 +164,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             ValidateStatusFields();
             ValidateOrganisationFields();
             ValidateEmailAddressNotUsed();
-            return m_result;
-        }
-
-        /// <summary>
-        /// Checks to see if the email address is already in use
-        /// </summary>
-        private void ValidateEmailAddressNotUsed()
-        {
-            if (m_accessRequest.Email != null)
-            {
-                var emailToCheck = m_accessRequest.Email.Trim();
-                var userRepository = m_unitOfWork.GetRepository<User>();
-
-                var emailMatches = userRepository.Get(u => u.Email == emailToCheck);
-                if (emailMatches.Any())
-                {
-                    m_result.AddFieldError(
-                        GetFieldName<IAccessRequest, string>(field => field.Email),
-                        ErrorEmailAlreadyTaken);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Checks to see if at least one of address line 1, 2 or 3 is filled in.
-        /// </summary>
-        private void ValidateAddressLineFields()
-        {
-            if (string.IsNullOrWhiteSpace(m_accessRequest.AddressLine1)
-                && string.IsNullOrWhiteSpace(m_accessRequest.AddressLine2)
-                && string.IsNullOrWhiteSpace(m_accessRequest.AddressLine3))
-            {
-                m_result.AddGlobalError(ErrorAddressLineRequired);
-            }
-        }
-
-        /// <summary>
-        /// Validates organisation fields depending on if NATO was chosen or not.
-        /// </summary>
-        private void ValidateOrganisationFields()
-        {
-            if (m_accessRequest.Status == User.Statuses.NATO)
-            {
-                ValidateNatoOrganisationField();
-            }
-            else
-            {
-                ValidateOrganisationField();
-                ValidateGroupUserTypeFields();
-            }
-        }
-
-        /// <summary>
-        /// Validates the NATO Organisation field to make sure it is required.
-        /// </summary>
-        private void ValidateNatoOrganisationField()
-        {
-            switch (m_accessRequest.OrganisationId)
-            {
-                case null:
-                    m_result.AddFieldError(
-                        GetFieldName<IAccessRequest, int?>(field => field.OrganisationId),
-                        ErrorNatoOrganisationRequired);
-                    break;
-                case (int)User.NatoOrganisations.NHQC3S:
-                    ValidateSupportStaffField();
-                    break;
-                default:
-                    ValidateGroupUserTypeFields();
-                    break;
-            }
-        }
-
-        /// <summary>
-        /// Validates the Support Staff field to make sure it is required.
-        /// </summary>
-        private void ValidateSupportStaffField()
-        {
-            var supportStaffService = new SupportStaffService(m_unitOfWork);
-            if (m_accessRequest.AssociatedBodyId == null)
-            {
-                m_result.AddFieldError(
-                    GetFieldName<IAccessRequest, int?>(field => field.AssociatedBodyId),
-                    ErrorSupportStaffRequired);
-            }
-            else
-            {
-                var supportStaffsWithGroup = supportStaffService.GetSupportStaffWithGroups();
-                if (!supportStaffsWithGroup.Any(supportStaff => supportStaff.Id == m_accessRequest.AssociatedBodyId.Value))
-                {
-                    m_result.AddFieldError(
-                        GetFieldName<IAccessRequest, int?>(field => field.AssociatedBodyId),
-                        ErrorInvalidSupportStaff);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Validates the group and user type fields to make sure they are required.
-        /// </summary>
-        private void ValidateGroupUserTypeFields()
-        {
-            if (m_accessRequest.GroupId == null)
-            {
-                m_result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.GroupId), ErrorGroupRequired);
-            }
-
-            if (m_accessRequest.UserType == null)
-            {
-                m_result.AddFieldError(
-                    GetFieldName<IAccessRequest, Role?>(field => field.UserType),
-                    ErrorUserTypeRequired);
-            }
-        }
-
-        /// <summary>
-        /// Validate the organisation field to make sure it is required.
-        /// </summary>
-        private void ValidateOrganisationField()
-        {
-            if (string.IsNullOrWhiteSpace(m_accessRequest.Organisation))
-            {
-                m_result.AddFieldError(
-                    GetFieldName<IAccessRequest, string>(field => field.Organisation),
-                    ErrorOrganisationRequired);
-            }
-        }
-
-        /// <summary>
-        /// Validates fields related to the choice of the Status field.
-        /// </summary>
-        private void ValidateStatusFields()
-        {
-            switch (m_accessRequest.Status)
-            {
-                case User.Statuses.Industry:
-                    ValidateTitleField();
-                    break;
-                case User.Statuses.National:
-                    ValidateSubStatusField();
-                    break;
-                case User.Statuses.NATO:
-                    ValidateNationalityFieldIsNato();
-                    ValidateSubStatusField();
-                    break;
-                default:
-                    m_result.AddFieldError(
-                        GetFieldName<IAccessRequest, User.Statuses?>(field => field.Status),
-                        ErrorStatusInvalid);
-                    break;
-            }
-        }
-
-        /// <summary>
-        /// Validates that the selected nationality is a NATO nationality. Called when Status is set to NATO.
-        /// </summary>
-        private void ValidateNationalityFieldIsNato()
-        {
-            if (m_accessRequest.NationId != 0)
-            {
-                var selectedNationality = m_unitOfWork.GetRepository<Nation>().Get(m_accessRequest.NationId);
-                if (!selectedNationality.Communities.Any(community => community.IsNatoCommunity))
-                {
-                    m_result.AddFieldError(
-                        GetFieldName<IAccessRequest, int>(field => field.NationId),
-                        ErrorNonNatoCommunity);
-                }
-            }
-            else
-            {
-                m_result.AddFieldError(
-                    GetFieldName<IAccessRequest, int>(field => field.NationId),
-                    ErrorNonNatoCommunity);
-            }
-        }
-
-        /// <summary>
-        /// Validates the sub status field and fields related to its value.
-        /// </summary>
-        private void ValidateSubStatusField()
-        {
-            switch (m_accessRequest.SubStatus)
-            {
-                case User.SubStatuses.Civilian:
-                    ValidateTitleField();
-                    break;
-                case User.SubStatuses.Military:
-                    ValidateMilitaryServiceField();
-                    ValidateRankField();
-                    break;
-                case null:
-                    m_result.AddFieldError(
-                        GetFieldName<IAccessRequest, User.SubStatuses?>(field => field.SubStatus),
-                        ErrorSubstatusRequired);
-                    break;
-                default:
-                    m_result.AddFieldError(
-                        GetFieldName<IAccessRequest, User.SubStatuses?>(field => field.SubStatus),
-                        ErrorSubstatusInvalid);
-                    break;
-            }
-        }
-
-        /// <summary>
-        /// Validate the military service field to make sure it is required.
-        /// </summary>
-        private void ValidateMilitaryServiceField()
-        {
-            if (m_accessRequest.MilitaryServiceId.HasValue)
-            {
-                var repo = m_unitOfWork.GetRepository<MilitaryService>();
-                try
-                {
-                    repo.Get(m_accessRequest.MilitaryServiceId.Value);
-                }
-                catch (EntityNotFoundException)
-                {
-                    m_result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.MilitaryServiceId), ErrorMilitaryServiceNotExist);
-                }
-            }
-            else
-            {
-                m_result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.MilitaryServiceId), ErrorMilitaryServiceRequired);
-            }
-        }
-
-        /// <summary>
-        /// Validate the rank field to make sure it is required.
-        /// </summary>
-        private void ValidateRankField()
-        {
-            if (m_accessRequest.RankId == null)
-            {
-                m_result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.RankId), ErrorRankRequired);
-            }
-        }
-
-        /// <summary>
-        /// Validate the title field to make sure it is required.
-        /// </summary>
-        private void ValidateTitleField()
-        {
-            if (m_accessRequest.TitleId == null)
-            {
-                m_result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.TitleId), ErrorTitleRequired);
-            }
+            ValidateUserTypeField();
+            return _result;
         }
 
         /// <summary>
@@ -393,6 +185,335 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
 
             return null;
+        }
+
+        /// <summary>
+        /// Validate the user type field, if it has a value and is not NHQC3S.
+        /// </summary>
+        private void ValidateUserTypeField()
+        {
+            if (_accessRequest.UserType.HasValue)
+            {
+                if (_accessRequest.OrganisationId.HasValue && _accessRequest.OrganisationId != (int)User.NatoOrganisations.NHQC3S)
+                {
+                    if (_accessRequest.GroupId.HasValue)
+                    {
+                        if (!UserTypeIsCorrect())
+                        {
+                            _result.AddFieldError(
+                                GetFieldName<IAccessRequest, Role?>(field => field.UserType),
+                                ErrorIncorrectUserType);
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Return a boolean value as to whether a standard non-NHQC3S request has selected the correct user type.
+        /// </summary>
+        /// <returns>Boolean value as to whether the correct user type has been selected.</returns>
+        private bool UserTypeIsCorrect()
+        {
+            var userTypeIsCorrect = false;
+            var group = _unitOfWork.GetRepository<Group>().Get(_accessRequest.GroupId.Value);
+            var nation = _unitOfWork.GetRepository<Nation>().Get(_accessRequest.NationId);
+            var groupHasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
+            if (!groupHasUsers)
+            {
+                userTypeIsCorrect = _accessRequest.UserType == Role.NatoHeadOfDelegation;
+            }
+            else
+            {
+                userTypeIsCorrect = _allowedNonNhqc3sUserTypes.Any(type => type == _accessRequest.UserType);
+            }
+
+            return userTypeIsCorrect;
+        }
+
+        /// <summary>
+        /// Checks to see if the email address is already in use
+        /// </summary>
+        private void ValidateEmailAddressNotUsed()
+        {
+            if (_accessRequest.Email != null)
+            {
+                var emailToCheck = _accessRequest.Email.Trim();
+                var userRepository = _unitOfWork.GetRepository<User>();
+
+                var emailMatches = userRepository.Get(u => u.Email == emailToCheck);
+                if (emailMatches.Any())
+                {
+                    _result.AddFieldError(
+                        GetFieldName<IAccessRequest, string>(field => field.Email),
+                        ErrorEmailAlreadyTaken);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Checks to see if at least one of address line 1, 2 or 3 is filled in.
+        /// </summary>
+        private void ValidateAddressLineFields()
+        {
+            if (string.IsNullOrWhiteSpace(_accessRequest.AddressLine1)
+                && string.IsNullOrWhiteSpace(_accessRequest.AddressLine2)
+                && string.IsNullOrWhiteSpace(_accessRequest.AddressLine3))
+            {
+                _result.AddGlobalError(ErrorAddressLineRequired);
+            }
+        }
+
+        /// <summary>
+        /// Validates organisation fields depending on if NATO was chosen or not.
+        /// </summary>
+        private void ValidateOrganisationFields()
+        {
+            if (_accessRequest.Status == User.Statuses.NATO)
+            {
+                ValidateNatoOrganisationField();
+            }
+            else
+            {
+                ValidateOrganisationField();
+                ValidateGroupUserTypeFields();
+            }
+        }
+
+        /// <summary>
+        /// Validates the NATO Organisation field to make sure it is required.
+        /// </summary>
+        private void ValidateNatoOrganisationField()
+        {
+            switch (_accessRequest.OrganisationId)
+            {
+                case null:
+                    _result.AddFieldError(
+                        GetFieldName<IAccessRequest, int?>(field => field.OrganisationId),
+                        ErrorNatoOrganisationRequired);
+                    break;
+                case (int)User.NatoOrganisations.NHQC3S:
+                    ValidateSupportStaffField();
+                    ValidateNHQC3SUserTypeField();
+                    break;
+                default:
+                    ValidateGroupUserTypeFields();
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Validate the User Type field when the NHQC3S Organisation is selected.
+        /// </summary>
+        private void ValidateNHQC3SUserTypeField()
+        {
+            if (_accessRequest.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            {
+                if (_accessRequest.UserType == null)
+                {
+                    _result.AddFieldError(
+                        GetFieldName<IAccessRequest, Role?>(field => field.UserType),
+                        ErrorNHQ3CSUserTypeRequired);
+                }
+                else
+                {
+                    if (_accessRequest.AssociatedBodyId != null)
+                    {
+                        var supportStaff = _unitOfWork.GetRepository<SupportStaff>().Get(_accessRequest.AssociatedBodyId.Value);
+                        if (!_requestAccessService.SupportStaffGroupHasGroupManager(supportStaff)
+                            && _accessRequest.UserType != Role.GroupManager)
+                        {
+                            _result.AddFieldError(
+                                GetFieldName<IAccessRequest, Role?>(field => field.UserType),
+                                ErrorNHQ3CSIncorrectUserType);
+                        }
+                        else
+                        {
+                            if (!_allowedNhqc3sUserTypes.Any(role => role == _accessRequest.UserType))
+                            {
+                                _result.AddFieldError(
+                                    GetFieldName<IAccessRequest, Role?>(field => field.UserType),
+                                    ErrorNHQ3CSIncorrectUserType);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Validates the Support Staff field to make sure it is required.
+        /// </summary>
+        private void ValidateSupportStaffField()
+        {
+            var supportStaffService = new SupportStaffService(_unitOfWork);
+            if (_accessRequest.AssociatedBodyId == null)
+            {
+                _result.AddFieldError(
+                    GetFieldName<IAccessRequest, int?>(field => field.AssociatedBodyId),
+                    ErrorSupportStaffRequired);
+            }
+            else
+            {
+                var supportStaffsWithGroup = supportStaffService.GetSupportStaffWithGroups();
+                if (!supportStaffsWithGroup.Any(supportStaff => supportStaff.Id == _accessRequest.AssociatedBodyId.Value))
+                {
+                    _result.AddFieldError(
+                        GetFieldName<IAccessRequest, int?>(field => field.AssociatedBodyId),
+                        ErrorInvalidSupportStaff);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Validates the group and user type fields to make sure they are required.
+        /// </summary>
+        private void ValidateGroupUserTypeFields()
+        {
+            if (_accessRequest.GroupId == null)
+            {
+                _result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.GroupId), ErrorGroupRequired);
+            }
+
+            if (_accessRequest.UserType == null)
+            {
+                _result.AddFieldError(
+                    GetFieldName<IAccessRequest, Role?>(field => field.UserType),
+                    ErrorUserTypeRequired);
+            }
+        }
+
+        /// <summary>
+        /// Validate the organisation field to make sure it is required.
+        /// </summary>
+        private void ValidateOrganisationField()
+        {
+            if (string.IsNullOrWhiteSpace(_accessRequest.Organisation))
+            {
+                _result.AddFieldError(
+                    GetFieldName<IAccessRequest, string>(field => field.Organisation),
+                    ErrorOrganisationRequired);
+            }
+        }
+
+        /// <summary>
+        /// Validates fields related to the choice of the Status field.
+        /// </summary>
+        private void ValidateStatusFields()
+        {
+            switch (_accessRequest.Status)
+            {
+                case User.Statuses.Industry:
+                    ValidateTitleField();
+                    break;
+                case User.Statuses.National:
+                    ValidateSubStatusField();
+                    break;
+                case User.Statuses.NATO:
+                    ValidateNationalityFieldIsNato();
+                    ValidateSubStatusField();
+                    break;
+                default:
+                    _result.AddFieldError(
+                        GetFieldName<IAccessRequest, User.Statuses?>(field => field.Status),
+                        ErrorStatusInvalid);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Validates that the selected nationality is a NATO nationality. Called when Status is set to NATO.
+        /// </summary>
+        private void ValidateNationalityFieldIsNato()
+        {
+            if (_accessRequest.NationId != 0)
+            {
+                var selectedNationality = _unitOfWork.GetRepository<Nation>().Get(_accessRequest.NationId);
+                if (!selectedNationality.Communities.Any(community => community.IsNatoCommunity))
+                {
+                    _result.AddFieldError(
+                        GetFieldName<IAccessRequest, int>(field => field.NationId),
+                        ErrorNonNatoCommunity);
+                }
+            }
+            else
+            {
+                _result.AddFieldError(
+                    GetFieldName<IAccessRequest, int>(field => field.NationId),
+                    ErrorNonNatoCommunity);
+            }
+        }
+
+        /// <summary>
+        /// Validates the sub status field and fields related to its value.
+        /// </summary>
+        private void ValidateSubStatusField()
+        {
+            switch (_accessRequest.SubStatus)
+            {
+                case User.SubStatuses.Civilian:
+                    ValidateTitleField();
+                    break;
+                case User.SubStatuses.Military:
+                    ValidateMilitaryServiceField();
+                    ValidateRankField();
+                    break;
+                case null:
+                    _result.AddFieldError(
+                        GetFieldName<IAccessRequest, User.SubStatuses?>(field => field.SubStatus),
+                        ErrorSubstatusRequired);
+                    break;
+                default:
+                    _result.AddFieldError(
+                        GetFieldName<IAccessRequest, User.SubStatuses?>(field => field.SubStatus),
+                        ErrorSubstatusInvalid);
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Validate the military service field to make sure it is required.
+        /// </summary>
+        private void ValidateMilitaryServiceField()
+        {
+            if (_accessRequest.MilitaryServiceId.HasValue)
+            {
+                var repo = _unitOfWork.GetRepository<MilitaryService>();
+                try
+                {
+                    repo.Get(_accessRequest.MilitaryServiceId.Value);
+                }
+                catch (EntityNotFoundException)
+                {
+                    _result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.MilitaryServiceId), ErrorMilitaryServiceNotExist);
+                }
+            }
+            else
+            {
+                _result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.MilitaryServiceId), ErrorMilitaryServiceRequired);
+            }
+        }
+
+        /// <summary>
+        /// Validate the rank field to make sure it is required.
+        /// </summary>
+        private void ValidateRankField()
+        {
+            if (_accessRequest.RankId == null)
+            {
+                _result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.RankId), ErrorRankRequired);
+            }
+        }
+
+        /// <summary>
+        /// Validate the title field to make sure it is required.
+        /// </summary>
+        private void ValidateTitleField()
+        {
+            if (_accessRequest.TitleId == null)
+            {
+                _result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.TitleId), ErrorTitleRequired);
+            }
         }
     }
 }

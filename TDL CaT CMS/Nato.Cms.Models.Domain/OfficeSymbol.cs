@@ -1,0 +1,78 @@
+﻿using System;
+using System.Text.RegularExpressions;
+
+namespace Nato.Cms.Models.Domain
+{
+    /// <summary>
+    /// Represents a NATO Office Symbol.
+    /// </summary>
+    /// <remarks>A NATO user must have an office symbol.</remarks>
+    public class OfficeSymbol : DataStoreEntityBase
+    {
+        /// <summary>
+        /// Maximum length for <see cref="Name"/>.
+        /// </summary>
+        public const int NameMaxLength = 25;
+
+        /// <summary>
+        /// Member variable for the <see cref="Name"/> property.
+        /// </summary>
+        private string _name;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OfficeSymbol"/> class.
+        /// </summary>
+        /// <param name="name">The name of the office.</param>
+        /// <param name="id">Database ID for the office.</param>
+        public OfficeSymbol(string name, int id = 0)
+            : base(id)
+        {
+            Name = name;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="OfficeSymbol"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework.</remarks>
+        protected OfficeSymbol()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the name of the office.
+        /// </summary>
+        public string Name
+        {
+            get
+            {
+                return _name;
+            }
+
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentException("Value cannot be null or whitespace.", nameof(Name));
+                }
+
+                value = value.Trim();
+
+                if (!Regex.IsMatch(value, CommonRegex.UppercaseAlphaNumericHyphenAmpersandExpression))
+                {
+                    throw new ArgumentException(
+                        $"Value must match the regex expression: {CommonRegex.UppercaseAlphaNumericHyphenAmpersandExpression}",
+                        nameof(Name));
+                }
+
+                if (value.Length > NameMaxLength)
+                {
+                    throw new ArgumentException(
+                        $"Value cannot exceed {NameMaxLength} characters.",
+                        nameof(Name));
+                }
+
+                _name = value;
+            }
+        }
+    }
+}

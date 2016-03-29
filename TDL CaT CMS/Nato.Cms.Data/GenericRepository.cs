@@ -240,9 +240,10 @@ namespace Nato.Cms.Data
         /// Archives the supplied entity
         /// </summary>
         /// <param name="entity"></param>
-        public virtual void Archive(TEntity entity)
+        /// <param name="archive">True to archive the entity, false to unarchive.</param>
+        public virtual void Archive(TEntity entity, bool archive = true)
         {
-            entity.Archived = true;
+            entity.Archived = archive;
             Save(entity);
         }
 

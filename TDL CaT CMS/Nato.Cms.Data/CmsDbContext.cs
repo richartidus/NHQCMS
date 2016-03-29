@@ -109,6 +109,7 @@ namespace Nato.Cms.Data
             modelBuilder.Configurations.Add(new PasswordResetMap());
             modelBuilder.Configurations.Add(new MilitaryServiceMap());
             modelBuilder.Configurations.Add(new CollaborationMessageMap());
+            modelBuilder.Configurations.Add(new OfficeSymbolMap());
         }
 
         /// <summary>

@@ -89,7 +89,6 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index(AccessRequestViewModel model)
         {
             var view = default(ActionResult);
-            model.UserType = GetCorrectUserType(model);
             var validationResult = new AccessRequestValidator(model, UnitOfWork).Validate();
 
             if (!ModelState.IsValid || !validationResult.IsValid)
@@ -342,28 +341,6 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return Json(result, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Return the correct user type for an access request, depending on whether a group has users of a specified nation.
-        /// </summary>
-        /// <param name="model">Access request provided from the view.</param>
-        /// <returns>The correct user type for an access request.</returns>
-        private Role? GetCorrectUserType(AccessRequestViewModel model)
-        {
-            var userType = model.UserType;
-            if (model.GroupId.HasValue)
-            {
-                var group = GetRepository<Group>().Get(model.GroupId.Value);
-                var nation = GetRepository<Nation>().Get(model.NationId);
-                var groupHasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
-                if (!groupHasUsers)
-                {
-                    userType = Role.NatoHeadOfDelegation;
-                }
-            }
-
-            return userType;
         }
     }
 }

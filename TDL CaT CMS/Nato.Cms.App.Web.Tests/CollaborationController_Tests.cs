@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web.Tests
                 1234,
                 new DateTime(2015, 1, 2),
                 new DateTime(2015, 2, 3),
-                new CapabilityTeam(1, "TDL CaT"));
+                new CapabilityTeam("TDL CaT", 1));
 
             var classification = new Classification("Test Classification", true);
 

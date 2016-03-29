@@ -78,7 +78,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
         public static Mock<GenericRepository<CapabilityTeam>> MockGroupSetup()
         {
-            CapabilityTeam sampleGroup = new CapabilityTeam(1, "TDL CaT")
+            CapabilityTeam sampleGroup = new CapabilityTeam("TDL CaT", 1)
             {
                 DocumentPrefix = "TDL",
                 GroupType = GroupType.CATLevel

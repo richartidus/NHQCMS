@@ -6,13 +6,23 @@
     public static class GroupModels
     {
         /// <summary>
+        /// The id of the invalid group provided.
+        /// </summary>
+        private const int InvalidGroupId = 2;
+
+        /// <summary>
+        /// The id of the valid group provided.
+        /// </summary>
+        private const int ValidGroupId = 1;
+
+        /// <summary>
         /// Gets a group that is considered to be valid for use in tests.
         /// </summary>
         /// <returns>Valid group model.</returns>
         public static CapabilityTeam GetValidGroup()
         {
-            const int VALID_GROUP_ID = 1;
-            return new CapabilityTeam(VALID_GROUP_ID, "Valid Group")
+
+            return new CapabilityTeam("Valid Group", ValidGroupId)
             {
                 FullName = "Valid Group Full Name",
                 DocumentPrefix = "VGF"
@@ -25,8 +35,7 @@
         /// <returns>Invalid group model.</returns>
         public static CapabilityTeam GetInvalidGroup()
         {
-            const int INVALID_GROUP_ID = 2;
-            return new CapabilityTeam(INVALID_GROUP_ID, "Invalid Group");
+            return new CapabilityTeam("Invalid Group", InvalidGroupId);
         }
     }
 }
