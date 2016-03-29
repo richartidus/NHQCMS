@@ -125,7 +125,7 @@
       <Project>{C1B9EAFB-7F46-453F-BDE8-8EE46EC59E66}</Project>
       <Name>Nato.Cms.Domain.Workflows.Tests</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Models.Domain.Tests\Nato.Cms.Domain.Models.Tests.csproj">
+    <ProjectReference Include="..\Nato.Cms.Domain.Models.Tests\Nato.Cms.Domain.Models.Tests.csproj">
       <Project>{2efe49b0-00e3-4fc2-8a6c-7b569b7ffc50}</Project>
       <Name>Nato.Cms.Domain.Models.Tests</Name>
     </ProjectReference>
