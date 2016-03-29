@@ -21,17 +21,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <summary>
         /// List of Nation entities which are to be returned by <see cref="UnitOfWork"/> interaction.
         /// </summary>
-        private List<Nation> _nationRepoEntities;
+        private IEnumerable<Nation> _nationRepoEntities;
 
         /// <summary>
         /// List of Group entities which are to be returned by <see cref="UnitOfWork"/> interaction.
         /// </summary>
-        private List<Group> _groupRepoEntities;
+        private IEnumerable<Group> _groupRepoEntities;
 
         /// <summary>
         /// List of Account entities which are to be returned by <see cref="UnitOfWork"/> interaction.
         /// </summary>
-        private List<Account> _accountRepoEntities;
+        private IEnumerable<Account> _accountRepoEntities;
 
         /// <summary>
         /// Mock unit of work
