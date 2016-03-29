@@ -81,7 +81,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization
                 GroupModels.GetValidGroup().FullName);
 
             var groupSubmittedTo = GroupModels.GetValidGroup();
-            var parentGroup = new NhqGroup(2, PARENT_GROUP_NAME) { FullName = PARENT_GROUP_FULLNAME };
+            var parentGroup = new NhqGroup(PARENT_GROUP_NAME, 2) { FullName = PARENT_GROUP_FULLNAME };
             groupSubmittedTo.ChangeParent(parentGroup);
 
             var mockDocument = new Mock<Ac322Document>();
@@ -113,8 +113,8 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization
                 GroupModels.GetValidGroup().FullName);
 
             var groupSubmittedTo = GroupModels.GetValidGroup();
-            var parentGroup = new NhqGroup(2, PARENT_GROUP_NAME) { FullName = PARENT_GROUP_FULLNAME };
-            var grandParentGroup = new NhqGroup(3, GRANDPARENT_GROUP_NAME) { FullName = GRANDPARENT_GROUP_FULLNAME };
+            var parentGroup = new NhqGroup(PARENT_GROUP_NAME, 2) { FullName = PARENT_GROUP_FULLNAME };
+            var grandParentGroup = new NhqGroup(GRANDPARENT_GROUP_NAME, 3) { FullName = GRANDPARENT_GROUP_FULLNAME };
 
             parentGroup.ChangeParent(grandParentGroup);
             groupSubmittedTo.ChangeParent(parentGroup);

@@ -407,7 +407,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (viewModel.GroupType == GroupType.CATLevel)
             {
-                group = new CapabilityTeam(viewModel.Id, viewModel.Name)
+                group = new CapabilityTeam(viewModel.Name, viewModel.Id)
                 {
                     GroupType = viewModel.GroupType,
                     DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
@@ -415,7 +415,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                group = new NhqGroup(viewModel.Id, viewModel.Name)
+                group = new NhqGroup(viewModel.Name, viewModel.Id)
                 {
                     GroupType = viewModel.GroupType,
                     DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty

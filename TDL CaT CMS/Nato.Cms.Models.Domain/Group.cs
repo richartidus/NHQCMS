@@ -50,20 +50,20 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="Group"/> class.
         /// </summary>
         /// <param name="name">Name of the group</param>
         protected Group(string name)
-            : this(default(int), name)
+            : this(name, default(int))
         {
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="Group"/> class.
         /// </summary>
-        /// <param name="id">Id of the object</param>
         /// <param name="name">Name of the group</param>
-        protected Group(int id, string name)
+        /// <param name="id">Id of the object</param>
+        protected Group(string name, int id)
             : base(id)
         {
             Name = name;

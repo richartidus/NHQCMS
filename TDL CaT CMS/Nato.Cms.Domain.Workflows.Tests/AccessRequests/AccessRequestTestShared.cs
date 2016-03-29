@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 State = "Worcestershire",
                 ZipCode = "WR14 3SZ",
                 CountryId = GetSampleNation().Id,
-                UserType = Role.NatoUser,
+                UserType = Role.NatoHeadOfDelegation,
                 GroupId = GetSampleGroups()[0].Id,
                 Email = "Ben.Newman@borwell.com",
                 Phone = "441684377980",
@@ -54,8 +54,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var groups = new List<Group>
             {
-                new CapabilityTeam(1, "Test Group 1"),
-                new CapabilityTeam(2, "Test Group 2")
+                new CapabilityTeam("Test Group 1", 1),
+                new CapabilityTeam("Test Group 2", 2)
             };
 
             return groups;

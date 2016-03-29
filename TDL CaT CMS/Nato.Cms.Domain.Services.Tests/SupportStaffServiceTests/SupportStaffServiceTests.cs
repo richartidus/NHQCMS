@@ -71,7 +71,7 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
         {
             var groupsWithSupportStaff = new List<Group>
             {
-                new NhqGroup(1, "Test Group") { SupportStaff = supportStaff, SupportStaffId = supportStaff.Id }
+                new NhqGroup("Test Group", 1) { SupportStaff = supportStaff, SupportStaffId = supportStaff.Id }
             };
 
             return groupsWithSupportStaff;

@@ -71,7 +71,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>New repository facade for test</returns>
         private UnitOfWork SetUpRepositoryFacadeForNtdlipActiveTest()
         {
-            CapabilityTeam sampleGroup = new CapabilityTeam(3, "TDL CaT")
+            CapabilityTeam sampleGroup = new CapabilityTeam("TDL CaT", 3)
             {
                 DocumentPrefix = "TDL",
                 GroupType = GroupType.CATLevel
