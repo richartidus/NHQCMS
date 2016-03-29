@@ -134,12 +134,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// The roles that non-NHQC3s user types are allowed to use.
         /// </summary>
-        private List<Role> _allowedNonNhqc3sUserTypes = new List<Role>() { Role.NatoHeadOfDelegation, Role.NatoUser };
+        private readonly IEnumerable<Role> _allowedNonNhqc3sUserTypes = new List<Role> { Role.NatoHeadOfDelegation, Role.NatoUser };
 
         /// <summary>
         /// The roles that NHQC3s user types are allowed to use.
         /// </summary>
-        private List<Role> _allowedNhqc3sUserTypes = new List<Role>() { Role.GroupManager, Role.NatoUser };
+        private readonly IEnumerable<Role> _allowedNhqc3sUserTypes = new List<Role> { Role.GroupManager, Role.NatoUser };
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AccessRequestValidator"/> class.
