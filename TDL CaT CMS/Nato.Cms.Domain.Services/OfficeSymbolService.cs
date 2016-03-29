@@ -32,13 +32,9 @@ namespace Nato.Cms.Domain.Services
         /// <returns>Retrieved symbol.</returns>
         public OfficeSymbol GetActiveSymbol(int id)
         {
-            var activeSymbol = _officeSymbolRepository
-                .Get(officeSymbol =>
-                    officeSymbol.Id == id
-                    && !officeSymbol.Archived)
-                .SingleOrDefault();
+            var activeSymbol = _officeSymbolRepository.Get(id);
 
-            if (activeSymbol == null)
+            if (activeSymbol.Archived)
             {
                 throw new EntityNotFoundException(
                     $"Unable to find an unarchived {nameof(OfficeSymbol)} with the ID {id}.");
