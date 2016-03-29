@@ -52,9 +52,10 @@ namespace Nato.Cms.Domain.Services.Tests
                 officeSymbolService.Save(officeSymbol);
                 Assert.Fail($"{nameof(ModelStateException)} was not thrown.");
             }
-            catch (ModelInvalidException)
+            catch (ModelInvalidException modelInvalidException)
             {
-                // Expected.
+                Assert.IsNotNull(modelInvalidException.ModelErrors.SingleOrDefault(modelError =>
+                    modelError.Key == nameof(OfficeSymbol.Name)));
             }
         }
 
@@ -71,7 +72,8 @@ namespace Nato.Cms.Domain.Services.Tests
             var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
             var officeSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
 
-            officeSymbolService.Save(officeSymbol); // Test fails if this throws.
+            officeSymbolService.Save(officeSymbol);
+            mockRepository.Verify(repository => repository.Save(officeSymbol));
         }
 
         /// <summary>
