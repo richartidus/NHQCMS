@@ -87,6 +87,7 @@
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\AccountModels.cs" />
     <Compile Include="MockModels\CommunityModels.cs" />
+    <Compile Include="MockModels\DocumentModels.cs" />
     <Compile Include="MockModels\DocumentOwnerModels.cs" />
     <Compile Include="MockModels\DocumentTypeModels.cs" />
     <Compile Include="MockModels\McmDocumentModels.cs" />

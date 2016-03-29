@@ -18,6 +18,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
+using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -434,6 +435,42 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return RedirectToAction("Document", "Documents", new { id });
+        }
+
+        /// <summary>
+        /// Add a message to a collaboration.
+        /// </summary>
+        /// <param name="viewModel">View model containing information that will construct the message.</param>
+        /// <returns>View or JSON data containing the success or failures of the request.</returns>
+        [RequireUserInCollaboration("CollaborationId")]
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult AddMessage(NewCollaborationMessageViewModel viewModel)
+        {
+            ActionResult returnResult = PartialView("~/Views/Collaboration/Messages/_NewCollaborationMessageModalBody.cshtml", viewModel);
+            if (ModelState.IsValid)
+            {
+                using (var transaction = GetRepository<DocumentCollaboration>().BeginTransaction())
+                {
+                    try
+                    {
+                        var collaboration = GetRepository<DocumentCollaboration>().Get(viewModel.CollaborationId);
+                        CollaborationService.AddMessageToCollaboration(collaboration, viewModel.Message, GetCurrentUser());
+                        returnResult = Json(new { success = true });
+                        transaction.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        var errorReference = Logger.LogUnhandledException(ex);
+                        ModelState.AddModelError(
+                            string.Empty,
+                            $"An error has occurred. Please contact your System Administrator.\nError Reference - {errorReference}");
+                        transaction.Rollback();
+                    }
+                }
+            }
+
+            return returnResult;
         }
 
         /// <summary>

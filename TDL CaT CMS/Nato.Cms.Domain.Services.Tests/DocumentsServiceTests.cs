@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests;
 using Nato.Cms.Models.Domain.Tests.MockModels;
+using Moq.Language.Flow;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -546,6 +547,57 @@ namespace Nato.Cms.Domain.Services.Tests
                 .SetMessage(message).Send();
 
             Assert.IsTrue(correctMessageBodyWasFormed);
+        }
+
+        /// <summary>
+        /// Ensure that all collaborators are sent an email when a new message is added to the collaboration.
+        /// </summary>
+        [TestMethod]
+        public void NotifyCollaboratorsOfNewMessage_GivenMessage_SendsMessageToAllCollaborators()
+        {
+            var collaborationsSentTo = new List<User>();
+            var notificationService = new Mock<INotificationService>();
+
+            SetupSendNotificationService(notificationService)
+            .Callback<User, Group, Notification.Categories, string, string, string, int?>(
+                (user, group, category, message, controller, action, actionId) => collaborationsSentTo.Add(user));
+
+            var revision = RevisionModels.GetValidRevisionWithDocument(DocumentModels.GetValidAc322DocumentModel(1));
+            var collaborationMailSender = new CollaborationMailSender(notificationService.Object);
+            var collaborationMessage = new CollaborationMessage()
+            {
+                Collaboration = new DocumentCollaboration(DateTime.UtcNow, revision.Object),
+                Message = "This is an example message.",
+                TimeSubmitted = DateTime.UtcNow,
+                Author = UserModels.GetValidUser()
+            };
+            var collaborators = new List<Collaborator>()
+            {
+                new Collaborator(new User(1), CollaborationRight.Read),
+                new Collaborator(new User(3), CollaborationRight.Read)
+            };
+
+            collaborationMailSender.NotifyCollaboratorsOfNewMessage(collaborationMessage, collaborators);
+            var emailSentToAllCollaborators = collaborators.All(collaborator => collaborationsSentTo.Any(user => user.Id == collaborator.User.Id));
+            Assert.IsTrue(emailSentToAllCollaborators);
+        }
+
+        /// <summary>
+        /// Setup the <see cref="NotificationService.SendNotification(User, Group, Notification.Categories, string, string, string, int?)"/>
+        /// method for mocking.
+        /// </summary>
+        /// <param name="mock">Existing notification service mock to setup further.</param>
+        /// <returns>Notification service that has been associated setup configuration.</returns>
+        private ISetup<INotificationService> SetupSendNotificationService(Mock<INotificationService> mock)
+        {
+            return mock.Setup(service => service.SendNotification(
+                It.IsAny<User>(),
+                It.IsAny<Group>(),
+                It.IsAny<Notification.Categories>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<string>(),
+                It.IsAny<int>()));
         }
     }
 }

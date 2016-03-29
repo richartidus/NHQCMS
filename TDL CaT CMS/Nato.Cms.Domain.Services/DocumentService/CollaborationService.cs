@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Mail sender used to mail collaboration participants.
         /// </summary>
-        private readonly CollaborationMailSender _collaborationMailSender;
+        private readonly ICollaborationMailSender _collaborationMailSender;
 
         /// <summary>
         /// Used for logging messages.
@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="mailSender">Mail sender used to mail collaboration participants.</param>
         /// <param name="logger">Logger for logging messages that occur within the class.</param>
-        public CollaborationService(UnitOfWork unitOfWork, CollaborationMailSender mailSender, ILogger logger)
+        public CollaborationService(UnitOfWork unitOfWork, ICollaborationMailSender mailSender, ILogger logger)
         {
             _unitOfWork = unitOfWork;
             _collaborationMailSender = mailSender;
@@ -63,6 +63,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var collaboration = CreateCollaboration(endDate, revision, collaborators);
             collaboration.SetUserWhoStartedCollaboration(user.CmsUser);
             InitiateCollaboration(collaboration, message);
+            AddMessageToCollaboration(collaboration, message, user);
             return collaboration;
         }
 
@@ -150,6 +151,44 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 EndCollaboration(collaboration, CollaborationChangeReason.TimeExpired);
             }
+        }
+
+        /// <summary>
+        /// Add a message to a collaboration.
+        /// </summary>
+        /// <param name="collaboration">The collaboration to add the message to.</param>
+        /// <param name="message">Message to add to the collaboration.</param>
+        /// <param name="user">The user who created the message.</param>
+        public void AddMessageToCollaboration(DocumentCollaboration collaboration, string message, SystemUser user)
+        {
+            ValidateCollaboration(collaboration);
+            ValidateUser(user);
+            if (!string.IsNullOrWhiteSpace(message))
+            {
+                var collaborationMessage = new CollaborationMessage
+                {
+                    Author = user.CmsUser,
+                    Collaboration = collaboration,
+                    Message = message,
+                    TimeSubmitted = DateTime.UtcNow
+                };
+
+                SaveCollaborationMessage(collaborationMessage);
+            }
+        }
+
+        /// <summary>
+        /// Save the collaboration message and notify the users of the collaboration.
+        /// </summary>
+        /// <param name="message">Collaboration Message to save and notify users for.</param>
+        private void SaveCollaborationMessage(CollaborationMessage message)
+        {
+            // Originator User is added as a collaborator, as this is not stored in the Collaborators property.
+            var collaborators = new List<Collaborator>(message.Collaboration.Collaborators);
+            collaborators.Add(new Collaborator(message.Collaboration.OriginatorUser, CollaborationRight.ReadWrite));
+            var collaborationMessageRepo = _unitOfWork.GetRepository<CollaborationMessage>();
+            collaborationMessageRepo.Save(message);
+            _collaborationMailSender.NotifyCollaboratorsOfNewMessage(message, collaborators);
         }
 
         /// <summary>
@@ -274,6 +313,31 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     transaction.Rollback();
                     HandleException("An error occurred while starting the collaboration.", exception);
                 }
+            }
+        }
+
+        /// <summary>
+        /// Validate that a <see cref="DocumentCollaboration"/> object is in a state that can be used
+        /// by the service.
+        /// </summary>
+        /// <param name="collaboration">Collaboration object to validate.</param>
+        private void ValidateCollaboration(DocumentCollaboration collaboration)
+        {
+            if (collaboration == null)
+            {
+                throw new ArgumentNullException(nameof(collaboration), "Collaboration cannot be null.");
+            }
+        }
+
+        /// <summary>
+        /// Validate that a <see cref="SystemUser"/> object is in a state that can be used by the service.
+        /// </summary>
+        /// <param name="user">User object to validate.</param>
+        private void ValidateUser(SystemUser user)
+        {
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user), "User cannot be null.");
             }
         }
     }

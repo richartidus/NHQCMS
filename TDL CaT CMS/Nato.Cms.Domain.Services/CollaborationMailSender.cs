@@ -1,19 +1,25 @@
 ﻿using System;
-using System.Collections.Specialized;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Text;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Models.Domain;
+using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Services
 {
     /// <summary>
     /// Responsible for sending collaboration notifications
     /// </summary>
-    public class CollaborationMailSender
+    public class CollaborationMailSender : ICollaborationMailSender
     {
+        /// <summary>
+        /// The email content for when a new collaboration message has been created.
+        /// </summary>
+        private const string NewCollaborationMessageBody =
+            @"{0} has added a new message for the collaboration on document: {1}, at {2}.";
+
         /// <summary>
         /// Responsible for sending notifications and emails to members of a Group
         /// </summary>
@@ -185,6 +191,33 @@ namespace Nato.Cms.Domain.Services
             _customMessage = message;
 
             return this;
+        }
+
+        /// <summary>
+        /// Notify all collaborators of a collaboration that a new message has been added.
+        /// </summary>
+        /// <param name="message">Message that has been added to the collaboration.</param>
+        /// <param name="collaborators">Collaborators that are to be notified.</param>
+        public void NotifyCollaboratorsOfNewMessage(CollaborationMessage message, IEnumerable<Collaborator> collaborators)
+        {
+            var authorName = $"{message.Author.FirstName} {message.Author.LastName}";
+            foreach (var collaborator in collaborators)
+            {
+                _notificationMessage = string.Format(
+                    NewCollaborationMessageBody,
+                    authorName,
+                    message.Collaboration.Revision.Document.DocumentNumber,
+                    message.TimeSubmitted.ToLongTimeString());
+
+                _notificationService.SendNotification(
+                    collaborator.User,
+                    message.Collaboration.Revision.Document.SubmittedTo(),
+                    Notification.Categories.Information,
+                    _notificationMessage,
+                    "Documents",
+                    "Document",
+                    message.Collaboration.Revision.Document.Id);
+            }
         }
 
         /// <summary>

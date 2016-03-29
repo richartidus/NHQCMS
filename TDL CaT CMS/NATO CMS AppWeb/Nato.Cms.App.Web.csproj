@@ -193,6 +193,8 @@
     <Compile Include="Controllers\ResetPasswordController.cs" />
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalResolver.cs" />
+    <Compile Include="Filters\RequireUserInCollaborationAttribute.cs" />
+    <Compile Include="Filters\RequireUserInCollaborationFilter.cs" />
     <Compile Include="Helpers\MeetingListHelper.cs" />
     <Compile Include="Helpers\SharePointDocumentHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
@@ -1078,7 +1080,6 @@
     <Content Include="Views\MilitaryService\New.cshtml" />
     <Content Include="Views\MilitaryService\Archive.cshtml" />
     <Content Include="Views\Shared\DisplayTemplates\_StringList.cshtml" />
-    <Content Include="Views\Collaboration\_CollaborationMessages.cshtml" />
     <Content Include="Views\Logs\Index.cshtml" />
     <Content Include="Scripts\sprintf.js-1.0.3\.gitignore" />
     <Content Include="Scripts\sprintf.js-1.0.3\bower.json" />
@@ -1089,7 +1090,10 @@
     <Content Include="Scripts\sprintf.js-1.0.3\LICENSE" />
     <Content Include="Scripts\sprintf.js-1.0.3\package.json" />
     <Content Include="Scripts\sprintf.js-1.0.3\README.md" />
+    <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
     <Content Include="Views\Documents\McmDocument.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_NewCollaborationMessageModalBody.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_NewCollaborationMessageModal.cshtml" />
     <Content Include="Views\OfficeSymbol\Index.cshtml" />
     <Content Include="Views\OfficeSymbol\New.cshtml" />
     <Content Include="Views\OfficeSymbol\Archive.cshtml" />

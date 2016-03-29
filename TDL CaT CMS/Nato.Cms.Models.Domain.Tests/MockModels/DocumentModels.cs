@@ -1,0 +1,30 @@
+﻿using System;
+
+namespace Nato.Cms.Models.Domain.Tests.MockModels
+{
+    /// <summary>
+    /// Mock <see cref="Document"/> models for use in tests.
+    /// </summary>
+    public static class DocumentModels
+    {
+        /// <summary>
+        /// Gets a valid Ac322 document.
+        /// </summary>
+        /// <param name="id">Id of the Ac322 document.</param>
+        /// <returns>Valid Ac322 document</returns>
+        public static Ac322Document GetValidAc322DocumentModel(int id)
+        {
+            return new Ac322Document(
+                DateTime.UtcNow.Year,
+                1,
+                Ac322DocumentSubType.Document,
+                CommunityModels.GetValidCommunity(),
+                GroupModels.GetValidGroup(),
+                UserModels.GetValidUser(),
+                "Bl2342342342",
+                DocumentOwnerModels.GetValidNatoBody(1),
+                new PaperDocumentType("Type", false),
+                id);
+        }
+    }
+}

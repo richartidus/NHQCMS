@@ -78,6 +78,12 @@ namespace Nato.Cms.App.Web
                     "requiredPermission",
                     attribute => attribute.RequiredPermission);
 
+            kernal.BindFilter<RequireUserInCollaborationFilter>(FilterScope.Action, 0)
+                .WhenActionMethodHas<RequireUserInCollaborationAttribute>()
+                .WithConstructorArgumentFromActionAttribute<RequireUserInCollaborationAttribute>(
+                "collaborationProperty",
+                attribute => attribute.CollaborationProperty);
+
             return kernal;
         }
     }
