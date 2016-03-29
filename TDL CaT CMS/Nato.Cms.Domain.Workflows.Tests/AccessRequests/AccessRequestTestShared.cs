@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 State = "Worcestershire",
                 ZipCode = "WR14 3SZ",
                 CountryId = GetSampleNation().Id,
-                UserType = Role.NatoUser,
+                UserType = Role.NatoHeadOfDelegation,
                 GroupId = GetSampleGroups()[0].Id,
                 Email = "Ben.Newman@borwell.com",
                 Phone = "441684377980",
