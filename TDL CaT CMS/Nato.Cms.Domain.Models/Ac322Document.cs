@@ -8,14 +8,7 @@ namespace Nato.Cms.Models.Domain
     public class Ac322Document : ImsDocument
     {
         /// <summary>
-        /// EF constructor
-        /// </summary>
-        protected Ac322Document()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="Ac322Document"/> class.
         /// </summary>
         /// <param name="originatingUser">User that created the document</param>
         /// <param name="documentNumberBase">Immutable part of the document number</param>
@@ -50,32 +43,40 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Year of the document
+        /// Initializes a new instance of the <see cref="Ac322Document"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework purposes.</remarks>
+        protected Ac322Document()
+        {
+        }
+
+        /// <summary>
+        /// Gets the year of the document
         /// </summary>
         public int Year { get; private set; }
 
         /// <summary>
-        /// The Related Document, for use by Extended Ac322 Documents.
+        /// Gets the related Document, for use by Extended Ac322 Documents.
         /// </summary>
         public virtual Ac322Document RelatedDocument { get; private set; }
 
         /// <summary>
-        /// The sequence number for the document
+        /// Gets the sequence number for the document
         /// </summary>
         public int Number { get; private set; }
 
         /// <summary>
-        /// The Source group of the document
+        /// Gets or sets the Source group of the document
         /// </summary>
         public virtual Group SourceSubstructure { get; set; }
 
         /// <summary>
-        /// The Community that owns this document
+        /// Gets the Community that owns this document
         /// </summary>
         public virtual Community Owner { get; private set; }
 
         /// <summary>
-        /// Subtype of the document
+        /// Gets the subtype of the document
         /// </summary>
         public Ac322DocumentSubType SubType { get; private set; }
 
