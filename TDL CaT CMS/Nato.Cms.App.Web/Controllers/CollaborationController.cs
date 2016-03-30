@@ -133,8 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         protected bool CanCurrentUserStartCollaborationOnDocument(Document document)
         {
-            var currentUser = GetCurrentUser();
-            return currentUser.CanStartCollaborationOnDocument(document);
+            return document.CanStartCollaborationOnDocument(GetCurrentUser().CmsUser);
         }
 
         /// <summary>

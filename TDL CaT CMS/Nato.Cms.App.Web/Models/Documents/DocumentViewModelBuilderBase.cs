@@ -155,9 +155,9 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 DocumentId = m_Document.Id,
                 RevisionStatus = draftRevision.Status,
-                UserCanStartCollaborationOnDocument = m_User.CanStartCollaborationOnDocument(m_Document),
+                UserCanStartCollaborationOnDocument = m_Document.CanStartCollaborationOnDocument(m_User.CmsUser),
                 UserHasPermissionToStartOrCancelCollaborationOnDocument =
-                    m_User.CanStartCollaborationOnDocument(m_Document),
+                    m_Document.CanStartCollaborationOnDocument(m_User.CmsUser),
                 DraftButtons = GetDraftButtons(),
                 SharePointFileExists = SharePointDraftExists()
             };
@@ -269,7 +269,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 buttonsToShow |= GetDraftNotCollaboratingButtons(draftRevision);
             }
 
-            if (draftRevision.Status == RevisionStatus.Draft && m_User.CanStartCollaborationOnDocument(m_Document))
+            if (draftRevision.Status == RevisionStatus.Draft && m_Document.CanStartCollaborationOnDocument(m_User.CmsUser))
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.StartCollaboration);
             }

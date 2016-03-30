@@ -524,29 +524,6 @@ namespace Nato.Cms.Domain.Services.UserService
             return propertyKeys;
         }
 
-        public bool CanStartCollaborationOnDocument(Document document)
-        {
-            var canCollaborate = false;
-
-            if (document is CapabilityTeamDocument)
-            {
-                canCollaborate = document.SubmittedTo().IsActiveInGroup(CmsUser) &&
-                                 ParticipatingEntity.Equals(document.Originator);
-            }
-            else if (document is ImsDocument)
-            {
-                var documentAsIms = (ImsDocument)document;
-                canCollaborate = documentAsIms.OriginatingUser.Id == m_cmsUser.Id;
-            }
-            else
-            {
-                throw new NotImplementedException(
-                    string.Format("Cannot check collaboration permissions on document type {0}.", document.GetType()));
-            }
-
-            return canCollaborate;
-        }
-
         /// <summary>
         /// Changes the password for the underlying ASP.NET membership user.
         /// </summary>
