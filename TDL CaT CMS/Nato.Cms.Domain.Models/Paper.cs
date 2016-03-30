@@ -34,7 +34,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to view a papers metadata.
+        /// Gets the permission required to view a papers metadata.
         /// </summary>
         public override Permission ViewPublishedMetadataPermission
         {
@@ -42,7 +42,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to raise a new revision.
+        /// Gets the permission required to raise a new revision.
         /// </summary>
         public override Permission NewRevisionPermission
         {
@@ -50,7 +50,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to check out/in a draft revision.
+        /// Gets the permission required to check out/in a draft revision.
         /// </summary>
         public override Permission CheckOutInDraftPermission
         {
@@ -58,7 +58,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to view draft revisions.
+        /// Gets the permission required to view draft revisions.
         /// </summary>
         public override Permission ViewDraftPermission
         {
@@ -66,7 +66,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to view published documents.
+        /// Gets the permission required to view published documents.
         /// </summary>
         public override Permission ViewPublishedRevisionPermission
         {
@@ -74,7 +74,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to request a draft to be published.
+        /// Gets the permission required to request a draft to be published.
         /// </summary>
         public override Permission RequestPublishPermission
         {
@@ -82,7 +82,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to publish or reject draft documents.
+        /// Gets the permission required to publish or reject draft documents.
         /// </summary>
         public override Permission PublishRejectPermission
         {
@@ -101,19 +101,6 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Returns whether the paper is a migrated paper.
-        /// </summary>
-        /// <returns>Boolean value indicating whether the paper is a migrated paper.</returns>
-        /// <remarks>
-        /// Old CMDB documents migrated into the CMS have the title set to the document number.
-        /// If they're equal it's an old document.
-        /// </remarks>
-        private bool IsMigratedPaper()
-        {
-            return Title == DocumentNumberBase;
-        }
-
-        /// <summary>
         /// Conducts additional checks on whether a paper can be revised.
         /// </summary>
         /// <param name="meetingToBeRaisedAt">Meeting to be raised at.</param>
@@ -126,16 +113,6 @@ namespace Nato.Cms.Models.Domain
                     throw new CannotReviseDocumentException("Can only revise a document during the same meeting");
                 }
             }
-        }
-
-        /// <summary>
-        /// Determines if this document was raised at the specified meeting.
-        /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting to check.</param>
-        /// <returns>Result of query.</returns>
-        private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
-        {
-            return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
         }
 
         /// <summary>
@@ -156,6 +133,29 @@ namespace Nato.Cms.Models.Domain
             }
 
             return documentNumber;
+        }
+
+        /// <summary>
+        /// Determines if this document was raised at the specified meeting.
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting to check.</param>
+        /// <returns>Result of query.</returns>
+        private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
+        {
+            return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
+        }
+
+        /// <summary>
+        /// Returns whether the paper is a migrated paper.
+        /// </summary>
+        /// <returns>Boolean value indicating whether the paper is a migrated paper.</returns>
+        /// <remarks>
+        /// Old CMDB documents migrated into the CMS have the title set to the document number.
+        /// If they're equal it's an old document.
+        /// </remarks>
+        private bool IsMigratedPaper()
+        {
+            return Title == DocumentNumberBase;
         }
     }
 }
