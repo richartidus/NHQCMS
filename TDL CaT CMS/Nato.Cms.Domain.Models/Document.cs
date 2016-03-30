@@ -255,6 +255,13 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Checks whether a <see cref="User"/> can start a collaboration on the document.
+        /// </summary>
+        /// <param name="user">User to determine whether can start a collaboration on the document.</param>
+        /// <returns>Boolean value as to whether the user can start a collaboration on the document.</returns>
+        public abstract bool CanStartCollaborationOnDocument(User user);
+
+        /// <summary>
         /// Gets the document number for a given revision from the class inheriting this
         /// </summary>
         /// <param name="revisionNumber">Revision number to get revision for</param>

@@ -32,5 +32,15 @@
             : base(targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
         {
         }
+
+        /// <summary>
+        /// Checks whether a <see cref="User"/> can start a collaboration on the document.
+        /// </summary>
+        /// <param name="user">User to determine whether can start a collaboration on the document.</param>
+        /// <returns>Boolean value as to whether the user can start a collaboration on the document.</returns>
+        public override bool CanStartCollaborationOnDocument(User user)
+        {
+            return OriginatingUser.Id == user.Id;
+        }
     }
 }
