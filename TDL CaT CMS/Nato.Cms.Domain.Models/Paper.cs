@@ -4,16 +4,17 @@ using Nato.Cms.Models.Domain.Exceptions;
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Represents a paper within the CMS
+    /// Represents a paper within the CMS.
     /// </summary>
     public class Paper : CapabilityTeamDocument
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="Paper"/> class.
         /// </summary>
-        /// <param name="originator">Originator of paper</param>
-        /// <param name="type">Type of paper</param>
-        /// <param name="id">Database id of paper</param>
+        /// <param name="documentNumberBase">The number base of the document.</param>
+        /// <param name="originator">Originator of paper.</param>
+        /// <param name="type">Type of paper.</param>
+        /// <param name="id">Database id of paper.</param>
         public Paper(
             string documentNumberBase,
             DocumentOwner originator,
@@ -24,8 +25,9 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Parameterless constructor for EF lazy loading.
+        /// Initializes a new instance of the <see cref="Paper"/> class.
         /// </summary>
+        /// <remarks>Parameterless constructor for EF lazy loading.</remarks>
         protected Paper()
             : base()
         {
@@ -99,18 +101,22 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Old CMDB documents migrated into the CMS have the title set to the document number.  If they're equal it's an old document
+        /// Returns whether the paper is a migrated paper.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Boolean value indicating whether the paper is a migrated paper.</returns>
+        /// <remarks>
+        /// Old CMDB documents migrated into the CMS have the title set to the document number.
+        /// If they're equal it's an old document.
+        /// </remarks>
         private bool IsMigratedPaper()
         {
             return Title == DocumentNumberBase;
         }
 
         /// <summary>
-        /// Conducts additional checks on whether a paper can be revised
+        /// Conducts additional checks on whether a paper can be revised.
         /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting to be raised at</param>
+        /// <param name="meetingToBeRaisedAt">Meeting to be raised at.</param>
         protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
         {
             if (GetRevision(0) != null)
@@ -123,20 +129,20 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Determines if this document was raised at the specified meeting
+        /// Determines if this document was raised at the specified meeting.
         /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting to check</param>
-        /// <returns>Result of querry</returns>
+        /// <param name="meetingToBeRaisedAt">Meeting to check.</param>
+        /// <returns>Result of query.</returns>
         private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
         {
             return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
         }
 
         /// <summary>
-        /// Returns the document number for a specific revision
+        /// Returns the document number for a specific revision.
         /// </summary>
-        /// <param name="revisionNumber">Revision number</param>
-        /// <returns>Document number</returns>
+        /// <param name="revisionNumber">Revision number.</param>
+        /// <returns>Document number.</returns>
         protected override string GetDocumentNumberForRevision(int revisionNumber)
         {
             string documentNumber;
