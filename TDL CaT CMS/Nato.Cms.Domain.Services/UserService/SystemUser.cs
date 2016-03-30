@@ -179,22 +179,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// Checks to see if the user has an activated account in the passed group.
-        /// </summary>
-        /// <param name="group">The group to check for an account.</param>
-        /// <returns>True if the user is in the group with an active account, false otherwise.</returns>
-        public bool IsActiveInGroup(Group group)
-        {
-            var groupAccount = m_unitOfWork.GetRepository<Account>().Get().FirstOrDefault(
-                account =>
-                    account.User.Id == m_cmsUser.Id
-                    && account.Group.Id == group.Id
-                    && account.Status == Account.AccountStatus.Activated);
-
-            return groupAccount != null;
-        }
-
-        /// <summary>
         /// Checks to see if the user has an activated account with the passed role in the passed group.
         /// </summary>
         /// <param name="group">The group to check for an account.</param>
@@ -546,7 +530,7 @@ namespace Nato.Cms.Domain.Services.UserService
 
             if (document is CapabilityTeamDocument)
             {
-                canCollaborate = IsActiveInGroup(document.SubmittedTo()) &&
+                canCollaborate = document.SubmittedTo().IsActiveInGroup(CmsUser) &&
                                  ParticipatingEntity.Equals(document.Originator);
             }
             else if (document is ImsDocument)
