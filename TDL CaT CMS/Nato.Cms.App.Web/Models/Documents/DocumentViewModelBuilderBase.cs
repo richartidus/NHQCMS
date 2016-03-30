@@ -233,7 +233,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 buttonsToShow |= GetDraftCollaborationButtons(draftRevision);
             }
             else if (draftRevision.Status == RevisionStatus.ApprovalPending &&
-                     RoleIsNatoOrLimitedHod(m_User.GetRoleInGroup(m_latestRevision.Meeting.Group)))
+                     RoleIsNatoOrLimitedHod(m_User.CmsUser.GetRoleInGroup(m_latestRevision.Meeting.Group)))
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
                 if (!(m_Document is ImsDocument))

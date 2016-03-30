@@ -808,7 +808,7 @@ namespace Nato.Cms.App.Web.Controllers
                 "Your request for access to the {0} group has been rejected by a group {1}." +
                 " The reason was:" + Environment.NewLine + "{2}",
                 rejectedAccount.Group.Name,
-                userRejecting.GetRoleInGroup(rejectedAccount.Group),
+                userRejecting.CmsUser.GetRoleInGroup(rejectedAccount.Group),
                 reason);
             return email;
         }

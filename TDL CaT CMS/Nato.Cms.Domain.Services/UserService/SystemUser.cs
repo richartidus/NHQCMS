@@ -269,28 +269,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// Gets the users role within the passed group.
-        /// </summary>
-        /// <param name="group">The group to get the role from.</param>
-        /// <returns>Users role in group. Throws exception if the user is not in the group.</returns>
-        public Role GetRoleInGroup(Group group)
-        {
-            var groupAccount = m_unitOfWork.GetRepository<Account>().Get()
-                .FirstOrDefault(
-                    account => Equals(account.User, m_cmsUser)
-                               && account.Status == Account.AccountStatus.Activated
-                               && Equals(account.Group, @group));
-
-            if (groupAccount == null)
-            {
-                throw new GroupAccountNotFoundException(
-                    string.Format("Unable to get users role in group {0}; account does not exist.", group.Name));
-            }
-
-            return groupAccount.Role;
-        }
-
-        /// <summary>
         /// Gets the users account for the passed group.
         /// </summary>
         /// <param name="group">The group to get the users account for.</param>

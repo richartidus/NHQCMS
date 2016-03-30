@@ -659,7 +659,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Boolean value as to whehter the System User is a Head of Delegatation within the provided group</returns>
         private bool UserHasRoleInGroup(SystemUser user, Group group, Role role)
         {
-            var userRole = user.GetRoleInGroup(group);
+            var userRole = user.CmsUser.GetRoleInGroup(group);
             return userRole == role;
         }
 

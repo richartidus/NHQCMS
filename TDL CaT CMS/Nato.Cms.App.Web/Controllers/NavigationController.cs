@@ -131,7 +131,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                currentUserRoleInGroup = currentUser.GetRoleInGroup(group);
+                currentUserRoleInGroup = currentUser.CmsUser.GetRoleInGroup(group);
             }
             catch (GroupAccountNotFoundException)
             {
