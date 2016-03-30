@@ -6,14 +6,7 @@
     public class Nhqc3sDocument : ImsDocument
     {
         /// <summary>
-        /// EF constructor
-        /// </summary>
-        protected Nhqc3sDocument()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="Nhqc3sDocument"/> class.
         /// </summary>
         /// <param name="originatingUser">User that created the document</param>
         /// <param name="documentNumberBase">Immutable part of the document number</param>
@@ -42,17 +35,25 @@
         }
 
         /// <summary>
-        /// Year of the document
+        /// Initializes a new instance of the <see cref="Nhqc3sDocument"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework purposes.</remarks>
+        protected Nhqc3sDocument()
+        {
+        }
+
+        /// <summary>
+        /// Gets the year of the document
         /// </summary>
         public int Year { get; private set; }
 
         /// <summary>
-        /// Sequential number of the document
+        /// Gets the sequential number of the document
         /// </summary>
         public int Number { get; private set; }
 
         /// <summary>
-        /// The NATO HQ branch the document is from
+        /// Gets the NATO HQ branch the document is from
         /// </summary>
         public virtual Branch Branch { get; private set; }
 
