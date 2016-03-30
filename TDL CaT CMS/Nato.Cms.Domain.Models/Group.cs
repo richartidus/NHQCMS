@@ -350,6 +350,20 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Checks to see if the group has an activated account for the provided user.
+        /// </summary>
+        /// <param name="user">The user to check for an account.</param>
+        /// <returns>True if the user is in the group with an active account, false otherwise.</returns>
+        public bool IsActiveInGroup(User user)
+        {
+            var accountExists = Accounts.Any(
+                account => account.User.Id == user.Id
+                && account.Status == Account.AccountStatus.Activated);
+
+            return accountExists;
+        }
+
+        /// <summary>
         /// Whether the group is currently accepting new submissions
         /// </summary>
         public abstract bool AcceptingNewSubmissions();
