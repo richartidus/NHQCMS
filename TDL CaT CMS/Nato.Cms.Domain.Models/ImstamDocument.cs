@@ -6,14 +6,7 @@
     public class ImstamDocument : ImsDocument
     {
         /// <summary>
-        /// EF constructor
-        /// </summary>
-        protected ImstamDocument()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="ImstamDocument"/> class.
         /// </summary>
         /// <param name="originatingUser">User that created the document</param>
         /// <param name="documentNumberBase">Immutable part of the document number</param>
@@ -39,12 +32,20 @@
         }
 
         /// <summary>
-        /// Year of the document
+        /// Initializes a new instance of the <see cref="ImstamDocument"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework purposes.</remarks>
+        protected ImstamDocument()
+        {
+        }
+
+        /// <summary>
+        /// Gets the year of the document
         /// </summary>
         public int Year { get; private set; }
 
         /// <summary>
-        /// Sequential number of the IMSTAM document
+        /// Gets the sequential number of the IMSTAM document
         /// </summary>
         public int Number { get; private set; }
 
@@ -57,6 +58,5 @@
         {
             return OriginatingUser.Id == user.Id;
         }
-
     }
 }
