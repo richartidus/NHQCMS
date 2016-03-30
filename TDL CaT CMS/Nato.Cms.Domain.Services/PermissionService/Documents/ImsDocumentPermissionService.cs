@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             }
 
             // User needs at least 1 group account with group manager role to be able to check permissions against.
-            var groupsWithGroupManagerRole = User.GetGroupsWithRole(Role.GroupManager).ToList();
+            var groupsWithGroupManagerRole = User.CmsUser.GetGroupsWithRole(Role.GroupManager).ToList();
             if (!groupsWithGroupManagerRole.Any())
             {
                 throw new GroupAccountNotFoundException("User is not a group manager in any group.");

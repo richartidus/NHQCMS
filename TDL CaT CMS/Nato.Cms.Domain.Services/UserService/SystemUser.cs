@@ -161,23 +161,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// Gets a enumerable of groups where the user has an active account and the passed role.
-        /// </summary>
-        /// <param name="role">The role to find.</param>
-        /// <returns>Enumerable of groups where this user has the passed role.</returns>
-        public IEnumerable<Group> GetGroupsWithRole(Role role)
-        {
-            var groupResults = m_unitOfWork.GetRepository<Account>().Get().Where(
-                account =>
-                    Equals(account.User, m_cmsUser)
-                    && account.Role == role
-                    && account.Status == Account.AccountStatus.Activated)
-                .Select(account => account.Group);
-
-            return groupResults;
-        }
-
-        /// <summary>
         /// Checks to see if the user has the passed role in the passed group.
         /// </summary>
         /// <param name="role">The role to check for.</param>

@@ -1,5 +1,7 @@
 ﻿using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain.Enums;
+using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace Nato.Cms.Models.Domain
@@ -27,6 +29,23 @@ namespace Nato.Cms.Models.Domain
             }
 
             return groupAccount.Role;
+        }
+
+        /// <summary>
+        /// Gets a enumerable of groups where the user has an active account and the passed role.
+        /// </summary>
+        /// <param name="user">The user to retrieve groups with role for.</param>
+        /// <param name="role">The role to find.</param>
+        /// <returns>Enumerable of groups where this user has the passed role.</returns>
+        public static IEnumerable<Group> GetGroupsWithRole(this User user, Role role)
+        {
+            var groupResults = user.Accounts.Where(
+                account =>
+                    account.Role == role
+                    && account.Status == Account.AccountStatus.Activated)
+                .Select(account => account.Group);
+
+            return groupResults;
         }
     }
 }
