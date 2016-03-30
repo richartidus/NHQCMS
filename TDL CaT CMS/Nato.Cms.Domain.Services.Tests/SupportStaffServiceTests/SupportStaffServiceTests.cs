@@ -4,9 +4,8 @@ using System.Collections.Generic;
 using Moq;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Data.Tests;
-using Nato.Cms.Data;
 using System.Linq;
+using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.SupportStaffServices;
 
 namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests

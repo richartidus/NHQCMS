@@ -3,10 +3,10 @@ using System.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
+using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters
 {
     internal class StandardAgendaActionItemWriter : IAgendaActionItemWriter
     {

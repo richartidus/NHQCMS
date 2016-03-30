@@ -101,7 +101,7 @@
     <Compile Include="UserService\UserPasswordResetTests.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\NATO CMS AppWeb\Nato.Cms.App.Web.csproj">
+    <ProjectReference Include="..\Nato.Cms.App.Web\Nato.Cms.App.Web.csproj">
       <Project>{3AE3988B-A593-473C-A248-174A3D4864C6}</Project>
       <Name>Nato.Cms.App.Web</Name>
     </ProjectReference>
@@ -109,11 +109,11 @@
       <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
       <Name>Nato.Cms.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Data.Tests\Nato.Cms.Domain.Repositories.Tests.csproj">
+    <ProjectReference Include="..\Nato.Cms.Domain.Repositories.Tests\Nato.Cms.Domain.Repositories.Tests.csproj">
       <Project>{29de14d7-c848-459f-9e70-81066e2e9813}</Project>
       <Name>Nato.Cms.Domain.Repositories.Tests</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Data\Nato.Cms.Domain.Repositories.csproj">
+    <ProjectReference Include="..\Nato.Cms.Domain.Repositories\Nato.Cms.Domain.Repositories.csproj">
       <Project>{D89E4B3C-73EA-450F-A217-B271F1BA80D2}</Project>
       <Name>Nato.Cms.Domain.Repositories</Name>
     </ProjectReference>
@@ -125,13 +125,13 @@
       <Project>{C1B9EAFB-7F46-453F-BDE8-8EE46EC59E66}</Project>
       <Name>Nato.Cms.Domain.Workflows.Tests</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Models.Domain.Tests\Nato.Cms.Models.Domain.Tests.csproj">
+    <ProjectReference Include="..\Nato.Cms.Domain.Models.Tests\Nato.Cms.Domain.Models.Tests.csproj">
       <Project>{2efe49b0-00e3-4fc2-8a6c-7b569b7ffc50}</Project>
-      <Name>Nato.Cms.Models.Domain.Tests</Name>
+      <Name>Nato.Cms.Domain.Models.Tests</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj">
+    <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
-      <Name>Nato.Cms.Models.Domain</Name>
+      <Name>Nato.Cms.Domain.Models</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

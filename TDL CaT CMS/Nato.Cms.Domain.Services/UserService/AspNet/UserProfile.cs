@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Web.Profile;
-using Nato.Cms.Domain.Services.UserService.AspNet;
 
-namespace Nato.Cms.App.Web.Users.AspNet
+namespace Nato.Cms.Domain.Services.UserService.AspNet
 {
     /// <summary>
     /// Represents a users profile in ASP.NET Membership.

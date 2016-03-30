@@ -7,11 +7,11 @@ using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
+using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument
+namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 {
     /// <summary>
     /// Responsible for writing the agenda document body

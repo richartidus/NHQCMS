@@ -2,7 +2,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Common.Logging;
 
-namespace Nato.Cms.Common.Tests
+namespace Nato.Cms.Common.Tests.Logging
 {
     /// <summary>
     /// Integration tests for the <see cref="NLogProxy"/> class.

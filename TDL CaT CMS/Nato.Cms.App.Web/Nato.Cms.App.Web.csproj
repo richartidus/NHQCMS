@@ -1,0 +1,1200 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{3AE3988B-A593-473C-A248-174A3D4864C6}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Nato.Cms.App.Web</RootNamespace>
+    <AssemblyName>Nato.Cms.App.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort>44300</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>enabled</IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>disabled</IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode />
+    <TargetOfficeVersion>15.0</TargetOfficeVersion>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
+    <DocumentationFile>bin\Nato.Cms.App.Web.XML</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
+    <DocumentationFile>bin\Nato.Cms.App.Web.XML</DocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="BeginCollectionItem">
+      <HintPath>..\packages\BeginCollectionItem.1.2.1.0\lib\net35\BeginCollectionItem.dll</HintPath>
+    </Reference>
+    <Reference Include="CsvHelper">
+      <HintPath>..\packages\CsvHelper.2.13.5.0\lib\net40-client\CsvHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="CodeKicker.BBCode">
+      <HintPath>Content\BBConverter\CodeKicker.BBCode.dll</HintPath>
+    </Reference>
+    <Reference Include="dotless.Core">
+      <HintPath>..\packages\dotless.1.5.0\lib\dotless.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.IdentityModel, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Extensions, Version=2.0.0.0, Culture=neutral, PublicKeyToken=69c3241e6f0468ca, processorArchitecture=MSIL">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.SharePoint.Client, Version=15.0.0.0">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.SharePoint.Client.Runtime, Version=15.0.0.0">
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Ninject">
+      <HintPath>..\packages\Ninject.3.2.2.0\lib\net45-full\Ninject.dll</HintPath>
+    </Reference>
+    <Reference Include="Ninject.Web.Common">
+      <HintPath>..\packages\Ninject.Web.Common.3.2.2.0\lib\net45-full\Ninject.Web.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Ninject.Web.Mvc">
+      <HintPath>..\packages\Ninject.MVC5.3.2.1.0\lib\net45-full\Ninject.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="System.ServiceModel" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.0\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.0\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.0\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.0\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="WebActivatorEx">
+      <HintPath>..\packages\WebActivatorEx.2.0.5\lib\net40\WebActivatorEx.dll</HintPath>
+    </Reference>
+    <Reference Include="WebGrease, Version=1.6.5135.21930, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\SharedAssemblyInfo.cs">
+      <Link>Properties\SharedAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\LessTransform.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Builders\Exceptions\BuilderException.cs" />
+    <Compile Include="Builders\MilitaryServiceViewModelBuilder.cs" />
+    <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
+    <Compile Include="Controllers\ActionItemController.cs" />
+    <Compile Include="Controllers\ActionItemStatusController.cs" />
+    <Compile Include="Controllers\AgendaController.cs" />
+    <Compile Include="Controllers\AgreeAgendaController.cs" />
+    <Compile Include="Controllers\ChangeProposalConverterController.cs" />
+    <Compile Include="Controllers\CloseMeetingController.cs" />
+    <Compile Include="Controllers\CmsGlobalRoleController.cs" />
+    <Compile Include="Controllers\CollaborationController.cs" />
+    <Compile Include="Controllers\LogsController.cs" />
+    <Compile Include="Controllers\MilitaryServiceController.cs" />
+    <Compile Include="Controllers\OfficeSymbolController.cs" />
+    <Compile Include="Controllers\ResetPasswordController.cs" />
+    <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalResolver.cs" />
+    <Compile Include="Filters\RequireUserInCollaborationAttribute.cs" />
+    <Compile Include="Filters\RequireUserInCollaborationFilter.cs" />
+    <Compile Include="Helpers\MeetingListHelper.cs" />
+    <Compile Include="Helpers\SharePointDocumentHelper.cs" />
+    <Compile Include="Controllers\ImsHeaderLogoController.cs" />
+    <Compile Include="Controllers\ReviewController.cs" />
+    <Compile Include="Models\Ac322ViewModel.cs" />
+    <Compile Include="Controllers\DocumentReviewController.cs" />
+    <Compile Include="Models\CollaborationSummaryViewModel.cs" />
+    <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
+    <Compile Include="Models\DgwmNewContributerViewModel.cs" />
+    <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\Exceptions\NoRevisionsException.cs" />
+    <Compile Include="Models\Documents\McmDocumentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\StandardImsDocumentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />
+    <Compile Include="Models\ImsDocumentViewModelBase.cs" />
+    <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
+    <Compile Include="Models\McmDocumentViewModel.cs" />
+    <Compile Include="Models\MilitaryServiceViewModel.cs" />
+    <Compile Include="Models\NewCollaborationMessageViewModel.cs" />
+    <Compile Include="Models\NewDocument\Builder\NewMcmDocumentViewModelToDetailsModelBuilder.cs" />
+    <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewAc322ExtensionNumberJsonRequest.cs" />
+    <Compile Include="Models\NewDocument\NewAc322ExtensionViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewAc322NumberJsonRequest.cs" />
+    <Compile Include="Models\NewDocument\NewAc322DocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewAc322DocumentViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewChangeProposalViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewDocumentViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewDocumentViewModelFactoryBase.cs" />
+    <Compile Include="Models\NewDocument\NewExternalImsDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewMcmDocumentViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewImsDocumentViewModelFactoryBase.cs" />
+    <Compile Include="Models\NewDocument\NewMcmDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewNhqc3sDocumentViewModelFactory.cs" />
+    <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
+    <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
+    <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModel.cs" />
+    <Compile Include="Models\OfficeSymbols\ArchiveOfficeSymbolViewModel.cs" />
+    <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModel.cs" />
+    <Compile Include="Models\PendingAccountApprovalViewModel.cs" />
+    <Compile Include="Models\RequestResetPasswordViewModel.cs" />
+    <Compile Include="Models\ResetPasswordViewModel.cs" />
+    <Compile Include="Models\SingleDocumentConverterViewModel.cs" />
+    <Compile Include="Ninject\GroupLogoServiceDependancyResolver.cs" />
+    <Compile Include="Ninject\ImsHeaderLogoServiceDependancyResolver.cs" />
+    <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
+    <Compile Include="Models\ReviewViewModel.cs" />
+    <Compile Include="Models\StandardImsDocumentViewModel.cs" />
+    <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
+    <Content Include="Content\bootstrap-datetimepicker.css" />
+    <Content Include="Content\bootstrap-datetimepicker.min.css" />
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Scripts\bootstrap-datetimepicker.js" />
+    <Content Include="Scripts\bootstrap-datetimepicker.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\Helpers\modalHelpers.js" />
+    <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
+    <Compile Include="Controllers\DocumentSearchController.cs" />
+    <Compile Include="Controllers\LogoController.cs" />
+    <Compile Include="Controllers\MeetingModelConverter.cs" />
+    <Compile Include="Controllers\MovementRecordController.cs" />
+    <Compile Include="Controllers\MySubmissionsController.cs" />
+    <Compile Include="Controllers\PermissionController.cs" />
+    <Compile Include="Controllers\SubmissionLogController.cs" />
+    <Compile Include="Controllers\SubmissionsController.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\MeetingActionItemResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\MovementResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ReportSectionHeaderResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ReportActionResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\AccountResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ReportReferenceResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ReportAgendaItemResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\RevisionResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\AgendaReferenceResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\AgendaActionResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\AgendaItemResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalGroupResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\GroupResolverFactory.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ActionItemResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\BaseGroupResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ConfigurationItemEditionResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ReportResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\MeetingResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\DocumentResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\ConfigurationItemResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\IdResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\IGroupResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\SectionHeaderGroupResolver.cs" />
+    <Compile Include="Filters\Authorization\GroupResolver\VotingPeriodResolver.cs" />
+    <Compile Include="Filters\Authorization\RequireTdlCatPermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireGroupPermissionAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireTdlCatPermissionFilter.cs" />
+    <Compile Include="Filters\Authorization\RequireGroupPermissionFilter.cs" />
+    <Compile Include="Filters\Authorization\RequireUserInGroupAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireUserInGroupFilter.cs" />
+    <Compile Include="Filters\Authorization\RequireUserIsCurrentUserFromAccount.cs" />
+    <Compile Include="Filters\GroupIdSource.cs" />
+    <Compile Include="Filters\EnforceManageMeetingReleasability.cs" />
+    <Compile Include="Filters\TdlCatGroupSideBarAttribute.cs" />
+    <Compile Include="Filters\RequireUserInEitherGroupWithRoleFromMeetingAttribute.cs" />
+    <Compile Include="Filters\RequireUserInTdlCat.cs" />
+    <Compile Include="Filters\ValidateAjaxAntiForgeryTokenAttribute.cs" />
+    <Compile Include="Helpers\AgendaNationsHelper.cs" />
+    <Compile Include="Helpers\AntiForgeryHelper.cs" />
+    <Compile Include="Helpers\CheckableListTableHelpers.cs" />
+    <Compile Include="Helpers\BundleExtensions.cs" />
+    <Compile Include="Models\GroupsLogo\Logo.cs" />
+    <Compile Include="Models\DgwmCommentViewModel.cs" />
+    <Compile Include="Helpers\CmsGlobalRoleHelper.cs" />
+    <Compile Include="Helpers\UserHelper.cs" />
+    <Compile Include="Helpers\MeetingDatesHelper.cs" />
+    <Compile Include="Helpers\ReleasabilityHelper.cs" />
+    <Compile Include="Helpers\ReleasabilityMembersHelper.cs" />
+    <Compile Include="Helpers\CssRewriteUrlTransformWrapper.cs" />
+    <Compile Include="Models\AgreeAgendaViewModel.cs" />
+    <Compile Include="Models\ChangeProposalViewModel.cs" />
+    <Compile Include="Models\CmsGlobalRoleManageViewModel.cs" />
+    <Compile Include="Models\Converters\CmsGlobalRoleConverter.cs" />
+    <Compile Include="Models\Converters\DgwmWorkflowProcessConverter.cs" />
+    <Compile Include="Models\Converters\DgwmWorkflowReviewLineConverter.cs" />
+    <Compile Include="Models\DgwmWorkflowReviewLineViewModel.cs" />
+    <Compile Include="Models\Documents\Enums\DocumentDraftButtons.cs" />
+    <Compile Include="Models\Editors\MatrixTable\MatrixTableItemEditorModel.cs" />
+    <Compile Include="Models\Editors\MatrixTable\MatrixTableRowEditorModel.cs" />
+    <Compile Include="Models\Editors\MatrixTable\MatrixTableEditorModel.cs" />
+    <Compile Include="Models\CloseMeetingViewModel.cs" />
+    <Compile Include="Models\Documents\CommentSheetDocumentViewModelBuilder.cs" />
+    <Compile Include="Models\CollaboratorViewModel.cs" />
+    <Compile Include="Models\Documents\CheckInViewModel.cs" />
+    <Compile Include="Models\Documents\DocumentSearchBaseViewModel.cs" />
+    <Compile Include="Models\Documents\DraftRejectionViewModel.cs" />
+    <Compile Include="Models\Documents\DocumentsDraftViewModel.cs" />
+    <Compile Include="Models\Documents\NewCommentViewModel.cs" />
+    <Compile Include="Models\Documents\NewMultiLinkCommentViewModel.cs" />
+    <Compile Include="Models\Documents\NewCommentBaseViewModel.cs" />
+    <Compile Include="Models\Editors\MatrixTable\RowColumnMismatchException.cs" />
+    <Compile Include="Models\EditVotingRevisionViewModel.cs" />
+    <Compile Include="Models\GroupsLogo\LogoViewModel.cs" />
+    <Compile Include="Models\iHubPublishingUserViewModel.cs" />
+    <Compile Include="Models\DgwmWorkflowProcessViewModel.cs" />
+    <Compile Include="Models\MovementRecordMultiDocumentGroupViewModel.cs" />
+    <Compile Include="Models\MyCollaborationViewModel.cs" />
+    <Compile Include="Models\Permissions\AccountPermissionsMatrixViewModel.cs" />
+    <Compile Include="Models\Permissions\GlobalPermissionsMatrixViewModel.cs" />
+    <Compile Include="Models\EditorForReleasabilityViewModel.cs" />
+    <Compile Include="Models\MySubmissions\MySubmissionsViewModel.cs" />
+    <Compile Include="Models\ChangePasswordViewModel.cs" />
+    <Compile Include="Models\MeetingDatesViewModel.cs" />
+    <Compile Include="Models\RemoveParticipantViewModel.cs" />
+    <Compile Include="Models\MeetingLogRevisionsForDate.cs" />
+    <Compile Include="Models\MeetingLogViewModel.cs" />
+    <Compile Include="Models\StartCollaborationViewModel.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModel.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityMembersViewModelModal.cs" />
+    <Compile Include="Models\StopCollaborationViewModel.cs" />
+    <Compile Include="Models\UnpublishedDocumentListItemViewModel.cs" />
+    <Compile Include="Models\UnpublishedDocumentListViewModel.cs" />
+    <Compile Include="Models\Documents\ChangeProposalDocumentViewModelBuilder.cs" />
+    <Compile Include="Models\Documents\DocumentViewModelBuilderBase.cs" />
+    <Compile Include="Models\Documents\DocumentViewModelBuilderFactory.cs" />
+    <Compile Include="Models\Documents\IDocumentViewModelBuilder.cs" />
+    <Compile Include="Controllers\MeetingDocumentController.cs" />
+    <Compile Include="Controllers\ProposalSearchController.cs" />
+    <Compile Include="Controllers\CmsController.cs" />
+    <Compile Include="Controllers\MeetingFileController.cs" />
+    <Compile Include="Controllers\ReportController.cs" />
+    <Compile Include="Controllers\NatoAgencyController.cs" />
+    <Compile Include="Controllers\RequestAccessController.cs" />
+    <Compile Include="Controllers\SearchControllerBase.cs" />
+    <Compile Include="Controllers\SupportStaffController.cs" />
+    <Compile Include="Filters\GroupSideBarAttribute.cs" />
+    <Compile Include="Filters\RequireUserIsCurrentAttribute.cs" />
+    <Compile Include="Controllers\MovementsController.cs" />
+    <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
+    <Compile Include="Filters\UnhandledExceptionLogFilterAttribute.cs" />
+    <Compile Include="Helpers\AccountHelper.cs" />
+    <Compile Include="Helpers\WebEnumHelper.cs" />
+    <Compile Include="Helpers\HomeViewHelper.cs" />
+    <Compile Include="Models\ActionItemListViewModel.cs" />
+    <Compile Include="Models\AddResponseViewModel.cs" />
+    <Compile Include="Models\Documents\NewRevisionViewModel.cs" />
+    <Compile Include="Models\DocumentViewModel.cs" />
+    <Compile Include="Models\FilterDocumentsViewModel.cs" />
+    <Compile Include="Models\MeetingActionItemStatusListViewModel.cs" />
+    <Compile Include="Models\ActionItemStatusViewModel.cs" />
+    <Compile Include="Models\AgendaItemResponseViewModel.cs" />
+    <Compile Include="Models\HomeGroupViewModel.cs" />
+    <Compile Include="Helpers\HtmlHelperExtensions.cs" />
+    <Compile Include="Controllers\VotingController.cs" />
+    <Compile Include="Filters\SharePointAuthorizeFilter.cs" />
+    <Compile Include="Controllers\NatoBodyController.cs" />
+    <Compile Include="Helpers\ModelStateExtensions.cs" />
+    <Compile Include="Models\AccountRejectionViewModel.cs" />
+    <Compile Include="Helpers\NotUniqueException.cs" />
+    <Compile Include="Filters\RequireAnonymousAttribute.cs" />
+    <Compile Include="Helpers\ErrorAlertView.cs" />
+    <Compile Include="Helpers\NinjectHelper.cs" />
+    <Compile Include="Filters\RequireSuperUserAttribute.cs" />
+    <Compile Include="Models\ActionItemViewModel.cs" />
+    <Compile Include="Models\AgendaActionViewModel.cs" />
+    <Compile Include="Models\AgendaItemSaveViewModel.cs" />
+    <Compile Include="Models\AgendaReferenceDocumentQueryViewModel.cs" />
+    <Compile Include="Models\AgendaReferenceViewModel.cs" />
+    <Compile Include="Models\AgendaViewModel.cs" />
+    <Compile Include="Models\AccountViewModel.cs" />
+    <Compile Include="Models\ChangeProposalJsonDocumentNumberRequest.cs" />
+    <Compile Include="Models\ChangeProposalSearchHitViewModel.cs" />
+    <Compile Include="Models\ChangeProposalSearchViewModel.cs" />
+    <Compile Include="Models\CreateAccountViewModel.cs" />
+    <Compile Include="Models\DocumentOwnerViewModel.cs" />
+    <Compile Include="Models\DocumentActionItemsViewModel.cs" />
+    <Compile Include="Models\DocumentActionsViewModel.cs" />
+    <Compile Include="Models\DocumentGenerationIndexViewModel.cs" />
+    <Compile Include="Models\DocumentReferencesViewModel.cs" />
+    <Compile Include="Models\Documents\PaperDocumentViewModelBuilder.cs" />
+    <Compile Include="Models\DocumentTypeViewModel.cs" />
+    <Compile Include="Models\ModelStateException.cs" />
+    <Compile Include="Models\MovementRecordChangeProposalViewModel.cs" />
+    <Compile Include="Models\MovementRecordConfigurationItemViewModel.cs" />
+    <Compile Include="Models\MovementRecordViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewDocumentPartialViewRequest.cs" />
+    <Compile Include="Models\FreeTextViewModel.cs" />
+    <Compile Include="Models\MovementViewModel.cs" />
+    <Compile Include="Models\MultiDocuemntComponentsViewModel.cs" />
+    <Compile Include="Models\MultiDocumentViewModel.cs" />
+    <Compile Include="Models\PaperViewModel.cs" />
+    <Compile Include="Models\RevisionViewModel.cs" />
+    <Compile Include="Models\RevisionVotingPeriodViewModel.cs" />
+    <Compile Include="Models\GetAgendaItemsViewModel.cs" />
+    <Compile Include="Models\GetSectionHeadersViewModel.cs" />
+    <Compile Include="Models\JsonContainer.cs" />
+    <Compile Include="Models\HomeGroupLinkViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewChangeProposalViewModel.cs" />
+    <Compile Include="Models\HeadingViewModel.cs" />
+    <Compile Include="Models\MeetingDocumentViewModel.cs" />
+    <Compile Include="Models\PaperSearchHitViewModel.cs" />
+    <Compile Include="Models\PaperSearchViewModel.cs" />
+    <Compile Include="Models\ReportActionsViewModel.cs" />
+    <Compile Include="Models\ReportAgendaViewModel.cs" />
+    <Compile Include="Models\SearchViewModelBase.cs" />
+    <Compile Include="Models\RespondActionItemViewModel.cs" />
+    <Compile Include="Models\StrikeThroughViewModel.cs" />
+    <Compile Include="Models\NatoAgencyViewModel.cs" />
+    <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
+    <Compile Include="Models\SubHeadingViewModel.cs" />
+    <Compile Include="Models\RemoveGroupViewModel.cs" />
+    <Compile Include="Models\SubmissionMeetingListViewModel.cs" />
+    <Compile Include="Models\ZipFileErrorLogViewModel.cs" />
+    <Compile Include="Ninject\NotificationServiceDependancyResolver.cs" />
+    <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
+    <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
+    <Compile Include="Models\ReportReferencesViewModel.cs" />
+    <Compile Include="Models\ReportSectionHeaderViewModel.cs" />
+    <Compile Include="Models\ReportViewModel.cs" />
+    <Compile Include="Models\SaveResultViewModel.cs" />
+    <Compile Include="Models\SideBarViewModel.cs" />
+    <Compile Include="Models\SupportStaffViewModel.cs" />
+    <Compile Include="Models\ActiveVotingPeriodViewModel.cs" />
+    <Compile Include="Models\SuggestedVotingItemsViewModel.cs" />
+    <Compile Include="Models\VoteResultsViewModel.cs" />
+    <Compile Include="Models\VotingIndexViewModel.cs" />
+    <Compile Include="Models\VotingPeriodDocumentsViewModel.cs" />
+    <Compile Include="Models\VotingPeriodIndexViewModel.cs" />
+    <Compile Include="Models\VotingPeriodViewModel.cs" />
+    <Compile Include="Models\VotingResultsViewModel.cs" />
+    <Compile Include="Models\NatoBodyViewModel.cs" />
+    <Compile Include="Models\PendingDocumentsViewModel.cs" />
+    <Compile Include="Models\GenerateDocumentViewModel.cs" />
+    <Compile Include="Models\JoinGroupListViewModel.cs" />
+    <Compile Include="Models\RequestAccountViewModel.cs" />
+    <Compile Include="Models\ParticipantsViewModel.cs" />
+    <Compile Include="Models\AccessRequestViewModel.cs" />
+    <Compile Include="Ninject\FormsAuthenticationServiceDependancyResolver.cs" />
+    <Compile Include="NTDLIP\Controllers\DataLinkController.cs" />
+    <Compile Include="NTDLIP\Controllers\PlatformController.cs" />
+    <Compile Include="NTDLIP\Models\DataLinkImplementationViewModel.cs" />
+    <Compile Include="NTDLIP\Models\MainViewModel.cs" />
+    <Compile Include="NTDLIP\Models\PlatformDetailsViewModel.cs" />
+    <Compile Include="NTDLIP\Models\PlatformDisplayTableViewModel.cs" />
+    <Compile Include="NTDLIP\Models\SearchBarViewModel.cs" />
+    <Compile Include="Services\FormsAuthenticationService.cs" />
+    <Compile Include="Services\IFormsAuthenticationService.cs" />
+    <Compile Include="Controllers\ConfigurationItemController.cs" />
+    <Compile Include="Controllers\ConfigurationItemEditionController.cs" />
+    <Compile Include="Controllers\DocumentGenerationController.cs" />
+    <Compile Include="Controllers\DocumentsController.cs" />
+    <Compile Include="Controllers\GroupController.cs" />
+    <Compile Include="Controllers\ClassificationController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\CommunityController.cs" />
+    <Compile Include="Controllers\MeetingController.cs" />
+    <Compile Include="Controllers\NationController.cs" />
+    <Compile Include="Controllers\NotificationController.cs" />
+    <Compile Include="Controllers\NatoRankTitleController.cs" />
+    <Compile Include="Controllers\NavigationController.cs" />
+    <Compile Include="Controllers\ReleasabilityController.cs" />
+    <Compile Include="Controllers\StandardMvcControllerBase.cs" />
+    <Compile Include="Controllers\UserController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\CommentSheetViewModel.cs" />
+    <Compile Include="Models\LogInViewModel.cs" />
+    <Compile Include="Models\CheckableListTableViewModel.cs" />
+    <Compile Include="Models\CommunityViewModel.cs" />
+    <Compile Include="Models\ClassificationViewModel.cs" />
+    <Compile Include="Models\ConfigurationItemEditionViewModel.cs" />
+    <Compile Include="Models\ConfigurationItemViewModel.cs" />
+    <Compile Include="Models\Converters\ConfigurationItemEditionModelConverter.cs" />
+    <Compile Include="Models\Converters\ConfigurationItemModelConverter.cs" />
+    <Compile Include="Models\DocumentGenerationViewModel.cs" />
+    <Compile Include="Models\DocumentsViewModel.cs" />
+    <Compile Include="Models\GroupViewModel.cs" />
+    <Compile Include="Models\LinkedCheckableListTableViewModel.cs" />
+    <Compile Include="Models\MeetingIndexViewModel.cs" />
+    <Compile Include="Models\MeetingViewModel.cs" />
+    <Compile Include="Models\MovementHistoryViewModel.cs" />
+    <Compile Include="Models\MultiLinkDocumentsViewModel.cs" />
+    <Compile Include="Models\NationViewModel.cs" />
+    <Compile Include="Models\PendingAccountsViewModel.cs" />
+    <Compile Include="Models\PendingAccountActionViewModel.cs" />
+    <Compile Include="Models\RevisionHistoryViewModel.cs" />
+    <Compile Include="Models\NatoRankTitleViewModel.cs" />
+    <Compile Include="Models\NavBarModel.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityViewModel.cs" />
+    <Compile Include="Models\UserViewModel.cs" />
+    <Compile Include="Ninject\ProfileServiceDependancyResolver.cs" />
+    <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ViewConfigurationFactories\ViewConfiguration.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
+    <Content Include="Content\BBConverter\CodeKicker.BBCode.XML" />
+    <Content Include="Content\BBConverter\de-DE\CodeKicker.BBCode.resources.dll" />
+    <Content Include="Content\BBConverter\it-IT\CodeKicker.BBCode.resources.dll" />
+    <Content Include="Content\BootstrapExtensions.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.autoFill.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.autoFill.min.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.bootstrap.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.colReorder.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.colReorder.min.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.colVis.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.colvis.jqueryui.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.colVis.min.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.fixedColumns.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.fixedColumns.min.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.fixedHeader.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.fixedHeader.min.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.foundation.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.jqueryui.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.keyTable.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.keyTable.min.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.responsive.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.scroller.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.scroller.min.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.tableTools.css" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.tableTools.min.css" />
+    <Content Include="Content\DataTables-1.10.4\css\jquery.dataTables.css" />
+    <Content Include="Content\DataTables-1.10.4\css\jquery.dataTables.min.css" />
+    <Content Include="Content\DataTables-1.10.4\css\jquery.dataTables_themeroller.css" />
+    <Content Include="Content\DataTables-1.10.4\images\background.png" />
+    <Content Include="Content\DataTables-1.10.4\images\back_disabled.png" />
+    <Content Include="Content\DataTables-1.10.4\images\back_enabled.png" />
+    <Content Include="Content\DataTables-1.10.4\images\back_enabled_hover.png" />
+    <Content Include="Content\DataTables-1.10.4\images\collection.png" />
+    <Content Include="Content\DataTables-1.10.4\images\collection_hover.png" />
+    <Content Include="Content\DataTables-1.10.4\images\copy.png" />
+    <Content Include="Content\DataTables-1.10.4\images\copy_hover.png" />
+    <Content Include="Content\DataTables-1.10.4\images\csv.png" />
+    <Content Include="Content\DataTables-1.10.4\images\csv_hover.png" />
+    <Content Include="Content\DataTables-1.10.4\images\details_close.png" />
+    <Content Include="Content\DataTables-1.10.4\images\details_open.png" />
+    <Content Include="Content\DataTables-1.10.4\images\filler.png" />
+    <Content Include="Content\DataTables-1.10.4\images\forward_disabled.png" />
+    <Content Include="Content\DataTables-1.10.4\images\forward_enabled.png" />
+    <Content Include="Content\DataTables-1.10.4\images\forward_enabled_hover.png" />
+    <Content Include="Content\DataTables-1.10.4\images\insert.png" />
+    <Content Include="Content\DataTables-1.10.4\images\loading-background.png" />
+    <Content Include="Content\DataTables-1.10.4\images\pdf.png" />
+    <Content Include="Content\DataTables-1.10.4\images\pdf_hover.png" />
+    <Content Include="Content\DataTables-1.10.4\images\print.png" />
+    <Content Include="Content\DataTables-1.10.4\images\print_hover.png" />
+    <Content Include="Content\DataTables-1.10.4\images\sort_asc.png" />
+    <Content Include="Content\DataTables-1.10.4\images\sort_asc_disabled.png" />
+    <Content Include="Content\DataTables-1.10.4\images\sort_both.png" />
+    <Content Include="Content\DataTables-1.10.4\images\sort_desc.png" />
+    <Content Include="Content\DataTables-1.10.4\images\sort_desc_disabled.png" />
+    <Content Include="Content\DataTables-1.10.4\images\xls.png" />
+    <Content Include="Content\DataTables-1.10.4\images\xls_hover.png" />
+    <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls.swf" />
+    <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls_pdf.swf" />
+    <Content Include="Content\font-awesome.css" />
+    <Content Include="Content\img\C3_Staff.png" />
+    <Content Include="Content\img\FileTypeIcons\acrobat.ico" />
+    <Content Include="Content\img\FileTypeIcons\word.ico" />
+    <Content Include="Content\img\GroupLogos\0a56dc7e-cb6a-4060-a8c7-b137acb4d2d1.png" />
+    <Content Include="Content\img\GroupLogos\102b16b1-a483-4675-92e4-9f2474a6d6f7.png" />
+    <Content Include="Content\img\GroupLogos\16e9d29a-8d06-4d13-a3d6-49a1bbd13a7a.png" />
+    <Content Include="Content\img\GroupLogos\2858e2b6-6c89-4aeb-bbea-b5c639c0bee5.png" />
+    <Content Include="Content\img\GroupLogos\2d0c8b11-e887-4ee0-8403-82a3bd8f7f3e.png" />
+    <Content Include="Content\img\GroupLogos\3367d19d-d7e6-4134-b8ef-d0dc68901693.png" />
+    <Content Include="Content\img\GroupLogos\563e1a13-0b65-4a5a-a54d-84a708f347fe.png" />
+    <Content Include="Content\img\GroupLogos\5917f8c7-b166-4f4b-9d55-b50556869ada.png" />
+    <Content Include="Content\img\GroupLogos\6c0d2ed2-c5b3-4ddd-baa3-026b7f52cb9a.png" />
+    <Content Include="Content\img\GroupLogos\7580bad7-7ea1-499f-9fbd-26dcaf7fc8d7.png" />
+    <Content Include="Content\img\GroupLogos\8964efc2-c51d-4ec9-af3a-b9f23e130461.png" />
+    <Content Include="Content\img\GroupLogos\8d8a7a9a-e152-47b6-8e27-0971467fd169.png" />
+    <Content Include="Content\img\GroupLogos\920e9e61-cad2-4bc7-bb12-75e7301f9aef.png" />
+    <Content Include="Content\img\GroupLogos\9adf987b-d392-4b7d-bbd2-f3d864e9a2a2.png" />
+    <Content Include="Content\img\GroupLogos\a77e5f4a-8e48-4af4-8c68-e7a8e8731480.png" />
+    <Content Include="Content\img\GroupLogos\b93b80e6-313f-4006-82fa-8326fadb5c94.png" />
+    <Content Include="Content\img\GroupLogos\cc7ed877-30a3-42b4-a721-826dd9d5da47.png" />
+    <Content Include="Content\img\GroupLogos\d2139c2c-e1c4-4ecb-a39a-a273097b20dc.png" />
+    <Content Include="Content\img\GroupLogos\d5dc153e-ac9b-44d0-9d2c-431af6e8cab4.png" />
+    <Content Include="Content\img\GroupLogos\dfd17272-a940-40bf-95d0-fd02db0620d4.png" />
+    <Content Include="Content\img\GroupLogos\e01b3990-4872-4055-8dae-cb0e83cbb26b.png" />
+    <Content Include="Content\img\GroupLogos\e6c8d9fc-fef6-4a21-866f-98be28d757f6.png" />
+    <Content Include="Content\img\GroupLogos\eae4b48f-9764-45e6-855b-a42e8618d552.png" />
+    <Content Include="Content\img\GroupLogos\ebf99aa1-48e1-4fce-832d-ccb02fddd977.png" />
+    <Content Include="Content\img\GroupLogos\efdb55d1-b49b-45e7-98e4-623bd63e020a.png" />
+    <Content Include="Content\img\GroupLogos\f0b50be0-5d40-44ad-bea2-6183454f7c55.png" />
+    <Content Include="Content\img\GroupLogos\fadf714d-b25d-4374-9823-9799311b8c2b.png" />
+    <Content Include="Content\img\GroupLogos\ff4946fd-7711-469d-abfe-0371d32e019a.png" />
+    <Content Include="Content\img\ImsHeaderLogo\28cba1ce-19e7-4386-9f3e-acf53d1ac2d0.png" />
+    <Content Include="Content\img\ImsHeaderLogo\5fc12083-f949-4901-b2e2-8b161db57d13.png" />
+    <Content Include="Content\img\ImsHeaderLogo\80ac73b3-a3b7-4737-9bff-d7983d29f08c.png" />
+    <Content Include="Content\img\loader.GIF" />
+    <Content Include="Content\img\nato_compass.png" />
+    <Content Include="Content\img\nato_logo.png" />
+    <Content Include="Content\img\Static\NATO_HQ.jpg" />
+    <Content Include="Content\img\TDLCaT.png" />
+    <Content Include="Content\themes\base\accordion.css" />
+    <Content Include="Content\themes\base\all.css" />
+    <Content Include="Content\themes\base\autocomplete.css" />
+    <Content Include="Content\themes\base\base.css" />
+    <Content Include="Content\themes\base\button.css" />
+    <Content Include="Content\themes\base\core.css" />
+    <Content Include="Content\themes\base\datepicker.css" />
+    <Content Include="Content\themes\base\dialog.css" />
+    <Content Include="Content\themes\base\draggable.css" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\themes\base\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\themes\base\menu.css" />
+    <Content Include="Content\themes\base\progressbar.css" />
+    <Content Include="Content\themes\base\resizable.css" />
+    <Content Include="Content\themes\base\selectable.css" />
+    <Content Include="Content\themes\base\selectmenu.css" />
+    <Content Include="Content\themes\base\slider.css" />
+    <Content Include="Content\themes\base\sortable.css" />
+    <Content Include="Content\themes\base\spinner.css" />
+    <Content Include="Content\themes\base\tabs.css" />
+    <Content Include="Content\themes\base\theme.css" />
+    <Content Include="Content\themes\base\tooltip.css" />
+    <Content Include="Content\wysibb\jquery.wysibb.js" />
+    <Content Include="Content\wysibb\jquery.wysibb.min.js" />
+    <Content Include="Content\wysibb\lang\ar.js" />
+    <Content Include="Content\wysibb\lang\cn.js" />
+    <Content Include="Content\wysibb\lang\de.js" />
+    <Content Include="Content\wysibb\lang\fr.js" />
+    <Content Include="Content\wysibb\lang\pl.js" />
+    <Content Include="Content\wysibb\lang\ru.js" />
+    <Content Include="Content\wysibb\lang\tr.js" />
+    <Content Include="Content\wysibb\lang\ua.js" />
+    <Content Include="Content\wysibb\lang\vn.js" />
+    <Content Include="Content\wysibb\preset\phpbb3.js" />
+    <Content Include="Content\wysibb\theme\default\wbbie8fixes.css" />
+    <Content Include="Content\wysibb\theme\default\wbbtheme.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\fontawesome-webfont.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Scripts\agenda\agenda.js" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.responsive.scss" />
+    <Content Include="Content\DataTables-1.10.4\css\dataTables.jqueryui.scss" />
+    <Content Include="Content\wysibb\LICENSE-MIT" />
+    <Content Include="Content\wysibb\README.md" />
+    <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.eot" />
+    <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.ttf" />
+    <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.woff" />
+    <Content Include="Content\wysibb\wysibb.jquery.json" />
+    <Content Include="Content\less\bootstrap-toggle.less" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
+    <Content Include="fonts\FontAwesome.otf" />
+    <Compile Include="Models\NewDocument\NewAc322ExtensionViewModel.cs" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
+    <None Include="NLog.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="NTDLIP\Views\Platform\Index.cshtml" />
+    <Content Include="NTDLIP\Views\Shared\_SearchBarPartial.cshtml" />
+    <Content Include="NTDLIP\Views\Web.config" />
+    <Content Include="NTDLIP\Views\_ViewStart.cshtml" />
+    <Content Include="NTDLIP\Views\Shared\_PlatformDisplayTablePartial.cshtml" />
+    <Content Include="NTDLIP\Views\Shared\_PlatformDetailsView.cshtml" />
+    <Content Include="NTDLIP\Views\Shared\_PlatformEdit.cshtml" />
+    <Content Include="NTDLIP\Views\DataLink\Add.cshtml" />
+    <Content Include="NTDLIP\Views\DataLink\Manage.cshtml" />
+    <Content Include="NTDLIP\Views\DataLink\Edit.cshtml" />
+    <Content Include="NTDLIP\Views\Platform\Add.cshtml" />
+    <Content Include="NTDLIP\Views\DataLink\Delete.cshtml" />
+    <Content Include="NTDLIP\Views\Platform\_DataLinks.cshtml" />
+    <Content Include="NTDLIP\Views\Platform\_EditDataLinks.cshtml" />
+    <Content Include="Scripts\bootstrap-toggle.js" />
+    <Content Include="Scripts\Dgwm\review-action-sorter.js" />
+    <Content Include="Scripts\Editors\MatrixTableEditor.js" />
+    <Content Include="Scripts\Editors\ReleasabilityMembersEditor.js" />
+    <Content Include="Scripts\sprintf.js-1.0.3\demo\angular.html" />
+    <Content Include="Scripts\sprintf.js-1.0.3\dist\angular-sprintf.min.js" />
+    <Content Include="Scripts\sprintf.js-1.0.3\dist\sprintf.min.js" />
+    <Content Include="Scripts\sprintf.js-1.0.3\gruntfile.js" />
+    <Content Include="Scripts\sprintf.js-1.0.3\src\angular-sprintf.js" />
+    <Content Include="Scripts\sprintf.js-1.0.3\src\sprintf.js" />
+    <Content Include="Scripts\sprintf.js-1.0.3\test\test.js" />
+    <Content Include="Scripts\npm.js" />
+    <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
+    <Content Include="Private.AppSettings.config.sample" />
+    <Content Include="Private.ConnectionStrings.config.sample" />
+    <None Include="Properties\PublishProfiles\DeployPackage.pubxml" />
+    <Content Include="Scripts\DataTable-GenericInit.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.autoFill.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.autoFill.min.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.bootstrap.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.colReorder.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.colReorder.min.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.colVis.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.colVis.min.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.fixedColumns.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.fixedColumns.min.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.fixedHeader.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.fixedHeader.min.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.foundation.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.jqueryui.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.keyTable.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.keyTable.min.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.responsive.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.responsive.min.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.scroller.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.scroller.min.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.tableTools.js" />
+    <Content Include="Scripts\DataTables-1.10.4\dataTables.tableTools.min.js" />
+    <Content Include="Scripts\DataTables-1.10.4\jquery.dataTables.js" />
+    <Content Include="Scripts\DataTables-1.10.4\jquery.dataTables.min.js" />
+    <Content Include="Scripts\DataTables-Plugins\sorting\datetime-moment.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\.gitignore" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\.jshintrc" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\.travis.yml" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\bower.json" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\index.md" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\package.json" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\README.md" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\tmpls\jquery.hbs" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\tmpls\umd.hbs" />
+    <None Include="Scripts\jquery-1.11.1.intellisense.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\amd\formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\amd\inpt-sel.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\amd\pattern-matcher.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\amd\pattern.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\amd\utils.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\common\formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\common\inpt-sel.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\common\pattern-matcher.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\common\pattern.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\common\utils.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\formatter.min.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\jquery.formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\dist\jquery.formatter.min.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\demos.html" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\javascripts\formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\javascripts\formatter.min.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\javascripts\jquery.formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\javascripts\jquery.formatter.min.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\javascripts\scale.fix.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\stylesheets\pygment_trac.css" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\stylesheets\styles.css" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\docs\_layouts\master.html" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\Gruntfile.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\inpt-sel.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\pattern-matcher.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\pattern.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\src\utils.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\formatter.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\pattern-matcher.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\pattern.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\utils.js" />
+    <Content Include="Scripts\firstopinion-formatter.js-51c068b\test\_runner.html" />
+    <Content Include="Scripts\Helpers\inputHelpers.js" />
+    <Content Include="Scripts\html5shiv-printshiv.js" />
+    <Content Include="Scripts\html5shiv-printshiv.min.js" />
+    <Content Include="Scripts\html5shiv.js" />
+    <Content Include="Scripts\html5shiv.min.js" />
+    <Content Include="Scripts\jquery-1.11.1.js" />
+    <Content Include="Scripts\jquery-1.11.1.min.js" />
+    <Content Include="Scripts\jquery-ui-1.11.1.js" />
+    <Content Include="Scripts\jquery-ui.min-1.11.1.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.js" />
+    <Content Include="Scripts\jquery.unobtrusive-ajax.min.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Scripts\moment-with-locales.js" />
+    <Content Include="Scripts\moment-with-locales.min.js" />
+    <Content Include="Scripts\moment.js" />
+    <Content Include="Scripts\moment.min.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.matchmedia.addListener.js" />
+    <Content Include="Scripts\respond.matchmedia.addListener.min.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Scripts\Helpers\ajaxHelpers.js" />
+    <Content Include="Scripts\_references.js" />
+    <Content Include="Views\Home\TravelersInfo.cshtml" />
+    <Content Include="Views\Home\Disclaimer.cshtml" />
+    <Content Include="Views\Navigation\_CapabilityTeamSideBar.cshtml" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Nation\Index.cshtml" />
+    <Content Include="Views\Nation\New.cshtml" />
+    <Content Include="Views\Nation\Update.cshtml" />
+    <Content Include="Views\Group\Manage.cshtml" />
+    <Content Include="Views\Group\New.cshtml" />
+    <Content Include="Views\Group\Update.cshtml" />
+    <Content Include="Views\Releasability\Index.cshtml" />
+    <Content Include="Scripts\jquery-1.11.1.min.map" />
+    <Content Include="Views\Releasability\New.cshtml" />
+    <Content Include="Views\Group\Index.cshtml" />
+    <Content Include="Views\ConfigurationItem\Index.cshtml" />
+    <Content Include="Views\ConfigurationItem\New.cshtml" />
+    <Content Include="Views\ConfigurationItem\Update.cshtml" />
+    <Content Include="Views\ConfigurationItemEdition\Index.cshtml" />
+    <Content Include="Views\ConfigurationItemEdition\New.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\CheckableListTableViewModel.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\LinkedCheckableListTableViewModel.cshtml" />
+    <Content Include="Views\Releasability\Update.cshtml" />
+    <Content Include="Views\ConfigurationItemEdition\Update.cshtml" />
+    <Content Include="Views\Meeting\Index.cshtml" />
+    <Content Include="Views\Meeting\_MeetingList.cshtml" />
+    <Content Include="Views\Meeting\New.cshtml" />
+    <Content Include="Views\Navigation\_NavBar.cshtml" />
+    <Content Include="Views\Meeting\Update.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\Enum.cshtml" />
+    <Content Include="Views\User\LogIn.cshtml" />
+    <Content Include="Views\Documents\Index.cshtml" />
+    <Content Include="Views\NatoRankTitle\Index.cshtml" />
+    <Content Include="Views\NatoRankTitle\New.cshtml" />
+    <Content Include="Views\NatoRankTitle\Update.cshtml" />
+    <Content Include="Views\Documents\CheckedOutDocument.cshtml" />
+    <Content Include="Views\User\Index.cshtml" />
+    <Content Include="Views\Home\Error.cshtml" />
+    <Content Include="Views\DocumentGeneration\_MultiLinkDocumentSelectionPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_LinkDocumentsListPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_LinkedDocumentsListView.cshtml" />
+    <Content Include="Views\Shared\_SelectionDropDownsPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_LinkNumbersListPartial.cshtml" />
+    <Content Include="Views\User\Update.cshtml" />
+    <Content Include="Views\Notification\Index.cshtml" />
+    <Content Include="Views\User\Pending.cshtml" />
+    <Content Include="Views\User\Details.cshtml" />
+    <Content Include="Views\User\CreateFromEmailVerification.cshtml" />
+    <Content Include="Views\Navigation\_NavBarBlank.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_DocumentsDisplayTablePartial.cshtml" />
+    <Content Include="Views\Nation\Archive.cshtml" />
+    <Content Include="Views\Documents\PendingDocuments.cshtml" />
+    <Content Include="Views\Shared\ErrorAlert.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_WaitingDisplayPartial.cshtml" />
+    <Content Include="Views\Agenda\Manage.cshtml" />
+    <Content Include="Views\Agenda\_SectionHeaders.cshtml" />
+    <Content Include="Views\Agenda\_QuickReports.cshtml" />
+    <Content Include="Views\Agenda\_AgendaItems.cshtml" />
+    <Content Include="Views\User\PendingReject.cshtml" />
+    <Content Include="Views\Voting\Index.cshtml" />
+    <Content Include="Views\Voting\VotingPeriodsIndex.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDetailsPartialView.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_VotingPeriodDocumentsPartialView.cshtml" />
+    <Content Include="Views\Voting\VotingPeriodDocumentsIndex.cshtml" />
+    <Content Include="Views\Releasability\Delete.cshtml" />
+    <Content Include="Views\ConfigurationItem\Delete.cshtml" />
+    <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
+    <Content Include="Views\Voting\EditPeriod.cshtml" />
+    <Content Include="Views\Voting\ActiveVotingPeriodIndex.cshtml" />
+    <Content Include="Views\Voting\ConfirmVotes.cshtml" />
+    <Content Include="Views\NatoBody\Index.cshtml" />
+    <Content Include="Views\NatoBody\New.cshtml" />
+    <Content Include="Views\NatoBody\Update.cshtml" />
+    <Content Include="Views\RequestAccess\Index.cshtml" />
+    <Content Include="Views\Voting\SuggestedVotingItems.cshtml" />
+    <Content Include="Views\Group\Participants.cshtml" />
+    <Content Include="Views\Voting\VotingResults.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_VotingResultsTablePartial.cshtml" />
+    <Content Include="Views\Group\JoinList.cshtml" />
+    <Content Include="Views\Group\JoinRequest.cshtml" />
+    <Content Include="Views\User\_AccountCard.cshtml" />
+    <Content Include="Views\User\_DetailsEdit.cshtml" />
+    <Content Include="Views\User\_DetailsDisplay.cshtml" />
+    <Content Include="Views\NatoBody\Delete.cshtml" />
+    <Content Include="Views\Agenda\_Actions.cshtml" />
+    <Content Include="Views\Agenda\_AddAction.cshtml" />
+    <Content Include="Views\Agenda\_EditAction.cshtml" />
+    <Content Include="Views\SupportStaff\Index.cshtml" />
+    <Content Include="Views\SupportStaff\New.cshtml" />
+    <Content Include="Views\SupportStaff\Update.cshtml" />
+    <Content Include="Views\Agenda\_Reference.cshtml" />
+    <Content Include="Views\Agenda\_ActionItems.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\HomeGroupPartialView.cshtml" />
+    <Content Include="Views\Report\Index.cshtml" />
+    <Content Include="Views\Home\Edit.cshtml" />
+    <Content Include="Views\Group\Remove.cshtml" />
+    <Content Include="Views\NatoAgency\Index.cshtml" />
+    <Content Include="Views\NatoAgency\Update.cshtml" />
+    <Content Include="Views\NatoAgency\New.cshtml" />
+    <Content Include="Views\NatoAgency\Archive.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewWorkingPaperPartial.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\HomeGroupLinkViewModel.cshtml" />
+    <Content Include="Views\Meeting\ManageMeeting.cshtml" />
+    <Content Include="Views\DocumentSearch\Papers.cshtml" />
+    <Content Include="Views\ProposalSearch\ChangeProposals.cshtml" />
+    <Content Include="Views\DocumentSearch\_PaperResultsPartial.cshtml" />
+    <Content Include="Views\MeetingDocument\_Document.cshtml" />
+    <Content Include="Views\MeetingDocument\Action.cshtml" />
+    <Content Include="Views\MeetingDocument\RecordOfMeeting.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewInformationPaperPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewChangeProposalPartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_HomeGroupLinksPartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_HomeGroupScreenDetails.cshtml" />
+    <Content Include="Views\Group\Edit.cshtml" />
+    <Content Include="Views\Community\Delete.cshtml" />
+    <Content Include="Views\Community\Index.cshtml" />
+    <Content Include="Views\Community\New.cshtml" />
+    <Content Include="Views\Community\Update.cshtml" />
+    <Content Include="Views\Classification\Delete.cshtml" />
+    <Content Include="Views\Classification\Index.cshtml" />
+    <Content Include="Views\Classification\New.cshtml" />
+    <Content Include="Views\Classification\Update.cshtml" />
+    <Content Include="Views\DocumentGeneration\Index.cshtml" />
+    <Content Include="Views\Documents\ChangeProposal.cshtml" />
+    <Content Include="Views\ActionItemStatus\Index.cshtml" />
+    <Content Include="Views\ActionItemStatus\Respond.cshtml" />
+    <Content Include="Views\Documents\Paper.cshtml" />
+    <Content Include="Views\Agenda\_ActionsBlank.cshtml" />
+    <Content Include="Views\Documents\_RevisionPartial.cshtml" />
+    <Content Include="Views\Movements\Delete.cshtml" />
+    <Content Include="Views\Submissions\MeetingList.cshtml" />
+    <Content Include="Views\Documents\_DetailsDraftPartial.cshtml" />
+    <Content Include="Views\Documents\Unpublished.cshtml" />
+    <Content Include="Views\MovementRecord\MovementRecord.cshtml" />
+    <Content Include="Views\Documents\NewRevision.cshtml" />
+    <Content Include="Views\CloseMeeting\CloseMeeting.cshtml" />
+    <Content Include="Views\CloseMeeting\Success.cshtml" />
+    <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalFormPartial.cshtml" />
+    <Content Include="Views\Documents\RejectDraftModal\_RejectDraftModalSuccessPartial.cshtml" />
+    <Content Include="Views\Collaboration\_StartCollaborationModal.cshtml" />
+    <Content Include="Views\Collaboration\_StartCollaborationModalBody.cshtml" />
+    <Content Include="Views\Collaboration\_CollaboratorRow.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModel.cshtml" />
+    <Content Include="Views\Movements\ChangeMovement.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModelModal.cshtml" />
+    <Content Include="Views\Agenda\AgreeAgenda.cshtml" />
+    <Content Include="Views\Collaboration\_StopCollaborationRevisionNotCheckedOutModal.cshtml" />
+    <Content Include="Views\Collaboration\_StopCollaborationRevisionCheckedOutModal.cshtml" />
+    <Content Include="Views\Meeting\CreateVotingPeriodForMeeting.cshtml" />
+    <Content Include="Views\Group\_RemoveParticipantModal.cshtml" />
+    <Content Include="Views\Group\_RemoveParticipantModalBody.cshtml" />
+    <Content Include="Views\SubmissionLog\Log.cshtml" />
+    <Content Include="Views\SubmissionLog\Error.cshtml" />
+    <Content Include="Views\Documents\NewComment.cshtml" />
+    <Content Include="Views\Documents\CommentSheet.cshtml" />
+    <Content Include="Views\Documents\NewMultiLinkComment.cshtml" />
+    <Content Include="Views\Voting\EditDocumentVotingEndDate.cshtml" />
+    <Content Include="Views\ActionItemStatus\_ActionItemStatus.cshtml" />
+    <Content Include="Views\Permission\GlobalMatrix.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\EditorForReleasabilityViewModel.cshtml" />
+    <Content Include="Views\MySubmissions\Index.cshtml" />
+    <Content Include="Views\User\ChangePassword.cshtml" />
+    <Content Include="Views\Meeting\ChangeVotingDates.cshtml" />
+    <Content Include="Views\MySubmissions\_ChangeProposal.cshtml" />
+    <Content Include="Views\Meeting\ChangeVotingDates.cshtml" />
+    <Content Include="Views\MySubmissions\_CommentSheets.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MatrixTableEditorModel.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MatrixTableRowEditorModel.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MatrixTableItemEditorModel.cshtml" />
+    <Content Include="Views\MeetingDocument\_AgendaDocument.cshtml" />
+    <Content Include="Views\MySubmissions\_Papers.cshtml" />
+    <Content Include="Views\Permission\AccountMatrix.cshtml" />
+    <Content Include="Views\MySubmissions\ChangeProposalPartials\_Active.cshtml" />
+    <Content Include="Views\MySubmissions\ChangeProposalPartials\_ApprovalPending.cshtml" />
+    <Content Include="Views\MySubmissions\CommentSheetPartials\_Active.cshtml" />
+    <Content Include="Views\MySubmissions\CommentSheetPartials\_ApprovalPending.cshtml" />
+    <Content Include="Views\MySubmissions\ChangeProposalPartials\_Draft.cshtml" />
+    <Content Include="Views\MySubmissions\CommentSheetPartials\_Draft.cshtml" />
+    <Content Include="Views\MySubmissions\Papers\_AddedInMeeting.cshtml" />
+    <Content Include="Views\MySubmissions\Papers\_Draft.cshtml" />
+    <Content Include="Views\MySubmissions\Papers\_ApprovalPending.cshtml">
+      <SubType>Code</SubType>
+    </Content>
+    <Content Include="Views\Logo\Index.cshtml" />
+    <Content Include="Views\CmsGlobalRole\Manage.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\iHubPublishingUserViewModel.cshtml" />
+    <Content Include="Views\CmsGlobalRole\_IHubPublishing.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\MyCollaborationsPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewAc322Partial.cshtml" />
+    <Content Include="Views\Documents\Ac322.cshtml" />
+    <Content Include="Views\DocumentReview\Manage.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\DgwmWorkflowReviewLineViewModel.cshtml" />
+    <Content Include="Views\DocumentReview\ConfirmReviewLines.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_EditReviewLines.cshtml" />
+    <Content Include="Views\DocumentReview\EditReviewLines.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\DgwmWorkflowReviewLineViewModel.cshtml" />
+    <Content Include="Views\ImsHeaderLogo\Index.cshtml" />
+    <Content Include="Views\ImsHeaderLogo\New.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Upload.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\SuggestedVotingItemsViewModel.cshtml" />
+    <Content Include="Views\Home\MyCollaborations.cshtml" />
+    <Content Include="Views\DocumentReview\_AddComment.cshtml" />
+    <Content Include="Views\Review\Dashboard.cshtml" />
+    <Content Include="Views\Documents\Extension.cshtml" />
+    <Content Include="Views\Submissions\DraftSubmissions.cshtml" />
+    <Content Include="Views\DocumentGeneration\_ImsCommonPropertiesMetadata.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewImstamPartial.cshtml" />
+    <Content Include="Views\Documents\StandardImsDocument.cshtml" />
+    <Content Include="Views\Navigation\_NHQC3SSideBar.cshtml" />
+    <Content Include="Views\DocumentSearch\NHQC3SSearch.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewNhqc3sDocumentPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewExternalImsDocumentPartial.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewPresentationPartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_Feedback.cshtml" />
+    <Content Include="Views\Documents\_ImsDocumentReviewPanelPartial.cshtml" />
+    <Content Include="Views\DocumentReview\_AddContributerContent.cshtml" />
+    <Content Include="Views\DocumentGeneration\_RedirectToDocumentPartial.cshtml" />
+    <Content Include="Views\ImsHeaderLogo\_DeleteHeaderLogoModal.cshtml" />
+    <Content Include="Views\Documents\CheckIn.cshtml" />
+    <Content Include="Views\DocumentReview\_AddContributerModal.cshtml" />
+    <Content Include="Views\ResetPassword\Index.cshtml" />
+    <Content Include="Views\ResetPassword\Success.cshtml" />
+    <Content Include="Views\ResetPassword\Reset.cshtml" />
+    <Content Include="Views\ChangeProposalConverter\_ChangeProposalConverterPartialView.cshtml" />
+    <Content Include="Views\DocumentGeneration\_NewMcmPartial.cshtml" />
+    <Content Include="Views\MilitaryService\Index.cshtml" />
+    <Content Include="Views\MilitaryService\Details.cshtml" />
+    <Content Include="Views\MilitaryService\New.cshtml" />
+    <Content Include="Views\MilitaryService\Archive.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\_StringList.cshtml" />
+    <Content Include="Views\Logs\Index.cshtml" />
+    <Content Include="Scripts\sprintf.js-1.0.3\.gitignore" />
+    <Content Include="Scripts\sprintf.js-1.0.3\bower.json" />
+    <Content Include="Scripts\sprintf.js-1.0.3\dist\angular-sprintf.min.js.map" />
+    <Content Include="Scripts\sprintf.js-1.0.3\dist\angular-sprintf.min.map" />
+    <Content Include="Scripts\sprintf.js-1.0.3\dist\sprintf.min.js.map" />
+    <Content Include="Scripts\sprintf.js-1.0.3\dist\sprintf.min.map" />
+    <Content Include="Scripts\sprintf.js-1.0.3\LICENSE" />
+    <Content Include="Scripts\sprintf.js-1.0.3\package.json" />
+    <Content Include="Scripts\sprintf.js-1.0.3\README.md" />
+    <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
+    <Content Include="Views\Documents\McmDocument.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_NewCollaborationMessageModalBody.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_NewCollaborationMessageModal.cshtml" />
+    <Content Include="Views\OfficeSymbol\Index.cshtml" />
+    <Content Include="Views\OfficeSymbol\New.cshtml" />
+    <Content Include="Views\OfficeSymbol\Archive.cshtml" />
+    <Content Include="Views\OfficeSymbol\Archived.cshtml" />
+    <Content Include="Views\OfficeSymbol\Reinstate.cshtml" />
+    <Content Include="Views\OfficeSymbol\Update.cshtml" />
+    <Content Include="Views\NatoRankTitle\Delete.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
+      <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
+      <Name>Nato.Cms.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Domain.Repositories\Nato.Cms.Domain.Repositories.csproj">
+      <Project>{d89e4b3c-73ea-450f-a217-b271f1ba80d2}</Project>
+      <Name>Nato.Cms.Domain.Repositories</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Domain.Services\Nato.Cms.Domain.Services.csproj">
+      <Project>{bc9368d2-4c87-46b8-afaa-44fedb78e3a7}</Project>
+      <Name>Nato.Cms.Domain.Services</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
+      <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
+      <Name>Nato.Cms.Domain.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Domain.Workflows\Nato.Cms.Domain.Workflows.csproj">
+      <Project>{8e4f4ae6-f590-4b0a-8cf8-9594a04f2eba}</Project>
+      <Name>Nato.Cms.Domain.Workflows</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj">
+      <Project>{fc8f83c4-443b-4665-acb8-935b1066e8aa}</Project>
+      <Name>Nato.Cms.SharePoint</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="Project_Readme.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\Newtonsoft.Json.dll" />
+    <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.CodeFixes.dll" />
+    <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.dll" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <PropertyGroup />
+  <PropertyGroup>
+    <StartupObject />
+    <ApplicationManifest>Views\Shared\_SelectionDropDownsPartial.cshtml</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
+    <DocumentationFile>bin\Nato.Cms.App.Web.XML</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup>
+    <RunPostBuildEvent>OnBuildSuccess</RunPostBuildEvent>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>50869</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:50810/NATO CMS</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+          <servers defaultServer="">
+            <server name="SelfHostServer" exePath="" cmdArgs="" url="http://localhost:50869/" workingDir="" />
+          </servers>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <PropertyGroup>
+    <PostBuildEvent>xcopy /Y /I "$(TargetDir)Nato.Cms.*.dll" "$(SolutionDir)..\Tools\DocumentMigrationTool\DocumentMigrationTool\DocumentMigrationTool\bin\$(ConfigurationName)"
+if $(ConfigurationName) == Debug xcopy /Y /I "$(TargetDir)Nato.Cms.*.pdb" "$(SolutionDir)..\Tools\DocumentMigrationTool\DocumentMigrationTool\DocumentMigrationTool\bin\$(ConfigurationName)"</PostBuildEvent>
+  </PropertyGroup>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

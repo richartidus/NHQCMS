@@ -12,7 +12,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain.NTDLIP;
 
-namespace Nato.Cms.App.Web.Tests.NTDLIP
+namespace Nato.Cms.App.Web.Tests
 {
     [TestClass]
     public class PlatformDetailsViewTests

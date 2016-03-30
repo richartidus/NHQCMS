@@ -8,8 +8,6 @@ using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocum
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument;
-using Nato.Cms.Models.Domain.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {

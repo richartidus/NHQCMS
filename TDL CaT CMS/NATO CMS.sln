@@ -7,21 +7,21 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Common", "Nato.Cms
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Common.Tests", "Nato.Cms.Common.Tests\Nato.Cms.Common.Tests.csproj", "{0F905847-DEE0-443A-A4E2-B203A7B3F027}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.App.Web", "NATO CMS AppWeb\Nato.Cms.App.Web.csproj", "{3AE3988B-A593-473C-A248-174A3D4864C6}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.App.Web", "Nato.Cms.App.Web\Nato.Cms.App.Web.csproj", "{3AE3988B-A593-473C-A248-174A3D4864C6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.App.Web.Tests", "Nato.Cms.App.Web.Tests\Nato.Cms.App.Web.Tests.csproj", "{53C0C85C-179A-4AAD-8F8C-F7E95575BD52}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Models.Domain", "Nato.Cms.Models.Domain\Nato.Cms.Models.Domain.csproj", "{26ACE502-DCAA-4046-B780-BB67F0248A0E}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Models", "Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj", "{26ACE502-DCAA-4046-B780-BB67F0248A0E}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Models.Domain.Tests", "Nato.Cms.Models.Domain.Tests\Nato.Cms.Models.Domain.Tests.csproj", "{2EFE49B0-00E3-4FC2-8A6C-7B569B7FFC50}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Models.Tests", "Nato.Cms.Domain.Models.Tests\Nato.Cms.Domain.Models.Tests.csproj", "{2EFE49B0-00E3-4FC2-8A6C-7B569B7FFC50}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Repositories", "Nato.Cms.Data\Nato.Cms.Domain.Repositories.csproj", "{D89E4B3C-73EA-450F-A217-B271F1BA80D2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Repositories", "Nato.Cms.Domain.Repositories\Nato.Cms.Domain.Repositories.csproj", "{D89E4B3C-73EA-450F-A217-B271F1BA80D2}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.SharePoint", "Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj", "{FC8F83C4-443B-4665-ACB8-935B1066E8AA}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.SharePoint.Tests", "Nato.Cms.SharePoint.Tests\Nato.Cms.SharePoint.Tests.csproj", "{F84ABA68-14F0-40E2-96BE-1AE4F84097BC}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Repositories.Tests", "Nato.Cms.Data.Tests\Nato.Cms.Domain.Repositories.Tests.csproj", "{29DE14D7-C848-459F-9E70-81066E2E9813}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Repositories.Tests", "Nato.Cms.Domain.Repositories.Tests\Nato.Cms.Domain.Repositories.Tests.csproj", "{29DE14D7-C848-459F-9E70-81066E2E9813}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nato.Cms.Domain.Workflows", "Nato.Cms.Domain.Workflows\Nato.Cms.Domain.Workflows.csproj", "{8E4F4AE6-F590-4B0A-8CF8-9594A04F2EBA}"
 EndProject

@@ -1,9 +1,10 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Models.Converters;
-using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Models.Domain.Tests
+namespace Nato.Cms.App.Web.Tests
 {
     /// <summary>
     /// Contains test for the configuration item model converter

@@ -1,0 +1,149 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Releasabilities;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.App.Web.Helpers
+{
+    /// <summary>
+    /// Helper methods for use working with members in a releasability.
+    /// </summary>
+    public class ReleasabilityMembersHelper
+    {
+        /// <summary>
+        /// Repository to use for accessing communities.
+        /// </summary>
+        private readonly GenericRepository<Community> m_communityRepository;
+
+        /// <summary>
+        /// Repository to use for accessing nations.
+        /// </summary>
+        private readonly GenericRepository<Nation> m_nationRepository;
+
+        /// <summary>
+        /// Creates a new helper using the passed data sources.
+        /// </summary>
+        /// <param name="communityRepository">Repository to use for community data.</param>
+        /// <param name="nationRepository">Repository to use for nation data.</param>
+        public ReleasabilityMembersHelper(
+            GenericRepository<Community> communityRepository,
+            GenericRepository<Nation> nationRepository)
+        {
+            m_communityRepository = communityRepository;
+            m_nationRepository = nationRepository;
+        }
+
+        /// <summary>
+        /// Populates the CommunitiesList and NationsList fields within a ReleasabilityMembersViewModel.
+        /// </summary>
+        /// <param name="viewModel">View model containing lists to populate.</param>
+        /// <param name="forcedCommunity">The community to force, if any.</param>
+        /// <param name="forcedNation">The nation to force, if any.</param>
+        /// <returns>Passed view model with properties filled.</returns>
+        public ReleasabilityMembersViewModel PopulateCommunityNations(
+            ReleasabilityMembersViewModel viewModel,
+            Community forcedCommunity = null,
+            Nation forcedNation = null)
+        {
+            var communities = m_communityRepository.Get()
+                .OrderBy(community => community.Name)
+                .ToList();
+            viewModel.CommunitiesList = CheckableListTableHelpers.EntitiesToCheckableList(
+                communities,
+                community => community.Name);
+            if (forcedCommunity != null)
+            {
+                CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.CommunitiesList, forcedCommunity);
+            }
+
+            var nations = m_nationRepository.Get()
+                .OrderBy(nation => nation.Name)
+                .ToList();
+            viewModel.NationsList = CheckableListTableHelpers.EntitiesToLinkedCheckableList(
+                nations,
+                nation => nation.Name,
+                nation => nation.Communities.Select(community => community.Id));
+            if (forcedNation != null)
+            {
+                CheckableListTableHelpers.MarkListItemAsForcedFromDbItem(viewModel.NationsList, forcedNation);
+            }
+
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Converts a ReleasabilityMembersViewModel to an originators choice Releasability.
+        /// </summary>
+        /// <param name="viewModel">The members to convert to a generated originators choice releasability.</param>
+        /// <returns>The generated originators choice releasability.</returns>
+        public Releasability ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(
+            ReleasabilityMembersViewModel viewModel)
+        {
+            var releasabilityName = string.Format("Originators Choice - {0}", Guid.NewGuid());
+            var releasability = new Releasability(releasabilityName)
+            {
+                OriginatorsChoice = true
+            };
+
+            AddCheckedCommunitiesToReleasability(releasability, viewModel.CommunitiesList);
+            AddCheckedNationsToReleasability(releasability, viewModel.NationsList);
+
+            return releasability;
+        }
+
+        /// <summary>
+        /// Iterates over a list of communities and adds the checked ones to a releasability.
+        /// </summary>
+        /// <param name="releasability">The releasability to add communities to.</param>
+        /// <param name="communitiesViewModel">The view model containing the communities to add to the releasability.</param>
+        public void AddCheckedCommunitiesToReleasability(
+            Releasability releasability,
+            List<CheckableListTableViewModel> communitiesViewModel)
+        {
+            foreach (var community in communitiesViewModel)
+            {
+                if (community.Checked)
+                {
+                    var communityObject = m_communityRepository.Get(community.Id);
+                    releasability.Communities.Add(communityObject);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Iterates over a list of nations and adds the checked ones to a releasability.
+        /// </summary>
+        /// <param name="releasability">The releasability to add nations to.</param>
+        /// <param name="nationsViewModel">The view model containing the nations to add to the releasability.</param>
+        public void AddCheckedNationsToReleasability(
+            Releasability releasability,
+            List<LinkedCheckableListTableViewModel> nationsViewModel)
+        {
+            foreach (var nation in nationsViewModel)
+            {
+                if (nation.Checked)
+                {
+                    var nationObject = m_nationRepository.Get(nation.Id);
+                    if (!NationIsIncludedViaCommunity(releasability.Communities, nationObject))
+                    {
+                        releasability.Nations.Add(nationObject);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// Checks if a nation is included in any of the passed communities.
+        /// </summary>
+        /// <param name="communities">List of communities to look for a nation within.</param>
+        /// <param name="nation">The nation to look for.</param>
+        /// <returns>True if the nation is included within one of the passed communities, false otherwise.</returns>
+        private static bool NationIsIncludedViaCommunity(IEnumerable<Community> communities, Nation nation)
+        {
+            return communities.Any(community => community.Nations.Contains(nation));
+        }
+    }
+}

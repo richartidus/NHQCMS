@@ -2,8 +2,8 @@
 using System.Net.Mail;
 using Moq;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data;
-using Nato.Cms.Data.Tests;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;

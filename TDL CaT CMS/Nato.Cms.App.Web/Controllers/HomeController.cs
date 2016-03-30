@@ -1,0 +1,161 @@
+﻿using System.Linq;
+using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Logging;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
+using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.App.Web.Controllers
+{
+    public class HomeController : CmsController
+    {
+        public HomeController(
+            ILogger logger,
+            UnitOfWork unitOfWork,
+            IMembershipService membershipService,
+            IProfileService profileService)
+            : base(logger, unitOfWork, membershipService, profileService)
+        {
+        }
+
+        [HttpGet]
+        public ActionResult Index()
+        {
+            HomeGroupModel homeModel;
+            homeModel = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).FirstOrDefault() as HomeGroupModel;
+            if (homeModel != null)
+            {
+                homeModel.WelcomeMessage = HomeViewHelper.ParseBBCode(homeModel.WelcomeMessage);
+            }
+            else
+            {
+                homeModel = HomeGroupModel.CreateInstance();
+                GetRepository<HomeGroupModel>().Save(homeModel);
+            }
+
+            var viewModel = HomeViewHelper.ConvertToViewModel(homeModel);
+
+            viewModel.CollaborationsViewModel = GetCollaborationViewModel();
+
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// The My Collaborations view.
+        /// </summary>
+        /// <returns>The documents a user is collaborating on and the documents a user has opened for collaboration</returns>
+        public ActionResult MyCollaborations()
+        {
+            return View(GetCollaborationViewModel());
+        }
+
+        /// <summary>
+        /// Generate the Collaborations View Model
+        /// </summary>
+        /// <returns>View Model containing the documents as an originator and a collaborator</returns>
+        private MyCollaborationViewModel GetCollaborationViewModel()
+        {
+            var documentsAsCollaborator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
+                .Where(dc => dc.Collaborators.Any(c => c.User.Email == GetCurrentUser().Email))
+                .ToList();
+
+            var documentsAsOriginator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
+                .Where(c => c.OriginatorUser.Email == GetCurrentUser().Email)
+                .ToList();
+
+            return new MyCollaborationViewModel
+            {
+                DocumentsAsCollaborators = documentsAsCollaborator,
+                DocumentsAsOriginators = documentsAsOriginator,
+                UsersEmail = GetCurrentUser().Email
+            };
+        }
+
+        public ActionResult TravelersInfo()
+        {
+            return View();
+        }
+
+        public ActionResult Disclaimer()
+        {
+            return View();
+        }
+
+        public ActionResult Error()
+        {
+            ViewBag.Error = Session["error"];
+            return View();
+        }
+
+        [HttpGet]
+        [RequireSuperUser]
+        public ActionResult Edit()
+        {
+            var viewModel = HomeViewHelper.ConvertToViewModel(
+                GetRepository<HomeGroupModel>().Get(
+                    m => m.Group == null).FirstOrDefault());
+
+            return View(viewModel);
+        }
+
+        [HttpPost]
+        [RequireSuperUser]
+        public ActionResult Edit(HomeGroupViewModel model)
+        {
+            var homeLinksRepo = GetRepository<HomeGroupLinkModel>();
+            if (ModelState.IsValid)
+            {
+                var domainModel = model.ConvertToDomainModel();
+                foreach (var link in domainModel.QuickLinks)
+                {
+                    homeLinksRepo.Save(link);
+                }
+
+                GetRepository<HomeGroupModel>().Save(domainModel);
+            }
+
+            return RedirectToAction("Index");
+        }
+
+        [HttpGet]
+        [RequireSuperUser]
+        public PartialViewResult AddLink(string linkText, string linkUrl)
+        {
+            var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
+            if (!string.IsNullOrWhiteSpace(linkText) || !string.IsNullOrWhiteSpace(linkUrl))
+            {
+                var newLink = new HomeGroupLinkModel()
+                {
+                    DisplayText = linkText,
+                    RedirectLink = linkUrl
+                };
+                model.QuickLinks.Add(newLink);
+                GetRepository<HomeGroupModel>().Save(model);
+            }
+
+            var viewModel = HomeViewHelper.ConvertToViewModel(model);
+            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
+        }
+
+        [HttpGet]
+        [RequireSuperUser]
+        public PartialViewResult RemoveLink(int linkID)
+        {
+            try
+            {
+                GetRepository<HomeGroupLinkModel>().Delete(linkID);
+            }
+            catch (EntityNotFoundException)
+            {
+            }
+
+            var domainModel = GetRepository<HomeGroupModel>().Get(m => m.GroupId == null).First();
+            var viewModel = HomeViewHelper.ConvertToViewModel(domainModel);
+            return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
+        }
+    }
+}
