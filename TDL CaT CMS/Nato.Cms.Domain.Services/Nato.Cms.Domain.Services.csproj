@@ -206,7 +206,6 @@
     <Compile Include="UserService\AspNet\IUserProfile.cs" />
     <Compile Include="UserService\AspNet\MembershipUserHelper.cs" />
     <Compile Include="UserService\AspNet\UserProfile.cs" />
-    <Compile Include="UserService\Exceptions\GroupAccountNotFoundException.cs" />
     <Compile Include="UserService\Exceptions\GroupAccountExistsException.cs" />
     <Compile Include="UserService\Exceptions\PasswordRequirementException.cs" />
     <Compile Include="UserService\Exceptions\UserNotFoundException.cs" />
