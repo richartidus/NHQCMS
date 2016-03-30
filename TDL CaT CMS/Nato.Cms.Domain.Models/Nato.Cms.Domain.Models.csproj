@@ -108,8 +108,8 @@
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
     <Compile Include="Exceptions\GroupAccountNotFoundException.cs" />
+    <Compile Include="Extensions\UserExtensions.cs" />
     <Compile Include="OfficeSymbol.cs" />
-    <Compile Include="UserExtensions.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />
     <Compile Include="Exceptions\CannotChangeRevisionStatusException.cs" />
