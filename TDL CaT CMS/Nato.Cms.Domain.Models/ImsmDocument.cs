@@ -6,21 +6,13 @@
     public class ImsmDocument : ImsDocument
     {
         /// <summary>
-        /// EF constructor
-        /// </summary>
-        protected ImsmDocument()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="ImsmDocument"/> class.
         /// </summary>
         /// <param name="originatingUser">User that created the document</param>
         /// <param name="documentNumberBase">Immutable part of the document number</param>
         /// <param name="originator">Originator of the document</param>
         /// <param name="type">Type of document</param>
         /// <param name="id">Id of the document</param>
-        /// <param name="year">Year document was generated</param>
         /// <param name="targetSubstructure">Group document is being submitted to</param>
         public ImsmDocument(
             Group targetSubstructure,
@@ -30,6 +22,14 @@
             DocumentType type,
             int id = default(int))
             : base(targetSubstructure, originatingUser, documentNumberBase, originator, type, id)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ImsmDocument"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework purposes.</remarks>
+        protected ImsmDocument()
         {
         }
 
