@@ -6,7 +6,7 @@ using System.Linq.Expressions;
 using LinqKit;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Data
+namespace Nato.Cms.Domain.Repositories
 {
     /// <summary>
     /// Generic base class for Entity framework repositories

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Releasabilities;
-using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Helpers

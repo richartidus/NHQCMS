@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Helpers;
-using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Models.Domain;

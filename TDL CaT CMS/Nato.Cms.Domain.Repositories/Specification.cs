@@ -2,7 +2,7 @@
 using System.Linq.Expressions;
 using LinqKit;
 
-namespace Nato.Cms.Data
+namespace Nato.Cms.Domain.Repositories
 {
     /// <summary>
     /// Determines if an object meets a specification

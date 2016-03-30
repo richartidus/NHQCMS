@@ -1,4 +1,4 @@
-namespace Nato.Cms.Data.Migrations
+namespace Nato.Cms.Domain.Repositories.Migrations
 {
     using System;
     using System.Data.Entity.Migrations;

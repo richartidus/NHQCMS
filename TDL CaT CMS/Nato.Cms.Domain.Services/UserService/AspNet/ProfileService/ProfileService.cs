@@ -1,6 +1,4 @@
-﻿using Nato.Cms.App.Web.Users.AspNet;
-
-namespace Nato.Cms.Domain.Services.UserService.AspNet.ProfileService
+﻿namespace Nato.Cms.Domain.Services.UserService.AspNet.ProfileService
 {
     /// <summary>
     /// Service for interacting with the ASP.NET Profile provider.

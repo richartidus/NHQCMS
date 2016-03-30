@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Linq;
-using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.DocumentService

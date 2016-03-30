@@ -2,9 +2,8 @@
 using System.Collections.Generic;
 using System.Web.Security;
 using Moq;
-using Nato.Cms.Data;
-using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;

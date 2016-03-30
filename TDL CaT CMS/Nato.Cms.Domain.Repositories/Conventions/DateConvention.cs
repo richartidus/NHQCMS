@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Data.Entity.ModelConfiguration.Conventions;
 using System.Linq;
 
-namespace Nato.Cms.Data.Conventions
+namespace Nato.Cms.Domain.Repositories.Conventions
 {
     /// <summary>
     /// Convention for handling entities which have the DataType set to date.

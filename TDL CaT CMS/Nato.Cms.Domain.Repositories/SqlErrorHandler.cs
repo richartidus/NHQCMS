@@ -2,7 +2,7 @@
 using System.Data.Entity.Infrastructure;
 using System.Data.SqlClient;
 
-namespace Nato.Cms.Data
+namespace Nato.Cms.Domain.Repositories
 {
     /// <summary>
     /// Error codes used by SQL Server. http://technet.microsoft.com/en-us/library/aa937595(v=sql.80).aspx

@@ -1,15 +1,15 @@
 ﻿using System.Data.Entity.Migrations;
-using Nato.Cms.Data.Migrations.Operation;
+using Nato.Cms.Domain.Repositories.Migrations.Operation;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Data.Migrations
+namespace Nato.Cms.Domain.Repositories.Migrations
 {
     internal sealed class Configuration : DbMigrationsConfiguration<CmsDbContext>
     {
         public Configuration()
         {
             AutomaticMigrationsEnabled = false;
-            ContextKey = "Nato.Cms.Data.CmsDbContext";
+            ContextKey = "Nato.Cms.Domain.Repositories.CmsDbContext";
             SetSqlGenerator("System.Data.SqlClient", new IdentityChangeMigrationSqlGenerator());
         }
 

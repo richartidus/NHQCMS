@@ -1,7 +1,7 @@
 ﻿using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Nato.Cms.Data.Tests
+namespace Nato.Cms.Domain.Repositories.Tests
 {
     /// <summary>
     /// Unit tests for <see cref="Specification{T}"/>

@@ -6,7 +6,7 @@ using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
-using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 using File = System.IO.File;
 

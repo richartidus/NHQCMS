@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Data.Entity.Migrations.Model;
 
-namespace Nato.Cms.Data.Migrations.Operation
+namespace Nato.Cms.Domain.Repositories.Migrations.Operation
 {
     /// <summary>
     /// Migration operation that either switches on/off the identity for a column

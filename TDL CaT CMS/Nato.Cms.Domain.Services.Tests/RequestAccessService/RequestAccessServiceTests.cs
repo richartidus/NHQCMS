@@ -1,13 +1,12 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Data;
-using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using System;
 using System.Collections.Generic;
+using Nato.Cms.Domain.Repositories.Tests;
 
 namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 {

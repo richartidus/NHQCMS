@@ -1,6 +1,6 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Nato.Cms.Data.Tests
+namespace Nato.Cms.Domain.Repositories.Tests
 {
     /// <summary>
     /// Tests for the <see cref="SpecificationBuilder"/> class

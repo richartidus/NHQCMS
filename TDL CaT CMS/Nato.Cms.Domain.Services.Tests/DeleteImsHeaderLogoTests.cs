@@ -1,6 +1,6 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Models.Domain;
 

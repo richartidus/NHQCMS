@@ -6,7 +6,7 @@ using System.Web.Routing;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Ninject;
 using Ninject.Web.Common;
 using Ninject.Web.Mvc.FilterBindingSyntax;

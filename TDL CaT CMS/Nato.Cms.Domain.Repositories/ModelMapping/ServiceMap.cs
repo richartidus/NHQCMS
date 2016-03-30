@@ -1,7 +1,7 @@
 ﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain.NTDLIP;
 
-namespace Nato.Cms.Data.ModelMapping
+namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
     internal class ServiceMap : EntityTypeConfiguration<Service>
     {

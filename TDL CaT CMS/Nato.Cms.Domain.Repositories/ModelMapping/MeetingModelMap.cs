@@ -1,7 +1,7 @@
 ﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Data.ModelMapping
+namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
     /// <summary>
     /// Maps the meeting entity into the database

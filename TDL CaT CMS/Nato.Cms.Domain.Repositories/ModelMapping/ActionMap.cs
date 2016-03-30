@@ -2,7 +2,7 @@
 using Nato.Cms.Domain.Repositories.Constants;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Data.ModelMapping
+namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
     internal class ActionMap : EntityTypeConfiguration<AgendaAction>
     {

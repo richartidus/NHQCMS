@@ -5,7 +5,7 @@ using System.Linq.Expressions;
 using Moq;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Data.Tests
+namespace Nato.Cms.Domain.Repositories.Tests
 {
     /// <summary>
     /// Helper methods for mocking CMS repositories for use in tests

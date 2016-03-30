@@ -2,7 +2,7 @@
 using System.Data.Entity.Migrations.Model;
 using System.Data.Entity.SqlServer;
 
-namespace Nato.Cms.Data.Migrations.Operation
+namespace Nato.Cms.Domain.Repositories.Migrations.Operation
 {
     /// <summary>
     /// Sql generator for the Identity change operation

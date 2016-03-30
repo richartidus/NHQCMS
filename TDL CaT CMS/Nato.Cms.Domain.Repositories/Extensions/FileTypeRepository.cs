@@ -1,6 +1,5 @@
 ﻿using System.IO;
 using System.Linq;
-using Nato.Cms.Data;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Repositories.Extensions

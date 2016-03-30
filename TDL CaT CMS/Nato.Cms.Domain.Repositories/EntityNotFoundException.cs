@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.Serialization;
 
-namespace Nato.Cms.Data
+namespace Nato.Cms.Domain.Repositories
 {
     /// <summary>
     /// Exception thrown when an entity is not found in the db matching selection criteria.

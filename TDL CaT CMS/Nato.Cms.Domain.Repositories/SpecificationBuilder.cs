@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Linq.Expressions;
 
-namespace Nato.Cms.Data
+namespace Nato.Cms.Domain.Repositories
 {
     /// <summary>
     /// Factory class to build a specification of type T

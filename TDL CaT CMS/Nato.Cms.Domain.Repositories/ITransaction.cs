@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Data
+namespace Nato.Cms.Domain.Repositories
 {
     /// <summary>
     /// Interface for database transaction contexts.

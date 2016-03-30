@@ -1,6 +1,6 @@
 ﻿using System.Data.Entity;
 
-namespace Nato.Cms.Data
+namespace Nato.Cms.Domain.Repositories
 {
     /// <summary>
     /// Represents a transaction context within Entity Framework.

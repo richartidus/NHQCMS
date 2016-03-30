@@ -1,7 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Data.Migrations.Operation;
+using Nato.Cms.Domain.Repositories.Migrations.Operation;
 
-namespace Nato.Cms.Data.Tests
+namespace Nato.Cms.Domain.Repositories.Tests
 {
     /// <summary>
     /// Tests for <see cref="SqlServerObjectIdentifierBracketer"/>

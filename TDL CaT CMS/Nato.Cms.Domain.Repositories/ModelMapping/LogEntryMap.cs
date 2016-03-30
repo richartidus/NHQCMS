@@ -1,7 +1,7 @@
 ﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Common.Logging;
 
-namespace Nato.Cms.Data.ModelMapping
+namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
     /// <summary>
     /// Responsible for containing mapping information between LogEntry entity type and database.

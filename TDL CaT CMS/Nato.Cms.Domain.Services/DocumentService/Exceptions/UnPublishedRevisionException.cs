@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.App.Web.Models.Documents.Exceptions
+namespace Nato.Cms.Domain.Services.DocumentService.Exceptions
 {
     /// <summary>
     /// Exception thrown when a revision is unpublished

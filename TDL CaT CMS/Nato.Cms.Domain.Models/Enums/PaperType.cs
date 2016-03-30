@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.App.Web.Models.Documents.Enums
+﻿namespace Nato.Cms.Models.Domain.Enums
 {
     /// <summary>
     /// Types of <see cref="Paper"/> documents.

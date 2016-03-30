@@ -1,8 +1,8 @@
 ﻿using System.Reflection;
-using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Ninject;
 
-namespace Nato.Cms.App.Web.Filters
+namespace Nato.Cms.App.Web.Helpers
 {
     /// <summary>
     /// Helper methods for working with Ninject

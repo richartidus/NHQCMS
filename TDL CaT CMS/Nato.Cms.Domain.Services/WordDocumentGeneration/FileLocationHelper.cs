@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Linq;
-using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {

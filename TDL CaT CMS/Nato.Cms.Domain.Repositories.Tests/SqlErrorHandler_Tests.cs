@@ -6,7 +6,7 @@ using System.Linq;
 using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Nato.Cms.Data.Tests
+namespace Nato.Cms.Domain.Repositories.Tests
 {
     /// <summary>
     /// Ensures the SqlErrorHandle class behaves.

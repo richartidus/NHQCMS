@@ -1,13 +1,12 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Data;
-using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.MilitaryServiceServices;
 
 namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceServices

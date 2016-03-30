@@ -2,7 +2,7 @@
 using System.Data.Entity.Migrations;
 using System.Data.Entity.Migrations.Infrastructure;
 
-namespace Nato.Cms.Data.Migrations.Operation
+namespace Nato.Cms.Domain.Repositories.Migrations.Operation
 {
     /// <summary>
     /// Extension class containing extensions to the EF DbMigration class

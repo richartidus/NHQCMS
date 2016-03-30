@@ -1,8 +1,6 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Data;
-using Nato.Cms.Data.Tests;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.Tests.MockModels;
 using Nato.Cms.Domain.Services.UrlService;
@@ -13,6 +11,7 @@ using Nato.Cms.Models.Domain.Tests.MockModels;
 using System;
 using System.Collections.Generic;
 using System.Net.Mail;
+using Nato.Cms.Domain.Repositories.Tests;
 
 namespace Nato.Cms.Domain.Services.Tests
 {

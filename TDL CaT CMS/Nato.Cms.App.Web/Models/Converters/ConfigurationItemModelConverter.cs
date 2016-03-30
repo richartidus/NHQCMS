@@ -1,5 +1,5 @@
 ﻿using System.Linq;
-using Nato.Cms.Data;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Converters
