@@ -197,22 +197,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// Gets all groups the user has an activated account in.
-        /// </summary>
-        /// <returns>IEnumerable of Groups which the user belongs to and has an activated account.</returns>
-        public IEnumerable<Group> GetActiveGroups()
-        {
-            var groupResults = m_unitOfWork.GetRepository<Account>().Get().Where(
-                account =>
-                    Equals(account.User, m_cmsUser)
-                    && account.Status == Account.AccountStatus.Activated);
-
-            var bleh = groupResults.Select(account => account.Group);
-
-            return bleh;
-        }
-
-        /// <summary>
         /// Creates an ASP.NET MembershipUser using the existing CMS user model. If MembershipUser already exists does nothing.
         /// Creation token is also cleared and any accounts awaiting user creation are changed to Activated.
         /// </summary>

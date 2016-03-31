@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -679,7 +680,7 @@ namespace Nato.Cms.App.Web.Tests
             mockMembershipService.Setup(set => set.GetUser()).Returns(mockMembershipUser.Object);
 
             mockFacade.RegisterMockRepository(mockAgenda.Object);
-            mockFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
+            mockFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup(AccountModels.GetValidAccount()).Object);
 
             var controller = new AgendaController(
                 MockObject.Get<ILogger>(),

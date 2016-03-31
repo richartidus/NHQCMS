@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.Models.Domain
 {

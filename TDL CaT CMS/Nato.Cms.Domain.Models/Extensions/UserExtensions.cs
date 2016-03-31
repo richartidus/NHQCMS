@@ -47,5 +47,20 @@ namespace Nato.Cms.Models.Domain
 
             return groupResults;
         }
+
+        /// <summary>
+        /// Gets all groups the user has an activated account in.
+        /// </summary>
+        /// <param name="user">The user to retrieve active groups for.</param>
+        /// <returns>IEnumerable of Groups which the user belongs to and has an activated account.</returns>
+        public static IEnumerable<Group> GetActiveGroups(this User user)
+        {
+            var userActivatedAccounts = user.Accounts
+                .Where(account => account.Status == Account.AccountStatus.Activated);
+
+            var activeGroups = userActivatedAccounts.Select(account => account.Group);
+
+            return activeGroups;
+        }
     }
 }

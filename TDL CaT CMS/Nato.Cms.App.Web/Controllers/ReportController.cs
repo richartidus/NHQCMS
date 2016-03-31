@@ -493,7 +493,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
 
-            if (!GetCurrentUser().GetActiveGroups().Contains(group))
+            if (!GetCurrentUser().CmsUser.GetActiveGroups().Contains(group))
             {
                 throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
             }
@@ -586,7 +586,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .Get(viewModel.ReportAgendaItemId)
                     .Report_Section_Header.Report.Meeting.Group;
 
-            if (!GetCurrentUser().GetActiveGroups().Contains(group))
+            if (!GetCurrentUser().CmsUser.GetActiveGroups().Contains(group))
             {
                 throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
             }

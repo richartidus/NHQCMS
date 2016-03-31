@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.Enums;
 using Ninject;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.App.Web.Filters
 {

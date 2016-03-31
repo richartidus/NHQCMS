@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var userEmail = Membership.GetUser().Email.ToLower();
 
                 var currentUser = GetCurrentUser();
-                var groups = currentUser.GetActiveGroups();
+                var groups = currentUser.CmsUser.GetActiveGroups();
 
                 var navBarModel = new NavBarModel
                 {

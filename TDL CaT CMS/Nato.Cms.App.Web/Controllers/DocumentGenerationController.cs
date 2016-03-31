@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var currentUser = GetCurrentUser();
-            var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
+            var activeGroups = currentUser.CmsUser.GetActiveGroups().OrderBy(group => group.Name);
 
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(
                 GetRepository<Community>(),

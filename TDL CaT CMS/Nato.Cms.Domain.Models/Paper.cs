@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.Models.Domain
 {
