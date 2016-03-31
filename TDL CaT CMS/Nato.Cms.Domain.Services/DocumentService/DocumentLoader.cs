@@ -12,6 +12,7 @@ using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using CmsGroup = Nato.Cms.Models.Domain.Group;
 using File = Microsoft.SharePoint.Client.File;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {

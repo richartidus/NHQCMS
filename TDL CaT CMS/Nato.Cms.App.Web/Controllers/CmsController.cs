@@ -15,6 +15,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Models.Domain.Group;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {

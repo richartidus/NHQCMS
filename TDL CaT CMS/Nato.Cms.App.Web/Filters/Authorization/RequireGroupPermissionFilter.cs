@@ -13,6 +13,7 @@ using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Ninject;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.App.Web.Filters.Authorization
 {

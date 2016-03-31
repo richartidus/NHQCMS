@@ -4,7 +4,6 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
-using Nato.Cms.Domain.Services.UserService.Exceptions;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -340,48 +339,12 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Gets a users account for the group.
-        /// </summary>
-        /// <param name="user">The user to get the group account for.</param>
-        /// <returns>The users account for the group.</returns>
-        /// <exception cref="GroupAccountNotFoundException">Thrown if the user does not have an account for the group.</exception>
-        public Account GetAccountForUser(User user)
-        {
-            var userAccount = Accounts.FirstOrDefault(account => account.User.Id == user.Id);
-
-            if (userAccount == null)
-            {
-                throw new GroupAccountNotFoundException(
-                    string.Format(
-                        "Account for User ID: {0} | Group ID: {1} could not be found.",
-                        user.Id,
-                        Id));
-            }
-
-            return userAccount;
-        }
-
-        /// <summary>
         /// Gets the name of the Group.
         /// </summary>
         /// <returns>The group's name.</returns>
         public override string ToString()
         {
             return Name;
-        }
-
-        /// <summary>
-        /// Checks to see if the group has an activated account for the provided user.
-        /// </summary>
-        /// <param name="user">The user to check for an account.</param>
-        /// <returns>True if the user is in the group with an active account, false otherwise.</returns>
-        public bool IsActiveInGroup(User user)
-        {
-            var accountExists = Accounts.Any(
-                account => account.User.Id == user.Id
-                && account.Status == Account.AccountStatus.Activated);
-
-            return accountExists;
         }
 
         /// <summary>
