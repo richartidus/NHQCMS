@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Helpers
 {
@@ -125,7 +126,10 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         /// <returns>Group called TDL CaT.</returns>
         private static CapabilityTeam GetSampleTdlCatGroup()
         {
-            return new CapabilityTeam("TDL CaT", 1);
+            return new CapabilityTeam("TDL CaT", 1)
+            {
+                Accounts = new[] { AccountModels.GetValidAccount() }
+            };
         }
 
         /// <summary>

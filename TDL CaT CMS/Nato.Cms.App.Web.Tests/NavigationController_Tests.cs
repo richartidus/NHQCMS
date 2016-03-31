@@ -12,6 +12,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -73,7 +74,8 @@ namespace Nato.Cms.App.Web.Tests
             CapabilityTeam sampleGroup = new CapabilityTeam("TDL CaT", 3)
             {
                 DocumentPrefix = "TDL",
-                GroupType = GroupType.CATLevel
+                GroupType = GroupType.CATLevel,
+                Accounts = new[] { AccountModels.GetValidAccount() }
             };
             var groupRepo = new Mock<GenericRepository<Group>>();
 
