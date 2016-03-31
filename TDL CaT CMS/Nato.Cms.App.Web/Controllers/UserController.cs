@@ -533,7 +533,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.CmsUser.SubStatus = model.SubStatus;
 
             user.CmsUser.MilitaryService = militaryService;
-            user.NatoRankTitle = rankOrTitle;
+            user.CmsUser.NatoRankTitle = rankOrTitle;
             user.CmsUser.LastName = model.LastName;
             user.CmsUser.FirstName = model.FirstName;
             user.Nationality = nationality;

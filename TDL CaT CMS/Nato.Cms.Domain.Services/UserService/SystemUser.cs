@@ -502,36 +502,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The NATO rank (or title) the user has.
-        /// </summary>
-        public NatoRankTitle NatoRankTitle
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.NatoRankTitle;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.NatoRankTitle = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
-        }
-
-        /// <summary>
         /// The nationality of the user.
         /// </summary>
         public Nation Nationality
