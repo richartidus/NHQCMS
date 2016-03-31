@@ -522,37 +522,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The users phone number in international format.
-        /// </summary>
-        public string Phone
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.Phone;
-                }
-                else
-                {
-                    return m_profile.PhoneNumber;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.Phone = value;
-                }
-
-                if (m_profile != null)
-                {
-                    m_profile.PhoneNumber = value;
-                }
-            }
-        }
-
-        /// <summary>
         /// The users NSN/DSN number.
         /// </summary>
         public string NsnDsn
