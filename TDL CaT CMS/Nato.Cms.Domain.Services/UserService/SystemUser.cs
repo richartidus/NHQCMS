@@ -522,37 +522,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The organisation the user belongs to.
-        /// </summary>
-        public string Organisation
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.Organisation;
-                }
-                else
-                {
-                    return m_profile.CompanyName;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.Organisation = value;
-                }
-
-                if (m_profile != null)
-                {
-                    m_profile.CompanyName = value;
-                }
-            }
-        }
-
-        /// <summary>
         /// The users position within their company.
         /// </summary>
         public string Position

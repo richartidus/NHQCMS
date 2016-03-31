@@ -538,7 +538,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.CmsUser.FirstName = model.FirstName;
             user.Nationality = nationality;
 
-            user.Organisation = model.Organisation;
+            user.CmsUser.Organisation = model.Organisation;
             user.Position = model.Position;
 
             user.Email = model.Email;
