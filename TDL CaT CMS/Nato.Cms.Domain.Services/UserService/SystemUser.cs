@@ -183,36 +183,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// Gets a SystemUser object using a CMS User domain object.
-        /// </summary>
-        /// <param name="user">The user to get the SystemUser for.</param>
-        /// <param name="membershipService">The service to use for working with ASP.NET membership data.</param>
-        /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
-        /// <param name="unitOfWork">The unit of work to use for database operations.</param>
-        /// <returns>SystemUser for the user if found, null otherwise.</returns>
-        public static SystemUser GetByUser(
-            User user,
-            IMembershipService membershipService,
-            IProfileService profileService,
-            UnitOfWork unitOfWork)
-        {
-            var membershipUser = default(MembershipUser);
-            if (user.AspNetMembershipId != null)
-            {
-                membershipUser = membershipService.GetUser(user.AspNetMembershipId);
-            }
-
-            UserProfile profile = null;
-            if (membershipUser != null)
-            {
-                profile = profileService.GetUserProfile(membershipUser.UserName);
-            }
-
-            var systemUser = new SystemUser(membershipUser, profile, user, unitOfWork, membershipService);
-            return systemUser;
-        }
-
-        /// <summary>
         /// Gets a SystemUser object for the currently logged in ASP.NET Membership user.
         /// </summary>
         /// <param name="membershipService">The service to use for accessing ASP.NET membership data.</param>
