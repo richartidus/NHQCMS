@@ -522,36 +522,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The users fax number, in international format.
-        /// </summary>
-        public string Fax
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.Fax;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.Fax = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
-        }
-
-        /// <summary>
         /// The state of the users address.
         /// </summary>
         public string State

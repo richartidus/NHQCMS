@@ -546,7 +546,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             user.CmsUser.NsnDsn = model.NsnDsn;
             user.CmsUser.Phone = model.Phone;
-            user.Fax = model.Fax;
+            user.CmsUser.Fax = model.Fax;
 
             user.CmsUser.AddressLine1 = model.AddressLine1;
             user.CmsUser.AddressLine2 = model.AddressLine2;
