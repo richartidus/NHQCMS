@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Nato.Cms.Domain.Services.UserService.Exceptions;
+using System;
 using System.Web.Security;
 
 namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
@@ -78,6 +79,7 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         /// <summary>
         /// Changes the password for the underlying ASP.NET membership user.
         /// </summary>
+        /// <param name="membershipUser">The Membership User to change the password for.</param>
         /// <param name="oldPassword">The users current password.</param>
         /// <param name="newPassword">The users new password.</param>
         /// <exception cref="MembershipPasswordException">
@@ -87,9 +89,20 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         /// <exception cref="ArgumentException">
         /// Thrown when the passed passwords does not meet the necessary requirements.
         /// </exception>
-        public void ChangePassword(string oldPassword, string newPassword)
+        public void ChangePassword(MembershipUser membershipUser, string oldPassword, string newPassword)
         {
-            throw new NotImplementedException();
+            try
+            {
+                if (!membershipUser.ChangePassword(oldPassword, newPassword))
+                {
+                    throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
+                }
+            }
+            catch (ArgumentException exception)
+            {
+                // Appears to be thrown on password requirements not being met.
+                throw new PasswordRequirementException(exception.Message);
+            }
         }
     }
 }

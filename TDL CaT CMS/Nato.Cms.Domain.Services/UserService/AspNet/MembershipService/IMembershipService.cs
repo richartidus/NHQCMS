@@ -53,6 +53,7 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         /// <summary>
         /// Changes the password for the underlying ASP.NET membership user.
         /// </summary>
+        /// <param name="membershipUser">The Membership User to change the password for.</param>
         /// <param name="oldPassword">The users current password.</param>
         /// <param name="newPassword">The users new password.</param>
         /// <exception cref="MembershipPasswordException">
@@ -62,6 +63,6 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         /// <exception cref="ArgumentException">
         /// Thrown when the passed passwords does not meet the necessary requirements.
         /// </exception>
-        void ChangePassword(string oldPassword, string newPassword);
+        void ChangePassword(MembershipUser membershipUser, string oldPassword, string newPassword);
     }
 }
