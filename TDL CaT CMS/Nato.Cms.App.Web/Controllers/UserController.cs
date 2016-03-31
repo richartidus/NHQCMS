@@ -542,7 +542,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.CmsUser.Position = model.Position;
 
             user.CmsUser.Email = model.Email;
-            user.AdditionalEmail = model.AdditionalEmail;
+            user.CmsUser.AdditionalEmail = model.AdditionalEmail;
 
             user.NsnDsn = model.NsnDsn;
             user.Phone = model.Phone;

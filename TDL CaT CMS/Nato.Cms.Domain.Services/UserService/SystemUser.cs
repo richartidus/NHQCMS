@@ -522,36 +522,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The additional email address of the user.
-        /// </summary>
-        public string AdditionalEmail
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.AdditionalEmail;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.AdditionalEmail = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
-        }
-
-        /// <summary>
         /// The users phone number in international format.
         /// </summary>
         public string Phone
