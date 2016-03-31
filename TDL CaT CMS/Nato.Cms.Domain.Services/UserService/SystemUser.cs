@@ -504,14 +504,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The users full name.
-        /// </summary>
-        public string FullName
-        {
-            get { return string.Format("{0} {1}", m_cmsUser.FirstName, m_cmsUser.LastName); }
-        }
-
-        /// <summary>
         /// The status the user belongs to.
         /// </summary>
         public User.Statuses Status

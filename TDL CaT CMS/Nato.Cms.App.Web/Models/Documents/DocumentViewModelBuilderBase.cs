@@ -176,7 +176,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 var checkedOutSystemUser = GetUserDraftCheckedOutTo();
                 draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.CmsUser.Id;
-                draftViewModel.CheckedOutTo = checkedOutSystemUser.FullName;
+                draftViewModel.CheckedOutTo = checkedOutSystemUser.CmsUser.FullName;
             }
 
             if (!(m_Document is ImsDocument))
