@@ -250,7 +250,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 if (revision.Document is CapabilityTeamDocument)
                 {
                     if (revision.Document.SubmittedTo().IsActiveInGroup(systemUser.CmsUser)
-                        && systemUser.ParticipatingEntity.Id == revision.Document.Originator.Id)
+                        && systemUser.CmsUser.GetParticipatingEntity().Id == revision.Document.Originator.Id)
                     {
                         returnValue = true;
                     }

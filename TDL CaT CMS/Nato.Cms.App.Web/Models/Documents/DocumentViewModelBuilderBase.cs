@@ -502,7 +502,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var userValid = false;
             try
             {
-                userValid = m_User.ParticipatingEntity.Id == draftRevision.Document.Originator.Id
+                userValid = m_User.CmsUser.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id
                             &&
                             m_documentPermissionService.HasDocumentPermission(
                                 m_Document,

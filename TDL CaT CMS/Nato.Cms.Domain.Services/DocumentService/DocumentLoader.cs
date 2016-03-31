@@ -77,7 +77,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             unpublishedRevisions = FilterUnpublishedRevisionsForRole(
                 unpublishedRevisions,
                 user.CmsUser.GetRoleInGroup(group),
-                user.ParticipatingEntity.Id);
+                user.CmsUser.GetParticipatingEntity().Id);
             unpublishedRevisions = FilterUnpublishedRevisionByPermission(unpublishedRevisions, user, group);
 
             return unpublishedRevisions;

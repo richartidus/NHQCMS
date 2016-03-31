@@ -899,7 +899,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if current user is NATO HQ Staff. False otherwise.</returns>
         private bool CurrentUserNatoHqStaff()
         {
-            return GetCurrentUser().ParticipatingEntity is SupportStaff;
+            return GetCurrentUser().CmsUser.GetParticipatingEntity() is SupportStaff;
         }
 
         /// <summary>

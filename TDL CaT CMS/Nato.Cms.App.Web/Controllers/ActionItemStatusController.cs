@@ -188,7 +188,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var meetingNumber = currentMeeting.Number;
                 var meetingGroup = currentMeeting.Group.Name;
                 actionItemListViewModel.DocumentTitle = NumberOrdinal.Ordinal(meetingNumber) + " " + meetingGroup;
-                actionItemListViewModel.ParticipatingEntity = GetCurrentUser().ParticipatingEntity.Abbreviation;
+                actionItemListViewModel.ParticipatingEntity = GetCurrentUser().CmsUser.GetParticipatingEntity().Abbreviation;
             }
 
             return actionItemListViewModel;

@@ -501,22 +501,5 @@ namespace Nato.Cms.Domain.Services.UserService
             get { return m_membershipUser.UserName; }
         }
 
-        /// <summary>
-        /// Gets the users participating entity (null if no CMS user, associated body if they have one, nation otherwise).
-        /// </summary>
-        public DocumentOwner ParticipatingEntity
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.GetParticipatingEntity();
-                }
-                else
-                {
-                    return null;
-                }
-            }
-        }
     }
 }
