@@ -522,36 +522,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The state of the users address.
-        /// </summary>
-        public string State
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.State;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.State = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
-        }
-
-        /// <summary>
         /// The zip code of the users address.
         /// </summary>
         public string ZipCode
