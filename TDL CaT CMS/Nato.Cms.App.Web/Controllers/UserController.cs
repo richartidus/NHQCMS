@@ -529,8 +529,8 @@ namespace Nato.Cms.App.Web.Controllers
             var nationality = GetRepository<Nation>().Get(model.NationId);
             var country = GetRepository<Nation>().Get(model.CountryId);
 
-            user.Status = model.Status.Value;
-            user.SubStatus = model.SubStatus;
+            user.CmsUser.Status = model.Status.Value;
+            user.CmsUser.SubStatus = model.SubStatus;
 
             user.CmsUser.MilitaryService = militaryService;
             user.NatoRankTitle = rankOrTitle;

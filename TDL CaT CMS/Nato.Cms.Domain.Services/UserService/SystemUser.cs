@@ -504,24 +504,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The status the user belongs to.
-        /// </summary>
-        public User.Statuses Status
-        {
-            get { return m_cmsUser.Status; }
-            set { m_cmsUser.Status = value; }
-        }
-
-        /// <summary>
-        /// The sub status the user has within their main status (e.g. Military or Civilian).
-        /// </summary>
-        public User.SubStatuses? SubStatus
-        {
-            get { return m_cmsUser.SubStatus; }
-            set { m_cmsUser.SubStatus = value; }
-        }
-
-        /// <summary>
         /// Whether the user has Super User privileges or not.
         /// </summary>
         public bool SuperUser
