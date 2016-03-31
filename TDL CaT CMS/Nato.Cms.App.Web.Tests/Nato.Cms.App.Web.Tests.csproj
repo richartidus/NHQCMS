@@ -110,7 +110,7 @@
     </When>
     <Otherwise>
       <ItemGroup>
-		<Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework" />
+        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework" />
       </ItemGroup>
     </Otherwise>
   </Choose>
@@ -144,7 +144,6 @@
     <Compile Include="ConfigurationItemEditionModelConverter_Tests.cs" />
     <Compile Include="ReleasabilityController_Tests.cs" />
     <Compile Include="MeetingController_Tests.cs" />
-    <Compile Include="SystemUser_Tests.cs" />
     <Compile Include="AgendaController_Tests.cs" />
     <Compile Include="GroupController_Tests.cs" />
     <Compile Include="SupportStaffController_Tests.cs" />
