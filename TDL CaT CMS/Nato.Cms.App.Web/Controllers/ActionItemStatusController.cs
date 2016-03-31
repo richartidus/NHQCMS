@@ -17,6 +17,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -516,7 +517,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="group">Value of <see cref="GetGroupForMeeting()"/></param>
         private void IsUserHeadOfDelegation(SystemUser currentUser, Group group)
         {
-            if (currentUser.UserHasRoleInGroup(Role.NatoHeadOfDelegation, group))
+            if (group.UserHasRoleInGroup(currentUser.CmsUser, Role.NatoHeadOfDelegation))
             {
                 IsHeadOfDelegation = true;
                 DocumentOwner = currentUser.CmsUser.GetParticipatingEntity();

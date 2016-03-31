@@ -53,6 +53,23 @@ namespace Nato.Cms.Models.Domain.Extensions
         }
 
         /// <summary>
+        /// Checks to see if the user has the passed role in the passed group.
+        /// </summary>
+        /// <param name="group">The group to get the users role from.</param>
+        /// <param name="user">The user to check whether has a role in the group.</param>
+        /// <param name="role">The role to check for.</param>
+        /// <returns>True if the user has the role in the group, false otherwise.</returns>
+        public static bool UserHasRoleInGroup(this Group group, User user, Role role)
+        {
+            var groupAccount = group.Accounts.Where(
+                account => account.User.Id == user.Id
+                && account.Status == Account.AccountStatus.Activated)
+                .Select(account => account.Role).FirstOrDefault();
+
+            return groupAccount == role;
+        }
+
+        /// <summary>
         /// Checks to see if the group has an activated account for the provided user.
         /// </summary>
         /// <param name="group">Group to check whether user is active in.</param>

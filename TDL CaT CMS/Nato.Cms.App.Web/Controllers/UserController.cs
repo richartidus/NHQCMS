@@ -25,6 +25,7 @@ using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
 using Nato.Cms.App.Web.Builders;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -824,12 +825,12 @@ namespace Nato.Cms.App.Web.Controllers
             var canApproveRejectAccount = false;
 
             if (account.Status == Account.AccountStatus.AwaitingApproval &&
-                userRejecting.UserHasRoleInGroup(Role.NatoHeadOfDelegation, account.Group))
+                account.Group.UserHasRoleInGroup(userRejecting.CmsUser, Role.NatoHeadOfDelegation))
             {
                 canApproveRejectAccount = true;
             }
             else if (account.Status == Account.AccountStatus.AwaitingActivation &&
-                     userRejecting.UserHasRoleInGroup(Role.GroupManager, account.Group))
+                     account.Group.UserHasRoleInGroup(userRejecting.CmsUser, Role.GroupManager))
             {
                 canApproveRejectAccount = true;
             }

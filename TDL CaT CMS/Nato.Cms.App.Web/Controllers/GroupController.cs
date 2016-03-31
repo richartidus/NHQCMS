@@ -22,6 +22,7 @@ using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using Nato.Cms.Domain.Services.RequestAccessService;
 using Nato.Cms.Domain.Services.SupportStaffServices;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -440,7 +441,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             // groupView.DocumentTypes= _repositoryFacade.DocumentTypeRepository.Get().Select(dt => dt).ToList();
             var currentUser = GetCurrentUser();
-            groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Role.GroupManager, group);
+            groupView.CurrentUserIsManager = group.UserHasRoleInGroup(currentUser.CmsUser, Role.GroupManager);
 
             homeModel = homeGroupRepo.Get(m => m.GroupId == id).FirstOrDefault();
 

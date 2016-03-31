@@ -161,24 +161,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// Checks to see if the user has the passed role in the passed group.
-        /// </summary>
-        /// <param name="role">The role to check for.</param>
-        /// <param name="group">The group to get the users role from.</param>
-        /// <returns>True if the user has the role in the group, false otherwise.</returns>
-        public bool UserHasRoleInGroup(Role role, Group group)
-        {
-            var groupAccount = m_unitOfWork.GetRepository<Account>().Get().Where(
-                account =>
-                    Equals(account.User, m_cmsUser)
-                    && Equals(account.Group, group)
-                    && account.Status == Account.AccountStatus.Activated)
-                .Select(account => account.Role).FirstOrDefault();
-
-            return groupAccount == role;
-        }
-
-        /// <summary>
         /// Creates an ASP.NET MembershipUser using the existing CMS user model. If MembershipUser already exists does nothing.
         /// Creation token is also cleared and any accounts awaiting user creation are changed to Activated.
         /// </summary>
