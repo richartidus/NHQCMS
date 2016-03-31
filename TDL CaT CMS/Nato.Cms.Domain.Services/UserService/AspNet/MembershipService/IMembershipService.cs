@@ -1,4 +1,5 @@
-﻿using System.Web.Security;
+﻿using System;
+using System.Web.Security;
 
 namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
 {
@@ -7,16 +8,60 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
     /// </summary>
     public interface IMembershipService
     {
+        /// <summary>
+        /// Gets the currently logged in ASP.NET Membership user.
+        /// </summary>
+        /// <returns>MembershipUser if user is logged in, null otherwise.</returns>
         MembershipUser GetUser();
 
+        /// <summary>
+        /// Gets a user from the ASP.NET Membership database.
+        /// </summary>
+        /// <param name="userName">The user name of the user to get.</param>
+        /// <returns>MembershipUser if user is found, null otherwise.</returns>
         MembershipUser GetUser(string userName);
 
+        /// <summary>
+        /// Gets a user from the ASP.NET membership database by their unique key.
+        /// </summary>
+        /// <param name="providerUserKey">The key of the user to get.</param>
+        /// <returns>The user if the passed key exists, null otherwise.</returns>
         MembershipUser GetUser(object providerUserKey);
 
+        /// <summary>
+        /// Creates a new ASP.NET Membership user.
+        /// </summary>
+        /// <param name="userName">The user name of the new user.</param>
+        /// <param name="password">The password for the new user.</param>
+        /// <param name="email">The email address of the new user.</param>
+        /// <returns>MembershipUser of the new user, on null if the user failed to create.</returns>
         MembershipUser CreateUser(string userName, string password, string email);
 
+        /// <summary>
+        /// Deletes an ASP.NET Membership user.
+        /// </summary>
+        /// <param name="userName">The user name of the user to delete.</param>
+        /// <returns>True on successful deletion, false otherwise.</returns>
         bool DeleteUser(string userName);
 
+        /// <summary>
+        /// Commits change to a MembershipUser to the underlying data store.
+        /// </summary>
+        /// <param name="membershipUser">The membership user and data to save.</param>
         void UpdateUser(MembershipUser membershipUser);
+
+        /// <summary>
+        /// Changes the password for the underlying ASP.NET membership user.
+        /// </summary>
+        /// <param name="oldPassword">The users current password.</param>
+        /// <param name="newPassword">The users new password.</param>
+        /// <exception cref="MembershipPasswordException">
+        /// Thrown when the password could not be updated.
+        /// Can be caused by an invalid current password or new password or an ASP.NET error.
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// Thrown when the passed passwords does not meet the necessary requirements.
+        /// </exception>
+        void ChangePassword(string oldPassword, string newPassword);
     }
 }
