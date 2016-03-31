@@ -172,9 +172,8 @@ namespace Nato.Cms.Domain.Services.UserService
                     .FirstOrDefault()
                     .User;
 
-                SystemUser
-                    .GetByUser(_user, _membershipService, _profileService, _unitOfWork)
-                    .ResetPassword(password);
+                var membershipUser = _membershipService.GetUser(_user.AspNetMembershipId);
+                _membershipService.ResetPassword(membershipUser, password);
 
                 // Send email letting the user know that their password has been reset.
                 _mailMessage = _mailHandler

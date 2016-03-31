@@ -104,5 +104,22 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
                 throw new PasswordRequirementException(exception.Message);
             }
         }
+
+        /// <summary>
+        /// Reset a users password to a new one provided.
+        /// </summary>
+        /// <param name="membershipUser">The Membership User to change the password for.</param>
+        /// <param name="newPassword">The new password to use.</param>
+        /// <exception cref="MembershipPasswordException">If the password reset fails.</exception>
+        public void ResetPassword(MembershipUser membershipUser, string newPassword)
+        {
+            if (membershipUser != null)
+            {
+                if (!membershipUser.ChangePassword(membershipUser.ResetPassword(), newPassword))
+                {
+                    throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
+                }
+            }
+        }
     }
 }

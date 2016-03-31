@@ -97,7 +97,7 @@
     <Compile Include="RequestAccessService\RequestAccessServiceTests.cs" />
     <Compile Include="SupportStaffServiceTests\SupportStaffServiceTests.cs" />
     <Compile Include="OfficeSymbolServiceTests.cs" />
-    <Compile Include="UserService\SystemUserTests.cs" />
+    <Compile Include="UserService\AspNet\MembershipService\AspMembershipServiceTests.cs" />
     <Compile Include="UserService\UserPasswordResetTests.cs" />
   </ItemGroup>
   <ItemGroup>
