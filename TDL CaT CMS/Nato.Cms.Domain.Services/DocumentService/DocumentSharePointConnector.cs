@@ -298,7 +298,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             if (string.Equals(
                 checkedOutToSpUser.UserId.NameId,
-                user.UserName,
+                user.CmsUser.Email,
                 StringComparison.CurrentCultureIgnoreCase))
             {
                 checkedOutToUser = true;

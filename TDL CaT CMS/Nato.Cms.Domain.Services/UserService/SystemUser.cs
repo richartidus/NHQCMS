@@ -345,14 +345,5 @@ namespace Nato.Cms.Domain.Services.UserService
 
             return propertyKeys;
         }
-
-        /// <summary>
-        /// The users login user name.
-        /// </summary>
-        public string UserName
-        {
-            get { return m_membershipUser.UserName; }
-        }
-
     }
 }
