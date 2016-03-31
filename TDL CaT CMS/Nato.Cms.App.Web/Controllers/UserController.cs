@@ -544,7 +544,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.CmsUser.Email = model.Email;
             user.CmsUser.AdditionalEmail = model.AdditionalEmail;
 
-            user.NsnDsn = model.NsnDsn;
+            user.CmsUser.NsnDsn = model.NsnDsn;
             user.CmsUser.Phone = model.Phone;
             user.Fax = model.Fax;
 

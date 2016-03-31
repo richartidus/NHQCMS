@@ -522,36 +522,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The users NSN/DSN number.
-        /// </summary>
-        public string NsnDsn
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.NsnDsn;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.NsnDsn = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
-        }
-
-        /// <summary>
         /// The users fax number, in international format.
         /// </summary>
         public string Fax
