@@ -1087,7 +1087,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    GetCurrentUser().ChangePassword(viewModel.CurrentPassword, viewModel.NewPassword);
+                    var membershipUser = MembershipService.GetUser(GetCurrentUser().CmsUser.AspNetMembershipId);
+                    MembershipService.ChangePassword(membershipUser, viewModel.CurrentPassword, viewModel.NewPassword);
                     viewModel.ChangePasswordSuccess = true;
                 }
                 catch (MembershipPasswordException)
