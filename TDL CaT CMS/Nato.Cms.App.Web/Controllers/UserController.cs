@@ -541,7 +541,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.CmsUser.Organisation = model.Organisation;
             user.CmsUser.Position = model.Position;
 
-            user.Email = model.Email;
+            user.CmsUser.Email = model.Email;
             user.AdditionalEmail = model.AdditionalEmail;
 
             user.NsnDsn = model.NsnDsn;
@@ -583,7 +583,7 @@ namespace Nato.Cms.App.Web.Controllers
                     spUser.UserId != null &&
                     string.Equals(spUser.UserId.NameId, user.UserName, StringComparison.InvariantCultureIgnoreCase));
 
-            sharePointUser.Email = user.Email;
+            sharePointUser.Email = user.CmsUser.Email;
             sharePointUser.Update();
             sharePointContext.ExecuteQuery();
         }
@@ -612,7 +612,7 @@ namespace Nato.Cms.App.Web.Controllers
             var model = new CreateAccountViewModel
             {
                 CreationToken = token,
-                UserName = creatingUser.Email
+                UserName = creatingUser.CmsUser.Email
             };
 
             return View("CreateFromEmailVerification", model);

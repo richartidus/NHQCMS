@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing a list of notifications.</returns>
         public ActionResult Index()
         {
-            var userEmail = GetCurrentUser().Email;
+            var userEmail = GetCurrentUser().CmsUser.Email;
             var notifications =
                 GetRepository<Notification>()
                     .Get()

@@ -60,18 +60,18 @@ namespace Nato.Cms.App.Web.Controllers
         private MyCollaborationViewModel GetCollaborationViewModel()
         {
             var documentsAsCollaborator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
-                .Where(dc => dc.Collaborators.Any(c => c.User.Email == GetCurrentUser().Email))
+                .Where(dc => dc.Collaborators.Any(c => c.User.Email == GetCurrentUser().CmsUser.Email))
                 .ToList();
 
             var documentsAsOriginator = GetRepository<DocumentCollaboration>().Get(c => c.EndDate == null)
-                .Where(c => c.OriginatorUser.Email == GetCurrentUser().Email)
+                .Where(c => c.OriginatorUser.Email == GetCurrentUser().CmsUser.Email)
                 .ToList();
 
             return new MyCollaborationViewModel
             {
                 DocumentsAsCollaborators = documentsAsCollaborator,
                 DocumentsAsOriginators = documentsAsOriginator,
-                UsersEmail = GetCurrentUser().Email
+                UsersEmail = GetCurrentUser().CmsUser.Email
             };
         }
 

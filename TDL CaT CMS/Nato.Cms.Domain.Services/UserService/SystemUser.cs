@@ -522,35 +522,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The email address of the user.
-        /// </summary>
-        public string Email
-        {
-            get
-            {
-                if (m_cmsUser == null)
-                {
-                    return m_membershipUser.Email;
-                }
-
-                return m_cmsUser.Email;
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.Email = value;
-                }
-
-                if (m_profile != null)
-                {
-                    m_membershipUser.Email = value;
-                }
-            }
-        }
-
-        /// <summary>
         /// The additional email address of the user.
         /// </summary>
         public string AdditionalEmail
