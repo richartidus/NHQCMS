@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -338,7 +339,27 @@ namespace Nato.Cms.Models.Domain
             m_children.Remove(child);
         }
 
+        /// <summary>
+        /// Gets a users account for the group.
+        /// </summary>
+        /// <param name="user">The user to get the group account for.</param>
+        /// <returns>The users account for the group.</returns>
+        /// <exception cref="GroupAccountNotFoundException">Thrown if the user does not have an account for the group.</exception>
+        public Account GetAccountForUser(User user)
+        {
+            var userAccount = Accounts.FirstOrDefault(account => account.User.Id == user.Id);
 
+            if (userAccount == null)
+            {
+                throw new GroupAccountNotFoundException(
+                    string.Format(
+                        "Account for User ID: {0} | Group ID: {1} could not be found.",
+                        user.Id,
+                        Id));
+            }
+
+            return userAccount;
+        }
 
         /// <summary>
         /// Gets the name of the Group.
