@@ -582,66 +582,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The 2nd line of the users address.
-        /// </summary>
-        public string AddressLine2
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.AddressLine2;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.AddressLine2 = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
-        }
-
-        /// <summary>
-        /// The 3rd line of the users address.
-        /// </summary>
-        public string AddressLine3
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.AddressLine3;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.AddressLine3 = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
-        }
-
-        /// <summary>
         /// Gets or sets the Military Service for the system user.
         /// </summary>
         public MilitaryService MilitaryService
