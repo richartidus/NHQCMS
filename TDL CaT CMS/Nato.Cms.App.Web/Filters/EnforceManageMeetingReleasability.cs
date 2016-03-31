@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Filters
             SystemUser user,
             Releasability releasability)
         {
-            if (!user.Nationality.IsInReleasability(releasability))
+            if (!user.CmsUser.Nationality.IsInReleasability(releasability))
             {
                 var errorAlert = new ErrorAlertView
                 {

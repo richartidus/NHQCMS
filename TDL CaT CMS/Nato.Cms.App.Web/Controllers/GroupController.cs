@@ -807,7 +807,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     GroupId = group.Id,
                     GroupName = group.Name,
-                    UserTypes = GetUserTypesForRequest(group, GetCurrentUser().Nationality)
+                    UserTypes = GetUserTypesForRequest(group, GetCurrentUser().CmsUser.Nationality)
                 };
 
                 result = View("JoinRequest", viewModel);
@@ -910,7 +910,7 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Group>().Get(model.GroupId);
 
             model.GroupName = group.Name;
-            model.UserTypes = GetUserTypesForRequest(group, GetCurrentUser().Nationality);
+            model.UserTypes = GetUserTypesForRequest(group, GetCurrentUser().CmsUser.Nationality);
 
             return model;
         }
@@ -1069,7 +1069,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var userType = model.UserType;
             var group = GetRepository<Group>().Get(model.GroupId);
-            var groupHasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, GetCurrentUser().Nationality);
+            var groupHasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, GetCurrentUser().CmsUser.Nationality);
             if (!groupHasUsers)
             {
                 userType = Role.NatoHeadOfDelegation;

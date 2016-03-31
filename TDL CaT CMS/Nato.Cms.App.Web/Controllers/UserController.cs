@@ -491,7 +491,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var user = SystemUser.GetUserByCmsId(model.Id, MembershipService, ProfileService, UnitOfWork);
 
                     // Prevent user from changing their own nationality by resetting it to their current nationality.
-                    model.NationId = user.Nationality.Id;
+                    model.NationId = user.CmsUser.Nationality.Id;
 
                     user = UpdateUser(user, model);
                     user.SaveChanges();
@@ -536,7 +536,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.CmsUser.NatoRankTitle = rankOrTitle;
             user.CmsUser.LastName = model.LastName;
             user.CmsUser.FirstName = model.FirstName;
-            user.Nationality = nationality;
+            user.CmsUser.Nationality = nationality;
 
             user.CmsUser.Organisation = model.Organisation;
             user.CmsUser.Position = model.Position;

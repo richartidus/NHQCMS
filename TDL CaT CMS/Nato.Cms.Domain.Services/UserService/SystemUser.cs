@@ -502,36 +502,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The nationality of the user.
-        /// </summary>
-        public Nation Nationality
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.Nationality;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.Nationality = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
-        }
-
-        /// <summary>
         /// The body the user is associated with.
         /// </summary>
         public DocumentOwner AssociatedBody

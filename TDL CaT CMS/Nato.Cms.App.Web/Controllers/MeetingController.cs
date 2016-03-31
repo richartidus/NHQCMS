@@ -124,7 +124,7 @@ namespace Nato.Cms.App.Web.Controllers
                     releasabilityMembersHelper.PopulateCommunityNations(
                         new ReleasabilityMembersViewModel(),
                         GetRepository<Community>().GetNatoCommunity(),
-                        GetCurrentUser().Nationality)
+                        GetCurrentUser().CmsUser.Nationality)
             };
 
             var model = new MeetingViewModel
@@ -248,7 +248,7 @@ namespace Nato.Cms.App.Web.Controllers
                     releasabilityMembersHelper.PopulateCommunityNations(
                         new ReleasabilityMembersViewModel(),
                         GetRepository<Community>().GetNatoCommunity(),
-                        GetCurrentUser().Nationality)
+                        GetCurrentUser().CmsUser.Nationality)
             };
 
             var originatorsChoice =

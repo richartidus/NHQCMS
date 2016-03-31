@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                     releasabilityMembersHelper.PopulateCommunityNations(
                         new ReleasabilityMembersViewModel(),
                         GetRepository<Community>().GetNatoCommunity(),
-                        CurrentUser.Nationality)
+                        CurrentUser.CmsUser.Nationality)
             };
             return originatorsChoiceViewModelModal;
         }

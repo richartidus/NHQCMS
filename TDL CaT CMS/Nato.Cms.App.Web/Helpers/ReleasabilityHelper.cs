@@ -66,7 +66,7 @@ namespace Nato.Cms.App.Web.Helpers
             var choices = m_releasabilityRepository.GetDisplayableReleasabilities()
                 .Where(
                     releasability =>
-                        m_user.Nationality.IsInReleasability(releasability) ||
+                        m_user.CmsUser.Nationality.IsInReleasability(releasability) ||
                         releasability.Id == m_releasabilityRepository.GetOriginatorsChoice().Id);
 
             return choices;
