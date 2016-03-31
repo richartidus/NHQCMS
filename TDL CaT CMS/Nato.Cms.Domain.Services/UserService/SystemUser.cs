@@ -132,66 +132,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// Gets a enumerable of accounts where the user has the passed status.
-        /// </summary>
-        /// <param name="status">The status to find.</param>
-        /// <returns>Enumerable of accounts where this user has the passed status.</returns>
-        private IEnumerable<Account> GetAccountsWithStatus(Account.AccountStatus status)
-        {
-            var accountResults = m_unitOfWork.GetRepository<Account>().Get().Where(
-                account =>
-                    Equals(account.User, m_cmsUser)
-                    && account.Status == status);
-
-            return accountResults;
-        }
-
-        /// <summary>
-        /// Sets all accounts for the user with the status AwaitingUserCreation to Activated.
-        /// </summary>
-        private void ActivateAccountsAwaitingUserCreation()
-        {
-            var accountsToBeActivated = GetAccountsWithStatus(Account.AccountStatus.AwaitingUserCreation);
-            foreach (var account in accountsToBeActivated)
-            {
-                account.Status = Account.AccountStatus.Activated;
-                m_unitOfWork.GetRepository<Account>().Save(account);
-            }
-        }
-
-        /// <summary>
-        /// Creates an ASP.NET MembershipUser using the existing CMS user model. If MembershipUser already exists does nothing.
-        /// Creation token is also cleared and any accounts awaiting user creation are changed to Activated.
-        /// </summary>
-        public void CreateMembershipUser(
-            string password,
-            IMembershipService membershipService,
-            IProfileService profileService)
-        {
-            if (m_membershipUser == null)
-            {
-                m_membershipUser = MembershipUserHelper.CreateUser(
-                    m_cmsUser,
-                    password,
-                    m_unitOfWork.GetRepository<User>(),
-                    membershipService,
-                    profileService);
-            }
-
-            ClearCreationToken();
-            ActivateAccountsAwaitingUserCreation();
-        }
-
-        /// <summary>
-        /// Removes the users creation token so an account can no longer be created using it and saves user changes.
-        /// </summary>
-        private void ClearCreationToken()
-        {
-            CmsUser.CreationToken = null;
-            SaveChanges();
-        }
-
-        /// <summary>
         /// Sync the ASP.NET Profile and the CMS model to have the same data. The CMS data takes priority unless it is null.
         /// </summary>
         private void SyncProfiles()

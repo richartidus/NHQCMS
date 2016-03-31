@@ -62,5 +62,17 @@ namespace Nato.Cms.Models.Domain
 
             return activeGroups;
         }
+
+        /// <summary>
+        /// Gets a enumerable of accounts where the user has the passed status.
+        /// </summary>
+        /// <param name="user">The user to get accounts for.</param>
+        /// <param name="status">The status to find.</param>
+        /// <returns>Enumerable of accounts where this user has the passed status.</returns>
+        public static IEnumerable<Account> GetAccountsWithStatus(this User user, Account.AccountStatus status)
+        {
+            return user.Accounts.Where(account =>
+                account.Status == status);
+        }
     }
 }

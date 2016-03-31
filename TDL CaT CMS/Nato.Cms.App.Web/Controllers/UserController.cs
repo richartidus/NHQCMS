@@ -26,6 +26,7 @@ using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
 using Nato.Cms.App.Web.Builders;
 using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Domain.Services.UserService.AspNet;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -640,7 +641,8 @@ namespace Nato.Cms.App.Web.Controllers
                         MembershipService,
                         ProfileService,
                         UnitOfWork);
-                    systemUser.CreateMembershipUser(model.NewPassword, MembershipService, ProfileService);
+                    var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), MembershipService, systemUser.CmsUser);
+                    membershipUserHelper.CreateUser(model.NewPassword);
 
                     // TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
                     SharePointAdmin.AddUserToSiteAsOwner(systemUser.UserName);
