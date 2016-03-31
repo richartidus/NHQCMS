@@ -18,6 +18,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
+using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -175,8 +176,8 @@ namespace Nato.Cms.App.Web.Models.Documents
             if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
             {
                 var checkedOutSystemUser = GetUserDraftCheckedOutTo();
-                draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.CmsUser.Id;
-                draftViewModel.CheckedOutTo = checkedOutSystemUser.CmsUser.FullName;
+                draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.Id;
+                draftViewModel.CheckedOutTo = checkedOutSystemUser.FullName;
             }
 
             if (!(m_Document is ImsDocument))
@@ -426,7 +427,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var userCheckedOutTo = GetUserDraftCheckedOutTo();
             if (userCheckedOutTo != null)
             {
-                viewingUserHasCheckout = userCheckedOutTo.CmsUser.Id == m_User.CmsUser.Id;
+                viewingUserHasCheckout = userCheckedOutTo.Id == m_User.CmsUser.Id;
             }
 
             return viewingUserHasCheckout;
@@ -436,9 +437,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Gets the SystemUser the draft file is checked out to.
         /// </summary>
         /// <returns>SystemUser the draft file is checked out to, or null if the draft file doesn't exist/isn't checked out.</returns>
-        private SystemUser GetUserDraftCheckedOutTo()
+        private CmsUser GetUserDraftCheckedOutTo()
         {
-            var userCheckedOutTo = default(SystemUser);
+            var checkedOutCmsUser = default(CmsUser);
 
             if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
             {
@@ -454,15 +455,12 @@ namespace Nato.Cms.App.Web.Models.Documents
                         checkedOutUser.LoginName,
                         checkedOutUser.Email));
 
-                userCheckedOutTo = SystemUser.GetUserBySharePointUser(
-                    checkedOutUser,
-                    m_membershipService,
-                    m_profileService,
-                    m_unitOfWork,
-                    m_logger);
+                checkedOutCmsUser = m_unitOfWork.GetRepository<CmsUser>()
+                       .Get(userEntity => string.Equals(userEntity.Email, checkedOutUser.Email, StringComparison.InvariantCultureIgnoreCase))
+                       .Single();
             }
 
-            return userCheckedOutTo;
+            return checkedOutCmsUser;
         }
 
         /// <summary>

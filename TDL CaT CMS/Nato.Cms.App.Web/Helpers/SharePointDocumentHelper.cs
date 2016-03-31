@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -62,16 +63,14 @@ namespace Nato.Cms.App.Web.Helpers
                 if (latestRevision != null)
                 {
                     var revisionSharePointFile = documentLoader.GetRevisionSharePointFile(latestRevision);
-                    var checkedOutUser = revisionSharePointFile.CheckedOutByUser;
-                    m_sharePointContext.Load(checkedOutUser);
+                    var checkedOutSharePointUser = revisionSharePointFile.CheckedOutByUser;
+                    m_sharePointContext.Load(checkedOutSharePointUser);
                     m_sharePointContext.ExecuteQuery();
-                    var userCheckedOutTo = SystemUser.GetUserBySharePointUser(
-                        checkedOutUser,
-                        membershipService,
-                        profileService,
-                        m_unitOfWork,
-                        logger);
-                    returnValue = userCheckedOutTo != null && userCheckedOutTo.CmsUser.Id == user.Id;
+                    var checkedOutCmsUser = m_unitOfWork.GetRepository<User>()
+                        .Get(userEntity => string.Equals(userEntity.Email, checkedOutSharePointUser.Email, StringComparison.InvariantCultureIgnoreCase))
+                        .Single();
+
+                    returnValue = checkedOutCmsUser != null && checkedOutCmsUser.Id == user.Id;
                 }
             }
             catch (ServerException)

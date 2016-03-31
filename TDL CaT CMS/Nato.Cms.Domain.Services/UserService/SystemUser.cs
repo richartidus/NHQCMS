@@ -244,33 +244,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// Gets a SystemUser from a SharePoint CSOM User object.
-        /// </summary>
-        /// <param name="sharePointUser">The SharePoint user to get the SystemUser for.</param>
-        /// <param name="membershipService">The service to use for working with ASP.NET membership data.</param>
-        /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
-        /// <param name="unitOfWork">The unit of work to use for database operations.</param>
-        /// <param name="logger">Logger to write log messages to.</param>
-        /// <returns>SystemUser for the passed SharePoint user.</returns>
-        /// <exception cref="EntityNotFoundException">Thrown if user does not exist in the CMS database.</exception>
-        public static SystemUser GetUserBySharePointUser(
-            SpUser sharePointUser,
-            IMembershipService membershipService,
-            IProfileService profileService,
-            UnitOfWork unitOfWork,
-            ILogger logger)
-        {
-            logger.Trace("Getting SystemUser for SharePoint/Extranet user: " + sharePointUser.UserId.NameId);
-            var membershipUser = membershipService.GetUser(sharePointUser.UserId.NameId);
-            var cmsUser = unitOfWork.GetRepository<User>().Get(
-                user =>
-                    user.AspNetMembershipId == (Guid)membershipUser.ProviderUserKey)
-                .First();
-
-            return GetByUser(cmsUser, membershipService, profileService, unitOfWork);
-        }
-
-        /// <summary>
         /// Gets the CMS User domain object for the passed MembershipUser.
         /// </summary>
         /// <param name="userRepository">The repository to use for accessing CMS User data.</param>

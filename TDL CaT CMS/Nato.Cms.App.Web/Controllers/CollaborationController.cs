@@ -517,17 +517,14 @@ namespace Nato.Cms.App.Web.Controllers
                 var sharePointFile = documentLoader.GetRevisionSharePointFile(documentCollaboration.Revision);
                 sharePointContext.Load(sharePointFile, file => file.CheckedOutByUser);
                 sharePointContext.ExecuteQuery();
-                var systemUser = SystemUser.GetUserBySharePointUser(
-                    sharePointFile.CheckedOutByUser,
-                    MembershipService,
-                    ProfileService,
-                    UnitOfWork,
-                    Logger);
+                var cmsUser = GetRepository<User>()
+                    .Get(user => string.Equals(user.Email, sharePointFile.CheckedOutByUser.Email, StringComparison.InvariantCultureIgnoreCase))
+                    .Single();
 
                 CollaborationService.NotifyIntentionToStopCollaboration(
                     documentCollaboration,
                     CollaborationChangeReason.OriginatorWantsToStopCollaboration,
-                    systemUser.CmsUser);
+                    cmsUser);
             }
         }
 
