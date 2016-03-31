@@ -236,28 +236,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// Gets the users account for the passed group.
-        /// </summary>
-        /// <param name="group">The group to get the users account for.</param>
-        /// <returns>The users account for the passed group.</returns>
-        /// <exception cref="GroupAccountNotFoundException">Throw if the user does not have an account for the requested group.</exception>
-        public Account GetAccountForGroup(Group group)
-        {
-            try
-            {
-                return m_unitOfWork.GetRepository<Account>().Get(CmsUser, group);
-            }
-            catch (EntityNotFoundException)
-            {
-                throw new GroupAccountNotFoundException(
-                    string.Format(
-                        "User ID '{0}' does not have an account for the group '{1}'.",
-                        CmsUser.Id,
-                        group.Name));
-            }
-        }
-
-        /// <summary>
         /// Removes the users creation token so an account can no longer be created using it and saves user changes.
         /// </summary>
         private void ClearCreationToken()

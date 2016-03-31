@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             {
                 var group = groupResolver.GetGroup(m_id);
 
-                var account = currentUser.GetAccountForGroup(group);
+                var account = group.GetAccountForUser(currentUser.CmsUser);
                 var roleChecker = new PermissionChecker(
                     unitOfWork.GetRepository<GlobalPermission>(),
                     unitOfWork.GetRepository<AccountPermission>());

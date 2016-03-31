@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             {
                 var tdlCatGroup = unitOfWork.GetRepository<Group>().GetTdlCat();
 
-                var account = currentUser.GetAccountForGroup(tdlCatGroup);
+                var account = tdlCatGroup.GetAccountForUser(currentUser.CmsUser);
                 var roleChecker = new PermissionChecker(
                     unitOfWork.GetRepository<GlobalPermission>(),
                     unitOfWork.GetRepository<AccountPermission>());

@@ -132,7 +132,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <exception cref="GroupAccountNotFoundException">Thrown if the user doesn't have an account for the passed group.</exception>
         protected bool UserHasGroupPermission(SystemUser user, Group group, Permission permission)
         {
-            var groupAccount = user.GetAccountForGroup(group);
+            var groupAccount = group.GetAccountForUser(user.CmsUser);
             return PermissionChecker.HasPermission(groupAccount, permission);
         }
 
@@ -198,7 +198,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <exception cref="MissingPermissionException">Thrown if the user doesn't have the permission for the group.</exception>
         protected void RequireCurrentUserHasGroupPermission(Group group, Permission permission)
         {
-            var groupAccount = GetCurrentUser().GetAccountForGroup(group);
+            var groupAccount = group.GetAccountForUser(GetCurrentUser().CmsUser);
             PermissionChecker.RequirePermission(groupAccount, permission);
         }
     }

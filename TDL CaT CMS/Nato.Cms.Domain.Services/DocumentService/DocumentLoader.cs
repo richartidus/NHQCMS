@@ -94,7 +94,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             SystemUser user,
             CmsGroup group)
         {
-            var groupAccount = user.GetAccountForGroup(group);
+            var groupAccount = group.GetAccountForUser(user.CmsUser);
             var usersGroupPermissions = m_permissionChecker.GetAllAccountPermissions(groupAccount);
             return
                 unpublishedRevisions.Where(
