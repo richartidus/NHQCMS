@@ -493,44 +493,12 @@ namespace Nato.Cms.Domain.Services.UserService
             }
         }
 
-        #region UserProperties
-
         /// <summary>
         /// The users login user name.
         /// </summary>
         public string UserName
         {
             get { return m_membershipUser.UserName; }
-        }
-
-        /// <summary>
-        /// Whether the user has Super User privileges or not.
-        /// </summary>
-        public bool SuperUser
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.SuperUser;
-                }
-                else
-                {
-                    return false;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.SuperUser = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
         }
 
         /// <summary>
@@ -670,7 +638,5 @@ namespace Nato.Cms.Domain.Services.UserService
                 }
             }
         }
-
-        #endregion
     }
 }

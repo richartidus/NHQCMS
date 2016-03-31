@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Filters
                 kernel.Get<IProfileService>(),
                 kernel.Get<UnitOfWork>());
 
-            if (!currentUser.SuperUser)
+            if (!currentUser.CmsUser.SuperUser)
             {
                 var errorAlert = new ErrorAlertView
                 {

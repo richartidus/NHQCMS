@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
                             .Get()
                             .Where(x => x.User.Email.ToLower() == userEmail && x.Read == false)
                             .OrderByDescending(x => x.Time),
-                    CurrentUserIsSuperUser = currentUser.SuperUser,
+                    CurrentUserIsSuperUser = currentUser.CmsUser.SuperUser,
                     CurrentUserIsNatoHqStaff = currentUser.CmsUser.IsNatoHqStaff(),
                     CurrentUserId = currentUser.CmsUser.Id
                 };
