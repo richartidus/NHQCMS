@@ -104,8 +104,8 @@ namespace Nato.Cms.Domain.Services
                     string.Format(
                         "The check out on draft document '{0}' has been discarded by {1} {2}.",
                         document.DocumentNumber,
-                        userDiscardingCheckOut.FirstName,
-                        userDiscardingCheckOut.LastName);
+                        userDiscardingCheckOut.CmsUser.FirstName,
+                        userDiscardingCheckOut.CmsUser.LastName);
 
                 SendNotification(
                     userToNotify,
@@ -134,7 +134,7 @@ namespace Nato.Cms.Domain.Services
                     "Draft document '{0}' has been checked out by {1} {2}.",
                     document.DocumentNumber,
                     userCheckingOut.FirstName,
-                    userCheckingOut.LastName);
+                    userCheckingOut.CmsUser.LastName);
 
                 SendNotification(
                     userToNotify,
@@ -163,7 +163,7 @@ namespace Nato.Cms.Domain.Services
                     "Draft document '{0}' has been checked in by {1} {2}.",
                     document.DocumentNumber,
                     userCheckingIn.FirstName,
-                    userCheckingIn.LastName);
+                    userCheckingIn.CmsUser.LastName);
 
                 SendNotification(
                     userToNotify,
@@ -193,8 +193,8 @@ namespace Nato.Cms.Domain.Services
                     string.Format(
                         "{1} {2} has requested that draft document '{0}' should be published.",
                         document.DocumentNumber,
-                        userRequestingPublish.FirstName,
-                        userRequestingPublish.LastName);
+                        userRequestingPublish.CmsUser.FirstName,
+                        userRequestingPublish.CmsUser.LastName);
 
                 SendNotification(
                     userToNotify,
@@ -255,7 +255,7 @@ namespace Nato.Cms.Domain.Services
                         Environment.NewLine + "{3}",
                         document.DocumentNumber,
                         userRejectingDraft.FirstName,
-                        userRejectingDraft.LastName,
+                        userRejectingDraft.CmsUser.LastName,
                         reason);
 
                 SendNotification(

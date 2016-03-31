@@ -54,7 +54,7 @@ namespace Nato.Cms.Domain.Services.Tests
                 "Draft document '{0}' has been checked out by {1} {2}.",
                 document.DocumentNumber,
                 systemUser.FirstName,
-                systemUser.LastName);
+                systemUser.CmsUser.LastName);
 
             notificationService.NotifyDraftCheckedOut(document, systemUser);
 
@@ -75,7 +75,7 @@ namespace Nato.Cms.Domain.Services.Tests
                         "The check out on draft document '{0}' has been discarded by {1} {2}.",
                         document.DocumentNumber,
                         systemUser.FirstName,
-                        systemUser.LastName);
+                        systemUser.CmsUser.LastName);
 
             notificationService.NotifyDraftCheckOutDiscarded(document, systemUser);
 
@@ -96,7 +96,7 @@ namespace Nato.Cms.Domain.Services.Tests
                     "Draft document '{0}' has been checked in by {1} {2}.",
                     document.DocumentNumber,
                     systemUser.FirstName,
-                    systemUser.LastName);
+                    systemUser.CmsUser.LastName);
 
             notificationService.NotifyDraftCheckedIn(document, systemUser);
 
@@ -117,7 +117,7 @@ namespace Nato.Cms.Domain.Services.Tests
                         "{1} {2} has requested that draft document '{0}' should be published.",
                         document.DocumentNumber,
                         systemUser.FirstName,
-                        systemUser.LastName);
+                        systemUser.CmsUser.LastName);
 
             notificationService.NotifyDraftPublishRequest(document, systemUser);
 
@@ -160,7 +160,7 @@ namespace Nato.Cms.Domain.Services.Tests
                         Environment.NewLine + "{3}",
                         document.DocumentNumber,
                         systemUser.FirstName,
-                        systemUser.LastName,
+                        systemUser.CmsUser.LastName,
                         reason);
 
             notificationService.NotifyDraftRejection(document, systemUser, reason);

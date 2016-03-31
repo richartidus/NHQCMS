@@ -505,37 +505,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The last name of the user.
-        /// </summary>
-        public string LastName
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.LastName;
-                }
-                else
-                {
-                    return m_profile.LastName;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.LastName = value;
-                }
-
-                if (m_profile != null)
-                {
-                    m_profile.LastName = value;
-                }
-            }
-        }
-
-        /// <summary>
         /// The first name of the user.
         /// </summary>
         public string FirstName
@@ -571,7 +540,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// </summary>
         public string FullName
         {
-            get { return string.Format("{0} {1}", FirstName, LastName); }
+            get { return string.Format("{0} {1}", FirstName, m_cmsUser.LastName); }
         }
 
         /// <summary>
