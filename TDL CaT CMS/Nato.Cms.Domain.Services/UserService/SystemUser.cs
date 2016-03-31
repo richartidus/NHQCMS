@@ -187,7 +187,7 @@ namespace Nato.Cms.Domain.Services.UserService
         /// </summary>
         private void ClearCreationToken()
         {
-            CreationToken = null;
+            CmsUser.CreationToken = null;
             SaveChanges();
         }
 
@@ -499,36 +499,6 @@ namespace Nato.Cms.Domain.Services.UserService
         public string UserName
         {
             get { return m_membershipUser.UserName; }
-        }
-
-        /// <summary>
-        /// Token used when creating a user account.
-        /// </summary>
-        public string CreationToken
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.CreationToken;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.CreationToken = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
         }
 
         /// <summary>
