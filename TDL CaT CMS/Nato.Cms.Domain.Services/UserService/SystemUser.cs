@@ -582,36 +582,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// Gets or sets the Military Service for the system user.
-        /// </summary>
-        public MilitaryService MilitaryService
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.MilitaryService;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.MilitaryService = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
-        }
-
-        /// <summary>
         /// The city the user lives in.
         /// </summary>
         public string City
