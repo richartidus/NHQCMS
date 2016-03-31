@@ -582,36 +582,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The city the user lives in.
-        /// </summary>
-        public string City
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.City;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.City = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
-        }
-
-        /// <summary>
         /// The state of the users address.
         /// </summary>
         public string State

@@ -551,7 +551,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.CmsUser.AddressLine1 = model.AddressLine1;
             user.CmsUser.AddressLine2 = model.AddressLine2;
             user.CmsUser.AddressLine3 = model.AddressLine3;
-            user.City = model.City;
+            user.CmsUser.City = model.City;
             user.State = model.State;
             user.ZipCode = model.ZipCode;
             user.Country = country;
