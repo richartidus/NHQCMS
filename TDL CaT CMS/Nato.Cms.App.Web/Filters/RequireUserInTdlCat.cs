@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Filters
                 }
                 else
                 {
-                    userIsAuthorized = currentUser.IsActiveInGroupWithRole(group, m_requiredRole);
+                    userIsAuthorized = group.IsActiveInGroupWithRole(currentUser.CmsUser, m_requiredRole);
                 }
 
                 if (!userIsAuthorized)

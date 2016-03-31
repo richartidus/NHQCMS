@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Ninject;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -65,8 +66,8 @@ namespace Nato.Cms.App.Web.Filters
 
             var isAuthorized = default(bool);
 
-            if (currentUser.IsActiveInGroupWithRole(group, FirstRole) ||
-                currentUser.IsActiveInGroupWithRole(group, SecondRole))
+            if (group.IsActiveInGroupWithRole(currentUser.CmsUser, FirstRole) ||
+                group.IsActiveInGroupWithRole(currentUser.CmsUser, SecondRole))
             {
                 isAuthorized = true;
             }

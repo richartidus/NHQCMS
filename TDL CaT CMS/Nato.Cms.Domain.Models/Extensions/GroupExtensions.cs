@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Models.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,6 +34,22 @@ namespace Nato.Cms.Models.Domain.Extensions
             }
 
             return userAccount;
+        }
+
+        /// <summary>
+        /// Checks to see if the user has an activated account with the passed role in the passed group.
+        /// </summary>
+        /// <param name="group">The group to check for an account.</param>
+        /// <param name="user">The user to check for an account for.</param>
+        /// <param name="role">The role the user needs to have.</param>
+        /// <returns>True if the user is in the group with an active account and the specified role, false otherwise.</returns>
+        public static bool IsActiveInGroupWithRole(this Group group, User user, Role role)
+        {
+            var groupAccount = group.Accounts.Any(
+                account => group.IsActiveInGroup(user)
+                && account.Role == role);
+
+            return groupAccount;
         }
 
         /// <summary>
