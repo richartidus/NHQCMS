@@ -205,7 +205,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var pendingSupportStaffApprovals = new List<Account>();
 
-            if (currentUser.AssociatedBody != null && !currentUser.CmsUser.SuperUser)
+            if (currentUser.CmsUser.AssociatedBody != null && !currentUser.CmsUser.SuperUser)
             {
                 pendingSupportStaffApprovals.AddRange(
                     GetRepository<Account>().Get()
@@ -213,7 +213,7 @@ namespace Nato.Cms.App.Web.Controllers
                             account =>
                                 account.Role == Role.GroupManager
                                 && account.Status == Account.AccountStatus.AwaitingActivation
-                                && currentUser.AssociatedBody.Id == account.Group.SupportStaff.Id)
+                                && currentUser.CmsUser.AssociatedBody.Id == account.Group.SupportStaff.Id)
                         .ToList());
             }
 

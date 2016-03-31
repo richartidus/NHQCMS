@@ -502,36 +502,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The body the user is associated with.
-        /// </summary>
-        public DocumentOwner AssociatedBody
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.AssociatedBody;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.AssociatedBody = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
-        }
-
-        /// <summary>
         /// Gets the users participating entity (null if no CMS user, associated body if they have one, nation otherwise).
         /// </summary>
         public DocumentOwner ParticipatingEntity
