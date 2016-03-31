@@ -213,26 +213,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// Gets a SystemUser object via a creation token.
-        /// </summary>
-        /// <param name="creationToken">The creation token of the user to find.</param>
-        /// <param name="membershipService">The service to use for working with ASP.NET membership data.</param>
-        /// <param name="profileService">The service to use for working with ASP.NET profile data.</param>
-        /// <param name="unitOfWork">The unit of work to use for database operations.</param>
-        /// <returns>SystemUser for the user if the creation token exists, null otherwise.</returns>
-        public static SystemUser GetByCreationToken(
-            string creationToken,
-            IMembershipService membershipService,
-            IProfileService profileService,
-            UnitOfWork unitOfWork)
-        {
-            var cmsUser =
-                unitOfWork.GetRepository<User>().Get().FirstOrDefault(user => user.CreationToken == creationToken);
-
-            return cmsUser == null ? null : GetByUser(cmsUser, membershipService, profileService, unitOfWork);
-        }
-
-        /// <summary>
         /// Gets a SystemUser object for the currently logged in ASP.NET Membership user.
         /// </summary>
         /// <param name="membershipService">The service to use for accessing ASP.NET membership data.</param>

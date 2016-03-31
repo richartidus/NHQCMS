@@ -576,7 +576,10 @@ namespace Nato.Cms.App.Web.Controllers
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
 
-            var creatingUser = SystemUser.GetByCreationToken(token, MembershipService, ProfileService, UnitOfWork);
+            var creatingUser = GetRepository<User>()
+                .Get(user => user.CreationToken == token)
+                .SingleOrDefault();
+
             if (creatingUser == null)
             {
                 return HttpNotFound();
@@ -585,7 +588,7 @@ namespace Nato.Cms.App.Web.Controllers
             var model = new CreateAccountViewModel
             {
                 CreationToken = token,
-                UserName = creatingUser.CmsUser.Email
+                UserName = creatingUser.Email
             };
 
             return View("CreateFromEmailVerification", model);
@@ -608,16 +611,15 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var systemUser = SystemUser.GetByCreationToken(
-                        model.CreationToken,
-                        MembershipService,
-                        ProfileService,
-                        UnitOfWork);
-                    var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), MembershipService, systemUser.CmsUser);
+                    var systemUser = GetRepository<User>()
+                        .Get(user => user.CreationToken == model.CreationToken)
+                        .SingleOrDefault();
+
+                    var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), MembershipService, systemUser);
                     membershipUserHelper.CreateUser(model.NewPassword);
 
                     // TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
-                    SharePointAdmin.AddUserToSiteAsOwner(systemUser.UserName);
+                    SharePointAdmin.AddUserToSiteAsOwner(systemUser.Email);
 
                     TempData["CreateAccountSuccess"] = true;
                     result = RedirectToAction("LogIn", "User");
