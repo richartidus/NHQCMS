@@ -489,13 +489,14 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var user = SystemUser.GetUserByCmsId(model.Id, MembershipService, ProfileService, UnitOfWork);
+                    var userRepository = GetRepository<User>();
+                    var user = userRepository.Get(model.Id);
 
                     // Prevent user from changing their own nationality by resetting it to their current nationality.
-                    model.NationId = user.CmsUser.Nationality.Id;
+                    model.NationId = user.Nationality.Id;
 
                     user = UpdateUser(user, model);
-                    user.SaveChanges();
+                    userRepository.Save(user);
 
                     TempData["UpdateSuccess"] = true;
                     result = RedirectToAction("Details", "User", new { id = model.Id });
@@ -519,7 +520,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="user">The SystemUser to update.</param>
         /// <param name="model">The view model containing the new data for the user.</param>
-        private SystemUser UpdateUser(SystemUser user, UserViewModel model)
+        private User UpdateUser(User user, UserViewModel model)
         {
             var rankTitleId = GetRankTitleId(model);
             var rankOrTitle = GetRepository<NatoRankTitle>().Get(rankTitleId);
@@ -530,63 +531,34 @@ namespace Nato.Cms.App.Web.Controllers
             var nationality = GetRepository<Nation>().Get(model.NationId);
             var country = GetRepository<Nation>().Get(model.CountryId);
 
-            user.CmsUser.Status = model.Status.Value;
-            user.CmsUser.SubStatus = model.SubStatus;
+            user.Status = model.Status.Value;
+            user.SubStatus = model.SubStatus;
 
-            user.CmsUser.MilitaryService = militaryService;
-            user.CmsUser.NatoRankTitle = rankOrTitle;
-            user.CmsUser.LastName = model.LastName;
-            user.CmsUser.FirstName = model.FirstName;
-            user.CmsUser.Nationality = nationality;
+            user.MilitaryService = militaryService;
+            user.NatoRankTitle = rankOrTitle;
+            user.LastName = model.LastName;
+            user.FirstName = model.FirstName;
+            user.Nationality = nationality;
 
-            user.CmsUser.Organisation = model.Organisation;
-            user.CmsUser.Position = model.Position;
+            user.Organisation = model.Organisation;
+            user.Position = model.Position;
 
-            user.CmsUser.Email = model.Email;
-            user.CmsUser.AdditionalEmail = model.AdditionalEmail;
+            user.Email = model.Email;
+            user.AdditionalEmail = model.AdditionalEmail;
 
-            user.CmsUser.NsnDsn = model.NsnDsn;
-            user.CmsUser.Phone = model.Phone;
-            user.CmsUser.Fax = model.Fax;
+            user.NsnDsn = model.NsnDsn;
+            user.Phone = model.Phone;
+            user.Fax = model.Fax;
 
-            user.CmsUser.AddressLine1 = model.AddressLine1;
-            user.CmsUser.AddressLine2 = model.AddressLine2;
-            user.CmsUser.AddressLine3 = model.AddressLine3;
-            user.CmsUser.City = model.City;
-            user.CmsUser.State = model.State;
-            user.CmsUser.ZipCode = model.ZipCode;
-            user.CmsUser.Country = country;
-
-            UpdateSharePointEmail(user);
+            user.AddressLine1 = model.AddressLine1;
+            user.AddressLine2 = model.AddressLine2;
+            user.AddressLine3 = model.AddressLine3;
+            user.City = model.City;
+            user.State = model.State;
+            user.ZipCode = model.ZipCode;
+            user.Country = country;
 
             return user;
-        }
-
-        /// <summary>
-        /// Updates the passed users SharePoint user to use the email address contained in the user object.
-        /// </summary>
-        /// <param name="user">User to update the SharePoint profile of and to get the email address from.</param>
-        /// <remarks>
-        /// This method should ideally be in the <see cref="SystemUser"/> class, and called whenever
-        /// the <see cref="SystemUser.Email"/> property changes. It is here because it would require
-        /// significant changes to the <see cref="SystemUser"/> class to pass the required SharePoint
-        /// contexts and users around (e.g. the context is unavailable in filters which use <see cref="SystemUser"/>).
-        /// </remarks>
-        private void UpdateSharePointEmail(SystemUser user)
-        {
-            var sharePointContext = GetSharePointContext();
-            var allSharePointUsers = sharePointContext.Web.SiteUsers;
-            sharePointContext.Load(allSharePointUsers, collection => collection.Include(spUser => spUser.UserId));
-            sharePointContext.ExecuteQuery();
-
-            var sharePointUser = allSharePointUsers.First(
-                spUser =>
-                    spUser.UserId != null &&
-                    string.Equals(spUser.UserId.NameId, user.UserName, StringComparison.InvariantCultureIgnoreCase));
-
-            sharePointUser.Email = user.CmsUser.Email;
-            sharePointUser.Update();
-            sharePointContext.ExecuteQuery();
         }
 
         /// <summary>
