@@ -522,36 +522,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The zip code of the users address.
-        /// </summary>
-        public string ZipCode
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.ZipCode;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.ZipCode = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
-        }
-
-        /// <summary>
         /// The users country for their address.
         /// </summary>
         public Nation Country

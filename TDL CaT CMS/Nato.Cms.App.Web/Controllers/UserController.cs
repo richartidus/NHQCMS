@@ -553,7 +553,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.CmsUser.AddressLine3 = model.AddressLine3;
             user.CmsUser.City = model.City;
             user.CmsUser.State = model.State;
-            user.ZipCode = model.ZipCode;
+            user.CmsUser.ZipCode = model.ZipCode;
             user.Country = country;
 
             UpdateSharePointEmail(user);
