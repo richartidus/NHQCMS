@@ -133,7 +133,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format(
                     "Draft document '{0}' has been checked out by {1} {2}.",
                     document.DocumentNumber,
-                    userCheckingOut.FirstName,
+                    userCheckingOut.CmsUser.FirstName,
                     userCheckingOut.CmsUser.LastName);
 
                 SendNotification(
@@ -162,7 +162,7 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format(
                     "Draft document '{0}' has been checked in by {1} {2}.",
                     document.DocumentNumber,
-                    userCheckingIn.FirstName,
+                    userCheckingIn.CmsUser.FirstName,
                     userCheckingIn.CmsUser.LastName);
 
                 SendNotification(
@@ -254,7 +254,7 @@ namespace Nato.Cms.Domain.Services
                         "{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" +
                         Environment.NewLine + "{3}",
                         document.DocumentNumber,
-                        userRejectingDraft.FirstName,
+                        userRejectingDraft.CmsUser.FirstName,
                         userRejectingDraft.CmsUser.LastName,
                         reason);
 

@@ -4,7 +4,6 @@ using System.Linq;
 using System.Web.Security;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -505,42 +504,11 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The first name of the user.
-        /// </summary>
-        public string FirstName
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.FirstName;
-                }
-                else
-                {
-                    return m_profile.FirstName;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.FirstName = value;
-                }
-
-                if (m_profile != null)
-                {
-                    m_profile.FirstName = value;
-                }
-            }
-        }
-
-        /// <summary>
         /// The users full name.
         /// </summary>
         public string FullName
         {
-            get { return string.Format("{0} {1}", FirstName, m_cmsUser.LastName); }
+            get { return string.Format("{0} {1}", m_cmsUser.FirstName, m_cmsUser.LastName); }
         }
 
         /// <summary>
