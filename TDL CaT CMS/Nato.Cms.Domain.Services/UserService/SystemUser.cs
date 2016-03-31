@@ -522,37 +522,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The users position within their company.
-        /// </summary>
-        public string Position
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.Position;
-                }
-                else
-                {
-                    return m_profile.JobTitle;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.Position = value;
-                }
-
-                if (m_profile != null)
-                {
-                    m_profile.JobTitle = value;
-                }
-            }
-        }
-
-        /// <summary>
         /// The email address of the user.
         /// </summary>
         public string Email
