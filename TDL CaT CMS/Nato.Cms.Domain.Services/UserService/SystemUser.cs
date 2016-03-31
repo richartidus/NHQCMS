@@ -582,36 +582,6 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
-        /// The 1st line of the users address.
-        /// </summary>
-        public string AddressLine1
-        {
-            get
-            {
-                if (m_cmsUser != null)
-                {
-                    return m_cmsUser.AddressLine1;
-                }
-                else
-                {
-                    return null;
-                }
-            }
-
-            set
-            {
-                if (m_cmsUser != null)
-                {
-                    m_cmsUser.AddressLine1 = value;
-                }
-                else
-                {
-                    throw new NullReferenceException("Cannot set property; CMS user is required.");
-                }
-            }
-        }
-
-        /// <summary>
         /// The 2nd line of the users address.
         /// </summary>
         public string AddressLine2
