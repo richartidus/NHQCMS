@@ -118,35 +118,52 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult LogIn(LogInViewModel model, string returnUrl)
         {
-            if (ModelState.IsValid && Membership.ValidateUser(model.UserName, model.Password))
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
             {
-                var membershipUser = Membership.GetUser(model.UserName);
-                if (!UserExistsInCmsDb(membershipUser.Email.ToLower()))
+                try
                 {
-                    Logger.Warn(
-                        string.Format(
-                            "User {0} exists in SharePoint but does not exist in the CMS database.",
-                            model.UserName));
+                    var sharePointFactory = new SharePointContextFactory(model.UserName, model.Password, Logger);
+                    var sharePointAuthCookie = sharePointFactory.GetAuthCookie();
+                    var sharePointContext = sharePointFactory.GetSharePointContext();
+
+                    var sharePointUser = sharePointContext.Web.CurrentUser;
+                    sharePointContext.Load(sharePointUser, user => user.UserId);
+                    sharePointContext.ExecuteQuery();
+
+                    if (!UserExistsInCmsDb(sharePointUser.UserId.NameId.ToLower()))
+                    {
+                        Logger.Warn(
+                            string.Format(
+                                "User {0} exists in SharePoint but does not exist in the CMS database.",
+                                model.UserName));
+                        ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
+                        return View(model);
+                    }
+
+                    FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
+
+                    if (Url.IsLocalUrl(returnUrl))
+                    {
+                        result = Redirect(returnUrl);
+                    }
+
+                    Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, sharePointAuthCookie);
+
+                    result = RedirectToAction("Index", "Home");
+                }
+                catch (ServerException)
+                {
+                    // If we got this far, something failed, redisplay form
                     ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
-                    return View(model);
+                    result = View(model);
                 }
-
-                var sharePointFactory = new SharePointContextFactory(model.UserName, model.Password, Logger);
-                var spAuthCookie = sharePointFactory.GetAuthCookie();
-                Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, spAuthCookie);
-
-                FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
-                if (Url.IsLocalUrl(returnUrl))
-                {
-                    return Redirect(returnUrl);
-                }
-
-                return RedirectToAction("Index", "Home");
             }
 
-            // If we got this far, something failed, redisplay form
-            ModelState.AddModelError(string.Empty, "Incorrect user name or password.");
-            return View(model);
+
+
+            return result;
         }
 
         /// <summary>
