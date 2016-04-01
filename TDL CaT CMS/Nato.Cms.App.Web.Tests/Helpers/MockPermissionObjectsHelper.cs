@@ -111,7 +111,8 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             return new User(1)
             {
                 AspNetMembershipId = new Guid("12341234-1234-1234-1234-123412341234"),
-                AssociatedBody = GetSampleNation()
+                AssociatedBody = GetSampleNation(),
+                Email = UserModels.GetValidUser().Email
             };
         }
 
