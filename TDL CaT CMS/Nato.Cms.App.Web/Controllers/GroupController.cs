@@ -441,7 +441,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             // groupView.DocumentTypes= _repositoryFacade.DocumentTypeRepository.Get().Select(dt => dt).ToList();
             var currentUser = GetCurrentUser();
-            groupView.CurrentUserIsManager = group.UserHasRoleInGroup(currentUser.CmsUser, Role.GroupManager);
+            groupView.CurrentUserIsManager = group.UserHasRoleInGroup(currentUser, Role.GroupManager);
 
             homeModel = homeGroupRepo.Get(m => m.GroupId == id).FirstOrDefault();
 
@@ -564,7 +564,7 @@ namespace Nato.Cms.App.Web.Controllers
             var moreUserDetailsAllowed = false;
             var currentUser = GetCurrentUser();
 
-            if (currentUser.CmsUser.SuperUser || GetUserRoleInGroup(currentUser.CmsUser, groupId) == Role.GroupManager)
+            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser, groupId) == Role.GroupManager)
             {
                 moreUserDetailsAllowed = true;
             }
@@ -775,7 +775,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Name = group.Name,
                         UserStatusInGroup =
                             GetAccountStatus(
-                                group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser.CmsUser)))
+                                group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser)))
                     });
 
             return View("JoinList", groupViewModels);
@@ -807,7 +807,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     GroupId = group.Id,
                     GroupName = group.Name,
-                    UserTypes = GetUserTypesForRequest(group, GetCurrentUser().CmsUser.Nationality)
+                    UserTypes = GetUserTypesForRequest(group, GetCurrentUser().Nationality)
                 };
 
                 result = View("JoinRequest", viewModel);
@@ -858,7 +858,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     var currentUser = GetCurrentUser();
                     model.UserType = GetCorrectUserType(model);
-                    var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser.CmsUser, UnitOfWork);
+                    var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser, UnitOfWork);
                     AccountHelper.NotifyApprovalUsers(
                         newAccount,
                         MembershipService,
@@ -897,7 +897,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = GetCurrentUser();
 
-            return group.Accounts.Any(account => account.User.Equals(currentUser.CmsUser));
+            return group.Accounts.Any(account => account.User.Equals(currentUser));
         }
 
         /// <summary>
@@ -910,7 +910,7 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Group>().Get(model.GroupId);
 
             model.GroupName = group.Name;
-            model.UserTypes = GetUserTypesForRequest(group, GetCurrentUser().CmsUser.Nationality);
+            model.UserTypes = GetUserTypesForRequest(group, GetCurrentUser().Nationality);
 
             return model;
         }
@@ -1000,7 +1000,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var accountId = GetRepository<Account>().Get(
                             account =>
-                                account.User.Id == currentUser.CmsUser.Id
+                                account.User.Id == currentUser.Id
                                 && account.Group.Id == model.Id
                                 && account.Status == Account.AccountStatus.Activated)
                             .Select(account => account.Id).First();
@@ -1069,7 +1069,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var userType = model.UserType;
             var group = GetRepository<Group>().Get(model.GroupId);
-            var groupHasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, GetCurrentUser().CmsUser.Nationality);
+            var groupHasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, GetCurrentUser().Nationality);
             if (!groupHasUsers)
             {
                 userType = Role.NatoHeadOfDelegation;

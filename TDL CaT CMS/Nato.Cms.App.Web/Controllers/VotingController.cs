@@ -171,7 +171,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActiveVotingPeriodViewModel BuildVotingViewModel(int groupId)
         {
             m_EnitityUserRepresents =
-                GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).GetParticipatingEntity();
+                GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser())).GetParticipatingEntity();
             Group group = GetRepository<CapabilityTeam>().Get(groupId);
             ActiveVotingPeriodViewModel model = new ActiveVotingPeriodViewModel
             {
@@ -257,7 +257,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActiveVotingPeriodViewModel model = (ActiveVotingPeriodViewModel)Session["confirmvote"];
             model.NationName =
-                GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality.Name;
+                GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser())).Nationality.Name;
             var group = GetRepository<Group>().Get(groupId);
             model.GroupId = group.Id;
             model.GroupName = group.Name;
@@ -462,7 +462,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ConfirmVotes(ActiveVotingPeriodViewModel model)
         {
             List<int> confirmedDLCPs = model.ConfirmedVotes.Where(v => v.Value.Equals(true)).Select(v => v.Key).ToList();
-            Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser().CmsUser)).Nationality;
+            Nation nation = GetRepository<User>().Get().First(u => u.Equals(GetCurrentUser())).Nationality;
             foreach (int dlcp in confirmedDLCPs)
             {
                 int docVoteLink =

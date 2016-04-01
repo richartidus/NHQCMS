@@ -133,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         protected bool CanCurrentUserStartCollaborationOnDocument(Document document)
         {
-            return document.CanStartCollaborationOnDocument(GetCurrentUser().CmsUser);
+            return document.CanStartCollaborationOnDocument(GetCurrentUser());
         }
 
         /// <summary>
@@ -280,7 +280,7 @@ namespace Nato.Cms.App.Web.Controllers
                     user =>
 
                         // Filter out the current user.
-                        user.Id != GetCurrentUser().CmsUser.Id);
+                        user.Id != GetCurrentUser().Id);
 
             return elgiblieUsers;
         }

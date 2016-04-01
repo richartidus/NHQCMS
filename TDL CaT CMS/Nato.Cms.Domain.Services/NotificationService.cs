@@ -104,8 +104,8 @@ namespace Nato.Cms.Domain.Services
                     string.Format(
                         "The check out on draft document '{0}' has been discarded by {1} {2}.",
                         document.DocumentNumber,
-                        userDiscardingCheckOut.CmsUser.FirstName,
-                        userDiscardingCheckOut.CmsUser.LastName);
+                        userDiscardingCheckOut.FirstName,
+                        userDiscardingCheckOut.LastName);
 
                 SendNotification(
                     userToNotify,
@@ -133,8 +133,8 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format(
                     "Draft document '{0}' has been checked out by {1} {2}.",
                     document.DocumentNumber,
-                    userCheckingOut.CmsUser.FirstName,
-                    userCheckingOut.CmsUser.LastName);
+                    userCheckingOut.FirstName,
+                    userCheckingOut.LastName);
 
                 SendNotification(
                     userToNotify,
@@ -162,8 +162,8 @@ namespace Nato.Cms.Domain.Services
                 var notificationMessage = string.Format(
                     "Draft document '{0}' has been checked in by {1} {2}.",
                     document.DocumentNumber,
-                    userCheckingIn.CmsUser.FirstName,
-                    userCheckingIn.CmsUser.LastName);
+                    userCheckingIn.FirstName,
+                    userCheckingIn.LastName);
 
                 SendNotification(
                     userToNotify,
@@ -193,8 +193,8 @@ namespace Nato.Cms.Domain.Services
                     string.Format(
                         "{1} {2} has requested that draft document '{0}' should be published.",
                         document.DocumentNumber,
-                        userRequestingPublish.CmsUser.FirstName,
-                        userRequestingPublish.CmsUser.LastName);
+                        userRequestingPublish.FirstName,
+                        userRequestingPublish.LastName);
 
                 SendNotification(
                     userToNotify,
@@ -254,8 +254,8 @@ namespace Nato.Cms.Domain.Services
                         "{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" +
                         Environment.NewLine + "{3}",
                         document.DocumentNumber,
-                        userRejectingDraft.CmsUser.FirstName,
-                        userRejectingDraft.CmsUser.LastName,
+                        userRejectingDraft.FirstName,
+                        userRejectingDraft.LastName,
                         reason);
 
                 SendNotification(

@@ -178,7 +178,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var globalRoles = GetRepository<CmsGlobalRole>().Get(m => m.Role != GlobalRole.iHubPublishing);
 
-                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser().CmsUser);
+                    var newWorkflow = new DgwmWorkflowProcess(document, GetCurrentUser());
                     newWorkflow.ConstructDefaultReviewersFromGlobalRoles(globalRoles);
                     newWorkflow.ChangeState(DgwmWorkflowState.ConfirmingLines);
                     repo.Save(newWorkflow.Workflow);
@@ -445,13 +445,13 @@ namespace Nato.Cms.App.Web.Controllers
             var contributerMessage = string.Format(
                 "You have been added as a Contributer for document {0} by {1}.",
                 document.DocumentNumber,
-                UserHelper.GetFullUserName(GetCurrentUser().CmsUser));
+                UserHelper.GetFullUserName(GetCurrentUser()));
             SendEmailAndNotification(contributerMessage, contributerUser, workflow);
 
             var OriginatorMessage = string.Format(
                 "{0} has been added by {1} as a Contributer for document {2}.",
                 UserHelper.GetFullUserName(contributerUser),
-                UserHelper.GetFullUserName(GetCurrentUser().CmsUser),
+                UserHelper.GetFullUserName(GetCurrentUser()),
                 document.DocumentNumber);
             SendEmailAndNotification(OriginatorMessage, originatorUser, workflow);
         }
@@ -597,7 +597,7 @@ namespace Nato.Cms.App.Web.Controllers
             var users = GetRepository<CmsGlobalRole>()
                 .Get(m => m.Role == GlobalRole.iHubPublishing)
                 .Select(r => GetRepository<User>().Get(r.UserId.Value));
-            return users.Any(m => m.Id == GetCurrentUser().CmsUser.Id);
+            return users.Any(m => m.Id == GetCurrentUser().Id);
         }
 
         /// <summary>
@@ -623,13 +623,13 @@ namespace Nato.Cms.App.Web.Controllers
                 if (!string.IsNullOrEmpty(viewModel.Comment))
                 {
                     viewModel.Comment = viewModel.Comment + " [" + viewModel.Decision + "]";
-                    var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser().CmsUser);
+                    var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser());
                     currentLine.Comments.Add(comment);
                 }
 
                 if (currentLine != null)
                 {
-                    var currentUser = GetCurrentUser().CmsUser;
+                    var currentUser = GetCurrentUser();
                     if (currentLine.ReviewerId == currentUser.Id ||
                         (UserIsIniHub() && domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing))
                     {
@@ -642,7 +642,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 MembershipService,
                                 ProfileService,
                                 Logger,
-                                GetCurrentUser().CmsUser))
+                                GetCurrentUser()))
                         {
                             switch (viewModel.Decision)
                             {
@@ -798,7 +798,7 @@ namespace Nato.Cms.App.Web.Controllers
             bool editAllReviewers)
         {
             var converter = new DgwmWorkflowProcessConverter(UnitOfWork);
-            var userIsActiveReviewer = converter.UserIsActiveReviewer(process, GetCurrentUser().CmsUser);
+            var userIsActiveReviewer = converter.UserIsActiveReviewer(process, GetCurrentUser());
             var viewModel = converter.ToViewModel(process, editView, userIsActiveReviewer);
             viewModel.EditableReviewLines = GetEditableReviewLines(viewModel);
 
@@ -870,10 +870,10 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var line in model.ReviewLines)
             {
-                line.CurrentUser = GetCurrentUser().CmsUser;
+                line.CurrentUser = GetCurrentUser();
             }
 
-            model.CurrentUser = GetCurrentUser().CmsUser;
+            model.CurrentUser = GetCurrentUser();
 
             return reviewLines;
         }
@@ -1101,7 +1101,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public RedirectToRouteResult SaveComment(DgwmCommentViewModel viewModel)
         {
-            var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser().CmsUser);
+            var comment = new DgwmWorkflowComment(viewModel.Comment, GetCurrentUser());
             var reviewLine = GetRepository<DgwmWorkflowReviewLine>().Get(viewModel.ReviewLineId);
             reviewLine.Comments.Add(comment);
             var workFlow =
@@ -1109,7 +1109,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             // Check if the user is part of the iHubPublishing
             var userCanAddComment = false;
-            var currentUserId = GetCurrentUser().CmsUser.Id;
+            var currentUserId = GetCurrentUser().Id;
             if (reviewLine.ReviewerType == DgwmReviewerType.IHubPublishing)
             {
                 userCanAddComment = GetRepository<CmsGlobalRole>().Get(user => user.Id == currentUserId).Any();
@@ -1145,7 +1145,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<DgwmWorkflowReviewLine>()
                     .Get(r => r.Comments.Where(c => c.Id == id).Any())
                     .FirstOrDefault();
-            if (GetCurrentUser().CmsUser.Id == userId)
+            if (GetCurrentUser().Id == userId)
             {
                 var comment = reviewLine.Comments.Where(c => c.Id == id).FirstOrDefault();
                 if (comment != null)
@@ -1202,7 +1202,7 @@ namespace Nato.Cms.App.Web.Controllers
             bool isCurrentReviewer = false;
             if (reviewLine != null)
             {
-                isCurrentReviewer = reviewLine.ReviewerId == GetCurrentUser().CmsUser.Id;
+                isCurrentReviewer = reviewLine.ReviewerId == GetCurrentUser().Id;
             }
 
             return isCurrentReviewer;
@@ -1247,7 +1247,7 @@ namespace Nato.Cms.App.Web.Controllers
                 MembershipService,
                 ProfileService,
                 Logger,
-                GetCurrentUser().CmsUser);
+                GetCurrentUser());
         }
 
         /// <summary>

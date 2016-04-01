@@ -38,10 +38,10 @@ namespace Nato.Cms.Domain.Services.PermissionService
         {
             var isActiveCollabortor = m_revision.ActiveCollaboration != null &&
                    m_revision.ActiveCollaboration.Collaborators.Any(
-                       collaborator => collaborator.User.Id == m_user.CmsUser.Id);
+                       collaborator => collaborator.User.Id == m_user.Id);
 
             var isOriginatorOfCollaboration = m_revision.ActiveCollaboration != null &&
-                m_revision.ActiveCollaboration.OriginatorUser.Id == m_user.CmsUser.Id;
+                m_revision.ActiveCollaboration.OriginatorUser.Id == m_user.Id;
 
             return isActiveCollabortor || isOriginatorOfCollaboration;
         }

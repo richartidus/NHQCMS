@@ -467,7 +467,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         {
             var viewModel = NewPlatformDetailsViewModel();
             var user = GetCurrentUser();
-            var nation = user.CmsUser.GetParticipatingEntity();
+            var nation = user.GetParticipatingEntity();
 
             if (DocumentOwnerIsNtdlipNATO(nation))
             {
@@ -634,7 +634,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
             var platform = platformRepo.Get(platformId);
             var platformNation = GetPlatformOwner(platform);
 
-            return IsOfNationality(GetCurrentUser().CmsUser, platformNation);
+            return IsOfNationality(GetCurrentUser(), platformNation);
         }
 
         /// <summary>
@@ -659,7 +659,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Boolean value as to whehter the System User is a Head of Delegatation within the provided group</returns>
         private bool UserHasRoleInGroup(SystemUser user, Group group, Role role)
         {
-            var userRole = user.CmsUser.GetRoleInGroup(group);
+            var userRole = user.GetRoleInGroup(group);
             return userRole == role;
         }
 
@@ -1247,7 +1247,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>boolean value as to whether a Document Owner is NATO</returns>
         public bool DocumentOwnerIsNtdlipNATO(DocumentOwner documentOwner)
         {
-            var user = GetCurrentUser().CmsUser;
+            var user = GetCurrentUser();
             var natoDocumentOwners = GetRepository<DocumentOwner>().GetNTDLIPNatoDocumentOwners();
             return natoDocumentOwners.Any(m => m.Id == documentOwner.Id);
         }

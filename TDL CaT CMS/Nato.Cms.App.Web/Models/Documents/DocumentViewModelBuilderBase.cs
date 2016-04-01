@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         protected UnitOfWork m_unitOfWork;
 
-        protected SystemUser m_User;
+        protected Cms.Models.Domain.User m_User;
 
         protected DocumentViewModel m_ViewModel;
 
@@ -71,7 +71,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns></returns>
         public DocumentViewModel Build(
             Document document,
-            SystemUser user,
+            Cms.Models.Domain.User user,
             ClientContext sharePointContext,
             IMembershipService membershipService,
             IProfileService profileService,
@@ -156,9 +156,9 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 DocumentId = m_Document.Id,
                 RevisionStatus = draftRevision.Status,
-                UserCanStartCollaborationOnDocument = m_Document.CanStartCollaborationOnDocument(m_User.CmsUser),
+                UserCanStartCollaborationOnDocument = m_Document.CanStartCollaborationOnDocument(m_User),
                 UserHasPermissionToStartOrCancelCollaborationOnDocument =
-                    m_Document.CanStartCollaborationOnDocument(m_User.CmsUser),
+                    m_Document.CanStartCollaborationOnDocument(m_User),
                 DraftButtons = GetDraftButtons(),
                 SharePointFileExists = SharePointDraftExists()
             };
@@ -175,9 +175,9 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
             {
-                var checkedOutSystemUser = GetUserDraftCheckedOutTo();
-                draftViewModel.CheckedOutToCmsId = checkedOutSystemUser.Id;
-                draftViewModel.CheckedOutTo = checkedOutSystemUser.FullName;
+                var checkedOutUser = GetUserDraftCheckedOutTo();
+                draftViewModel.CheckedOutToCmsId = checkedOutUser.Id;
+                draftViewModel.CheckedOutTo = checkedOutUser.FullName;
             }
 
             if (!(m_Document is ImsDocument))
@@ -234,7 +234,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 buttonsToShow |= GetDraftCollaborationButtons(draftRevision);
             }
             else if (draftRevision.Status == RevisionStatus.ApprovalPending &&
-                     RoleIsNatoOrLimitedHod(m_User.CmsUser.GetRoleInGroup(m_latestRevision.Meeting.Group)))
+                     RoleIsNatoOrLimitedHod(m_User.GetRoleInGroup(m_latestRevision.Meeting.Group)))
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
                 if (!(m_Document is ImsDocument))
@@ -270,7 +270,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 buttonsToShow |= GetDraftNotCollaboratingButtons(draftRevision);
             }
 
-            if (draftRevision.Status == RevisionStatus.Draft && m_Document.CanStartCollaborationOnDocument(m_User.CmsUser))
+            if (draftRevision.Status == RevisionStatus.Draft && m_Document.CanStartCollaborationOnDocument(m_User))
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.StartCollaboration);
             }
@@ -398,7 +398,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 if (m_Document.GetUnpublishedRevision().ActiveCollaboration != null)
                 {
                     var usersCollaborationRight = m_Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
-                        .First(collaborator => collaborator.User.Id == m_User.CmsUser.Id).CollaborationRight;
+                        .First(collaborator => collaborator.User.Id == m_User.Id).CollaborationRight;
                     var requiredCollaborationPermission = GetCollaboratorRightForButton(button);
 
                     if (usersCollaborationRight == requiredCollaborationPermission ||
@@ -427,16 +427,16 @@ namespace Nato.Cms.App.Web.Models.Documents
             var userCheckedOutTo = GetUserDraftCheckedOutTo();
             if (userCheckedOutTo != null)
             {
-                viewingUserHasCheckout = userCheckedOutTo.Id == m_User.CmsUser.Id;
+                viewingUserHasCheckout = userCheckedOutTo.Id == m_User.Id;
             }
 
             return viewingUserHasCheckout;
         }
 
         /// <summary>
-        /// Gets the SystemUser the draft file is checked out to.
+        /// Gets the User the draft file is checked out to.
         /// </summary>
-        /// <returns>SystemUser the draft file is checked out to, or null if the draft file doesn't exist/isn't checked out.</returns>
+        /// <returns>User the draft file is checked out to, or null if the draft file doesn't exist/isn't checked out.</returns>
         private CmsUser GetUserDraftCheckedOutTo()
         {
             var checkedOutCmsUser = default(CmsUser);
@@ -500,7 +500,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             var userValid = false;
             try
             {
-                userValid = m_User.CmsUser.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id
+                userValid = m_User.GetParticipatingEntity().Id == draftRevision.Document.Originator.Id
                             &&
                             m_documentPermissionService.HasDocumentPermission(
                                 m_Document,
@@ -509,7 +509,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             catch (GroupAccountNotFoundException)
             {
                 userValid = m_Document.GetUnpublishedRevision().ActiveCollaboration.Collaborators
-                    .Any(collaborator => collaborator.User.Id == m_User.CmsUser.Id);
+                    .Any(collaborator => collaborator.User.Id == m_User.Id);
             }
             catch (NotSupportedException)
             {
@@ -546,9 +546,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             m_ViewModel.IsCollaborator = UserIsCollaborator();
             m_ViewModel.CollaborationSummary = GetCollaborationSummaryViewModel();
-            m_ViewModel.IsFromOriginator = m_User.CmsUser.GetParticipatingEntity().Id == m_Document.Originator.Id;
+            m_ViewModel.IsFromOriginator = m_User.GetParticipatingEntity().Id == m_Document.Originator.Id;
             m_ViewModel.IsGroupManager =
-                m_User.CmsUser.GetGroupsWithRole(Role.GroupManager).Contains(m_latestRevision.Document.SubmittedTo());
+                m_User.GetGroupsWithRole(Role.GroupManager).Contains(m_latestRevision.Document.SubmittedTo());
         }
 
         /// <summary>

@@ -173,14 +173,14 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = GetCurrentUser();
 
             var groupsWithHoDRole = new List<Group>();
-            groupsWithHoDRole.AddRange(currentUser.CmsUser.GetGroupsWithRole(Role.NatoHeadOfDelegation));
-            groupsWithHoDRole.AddRange(currentUser.CmsUser.GetGroupsWithRole(Role.LimitedHeadOfDelegation));
+            groupsWithHoDRole.AddRange(currentUser.GetGroupsWithRole(Role.NatoHeadOfDelegation));
+            groupsWithHoDRole.AddRange(currentUser.GetGroupsWithRole(Role.LimitedHeadOfDelegation));
             var pendingHoDAccounts = GetAccountsInGroupsWithStatus(
                 groupsWithHoDRole,
                 Account.AccountStatus.AwaitingApproval,
-                currentUser.CmsUser.GetParticipatingEntity());
+                currentUser.GetParticipatingEntity());
 
-            var groupsWithManagerRole = currentUser.CmsUser.GetGroupsWithRole(Role.GroupManager);
+            var groupsWithManagerRole = currentUser.GetGroupsWithRole(Role.GroupManager);
             var pendingManagerAccounts = GetAccountsInGroupsWithStatus(
                 groupsWithManagerRole,
                 Account.AccountStatus.AwaitingActivation);
@@ -202,11 +202,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="currentUser">The user who can activate the requests.</param>
         /// <returns>List of Support Staff manager accounts that are pending activation.</returns>
-        private List<Account> GetPendingSupportStaff(SystemUser currentUser)
+        private List<Account> GetPendingSupportStaff(User currentUser)
         {
             var pendingSupportStaffApprovals = new List<Account>();
 
-            if (currentUser.CmsUser.AssociatedBody != null && !currentUser.CmsUser.SuperUser)
+            if (currentUser.AssociatedBody != null && !currentUser.SuperUser)
             {
                 pendingSupportStaffApprovals.AddRange(
                     GetRepository<Account>().Get()
@@ -214,11 +214,11 @@ namespace Nato.Cms.App.Web.Controllers
                             account =>
                                 account.Role == Role.GroupManager
                                 && account.Status == Account.AccountStatus.AwaitingActivation
-                                && currentUser.CmsUser.AssociatedBody.Id == account.Group.SupportStaff.Id)
+                                && currentUser.AssociatedBody.Id == account.Group.SupportStaff.Id)
                         .ToList());
             }
 
-            if (currentUser.CmsUser.SuperUser)
+            if (currentUser.SuperUser)
             {
                 pendingSupportStaffApprovals.AddRange(
                     GetRepository<Account>().Get()
@@ -269,10 +269,10 @@ namespace Nato.Cms.App.Web.Controllers
                         switch (model.Action)
                         {
                             case PendingAccountActionViewModel.PendingAction.Approve:
-                                workflow.Approve(currentUser.CmsUser, model.ActualRole);
+                                workflow.Approve(currentUser, model.ActualRole);
                                 break;
                             case PendingAccountActionViewModel.PendingAction.Activate:
-                                workflow.Activate(currentUser.CmsUser, model.ActualRole);
+                                workflow.Activate(currentUser, model.ActualRole);
                                 break;
                             default:
                                 throw new Exception("Invalid action.");
@@ -386,7 +386,7 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.Accounts = activeGroups.ToList();
 
                 var currentUser = GetCurrentUser();
-                if (currentUser.CmsUser.Id == viewModel.Id)
+                if (currentUser.Id == viewModel.Id)
                 {
                     viewModel.IsCurrentUser = true;
                     ViewBag.ShowEditButton = true;
@@ -516,9 +516,9 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Updates the variables in the passed SystemUser using data within the passed User view model.
+        /// Updates the variables in the passed User using data within the passed User view model.
         /// </summary>
-        /// <param name="user">The SystemUser to update.</param>
+        /// <param name="user">The User to update.</param>
         /// <param name="model">The view model containing the new data for the user.</param>
         private User UpdateUser(User user, UserViewModel model)
         {
@@ -611,15 +611,15 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var systemUser = GetRepository<User>()
+                    var User = GetRepository<User>()
                         .Get(user => user.CreationToken == model.CreationToken)
                         .SingleOrDefault();
 
-                    var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), MembershipService, systemUser);
+                    var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), MembershipService, User);
                     membershipUserHelper.CreateUser(model.NewPassword);
 
                     // TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
-                    SharePointAdmin.AddUserToSiteAsOwner(systemUser.Email);
+                    SharePointAdmin.AddUserToSiteAsOwner(User.Email);
 
                     TempData["CreateAccountSuccess"] = true;
                     result = RedirectToAction("LogIn", "User");
@@ -775,7 +775,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userRejecting">The user which is performing the rejection.</param>
         /// <param name="reason">The reason the account has been rejected.</param>
         /// <returns>MailMessage to send to the user which owns the rejected account.</returns>
-        private MailMessage GetRejectionEmail(Account rejectedAccount, SystemUser userRejecting, string reason)
+        private MailMessage GetRejectionEmail(Account rejectedAccount, User userRejecting, string reason)
         {
             var email = _mailHandler.NewMailMessageFromSystem(
                 rejectedAccount.User.Email,
@@ -785,7 +785,7 @@ namespace Nato.Cms.App.Web.Controllers
                 "Your request for access to the {0} group has been rejected by a group {1}." +
                 " The reason was:" + Environment.NewLine + "{2}",
                 rejectedAccount.Group.Name,
-                userRejecting.CmsUser.GetRoleInGroup(rejectedAccount.Group),
+                userRejecting.GetRoleInGroup(rejectedAccount.Group),
                 reason);
             return email;
         }
@@ -796,17 +796,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="userRejecting">The user attempting to reject an account.</param>
         /// <param name="account">The account to check.</param>
         /// <returns>True if user can approve/reject account, false otherwise.</returns>
-        private bool UserCanApproveOrRejectAccount(SystemUser userRejecting, Account account)
+        private bool UserCanApproveOrRejectAccount(User userRejecting, Account account)
         {
             var canApproveRejectAccount = false;
 
             if (account.Status == Account.AccountStatus.AwaitingApproval &&
-                account.Group.UserHasRoleInGroup(userRejecting.CmsUser, Role.NatoHeadOfDelegation))
+                account.Group.UserHasRoleInGroup(userRejecting, Role.NatoHeadOfDelegation))
             {
                 canApproveRejectAccount = true;
             }
             else if (account.Status == Account.AccountStatus.AwaitingActivation &&
-                     account.Group.UserHasRoleInGroup(userRejecting.CmsUser, Role.GroupManager))
+                     account.Group.UserHasRoleInGroup(userRejecting, Role.GroupManager))
             {
                 canApproveRejectAccount = true;
             }
@@ -1063,7 +1063,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var membershipUser = MembershipService.GetUser(GetCurrentUser().CmsUser.AspNetMembershipId);
+                    var membershipUser = MembershipService.GetUser(GetCurrentUser().AspNetMembershipId);
                     MembershipService.ChangePassword(membershipUser, viewModel.CurrentPassword, viewModel.NewPassword);
                     viewModel.ChangePasswordSuccess = true;
                 }

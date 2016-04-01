@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         {
             var numberGenerator = new PaperNumberGenerator(UnitOfWork);
             numberGenerator.SetPaperType(PaperType)
-                .SetOriginator(CurrentUser.CmsUser.GetParticipatingEntity())
+                .SetOriginator(CurrentUser.GetParticipatingEntity())
                 .SetMeeting(SourceGroup.CurrentMeeting);
 
             return string.Format("{0}-", numberGenerator.GetNumber());

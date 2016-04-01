@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 throw new MissingPermissionException(
                     string.Format(
                         "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).",
-                        User.CmsUser.Id,
+                        User.Id,
                         EnumHelper.GetValueDisplayName<Permission>(requiredPermission),
                         document.Id,
                         document.Type.Name));
@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 throw new MissingPermissionException(
                     string.Format(
                         "User ID '{0}' does not have the permission '{1}' for document '{2}' ({3}).",
-                        User.CmsUser.Id,
+                        User.Id,
                         EnumHelper.GetValueDisplayName<Permission>(requiredPermission),
                         document.Id,
                         document.Type.Name));
@@ -121,7 +121,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 throw new MissingPermissionException(
                     string.Format(
                         "User ID '{0}' does not have the correct permission or participating entity to view metadata for document '{1}' ({2}).",
-                        User.CmsUser.Id,
+                        User.Id,
                         documentBeingViewed.Id,
                         documentBeingViewed.Type.Name));
             }
@@ -175,7 +175,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             {
                 userCanEditDraft = GetActiveCollaboratorsForDocument(documentWithDraft).Any(
                     collaborator =>
-                        collaborator.User.Id == User.CmsUser.Id
+                        collaborator.User.Id == User.Id
                         && collaborator.CollaborationRight == CollaborationRight.ReadWrite);
             }
 
@@ -227,7 +227,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         private bool UserIsDraftCollaborator(Document documentWithDraft)
         {
             return GetActiveCollaboratorsForDocument(documentWithDraft)
-                .Any(collaborator => collaborator.User.Id == User.CmsUser.Id);
+                .Any(collaborator => collaborator.User.Id == User.Id);
         }
 
         /// <summary>

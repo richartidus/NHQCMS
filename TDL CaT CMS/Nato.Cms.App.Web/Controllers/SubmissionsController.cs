@@ -65,7 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View, with all the documents in a model</returns>
         public ActionResult DraftSubmissions()
         {
-            var currentUser = GetCurrentUser().CmsUser;
+            var currentUser = GetCurrentUser();
             var draftSubmissions = GetRepository<ImsDocument>().Get()
 
                 // Return any IMS Document where any revision is in Draft or under review

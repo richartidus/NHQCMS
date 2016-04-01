@@ -279,7 +279,7 @@ namespace Nato.Cms.App.Web.Controllers
                     MembershipService,
                     ProfileService,
                     Logger,
-                    GetCurrentUser().CmsUser);
+                    GetCurrentUser());
                 result = View(builder.ViewName, model);
             }
             else
@@ -534,7 +534,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var commentSheetId = _documentsService.RaiseCommentSheet(
                     changeProposal,
-                    GetCurrentUser().CmsUser,
+                    GetCurrentUser(),
                     classification,
                     releasability,
                     GetSharePointContext());
@@ -646,7 +646,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var commentSheetId = _documentsService.RaiseMultiLinkCommentSheet(
                     changeProposalGroup,
-                    GetCurrentUser().CmsUser,
+                    GetCurrentUser(),
                     classification,
                     releasability,
                     GetSharePointContext());
@@ -1051,7 +1051,7 @@ namespace Nato.Cms.App.Web.Controllers
                     releasabilityMembersHelper.PopulateCommunityNations(
                         new ReleasabilityMembersViewModel(),
                         GetRepository<Community>().GetNatoCommunity(),
-                        GetCurrentUser().CmsUser.Nationality)
+                        GetCurrentUser().Nationality)
             };
 
             releasabilityViewModel.OriginatorsChoiceReleasability =
@@ -1183,7 +1183,7 @@ namespace Nato.Cms.App.Web.Controllers
                 return;
             }
 
-            if (documentCollaboration.OriginatorUser.Id != GetCurrentUser().CmsUser.Id)
+            if (documentCollaboration.OriginatorUser.Id != GetCurrentUser().Id)
             {
                 _collaborationMailBuilder
                     .SetDocumentCollaboration(documentCollaboration)

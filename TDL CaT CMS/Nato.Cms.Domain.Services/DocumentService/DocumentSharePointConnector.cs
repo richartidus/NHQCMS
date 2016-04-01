@@ -249,8 +249,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 if (revision.Document is CapabilityTeamDocument)
                 {
-                    if (revision.Document.SubmittedTo().IsActiveInGroup(systemUser.CmsUser)
-                        && systemUser.CmsUser.GetParticipatingEntity().Id == revision.Document.Originator.Id)
+                    if (revision.Document.SubmittedTo().IsActiveInGroup(User)
+                        && User.GetParticipatingEntity().Id == revision.Document.Originator.Id)
                     {
                         returnValue = true;
                     }
@@ -258,7 +258,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 else if (revision.Document is ImsDocument)
                 {
                     var imsDocument = revision.Document as ImsDocument;
-                    returnValue = imsDocument.OriginatingUser.Equals(systemUser.CmsUser);
+                    returnValue = imsDocument.OriginatingUser.Equals(User);
                 }
             }
 
@@ -298,7 +298,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             if (string.Equals(
                 checkedOutToSpUser.UserId.NameId,
-                user.CmsUser.Email,
+                user.Email,
                 StringComparison.CurrentCultureIgnoreCase))
             {
                 checkedOutToUser = true;

@@ -12,9 +12,9 @@ namespace Nato.Cms.App.Web.Helpers
     {
         private GenericRepository<Releasability> m_releasabilityRepository;
 
-        private SystemUser m_user;
+        private User m_user;
 
-        public ReleasabilityHelper(SystemUser user, GenericRepository<Releasability> releasabilityRepository)
+        public ReleasabilityHelper(User user, GenericRepository<Releasability> releasabilityRepository)
         {
             m_user = user;
             m_releasabilityRepository = releasabilityRepository;
@@ -66,7 +66,7 @@ namespace Nato.Cms.App.Web.Helpers
             var choices = m_releasabilityRepository.GetDisplayableReleasabilities()
                 .Where(
                     releasability =>
-                        m_user.CmsUser.Nationality.IsInReleasability(releasability) ||
+                        m_user.Nationality.IsInReleasability(releasability) ||
                         releasability.Id == m_releasabilityRepository.GetOriginatorsChoice().Id);
 
             return choices;

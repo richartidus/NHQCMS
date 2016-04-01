@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void GetChangeProposals()
         {
-            var participatingEntity = GetCurrentUser().CmsUser.GetParticipatingEntity().Id;
+            var participatingEntity = GetCurrentUser().GetParticipatingEntity().Id;
 
             var changeProposals = GetRepository<ChangeProposal>()
                 .Get(
@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private void GetCommentSheets()
         {
-            var participatingEntity = GetCurrentUser().CmsUser.GetParticipatingEntity().Id;
+            var participatingEntity = GetCurrentUser().GetParticipatingEntity().Id;
             var commentSheets = GetRepository<CommentSheet>()
                 .Get(
                     cs => cs.Originator.Id == participatingEntity
@@ -132,7 +132,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private void GetPapers()
         {
-            var participatingEntity = GetCurrentUser().CmsUser.GetParticipatingEntity().Id;
+            var participatingEntity = GetCurrentUser().GetParticipatingEntity().Id;
 
             var papers = GetRepository<Paper>().Get(
                 d => d.Originator.Id == participatingEntity &&

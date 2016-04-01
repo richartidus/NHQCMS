@@ -188,7 +188,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var meetingNumber = currentMeeting.Number;
                 var meetingGroup = currentMeeting.Group.Name;
                 actionItemListViewModel.DocumentTitle = NumberOrdinal.Ordinal(meetingNumber) + " " + meetingGroup;
-                actionItemListViewModel.ParticipatingEntity = GetCurrentUser().CmsUser.GetParticipatingEntity().Abbreviation;
+                actionItemListViewModel.ParticipatingEntity = GetCurrentUser().GetParticipatingEntity().Abbreviation;
             }
 
             return actionItemListViewModel;
@@ -252,10 +252,10 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult ExemptSelf(int id)
         {
             var response = new SaveResultViewModel();
-            var user = GetCurrentLogedInUser();
+            var user = GetCurrentUser();
             var actionItemNation = GetRepository<ActionItemNations>()
                 .Get(ain => ain.MeetingActionItem.Id == id)
-                .Where(ain => ain.NationId == user.CmsUser.GetParticipatingEntity().Id)
+                .Where(ain => ain.NationId == user.GetParticipatingEntity().Id)
                 .FirstOrDefault();
 
             var actionItemResponse = default(ActionItemNations);
@@ -264,7 +264,7 @@ namespace Nato.Cms.App.Web.Controllers
                 actionItemResponse = new ActionItemNations
                 {
                     IsIncluded = false,
-                    NationId = user.CmsUser.GetParticipatingEntity().Id,
+                    NationId = user.GetParticipatingEntity().Id,
                     MeetingActionItemId = id
                 };
             }
@@ -292,7 +292,7 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<MeetingActionItem>().Get(viewModel.ActionItemId).Meeting.Group;
             var response = new ActionItemResponse
             {
-                UserId = GetCurrentLogedInUser().CmsUser.Id,
+                UserId = GetCurrentUser().Id,
                 MeetingActionItemId = viewModel.ActionItemId,
                 RevisionId = viewModel.RevisionId,
                 IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
@@ -351,9 +351,9 @@ namespace Nato.Cms.App.Web.Controllers
         private List<DocumentViewModel> GenerateDocumentViewModel(FilterDocumentsViewModel filter)
         {
             var documentsViewModel = new List<DocumentViewModel>();
-            var user = GetCurrentLogedInUser();
+            var user = GetCurrentUser();
             var Documents = GetRepository<Document>().Get()
-                .Where(fr => fr.Originator.Id == user.CmsUser.GetParticipatingEntity().Id && !(fr is Ac322Document));
+                .Where(fr => fr.Originator.Id == user.GetParticipatingEntity().Id && !(fr is Ac322Document));
 
             foreach (var document in Documents)
             {
@@ -505,7 +505,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The Id of a Meeting for the users Group.</param>
         private void DetermineUser(int id)
         {
-            var currentUser = GetCurrentLogedInUser();
+            var currentUser = GetCurrentUser();
             var group = GetGroupForMeeting(id);
             IsUserHeadOfDelegation(currentUser, group);
         }
@@ -515,12 +515,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="currentUser">Value of <see cref="GetCurrentLogedInUser()"/>.</param>
         /// <param name="group">Value of <see cref="GetGroupForMeeting()"/></param>
-        private void IsUserHeadOfDelegation(SystemUser currentUser, Group group)
+        private void IsUserHeadOfDelegation(User currentUser, Group group)
         {
-            if (group.UserHasRoleInGroup(currentUser.CmsUser, Role.NatoHeadOfDelegation))
+            if (group.UserHasRoleInGroup(currentUser, Role.NatoHeadOfDelegation))
             {
                 IsHeadOfDelegation = true;
-                DocumentOwner = currentUser.CmsUser.GetParticipatingEntity();
+                DocumentOwner = currentUser.GetParticipatingEntity();
             }
         }
 
@@ -555,8 +555,8 @@ namespace Nato.Cms.App.Web.Controllers
             MeetingActionItem item)
         {
             bool IsEligibleForResponding = false;
-            var user = GetCurrentLogedInUser();
-            var representingBody = user.CmsUser.GetParticipatingEntity();
+            var user = GetCurrentUser();
+            var representingBody = user.GetParticipatingEntity();
             if (representingBody != null)
             {
                 if (item.All)
@@ -663,17 +663,6 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(m => m.Group)
                 .FirstOrDefault();
             return group;
-        }
-
-        /// <summary>
-        /// Return information relating to the user that is currently logged in.
-        /// </summary>
-        /// <returns><see cref="SystemUser"/> information about the current logged in user.</returns>
-        private SystemUser GetCurrentLogedInUser()
-        {
-            var currentUser = SystemUser
-                .GetCurrentUser(MembershipService, ProfileService, UnitOfWork);
-            return currentUser;
         }
     }
 }

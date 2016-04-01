@@ -502,7 +502,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = GetRepository<AgendaItem>().Get(postData.Agenda_Item_Id).Section_Header.Meeting.Group;
 
-                if (!GetCurrentUser().CmsUser.GetActiveGroups().Contains(group))
+                if (!GetCurrentUser().GetActiveGroups().Contains(group))
                 {
                     throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
                 }
@@ -650,7 +650,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .Get(r => r.RevisionId == newReference.RevisionId && r.AgendaItem.Id == newReference.AgendaId);
             var group = GetRepository<AgendaItem>().Get(newReference.AgendaId).Section_Header.Meeting.Group;
 
-            if (!elementAlreadyExists.Any() && GetCurrentUser().CmsUser.GetActiveGroups().Contains(group))
+            if (!elementAlreadyExists.Any() && GetCurrentUser().GetActiveGroups().Contains(group))
             {
                 var reference = new AgendaReferences
                 {

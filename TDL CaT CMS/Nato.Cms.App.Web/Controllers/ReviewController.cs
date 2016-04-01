@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var model = GetOpenWorkFlowsForCurrentLoggedInUser();
             var cmsGlobalRoles = GetRepository<CmsGlobalRole>().Get().ToList();
-            var viewModel = new ReviewViewModel(model, GetCurrentUser().CmsUser, cmsGlobalRoles).GetViewModel();
+            var viewModel = new ReviewViewModel(model, GetCurrentUser(), cmsGlobalRoles).GetViewModel();
 
             return View(viewModel);
         }
@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
                 // Thus if any of the review lines contains the current user, return the DgwmWorkflow and break.
                 foreach (var reviewLine in workFlow.ReviewerLines)
                 {
-                    if (reviewLine.Reviewer != null && reviewLine.Reviewer.Email == GetCurrentUser().CmsUser.Email)
+                    if (reviewLine.Reviewer != null && reviewLine.Reviewer.Email == GetCurrentUser().Email)
                     {
                         returnValue.Add(workFlow);
                         break;

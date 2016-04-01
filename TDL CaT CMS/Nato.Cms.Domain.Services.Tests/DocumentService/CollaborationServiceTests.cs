@@ -111,7 +111,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             collaborationService.AddMessageToCollaboration(collaboration, collaborationMessageContent, messageUser);
 
             Assert.AreEqual(collaborationMessageContent, itemToBeSaved.Message);
-            Assert.AreEqual(messageUser.CmsUser.Id, itemToBeSaved.Author.Id);
+            Assert.AreEqual(messageUser.Id, itemToBeSaved.Author.Id);
             Assert.AreEqual(collaboration, itemToBeSaved.Collaboration);
         }
 

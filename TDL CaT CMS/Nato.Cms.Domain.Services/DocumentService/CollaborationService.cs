@@ -167,7 +167,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 var collaborationMessage = new CollaborationMessage
                 {
-                    Author = user.CmsUser,
+                    Author = user,
                     Collaboration = collaboration,
                     Message = message,
                     TimeSubmitted = DateTime.UtcNow

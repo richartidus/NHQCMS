@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var userEmail = Membership.GetUser().Email.ToLower();
 
                 var currentUser = GetCurrentUser();
-                var groups = currentUser.CmsUser.GetActiveGroups();
+                var groups = currentUser.GetActiveGroups();
 
                 var navBarModel = new NavBarModel
                 {
@@ -64,9 +64,9 @@ namespace Nato.Cms.App.Web.Controllers
                             .Get()
                             .Where(x => x.User.Email.ToLower() == userEmail && x.Read == false)
                             .OrderByDescending(x => x.Time),
-                    CurrentUserIsSuperUser = currentUser.CmsUser.SuperUser,
-                    CurrentUserIsNatoHqStaff = currentUser.CmsUser.IsNatoHqStaff(),
-                    CurrentUserId = currentUser.CmsUser.Id
+                    CurrentUserIsSuperUser = currentUser.SuperUser,
+                    CurrentUserIsNatoHqStaff = currentUser.IsNatoHqStaff(),
+                    CurrentUserId = currentUser.Id
                 };
 
                 view = PartialView("_NavBar", navBarModel);
@@ -131,7 +131,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                currentUserRoleInGroup = currentUser.CmsUser.GetRoleInGroup(group);
+                currentUserRoleInGroup = currentUser.GetRoleInGroup(group);
             }
             catch (GroupAccountNotFoundException)
             {

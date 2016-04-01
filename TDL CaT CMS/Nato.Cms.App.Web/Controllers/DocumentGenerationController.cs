@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var currentUser = GetCurrentUser();
-            var activeGroups = currentUser.CmsUser.GetActiveGroups().OrderBy(group => group.Name);
+            var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(
                 GetRepository<Community>(),
@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
                     releasabilityMembersHelper.PopulateCommunityNations(
                         new ReleasabilityMembersViewModel(),
                         GetRepository<Community>().GetNatoCommunity(),
-                        GetCurrentUser().CmsUser.Nationality)
+                        GetCurrentUser().Nationality)
             };
 
             return View("Index", model);
@@ -137,7 +137,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
 
-                var currentUser = GetCurrentUser().CmsUser;
+                var currentUser = GetCurrentUser();
                 var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
@@ -192,7 +192,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = new JsonContainer();
 
-            var currentUser = GetCurrentUser().CmsUser;
+            var currentUser = GetCurrentUser();
             var configurationItem = GetRepository<ConfigurationItem>().Get(request.ConfigurationItemId);
             var currentMeeting = configurationItem.Group.CurrentMeeting;
 
@@ -236,7 +236,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
 
-                var currentUser = GetCurrentUser().CmsUser;
+                var currentUser = GetCurrentUser();
                 var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
@@ -305,7 +305,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
 
-                var currentUser = GetCurrentUser().CmsUser;
+                var currentUser = GetCurrentUser();
                 var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
 
                 var edition = default(ConfigurationItemEdition);
@@ -831,7 +831,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
 
-                var currentUser = GetCurrentUser().CmsUser;
+                var currentUser = GetCurrentUser();
                 var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
@@ -899,7 +899,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if current user is NATO HQ Staff. False otherwise.</returns>
         private bool CurrentUserNatoHqStaff()
         {
-            return GetCurrentUser().CmsUser.GetParticipatingEntity() is SupportStaff;
+            return GetCurrentUser().GetParticipatingEntity() is SupportStaff;
         }
 
         /// <summary>
@@ -966,7 +966,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Remarks = model.Remarks,
                 ActionType = model.ActionType,
                 Addressee = model.Addressee,
-                DocumentCreator = GetCurrentUser().CmsUser,
+                DocumentCreator = GetCurrentUser(),
                 ImsHeaderLogo =
                     GetRepository<ImsHeaderLogo>().Get().FirstOrDefault(logo => logo.Id == model.ImsHeaderLogoId)
             };
@@ -1001,7 +1001,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Remarks = model.Remarks,
                 ActionType = model.ActionType,
                 Addressee = model.Addressee,
-                DocumentCreator = GetCurrentUser().CmsUser,
+                DocumentCreator = GetCurrentUser(),
                 ImsHeaderLogo =
                     GetRepository<ImsHeaderLogo>().Get().FirstOrDefault(logo => logo.Id == model.ImsHeaderLogoId)
             };
