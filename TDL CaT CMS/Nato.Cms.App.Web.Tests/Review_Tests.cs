@@ -22,6 +22,34 @@ namespace Nato.Cms.App.Web.Tests
     public class Review_Tests
     {
         /// <summary>
+        /// The Dashboard should take the current logged in user to the a list of documents they have been referenced as a reviewer
+        /// </summary>
+        [TestMethod]
+        public void Dashboard_DocumentsForCurrentLoggedInUser_DocumentsTheyHaveBeenReferencedAsAReviewer()
+        {
+            var controller = GetMockedController();
+
+            var result = controller.Dashboard() as ViewResult;
+            var model = result.Model as IEnumerable<ReviewViewModel>;
+
+            Assert.IsTrue(model.Where(m => m.Document.Id == 456).Any());
+        }
+
+        /// <summary>
+        /// Check that the Dashboard does not return any old data (specifically work-flows that they are not included on)
+        /// </summary>
+        [TestMethod]
+        public void Dashboard_DocumentsForCurrentLoggedInUser_DoesNotReturnUnrelatedWorkflows()
+        {
+            var controller = GetMockedController();
+
+            var result = controller.Dashboard() as ViewResult;
+            var model = result.Model as IEnumerable<ReviewViewModel>;
+
+            Assert.IsFalse(model.Where(m => m.Document.Id == 123).Any());
+        }
+
+        /// <summary>
         /// Used to denote the current logged in user
         /// </summary>
         /// <returns>The user been referenced as a reviewer</returns>
@@ -139,34 +167,6 @@ namespace Nato.Cms.App.Web.Tests
                 unitOfWork.Object,
                 mockMembershipService.Object,
                 MockObject.Get<IProfileService>());
-        }
-
-        /// <summary>
-        /// The Dashboard should take the current logged in user to the a list of documents they have been referenced as a reviewer
-        /// </summary>
-        [TestMethod]
-        public void Dashboard_DocumentsForCurrentLoggedInUser_DocumentsTheyHaveBeenReferencedAsAReviewer()
-        {
-            var controller = GetMockedController();
-
-            var result = controller.Dashboard() as ViewResult;
-            var model = result.Model as IEnumerable<ReviewViewModel>;
-
-            Assert.IsTrue(model.Where(m => m.Document.Id == 456).Any());
-        }
-
-        /// <summary>
-        /// Check that the Dashboard does not return any old data (specifically work-flows that they are not included on)
-        /// </summary>
-        [TestMethod]
-        public void Dashboard_DocumentsForCurrentLoggedInUser_DoesNotReturnUnrelatedWorkflows()
-        {
-            var controller = GetMockedController();
-
-            var result = controller.Dashboard() as ViewResult;
-            var model = result.Model as IEnumerable<ReviewViewModel>;
-
-            Assert.IsFalse(model.Where(m => m.Document.Id == 123).Any());
         }
     }
 }
