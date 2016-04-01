@@ -3,6 +3,7 @@ using System.Web;
 using System.Web.Mvc;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Helpers
 {
@@ -16,13 +17,12 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         /// </summary>
         /// <typeparam name="TController">Generic controller of type <see cref="CmsController"/>.</typeparam>
         /// <param name="controller">Controller to mock User Identity context for.</param>
-        /// <param name="userIdentity">The User Identity Name value to return within the mock.</param>
-        /// <returns>Mocked controller of type provided, with the User Identity context mocked.</returns>
-        public static TController MockControllerUserIdentity<TController>(TController controller, string userIdentity)
+        /// <remarks>User identity value defaults to <see cref="UserModels.GetValidUser"/> Email property.</remarks>
+        public static void MockControllerUserIdentity<TController>(ref TController controller)
             where TController : CmsController
         {
             var userMock = new Mock<IPrincipal>();
-            userMock.Setup(principal => principal.Identity.Name).Returns(userIdentity);
+            userMock.Setup(principal => principal.Identity.Name).Returns(UserModels.GetValidUser().Email);
 
             var contextMock = new Mock<HttpContextBase>();
             contextMock.SetupGet(context => context.User)
@@ -33,8 +33,6 @@ namespace Nato.Cms.App.Web.Tests.Helpers
                                  .Returns(contextMock.Object);
 
             controller.ControllerContext = controllerContextMock.Object;
-
-            return controller;
         }
     }
 }
