@@ -15,8 +15,10 @@ namespace Nato.Cms.App.Web.Filters
     /// </summary>
     public class RequireSuperUserAttribute : AuthorizeAttribute
     {
-        private object String;
-
+        /// <summary>
+        /// Adds the Super User check to the standard MVC authorization method.
+        /// </summary>
+        /// <param name="filterContext">The context the authorization is running in.</param>
         public override void OnAuthorization(AuthorizationContext filterContext)
         {
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
