@@ -15,8 +15,8 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Models.Domain.Group;
+using CmsUser = Nato.Cms.Models.Domain.User;
 using Nato.Cms.Models.Domain.Extensions;
-using System.Linq;
 using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Get the currently logged in user.
         /// </summary>
         /// <returns>User containing the currently logged in users information, their CMS User model, and ASP.NET user object.</returns>
-        protected Cms.Models.Domain.User GetCurrentUser()
+        protected CmsUser GetCurrentUser()
         {
             var currentUserName = User.Identity.Name;
             var currentUser = GetRepository<Cms.Models.Domain.User>()
@@ -135,7 +135,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="permission">The permission to check for.</param>
         /// <returns>True if the users group account has the permission, false otherwise.</returns>
         /// <exception cref="GroupAccountNotFoundException">Thrown if the user doesn't have an account for the passed group.</exception>
-        protected bool UserHasGroupPermission(Cms.Models.Domain.User user, Group group, Permission permission)
+        protected bool UserHasGroupPermission(CmsUser user, Group group, Permission permission)
         {
             var groupAccount = group.GetAccountForUser(user);
             return PermissionChecker.HasPermission(groupAccount, permission);
