@@ -16,27 +16,20 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         private readonly IPermissionChecker m_permissionChecker;
 
         /// <summary>
-        /// The user to check the permissions of.
-        /// </summary>
-        private readonly User m_user;
-
-        /// <summary>
         /// Repository for database interaction
         /// </summary>
         private readonly UnitOfWork m_unitOfWork;
 
         /// <summary>
-        /// Creates a new factory to get document permission services for a document.
+        /// Initializes a new instance of the <see cref="DocumentPermissionServiceFactory"/> class.
         /// </summary>
         /// <param name="permissionChecker">The permission checker the services will use.</param>
         /// <param name="user">The user to check the permissions against.</param>
         public DocumentPermissionServiceFactory(
             UnitOfWork unitOfWork,
-            IPermissionChecker permissionChecker,
-            User user)
+            IPermissionChecker permissionChecker)
         {
             m_permissionChecker = permissionChecker;
-            m_user = user;
             m_unitOfWork = unitOfWork;
         }
 
@@ -45,7 +38,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="document">The document to get the permission service of.</param>
         /// <returns>The permission service for the document.</returns>
-        public IDocumentPermissionService GetServiceForDocument(Document document)
+        public IDocumentPermissionService GetServiceForDocument(Document document, User user)
         {
             var documentPermissionService = default(IDocumentPermissionService);
 
@@ -53,14 +46,14 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             {
                 documentPermissionService = new CapabilityTeamDocumentPermissionService(
                     m_permissionChecker,
-                    m_user);
+                    user);
             }
             else if (document is ImsDocument)
             {
                 documentPermissionService = new ImsDocumentPermissionService(
                     m_unitOfWork,
                     m_permissionChecker,
-                    m_user);
+                    user);
             }
             else
             {

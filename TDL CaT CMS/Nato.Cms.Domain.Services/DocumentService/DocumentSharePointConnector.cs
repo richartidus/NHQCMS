@@ -330,9 +330,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
                 m_unitOfWork,
-                m_permissionChecker,
-                user);
-            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(document);
+                m_permissionChecker);
+            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(document, user);
 
             if (!documentPermissionService.CanEditDraft(document))
             {
@@ -577,9 +576,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
                 m_unitOfWork,
-                m_permissionChecker,
-                userRequesting);
-            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(draftRevision.Document);
+                m_permissionChecker);
+            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(draftRevision.Document, userRequesting);
             documentPermissionService.CanViewDraft(draftRevision.Document);
 
             var file = GetDraftRevisionFile(draftRevision);
@@ -602,9 +600,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
                 m_unitOfWork,
-                m_permissionChecker,
-                userRequesting);
-            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(revision.Document);
+                m_permissionChecker);
+            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(revision.Document, userRequesting);
             documentPermissionService.HasDocumentPermission(
                 revision.Document,
                 Permission.DocumentsViewPublishedDocuments);
