@@ -88,7 +88,6 @@
     <Compile Include="DocumentsServiceTests.cs" />
     <Compile Include="Ac322ExtensionNumberGeneratorTests.cs" />
     <Compile Include="MilitaryServiceServices\MilitaryServiceServiceTests.cs" />
-    <Compile Include="MockModels\SystemUserModels.cs" />
     <Compile Include="MvcUrlServiceTests.cs" />
     <Compile Include="NotificationServiceTests.cs" />
     <Compile Include="PermissionService\PermissionChecker_Tests.cs" />

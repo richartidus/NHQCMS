@@ -210,7 +210,6 @@
     <Compile Include="UserService\Exceptions\PasswordRequirementException.cs" />
     <Compile Include="UserService\Exceptions\UserNotFoundException.cs" />
     <Compile Include="UserService\Exceptions\UserNotLoggedInException.cs" />
-    <Compile Include="UserService\SystemUser.cs" />
     <Compile Include="UserService\UserPasswordReset.cs" />
     <Compile Include="WordDocumentGeneration\ActionItemStatusDocument\AiStatusListWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentBodyWriter.cs" />
