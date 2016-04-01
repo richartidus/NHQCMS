@@ -17,6 +17,7 @@ using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Models.Domain.Group;
 using Nato.Cms.Models.Domain.Extensions;
 using System.Linq;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -91,8 +92,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUserName = User.Identity.Name;
             var currentUser = GetRepository<Cms.Models.Domain.User>()
-                .Get(user => user.Email == currentUserName)
-                .Single();
+                .GetByUsername(currentUserName);
             return currentUser;
         }
 
