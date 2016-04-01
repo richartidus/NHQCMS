@@ -82,7 +82,7 @@
             <h4>Contact</h4>
             <div class="form-group">
                 @Html.LabelFor(model => model.Email)
-                @Html.TextBoxFor(model => model.Email, new { @class = "form-control" })
+                @Html.TextBoxFor(model => model.Email, new { @class = "form-control", @readonly = true })
                 @Html.ValidationMessageFor(model => model.Email)
             </div>
 

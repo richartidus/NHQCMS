@@ -560,7 +560,6 @@ namespace Nato.Cms.App.Web.Controllers
             user.Organisation = model.Organisation;
             user.Position = model.Position;
 
-            user.Email = model.Email;
             user.AdditionalEmail = model.AdditionalEmail;
 
             user.NsnDsn = model.NsnDsn;
