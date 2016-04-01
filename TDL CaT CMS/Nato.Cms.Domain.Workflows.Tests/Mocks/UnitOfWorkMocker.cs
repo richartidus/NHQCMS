@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.NTDLIP;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 {
@@ -165,28 +166,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
         public static Mock<GenericRepository<User>> MockUserSetup(Account associatedAccount = null)
         {
-            User user = new User(1)
-            {
-                FirstName = "Foo",
-                LastName = "Bar",
-                Organisation = "borwell",
-                Position = "test",
-                Email = "foo.bar@borwell.com",
-                Phone = "54619169615",
-                AddressLine1 = "Malvern Hills Science Park",
-                AddressLine2 = "Unit 32",
-                AddressLine3 = "Geraldine Road",
-                City = "Malvern",
-                State = "Worcestershire",
-                ZipCode = "WR14 3SZ",
-                Country = MockNationSetup().Object.Get(1),
-                Nationality = MockNationSetup().Object.Get(1),
-                NatoRankTitle = MockRankTitleSetup().Object.Get(1),
-                Status = User.Statuses.Industry,
-                SubStatus = null,
-                SuperUser = true,
-                AspNetMembershipId = USER_GUID
-            };
+            var user = UserModels.GetValidUser();
+            user.Country = MockNationSetup().Object.Get(1);
+            user.Nationality = MockNationSetup().Object.Get(1);
+            user.NatoRankTitle = MockRankTitleSetup().Object.Get(1);
+            user.Status = User.Statuses.Industry;
+            user.SubStatus = null;
+            user.SuperUser = true;
+            user.AspNetMembershipId = USER_GUID;
 
             if (associatedAccount != null)
             {
