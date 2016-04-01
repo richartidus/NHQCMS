@@ -13,24 +13,24 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <summary>
         /// The permission checker to use for checking permissions.
         /// </summary>
-        private readonly IPermissionChecker m_permissionChecker;
+        private readonly IPermissionChecker _permissionChecker;
 
         /// <summary>
         /// Repository for database interaction
         /// </summary>
-        private readonly UnitOfWork m_unitOfWork;
+        private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentPermissionServiceFactory"/> class.
         /// </summary>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="permissionChecker">The permission checker the services will use.</param>
-        /// <param name="user">The user to check the permissions against.</param>
         public DocumentPermissionServiceFactory(
             UnitOfWork unitOfWork,
             IPermissionChecker permissionChecker)
         {
-            m_permissionChecker = permissionChecker;
-            m_unitOfWork = unitOfWork;
+            _permissionChecker = permissionChecker;
+            _unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -45,14 +45,14 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             if (document is CapabilityTeamDocument)
             {
                 documentPermissionService = new CapabilityTeamDocumentPermissionService(
-                    m_permissionChecker,
+                    _permissionChecker,
                     user);
             }
             else if (document is ImsDocument)
             {
                 documentPermissionService = new ImsDocumentPermissionService(
-                    m_unitOfWork,
-                    m_permissionChecker,
+                    _unitOfWork,
+                    _permissionChecker,
                     user);
             }
             else
