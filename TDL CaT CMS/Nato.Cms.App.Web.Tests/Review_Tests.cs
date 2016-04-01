@@ -2,12 +2,15 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
+using System.Security.Principal;
+using System.Web;
 using System.Web.Mvc;
 using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -161,12 +164,13 @@ namespace Nato.Cms.App.Web.Tests
             unitOfWork.RegisterMockRepository(mockUserRepository.Object);
             unitOfWork.RegisterMockRepository(mockDgwmWorkflowRepository.Object);
             unitOfWork.RegisterMockRepository(mockCmsGlobalRoles.Object);
-
-            return new ReviewController(
+            var reviewController = new ReviewController(
                 It.IsAny<ILogger>(),
                 unitOfWork.Object,
                 mockMembershipService.Object,
                 MockObject.Get<IProfileService>());
+
+            return ControllerUserIdentityMocker.MockControllerUserIdentity(reviewController, "testUser@example.com");
         }
     }
 }
