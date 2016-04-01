@@ -453,10 +453,10 @@ namespace Nato.Cms.App.Web.Models.Documents
                     string.Format(
                         "Checked out user is: {0} | Email: {1}",
                         checkedOutUser.LoginName,
-                        checkedOutUser.Email));
+                        checkedOutUser.UserId.NameId));
 
                 checkedOutCmsUser = m_unitOfWork.GetRepository<CmsUser>()
-                       .GetByUsername(checkedOutUser.Email);
+                       .GetByUsername(checkedOutUser.UserId.NameId);
             }
 
             return checkedOutCmsUser;
