@@ -518,8 +518,7 @@ namespace Nato.Cms.App.Web.Controllers
                 sharePointContext.Load(sharePointFile, file => file.CheckedOutByUser);
                 sharePointContext.ExecuteQuery();
                 var cmsUser = GetRepository<User>()
-                    .Get(user => string.Equals(user.Email, sharePointFile.CheckedOutByUser.Email, StringComparison.InvariantCultureIgnoreCase))
-                    .Single();
+                    .GetByUsername(sharePointFile.CheckedOutByUser.Email);
 
                 CollaborationService.NotifyIntentionToStopCollaboration(
                     documentCollaboration,
