@@ -4,6 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
@@ -56,6 +57,9 @@ namespace Nato.Cms.App.Web.Tests
                 mockFacade,
                 mockMembership,
                 mockProfile);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
+
             controller.TempData.Add("SideBar_GroupId", 3);
             var result = controller.SideBar();
 

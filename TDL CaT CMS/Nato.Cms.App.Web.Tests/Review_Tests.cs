@@ -170,7 +170,9 @@ namespace Nato.Cms.App.Web.Tests
                 mockMembershipService.Object,
                 MockObject.Get<IProfileService>());
 
-            return ControllerUserIdentityMocker.MockControllerUserIdentity(reviewController, "testUser@example.com");
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref reviewController);
+
+            return reviewController;
         }
     }
 }

@@ -4,6 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
@@ -150,6 +151,8 @@ namespace Nato.Cms.App.Web.Tests
                 mockMail.Object,
                 mockNotification.Object);
 
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
+
             var viewModel = new RequestAccountViewModel
             {
                 GroupId = 1,
@@ -192,6 +195,8 @@ namespace Nato.Cms.App.Web.Tests
                 mockUrlService.Object,
                 mockMail.Object,
                 mockNotification.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
             var viewModel = new RequestAccountViewModel
             {
@@ -314,6 +319,9 @@ namespace Nato.Cms.App.Web.Tests
                 mockUrlService.Object,
                 mockMail.Object,
                 mockNotification.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
+
             return controller;
         }
 
@@ -343,6 +351,9 @@ namespace Nato.Cms.App.Web.Tests
                 mockUrlService.Object,
                 mockMail.Object,
                 mockNotification.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
+
             return controller;
         }
     }

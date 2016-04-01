@@ -7,6 +7,7 @@ using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
@@ -134,12 +135,15 @@ namespace Nato.Cms.App.Web.Tests
             // Add mock repositories to the unit of work
             unitOfWork.RegisterMockRepository(mockImsDocument.Object);
             unitOfWork.RegisterMockRepository(mockUserRepository.Object);
-
-            return new SubmissionsController(
+            var submissionController = new SubmissionsController(
                 It.IsAny<ILogger>(),
                 unitOfWork.Object,
                 mockMembershipService.Object,
                 MockObject.Get<IProfileService>());
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref submissionController);
+
+            return submissionController;
         }
 
         /// <summary>

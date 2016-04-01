@@ -125,6 +125,9 @@ namespace Nato.Cms.App.Web.Tests
                 MockObject.Get<IProfileService>(),
                 MockObject.Get<IImsHeaderLogoService>(),
                 MockObject.Get<IGroupLogoService>());
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref collaborationController);
+
             return collaborationController;
         }
 

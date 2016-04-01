@@ -132,6 +132,8 @@ namespace Nato.Cms.App.Web.Tests
                 MockObject.Get<IProfileService>(),
                 "http://www.example.com/");
 
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
+
             return controller;
         }
 
