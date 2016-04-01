@@ -16,6 +16,7 @@ using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Models.Domain.Group;
 using Nato.Cms.Models.Domain.Extensions;
+using System.Linq;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -85,10 +86,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Get the currently logged in user.
         /// </summary>
-        /// <returns>SystemUser containing the currently logged in users information, their CMS User model, and ASP.NET user object.</returns>
-        protected SystemUser GetCurrentUser()
+        /// <returns>User containing the currently logged in users information, their CMS User model, and ASP.NET user object.</returns>
+        protected Cms.Models.Domain.User GetCurrentUser()
         {
-            var currentUser = SystemUser.GetCurrentUser(MembershipService, ProfileService, UnitOfWork);
+            var currentUserName = User.Identity.Name;
+            var currentUser = GetRepository<Cms.Models.Domain.User>()
+                .Get(user => user.Email == currentUserName)
+                .Single();
             return currentUser;
         }
 
@@ -131,9 +135,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="permission">The permission to check for.</param>
         /// <returns>True if the users group account has the permission, false otherwise.</returns>
         /// <exception cref="GroupAccountNotFoundException">Thrown if the user doesn't have an account for the passed group.</exception>
-        protected bool UserHasGroupPermission(SystemUser user, Group group, Permission permission)
+        protected bool UserHasGroupPermission(Cms.Models.Domain.User user, Group group, Permission permission)
         {
-            var groupAccount = group.GetAccountForUser(user.CmsUser);
+            var groupAccount = group.GetAccountForUser(user);
             return PermissionChecker.HasPermission(groupAccount, permission);
         }
 
@@ -199,7 +203,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <exception cref="MissingPermissionException">Thrown if the user doesn't have the permission for the group.</exception>
         protected void RequireCurrentUserHasGroupPermission(Group group, Permission permission)
         {
-            var groupAccount = group.GetAccountForUser(GetCurrentUser().CmsUser);
+            var groupAccount = group.GetAccountForUser(GetCurrentUser());
             PermissionChecker.RequirePermission(groupAccount, permission);
         }
     }

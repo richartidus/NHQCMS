@@ -1,10 +1,7 @@
-﻿using System.Linq;
-using System.Web.Mvc;
+﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
 using Ninject;
 
@@ -24,8 +21,7 @@ namespace Nato.Cms.App.Web.Filters
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
             var currentUser = unitOfWork.GetRepository<User>()
-                .Get(user => string.Equals(user.Email, filterContext.RequestContext.HttpContext.User.Identity.Name, System.StringComparison.InvariantCultureIgnoreCase))
-                .FirstOrDefault();
+                .GetCurrentUserByUsername(filterContext.HttpContext.User.Identity.Name);
 
             if (currentUser == null || !currentUser.SuperUser)
             {
