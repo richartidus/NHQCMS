@@ -37,6 +37,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// Gets the correct document permissions service for the passed document.
         /// </summary>
         /// <param name="document">The document to get the permission service of.</param>
+        /// <param name="user">The user that the permission service is being created for.</param>
         /// <returns>The permission service for the document.</returns>
         public IDocumentPermissionService GetServiceForDocument(Document document, User user)
         {
