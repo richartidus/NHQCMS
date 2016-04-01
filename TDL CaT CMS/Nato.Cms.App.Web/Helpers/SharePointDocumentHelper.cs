@@ -4,10 +4,10 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Repositories.Extensions;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Helpers
@@ -67,8 +67,7 @@ namespace Nato.Cms.App.Web.Helpers
                     m_sharePointContext.Load(checkedOutSharePointUser);
                     m_sharePointContext.ExecuteQuery();
                     var checkedOutCmsUser = m_unitOfWork.GetRepository<User>()
-                        .Get(userEntity => string.Equals(userEntity.Email, checkedOutSharePointUser.Email, StringComparison.InvariantCultureIgnoreCase))
-                        .Single();
+                        .GetByUsername(checkedOutSharePointUser.Email);
 
                     returnValue = checkedOutCmsUser != null && checkedOutCmsUser.Id == user.Id;
                 }

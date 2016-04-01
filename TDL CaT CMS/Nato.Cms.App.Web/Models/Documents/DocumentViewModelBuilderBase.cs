@@ -19,6 +19,7 @@ using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using CmsUser = Nato.Cms.Models.Domain.User;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -455,8 +456,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                         checkedOutUser.Email));
 
                 checkedOutCmsUser = m_unitOfWork.GetRepository<CmsUser>()
-                       .Get(userEntity => string.Equals(userEntity.Email, checkedOutUser.Email, StringComparison.InvariantCultureIgnoreCase))
-                       .Single();
+                       .GetByUsername(checkedOutUser.Email);
             }
 
             return checkedOutCmsUser;
