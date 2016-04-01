@@ -3,9 +3,11 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.Authorization.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Extensions;
 
@@ -84,10 +86,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         {
             base.OnAuthorization(filterContext);
 
-            var currentUser = SystemUser.GetCurrentUser(
-                m_membershipService,
-                m_profileService,
-                m_unitOfWork);
+            var currentUser = m_unitOfWork.GetRepository<User>()
+                .GetByUsername(filterContext.HttpContext.User.Identity.Name);
 
             UpdateIdValue(filterContext);
 
@@ -100,11 +100,11 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 var userIsAuthorized = false;
                 if (m_requiredRole == Role.None)
                 {
-                    userIsAuthorized = group.IsActiveInGroup(currentUser.CmsUser);
+                    userIsAuthorized = group.IsActiveInGroup(currentUser);
                 }
                 else
                 {
-                    userIsAuthorized = group.IsActiveInGroupWithRole(currentUser.CmsUser, m_requiredRole);
+                    userIsAuthorized = group.IsActiveInGroupWithRole(currentUser, m_requiredRole);
                 }
 
                 if (!userIsAuthorized)

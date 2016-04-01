@@ -65,7 +65,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="group">The group the drafts belong to.</param>
         /// <param name="user">The user that needs permissions to work with the drafts.</param>
         /// <returns>IEnumerable of draft revisions that the user has permission to work with.</returns>
-        public IEnumerable<Revision> GetUnpublishedRevisionsForUser(CmsGroup group, SystemUser user)
+        public IEnumerable<Revision> GetUnpublishedRevisionsForUser(CmsGroup group, Cms.Models.Domain.User user)
         {
             var unpublishedRevisions = m_unitOfWork.GetRepository<Revision>().Get(
                 revision =>
@@ -76,8 +76,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             unpublishedRevisions = FilterUnpublishedRevisionsForRole(
                 unpublishedRevisions,
-                user.CmsUser.GetRoleInGroup(group),
-                user.CmsUser.GetParticipatingEntity().Id);
+                user.GetRoleInGroup(group),
+                user.GetParticipatingEntity().Id);
             unpublishedRevisions = FilterUnpublishedRevisionByPermission(unpublishedRevisions, user, group);
 
             return unpublishedRevisions;
@@ -92,7 +92,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>List of revisions without revisions that the user cannot view.</returns>
         private IEnumerable<Revision> FilterUnpublishedRevisionByPermission(
             IEnumerable<Revision> unpublishedRevisions,
-            SystemUser user,
+            Cms.Models.Domain.User user,
             CmsGroup group)
         {
             var groupAccount = group.GetAccountForUser(user);

@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public void NewRevisionAtCurrentMeeting(
             Classification classification,
             Releasability releasability,
-            SystemUser author)
+            Cms.Models.Domain.User author)
         {
             var currentMeeting = GetCurrentMeeting();
             CanReviseAtMeeting(currentMeeting);

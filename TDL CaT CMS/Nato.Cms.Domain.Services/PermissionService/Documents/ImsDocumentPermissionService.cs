@@ -25,7 +25,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         public ImsDocumentPermissionService(
             UnitOfWork unitOfWork,
             IPermissionChecker permissionChecker,
-            SystemUser user)
+            User user)
             : base(permissionChecker, user)
         {
             m_unitOfWork = unitOfWork;

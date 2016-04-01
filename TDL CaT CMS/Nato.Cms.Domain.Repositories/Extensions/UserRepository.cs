@@ -20,14 +20,14 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         }
 
         /// <summary>
-        /// Retrieve and return the current user that is logged in, by providing the username currently being used.
+        /// Retrieve and return the user by providing the username currently being used.
         /// </summary>
         /// <param name="repository">Repository containing user entities.</param>
         /// <param name="userName">Currently used username.</param>
-        /// <returns>User that is currently logged in.</returns>
-        public static User GetCurrentUserByUsername(this GenericRepository<User> repository, string userName)
+        /// <returns>User that matches the username provided.</returns>
+        public static User GetByUsername(this GenericRepository<User> repository, string userName)
         {
-            var currentUser = repository.Get(user => string.Equals(user.Email, userName, System.StringComparison.InvariantCultureIgnoreCase))
+            var currentUser = repository.Get(user => user.Email.ToLower() == userName.ToLower())
                 .FirstOrDefault();
 
             return currentUser;

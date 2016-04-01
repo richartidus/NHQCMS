@@ -2,6 +2,7 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
@@ -35,13 +36,12 @@ namespace Nato.Cms.App.Web.Filters.Authorization
 
             var accountRepository = kernel.Get<UnitOfWork>().GetRepository<Account>();
             var account = accountRepository.Get(accountId);
+            var unitOfWork = kernel.Get<UnitOfWork>();
 
-            var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(),
-                kernel.Get<IProfileService>(),
-                kernel.Get<UnitOfWork>());
+            var currentUser = unitOfWork.GetRepository<User>()
+                .GetByUsername(filterContext.HttpContext.User.Identity.Name);
 
-            if (currentUser.CmsUser.Id != account.User.Id)
+            if (currentUser.Id != account.User.Id)
             {
                 var errorAlert = new ErrorAlertView
                 {

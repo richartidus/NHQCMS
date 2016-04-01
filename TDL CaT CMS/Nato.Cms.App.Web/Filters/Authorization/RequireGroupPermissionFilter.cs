@@ -14,6 +14,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Ninject;
 using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Filters.Authorization
 {
@@ -77,11 +78,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
 
-            var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(),
-                kernel.Get<IProfileService>(),
-                kernel.Get<UnitOfWork>());
-
+            var currentUser = unitOfWork.GetRepository<User>()
+                .GetByUsername(filterContext.HttpContext.User.Identity.Name);
             UpdateIdValue(filterContext);
 
             var groupResolverFactory = new GroupResolverFactory(unitOfWork);
@@ -91,7 +89,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             {
                 var group = groupResolver.GetGroup(m_id);
 
-                var account = group.GetAccountForUser(currentUser.CmsUser);
+                var account = group.GetAccountForUser(currentUser);
                 var roleChecker = new PermissionChecker(
                     unitOfWork.GetRepository<GlobalPermission>(),
                     unitOfWork.GetRepository<AccountPermission>());

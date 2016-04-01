@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// </summary>
         /// <param name="permissionChecker">The permission checker service to use for checking permissions.</param>
         /// <param name="user">The user the document permission service is for.</param>
-        protected BaseDocumentPermissionService(IPermissionChecker permissionChecker, SystemUser user)
+        protected BaseDocumentPermissionService(IPermissionChecker permissionChecker, User user)
         {
             m_permissionChecker = permissionChecker;
             User = user;
@@ -35,7 +35,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <summary>
         /// The user the permission checks are for.
         /// </summary>
-        protected SystemUser User { get; private set; }
+        protected User User { get; private set; }
 
         /// <summary>
         /// Checks if the user the service is for has the passed permission on a document.

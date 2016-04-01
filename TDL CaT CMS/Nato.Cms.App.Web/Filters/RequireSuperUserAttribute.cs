@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Filters
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
             var currentUser = unitOfWork.GetRepository<User>()
-                .GetCurrentUserByUsername(filterContext.HttpContext.User.Identity.Name);
+                .GetByUsername(filterContext.HttpContext.User.Identity.Name);
 
             if (currentUser == null || !currentUser.SuperUser)
             {

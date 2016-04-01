@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// Gets the managers for the passed group.
         /// </summary>
         /// <param name="group">The group to get managers for.</param>
-        /// <returns>List of SystemUsers for group managers.</returns>
+        /// <returns>List of Users for group managers.</returns>
         private static List<User> GetGroupManagers(
             Group group,
             UnitOfWork unitOfWork)
@@ -147,7 +147,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         /// <param name="group">The group the nation belongs to.</param>
         /// <param name="nation">The nation the HoDs belong to.</param>
-        /// <returns>SystemUser containing the HoD accounts or null if HoD is not found.</returns>
+        /// <returns>User containing the HoD accounts or null if HoD is not found.</returns>
         private static List<User> GetGroupNationHoDs(
             Group group,
             Nation nation,
@@ -169,7 +169,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// Gets the support staff members for the passed group.
         /// </summary>
         /// <param name="group">The group the support staff belongs to.</param>
-        /// <returns>SystemUser containing the Support Staff accounts or null if Support Staff accounts are not found.</returns>
+        /// <returns>User containing the Support Staff accounts or null if Support Staff accounts are not found.</returns>
         private static IEnumerable<User> GetGroupSupportStaffs(
             Group group,
             UnitOfWork unitOfWork)
@@ -249,10 +249,10 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
-        /// Converts an IEnumerable of Account to a List of SystemUser.
+        /// Converts an IEnumerable of Account to a List of User.
         /// </summary>
         /// <param name="accounts">The accounts to convert.</param>
-        /// <returns>List of SystemUser accounts.</returns>
+        /// <returns>List of User accounts.</returns>
         private static List<User> GetUsersForAccounts(
             IEnumerable<Account> accounts)
         {

@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="document">Document to build view model</param>
         DocumentViewModel Build(
             Document document,
-            SystemUser user,
+            Cms.Models.Domain.User user,
             ClientContext sharePointContext,
             IMembershipService membershipService,
             IProfileService profileService,

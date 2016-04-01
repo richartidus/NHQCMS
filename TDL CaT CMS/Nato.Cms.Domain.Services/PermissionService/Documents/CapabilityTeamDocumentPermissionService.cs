@@ -1,5 +1,4 @@
-﻿using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Models.Domain;
+﻿using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
@@ -12,7 +11,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <summary>
         /// Creates a new service to check the permissions between a user and capability team document.
         /// </summary>
-        public CapabilityTeamDocumentPermissionService(IPermissionChecker permissionChecker, SystemUser user)
+        public CapabilityTeamDocumentPermissionService(IPermissionChecker permissionChecker, User user)
             : base(permissionChecker, user)
         {
         }

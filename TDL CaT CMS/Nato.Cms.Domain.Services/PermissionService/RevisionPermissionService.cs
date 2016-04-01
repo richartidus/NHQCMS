@@ -17,14 +17,14 @@ namespace Nato.Cms.Domain.Services.PermissionService
         /// <summary>
         /// The user to check revision permissions against.
         /// </summary>
-        private readonly SystemUser m_user;
+        private readonly User m_user;
 
         /// <summary>
         /// Gets a revision permission service for a revision.
         /// </summary>
         /// <param name="revision">The revision to check the permissions of.</param>
         /// <param name="user">The user to check the permission of.</param>
-        public RevisionPermissionService(Revision revision, SystemUser user)
+        public RevisionPermissionService(Revision revision, User user)
         {
             m_revision = revision;
             m_user = user;

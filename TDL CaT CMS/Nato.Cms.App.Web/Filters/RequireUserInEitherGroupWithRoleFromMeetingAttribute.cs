@@ -9,6 +9,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Ninject;
 using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -55,19 +56,19 @@ namespace Nato.Cms.App.Web.Filters
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var groupRepository = kernel.Get<GenericRepository<Group>>();
             var meetingRepository = kernel.Get<GenericRepository<Meeting>>();
+            var unitOfWork = kernel.Get<UnitOfWork>();
 
-            var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(),
-                kernel.Get<IProfileService>(),
-                kernel.Get<UnitOfWork>());
+            var currentUser = unitOfWork.GetRepository<User>()
+                 .GetByUsername(filterContext.HttpContext.User.Identity.Name);
+
             var meeting = meetingRepository.Get(meetingId);
 
             var group = groupRepository.Get(meeting.Group.Id);
 
             var isAuthorized = default(bool);
 
-            if (group.IsActiveInGroupWithRole(currentUser.CmsUser, FirstRole) ||
-                group.IsActiveInGroupWithRole(currentUser.CmsUser, SecondRole))
+            if (group.IsActiveInGroupWithRole(currentUser, FirstRole) ||
+                group.IsActiveInGroupWithRole(currentUser, SecondRole))
             {
                 isAuthorized = true;
             }

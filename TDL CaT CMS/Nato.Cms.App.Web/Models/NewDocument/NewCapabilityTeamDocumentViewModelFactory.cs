@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// </summary>
         /// <param name="unitOfWork">Unit of work to be used by the factory</param>
         /// <param name="currentUser">User the view is for</param>
-        public NewCapabilityTeamDocumentViewModelFactory(UnitOfWork unitOfWork, SystemUser currentUser, Group sourceGroup)
+        public NewCapabilityTeamDocumentViewModelFactory(UnitOfWork unitOfWork, User currentUser, Group sourceGroup)
             : base(unitOfWork, currentUser, sourceGroup)
         {
         }

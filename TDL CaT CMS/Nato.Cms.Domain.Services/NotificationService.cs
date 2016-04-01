@@ -4,7 +4,6 @@ using System.Linq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -53,7 +52,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="controller">The controller the notification is related to. Used in links.</param>
         /// <param name="action">The action the notification is related to. Used in links.</param>
         public void SendNotification(
-            User user,
+            Models.Domain.User user,
             Group source,
             Notification.Categories category,
             string message,
@@ -93,7 +92,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="document">The document where the check out has been discarded.</param>
         /// <param name="userDiscardingCheckOut">The user that has discarded the check out.</param>
-        public void NotifyDraftCheckOutDiscarded(Document document, SystemUser userDiscardingCheckOut)
+        public void NotifyDraftCheckOutDiscarded(Document document, Models.Domain.User userDiscardingCheckOut)
         {
             var draftRevision = document.GetUnpublishedRevision();
 
@@ -123,7 +122,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="document">The document that has been checked out.</param>
         /// <param name="userCheckingOut">The user that the document has been checked out to.</param>
-        public void NotifyDraftCheckedOut(Document document, SystemUser userCheckingOut)
+        public void NotifyDraftCheckedOut(Document document, Models.Domain.User userCheckingOut)
         {
             var draftRevision = document.GetUnpublishedRevision();
 
@@ -152,7 +151,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="document">The document that has been checked in.</param>
         /// <param name="userCheckingIn">The user that the document was checked out to.</param>
-        public void NotifyDraftCheckedIn(Document document, SystemUser userCheckingIn)
+        public void NotifyDraftCheckedIn(Document document, Models.Domain.User userCheckingIn)
         {
             var draftRevision = document.GetUnpublishedRevision();
 
@@ -181,7 +180,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="document">The document containing the draft that the user is requesting to publish.</param>
         /// <param name="userRequestingPublish">The user that is requesting a draft be publish.</param>
-        public void NotifyDraftPublishRequest(Document document, SystemUser userRequestingPublish)
+        public void NotifyDraftPublishRequest(Document document, Models.Domain.User userRequestingPublish)
         {
             var draftRevision = document.GetUnpublishedRevision();
 
@@ -241,7 +240,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="document">The document containing the draft that the user is rejecting.</param>
         /// <param name="userRejectingDraft">The user that is rejecting the draft.</param>
-        public void NotifyDraftRejection(Document document, SystemUser userRejectingDraft, string reason)
+        public void NotifyDraftRejection(Document document, Models.Domain.User userRejectingDraft, string reason)
         {
             var draftRevision = document.GetUnpublishedRevision();
 
@@ -274,7 +273,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="draftRevision">The draft revision to notify users about.</param>
         /// <returns>IEnumerable of users to notify.</returns>
-        private IEnumerable<User> GetUsersToNotifyForDraftPublishRequest(Revision draftRevision)
+        private IEnumerable<Models.Domain.User> GetUsersToNotifyForDraftPublishRequest(Revision draftRevision)
         {
             var hodsInGroup = GetHoDsInGroupOfRevision(draftRevision);
 
@@ -291,9 +290,9 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="draftRevision">The draft revision to notify users about.</param>
         /// <returns>IEnumerable of users to notify.</returns>
-        private IEnumerable<User> GetUsersToNotifyForDraft(Revision draftRevision)
+        private IEnumerable<Models.Domain.User> GetUsersToNotifyForDraft(Revision draftRevision)
         {
-            var notificationUsers = default(IEnumerable<User>);
+            var notificationUsers = default(IEnumerable<Models.Domain.User>);
 
             if (draftRevision.Document is CapabilityTeamDocument)
             {
@@ -319,7 +318,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="draftRevision">The draft revision to notify users about.</param>
         /// <returns>IEnumerable of users to notify.</returns>
-        private IEnumerable<User> GetUsersToNotifyForImsDraft(Revision draftRevision)
+        private IEnumerable<Models.Domain.User> GetUsersToNotifyForImsDraft(Revision draftRevision)
         {
             // Filter list down to only users with the same entity as the document's owner.
             var draftUsers = GetDraftCollaborators(draftRevision);
@@ -332,7 +331,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="draftRevision">The draft revision to notify users about.</param>
         /// <returns>IEnumerable of users to notify.</returns>
-        private IEnumerable<User> GetUsersToNotifyForCapabilityTeamDraft(Revision draftRevision)
+        private IEnumerable<Models.Domain.User> GetUsersToNotifyForCapabilityTeamDraft(Revision draftRevision)
         {
             var usersInGroup = GetUsersInGroup(draftRevision);
 
@@ -352,9 +351,9 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="draftRevision">The draft revision to get collaborators of.</param>
         /// <returns>Enumerable of users that are collaborators, or empty enumerable if there is no active collaboration.</returns>
-        private static IEnumerable<User> GetDraftCollaborators(Revision draftRevision)
+        private static IEnumerable<Models.Domain.User> GetDraftCollaborators(Revision draftRevision)
         {
-            IEnumerable<User> collaborators = new List<User>();
+            IEnumerable<Models.Domain.User> collaborators = new List<Models.Domain.User>();
 
             if (draftRevision.ActiveCollaboration != null)
             {
@@ -370,7 +369,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="draftRevision">Revision to get the group HoDs for.</param>
         /// <returns>HoDs of the group of the draft revision.</returns>
-        private IEnumerable<User> GetHoDsInGroupOfRevision(Revision draftRevision)
+        private IEnumerable<Models.Domain.User> GetHoDsInGroupOfRevision(Revision draftRevision)
         {
             var associatedGroup = draftRevision.Meeting.Group;
 
@@ -385,7 +384,7 @@ namespace Nato.Cms.Domain.Services
             return usersInGroup;
         }
 
-        private IEnumerable<User> GetUsersInGroup(Revision draftRevision)
+        private IEnumerable<Models.Domain.User> GetUsersInGroup(Revision draftRevision)
         {
             var associatedGroup = draftRevision.Meeting.Group;
 
@@ -405,7 +404,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="user">The user to check the email notifications of.</param>
         /// <param name="group">The group the notification is for.</param>
         /// <returns>True if user has email notifications enabled in the group, false otherwise.</returns>
-        private bool IsRecieveEmailNotificationsOn(User user, Group group)
+        private bool IsRecieveEmailNotificationsOn(Models.Domain.User user, Group group)
         {
             // default to true as fail safe.  If the user isn't part of the group send email anyway
             var emailNotificationOn = true;

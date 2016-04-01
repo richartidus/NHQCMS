@@ -3,8 +3,6 @@ using Moq;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.Tests.MockModels;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests.MockModels;
@@ -48,7 +46,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
             try
             {
-                collaborationService.AddMessageToCollaboration(null, "This is a message", It.IsAny<SystemUser>());
+                collaborationService.AddMessageToCollaboration(null, "This is a message", It.IsAny<User>());
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException ex)
@@ -61,7 +59,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         /// Ensure that providing null instead of a system user throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
-        public void AddMessageToCollaboration_GivenNullSystemUser_ThrowsArgumentNullException()
+        public void AddMessageToCollaboration_GivenNullUser_ThrowsArgumentNullException()
         {
             var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
             var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision());
@@ -87,7 +85,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
             var collaborationService = new CollaborationService(_unitOfWork.Object, _mailSender.Object, It.IsAny<ILogger>());
             var collaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision());
 
-            collaborationService.AddMessageToCollaboration(collaboration, string.Empty, SystemUserModels.GetValidSystemUser());
+            collaborationService.AddMessageToCollaboration(collaboration, string.Empty, UserModels.GetValidUser());
 
             documentCollaborationRepo.Verify(repo => repo.Save(It.IsAny<DocumentCollaboration>()), Times.Never);
         }
@@ -99,7 +97,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService
         public void AddMessageToCollaboration_GivenMessage_SavesMessageWithIntendedProperties()
         {
             var collaborationMessageContent = "This is an example message that is be added to the collaboration.";
-            var messageUser = SystemUserModels.GetValidSystemUser();
+            var messageUser = UserModels.GetValidUser();
             var itemToBeSaved = default(CollaborationMessage);
             var collaborationMessageRepo = new Mock<GenericRepository<CollaborationMessage>>();
             collaborationMessageRepo.Setup(repo => repo.Save(It.IsAny<CollaborationMessage>()))

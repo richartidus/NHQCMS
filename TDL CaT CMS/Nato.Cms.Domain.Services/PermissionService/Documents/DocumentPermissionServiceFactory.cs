@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <summary>
         /// The user to check the permissions of.
         /// </summary>
-        private readonly SystemUser m_systemUser;
+        private readonly User m_user;
 
         /// <summary>
         /// Repository for database interaction
@@ -29,14 +29,14 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// Creates a new factory to get document permission services for a document.
         /// </summary>
         /// <param name="permissionChecker">The permission checker the services will use.</param>
-        /// <param name="systemUser">The user to check the permissions against.</param>
+        /// <param name="user">The user to check the permissions against.</param>
         public DocumentPermissionServiceFactory(
             UnitOfWork unitOfWork,
             IPermissionChecker permissionChecker,
-            SystemUser systemUser)
+            User user)
         {
             m_permissionChecker = permissionChecker;
-            m_systemUser = systemUser;
+            m_user = user;
             m_unitOfWork = unitOfWork;
         }
 
@@ -53,14 +53,14 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             {
                 documentPermissionService = new CapabilityTeamDocumentPermissionService(
                     m_permissionChecker,
-                    m_systemUser);
+                    m_user);
             }
             else if (document is ImsDocument)
             {
                 documentPermissionService = new ImsDocumentPermissionService(
                     m_unitOfWork,
                     m_permissionChecker,
-                    m_systemUser);
+                    m_user);
             }
             else
             {

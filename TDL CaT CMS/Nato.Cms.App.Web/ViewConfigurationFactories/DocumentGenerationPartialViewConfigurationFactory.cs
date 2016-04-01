@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <summary>
         /// User the view is being built for.
         /// </summary>
-        private readonly SystemUser _currentUser;
+        private readonly User _currentUser;
 
         /// <summary>
         /// Service for accessing IMS header logos.
@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.ViewConfigurationFactories
         /// <param name="group">Group document is being generated from.</param>
         public DocumentGenerationPartialViewConfigurationFactory(
             UnitOfWork unitOfWork,
-            SystemUser currentUser,
+            User currentUser,
             IImsHeaderLogoService imsHeaderLogoService,
             Group group)
         {

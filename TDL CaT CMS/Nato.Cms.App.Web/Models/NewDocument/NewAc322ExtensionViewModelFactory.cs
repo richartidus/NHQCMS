@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="imsHeaderLogoService">Service to use when accessing IMS header logos.</param>
         public NewAc322ExtensionViewModelFactory(
             UnitOfWork unitOfWork,
-            SystemUser currentUser,
+            User currentUser,
             Group sourceGroup,
             Ac322Document document,
             IImsHeaderLogoService imsHeaderLogoService)
