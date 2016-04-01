@@ -47,15 +47,15 @@ namespace Nato.Cms.Domain.Services.Tests
         public void NotifyDraftCheckedOut_GivenDocument_EmailContainsTheDocumentNumber()
         {
             var document = NewDocument();
-            var User = UserModels.GetValidUser();
+            var user = UserModels.GetValidUser();
             var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
                 "Draft document '{0}' has been checked out by {1} {2}.",
                 document.DocumentNumber,
-                User.FirstName,
-                User.LastName);
+                user.FirstName,
+                user.LastName);
 
-            notificationService.NotifyDraftCheckedOut(document, User);
+            notificationService.NotifyDraftCheckedOut(document, user);
 
             Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
         }
@@ -68,15 +68,15 @@ namespace Nato.Cms.Domain.Services.Tests
         public void NotifyDraftCheckOutDiscarded_GivenDocument_EmailContainsTheDocumentNumber()
         {
             var document = NewDocument();
-            var User = UserModels.GetValidUser();
+            var user = UserModels.GetValidUser();
             var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
-                        "The check out on draft document '{0}' has been discarded by {1} {2}.",
-                        document.DocumentNumber,
-                        User.FirstName,
-                        User.LastName);
+                "The check out on draft document '{0}' has been discarded by {1} {2}.",
+                document.DocumentNumber,
+                user.FirstName,
+                user.LastName);
 
-            notificationService.NotifyDraftCheckOutDiscarded(document, User);
+            notificationService.NotifyDraftCheckOutDiscarded(document, user);
 
             Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
         }
@@ -89,15 +89,15 @@ namespace Nato.Cms.Domain.Services.Tests
         public void NotifyDraftCheckedIn_GivenDocument_EmailContainsTheDocumentNumber()
         {
             var document = NewDocument();
-            var User = UserModels.GetValidUser();
+            var user = UserModels.GetValidUser();
             var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
-                    "Draft document '{0}' has been checked in by {1} {2}.",
-                    document.DocumentNumber,
-                    User.FirstName,
-                    User.LastName);
+                "Draft document '{0}' has been checked in by {1} {2}.",
+                document.DocumentNumber,
+                user.FirstName,
+                user.LastName);
 
-            notificationService.NotifyDraftCheckedIn(document, User);
+            notificationService.NotifyDraftCheckedIn(document, user);
 
             Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
         }
@@ -110,15 +110,15 @@ namespace Nato.Cms.Domain.Services.Tests
         public void NotifyDraftPublishRequest_GivenDocument_EmailContainsTheDocumentNumber()
         {
             var document = NewDocument();
-            var User = UserModels.GetValidUser();
+            var user = UserModels.GetValidUser();
             var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
-                        "{1} {2} has requested that draft document '{0}' should be published.",
-                        document.DocumentNumber,
-                        User.FirstName,
-                        User.LastName);
+                "{1} {2} has requested that draft document '{0}' should be published.",
+                document.DocumentNumber,
+                user.FirstName,
+                user.LastName);
 
-            notificationService.NotifyDraftPublishRequest(document, User);
+            notificationService.NotifyDraftPublishRequest(document, user);
 
             Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage.Trim()));
         }
@@ -152,17 +152,17 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             var reason = "There was a spelling mistake";
             var document = NewDocument();
-            var User = UserModels.GetValidUser();
+            var user = UserModels.GetValidUser();
             var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
                         "{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" +
                         Environment.NewLine + "{3}",
                         document.DocumentNumber,
-                        User.FirstName,
-                        User.LastName,
+                        user.FirstName,
+                        user.LastName,
                         reason);
 
-            notificationService.NotifyDraftRejection(document, User, reason);
+            notificationService.NotifyDraftRejection(document, user, reason);
 
             Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage.Trim()));
         }

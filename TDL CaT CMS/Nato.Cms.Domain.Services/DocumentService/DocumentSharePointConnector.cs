@@ -12,7 +12,6 @@ using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
@@ -20,6 +19,7 @@ using File = Nato.Cms.Models.Domain.File;
 using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using Nato.Cms.Models.Domain.Extensions;
+using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -223,7 +223,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return libraryList.RootFolder.Files;
         }
 
-        public void DraftDiscardCheckOut(Document document, Cms.Models.Domain.User userDiscarding)
+        public void DraftDiscardCheckOut(Document document, CmsUser userDiscarding)
         {
             var revision = GetDraftRevision(document);
             var file = GetDraftRevisionFile(revision);
@@ -242,7 +242,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
         }
 
-        private bool IsCollaboratorOriginator(Revision revision, Cms.Models.Domain.User User)
+        private bool IsCollaboratorOriginator(Revision revision, CmsUser User)
         {
             var returnValue = false;
             if (revision.ActiveCollaboration != null)
@@ -270,7 +270,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="document"></param>
         /// <param name="discardingUser"></param>
-        public void ForceDiscardCheckout(Document document, Cms.Models.Domain.User discardingUser)
+        public void ForceDiscardCheckout(Document document, CmsUser discardingUser)
         {
             var revision = GetDraftRevision(document);
             var file = GetDraftRevisionFile(revision);
@@ -288,7 +288,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
         }
 
-        private bool FileIsCheckedOutToUser(SharePointFile file, Cms.Models.Domain.User user)
+        private bool FileIsCheckedOutToUser(SharePointFile file, CmsUser user)
         {
             var checkedOutToUser = false;
 
@@ -324,7 +324,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="document">The document containing the draft to check out.</param>
         /// <param name="user">The user to check the draft out to.</param>
-        public void DraftCheckOut(Document document, Cms.Models.Domain.User user)
+        public void DraftCheckOut(Document document, CmsUser user)
         {
             var revision = GetDraftRevision(document);
 
@@ -440,7 +440,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             Revision draftRevision,
             HttpPostedFileBase postedFile,
             string checkInComment,
-            Cms.Models.Domain.User author)
+            CmsUser author)
         {
             var fileType = m_unitOfWork.GetRepository<FileType>()
                 .GetFileTypeFromFileName(postedFile.FileName);
@@ -461,7 +461,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             FileType fileType,
             Stream fileStream,
             string checkInComment,
-            Cms.Models.Domain.User author)
+            CmsUser author)
         {
             try
             {
@@ -502,7 +502,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             FileType fileType,
             Stream fileStream,
             string checkInComment,
-            Cms.Models.Domain.User author)
+            CmsUser author)
         {
             CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
             var cmsFile = new File(draftRevision.DocumentNumberForRevision, fileType, author);
@@ -572,7 +572,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
         }
 
-        public Stream GetDraftStream(Revision draftRevision, Cms.Models.Domain.User userRequesting)
+        public Stream GetDraftStream(Revision draftRevision, CmsUser userRequesting)
         {
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
                 m_unitOfWork,
@@ -596,7 +596,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>The file requested from SharePoint.</returns>
         /// <exception cref="RevisionFileNotFoundException">File does not exist in SharePoint.</exception>
         /// <exception cref="BasePermissionException">Thrown if requesting user does not have permission to access the file.</exception>
-        public Stream GetRevisionStream(Revision revision, Cms.Models.Domain.User userRequesting)
+        public Stream GetRevisionStream(Revision revision, CmsUser userRequesting)
         {
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
                 m_unitOfWork,

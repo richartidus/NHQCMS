@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
+using CmsUser = Nato.Cms.Models.Domain.User;
 using CmsGroup = Nato.Cms.Models.Domain.Group;
 using File = Microsoft.SharePoint.Client.File;
 using Nato.Cms.Models.Domain.Extensions;
@@ -65,7 +66,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="group">The group the drafts belong to.</param>
         /// <param name="user">The user that needs permissions to work with the drafts.</param>
         /// <returns>IEnumerable of draft revisions that the user has permission to work with.</returns>
-        public IEnumerable<Revision> GetUnpublishedRevisionsForUser(CmsGroup group, Cms.Models.Domain.User user)
+        public IEnumerable<Revision> GetUnpublishedRevisionsForUser(CmsGroup group, CmsUser user)
         {
             var unpublishedRevisions = m_unitOfWork.GetRepository<Revision>().Get(
                 revision =>
@@ -92,7 +93,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>List of revisions without revisions that the user cannot view.</returns>
         private IEnumerable<Revision> FilterUnpublishedRevisionByPermission(
             IEnumerable<Revision> unpublishedRevisions,
-            Cms.Models.Domain.User user,
+            CmsUser user,
             CmsGroup group)
         {
             var groupAccount = group.GetAccountForUser(user);
