@@ -3,7 +3,7 @@ using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Filters;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests.Filters
 {
@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Tests.Filters
             var passedLogEntry = default(LogEntry);
 
             var mockLogger = new Mock<ILogger>();
-            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>()))
+            mockLogger.Setup(logger => logger.Log(It.IsAny<ILogEntry>()))
                 .Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
             var mockContext = GetMockedContext<ActionExecutingContext>();
             var logFilter = new GlobalActionLogFilterAttribute(mockLogger.Object);
@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Tests.Filters
             var passedLogEntry = default(LogEntry);
 
             var mockLogger = new Mock<ILogger>();
-            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>()))
+            mockLogger.Setup(logger => logger.Log(It.IsAny<ILogEntry>()))
                 .Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
             var mockContext = GetMockedContext<ActionExecutedContext>();
             var logFilter = new GlobalActionLogFilterAttribute(mockLogger.Object);
@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Tests.Filters
             var passedLogEntry = default(LogEntry);
 
             var mockLogger = new Mock<ILogger>();
-            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>()))
+            mockLogger.Setup(logger => logger.Log(It.IsAny<ILogEntry>()))
                 .Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
             var mockContext = GetMockedContext<ResultExecutingContext>();
             var logFilter = new GlobalActionLogFilterAttribute(mockLogger.Object);
@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Tests.Filters
             var passedLogEntry = default(LogEntry);
 
             var mockLogger = new Mock<ILogger>();
-            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>()))
+            mockLogger.Setup(logger => logger.Log(It.IsAny<ILogEntry>()))
                 .Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
             var mockContext = GetMockedContext<ResultExecutedContext>();
             var logFilter = new GlobalActionLogFilterAttribute(mockLogger.Object);
@@ -106,7 +106,7 @@ namespace Nato.Cms.App.Web.Tests.Filters
         /// <param name="expectedMethod">The method name that should be in the log message.</param>
         private void AssertLogEntryIsCorrect(LogEntry entry, string expectedMethod)
         {
-            Assert.AreEqual(LogEntry.LogType.Trace.ToString(), entry.Level);
+            Assert.AreEqual(LogType.Trace.ToString(), entry.Level);
 
             var logMessage = LogMessageToDictionary(entry.Message);
             Assert.AreEqual(SAMPLE_CONTROLLER_NAME, logMessage["Controller"]);

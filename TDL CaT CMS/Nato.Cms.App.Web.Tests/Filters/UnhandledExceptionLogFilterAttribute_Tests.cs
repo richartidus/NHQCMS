@@ -3,7 +3,7 @@ using System.Web.Routing;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Filters;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests.Filters
 {
@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Tests.Filters
             var passedLogEntry = default(LogEntry);
 
             var mockLogger = new Mock<ILogger>();
-            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>()))
+            mockLogger.Setup(logger => logger.Log(It.IsAny<ILogEntry>()))
                 .Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
             var mockContext = GetMockContextWithException();
 
@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Tests.Filters
 
             exceptionFilter.OnException(mockContext.Object);
 
-            Assert.AreEqual(LogEntry.LogType.Fatal.ToString(), passedLogEntry.Level);
+            Assert.AreEqual(LogType.Fatal.ToString(), passedLogEntry.Level);
             Assert.IsTrue(passedLogEntry.Message.Contains(SAMPLE_EXCEPTION_MESSAGE));
             Assert.IsTrue(passedLogEntry.Message.Contains(SAMPLE_EXCEPTION_STACK_TRACE));
         }

@@ -1,5 +1,5 @@
 ﻿using System.Data.Entity.ModelConfiguration;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {

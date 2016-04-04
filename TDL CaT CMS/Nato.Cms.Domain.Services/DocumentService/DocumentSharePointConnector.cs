@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Web;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;

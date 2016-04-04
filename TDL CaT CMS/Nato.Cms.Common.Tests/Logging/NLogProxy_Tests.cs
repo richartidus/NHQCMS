@@ -1,11 +1,11 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.Common.Tests.Logging
 {
     /// <summary>
-    /// Integration tests for the <see cref="NLogProxy"/> class.
+    /// Integration tests for the <see cref="NLogLogger"/> class.
     /// </summary>
     [TestClass]
     public class NLogProxy_Tests
@@ -16,14 +16,14 @@ namespace Nato.Cms.Common.Tests.Logging
         [TestMethod]
         public void LogSilentlyFails_Test()
         {
-            var proxy = new NLogProxy(null);
+            var proxy = new NLogLogger(null);
 
-            var logEntry = new LogEntry
+            ILogEntry logEntry = new LogEntry
             {
                 Message = "Test log entry."
             };
 
-            foreach (var level in Enum.GetValues(typeof(LogEntry.LogType)))
+            foreach (var level in Enum.GetValues(typeof(LogType)))
             {
                 logEntry.Level = level.ToString();
                 proxy.Log(logEntry);
@@ -36,7 +36,7 @@ namespace Nato.Cms.Common.Tests.Logging
         [TestMethod]
         public void ConstructorSilentlyFailsOnNullLogger_Test()
         {
-            var proxy = new NLogProxy(null);
+            var proxy = new NLogLogger(null);
         }
 
         /// <summary>
@@ -45,7 +45,7 @@ namespace Nato.Cms.Common.Tests.Logging
         [TestMethod]
         public void ConstructorSilentlyFailsWithNullParams_Test()
         {
-            var proxy = new NLogProxy(null, null);
+            var proxy = new NLogLogger(null, null);
 
             proxy.Fatal("This tests to make sure there are no uncaught exceptions.");
         }

@@ -7,7 +7,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Editors.MatrixTable;
 using Nato.Cms.App.Web.Models.Permissions;
 using Nato.Cms.Common.Helpers;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;

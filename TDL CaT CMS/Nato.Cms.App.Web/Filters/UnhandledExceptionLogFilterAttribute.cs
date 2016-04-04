@@ -2,7 +2,7 @@
 using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 
 namespace Nato.Cms.App.Web.Filters

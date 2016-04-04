@@ -152,6 +152,10 @@
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Domain.Models</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Logging\Nato.Cms.Logging.csproj">
+      <Project>{928e74b9-3ec7-4bdd-9a89-6462743ef162}</Project>
+      <Name>Nato.Cms.Logging</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj">
       <Project>{FC8F83C4-443B-4665-ACB8-935B1066E8AA}</Project>
       <Name>Nato.Cms.SharePoint</Name>
