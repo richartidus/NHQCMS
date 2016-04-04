@@ -58,7 +58,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Logging\Nato.Cms.Logging.csproj">
+    <ProjectReference Include="..\Nato.Cms.Logging\Nato.Cms.Logging.csproj">
       <Project>{928e74b9-3ec7-4bdd-9a89-6462743ef162}</Project>
       <Name>Nato.Cms.Logging</Name>
     </ProjectReference>
