@@ -59,7 +59,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Service to write log messages with.</param>
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="membershipService">Service to access ASP.NET membership data.</param>
-        /// <param name="profileService">Service to access ASP.NET profile data.</param>
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
         public UserController(

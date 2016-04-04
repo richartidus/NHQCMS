@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Mvc;
-using System.Web.Security;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -43,8 +42,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var userEmail = Membership.GetUser().Email.ToLower();
-
                 var currentUser = GetCurrentUser();
                 var groups = currentUser.GetActiveGroups();
 
@@ -56,7 +53,7 @@ namespace Nato.Cms.App.Web.Controllers
                     UnreadNotifications =
                         GetRepository<Notification>()
                             .Get()
-                            .Where(x => x.User.Email.ToLower() == userEmail && x.Read == false)
+                            .Where(x => x.User.Email.ToLower() == currentUser.Email && x.Read == false)
                             .OrderByDescending(x => x.Time),
                     CurrentUserIsSuperUser = currentUser.SuperUser,
                     CurrentUserIsNatoHqStaff = currentUser.IsNatoHqStaff(),

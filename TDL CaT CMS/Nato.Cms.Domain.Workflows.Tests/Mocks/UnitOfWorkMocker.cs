@@ -1,11 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Security;
 using Moq;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.NTDLIP;
@@ -268,36 +266,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return mockConfigItem;
         }
 
-        public static Mock<IMembershipService> MockMembershipService()
-        {
-            var existingUsernames = new List<string>
-            {
-                "NewmanB01",
-                "NewmanB02",
-                "MaddersonJ01"
-            };
-
-            var mockMembershipUser = new Mock<MembershipUser> { DefaultValue = DefaultValue.Mock };
-            mockMembershipUser.Setup(u => u.ProviderUserKey).Returns(USER_GUID);
-
-            var mockMembershipService = new Mock<IMembershipService>();
-
-            mockMembershipService.Setup(set => set.GetUser(It.IsAny<string>())).Returns(
-                (string s) =>
-                {
-                    if (existingUsernames.Contains(s))
-                    {
-                        return mockMembershipUser.Object;
-                    }
-
-                    return null;
-                });
-
-            mockMembershipService.Setup(set => set.GetUser()).Returns(mockMembershipUser.Object);
-
-            return mockMembershipService;
-        }
-
         public static Mock<GenericRepository<VotingPeriod>> MockVotingPeriodSetup()
         {
             Meeting meeting1 = MockMeetingSetup().Object.Get(1);
@@ -434,119 +402,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockRoleSetup.Setup(r => r.Get(114)).Returns(roles[5]);
 
             return mockRoleSetup;
-        }
-
-        public static IEnumerable<DataLinkImplementationDetail> MockPlatformDataPrioritySetup()
-        {
-            var priorityOne = new DataLinkImplementationPriority("Primary", 1);
-            var priorityTwo = new DataLinkImplementationPriority("Secondary", 2);
-            var priorityThree = new DataLinkImplementationPriority("Tertiary", 3);
-
-            List<DataLinkImplementationDetail> platformDataLinks = new List<DataLinkImplementationDetail>
-            {
-                new DataLinkImplementationDetail(
-                    MockPlatformSetup().Object.Get(1),
-                    MockDataLinkSetup().Object.Get(1),
-                    priorityTwo,
-                    18)
-                {
-                    StartDate = DateTime.Parse("2015-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2029-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(
-                    MockPlatformSetup().Object.Get(1),
-                    MockDataLinkSetup().Object.Get(1),
-                    priorityOne,
-                    20)
-                {
-                    StartDate = DateTime.Parse("2010-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2014-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(
-                    MockPlatformSetup().Object.Get(2),
-                    MockDataLinkSetup().Object.Get(1),
-                    priorityThree,
-                    26)
-                {
-                    StartDate = DateTime.Parse("2013-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2029-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(
-                    MockPlatformSetup().Object.Get(3),
-                    MockDataLinkSetup().Object.Get(1),
-                    priorityThree,
-                    28)
-                {
-                    StartDate = DateTime.Parse("2015-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2099-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(
-                    MockPlatformSetup().Object.Get(4),
-                    MockDataLinkSetup().Object.Get(1),
-                    priorityThree,
-                    32)
-                {
-                    StartDate = DateTime.Parse("2016-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2099-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(
-                    MockPlatformSetup().Object.Get(3),
-                    MockDataLinkSetup().Object.Get(1),
-                    priorityTwo,
-                    50)
-                {
-                    StartDate = DateTime.Parse("2013-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2014-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(
-                    MockPlatformSetup().Object.Get(5),
-                    MockDataLinkSetup().Object.Get(1),
-                    priorityTwo,
-                    51)
-                {
-                    StartDate = DateTime.Parse("2016-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2099-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(
-                    MockPlatformSetup().Object.Get(4),
-                    MockDataLinkSetup().Object.Get(1),
-                    priorityTwo,
-                    59)
-                {
-                    StartDate = DateTime.Parse("2012-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2015-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(
-                    MockPlatformSetup().Object.Get(3),
-                    MockDataLinkSetup().Object.Get(1),
-                    priorityOne,
-                    68)
-                {
-                    StartDate = DateTime.Parse("2010-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2012-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                },
-                new DataLinkImplementationDetail(
-                    MockPlatformSetup().Object.Get(6),
-                    MockDataLinkSetup().Object.Get(1),
-                    priorityOne,
-                    129)
-                {
-                    StartDate = DateTime.Parse("2010-01-01 00:00:00.000"),
-                    EndDate = DateTime.Parse("2011-01-01 00:00:00.000"),
-                    Status = DataLinkImplementationStatus.Yellow,
-                }
-            };
-
-            return platformDataLinks;
         }
     }
 }

@@ -1,10 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
-using System.Web.Security;
 using Moq;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -86,7 +84,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
             {
                 Abbreviation = "GBR",
                 ShortAbbreviation = "UK",
-                Communities = new List<Community>() { GetMockCommunity() }
+                Communities = new List<Community> { GetMockCommunity() }
             };
 
             return mockNation;
@@ -151,30 +149,6 @@ namespace Nato.Cms.App.Web.Tests.TestShared
             };
 
             return mockGroup;
-        }
-
-        /// <summary>
-        /// Gets a mocked membership user.
-        /// </summary>
-        /// <returns>Mock membership user.</returns>
-        public static MembershipUser GetMockMembershipUser()
-        {
-            var mockMembershipUser = new Mock<MembershipUser> { DefaultValue = DefaultValue.Mock };
-            mockMembershipUser.Setup(user => user.ProviderUserKey).Returns(MOCK_USER_GUID);
-
-            return mockMembershipUser.Object;
-        }
-
-        /// <summary>
-        /// Gets a mock membership service with a mock user.
-        /// </summary>
-        /// <returns>Gets a mock membership service with a mock current user in it.</returns>
-        public static Mock<IMembershipService> GetMockMembershipService()
-        {
-            var mockMembershipService = new Mock<IMembershipService>();
-            mockMembershipService.Setup(membership => membership.GetUser()).Returns(GetMockMembershipUser());
-
-            return mockMembershipService;
         }
     }
 }

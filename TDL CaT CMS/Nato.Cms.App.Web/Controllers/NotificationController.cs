@@ -44,10 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Open(int id)
         {
             ActionResult action;
-            var currentUser =
-                GetRepository<User>()
-                    .Get()
-                    .FirstOrDefault(x => x.Email.ToLower() == Membership.GetUser().Email.ToLower());
+            var currentUser = GetCurrentUser();
 
             var notification = GetRepository<Notification>().Get(id);
 
@@ -92,10 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Delete(int id)
         {
             ActionResult action;
-            var currentUser =
-                GetRepository<User>()
-                    .Get()
-                    .FirstOrDefault(x => x.Email.ToLower() == Membership.GetUser().Email.ToLower());
+            var currentUser = GetCurrentUser();
 
             var notification = GetRepository<Notification>().Get(id);
 

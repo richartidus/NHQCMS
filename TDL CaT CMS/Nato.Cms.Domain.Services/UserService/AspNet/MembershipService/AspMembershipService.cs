@@ -68,15 +68,6 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         }
 
         /// <summary>
-        /// Commits change to a MembershipUser to the underlying data store.
-        /// </summary>
-        /// <param name="membershipUser">The membership user and data to save.</param>
-        public void UpdateUser(MembershipUser membershipUser)
-        {
-            Membership.UpdateUser(membershipUser);
-        }
-
-        /// <summary>
         /// Changes the password for the underlying ASP.NET membership user.
         /// </summary>
         /// <param name="membershipUser">The Membership User to change the password for.</param>

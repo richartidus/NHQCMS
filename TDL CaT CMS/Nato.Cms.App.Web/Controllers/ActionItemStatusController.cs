@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Controllers
         private List<Meeting> meetingsWithOpenActionItems = new List<Meeting>();
 
         /// <summary>
-        /// Part constructed (membershipService and profileService) by Ninject.
+        /// Initializes a new instance of the <see cref="ActionItemStatusController"/> class.
         /// </summary>
         public ActionItemStatusController(
             ILogger logger,

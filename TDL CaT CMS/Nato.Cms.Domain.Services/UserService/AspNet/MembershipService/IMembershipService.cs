@@ -45,12 +45,6 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         bool DeleteUser(string userName);
 
         /// <summary>
-        /// Commits change to a MembershipUser to the underlying data store.
-        /// </summary>
-        /// <param name="membershipUser">The membership user and data to save.</param>
-        void UpdateUser(MembershipUser membershipUser);
-
-        /// <summary>
         /// Changes the password for the underlying ASP.NET membership user.
         /// </summary>
         /// <param name="membershipUser">The Membership User to change the password for.</param>
