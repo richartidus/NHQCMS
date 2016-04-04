@@ -197,15 +197,11 @@
     <Compile Include="SupportStaffServices\SupportStaffService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\IMembershipService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\AspMembershipService.cs" />
-    <Compile Include="UserService\AspNet\ProfileService\IProfileService.cs" />
-    <Compile Include="UserService\AspNet\ProfileService\ProfileService.cs" />
     <Compile Include="UrlService\MvcUrlService.cs" />
     <Compile Include="UrlService\IUrlService.cs" />
     <Compile Include="NotificationService.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="UserService\AspNet\IUserProfile.cs" />
     <Compile Include="UserService\AspNet\MembershipUserHelper.cs" />
-    <Compile Include="UserService\AspNet\UserProfile.cs" />
     <Compile Include="UserService\Exceptions\GroupAccountExistsException.cs" />
     <Compile Include="UserService\Exceptions\PasswordRequirementException.cs" />
     <Compile Include="UserService\Exceptions\UserNotFoundException.cs" />

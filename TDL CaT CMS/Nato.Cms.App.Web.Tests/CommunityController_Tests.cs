@@ -4,8 +4,6 @@ using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 
@@ -27,9 +25,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new CommunityController(
                 MockObject.Get<ILogger>(),
-                mockContext.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                mockContext.Object);
             var view = controller.Index() as ViewResult;
 
             Assert.IsNotNull(view);
@@ -46,9 +42,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new CommunityController(
                 MockObject.Get<ILogger>(),
-                mockContext.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                mockContext.Object);
             var view = controller.New() as ViewResult;
 
             Assert.IsNotNull(view);
@@ -82,9 +76,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new CommunityController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                mockFacade.Object);
             foreach (var model in testViewModels)
             {
                 controller.New(model);
@@ -119,9 +111,7 @@ namespace Nato.Cms.App.Web.Tests
             mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
             var controller = new CommunityController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                mockUnitOfWork.Object);
             foreach (var model in testViewModels)
             {
                 controller.Update(model);

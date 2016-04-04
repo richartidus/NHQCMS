@@ -14,9 +14,7 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
@@ -51,6 +49,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IUrlService _urlService;
 
         /// <summary>
+        /// Service for working with ASP.NET membership.
+        /// </summary>
+        private readonly IMembershipService _membershipService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="UserController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
@@ -63,13 +66,13 @@ namespace Nato.Cms.App.Web.Controllers
             ILogger logger,
             UnitOfWork unitOfWork,
             IMembershipService membershipService,
-            IProfileService profileService,
             IUrlService urlService,
             IMailHandler mailHandler)
-            : base(logger, unitOfWork, membershipService, profileService)
+            : base(logger, unitOfWork)
         {
             _urlService = urlService;
             _mailHandler = mailHandler;
+            _membershipService = membershipService;
         }
 
         /// <summary>
@@ -442,10 +445,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="requestedId">ID of the requested user.</param>
         private void CheckUserCanViewDetails(int requestedId)
         {
-            var currentUserKey = Convert.ToString(MembershipService.GetUser().ProviderUserKey);
-            var currentUserGuid = new Guid(currentUserKey);
-
-            var currentUser = GetRepository<User>().Get(user => user.AspNetMembershipId == currentUserGuid).First();
+            var currentUser = GetCurrentUser();
 
             if (currentUser.Id == requestedId || currentUser.SuperUser)
             {
@@ -455,7 +455,7 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUserAdminGroups = GetRepository<Account>().Get(
                 account =>
                     account.Status == Account.AccountStatus.Activated
-                    && account.User.AspNetMembershipId == currentUserGuid
+                    && account.User.Id == currentUser.Id
                     && (account.Role == Role.GroupManager || account.Role == Role.Administrator));
 
             var requestedUser = GetRepository<User>().Get(requestedId);
@@ -631,7 +631,7 @@ namespace Nato.Cms.App.Web.Controllers
                         .Get(user => user.CreationToken == model.CreationToken)
                         .SingleOrDefault();
 
-                    var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), MembershipService, User);
+                    var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), _membershipService, User);
                     membershipUserHelper.CreateUser(model.NewPassword);
 
                     // TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
@@ -1079,8 +1079,8 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var membershipUser = MembershipService.GetUser(GetCurrentUser().AspNetMembershipId);
-                    MembershipService.ChangePassword(membershipUser, viewModel.CurrentPassword, viewModel.NewPassword);
+                    var membershipUser = _membershipService.GetUser(GetCurrentUser().AspNetMembershipId);
+                    _membershipService.ChangePassword(membershipUser, viewModel.CurrentPassword, viewModel.NewPassword);
                     viewModel.ChangePasswordSuccess = true;
                 }
                 catch (MembershipPasswordException)

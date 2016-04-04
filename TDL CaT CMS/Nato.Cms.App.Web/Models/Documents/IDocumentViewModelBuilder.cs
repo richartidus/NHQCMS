@@ -1,9 +1,6 @@
 ﻿using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Documents
@@ -26,8 +23,6 @@ namespace Nato.Cms.App.Web.Models.Documents
             Document document,
             Cms.Models.Domain.User user,
             ClientContext sharePointContext,
-            IMembershipService membershipService,
-            IProfileService profileService,
             UnitOfWork unitOfWork,
             ILogger logger);
     }

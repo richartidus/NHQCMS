@@ -5,8 +5,6 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 
@@ -29,9 +27,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new ClassificationController(
                 MockObject.Get<ILogger>(),
-                mockContext.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                mockContext.Object);
             var view = controller.Index() as ViewResult;
 
             Assert.AreEqual("Index", view.ViewName);
@@ -47,9 +43,7 @@ namespace Nato.Cms.App.Web.Tests
             mockContext.RegisterMockRepository(new Mock<GenericRepository<Classification>>().Object);
             var controller = new ClassificationController(
                 MockObject.Get<ILogger>(),
-                mockContext.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                mockContext.Object);
             var view = controller.New() as ViewResult;
 
             Assert.AreEqual("New", view.ViewName);
@@ -80,9 +74,7 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.RegisterMockRepository(mockContext.Object);
             var controller = new ClassificationController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                mockFacade.Object);
             foreach (var model in testViewModels)
             {
                 controller.New(model);
@@ -117,9 +109,7 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.RegisterMockRepository(mockContext.Object);
             var controller = new ClassificationController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                mockFacade.Object);
             foreach (var model in testViewModels)
             {
                 controller.Update(model);

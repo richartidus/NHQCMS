@@ -7,7 +7,6 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
@@ -112,7 +111,6 @@ namespace Nato.Cms.App.Web.Tests
         private UserController GetControllerWithMockRepos()
         {
             var mockMembershipService = new Mock<IMembershipService>();
-            var mockProfileService = new Mock<IProfileService>();
             var mockMailHandler = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
 
@@ -132,7 +130,6 @@ namespace Nato.Cms.App.Web.Tests
                 mockLogger.Object,
                 mock.Object,
                 mockMembershipService.Object,
-                mockProfileService.Object,
                 mockUrlService.Object,
                 mockMailHandler.Object);
             return controller;

@@ -2,9 +2,6 @@
 using Nato.Cms.App.Web.Filters.Authorization.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.Enums;
 using Ninject;
 using Nato.Cms.Models.Domain.Extensions;

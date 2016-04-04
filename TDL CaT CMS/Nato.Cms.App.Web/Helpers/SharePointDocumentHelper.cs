@@ -1,11 +1,8 @@
 ﻿using System;
-using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Domain.Repositories.Extensions;
 using User = Nato.Cms.Models.Domain.User;
@@ -45,13 +42,9 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// Returns a boolean value as to whether the document is checked out to the user
         /// </summary>
-        /// <param name="membershipService">Membership service to retieve users for </param>
-        /// <param name="profileService">The profile service for a user</param>
         /// <param name="logger">The Logger, used to log messages </param>
         /// <returns></returns>
         public bool DocumentIsCheckedOutToUser(
-            IMembershipService membershipService,
-            IProfileService profileService,
             ILogger logger,
             User user)
         {

@@ -9,7 +9,6 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
-using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common.Logging;
@@ -24,8 +23,6 @@ using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -75,8 +72,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for working with DB data.</param>
-        /// <param name="membershipService">Service to use for interacting with ASP.NET membership.</param>
-        /// <param name="profileService">Service to use for interacting with ASP.NET profiles.</param>
         /// <param name="mailHandler">Service to use for sending emails.</param>
         /// <param name="urlService">Service to use for creating URLs to the system.</param>
         /// <param name="notificationService">Service to use for creating notifications.</param>
@@ -85,14 +80,12 @@ namespace Nato.Cms.App.Web.Controllers
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService,
             IMailHandler mailHandler,
             IUrlService urlService,
             INotificationService notificationService,
             IImsHeaderLogoService imsHeaderLogoService,
             IGroupLogoService groupLogoService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
             _urlService = urlService;
@@ -264,8 +257,6 @@ namespace Nato.Cms.App.Web.Controllers
                 requestedDocument,
                 GetCurrentUser(),
                 GetSharePointContext(),
-                MembershipService,
-                ProfileService,
                 UnitOfWork,
                 Logger);
             if (requestedDocument is ImsDocument
@@ -275,8 +266,6 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentHelper = new SharePointDocumentHelper(requestedDocument, UnitOfWork, GetSharePointContext());
                 var model = (ImsDocumentViewModelBase)viewModel;
                 model.IsCheckedOutToUser = documentHelper.DocumentIsCheckedOutToUser(
-                    MembershipService,
-                    ProfileService,
                     Logger,
                     GetCurrentUser());
                 result = View(builder.ViewName, model);

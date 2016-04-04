@@ -12,9 +12,6 @@ using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.NTDLIP;
@@ -30,10 +27,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     {
         public PlatformController(
             ILogger logger,
-            UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            UnitOfWork unitOfWork)
+            : base(logger, unitOfWork)
         {
         }
 

@@ -10,9 +10,6 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -47,15 +44,11 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         protected ILogger m_logger;
 
-        protected IMembershipService m_membershipService;
-
-        protected IProfileService m_profileService;
-
         protected ClientContext m_sharePointContext;
 
         protected UnitOfWork m_unitOfWork;
 
-        protected Cms.Models.Domain.User m_User;
+        protected CmsUser m_User;
 
         protected DocumentViewModel m_ViewModel;
 
@@ -72,18 +65,14 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns></returns>
         public DocumentViewModel Build(
             Document document,
-            Cms.Models.Domain.User user,
+            CmsUser user,
             ClientContext sharePointContext,
-            IMembershipService membershipService,
-            IProfileService profileService,
             UnitOfWork unitOfWork,
             ILogger logger)
         {
             m_Document = document;
             m_User = user;
             m_sharePointContext = sharePointContext;
-            m_membershipService = membershipService;
-            m_profileService = profileService;
             m_unitOfWork = unitOfWork;
             m_logger = logger;
             m_ViewModel = ConstructViewModel();

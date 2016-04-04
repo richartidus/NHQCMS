@@ -13,7 +13,6 @@ using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 
@@ -49,11 +48,6 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns></returns>
         private MeetingController MeetingControllerFactory(Mock<GenericRepository<Meeting>> mockMeetingRepo)
         {
-            var mockMembershipService = new Mock<IMembershipService>();
-            var mockMembershipUser = new Mock<MembershipUser>();
-            mockMembershipUser.SetupGet(x => x.ProviderUserKey).Returns("12341234-1234-1234-1234-123412341234");
-            mockMembershipService.Setup(set => set.GetUser()).Returns(mockMembershipUser.Object);
-
             var meetingToUpdate = new Meeting(
                 1,
                 DateTime.Parse("17/10/2011"),
@@ -120,9 +114,7 @@ namespace Nato.Cms.App.Web.Tests
             MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
             var meetingController = new MeetingController(
                 MockObject.Get<ILogger>(),
-                MockRepositoryFacade.Object,
-                mockMembershipService.Object,
-                MockObject.Get<IProfileService>());
+                MockRepositoryFacade.Object);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref meetingController);
 
@@ -233,9 +225,7 @@ namespace Nato.Cms.App.Web.Tests
             MockRepositoryFacade.RegisterMockRepository(groupRepo.Object);
             var controller = new MeetingController(
                 MockObject.Get<ILogger>(),
-                MockRepositoryFacade.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                MockRepositoryFacade.Object);
             var view = controller.Index(1) as ViewResult;
 
             Assert.IsNotNull(view);
@@ -256,9 +246,7 @@ namespace Nato.Cms.App.Web.Tests
             MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
             var controller = new MeetingController(
                 MockObject.Get<ILogger>(),
-                MockRepositoryFacade.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                MockRepositoryFacade.Object);
             var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpStatusErrorResult);

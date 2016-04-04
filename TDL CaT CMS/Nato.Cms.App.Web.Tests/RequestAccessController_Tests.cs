@@ -9,8 +9,6 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -172,8 +170,6 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new RequestAccessController(
                 mockLogger.Object,
                 mockUnitOfWork.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>(),
                 mockUrlService.Object,
                 mockMailHandler.Object);
 

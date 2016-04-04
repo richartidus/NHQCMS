@@ -4,8 +4,6 @@ using Nato.Cms.App.Web.Filters.Authorization.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Extensions;
@@ -28,16 +26,6 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         private readonly string m_idProperty;
 
         /// <summary>
-        /// Membership service for ASP.NET membership.
-        /// </summary>
-        private readonly IMembershipService m_membershipService;
-
-        /// <summary>
-        /// Profile service for working with ASP.NET profiles.
-        /// </summary>
-        private readonly IProfileService m_profileService;
-
-        /// <summary>
         /// The required role, if any.
         /// </summary>
         private readonly Role m_requiredRole;
@@ -56,15 +44,11 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// Requires a user to be in the passed group.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work for database access.</param>
-        /// <param name="membershipService">Membership service for ASP.NET membership.</param>
-        /// <param name="profileService">Profile service for working with ASP.NET profiles.</param>
         /// <param name="idProperty">The name of the property which holds the ID of the object to get the required group from.</param>
         /// <param name="groupIdSource">The source to resolve the group ID from.</param>
         /// <param name="requiredRole">The required role in the group (if any).</param>
         public RequireUserInGroupFilter(
             UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService,
             string idProperty,
             GroupIdSource groupIdSource,
             Role requiredRole)
@@ -73,8 +57,6 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             m_groupIdSource = groupIdSource;
             m_requiredRole = requiredRole;
             m_unitOfWork = unitOfWork;
-            m_membershipService = membershipService;
-            m_profileService = profileService;
         }
 
         /// <summary>

@@ -8,7 +8,6 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 
@@ -50,11 +49,6 @@ namespace Nato.Cms.Domain.Services.UserService
         private readonly IMembershipService _membershipService;
 
         /// <summary>
-        /// Service for profiles.
-        /// </summary>
-        private readonly IProfileService _profileService;
-
-        /// <summary>
         /// A builder for the body of the email to be sent.
         /// </summary>
         private readonly StringBuilder _emailBodyBuilder = new StringBuilder();
@@ -82,21 +76,18 @@ namespace Nato.Cms.Domain.Services.UserService
         /// <param name="urlService">Service for creating URLs.</param>
         /// <param name="logger">Service for logging.</param>
         /// <param name="membershipService">Service for memberships.</param>
-        /// <param name="profileService">Service for profiles.</param>
         public UserPasswordReset(
             UnitOfWork unitOfWork,
             IMailHandler mailHandler,
             IUrlService urlService,
             ILogger logger,
-            IMembershipService membershipService,
-            IProfileService profileService)
+            IMembershipService membershipService)
         {
             _unitOfWork = unitOfWork;
             _mailHandler = mailHandler;
             _urlService = urlService;
             _logger = logger;
             _membershipService = membershipService;
-            _profileService = profileService;
         }
 
         /// <summary>

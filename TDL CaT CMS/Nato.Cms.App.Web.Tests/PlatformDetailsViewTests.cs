@@ -5,10 +5,8 @@ using Moq;
 using Nato.Cms.App.Web.NTDLIP.Controllers;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
-using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain.NTDLIP;
 
@@ -39,13 +37,10 @@ namespace Nato.Cms.App.Web.Tests
             _mockUnitOfWork = MockPermissionObjectsHelper.GetMockUnitOfWork();
             _mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockPlatformSetup().Object);
             _mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockDocumentOwnerSetup().Object);
-
-            var mockMembershipService = UserMocks.GetMockMembershipService();
+            
             _controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                _mockUnitOfWork.Object,
-                mockMembershipService.Object,
-                MockObject.Get<IProfileService>());
+                _mockUnitOfWork.Object);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref _controller);
         }
@@ -147,15 +142,11 @@ namespace Nato.Cms.App.Web.Tests
 
         private PlatformController GetPlatformController()
         {
-            var mockMembershipService = MockPermissionObjectsHelper.GetMockMembershipService();
-            var mockProfile = new Mock<IProfileService>();
             var mockLogger = new Mock<ILogger>();
 
             var platformController = new PlatformController(
                 mockLogger.Object,
-                _mockUnitOfWork.Object,
-                mockMembershipService.Object,
-                mockProfile.Object);
+                _mockUnitOfWork.Object);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref platformController);
 

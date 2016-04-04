@@ -10,8 +10,6 @@ using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -38,14 +36,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">UnitOfWork to use for database access.</param>
-        /// <param name="membershipService">The service to use for working with ASP.NET membership.</param>
-        /// <param name="profileService">The service to use for working with ASP.NET profiles.</param>
         public PermissionController(
             ILogger logger,
-            UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            UnitOfWork unitOfWork)
+            : base(logger, unitOfWork)
         {
             m_globalPermissionsService = new GlobalPermissionsService(
                 UnitOfWork.GetRepository<GlobalPermission>());

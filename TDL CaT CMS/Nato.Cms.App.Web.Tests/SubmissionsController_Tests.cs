@@ -11,7 +11,6 @@ using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 
@@ -137,9 +136,7 @@ namespace Nato.Cms.App.Web.Tests
             unitOfWork.RegisterMockRepository(mockUserRepository.Object);
             var submissionController = new SubmissionsController(
                 It.IsAny<ILogger>(),
-                unitOfWork.Object,
-                mockMembershipService.Object,
-                MockObject.Get<IProfileService>());
+                unitOfWork.Object);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref submissionController);
 

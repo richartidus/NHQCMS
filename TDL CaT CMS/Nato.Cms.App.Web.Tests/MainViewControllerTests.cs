@@ -6,9 +6,7 @@ using Nato.Cms.App.Web.NTDLIP.Controllers;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -21,9 +19,7 @@ namespace Nato.Cms.App.Web.Tests
             var facade = MockPermissionObjectsHelper.GetMockUnitOfWork();
             var controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                facade.Object,
-                MockPermissionObjectsHelper.GetMockMembershipService().Object,
-                MockObject.Get<IProfileService>());
+                facade.Object);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -41,9 +37,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                unitOfWorkMock.Object,
-                MockPermissionObjectsHelper.GetMockMembershipService().Object,
-                MockObject.Get<IProfileService>());
+                unitOfWorkMock.Object);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -87,9 +81,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                facade.Object,
-                MockPermissionObjectsHelper.GetMockMembershipService().Object,
-                MockObject.Get<IProfileService>());
+                facade.Object);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -126,9 +118,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                facade.Object,
-                MockPermissionObjectsHelper.GetMockMembershipService().Object,
-                MockObject.Get<IProfileService>());
+                facade.Object);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 

@@ -13,7 +13,6 @@ using Nato.Cms.App.Web.Models.GroupsLogo;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests.MockModels;
@@ -128,8 +127,6 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new LogoController(
                 MockObject.Get<ILogger>(),
                 unitOfWorkMock.Object,
-                MockPermissionObjectsHelper.GetMockMembershipService().Object,
-                MockObject.Get<IProfileService>(),
                 "http://www.example.com/");
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);

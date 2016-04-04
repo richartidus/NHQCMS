@@ -12,8 +12,6 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
@@ -35,10 +33,6 @@ namespace Nato.Cms.App.Web.Tests
     public class VotingControllerTests
     {
         private VotingController _controller;
-
-        private IMembershipService _membershipService;
-
-        private IProfileService _profileService;
 
         private ControllerContext MockControllerContext()
         {
@@ -73,14 +67,9 @@ namespace Nato.Cms.App.Web.Tests
                 .RegisterMockRepository(UnitOfWorkMocker.MockMeetingSetup().Object)
                 .RegisterMockRepository(UnitOfWorkMocker.MockVotingPeriodSetup().Object);
 
-            _membershipService = UnitOfWorkMocker.MockMembershipService().Object;
-            _profileService = new Mock<IProfileService>().Object;
-
             _controller = new VotingController(
                 MockObject.Get<ILogger>(),
-                unitOfWork.Object,
-                _membershipService,
-                _profileService)
+                unitOfWork.Object)
             {
                 ControllerContext = MockControllerContext()
             };
@@ -142,9 +131,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new VotingController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object,
-                _membershipService,
-                _profileService);
+                mockUnitOfWork.Object);
             var httpResult = controller.VotingResults(4000) as HttpStatusCodeResult;
 
             Assert.IsNotNull(httpResult);

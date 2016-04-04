@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -61,8 +57,6 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="pendingAccount">The pending account that needs to be approved.</param>
         public static void NotifyApprovalUsers(
             Account pendingAccount,
-            IMembershipService membershipService,
-            IProfileService profileService,
             IUrlService urlService,
             IMailHandler mailHandler,
             UnitOfWork unitOfWork,

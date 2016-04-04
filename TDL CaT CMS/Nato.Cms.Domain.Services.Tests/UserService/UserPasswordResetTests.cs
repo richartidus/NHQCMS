@@ -12,7 +12,6 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
@@ -38,7 +37,6 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         {
             MockRepositoryFacade = UnitOfWorkMocker.MockUnitOfWork();
         }
-
 
         /// <summary>
         /// Ensure that the user is fetched from the database.
@@ -375,8 +373,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
                 GetMockMailHandler().Object,
                 new Mock<IUrlService>().Object,
                 new Mock<ILogger>().Object,
-                new Mock<IMembershipService>().Object,
-                new Mock<IProfileService>().Object);
+                new Mock<IMembershipService>().Object);
         }
     }
 }

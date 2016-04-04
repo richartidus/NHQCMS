@@ -14,8 +14,6 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -64,12 +62,10 @@ namespace Nato.Cms.App.Web.Controllers
         public GroupController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService,
             IUrlService urlService,
             IMailHandler mailHandler,
             INotificationService notificationService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            : base(logger, unitOfWork)
         {
             _urlService = urlService;
             _mailHandler = mailHandler;
@@ -861,8 +857,6 @@ namespace Nato.Cms.App.Web.Controllers
                     var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser, UnitOfWork);
                     AccountHelper.NotifyApprovalUsers(
                         newAccount,
-                        MembershipService,
-                        ProfileService,
                         _urlService,
                         _mailHandler,
                         UnitOfWork);

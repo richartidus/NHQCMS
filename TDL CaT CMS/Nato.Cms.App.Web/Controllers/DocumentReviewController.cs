@@ -8,12 +8,9 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Common.Logging;
-using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DGWM;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
@@ -27,11 +24,6 @@ namespace Nato.Cms.App.Web.Controllers
     public class DocumentReviewController : CmsController
     {
         /// <summary>
-        /// Mail handler for sending email throughout the document review workflow
-        /// </summary>
-        private IMailHandler m_MailHandler;
-
-        /// <summary>
         /// Notification service for sending out notifications to users within the system
         /// </summary>
         private INotificationService m_notificationService;
@@ -41,20 +33,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Service to write log messages with</param>
         /// <param name="unitOfWork">Primary controller repository</param>
-        /// <param name="membershipService">Membership service to use for working with APS.NET users</param>
-        /// <param name="profileService">Membership service to use for wortking with ASP.Net profiles</param>
-        /// <param name="mailHandler">Service to use for sending emails</param>
         /// <param name="notificationService">Service to use for creating notifications</param>
         public DocumentReviewController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService,
-            IMailHandler mailHandler,
             INotificationService notificationService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            : base(logger, unitOfWork)
         {
-            m_MailHandler = mailHandler;
             m_notificationService = notificationService;
         }
 
@@ -639,8 +624,6 @@ namespace Nato.Cms.App.Web.Controllers
                             GetSharePointContext());
                         if (
                             !helper.DocumentIsCheckedOutToUser(
-                                MembershipService,
-                                ProfileService,
                                 Logger,
                                 GetCurrentUser()))
                         {
@@ -1244,8 +1227,6 @@ namespace Nato.Cms.App.Web.Controllers
                 GetSharePointContext());
 
             return documentHelper.DocumentIsCheckedOutToUser(
-                MembershipService,
-                ProfileService,
                 Logger,
                 GetCurrentUser());
         }
