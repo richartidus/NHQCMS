@@ -5,32 +5,17 @@ namespace Nato.Cms.Logging
     /// <summary>
     /// Represents a log event in the system.
     /// </summary>
-    public class LogEntry
+    public class LogEntry : ILogEntry
     {
-        /// <summary>
-        /// Levels of severity a log entry can have.
-        /// </summary>
-        public enum LogType
-        {
-            Off = 0,
-
-            Fatal = 1,
-
-            Error = 2,
-
-            Warn = 3,
-
-            Info = 4,
-
-            Debug = 5,
-
-            Trace = 6
-        }
-
         /// <summary>
         /// The database ID for the log entry.
         /// </summary>
         public int Id { get; set; }
+
+        /// <summary>
+        /// Level of severity for the log entry.
+        /// </summary>
+        public string LogType { get; set; }
 
         /// <summary>
         /// The time the event occurred at.

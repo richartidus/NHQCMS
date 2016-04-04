@@ -7,10 +7,11 @@
     <ProjectGuid>{928E74B9-3EC7-4BDD-9A89-6462743EF162}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>Logging</RootNamespace>
-    <AssemblyName>Logging</AssemblyName>
-    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <RootNamespace>Nato.Cms.Logging</RootNamespace>
+    <AssemblyName>Nato.Cms.Logging</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -44,10 +45,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ILogEntry.cs" />
     <Compile Include="ILogger.cs" />
-    <Compile Include="LogEntry.cs" />
-    <Compile Include="LoggerExtensions.cs" />
-    <Compile Include="NLogProxy.cs" />
+    <Compile Include="LogType.cs" />
+    <Compile Include="NLogLogger.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
