@@ -179,8 +179,14 @@ namespace Nato.Cms.Logging
         /// <returns>LogEventInfo with data from LogEntry.</returns>
         private LogEventInfo LogEntryToNLogEventInfo(ILogEntry entry, Logger logger)
         {
-            var logEventInfo = NewLogEventInfo(entry.Time, entry.Level, logger.Name, entry.Message);
-            logEventInfo.Properties["ErrorReference"] = entry.ErrorReference;
+            var logEventInfo = default(LogEventInfo);
+            try
+            {
+                logEventInfo = NewLogEventInfo(entry.Time, entry.Level, logger.Name, entry.Message);
+                logEventInfo.Properties["ErrorReference"] = entry.ErrorReference;
+            }
+            catch (Exception)
+            { }
 
             return logEventInfo;
         }
