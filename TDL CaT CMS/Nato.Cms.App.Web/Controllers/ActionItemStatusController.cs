@@ -572,7 +572,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="actionItem">The action item being checked.</param>
         /// <param name="includedNations">Nations to include.</param>
         /// <param name="excludedNations">Nations to exclude.</param>
-        /// <returns>True if </returns>
+        /// <returns>True if user is eligible for responding.</returns>
         private bool IsEligibleForResponding(
             MeetingActionItem actionItem,
             IEnumerable<NationViewModel> includedNations,
