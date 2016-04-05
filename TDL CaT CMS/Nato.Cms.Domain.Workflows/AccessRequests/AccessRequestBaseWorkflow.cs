@@ -316,7 +316,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (RequestIsForSupportStaff(request))
             {
-                role = Role.GroupManager;
+                role = GetSupportStaffRole(request);
             }
             else
             {
@@ -324,6 +324,23 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
 
             return role;
+        }
+
+        /// <summary>
+        /// Gets the role for a support staff request.
+        /// </summary>
+        /// <param name="request">Request to get the role from.</param>
+        /// <returns>Role for support staff.</returns>
+        private Role GetSupportStaffRole(IAccessRequest request)
+        {
+            switch (request.UserType)
+            {
+                case Role.GroupManager:
+                case Role.NatoUser:
+                    return request.UserType.Value;
+                default:
+                    throw new ArgumentException("Invalid user type for a Support Staff request.");
+            }
         }
 
         /// <summary>
