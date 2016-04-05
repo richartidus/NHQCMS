@@ -20,12 +20,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void CreateRequest_GivenInvalidRoleForSupportStaff_Throws()
         {
+            const Role InvalidNhqc3sRole = Role.NatoHeadOfDelegation;
+
             var workflow = GetNhqc3sWorkflowWithMocks().Workflow;
             var supportStaffRequest = AccessRequestTestShared.GetSampleAccessRequest();
             supportStaffRequest.Status = User.Statuses.NATO;
             supportStaffRequest.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
             supportStaffRequest.AssociatedBodyId = 1;
-            supportStaffRequest.UserType = Role.NatoHeadOfDelegation;
+            supportStaffRequest.UserType = InvalidNhqc3sRole;
 
             try
             {
@@ -45,6 +47,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void CreateRequest_GivenValidRoleForSupportStaff_UseseRole()
         {
+            const Role ValidNhqc3sRole = Role.NatoUser;
+
             var workflowMocks = GetNhqc3sWorkflowWithMocks();
 
             var createdAccount = default(Account);
@@ -57,11 +61,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             supportStaffRequest.Status = User.Statuses.NATO;
             supportStaffRequest.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
             supportStaffRequest.AssociatedBodyId = 1;
-            supportStaffRequest.UserType = Role.NatoUser;
+            supportStaffRequest.UserType = ValidNhqc3sRole;
 
             workflowMocks.Workflow.CreateRequest(supportStaffRequest);
 
-            Assert.AreEqual(Role.NatoUser, createdAccount.Role);
+            Assert.AreEqual(ValidNhqc3sRole, createdAccount.Role);
         }
 
         /// <summary>
