@@ -1,9 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Net.Mail;
+using System.Reflection;
 using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -315,6 +318,37 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                     });
 
             return mockMailHandler;
+        }
+
+        /// <summary>
+        /// Gets a mocked URL service that returns URLs.
+        /// </summary>
+        /// <returns>Mocked URL service.</returns>
+        public static Mock<IUrlService> GetMockedUrlService()
+        {
+            var mockUrlService = new Mock<IUrlService>();
+            mockUrlService.Setup(
+                service => service.GetAbsoluteUrl(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<object>()))
+                .Returns(
+                    (string controller, string action, object routeValues) =>
+                    {
+                        var queryValues = string.Empty;
+
+                        var routeValuesType = routeValues.GetType();
+                        var routeValueProperties = new List<PropertyInfo>(routeValuesType.GetProperties());
+
+                        foreach (var property in routeValueProperties)
+                        {
+                            var value = Convert.ToString(property.GetValue(routeValues, null));
+                            queryValues += property.Name + "=" + value + "&";
+                        }
+
+                        queryValues = queryValues.TrimEnd('&');
+
+                        return string.Format("http://testdomain.local/{0}/{1}?{2}", controller, action, queryValues);
+                    });
+
+            return mockUrlService;
         }
     }
 }

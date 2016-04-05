@@ -2,12 +2,9 @@
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Net.Mail;
-using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -584,7 +581,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Object containing work flow and the mocked repositories it was created with.</returns>
         private WorkflowWithMockedRepos GetWorkflowForNewRequestWithMockedRepositories(Account account = null)
         {
-            var mockUrlService = GetMockedUrlService();
+            var mockUrlService = AccessRequestTestShared.GetMockedUrlService();
             var mockMailHandler = AccessRequestTestShared.GetMockedMailHandler();
 
             var mockRankTitleRepo = AccessRequestTestShared.GetPreparedMockNatoRankTitleRepository();
@@ -625,37 +622,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             };
 
             return workflowTestObject;
-        }
-
-        /// <summary>
-        /// Gets a mocked URL service that returns URLs.
-        /// </summary>
-        /// <returns>Mocked URL service.</returns>
-        private Mock<IUrlService> GetMockedUrlService()
-        {
-            var mockUrlService = new Mock<IUrlService>();
-            mockUrlService.Setup(
-                service => service.GetAbsoluteUrl(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<object>()))
-                .Returns(
-                    (string controller, string action, object routeValues) =>
-                    {
-                        var queryValues = string.Empty;
-
-                        var routeValuesType = routeValues.GetType();
-                        var routeValueProperties = new List<PropertyInfo>(routeValuesType.GetProperties());
-
-                        foreach (var property in routeValueProperties)
-                        {
-                            var value = Convert.ToString(property.GetValue(routeValues, null));
-                            queryValues += property.Name + "=" + value + "&";
-                        }
-
-                        queryValues = queryValues.TrimEnd('&');
-
-                        return string.Format("http://testdomain.local/{0}/{1}?{2}", controller, action, queryValues);
-                    });
-
-            return mockUrlService;
         }
     }
 }
