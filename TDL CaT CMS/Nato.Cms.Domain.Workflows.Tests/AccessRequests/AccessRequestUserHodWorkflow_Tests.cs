@@ -581,45 +581,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Object containing work flow and the mocked repositories it was created with.</returns>
         private WorkflowWithMockedRepos GetWorkflowForNewRequestWithMockedRepositories(Account account = null)
         {
-            var mockUrlService = AccessRequestTestShared.GetMockedUrlService();
-            var mockMailHandler = AccessRequestTestShared.GetMockedMailHandler();
-
-            var mockRankTitleRepo = AccessRequestTestShared.GetPreparedMockNatoRankTitleRepository();
-            var mockNationRepo = AccessRequestTestShared.GetPreparedMockNationRepo();
-            var mockSupportStaffRepo = AccessRequestTestShared.GetPreparedMockSupportStaffRepo();
-            var mockNatoOrganisationRepo = AccessRequestTestShared.GetPreparedMockNatoBodyRepo();
-            var mockNatoAgencyRepo = AccessRequestTestShared.GetPreparedMockNatoAgencyRepo();
-            var mockAccountRepo = AccessRequestTestShared.GetPreparedMockAccountRepository();
-            var mockGroupRepo = AccessRequestTestShared.GetPreparedMockGroupRepository();
-            var mockUserRepo = new Mock<GenericRepository<User>>();
-            var mockNotificationRepo = new Mock<GenericRepository<Notification>>();
-
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            mockUnitOfWork.RegisterMockRepository(mockRankTitleRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockNationRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockSupportStaffRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockNatoOrganisationRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockAccountRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockNotificationRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockNatoAgencyRepo.Object);
-
-            var workflow = new AccessRequestUserHodWorkflow(
-                mockUnitOfWork.Object,
-                mockUrlService.Object,
-                mockMailHandler.Object,
+            var workflowTestObject = AccessRequestTestShared.GetPreparedReposForMockWorkflow();
+            workflowTestObject.Workflow = new AccessRequestUserHodWorkflow(
+                workflowTestObject.MockUnitOfWork.Object,
+                workflowTestObject.MockUrlService.Object,
+                workflowTestObject.MockMailHandler.Object,
                 account);
-
-            var workflowTestObject = new WorkflowWithMockedRepos
-            {
-                MockRankTitleRepo = mockRankTitleRepo,
-                MockNationRepo = mockNationRepo,
-                MockUserRepo = mockUserRepo,
-                MockAccountRepo = mockAccountRepo,
-                MockMailHandler = mockMailHandler,
-                Workflow = workflow
-            };
 
             return workflowTestObject;
         }

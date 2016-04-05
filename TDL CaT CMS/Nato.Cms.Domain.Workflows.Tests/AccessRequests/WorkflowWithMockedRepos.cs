@@ -1,6 +1,7 @@
 ﻿using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 
@@ -11,6 +12,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     /// </summary>
     internal struct WorkflowWithMockedRepos
     {
+        /// <summary>
+        /// The mocked unit of work used in the work flow.
+        /// </summary>
+        public Mock<UnitOfWork> MockUnitOfWork { get; set; }
+
         /// <summary>
         /// The NatoRankTitle repository used in the work flow.
         /// </summary>
@@ -30,6 +36,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// The account repository used in the work flow.
         /// </summary>
         public Mock<GenericRepository<Account>> MockAccountRepo { get; set; }
+
+        /// <summary>
+        /// The URL service used in the work flow.
+        /// </summary>
+        public Mock<IUrlService> MockUrlService { get; set; }
 
         /// <summary>
         /// The mail handler used in the work flow.

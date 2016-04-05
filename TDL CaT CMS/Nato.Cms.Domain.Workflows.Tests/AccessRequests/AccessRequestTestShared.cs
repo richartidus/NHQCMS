@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Tests.MockModels;
@@ -349,6 +350,50 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                     });
 
             return mockUrlService;
+        }
+
+        /// <summary>
+        /// Gets <see cref="WorkflowWithMockedRepos"/> with the repository properties mocked.
+        /// </summary>
+        /// <returns>Object containing mocked repositories to use in a work flow.</returns>
+        public static WorkflowWithMockedRepos GetPreparedReposForMockWorkflow()
+        {
+            var mockUrlService = GetMockedUrlService();
+            var mockMailHandler = GetMockedMailHandler();
+
+            var mockRankTitleRepo = GetPreparedMockNatoRankTitleRepository();
+            var mockNationRepo = GetPreparedMockNationRepo();
+            var mockSupportStaffRepo = GetPreparedMockSupportStaffRepo();
+            var mockNatoOrganisationRepo = GetPreparedMockNatoBodyRepo();
+            var mockNatoAgencyRepo = GetPreparedMockNatoAgencyRepo();
+            var mockAccountRepo = GetPreparedMockAccountRepository();
+            var mockGroupRepo = GetPreparedMockGroupRepository();
+            var mockUserRepo = new Mock<GenericRepository<User>>();
+            var mockNotificationRepo = new Mock<GenericRepository<Notification>>();
+
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(mockRankTitleRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNationRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockSupportStaffRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNatoOrganisationRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockAccountRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNotificationRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNatoAgencyRepo.Object);
+
+            var workflowTestObject = new WorkflowWithMockedRepos
+            {
+                MockUnitOfWork = mockUnitOfWork,
+                MockRankTitleRepo = mockRankTitleRepo,
+                MockNationRepo = mockNationRepo,
+                MockUserRepo = mockUserRepo,
+                MockAccountRepo = mockAccountRepo,
+                MockUrlService = mockUrlService,
+                MockMailHandler = mockMailHandler
+            };
+
+            return workflowTestObject;
         }
     }
 }
