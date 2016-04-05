@@ -660,14 +660,14 @@ namespace Nato.Cms.App.Web.Controllers
             IEnumerable<NationViewModel> excludedNations,
             MeetingActionItem item)
         {
-            bool IsEligibleForResponding = false;
+            bool isEligibleForResponding = false;
             var user = GetCurrentUser();
             var representingBody = user.GetParticipatingEntity();
             if (representingBody != null)
             {
                 if (item.All)
                 {
-                    IsEligibleForResponding = true;
+                    isEligibleForResponding = true;
                 }
                 else
                 {
@@ -675,7 +675,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         if (nation.Id == representingBody.Id)
                         {
-                            IsEligibleForResponding = true;
+                            isEligibleForResponding = true;
                         }
                     }
                 }
@@ -684,12 +684,12 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     if (nation.Id == representingBody.Id)
                     {
-                        IsEligibleForResponding = false;
+                        isEligibleForResponding = false;
                     }
                 }
             }
 
-            return IsEligibleForResponding;
+            return isEligibleForResponding;
         }
     }
 }
