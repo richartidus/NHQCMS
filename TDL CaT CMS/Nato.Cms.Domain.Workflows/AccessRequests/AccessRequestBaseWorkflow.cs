@@ -340,7 +340,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 case Role.NatoUser:
                     return request.UserType.Value;
                 default:
-                    throw new ArgumentException("Invalid user type for a Support Staff request.");
+                    throw new InvalidRoleException("Invalid user type for a Support Staff request.");
             }
         }
 
