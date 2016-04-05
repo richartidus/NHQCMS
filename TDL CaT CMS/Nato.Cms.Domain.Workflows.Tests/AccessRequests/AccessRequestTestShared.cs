@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -54,8 +55,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var groups = new List<Group>
             {
-                new CapabilityTeam("Test Group 1", 1),
-                new CapabilityTeam("Test Group 2", 2)
+                new CapabilityTeam("Test Group 1", 1) { SupportStaff = DocumentOwnerModels.GetValidSupportStaff() },
+                new CapabilityTeam("Test Group 2", 2) { SupportStaff = DocumentOwnerModels.GetValidSupportStaff() }
             };
 
             return groups;
