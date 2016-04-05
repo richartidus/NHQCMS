@@ -145,13 +145,12 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     FormsAuthentication.SetAuthCookie(model.UserName, model.RememberMe);
+                    Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, sharePointAuthCookie);
 
                     if (Url.IsLocalUrl(returnUrl))
                     {
                         result = Redirect(returnUrl);
                     }
-
-                    Session.Add(SharePointHelper.COOKIE_SESSION_VARIABLE, sharePointAuthCookie);
 
                     result = RedirectToAction("Index", "Home");
                 }
