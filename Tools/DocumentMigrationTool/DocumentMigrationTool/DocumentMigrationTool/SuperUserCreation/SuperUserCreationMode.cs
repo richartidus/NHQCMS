@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Security;
 using DocumentMigrationTool.Common;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
