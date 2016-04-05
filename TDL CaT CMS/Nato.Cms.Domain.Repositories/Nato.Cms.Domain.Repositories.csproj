@@ -1,0 +1,1790 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D89E4B3C-73EA-450F-A217-B271F1BA80D2}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Nato.Cms.Domain.Repositories</RootNamespace>
+    <AssemblyName>Nato.Cms.Domain.Repositories</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <RestorePackages>true</RestorePackages>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
+    <DocumentationFile>bin\Debug\Nato.Cms.Domain.Repositories.XML</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
+    <DocumentationFile>bin\Release\Nato.Cms.Domain.Repositories.XML</DocumentationFile>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Staging|AnyCPU'">
+    <OutputPath>bin\Staging\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>..\NATO CMS Rule Set.ruleset</CodeAnalysisRuleSet>
+    <DocumentationFile>bin\Staging\Nato.Cms.Domain.Repositories.XML</DocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\packages\EntityFramework.6.1.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="LinqKit">
+      <HintPath>..\packages\LINQKit.1.1.1\lib\net45\LinqKit.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\SharedAssemblyInfo.cs">
+      <Link>Properties\SharedAssemblyInfo.cs</Link>
+    </Compile>
+    <Compile Include="CmsDbContext.cs" />
+    <Compile Include="CmsDbContextFactory.cs" />
+    <Compile Include="Constants\MeetingManagementConstants.cs" />
+    <Compile Include="Conventions\DateConvention.cs" />
+    <Compile Include="Extensions\AccountPermissionRepository.cs" />
+    <Compile Include="Extensions\AccountRepository.cs" />
+    <Compile Include="Extensions\DocumentOwnerRepository.cs" />
+    <Compile Include="Extensions\CommunityRepository.cs" />
+    <Compile Include="Extensions\GroupRepository.cs" />
+    <Compile Include="Extensions\GlobalPermissionRepository.cs" />
+    <Compile Include="Extensions\ReleasabilityRepository.cs" />
+    <Compile Include="Extensions\DocumentTypeRepository.cs" />
+    <Compile Include="Extensions\DocumentVotingLinkRepository.cs" />
+    <Compile Include="Extensions\DocumentRepository.cs" />
+    <Compile Include="Extensions\FileTypeRepository.cs" />
+    <Compile Include="Extensions\MeetingRepository.cs" />
+    <Compile Include="Extensions\SectionRepository.cs" />
+    <Compile Include="Extensions\UserRepository.cs" />
+    <Compile Include="GenericRepository.cs" />
+    <Compile Include="EntityNotFoundException.cs" />
+    <Compile Include="IRepository.cs" />
+    <Compile Include="ITransaction.cs" />
+    <Compile Include="Migrations\201408191627084_InitialCreate.cs" />
+    <Compile Include="Migrations\201408191627084_InitialCreate.Designer.cs">
+      <DependentUpon>201408191627084_InitialCreate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201408221548028_AddNationContraints.cs" />
+    <Compile Include="Migrations\201408221548028_AddNationContraints.Designer.cs">
+      <DependentUpon>201408221548028_AddNationContraints.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201409091510115_AddCommunity.cs" />
+    <Compile Include="Migrations\201409091510115_AddCommunity.Designer.cs">
+      <DependentUpon>201409091510115_AddCommunity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201409111409395_AddClassification.cs" />
+    <Compile Include="Migrations\201409111409395_AddClassification.Designer.cs">
+      <DependentUpon>201409111409395_AddClassification.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201409091608260_AddGroupEntity.cs" />
+    <Compile Include="Migrations\201409091608260_AddGroupEntity.Designer.cs">
+      <DependentUpon>201409091608260_AddGroupEntity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201409101309385_AddRelationshipCommunityNation.cs" />
+    <Compile Include="Migrations\201409101309385_AddRelationshipCommunityNation.Designer.cs">
+      <DependentUpon>201409101309385_AddRelationshipCommunityNation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201409111251112_AddGroupParentIdProperty.cs" />
+    <Compile Include="Migrations\201409111251112_AddGroupParentIdProperty.Designer.cs">
+      <DependentUpon>201409111251112_AddGroupParentIdProperty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201409120919141_AddReleasability.cs" />
+    <Compile Include="Migrations\201409120919141_AddReleasability.Designer.cs">
+      <DependentUpon>201409120919141_AddReleasability.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.cs" />
+    <Compile Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.Designer.cs">
+      <DependentUpon>201409121603331_AddConfigurationItemsAndEditions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201409230840260_AddMeetingDetails.cs" />
+    <Compile Include="Migrations\201409230840260_AddMeetingDetails.Designer.cs">
+      <DependentUpon>201409230840260_AddMeetingDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201409260919361_AddDocumentAlgorithmInformationToGroup.cs" />
+    <Compile Include="Migrations\201409260919361_AddDocumentAlgorithmInformationToGroup.Designer.cs">
+      <DependentUpon>201409260919361_AddDocumentAlgorithmInformationToGroup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410201053445_AddNatoRankTitle.cs" />
+    <Compile Include="Migrations\201410201053445_AddNatoRankTitle.Designer.cs">
+      <DependentUpon>201410201053445_AddNatoRankTitle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410101210298_DocumentType.cs" />
+    <Compile Include="Migrations\201410101210298_DocumentType.Designer.cs">
+      <DependentUpon>201410101210298_DocumentType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410201117419_AddService.cs" />
+    <Compile Include="Migrations\201410201117419_AddService.Designer.cs">
+      <DependentUpon>201410201117419_AddService.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410101417116_AddDocumentNumberComponentOrdering.cs" />
+    <Compile Include="Migrations\201410101417116_AddDocumentNumberComponentOrdering.Designer.cs">
+      <DependentUpon>201410101417116_AddDocumentNumberComponentOrdering.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410201414333_AddUser.cs" />
+    <Compile Include="Migrations\201410201414333_AddUser.Designer.cs">
+      <DependentUpon>201410201414333_AddUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410130907103_AddDocumentFile.cs" />
+    <Compile Include="Migrations\201410130907103_AddDocumentFile.Designer.cs">
+      <DependentUpon>201410130907103_AddDocumentFile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410140810195_AddDocumentFile1.cs" />
+    <Compile Include="Migrations\201410140810195_AddDocumentFile1.Designer.cs">
+      <DependentUpon>201410140810195_AddDocumentFile1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410141019533_UpdateDocumentFile.cs" />
+    <Compile Include="Migrations\201410141019533_UpdateDocumentFile.Designer.cs">
+      <DependentUpon>201410141019533_UpdateDocumentFile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410151115303_updateDocumentFileWithCorrectForeignKeys.cs" />
+    <Compile Include="Migrations\201410151115303_updateDocumentFileWithCorrectForeignKeys.Designer.cs">
+      <DependentUpon>201410151115303_updateDocumentFileWithCorrectForeignKeys.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410151622402_AddDocTypeToDocumentFile.cs" />
+    <Compile Include="Migrations\201410151622402_AddDocTypeToDocumentFile.Designer.cs">
+      <DependentUpon>201410151622402_AddDocTypeToDocumentFile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410160924318_AddDocumentTitleToDocumentFileTable.cs" />
+    <Compile Include="Migrations\201410160924318_AddDocumentTitleToDocumentFileTable.Designer.cs">
+      <DependentUpon>201410160924318_AddDocumentTitleToDocumentFileTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410161000049_AddConfigItemToDocumentFileTable.cs" />
+    <Compile Include="Migrations\201410161000049_AddConfigItemToDocumentFileTable.Designer.cs">
+      <DependentUpon>201410161000049_AddConfigItemToDocumentFileTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410271258067_RemoveLocationFromFileTable.cs" />
+    <Compile Include="Migrations\201410271258067_RemoveLocationFromFileTable.Designer.cs">
+      <DependentUpon>201410271258067_RemoveLocationFromFileTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410211403346_ChangeUserHouseNoLength.cs" />
+    <Compile Include="Migrations\201410211403346_ChangeUserHouseNoLength.Designer.cs">
+      <DependentUpon>201410211403346_ChangeUserHouseNoLength.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410220933548_ChangeNsnDsnLength.cs" />
+    <Compile Include="Migrations\201410220933548_ChangeNsnDsnLength.Designer.cs">
+      <DependentUpon>201410220933548_ChangeNsnDsnLength.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410220951356_AddUserStatus.cs" />
+    <Compile Include="Migrations\201410220951356_AddUserStatus.Designer.cs">
+      <DependentUpon>201410220951356_AddUserStatus.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410221013260_RemoveUniqueFromAdditionalEmail.cs" />
+    <Compile Include="Migrations\201410221013260_RemoveUniqueFromAdditionalEmail.Designer.cs">
+      <DependentUpon>201410221013260_RemoveUniqueFromAdditionalEmail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410271509292_RemoveRequiredFromUserHouseNumber.cs" />
+    <Compile Include="Migrations\201410271509292_RemoveRequiredFromUserHouseNumber.Designer.cs">
+      <DependentUpon>201410271509292_RemoveRequiredFromUserHouseNumber.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410291338400_AddAspMembershipGuidToUser.cs" />
+    <Compile Include="Migrations\201410291338400_AddAspMembershipGuidToUser.Designer.cs">
+      <DependentUpon>201410291338400_AddAspMembershipGuidToUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410281039076_AddMovementsAndChangeProposalTypes.cs" />
+    <Compile Include="Migrations\201410281039076_AddMovementsAndChangeProposalTypes.Designer.cs">
+      <DependentUpon>201410281039076_AddMovementsAndChangeProposalTypes.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410291011307_AddRevisionHistory.cs" />
+    <Compile Include="Migrations\201410291011307_AddRevisionHistory.Designer.cs">
+      <DependentUpon>201410291011307_AddRevisionHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410291211188_addMeetingToMovementHistory.cs" />
+    <Compile Include="Migrations\201410291211188_addMeetingToMovementHistory.Designer.cs">
+      <DependentUpon>201410291211188_addMeetingToMovementHistory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410291421588_AddCommentSheetModel.cs" />
+    <Compile Include="Migrations\201410291421588_AddCommentSheetModel.Designer.cs">
+      <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.cs" />
+    <Compile Include="Migrations\201411030934269_AddMultiLinkDocuments.Designer.cs">
+      <DependentUpon>201411030934269_AddMultiLinkDocuments.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411101127041_NationDocumentPermissions.cs" />
+    <Compile Include="Migrations\201411101127041_NationDocumentPermissions.Designer.cs">
+      <DependentUpon>201411101127041_NationDocumentPermissions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201410311646550_RemoveRequiredFromNsnDsn.cs" />
+    <Compile Include="Migrations\201410311646550_RemoveRequiredFromNsnDsn.Designer.cs">
+      <DependentUpon>201410311646550_RemoveRequiredFromNsnDsn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411041537207_AddUserGroupRole.cs" />
+    <Compile Include="Migrations\201411041537207_AddUserGroupRole.Designer.cs">
+      <DependentUpon>201411041537207_AddUserGroupRole.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411041645599_RemoveOldGroupUserLink.cs" />
+    <Compile Include="Migrations\201411041645599_RemoveOldGroupUserLink.Designer.cs">
+      <DependentUpon>201411041645599_RemoveOldGroupUserLink.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411051508588_AddNotification.cs" />
+    <Compile Include="Migrations\201411051508588_AddNotification.Designer.cs">
+      <DependentUpon>201411051508588_AddNotification.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411051543385_AddReadToNotification.cs" />
+    <Compile Include="Migrations\201411051543385_AddReadToNotification.Designer.cs">
+      <DependentUpon>201411051543385_AddReadToNotification.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411061451195_RenameUserGroupRoleToAccount.cs" />
+    <Compile Include="Migrations\201411061451195_RenameUserGroupRoleToAccount.Designer.cs">
+      <DependentUpon>201411061451195_RenameUserGroupRoleToAccount.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411061521331_UpdateUserAndAccountProperties.cs" />
+    <Compile Include="Migrations\201411061521331_UpdateUserAndAccountProperties.Designer.cs">
+      <DependentUpon>201411061521331_UpdateUserAndAccountProperties.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411131452539_AddCreationTokenToUser.cs" />
+    <Compile Include="Migrations\201411131452539_AddCreationTokenToUser.Designer.cs">
+      <DependentUpon>201411131452539_AddCreationTokenToUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411251000223_AddArchived.cs" />
+    <Compile Include="Migrations\201411251000223_AddArchived.Designer.cs">
+      <DependentUpon>201411251000223_AddArchived.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411191415007_AddSuperUserToUserTable.cs" />
+    <Compile Include="Migrations\201411191415007_AddSuperUserToUserTable.Designer.cs">
+      <DependentUpon>201411191415007_AddSuperUserToUserTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411201150278_AddMovementOrderToMovementTable.cs" />
+    <Compile Include="Migrations\201411201150278_AddMovementOrderToMovementTable.Designer.cs">
+      <DependentUpon>201411201150278_AddMovementOrderToMovementTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411251113516_DataMigrationSeup.cs" />
+    <Compile Include="Migrations\201411251113516_DataMigrationSeup.Designer.cs">
+      <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411270936088_AddVotingFunctionality.cs" />
+    <Compile Include="Migrations\201411270936088_AddVotingFunctionality.Designer.cs">
+      <DependentUpon>201411270936088_AddVotingFunctionality.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411251615594_AddAccountRejection.cs" />
+    <Compile Include="Migrations\201411251615594_AddAccountRejection.Designer.cs">
+      <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412031518145_AddVotingHistoryAndMovementRestrictions.cs" />
+    <Compile Include="Migrations\201412031518145_AddVotingHistoryAndMovementRestrictions.Designer.cs">
+      <DependentUpon>201412031518145_AddVotingHistoryAndMovementRestrictions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411281730530_IntroduceNationHeirarchy.cs" />
+    <Compile Include="Migrations\201411281730530_IntroduceNationHeirarchy.Designer.cs">
+      <DependentUpon>201411281730530_IntroduceNationHeirarchy.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412031136012_AddNatoBody.cs" />
+    <Compile Include="Migrations\201412031136012_AddNatoBody.Designer.cs">
+      <DependentUpon>201412031136012_AddNatoBody.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501081458181_AddErrorReferenceToLogEntry.cs" />
+    <Compile Include="Migrations\201501081458181_AddErrorReferenceToLogEntry.Designer.cs">
+      <DependentUpon>201501081458181_AddErrorReferenceToLogEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs" />
+    <Compile Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.Designer.cs">
+      <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501131021247_AddSupportStaff.cs" />
+    <Compile Include="Migrations\201501131021247_AddSupportStaff.Designer.cs">
+      <DependentUpon>201501131021247_AddSupportStaff.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501140852453_AddAction.cs" />
+    <Compile Include="Migrations\201501140852453_AddAction.Designer.cs">
+      <DependentUpon>201501140852453_AddAction.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501141617013_AddedSectionHeaderId.cs" />
+    <Compile Include="Migrations\201501141617013_AddedSectionHeaderId.Designer.cs">
+      <DependentUpon>201501141617013_AddedSectionHeaderId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501131122508_CiCustodianToParticipatingEntity.cs" />
+    <Compile Include="Migrations\201501131122508_CiCustodianToParticipatingEntity.Designer.cs">
+      <DependentUpon>201501131122508_CiCustodianToParticipatingEntity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501131128565_MeetingHostToParticipatingEntity.cs" />
+    <Compile Include="Migrations\201501131128565_MeetingHostToParticipatingEntity.Designer.cs">
+      <DependentUpon>201501131128565_MeetingHostToParticipatingEntity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501140855300_FixSupportStaffReferenceInGroup.cs" />
+    <Compile Include="Migrations\201501140855300_FixSupportStaffReferenceInGroup.Designer.cs">
+      <DependentUpon>201501140855300_FixSupportStaffReferenceInGroup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501151516253_AddUniqueToAccountUserGroup.cs" />
+    <Compile Include="Migrations\201501151516253_AddUniqueToAccountUserGroup.Designer.cs">
+      <DependentUpon>201501151516253_AddUniqueToAccountUserGroup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501121117139_AddAssociatedBodyToUser.cs" />
+    <Compile Include="Migrations\201501121117139_AddAssociatedBodyToUser.Designer.cs">
+      <DependentUpon>201501121117139_AddAssociatedBodyToUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501151637552_UserMakeStateNullable.cs" />
+    <Compile Include="Migrations\201501151637552_UserMakeStateNullable.Designer.cs">
+      <DependentUpon>201501151637552_UserMakeStateNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501191115039_RefactorDocumentsAndFiles.cs" />
+    <Compile Include="Migrations\201501191115039_RefactorDocumentsAndFiles.Designer.cs">
+      <DependentUpon>201501191115039_RefactorDocumentsAndFiles.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.cs" />
+    <Compile Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.Designer.cs">
+      <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502191036012_AddedMeetingReportModels.cs" />
+    <Compile Include="Migrations\201502191036012_AddedMeetingReportModels.Designer.cs">
+      <DependentUpon>201502191036012_AddedMeetingReportModels.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501260956192_ExpandNcnMaxLength.cs" />
+    <Compile Include="Migrations\201501260956192_ExpandNcnMaxLength.Designer.cs">
+      <DependentUpon>201501260956192_ExpandNcnMaxLength.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502030954021_UserUpdateAddress.cs" />
+    <Compile Include="Migrations\201502030954021_UserUpdateAddress.Designer.cs">
+      <DependentUpon>201502030954021_UserUpdateAddress.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502181630092_NtdlipDataModelCreation.cs" />
+    <Compile Include="Migrations\201502181630092_NtdlipDataModelCreation.Designer.cs">
+      <DependentUpon>201502181630092_NtdlipDataModelCreation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502031027463_AddAgendaReference.cs" />
+    <Compile Include="Migrations\201502031027463_AddAgendaReference.Designer.cs">
+      <DependentUpon>201502031027463_AddAgendaReference.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502101605369_UpdatedPhoneLength.cs" />
+    <Compile Include="Migrations\201502101605369_UpdatedPhoneLength.Designer.cs">
+      <DependentUpon>201502101605369_UpdatedPhoneLength.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.cs" />
+    <Compile Include="Migrations\201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.Designer.cs">
+      <DependentUpon>201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502111125453_AddedDocumentTypeIdElementToAgendaReferencesModel.cs" />
+    <Compile Include="Migrations\201502111125453_AddedDocumentTypeIdElementToAgendaReferencesModel.Designer.cs">
+      <DependentUpon>201502111125453_AddedDocumentTypeIdElementToAgendaReferencesModel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502161033219_RemovedAddToNextAgendaElement.cs" />
+    <Compile Include="Migrations\201502161033219_RemovedAddToNextAgendaElement.Designer.cs">
+      <DependentUpon>201502161033219_RemovedAddToNextAgendaElement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502251614258_MakeAspMembershipIdNullable.cs" />
+    <Compile Include="Migrations\201502251614258_MakeAspMembershipIdNullable.Designer.cs">
+      <DependentUpon>201502251614258_MakeAspMembershipIdNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.cs" />
+    <Compile Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.Designer.cs">
+      <DependentUpon>201502230936240_RenameCategoryToDataLinkCategory.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502251629428_UpdateApprovalActivationNames.cs" />
+    <Compile Include="Migrations\201502251629428_UpdateApprovalActivationNames.Designer.cs">
+      <DependentUpon>201502251629428_UpdateApprovalActivationNames.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs" />
+    <Compile Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.Designer.cs">
+      <DependentUpon>201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502231602277_RenamenNationToOwnerInPlatform.cs" />
+    <Compile Include="Migrations\201502231602277_RenamenNationToOwnerInPlatform.Designer.cs">
+      <DependentUpon>201502231602277_RenamenNationToOwnerInPlatform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.cs" />
+    <Compile Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.Designer.cs">
+      <DependentUpon>201502241526430_RenamePlatformDataLinkPriority.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503041511530_RenameFileBaseAndFileRevision.cs" />
+    <Compile Include="Migrations\201503041511530_RenameFileBaseAndFileRevision.Designer.cs">
+      <DependentUpon>201503041511530_RenameFileBaseAndFileRevision.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503061608038_AddIsDeletedToReportActionModel.cs" />
+    <Compile Include="Migrations\201503061608038_AddIsDeletedToReportActionModel.Designer.cs">
+      <DependentUpon>201503061608038_AddIsDeletedToReportActionModel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503091105193_RemoveInheritanceBetweenFileAndRevision.cs" />
+    <Compile Include="Migrations\201503091105193_RemoveInheritanceBetweenFileAndRevision.Designer.cs">
+      <DependentUpon>201503091105193_RemoveInheritanceBetweenFileAndRevision.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503021129536_RenamePartcipatingEntities.cs" />
+    <Compile Include="Migrations\201503021129536_RenamePartcipatingEntities.Designer.cs">
+      <DependentUpon>201503021129536_RenamePartcipatingEntities.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503021636526_AddNatoAgency.cs" />
+    <Compile Include="Migrations\201503021636526_AddNatoAgency.Designer.cs">
+      <DependentUpon>201503021636526_AddNatoAgency.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs" />
+    <Compile Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.Designer.cs">
+      <DependentUpon>201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503091729456_AdditionaChangeProposalPropertiesAndEntityTidyUp.cs" />
+    <Compile Include="Migrations\201503091729456_AdditionaChangeProposalPropertiesAndEntityTidyUp.Designer.cs">
+      <DependentUpon>201503091729456_AdditionaChangeProposalPropertiesAndEntityTidyUp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503091733295_add-agenda.cs" />
+    <Compile Include="Migrations\201503091733295_add-agenda.Designer.cs">
+      <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503091810468_RemoveCurrentMultilinkTable.cs" />
+    <Compile Include="Migrations\201503091810468_RemoveCurrentMultilinkTable.Designer.cs">
+      <DependentUpon>201503091810468_RemoveCurrentMultilinkTable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503121158333_MeetingActionItemAndActionItem.cs" />
+    <Compile Include="Migrations\201503121158333_MeetingActionItemAndActionItem.Designer.cs">
+      <DependentUpon>201503121158333_MeetingActionItemAndActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503121529068_AddedNationsToActionItems.cs" />
+    <Compile Include="Migrations\201503121529068_AddedNationsToActionItems.Designer.cs">
+      <DependentUpon>201503121529068_AddedNationsToActionItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503170936538_addMeetingIdToMeetingActionItem.cs" />
+    <Compile Include="Migrations\201503170936538_addMeetingIdToMeetingActionItem.Designer.cs">
+      <DependentUpon>201503170936538_addMeetingIdToMeetingActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503261318472_AddAllNationsAndSCs.cs" />
+    <Compile Include="Migrations\201503261318472_AddAllNationsAndSCs.Designer.cs">
+      <DependentUpon>201503261318472_AddAllNationsAndSCs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503261346362_AddReportAgendaItemFKToMeetingActionItem.cs" />
+    <Compile Include="Migrations\201503261346362_AddReportAgendaItemFKToMeetingActionItem.Designer.cs">
+      <DependentUpon>201503261346362_AddReportAgendaItemFKToMeetingActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503271140110_AddAgendaItemAndMakeNullable.cs" />
+    <Compile Include="Migrations\201503271140110_AddAgendaItemAndMakeNullable.Designer.cs">
+      <DependentUpon>201503271140110_AddAgendaItemAndMakeNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503271340548_AddedIsOptionalToMeetingActionItem.cs" />
+    <Compile Include="Migrations\201503271340548_AddedIsOptionalToMeetingActionItem.Designer.cs">
+      <DependentUpon>201503271340548_AddedIsOptionalToMeetingActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503301111598_AddedFKToMeetingActionItem.cs" />
+    <Compile Include="Migrations\201503301111598_AddedFKToMeetingActionItem.Designer.cs">
+      <DependentUpon>201503301111598_AddedFKToMeetingActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503251528410_FreeTextPropertiesAdded.cs" />
+    <Compile Include="Migrations\201503251528410_FreeTextPropertiesAdded.Designer.cs">
+      <DependentUpon>201503251528410_FreeTextPropertiesAdded.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.cs" />
+    <Compile Include="Migrations\201503171207295_RemovedIdHomeLinks.Designer.cs">
+      <DependentUpon>201503171207295_RemovedIdHomeLinks.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503101144114_DocumentDomainModelChanges.cs" />
+    <Compile Include="Migrations\201503101144114_DocumentDomainModelChanges.Designer.cs">
+      <DependentUpon>201503101144114_DocumentDomainModelChanges.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503121704518_AddHomePageModel.cs" />
+    <Compile Include="Migrations\201503121704518_AddHomePageModel.Designer.cs">
+      <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503101202105_AddDocumentTitleRequiredConstraint.cs" />
+    <Compile Include="Migrations\201503101202105_AddDocumentTitleRequiredConstraint.Designer.cs">
+      <DependentUpon>201503101202105_AddDocumentTitleRequiredConstraint.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503261309056_AddHomeLinkForeignKey.cs" />
+    <Compile Include="Migrations\201503261309056_AddHomeLinkForeignKey.Designer.cs">
+      <DependentUpon>201503261309056_AddHomeLinkForeignKey.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503101335158_ModifiedContraintInforcementForFile.cs" />
+    <Compile Include="Migrations\201503101335158_ModifiedContraintInforcementForFile.Designer.cs">
+      <DependentUpon>201503101335158_ModifiedContraintInforcementForFile.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504021352150_ChangedMeetingActionItemToAgendaItemFKinReportAgendaItem.cs" />
+    <Compile Include="Migrations\201504021352150_ChangedMeetingActionItemToAgendaItemFKinReportAgendaItem.Designer.cs">
+      <DependentUpon>201504021352150_ChangedMeetingActionItemToAgendaItemFKinReportAgendaItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503101657374_AddPaperAndDocumentType.cs" />
+    <Compile Include="Migrations\201503101657374_AddPaperAndDocumentType.Designer.cs">
+      <DependentUpon>201503101657374_AddPaperAndDocumentType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504091014015_AddActionItemResponse.cs" />
+    <Compile Include="Migrations\201504091014015_AddActionItemResponse.Designer.cs">
+      <DependentUpon>201504091014015_AddActionItemResponse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.cs" />
+    <Compile Include="Migrations\201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.Designer.cs">
+      <DependentUpon>201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.cs" />
+    <Compile Include="Migrations\201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.Designer.cs">
+      <DependentUpon>201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504141305540_ChangedOrderToPositionAgendaModels.cs" />
+    <Compile Include="Migrations\201504141305540_ChangedOrderToPositionAgendaModels.Designer.cs">
+      <DependentUpon>201504141305540_ChangedOrderToPositionAgendaModels.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503111339007_removeRequiredConstraintForAuthor.cs" />
+    <Compile Include="Migrations\201503111339007_removeRequiredConstraintForAuthor.Designer.cs">
+      <DependentUpon>201503111339007_removeRequiredConstraintForAuthor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504151035010_AddedStatusPropertyToMeetingActionItem.cs" />
+    <Compile Include="Migrations\201504151035010_AddedStatusPropertyToMeetingActionItem.Designer.cs">
+      <DependentUpon>201504151035010_AddedStatusPropertyToMeetingActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503120922138_CorrectedConfigTargetEditionConstraints.cs" />
+    <Compile Include="Migrations\201503120922138_CorrectedConfigTargetEditionConstraints.Designer.cs">
+      <DependentUpon>201503120922138_CorrectedConfigTargetEditionConstraints.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504151447549_AddedStatusPropertyToReportAction.cs" />
+    <Compile Include="Migrations\201504151447549_AddedStatusPropertyToReportAction.Designer.cs">
+      <DependentUpon>201504151447549_AddedStatusPropertyToReportAction.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503120930038_AddEditionIncorporatedPropertyToCP.cs" />
+    <Compile Include="Migrations\201503120930038_AddEditionIncorporatedPropertyToCP.Designer.cs">
+      <DependentUpon>201503120930038_AddEditionIncorporatedPropertyToCP.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.cs" />
+    <Compile Include="Migrations\201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.Designer.cs">
+      <DependentUpon>201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503120949436_AddLongNumberToChangeProposal.cs" />
+    <Compile Include="Migrations\201503120949436_AddLongNumberToChangeProposal.Designer.cs">
+      <DependentUpon>201503120949436_AddLongNumberToChangeProposal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.cs" />
+    <Compile Include="Migrations\201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.Designer.cs">
+      <DependentUpon>201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503130957015_ChangeProposalGroups.cs" />
+    <Compile Include="Migrations\201503130957015_ChangeProposalGroups.Designer.cs">
+      <DependentUpon>201503130957015_ChangeProposalGroups.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504231022217_AddOpenClosedToActionItem.cs" />
+    <Compile Include="Migrations\201504231022217_AddOpenClosedToActionItem.Designer.cs">
+      <DependentUpon>201504231022217_AddOpenClosedToActionItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503131011023_CorrectCommentSheetRelationShips.cs" />
+    <Compile Include="Migrations\201503131011023_CorrectCommentSheetRelationShips.Designer.cs">
+      <DependentUpon>201503131011023_CorrectCommentSheetRelationShips.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503131035111_AddGroupToChangeProposalGroup.cs" />
+    <Compile Include="Migrations\201503131035111_AddGroupToChangeProposalGroup.Designer.cs">
+      <DependentUpon>201503131035111_AddGroupToChangeProposalGroup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503171356524_ChangeRevisionAcceptedToRevisionApproved.cs" />
+    <Compile Include="Migrations\201503171356524_ChangeRevisionAcceptedToRevisionApproved.Designer.cs">
+      <DependentUpon>201503171356524_ChangeRevisionAcceptedToRevisionApproved.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503241759496_RenameMovementToSection.cs" />
+    <Compile Include="Migrations\201503241759496_RenameMovementToSection.Designer.cs">
+      <DependentUpon>201503241759496_RenameMovementToSection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503241814586_RenameMovementHistoryToMovement.cs" />
+    <Compile Include="Migrations\201503241814586_RenameMovementHistoryToMovement.Designer.cs">
+      <DependentUpon>201503241814586_RenameMovementHistoryToMovement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503250851451_CorrectPropertyNames.cs" />
+    <Compile Include="Migrations\201503250851451_CorrectPropertyNames.Designer.cs">
+      <DependentUpon>201503250851451_CorrectPropertyNames.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503250856594_RenameChangeProposalPropertyName.cs" />
+    <Compile Include="Migrations\201503250856594_RenameChangeProposalPropertyName.Designer.cs">
+      <DependentUpon>201503250856594_RenameChangeProposalPropertyName.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503251121303_ConfigureCPGroupProperty.cs" />
+    <Compile Include="Migrations\201503251121303_ConfigureCPGroupProperty.Designer.cs">
+      <DependentUpon>201503251121303_ConfigureCPGroupProperty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503251345470_CorrectRevisionDocumentRelationship.cs" />
+    <Compile Include="Migrations\201503251345470_CorrectRevisionDocumentRelationship.Designer.cs">
+      <DependentUpon>201503251345470_CorrectRevisionDocumentRelationship.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503261650443_AddMeetingForeignKeyToMovement.cs" />
+    <Compile Include="Migrations\201503261650443_AddMeetingForeignKeyToMovement.Designer.cs">
+      <DependentUpon>201503261650443_AddMeetingForeignKeyToMovement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503300841450_AddShowOnCreationToDocumentType.cs" />
+    <Compile Include="Migrations\201503300841450_AddShowOnCreationToDocumentType.Designer.cs">
+      <DependentUpon>201503300841450_AddShowOnCreationToDocumentType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503310813258_MoveLongNumberToDocumentBaseClass.cs" />
+    <Compile Include="Migrations\201503310813258_MoveLongNumberToDocumentBaseClass.Designer.cs">
+      <DependentUpon>201503310813258_MoveLongNumberToDocumentBaseClass.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201503311238437_AddPaperDocumentTypeAbbreviations.cs" />
+    <Compile Include="Migrations\201503311238437_AddPaperDocumentTypeAbbreviations.Designer.cs">
+      <DependentUpon>201503311238437_AddPaperDocumentTypeAbbreviations.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504151225164_NotificationAddRouteValues.cs" />
+    <Compile Include="Migrations\201504151225164_NotificationAddRouteValues.Designer.cs">
+      <DependentUpon>201504151225164_NotificationAddRouteValues.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504151252396_ChangeRouteValuesToId.cs" />
+    <Compile Include="Migrations\201504151252396_ChangeRouteValuesToId.Designer.cs">
+      <DependentUpon>201504151252396_ChangeRouteValuesToId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504151550576_AddContentTypeToFileType.cs" />
+    <Compile Include="Migrations\201504151550576_AddContentTypeToFileType.Designer.cs">
+      <DependentUpon>201504151550576_AddContentTypeToFileType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504231606333_ReportReferencesRemoveDocumentType.cs" />
+    <Compile Include="Migrations\201504231606333_ReportReferencesRemoveDocumentType.Designer.cs">
+      <DependentUpon>201504231606333_ReportReferencesRemoveDocumentType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504231619532_RemoveRevisionFromReportReference.cs" />
+    <Compile Include="Migrations\201504231619532_RemoveRevisionFromReportReference.Designer.cs">
+      <DependentUpon>201504231619532_RemoveRevisionFromReportReference.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504231626546_ReaddRevisionFromReportReference.cs" />
+    <Compile Include="Migrations\201504231626546_ReaddRevisionFromReportReference.Designer.cs">
+      <DependentUpon>201504231626546_ReaddRevisionFromReportReference.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504240850571_ActionItemResponseChangeFromDocumentToRevision.cs" />
+    <Compile Include="Migrations\201504240850571_ActionItemResponseChangeFromDocumentToRevision.Designer.cs">
+      <DependentUpon>201504240850571_ActionItemResponseChangeFromDocumentToRevision.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504240910363_RemoveRevisionFromActionItemResponse.cs" />
+    <Compile Include="Migrations\201504240910363_RemoveRevisionFromActionItemResponse.Designer.cs">
+      <DependentUpon>201504240910363_RemoveRevisionFromActionItemResponse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201504240915553_AddRevisionBackIn.cs" />
+    <Compile Include="Migrations\201504240915553_AddRevisionBackIn.Designer.cs">
+      <DependentUpon>201504240915553_AddRevisionBackIn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201505181529509_ChangeNatoRankTitleMaxLength.cs" />
+    <Compile Include="Migrations\201505181529509_ChangeNatoRankTitleMaxLength.Designer.cs">
+      <DependentUpon>201505181529509_ChangeNatoRankTitleMaxLength.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201505180853272_ChangeMovementsToVirtuals.cs" />
+    <Compile Include="Migrations\201505180853272_ChangeMovementsToVirtuals.Designer.cs">
+      <DependentUpon>201505180853272_ChangeMovementsToVirtuals.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201505291343084_PlatformOptionalDates.cs" />
+    <Compile Include="Migrations\201505291343084_PlatformOptionalDates.Designer.cs">
+      <DependentUpon>201505291343084_PlatformOptionalDates.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201507160832020_RemoveLastModifiedByFromPlatform.cs" />
+    <Compile Include="Migrations\201507160832020_RemoveLastModifiedByFromPlatform.Designer.cs">
+      <DependentUpon>201507160832020_RemoveLastModifiedByFromPlatform.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201507221251151_AddRecieveEmailNotificationProperty.cs" />
+    <Compile Include="Migrations\201507221251151_AddRecieveEmailNotificationProperty.Designer.cs">
+      <DependentUpon>201507221251151_AddRecieveEmailNotificationProperty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201507221511061_RemoveAccountRejection.cs" />
+    <Compile Include="Migrations\201507221511061_RemoveAccountRejection.Designer.cs">
+      <DependentUpon>201507221511061_RemoveAccountRejection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201507311418537_AddAccountRequestReason.cs" />
+    <Compile Include="Migrations\201507311418537_AddAccountRequestReason.Designer.cs">
+      <DependentUpon>201507311418537_AddAccountRequestReason.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201507271330366_AddGroupTypeSubmissibleToProperty.cs" />
+    <Compile Include="Migrations\201507271330366_AddGroupTypeSubmissibleToProperty.Designer.cs">
+      <DependentUpon>201507271330366_AddGroupTypeSubmissibleToProperty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508070952595_MergeFix.cs" />
+    <Compile Include="Migrations\201508070952595_MergeFix.Designer.cs">
+      <DependentUpon>201508070952595_MergeFix.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508101536083_AddOriginatorsChoiceToReleasability.cs" />
+    <Compile Include="Migrations\201508101536083_AddOriginatorsChoiceToReleasability.Designer.cs">
+      <DependentUpon>201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.cs" />
+    <Compile Include="Migrations\201508110946556_AddAbbreviationToCommunity.Designer.cs">
+      <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.cs" />
+    <Compile Include="Migrations\201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.Designer.cs">
+      <DependentUpon>201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508061521367_AddDocumentCollaboration.cs" />
+    <Compile Include="Migrations\201508061521367_AddDocumentCollaboration.Designer.cs">
+      <DependentUpon>201508061521367_AddDocumentCollaboration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508260929394_AddStatusToMeeting.cs" />
+    <Compile Include="Migrations\201508260929394_AddStatusToMeeting.Designer.cs">
+      <DependentUpon>201508260929394_AddStatusToMeeting.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201508261051092_Add-Collaborators-To-Collaboration.cs" />
+    <Compile Include="Migrations\201508261051092_Add-Collaborators-To-Collaboration.Designer.cs">
+      <DependentUpon>201508261051092_Add-Collaborators-To-Collaboration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201509151405462_votingAssociationEndDate.cs" />
+    <Compile Include="Migrations\201509151405462_votingAssociationEndDate.Designer.cs">
+      <DependentUpon>201509151405462_votingAssociationEndDate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201509301607434_AddNatoAgencyToUser.cs" />
+    <Compile Include="Migrations\201509301607434_AddNatoAgencyToUser.Designer.cs">
+      <DependentUpon>201509301607434_AddNatoAgencyToUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201509151413006_AddGlobalPermission.cs" />
+    <Compile Include="Migrations\201509151413006_AddGlobalPermission.Designer.cs">
+      <DependentUpon>201509151413006_AddGlobalPermission.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201509160831210_AddAccountPermission.cs" />
+    <Compile Include="Migrations\201509160831210_AddAccountPermission.Designer.cs">
+      <DependentUpon>201509160831210_AddAccountPermission.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201510070917090_BoldItemToReferencesActionsAndMeetingActionItems.cs" />
+    <Compile Include="Migrations\201510070917090_BoldItemToReferencesActionsAndMeetingActionItems.Designer.cs">
+      <DependentUpon>201510070917090_BoldItemToReferencesActionsAndMeetingActionItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201510020834029_AddIsNatoCommunityToCommunity.cs" />
+    <Compile Include="Migrations\201510020834029_AddIsNatoCommunityToCommunity.Designer.cs">
+      <DependentUpon>201510020834029_AddIsNatoCommunityToCommunity.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201510091018553_AddBoldItemToActionItemResponse.cs" />
+    <Compile Include="Migrations\201510091018553_AddBoldItemToActionItemResponse.Designer.cs">
+      <DependentUpon>201510091018553_AddBoldItemToActionItemResponse.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201510151534189_AddEndDateToDocumentCollaboration.cs" />
+    <Compile Include="Migrations\201510151534189_AddEndDateToDocumentCollaboration.Designer.cs">
+      <DependentUpon>201510151534189_AddEndDateToDocumentCollaboration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201510281358527_AddGroupLogoLocationToGroup.cs" />
+    <Compile Include="Migrations\201510281358527_AddGroupLogoLocationToGroup.Designer.cs">
+      <DependentUpon>201510281358527_AddGroupLogoLocationToGroup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201510270949577_AddUserWhoStartedCollaborationToDocumentCollaboration.cs" />
+    <Compile Include="Migrations\201510270949577_AddUserWhoStartedCollaborationToDocumentCollaboration.Designer.cs">
+      <DependentUpon>201510270949577_AddUserWhoStartedCollaborationToDocumentCollaboration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511021443219_IntroductionOfImsDocument.cs" />
+    <Compile Include="Migrations\201511021443219_IntroductionOfImsDocument.Designer.cs">
+      <DependentUpon>201511021443219_IntroductionOfImsDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201510281557467_AddCmsGlobalRole.cs" />
+    <Compile Include="Migrations\201510281557467_AddCmsGlobalRole.Designer.cs">
+      <DependentUpon>201510281557467_AddCmsGlobalRole.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.cs" />
+    <Compile Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.Designer.cs">
+      <DependentUpon>201510291524060_AddDiscriminatorColumnToGroup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs" />
+    <Compile Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.Designer.cs">
+      <DependentUpon>201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511031614389_addDgwmWorkflow.cs" />
+    <Compile Include="Migrations\201511031614389_addDgwmWorkflow.Designer.cs">
+      <DependentUpon>201511031614389_addDgwmWorkflow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511111341161_AddAc322Table.cs" />
+    <Compile Include="Migrations\201511111341161_AddAc322Table.Designer.cs">
+      <DependentUpon>201511111341161_AddAc322Table.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511051413294_addStateToDgwmWorkflow.cs" />
+    <Compile Include="Migrations\201511051413294_addStateToDgwmWorkflow.Designer.cs">
+      <DependentUpon>201511051413294_addStateToDgwmWorkflow.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs" />
+    <Compile Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.Designer.cs">
+      <DependentUpon>201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511111158133_AddReviewerIdToReviewLine.cs" />
+    <Compile Include="Migrations\201511111158133_AddReviewerIdToReviewLine.Designer.cs">
+      <DependentUpon>201511111158133_AddReviewerIdToReviewLine.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.cs" />
+    <Compile Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.Designer.cs">
+      <DependentUpon>201511121423328_RemoveRequiredMeetingContraintInRevision.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511111203457_addRevierIdNull.cs" />
+    <Compile Include="Migrations\201511111203457_addRevierIdNull.Designer.cs">
+      <DependentUpon>201511111203457_addRevierIdNull.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.cs" />
+    <Compile Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.Designer.cs">
+      <DependentUpon>201511161111596_AddReadonlyToDGWMReviewLine.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511181517000_AddImsHeaderLogo.cs" />
+    <Compile Include="Migrations\201511181517000_AddImsHeaderLogo.Designer.cs">
+      <DependentUpon>201511181517000_AddImsHeaderLogo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511231514482_AddRelatedDocumentToAc322.cs" />
+    <Compile Include="Migrations\201511231514482_AddRelatedDocumentToAc322.Designer.cs">
+      <DependentUpon>201511231514482_AddRelatedDocumentToAc322.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511201541298_MakeSupportStaffRequired.cs" />
+    <Compile Include="Migrations\201511201541298_MakeSupportStaffRequired.Designer.cs">
+      <DependentUpon>201511201541298_MakeSupportStaffRequired.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.cs" />
+    <Compile Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.Designer.cs">
+      <DependentUpon>201511240846593_MoveBasicPropertiesFromAc322ToIms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.cs" />
+    <Compile Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.Designer.cs">
+      <DependentUpon>201511240849087_RemoveActionOfficerFromAc322.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511201733554_GroupFullName.cs" />
+    <Compile Include="Migrations\201511201733554_GroupFullName.Designer.cs">
+      <DependentUpon>201511201733554_GroupFullName.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511240937572_AddActionOfficerToImsDocument.cs" />
+    <Compile Include="Migrations\201511240937572_AddActionOfficerToImsDocument.Designer.cs">
+      <DependentUpon>201511240937572_AddActionOfficerToImsDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511241316262_MoveActionTypeFromAc322ToIms.cs" />
+    <Compile Include="Migrations\201511241316262_MoveActionTypeFromAc322ToIms.Designer.cs">
+      <DependentUpon>201511241316262_MoveActionTypeFromAc322ToIms.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511241330453_RemoveCommunityOwnerFromImsDocument.cs" />
+    <Compile Include="Migrations\201511241330453_RemoveCommunityOwnerFromImsDocument.Designer.cs">
+      <DependentUpon>201511241330453_RemoveCommunityOwnerFromImsDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.cs" />
+    <Compile Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.Designer.cs">
+      <DependentUpon>201511241334358_AddCommunityOwnerToAc322Document.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511241344484_AddImstamDocument.cs" />
+    <Compile Include="Migrations\201511241344484_AddImstamDocument.Designer.cs">
+      <DependentUpon>201511241344484_AddImstamDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511251411415_AddBranch.cs" />
+    <Compile Include="Migrations\201511251411415_AddBranch.Designer.cs">
+      <DependentUpon>201511251411415_AddBranch.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511261701446_AddMcmDocument.cs" />
+    <Compile Include="Migrations\201511261701446_AddMcmDocument.Designer.cs">
+      <DependentUpon>201511261701446_AddMcmDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511251640001_AddNhqc3sDocument.cs" />
+    <Compile Include="Migrations\201511251640001_AddNhqc3sDocument.Designer.cs">
+      <DependentUpon>201511251640001_AddNhqc3sDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511261710154_AddImsmDocument.cs" />
+    <Compile Include="Migrations\201511261710154_AddImsmDocument.Designer.cs">
+      <DependentUpon>201511261710154_AddImsmDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201511261716321_AddImswmDocument.cs" />
+    <Compile Include="Migrations\201511261716321_AddImswmDocument.Designer.cs">
+      <DependentUpon>201511261716321_AddImswmDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.cs" />
+    <Compile Include="Migrations\201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.Designer.cs">
+      <DependentUpon>201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201602231627124_AddPasswordResetModel.cs" />
+    <Compile Include="Migrations\201602231627124_AddPasswordResetModel.Designer.cs">
+      <DependentUpon>201602231627124_AddPasswordResetModel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201602251659122_AddMilitaryService.cs" />
+    <Compile Include="Migrations\201602251659122_AddMilitaryService.Designer.cs">
+      <DependentUpon>201602251659122_AddMilitaryService.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201602251711335_AddMilitaryServiceToUser.cs" />
+    <Compile Include="Migrations\201602251711335_AddMilitaryServiceToUser.Designer.cs">
+      <DependentUpon>201602251711335_AddMilitaryServiceToUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603091036055_AddConfigurationMessage.cs" />
+    <Compile Include="Migrations\201603091036055_AddConfigurationMessage.Designer.cs">
+      <DependentUpon>201603091036055_AddConfigurationMessage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603041210350_AddMilitaryServiceValidation.cs" />
+    <Compile Include="Migrations\201603041210350_AddMilitaryServiceValidation.Designer.cs">
+      <DependentUpon>201603041210350_AddMilitaryServiceValidation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603031140579_AddListOfCommunitiesToNation.cs" />
+    <Compile Include="Migrations\201603031140579_AddListOfCommunitiesToNation.Designer.cs">
+      <DependentUpon>201603031140579_AddListOfCommunitiesToNation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603041555006_RemoveCommunityFromNation.cs" />
+    <Compile Include="Migrations\201603041555006_RemoveCommunityFromNation.Designer.cs">
+      <DependentUpon>201603041555006_RemoveCommunityFromNation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603171602580_MoveYearFromBaseImsDocument.cs" />
+    <Compile Include="Migrations\201603171602580_MoveYearFromBaseImsDocument.Designer.cs">
+      <DependentUpon>201603171602580_MoveYearFromBaseImsDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603221002342_AddTteNumberToMcmDocument.cs" />
+    <Compile Include="Migrations\201603221002342_AddTteNumberToMcmDocument.Designer.cs">
+      <DependentUpon>201603221002342_AddTteNumberToMcmDocument.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201603231514211_AddOfficeSymbol.cs" />
+    <Compile Include="Migrations\201603231514211_AddOfficeSymbol.Designer.cs">
+      <DependentUpon>201603231514211_AddOfficeSymbol.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\Configuration.cs" />
+    <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
+    <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
+    <Compile Include="Migrations\Operation\MigrationExtensions.cs" />
+    <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
+    <Compile Include="Migrations\201412020946545_CreateAuthorProperty.cs" />
+    <Compile Include="Migrations\201412020946545_CreateAuthorProperty.Designer.cs">
+      <DependentUpon>201412020946545_CreateAuthorProperty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs" />
+    <Compile Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.Designer.cs">
+      <DependentUpon>201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412091013128_AddCategoryToNotification.cs" />
+    <Compile Include="Migrations\201412091013128_AddCategoryToNotification.Designer.cs">
+      <DependentUpon>201412091013128_AddCategoryToNotification.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.cs" />
+    <Compile Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.Designer.cs">
+      <DependentUpon>201412021647545_AddRankTitleEnumToNatoRankTitle.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.cs" />
+    <Compile Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.Designer.cs">
+      <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412031049520_ReplaceServiceWithStatus.cs" />
+    <Compile Include="Migrations\201412031049520_ReplaceServiceWithStatus.Designer.cs">
+      <DependentUpon>201412031049520_ReplaceServiceWithStatus.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412031113258_UserMarkSubStatusNullable.cs" />
+    <Compile Include="Migrations\201412031113258_UserMarkSubStatusNullable.Designer.cs">
+      <DependentUpon>201412031113258_UserMarkSubStatusNullable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.cs" />
+    <Compile Include="Migrations\201412101417193_UpdateUserLengthRequirements.Designer.cs">
+      <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501051431518_Agenda.cs" />
+    <Compile Include="Migrations\201501051431518_Agenda.Designer.cs">
+      <DependentUpon>201501051431518_Agenda.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501051516352_removed-agenda-model.cs" />
+    <Compile Include="Migrations\201501051516352_removed-agenda-model.Designer.cs">
+      <DependentUpon>201501051516352_removed-agenda-model.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501051557544_updated-fk-On-Section-Header.cs" />
+    <Compile Include="Migrations\201501051557544_updated-fk-On-Section-Header.Designer.cs">
+      <DependentUpon>201501051557544_updated-fk-On-Section-Header.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501051624502_Added-Meeting-Id-To-Agenda.cs" />
+    <Compile Include="Migrations\201501051624502_Added-Meeting-Id-To-Agenda.Designer.cs">
+      <DependentUpon>201501051624502_Added-Meeting-Id-To-Agenda.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501071342270_Agenda-Item-Added-FK-To-Section-Header.cs" />
+    <Compile Include="Migrations\201501071342270_Agenda-Item-Added-FK-To-Section-Header.Designer.cs">
+      <DependentUpon>201501071342270_Agenda-Item-Added-FK-To-Section-Header.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs" />
+    <Compile Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.Designer.cs">
+      <DependentUpon>201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201412161623014_AddVoteFromParameterToMovement.cs" />
+    <Compile Include="Migrations\201412161623014_AddVoteFromParameterToMovement.Designer.cs">
+      <DependentUpon>201412161623014_AddVoteFromParameterToMovement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201501061301431_AddLogEntry.cs" />
+    <Compile Include="Migrations\201501061301431_AddLogEntry.Designer.cs">
+      <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
+    <Compile Include="ModelMapping\AccountPermissionMap.cs" />
+    <Compile Include="ModelMapping\ActionItemMap.cs" />
+    <Compile Include="ModelMapping\ActionItemNationsMap.cs" />
+    <Compile Include="ModelMapping\ActionItemResponseMap.cs" />
+    <Compile Include="ModelMapping\ActionMap.cs" />
+    <Compile Include="ModelMapping\AgendaMap.cs" />
+    <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
+    <Compile Include="ModelMapping\AgendaReleasabilityMap.cs" />
+    <Compile Include="ModelMapping\BranchModelMap.cs" />
+    <Compile Include="ModelMapping\CmsGlobalRoleMap.cs" />
+    <Compile Include="ModelMapping\CollaborationMessageMap.cs" />
+    <Compile Include="ModelMapping\DgwmWorfklowMap.cs" />
+    <Compile Include="ModelMapping\DocumentCollaborationMap.cs" />
+    <Compile Include="ModelMapping\DocumentTypeMap.cs" />
+    <Compile Include="ModelMapping\FileMap.cs" />
+    <Compile Include="ModelMapping\ChangeProposalGroupMapping.cs" />
+    <Compile Include="ModelMapping\GlobalPermissionMap.cs" />
+    <Compile Include="ModelMapping\ImsDocumentMap.cs" />
+    <Compile Include="ModelMapping\ImsHeaderLogoMap.cs" />
+    <Compile Include="ModelMapping\ImsmDocumentMap.cs" />
+    <Compile Include="ModelMapping\ImstamDocumentMap.cs" />
+    <Compile Include="ModelMapping\MilitaryServiceMap.cs" />
+    <Compile Include="ModelMapping\Nhqc3sDocumentModelMap.cs" />
+    <Compile Include="ModelMapping\ImswmDocumentMap.cs" />
+    <Compile Include="ModelMapping\McmDocumentMap.cs" />
+    <Compile Include="ModelMapping\OfficeSymbolMap.cs" />
+    <Compile Include="ModelMapping\PaperMap.cs" />
+    <Compile Include="ModelMapping\HomeGroupModelMap.cs" />
+    <Compile Include="ModelMapping\HomePageLinkMap.cs" />
+    <Compile Include="ModelMapping\PasswordResetMap.cs" />
+    <Compile Include="ModelMapping\RevisionMap.cs" />
+    <Compile Include="ModelMapping\LogEntryMap.cs" />
+    <Compile Include="Migrations\201411251611222_SetupApprovalProcess.cs" />
+    <Compile Include="ModelMapping\AgendaItemMap.cs" />
+    <Compile Include="Migrations\201411251611222_SetupApprovalProcess.Designer.cs">
+      <DependentUpon>201411251611222_SetupApprovalProcess.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Migrations\201411261008448_FixDocNumberingIssues.cs" />
+    <Compile Include="Migrations\201411261008448_FixDocNumberingIssues.Designer.cs">
+      <DependentUpon>201411261008448_FixDocNumberingIssues.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ModelMapping\ChangeProposalMap.cs" />
+    <Compile Include="ModelMapping\CommentSheetMap.cs" />
+    <Compile Include="ModelMapping\DocumentMap.cs" />
+    <Compile Include="ModelMapping\DocumentVotingLinkMap.cs" />
+    <Compile Include="ModelMapping\FileTypeMap.cs" />
+    <Compile Include="ModelMapping\MeetingActionItemMap.cs" />
+    <Compile Include="ModelMapping\MeetingModelMap.cs" />
+    <Compile Include="ModelMapping\DocumentNumberComponentOrderingMap.cs" />
+    <Compile Include="ModelMapping\MovementMap.cs" />
+    <Compile Include="ModelMapping\SectionMap.cs" />
+    <Compile Include="ModelMapping\ReportActionsMap.cs" />
+    <Compile Include="ModelMapping\NatoAgencyModelMap.cs" />
+    <Compile Include="ModelMapping\ReportAgendaItemMap.cs" />
+    <Compile Include="ModelMapping\ReportMap.cs" />
+    <Compile Include="ModelMapping\ReportReferencesMap.cs" />
+    <Compile Include="ModelMapping\ReportSectionHeaderMap.cs" />
+    <Compile Include="ModelMapping\SupportStaffMap.cs" />
+    <Compile Include="ModelMapping\NatoBodyMap.cs" />
+    <Compile Include="ModelMapping\DocumentOwnerMap.cs" />
+    <Compile Include="ModelMapping\AccountMap.cs" />
+    <Compile Include="ModelMapping\NotificationMap.cs" />
+    <Compile Include="ModelMapping\SectionHeaderMap.cs" />
+    <Compile Include="ModelMapping\UserMap.cs" />
+    <Compile Include="ModelMapping\NatoRankTitleMap.cs" />
+    <Compile Include="ModelMapping\ReleasabilityMap.cs" />
+    <Compile Include="ModelMapping\CommunityMap.cs" />
+    <Compile Include="ModelMapping\ClassificationMap.cs" />
+    <Compile Include="ModelMapping\ConfigurationItemEditionMap.cs" />
+    <Compile Include="ModelMapping\ConfigurationItemMap.cs" />
+    <Compile Include="ModelMapping\GroupMapping.cs" />
+    <Compile Include="ModelMapping\NationMap.cs" />
+    <Compile Include="ModelMapping\VotingHistoyMap.cs" />
+    <Compile Include="ModelMapping\VotingPeriodMap.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ModelMapping\DataLinkCategoryMap.cs" />
+    <Compile Include="ModelMapping\DataLinkMap.cs" />
+    <Compile Include="ModelMapping\DataLinkImplementationMap.cs" />
+    <Compile Include="ModelMapping\PlatformMap.cs" />
+    <Compile Include="ModelMapping\PlatformRoleMap.cs" />
+    <Compile Include="ModelMapping\DataLinkImplementationPriorityMap.cs" />
+    <Compile Include="ModelMapping\ServiceMap.cs" />
+    <Compile Include="Extensions\VotingPeriodRepository.cs" />
+    <Compile Include="UnitOfWork.cs" />
+    <Compile Include="Specification.cs" />
+    <Compile Include="SpecificationBuilder.cs" />
+    <Compile Include="SqlErrorHandler.cs" />
+    <Compile Include="EntityFrameworkTransaction.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
+      <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
+      <Name>Nato.Cms.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
+      <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
+      <Name>Nato.Cms.Domain.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Logging\Nato.Cms.Logging.csproj">
+      <Project>{928e74b9-3ec7-4bdd-9a89-6462743ef162}</Project>
+      <Name>Nato.Cms.Logging</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations\201408191627084_InitialCreate.resx">
+      <DependentUpon>201408191627084_InitialCreate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201408221548028_AddNationContraints.resx">
+      <DependentUpon>201408221548028_AddNationContraints.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409091510115_AddCommunity.resx">
+      <DependentUpon>201409091510115_AddCommunity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409111409395_AddClassification.resx">
+      <DependentUpon>201409111409395_AddClassification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409091608260_AddGroupEntity.resx">
+      <DependentUpon>201409091608260_AddGroupEntity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409101309385_AddRelationshipCommunityNation.resx">
+      <DependentUpon>201409101309385_AddRelationshipCommunityNation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409111251112_AddGroupParentIdProperty.resx">
+      <DependentUpon>201409111251112_AddGroupParentIdProperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409120919141_AddReleasability.resx">
+      <DependentUpon>201409120919141_AddReleasability.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409121603331_AddConfigurationItemsAndEditions.resx">
+      <DependentUpon>201409121603331_AddConfigurationItemsAndEditions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409230840260_AddMeetingDetails.resx">
+      <DependentUpon>201409230840260_AddMeetingDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201409260919361_AddDocumentAlgorithmInformationToGroup.resx">
+      <DependentUpon>201409260919361_AddDocumentAlgorithmInformationToGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410201053445_AddNatoRankTitle.resx">
+      <DependentUpon>201410201053445_AddNatoRankTitle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410101210298_DocumentType.resx">
+      <DependentUpon>201410101210298_DocumentType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410201117419_AddService.resx">
+      <DependentUpon>201410201117419_AddService.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410101417116_AddDocumentNumberComponentOrdering.resx">
+      <DependentUpon>201410101417116_AddDocumentNumberComponentOrdering.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410201414333_AddUser.resx">
+      <DependentUpon>201410201414333_AddUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410130907103_AddDocumentFile.resx">
+      <DependentUpon>201410130907103_AddDocumentFile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410140810195_AddDocumentFile1.resx">
+      <DependentUpon>201410140810195_AddDocumentFile1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410141019533_UpdateDocumentFile.resx">
+      <DependentUpon>201410141019533_UpdateDocumentFile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410151115303_updateDocumentFileWithCorrectForeignKeys.resx">
+      <DependentUpon>201410151115303_updateDocumentFileWithCorrectForeignKeys.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410151622402_AddDocTypeToDocumentFile.resx">
+      <DependentUpon>201410151622402_AddDocTypeToDocumentFile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410160924318_AddDocumentTitleToDocumentFileTable.resx">
+      <DependentUpon>201410160924318_AddDocumentTitleToDocumentFileTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410161000049_AddConfigItemToDocumentFileTable.resx">
+      <DependentUpon>201410161000049_AddConfigItemToDocumentFileTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410271258067_RemoveLocationFromFileTable.resx">
+      <DependentUpon>201410271258067_RemoveLocationFromFileTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410211403346_ChangeUserHouseNoLength.resx">
+      <DependentUpon>201410211403346_ChangeUserHouseNoLength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410220933548_ChangeNsnDsnLength.resx">
+      <DependentUpon>201410220933548_ChangeNsnDsnLength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410220951356_AddUserStatus.resx">
+      <DependentUpon>201410220951356_AddUserStatus.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410221013260_RemoveUniqueFromAdditionalEmail.resx">
+      <DependentUpon>201410221013260_RemoveUniqueFromAdditionalEmail.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410271509292_RemoveRequiredFromUserHouseNumber.resx">
+      <DependentUpon>201410271509292_RemoveRequiredFromUserHouseNumber.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410291338400_AddAspMembershipGuidToUser.resx">
+      <DependentUpon>201410291338400_AddAspMembershipGuidToUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410281039076_AddMovementsAndChangeProposalTypes.resx">
+      <DependentUpon>201410281039076_AddMovementsAndChangeProposalTypes.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410291011307_AddRevisionHistory.resx">
+      <DependentUpon>201410291011307_AddRevisionHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410291211188_addMeetingToMovementHistory.resx">
+      <DependentUpon>201410291211188_addMeetingToMovementHistory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410291421588_AddCommentSheetModel.resx">
+      <DependentUpon>201410291421588_AddCommentSheetModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411030934269_AddMultiLinkDocuments.resx">
+      <DependentUpon>201411030934269_AddMultiLinkDocuments.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411101127041_NationDocumentPermissions.resx">
+      <DependentUpon>201411101127041_NationDocumentPermissions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201410311646550_RemoveRequiredFromNsnDsn.resx">
+      <DependentUpon>201410311646550_RemoveRequiredFromNsnDsn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411041537207_AddUserGroupRole.resx">
+      <DependentUpon>201411041537207_AddUserGroupRole.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411041645599_RemoveOldGroupUserLink.resx">
+      <DependentUpon>201411041645599_RemoveOldGroupUserLink.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411051508588_AddNotification.resx">
+      <DependentUpon>201411051508588_AddNotification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411051543385_AddReadToNotification.resx">
+      <DependentUpon>201411051543385_AddReadToNotification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411061451195_RenameUserGroupRoleToAccount.resx">
+      <DependentUpon>201411061451195_RenameUserGroupRoleToAccount.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411061521331_UpdateUserAndAccountProperties.resx">
+      <DependentUpon>201411061521331_UpdateUserAndAccountProperties.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411131452539_AddCreationTokenToUser.resx">
+      <DependentUpon>201411131452539_AddCreationTokenToUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411251000223_AddArchived.resx">
+      <DependentUpon>201411251000223_AddArchived.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411201150278_AddMovementOrderToMovementTable.resx">
+      <DependentUpon>201411201150278_AddMovementOrderToMovementTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411191415007_AddSuperUserToUserTable.resx">
+      <DependentUpon>201411191415007_AddSuperUserToUserTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411251113516_DataMigrationSeup.resx">
+      <DependentUpon>201411251113516_DataMigrationSeup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411270936088_AddVotingFunctionality.resx">
+      <DependentUpon>201411270936088_AddVotingFunctionality.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411251615594_AddAccountRejection.resx">
+      <DependentUpon>201411251615594_AddAccountRejection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411251611222_SetupApprovalProcess.resx">
+      <DependentUpon>201411251611222_SetupApprovalProcess.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411261008448_FixDocNumberingIssues.resx">
+      <DependentUpon>201411261008448_FixDocNumberingIssues.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201411281730530_IntroduceNationHeirarchy.resx">
+      <DependentUpon>201411281730530_IntroduceNationHeirarchy.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412031136012_AddNatoBody.resx">
+      <DependentUpon>201412031136012_AddNatoBody.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412021704362_ChangeUserCountryToUseNationId.resx">
+      <DependentUpon>201412021704362_ChangeUserCountryToUseNationId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412031518145_AddVotingHistoryAndMovementRestrictions.resx">
+      <DependentUpon>201412031518145_AddVotingHistoryAndMovementRestrictions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412020946545_CreateAuthorProperty.resx">
+      <DependentUpon>201412020946545_CreateAuthorProperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.resx">
+      <DependentUpon>201412091151550_Redo_DocType_To_DocNumberOrdering_Relationship.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412021647545_AddRankTitleEnumToNatoRankTitle.resx">
+      <DependentUpon>201412021647545_AddRankTitleEnumToNatoRankTitle.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412031049520_ReplaceServiceWithStatus.resx">
+      <DependentUpon>201412031049520_ReplaceServiceWithStatus.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412031113258_UserMarkSubStatusNullable.resx">
+      <DependentUpon>201412031113258_UserMarkSubStatusNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412091013128_AddCategoryToNotification.resx">
+      <DependentUpon>201412091013128_AddCategoryToNotification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412101417193_UpdateUserLengthRequirements.resx">
+      <DependentUpon>201412101417193_UpdateUserLengthRequirements.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201412161623014_AddVoteFromParameterToMovement.resx">
+      <DependentUpon>201412161623014_AddVoteFromParameterToMovement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501061301431_AddLogEntry.resx">
+      <DependentUpon>201501061301431_AddLogEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501081458181_AddErrorReferenceToLogEntry.resx">
+      <DependentUpon>201501081458181_AddErrorReferenceToLogEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501090924488_RemoveEntityBaseRequirementFromLogEntry.resx">
+      <DependentUpon>201501090924488_RemoveEntityBaseRequirementFromLogEntry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501131021247_AddSupportStaff.resx">
+      <DependentUpon>201501131021247_AddSupportStaff.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501121117139_AddAssociatedBodyToUser.resx">
+      <DependentUpon>201501121117139_AddAssociatedBodyToUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501051431518_Agenda.resx">
+      <DependentUpon>201501051431518_Agenda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501131122508_CiCustodianToParticipatingEntity.resx">
+      <DependentUpon>201501131122508_CiCustodianToParticipatingEntity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501051516352_removed-agenda-model.resx">
+      <DependentUpon>201501051516352_removed-agenda-model.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501131128565_MeetingHostToParticipatingEntity.resx">
+      <DependentUpon>201501131128565_MeetingHostToParticipatingEntity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501051557544_updated-fk-On-Section-Header.resx">
+      <DependentUpon>201501051557544_updated-fk-On-Section-Header.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501140855300_FixSupportStaffReferenceInGroup.resx">
+      <DependentUpon>201501140855300_FixSupportStaffReferenceInGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501051624502_Added-Meeting-Id-To-Agenda.resx">
+      <DependentUpon>201501051624502_Added-Meeting-Id-To-Agenda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501071342270_Agenda-Item-Added-FK-To-Section-Header.resx">
+      <DependentUpon>201501071342270_Agenda-Item-Added-FK-To-Section-Header.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.resx">
+      <DependentUpon>201501071408182_Update-FK-Agenda-Section-Header-Agenda-Item.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501140852453_AddAction.resx">
+      <DependentUpon>201501140852453_AddAction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501151516253_AddUniqueToAccountUserGroup.resx">
+      <DependentUpon>201501151516253_AddUniqueToAccountUserGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501141617013_AddedSectionHeaderId.resx">
+      <DependentUpon>201501141617013_AddedSectionHeaderId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501151637552_UserMakeStateNullable.resx">
+      <DependentUpon>201501151637552_UserMakeStateNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501191115039_RefactorDocumentsAndFiles.resx">
+      <DependentUpon>201501191115039_RefactorDocumentsAndFiles.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501210859378_CorrectDocumentVotingLinkDependancies.resx">
+      <DependentUpon>201501210859378_CorrectDocumentVotingLinkDependancies.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502191036012_AddedMeetingReportModels.resx">
+      <DependentUpon>201502191036012_AddedMeetingReportModels.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201501260956192_ExpandNcnMaxLength.resx">
+      <DependentUpon>201501260956192_ExpandNcnMaxLength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502181630092_NtdlipDataModelCreation.resx">
+      <DependentUpon>201502181630092_NtdlipDataModelCreation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502030954021_UserUpdateAddress.resx">
+      <DependentUpon>201502030954021_UserUpdateAddress.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502031027463_AddAgendaReference.resx">
+      <DependentUpon>201502031027463_AddAgendaReference.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502101605369_UpdatedPhoneLength.resx">
+      <DependentUpon>201502101605369_UpdatedPhoneLength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.resx">
+      <DependentUpon>201502051644422_ChangedAgendaReferenceDocumentIdToFileRevisionId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502111125453_AddedDocumentTypeIdElementToAgendaReferencesModel.resx">
+      <DependentUpon>201502111125453_AddedDocumentTypeIdElementToAgendaReferencesModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502161033219_RemovedAddToNextAgendaElement.resx">
+      <DependentUpon>201502161033219_RemovedAddToNextAgendaElement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502251614258_MakeAspMembershipIdNullable.resx">
+      <DependentUpon>201502251614258_MakeAspMembershipIdNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502230936240_RenameCategoryToDataLinkCategory.resx">
+      <DependentUpon>201502230936240_RenameCategoryToDataLinkCategory.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502251629428_UpdateApprovalActivationNames.resx">
+      <DependentUpon>201502251629428_UpdateApprovalActivationNames.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502231320517_PriorityToDataLinkImplementationPriority_Rename.resx">
+      <DependentUpon>201502231320517_PriorityToDataLinkImplementationPriority_Rename.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502231602277_RenamenNationToOwnerInPlatform.resx">
+      <DependentUpon>201502231602277_RenamenNationToOwnerInPlatform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201502241526430_RenamePlatformDataLinkPriority.resx">
+      <DependentUpon>201502241526430_RenamePlatformDataLinkPriority.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503041511530_RenameFileBaseAndFileRevision.resx">
+      <DependentUpon>201503041511530_RenameFileBaseAndFileRevision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503061608038_AddIsDeletedToReportActionModel.resx">
+      <DependentUpon>201503061608038_AddIsDeletedToReportActionModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503091105193_RemoveInheritanceBetweenFileAndRevision.resx">
+      <DependentUpon>201503091105193_RemoveInheritanceBetweenFileAndRevision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503021129536_RenamePartcipatingEntities.resx">
+      <DependentUpon>201503021129536_RenamePartcipatingEntities.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503021636526_AddNatoAgency.resx">
+      <DependentUpon>201503021636526_AddNatoAgency.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.resx">
+      <DependentUpon>201503041143041_AddedAgencyNameUniqueAndRequiredConstraints.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503091729456_AdditionaChangeProposalPropertiesAndEntityTidyUp.resx">
+      <DependentUpon>201503091729456_AdditionaChangeProposalPropertiesAndEntityTidyUp.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503091733295_add-agenda.resx">
+      <DependentUpon>201503091733295_add-agenda.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503091810468_RemoveCurrentMultilinkTable.resx">
+      <DependentUpon>201503091810468_RemoveCurrentMultilinkTable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503121158333_MeetingActionItemAndActionItem.resx">
+      <DependentUpon>201503121158333_MeetingActionItemAndActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503121529068_AddedNationsToActionItems.resx">
+      <DependentUpon>201503121529068_AddedNationsToActionItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503170936538_addMeetingIdToMeetingActionItem.resx">
+      <DependentUpon>201503170936538_addMeetingIdToMeetingActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503251528410_FreeTextPropertiesAdded.resx">
+      <DependentUpon>201503251528410_FreeTextPropertiesAdded.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503261318472_AddAllNationsAndSCs.resx">
+      <DependentUpon>201503261318472_AddAllNationsAndSCs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503261346362_AddReportAgendaItemFKToMeetingActionItem.resx">
+      <DependentUpon>201503261346362_AddReportAgendaItemFKToMeetingActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503271140110_AddAgendaItemAndMakeNullable.resx">
+      <DependentUpon>201503271140110_AddAgendaItemAndMakeNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503271340548_AddedIsOptionalToMeetingActionItem.resx">
+      <DependentUpon>201503271340548_AddedIsOptionalToMeetingActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503301111598_AddedFKToMeetingActionItem.resx">
+      <DependentUpon>201503301111598_AddedFKToMeetingActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503121704518_AddHomePageModel.resx">
+      <DependentUpon>201503121704518_AddHomePageModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503101144114_DocumentDomainModelChanges.resx">
+      <DependentUpon>201503101144114_DocumentDomainModelChanges.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503171207295_RemovedIdHomeLinks.resx">
+      <DependentUpon>201503171207295_RemovedIdHomeLinks.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503101202105_AddDocumentTitleRequiredConstraint.resx">
+      <DependentUpon>201503101202105_AddDocumentTitleRequiredConstraint.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503261309056_AddHomeLinkForeignKey.resx">
+      <DependentUpon>201503261309056_AddHomeLinkForeignKey.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503101335158_ModifiedContraintInforcementForFile.resx">
+      <DependentUpon>201503101335158_ModifiedContraintInforcementForFile.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504021352150_ChangedMeetingActionItemToAgendaItemFKinReportAgendaItem.resx">
+      <DependentUpon>201504021352150_ChangedMeetingActionItemToAgendaItemFKinReportAgendaItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503101657374_AddPaperAndDocumentType.resx">
+      <DependentUpon>201503101657374_AddPaperAndDocumentType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504091014015_AddActionItemResponse.resx">
+      <DependentUpon>201504091014015_AddActionItemResponse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.resx">
+      <DependentUpon>201503111134400_FileTypeConstraintsChangeAndDocumentTypeTableNameChange.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504141305540_ChangedOrderToPositionAgendaModels.resx">
+      <DependentUpon>201504141305540_ChangedOrderToPositionAgendaModels.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.resx">
+      <DependentUpon>201504220952525_ChangedActionItemResponseMeetingAgendaItemToMeetingActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503111339007_removeRequiredConstraintForAuthor.resx">
+      <DependentUpon>201503111339007_removeRequiredConstraintForAuthor.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504151035010_AddedStatusPropertyToMeetingActionItem.resx">
+      <DependentUpon>201504151035010_AddedStatusPropertyToMeetingActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504151447549_AddedStatusPropertyToReportAction.resx">
+      <DependentUpon>201504151447549_AddedStatusPropertyToReportAction.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503120922138_CorrectedConfigTargetEditionConstraints.resx">
+      <DependentUpon>201503120922138_CorrectedConfigTargetEditionConstraints.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503120930038_AddEditionIncorporatedPropertyToCP.resx">
+      <DependentUpon>201503120930038_AddEditionIncorporatedPropertyToCP.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.resx">
+      <DependentUpon>201504161508271_AddCarryOverBoolToRecordOfMeetingActionItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.resx">
+      <DependentUpon>201504170925218_SectionHeaderAgendaItemAndActionAddToNextAgnedaBit.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504231022217_AddOpenClosedToActionItem.resx">
+      <DependentUpon>201504231022217_AddOpenClosedToActionItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503120949436_AddLongNumberToChangeProposal.resx">
+      <DependentUpon>201503120949436_AddLongNumberToChangeProposal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503130957015_ChangeProposalGroups.resx">
+      <DependentUpon>201503130957015_ChangeProposalGroups.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503131011023_CorrectCommentSheetRelationShips.resx">
+      <DependentUpon>201503131011023_CorrectCommentSheetRelationShips.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503131035111_AddGroupToChangeProposalGroup.resx">
+      <DependentUpon>201503131035111_AddGroupToChangeProposalGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503171356524_ChangeRevisionAcceptedToRevisionApproved.resx">
+      <DependentUpon>201503171356524_ChangeRevisionAcceptedToRevisionApproved.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503241759496_RenameMovementToSection.resx">
+      <DependentUpon>201503241759496_RenameMovementToSection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503241814586_RenameMovementHistoryToMovement.resx">
+      <DependentUpon>201503241814586_RenameMovementHistoryToMovement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503250851451_CorrectPropertyNames.resx">
+      <DependentUpon>201503250851451_CorrectPropertyNames.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503250856594_RenameChangeProposalPropertyName.resx">
+      <DependentUpon>201503250856594_RenameChangeProposalPropertyName.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503251121303_ConfigureCPGroupProperty.resx">
+      <DependentUpon>201503251121303_ConfigureCPGroupProperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503251345470_CorrectRevisionDocumentRelationship.resx">
+      <DependentUpon>201503251345470_CorrectRevisionDocumentRelationship.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503261650443_AddMeetingForeignKeyToMovement.resx">
+      <DependentUpon>201503261650443_AddMeetingForeignKeyToMovement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503300841450_AddShowOnCreationToDocumentType.resx">
+      <DependentUpon>201503300841450_AddShowOnCreationToDocumentType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503310813258_MoveLongNumberToDocumentBaseClass.resx">
+      <DependentUpon>201503310813258_MoveLongNumberToDocumentBaseClass.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201503311238437_AddPaperDocumentTypeAbbreviations.resx">
+      <DependentUpon>201503311238437_AddPaperDocumentTypeAbbreviations.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504151225164_NotificationAddRouteValues.resx">
+      <DependentUpon>201504151225164_NotificationAddRouteValues.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504151252396_ChangeRouteValuesToId.resx">
+      <DependentUpon>201504151252396_ChangeRouteValuesToId.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504151550576_AddContentTypeToFileType.resx">
+      <DependentUpon>201504151550576_AddContentTypeToFileType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504231606333_ReportReferencesRemoveDocumentType.resx">
+      <DependentUpon>201504231606333_ReportReferencesRemoveDocumentType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504231619532_RemoveRevisionFromReportReference.resx">
+      <DependentUpon>201504231619532_RemoveRevisionFromReportReference.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504231626546_ReaddRevisionFromReportReference.resx">
+      <DependentUpon>201504231626546_ReaddRevisionFromReportReference.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504240850571_ActionItemResponseChangeFromDocumentToRevision.resx">
+      <DependentUpon>201504240850571_ActionItemResponseChangeFromDocumentToRevision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504240910363_RemoveRevisionFromActionItemResponse.resx">
+      <DependentUpon>201504240910363_RemoveRevisionFromActionItemResponse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201504240915553_AddRevisionBackIn.resx">
+      <DependentUpon>201504240915553_AddRevisionBackIn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201505181529509_ChangeNatoRankTitleMaxLength.resx">
+      <DependentUpon>201505181529509_ChangeNatoRankTitleMaxLength.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201505180853272_ChangeMovementsToVirtuals.resx">
+      <DependentUpon>201505180853272_ChangeMovementsToVirtuals.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201505291343084_PlatformOptionalDates.resx">
+      <DependentUpon>201505291343084_PlatformOptionalDates.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201507160832020_RemoveLastModifiedByFromPlatform.resx">
+      <DependentUpon>201507160832020_RemoveLastModifiedByFromPlatform.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201507221251151_AddRecieveEmailNotificationProperty.resx">
+      <DependentUpon>201507221251151_AddRecieveEmailNotificationProperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201507221511061_RemoveAccountRejection.resx">
+      <DependentUpon>201507221511061_RemoveAccountRejection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201507311418537_AddAccountRequestReason.resx">
+      <DependentUpon>201507311418537_AddAccountRequestReason.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508061521367_AddDocumentCollaboration.resx">
+      <DependentUpon>201508061521367_AddDocumentCollaboration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201507271330366_AddGroupTypeSubmissibleToProperty.resx">
+      <DependentUpon>201507271330366_AddGroupTypeSubmissibleToProperty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508070952595_MergeFix.resx">
+      <DependentUpon>201508070952595_MergeFix.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508101536083_AddOriginatorsChoiceToReleasability.resx">
+      <DependentUpon>201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508110946556_AddAbbreviationToCommunity.resx">
+      <DependentUpon>201508110946556_AddAbbreviationToCommunity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.resx">
+      <DependentUpon>201509071111504_201508101536083_AddOriginatorsChoiceToReleasability.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508261051092_Add-Collaborators-To-Collaboration.resx">
+      <DependentUpon>201508261051092_Add-Collaborators-To-Collaboration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201508260929394_AddStatusToMeeting.resx">
+      <DependentUpon>201508260929394_AddStatusToMeeting.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201509151405462_votingAssociationEndDate.resx">
+      <DependentUpon>201509151405462_votingAssociationEndDate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201509301607434_AddNatoAgencyToUser.resx">
+      <DependentUpon>201509301607434_AddNatoAgencyToUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201509151413006_AddGlobalPermission.resx">
+      <DependentUpon>201509151413006_AddGlobalPermission.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201509160831210_AddAccountPermission.resx">
+      <DependentUpon>201509160831210_AddAccountPermission.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510070917090_BoldItemToReferencesActionsAndMeetingActionItems.resx">
+      <DependentUpon>201510070917090_BoldItemToReferencesActionsAndMeetingActionItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510020834029_AddIsNatoCommunityToCommunity.resx">
+      <DependentUpon>201510020834029_AddIsNatoCommunityToCommunity.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510091018553_AddBoldItemToActionItemResponse.resx">
+      <DependentUpon>201510091018553_AddBoldItemToActionItemResponse.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510151534189_AddEndDateToDocumentCollaboration.resx">
+      <DependentUpon>201510151534189_AddEndDateToDocumentCollaboration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510281358527_AddGroupLogoLocationToGroup.resx">
+      <DependentUpon>201510281358527_AddGroupLogoLocationToGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510270949577_AddUserWhoStartedCollaborationToDocumentCollaboration.resx">
+      <DependentUpon>201510270949577_AddUserWhoStartedCollaborationToDocumentCollaboration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511021443219_IntroductionOfImsDocument.resx">
+      <DependentUpon>201511021443219_IntroductionOfImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510281557467_AddCmsGlobalRole.resx">
+      <DependentUpon>201510281557467_AddCmsGlobalRole.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201510291524060_AddDiscriminatorColumnToGroup.resx">
+      <DependentUpon>201510291524060_AddDiscriminatorColumnToGroup.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.resx">
+      <DependentUpon>201511031510470_RemoveRequiredContraintFromGroupTypeSubmissibleTo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511031614389_addDgwmWorkflow.resx">
+      <DependentUpon>201511031614389_addDgwmWorkflow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511111341161_AddAc322Table.resx">
+      <DependentUpon>201511111341161_AddAc322Table.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511051413294_addStateToDgwmWorkflow.resx">
+      <DependentUpon>201511051413294_addStateToDgwmWorkflow.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511120908416_MakeEndDateOfSilenceOrCommentNullable.resx">
+      <DependentUpon>201511120908416_MakeEndDateOfSilenceOrCommentNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511111158133_AddReviewerIdToReviewLine.resx">
+      <DependentUpon>201511111158133_AddReviewerIdToReviewLine.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511121423328_RemoveRequiredMeetingContraintInRevision.resx">
+      <DependentUpon>201511121423328_RemoveRequiredMeetingContraintInRevision.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511111203457_addRevierIdNull.resx">
+      <DependentUpon>201511111203457_addRevierIdNull.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511161111596_AddReadonlyToDGWMReviewLine.resx">
+      <DependentUpon>201511161111596_AddReadonlyToDGWMReviewLine.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511181517000_AddImsHeaderLogo.resx">
+      <DependentUpon>201511181517000_AddImsHeaderLogo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511231514482_AddRelatedDocumentToAc322.resx">
+      <DependentUpon>201511231514482_AddRelatedDocumentToAc322.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511201541298_MakeSupportStaffRequired.resx">
+      <DependentUpon>201511201541298_MakeSupportStaffRequired.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511240846593_MoveBasicPropertiesFromAc322ToIms.resx">
+      <DependentUpon>201511240846593_MoveBasicPropertiesFromAc322ToIms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511201733554_GroupFullName.resx">
+      <DependentUpon>201511201733554_GroupFullName.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511240849087_RemoveActionOfficerFromAc322.resx">
+      <DependentUpon>201511240849087_RemoveActionOfficerFromAc322.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511240937572_AddActionOfficerToImsDocument.resx">
+      <DependentUpon>201511240937572_AddActionOfficerToImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241316262_MoveActionTypeFromAc322ToIms.resx">
+      <DependentUpon>201511241316262_MoveActionTypeFromAc322ToIms.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241330453_RemoveCommunityOwnerFromImsDocument.resx">
+      <DependentUpon>201511241330453_RemoveCommunityOwnerFromImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241334358_AddCommunityOwnerToAc322Document.resx">
+      <DependentUpon>201511241334358_AddCommunityOwnerToAc322Document.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511241344484_AddImstamDocument.resx">
+      <DependentUpon>201511241344484_AddImstamDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511251411415_AddBranch.resx">
+      <DependentUpon>201511251411415_AddBranch.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511261701446_AddMcmDocument.resx">
+      <DependentUpon>201511261701446_AddMcmDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511251640001_AddNhqc3sDocument.resx">
+      <DependentUpon>201511251640001_AddNhqc3sDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511261710154_AddImsmDocument.resx">
+      <DependentUpon>201511261710154_AddImsmDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201511261716321_AddImswmDocument.resx">
+      <DependentUpon>201511261716321_AddImswmDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.resx">
+      <DependentUpon>201601070942220_SetCharacterLimitTo256OnSectionsAgendaitemsAndActions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602231627124_AddPasswordResetModel.resx">
+      <DependentUpon>201602231627124_AddPasswordResetModel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602251659122_AddMilitaryService.resx">
+      <DependentUpon>201602251659122_AddMilitaryService.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201602251711335_AddMilitaryServiceToUser.resx">
+      <DependentUpon>201602251711335_AddMilitaryServiceToUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603091036055_AddConfigurationMessage.resx">
+      <DependentUpon>201603091036055_AddConfigurationMessage.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603041210350_AddMilitaryServiceValidation.resx">
+      <DependentUpon>201603041210350_AddMilitaryServiceValidation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603031140579_AddListOfCommunitiesToNation.resx">
+      <DependentUpon>201603031140579_AddListOfCommunitiesToNation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603041555006_RemoveCommunityFromNation.resx">
+      <DependentUpon>201603041555006_RemoveCommunityFromNation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603171602580_MoveYearFromBaseImsDocument.resx">
+      <DependentUpon>201603171602580_MoveYearFromBaseImsDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603221002342_AddTteNumberToMcmDocument.resx">
+      <DependentUpon>201603221002342_AddTteNumberToMcmDocument.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201603231514211_AddOfficeSymbol.resx">
+      <DependentUpon>201603231514211_AddOfficeSymbol.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\Newtonsoft.Json.dll" />
+    <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.CodeFixes.dll" />
+    <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.dll" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
