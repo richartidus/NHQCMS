@@ -1,11 +1,13 @@
 ﻿using System;
+using Nato.Cms.Logging;
+using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.Logging
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Represents a log event in the system.
     /// </summary>
-    public class LogEntry : ILogEntry
+    public class LogEntry : DataStoreEntityBase, ILogEntry
     {
         /// <summary>
         /// The database ID for the log entry.
