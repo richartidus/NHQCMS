@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Models.Domain;
@@ -35,6 +36,32 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             {
                 // Expected.
             }
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="AccessRequestNhqc3sWorkflow.CreateRequest"/> stores
+        /// the role if valid.
+        /// </summary>
+        [TestMethod]
+        public void CreateRequest_GivenValidRoleForSupportStaff_UseseRole()
+        {
+            var workflowMocks = GetNhqc3sWorkflowWithMocks();
+
+            var createdAccount = default(Account);
+            workflowMocks
+                .MockAccountRepo
+                .Setup(accountRepository => accountRepository.Save(It.IsAny<Account>()))
+                .Callback<Account>(account => createdAccount = account);
+
+            var supportStaffRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            supportStaffRequest.Status = User.Statuses.NATO;
+            supportStaffRequest.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            supportStaffRequest.AssociatedBodyId = 1;
+            supportStaffRequest.UserType = Role.NatoUser;
+
+            workflowMocks.Workflow.CreateRequest(supportStaffRequest);
+
+            Assert.AreEqual(Role.NatoUser, createdAccount.Role);
         }
 
         /// <summary>
