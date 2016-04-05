@@ -18,6 +18,9 @@ using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
+    /// <summary>
+    /// Actions for interacting with the status of <see cref="ActionItem"/>.
+    /// </summary>
     public class ActionItemStatusController : CmsController
     {
         /// <summary>
@@ -28,6 +31,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Initializes a new instance of the <see cref="ActionItemStatusController"/> class.
         /// </summary>
+        /// <param name="logger">Logger to write messages to.</param>
+        /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         public ActionItemStatusController(
             ILogger logger,
             UnitOfWork unitOfWork)
@@ -36,17 +41,17 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// The current users nationality.
+        /// Gets or sets the current users nationality.
         /// </summary>
         private DocumentOwner DocumentOwner { get; set; }
 
         /// <summary>
-        /// Is the user a Hod or a Manager.
+        /// Gets or sets a value indicating whether is the user a Hod or a Manager.
         /// </summary>
         private bool IsAuthorized { get; set; }
 
         /// <summary>
-        /// If the current user is a HoD.
+        /// Gets or sets a value indicating whether the current user is a HoD.
         /// </summary>
         private bool IsHeadOfDelegation { get; set; }
 
@@ -85,6 +90,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Gets a list of action item statuses.
+        /// </summary>
+        /// <param name="groupId">Database ID of <see cref="Group"/> the action items are for.</param>
+        /// <returns>View containing list of action item statuses.</returns>
         [RequireGroupPermission(Permission.DocumentsViewActionItemStatusList, "groupId")]
         [GroupSideBar("groupId", GroupIdSource.GroupId)]
         public ActionResult ActionItemStatusList(int groupId)
@@ -110,6 +120,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Adds a response to an action item.
+        /// </summary>
+        /// <param name="viewModel">Details of the response to add.</param>
+        /// <returns>JSON with result of addition.</returns>
         [RequireGroupPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.MeetingActionItemId)]
         public JsonResult AddResponse(AddResponseViewModel viewModel)
         {
@@ -152,6 +167,11 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(response, JsonRequestBehavior.AllowGet);
         }
 
+        /// <summary>
+        /// Exempts a nation from an action item response.
+        /// </summary>
+        /// <param name="id">Database ID of the action item to exempt from.</param>
+        /// <returns>JSON with result of exemption.</returns>
         [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
         public JsonResult ExemptSelf(int id)
         {
@@ -228,6 +248,11 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Index", actionItemListViewModel);
         }
 
+        /// <summary>
+        /// Gets view to response to an action item.
+        /// </summary>
+        /// <param name="id">Database ID of the meeting action item.</param>
+        /// <returns>View to respond to an action item.</returns>
         [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
         [GroupSideBar("id", GroupIdSource.MeetingActionItemId)]
         public ActionResult Respond(int id)
@@ -265,6 +290,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Contains a list of all Action Items for the given meeting and any other data related to the Meeting Action Item Status List view.
         /// </summary>
         /// <param name="actionItemsForMeeting">The list of Action Items.</param>
+        /// <param name="meeting">The meeting being viewed.</param>
         /// <returns>Model to be passed though to the Index view.</returns>
         private ActionItemListViewModel CreateActionItemListViewModel(
             IEnumerable<MeetingActionItem> actionItemsForMeeting,
@@ -360,7 +386,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Generates a list of Document Types in view model format.
         /// </summary>
-        /// <returns>The Id and Name of each document type in view model format. Only document types stipulated within <see cref="requiredDocumentTypes"/> are returned.</returns>
+        /// <returns>The Id and Name of each document type in view model format. Only <see cref="PaperDocumentType"/> are returned.</returns>
         private SelectList GenerateDocumentTypeViewModel()
         {
             var documentTypes = GetRepository<PaperDocumentType>().Get();
@@ -372,6 +398,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Builds up a view model for a File Revision aka a Document.
         /// Includes the Group and Document type along with the File Revision Id and Title.
         /// </summary>
+        /// <param name="filter">Filters to use for the view.</param>
         /// <returns>Document View Model.</returns>
         private List<DocumentViewModel> GenerateDocumentViewModel(FilterDocumentsViewModel filter)
         {
@@ -459,6 +486,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// All documents submitted for all the Meetings that the Action Item has been open for.
         /// Selects only the name of the document.
         /// </summary>
+        /// <param name="actionItemId">Database ID of the action item to get documents for.</param>
+        /// <returns>List of revision view models.</returns>
         private List<RevisionViewModel> GetDocumentNamesSubmittedForActionItem(int actionItemId)
         {
             var returnable = new List<RevisionViewModel>();
@@ -540,6 +569,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// the HoD is included under "All Nations and SCs", or is in the Included Actionees list. Though, if the HoD is in the Excluded Nations
         /// list then no Eligibility can be sort.
         /// </summary>
+        /// <param name="actionItem">The action item being checked.</param>
+        /// <param name="includedNations">Nations to include.</param>
+        /// <param name="excludedNations">Nations to exclude.</param>
         /// <returns>True if </returns>
         private bool IsEligibleForResponding(
             MeetingActionItem actionItem,
@@ -556,8 +588,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Checks to see if the User is a HoD, if so, sets <see cref="IsHeadOfDelegation"/> to True and <see cref="DocumentOwner"/> to the current users Nationality.
         /// </summary>
-        /// <param name="currentUser">Value of <see cref="GetCurrentLogedInUser()"/>.</param>
-        /// <param name="group">Value of <see cref="GetGroupForMeeting()"/></param>
+        /// <param name="currentUser">Value of <see cref="CmsController.GetCurrentUser"/>.</param>
+        /// <param name="group">Value of <see cref="GetGroupForMeeting"/>.</param>
         private void IsUserHeadOfDelegation(User currentUser, Group group)
         {
             if (group.UserHasRoleInGroup(currentUser, Role.NatoHeadOfDelegation))
@@ -570,7 +602,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Keeps track of the meetings with action items that open
         /// </summary>
-        /// <param name="meetingNumber">A meeting number from an Action Item.</param>
+        /// <param name="meeting">A meeting from an Action Item.</param>
         private void KeepTrackOfMeetingsWithOpenActionItems(Meeting meeting)
         {
             if (!_meetingsWithOpenActionItems.Contains(meeting))
