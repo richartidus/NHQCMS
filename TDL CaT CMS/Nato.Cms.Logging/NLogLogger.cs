@@ -18,19 +18,19 @@ namespace Nato.Cms.Logging
         /// <summary>
         /// Logger to use for logging operations.
         /// </summary>
-        private Logger m_logger;
+        private Logger _logger;
 
         /// <summary>
-        /// Gets a new instance of NLogProxy using the passed logger as the logger.
+        /// Initializes a new instance of the <see cref="NLogLogger"/> class.
         /// </summary>
         /// <param name="logger">The logger to use for logs.</param>
         public NLogLogger(Logger logger)
         {
-            m_logger = logger;
+            _logger = logger;
         }
 
         /// <summary>
-        /// Gets a new instance of an NLog logger using the passed scope as the logger name.
+        /// Initializes a new instance of the <see cref="NLogLogger"/> class.
         /// </summary>
         /// <param name="internalLogFolder">The folder which should contain the NLog internal log file.</param>
         /// <param name="scope">The scope the logger should be named after.</param>
@@ -39,7 +39,7 @@ namespace Nato.Cms.Logging
             try
             {
                 InternalLogger.LogFile = internalLogFolder + @"\" + INTERNAL_LOG_FILE_NAME;
-                m_logger = LogManager.GetLogger(scope);
+                _logger = LogManager.GetLogger(scope);
             }
             catch (Exception)
             {
@@ -54,8 +54,8 @@ namespace Nato.Cms.Logging
         {
             try
             {
-                var logEventInfo = LogEntryToNLogEventInfo(logEntry, m_logger);
-                m_logger.Log(logEventInfo);
+                var logEventInfo = LogEntryToNLogEventInfo(logEntry, _logger);
+                _logger.Log(logEventInfo);
             }
             catch (Exception)
             {
@@ -65,7 +65,6 @@ namespace Nato.Cms.Logging
         /// <summary>
         /// Logs a message as a fatal level event.
         /// </summary>
-        /// <param name="logger">The logger to use.</param>
         /// <param name="message">Message to write to the log.</param>
         public void Fatal(string message)
         {
@@ -75,7 +74,6 @@ namespace Nato.Cms.Logging
         /// <summary>
         /// Logs a message as a error level event.
         /// </summary>
-        /// <param name="logger">The logger to use.</param>
         /// <param name="message">Message to write to the log.</param>
         public void Error(string message)
         {
@@ -85,7 +83,6 @@ namespace Nato.Cms.Logging
         /// <summary>
         /// Logs a message as a warn level event.
         /// </summary>
-        /// <param name="logger">The logger to use.</param>
         /// <param name="message">Message to write to the log.</param>
         public void Warn(string message)
         {
@@ -95,7 +92,6 @@ namespace Nato.Cms.Logging
         /// <summary>
         /// Logs a message as a info level event.
         /// </summary>
-        /// <param name="logger">The logger to use.</param>
         /// <param name="message">Message to write to the log.</param>
         public void Info(string message)
         {
@@ -105,7 +101,6 @@ namespace Nato.Cms.Logging
         /// <summary>
         /// Logs a message as a debug level event.
         /// </summary>
-        /// <param name="logger">The logger to use.</param>
         /// <param name="message">Message to write to the log.</param>
         public void Debug(string message)
         {
@@ -115,7 +110,6 @@ namespace Nato.Cms.Logging
         /// <summary>
         /// Logs a message as a trace level event.
         /// </summary>
-        /// <param name="logger">The logger to use.</param>
         /// <param name="message">Message to write to the log.</param>
         public void Trace(string message)
         {
@@ -123,48 +117,8 @@ namespace Nato.Cms.Logging
         }
 
         /// <summary>
-        /// Logs message to the log as the provided log level.
-        /// </summary>
-        /// <param name="logger">The logger to use.</param>
-        /// <param name="message">Message to write to the log.</param>
-        /// <param name="level">The severity of the event.</param>
-        private void Log(string message, LogType level)
-        {
-            var entry = new LogEventInfo
-            {
-                Message = message,
-                Level = LogTypeToNLogLevel(level.ToString()),
-                LoggerName = m_logger.Name,
-                TimeStamp = GetCurrentTimeIfNull(default(DateTime)),
-            };
-        }
-
-        /// <summary>
-        /// Logs message to the log as the provided log level.
-        /// </summary>
-        /// <param name="logger">The logger to use.</param>
-        /// <param name="message">Message to write to the log.</param>
-        /// <param name="level">The severity of the event.</param>
-        /// <param name="reference">Unique reference id for the log entry.</param>
-        private void Log(string message, LogType level, string reference)
-        {
-            var entry = new LogEventInfo
-            {
-                Message = message,
-                Level = LogTypeToNLogLevel(level.ToString()),
-                LoggerName = m_logger.Name,
-                TimeStamp = GetCurrentTimeIfNull(default(DateTime)),
-            };
-
-            entry.Properties["ErrorReference"] = reference;
-
-            m_logger.Log(entry);
-        }
-
-        /// <summary>
         /// Logs an unhandled exception, and returns the reference that has been associated with the log entry.
         /// </summary>
-        /// <param name="logger">The logger service the entry will be stored using.</param>
         /// <param name="unhandledException">The exception that was unhandled.</param>
         /// <returns>GUID of the error reference assigned to the log entry.</returns>
         public Guid LogUnhandledException(Exception unhandledException)
@@ -178,6 +132,43 @@ namespace Nato.Cms.Logging
             Log(logMessage, LogType.Fatal, errorId.ToString());
 
             return errorId;
+        }
+
+        /// <summary>
+        /// Logs message to the log as the provided log level.
+        /// </summary>
+        /// <param name="message">Message to write to the log.</param>
+        /// <param name="level">The severity of the event.</param>
+        private void Log(string message, LogType level)
+        {
+            var entry = new LogEventInfo
+            {
+                Message = message,
+                Level = LogTypeToNLogLevel(level.ToString()),
+                LoggerName = _logger.Name,
+                TimeStamp = GetCurrentTimeIfNull(default(DateTime)),
+            };
+        }
+
+        /// <summary>
+        /// Logs message to the log as the provided log level.
+        /// </summary>
+        /// <param name="message">Message to write to the log.</param>
+        /// <param name="level">The severity of the event.</param>
+        /// <param name="reference">Unique reference id for the log entry.</param>
+        private void Log(string message, LogType level, string reference)
+        {
+            var entry = new LogEventInfo
+            {
+                Message = message,
+                Level = LogTypeToNLogLevel(level.ToString()),
+                LoggerName = _logger.Name,
+                TimeStamp = GetCurrentTimeIfNull(default(DateTime)),
+            };
+
+            entry.Properties["ErrorReference"] = reference;
+
+            _logger.Log(entry);
         }
 
         /// <summary>

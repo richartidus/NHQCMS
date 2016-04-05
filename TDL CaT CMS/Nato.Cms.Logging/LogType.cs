@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Nato.Cms.Logging
+﻿namespace Nato.Cms.Logging
 {
     /// <summary>
     /// Levels of severity a log entry can have.
