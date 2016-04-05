@@ -920,6 +920,10 @@
     <Compile Include="Migrations\201603231514211_AddOfficeSymbol.Designer.cs">
       <DependentUpon>201603231514211_AddOfficeSymbol.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201604050952015_AddArchivedToLogEntry.cs" />
+    <Compile Include="Migrations\201604050952015_AddArchivedToLogEntry.Designer.cs">
+      <DependentUpon>201604050952015_AddArchivedToLogEntry.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1772,6 +1776,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603231514211_AddOfficeSymbol.resx">
       <DependentUpon>201603231514211_AddOfficeSymbol.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201604050952015_AddArchivedToLogEntry.resx">
+      <DependentUpon>201604050952015_AddArchivedToLogEntry.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
