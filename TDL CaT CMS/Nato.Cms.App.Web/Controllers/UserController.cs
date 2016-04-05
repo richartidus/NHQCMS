@@ -182,15 +182,15 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var User = GetRepository<User>()
+                    var userVerifying = GetRepository<User>()
                         .Get(user => user.CreationToken == model.CreationToken)
                         .SingleOrDefault();
 
-                    var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), _membershipService, User);
+                    var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), _membershipService, userVerifying);
                     membershipUserHelper.CreateUser(model.NewPassword);
 
                     // TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
-                    SharePointAdmin.AddUserToSiteAsOwner(User.Email);
+                    SharePointAdmin.AddUserToSiteAsOwner(userVerifying.Email);
 
                     TempData["CreateAccountSuccess"] = true;
                     result = RedirectToAction("LogIn", "User");
