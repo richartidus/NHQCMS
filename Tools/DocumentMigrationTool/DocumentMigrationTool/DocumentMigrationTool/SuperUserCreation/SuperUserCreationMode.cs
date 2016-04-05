@@ -33,7 +33,7 @@ namespace DocumentMigrationTool.SuperUserCreation
             ReadProperty("Email address (unique): ", email => userBeingCreated.Email = email);
             ReadProperty("Additional Email (optional): ", additionalEmail => userBeingCreated.AdditionalEmail = additionalEmail);
             ReadProperty("Phone (international format, numbers only [e.g. 441684377980]): ", phone => userBeingCreated.Phone = phone);
-            ReadProperty("NATO / National Communcation Network (optional): ", nsn => userBeingCreated.NsnDsn = nsn);
+            ReadProperty("NATO / National Communication Network (optional): ", nsn => userBeingCreated.NsnDsn = nsn);
             ReadProperty("Address Line 1 (optional): ", addressLine => userBeingCreated.AddressLine1 = addressLine);
             ReadProperty("Address Line 2 (optional): ", addressLine => userBeingCreated.AddressLine2 = addressLine);
             ReadProperty("Address Line 3 (optional): ", addressLine => userBeingCreated.AddressLine3 = addressLine);
