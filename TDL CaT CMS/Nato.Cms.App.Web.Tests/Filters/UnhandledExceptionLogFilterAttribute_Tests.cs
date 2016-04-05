@@ -4,7 +4,6 @@ using System.Web.Routing;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Filters;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests.Filters
