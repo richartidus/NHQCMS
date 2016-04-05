@@ -14,10 +14,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     {
         /// <summary>
         /// Ensures that <see cref="AccessRequestNhqc3sWorkflow.CreateRequest"/> throws
-        /// if an invalid user type is specified for a support staff request.
+        /// if an invalid role is specified for a support staff request.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenInvalidUserTypeForSupportStaff_Throws()
+        public void CreateRequest_GivenInvalidRoleForSupportStaff_Throws()
         {
             var workflow = GetNhqc3sWorkflowWithMocks().Workflow;
             var supportStaffRequest = AccessRequestTestShared.GetSampleAccessRequest();
