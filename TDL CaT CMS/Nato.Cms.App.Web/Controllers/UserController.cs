@@ -804,6 +804,16 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Checks to see if the passed creation token is in a correct format.
+        /// </summary>
+        /// <param name="token">The token to check.</param>
+        /// <returns>True if token is in a valid format, false otherwise.</returns>
+        private static bool CheckCreationTokenFormat(string token)
+        {
+            return token != null && token.Length == CreationTokenLength;
+        }
+
+        /// <summary>
         /// Checks to see if the passed account is awaiting approval from a HoD or Manager.
         /// </summary>
         /// <param name="account">The account to check.</param>
@@ -825,16 +835,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return awaitingApproval;
-        }
-
-        /// <summary>
-        /// Checks to see if the passed creation token is in a correct format.
-        /// </summary>
-        /// <param name="token">The token to check.</param>
-        /// <returns>True if token is in a valid format, false otherwise.</returns>
-        private static bool CheckCreationTokenFormat(string token)
-        {
-            return token != null && token.Length == CreationTokenLength;
         }
 
         /// <summary>
