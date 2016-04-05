@@ -6,6 +6,7 @@ using System.Net.Mail;
 using System.Web.Mvc;
 using System.Web.Security;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
@@ -14,17 +15,16 @@ using Nato.Cms.Common.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Extensions;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
-using Nato.Cms.App.Web.Builders;
-using Nato.Cms.Models.Domain.Extensions;
-using Nato.Cms.Domain.Services.UserService.AspNet;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -44,14 +44,14 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IMailHandler _mailHandler;
 
         /// <summary>
-        /// Service for resolving URLs within the application.
-        /// </summary>
-        private readonly IUrlService _urlService;
-
-        /// <summary>
         /// Service for working with ASP.NET membership.
         /// </summary>
         private readonly IMembershipService _membershipService;
+
+        /// <summary>
+        /// Service for resolving URLs within the application.
+        /// </summary>
+        private readonly IUrlService _urlService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="UserController"/> class.
@@ -72,6 +72,229 @@ namespace Nato.Cms.App.Web.Controllers
             _urlService = urlService;
             _mailHandler = mailHandler;
             _membershipService = membershipService;
+        }
+
+        /// <summary>
+        /// Changes the email notification setting for the specified acccount
+        /// </summary>
+        /// <param name="id">Account Id</param>
+        /// <param name="value">Value for the setting</param>
+        /// <returns></returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireUserIsCurrentUserFromAccount("id")]
+        public JsonResult ChangeEmailNotificationSettingForAccount(int id, bool value)
+        {
+            var accountRepository = UnitOfWork.GetRepository<Account>();
+            var account = accountRepository.Get(id);
+            account.RecieveEmailNotifications = value;
+            accountRepository.Save(account);
+            return Json(account.RecieveEmailNotifications);
+        }
+
+        /// <summary>
+        /// View to change the logged in users password.
+        /// </summary>
+        /// <returns>View with a change password form.</returns>
+        [HttpGet]
+        public ActionResult ChangePassword()
+        {
+            return View(new ChangePasswordViewModel());
+        }
+
+        /// <summary>
+        /// Handles a request to change the logged in users password.
+        /// </summary>
+        /// <param name="viewModel">The old/new password the user wants.</param>
+        /// <returns>Change password view with success or error message.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult ChangePassword(ChangePasswordViewModel viewModel)
+        {
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var membershipUser = _membershipService.GetUser(GetCurrentUser().AspNetMembershipId);
+                    _membershipService.ChangePassword(membershipUser, viewModel.CurrentPassword, viewModel.NewPassword);
+                    viewModel.ChangePasswordSuccess = true;
+                }
+                catch (MembershipPasswordException)
+                {
+                    ModelState.AddModelError(string.Empty, "Ensure the current password is correct.");
+                }
+                catch (PasswordRequirementException)
+                {
+                    ModelState.AddModelError(string.Empty, "The new password does not meet security requirements.");
+                }
+            }
+
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// Gets a view to create an account using an emailed creation token.
+        /// </summary>
+        /// <param name="token">The creation token from the email sent to the user.</param>
+        /// <returns>View with form to create account.</returns>
+        [HttpGet]
+        [AllowAnonymous]
+        [RequireAnonymous]
+        public ActionResult CreateFromEmailVerification(string token)
+        {
+            if (!CheckCreationTokenFormat(token))
+            {
+                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+            }
+
+            var creatingUser = GetRepository<User>()
+                .Get(user => user.CreationToken == token)
+                .SingleOrDefault();
+
+            if (creatingUser == null)
+            {
+                return HttpNotFound();
+            }
+
+            var model = new CreateAccountViewModel
+            {
+                CreationToken = token,
+                UserName = creatingUser.Email
+            };
+
+            return View("CreateFromEmailVerification", model);
+        }
+
+        /// <summary>
+        /// Proccess a request to create an account from an emailed creation token
+        /// </summary>
+        /// <param name="model">The data submitted from the user.</param>
+        /// <returns>Redirect to LogIn page with message on success. View with errors on failure.</returns>
+        [HttpPost]
+        [AllowAnonymous]
+        [RequireAnonymous]
+        [ValidateAntiForgeryToken]
+        public ActionResult CreateFromEmailVerification(CreateAccountViewModel model)
+        {
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var User = GetRepository<User>()
+                        .Get(user => user.CreationToken == model.CreationToken)
+                        .SingleOrDefault();
+
+                    var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), _membershipService, User);
+                    membershipUserHelper.CreateUser(model.NewPassword);
+
+                    // TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
+                    SharePointAdmin.AddUserToSiteAsOwner(User.Email);
+
+                    TempData["CreateAccountSuccess"] = true;
+                    result = RedirectToAction("LogIn", "User");
+                }
+                catch (Exception ex)
+                {
+                    Logger.LogUnhandledException(ex);
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    result = View("CreateFromEmailVerification", model);
+                }
+            }
+            else
+            {
+                result = View("CreateFromEmailVerification", model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Shows the details of the passed user.
+        /// </summary>
+        /// <param name="id">Database ID of the user to get the details for.</param>
+        /// <returns>View containing the users details.</returns>
+        [HttpGet]
+        public ActionResult Details(int id)
+        {
+            ActionResult result;
+
+            try
+            {
+                CheckUserCanViewDetails(id);
+
+                var user = GetRepository<User>().Get(id);
+
+                var viewModel = new UserViewModel
+                {
+                    AddressLine1 = user.AddressLine1,
+                    AdditionalEmail = user.AdditionalEmail,
+                    City = user.City,
+                    CountryId = user.Country.Id,
+                    Email = user.Email,
+                    Fax = user.Fax,
+                    FirstName = user.FirstName,
+                    AddressLine2 = user.AddressLine2,
+                    Id = user.Id,
+                    LastName = user.LastName,
+                    NationId = user.Nationality.Id,
+                    NsnDsn = user.NsnDsn,
+                    Organisation = user.Organisation,
+                    Phone = user.Phone,
+                    Position = user.Position,
+                    RankId = user.NatoRankTitle.Id,
+                    RankTitleId = user.NatoRankTitle.Id,
+                    MilitaryServiceId = user.MilitaryService?.Id,
+                    MilitaryService = user.MilitaryService,
+                    State = user.State,
+                    Status = user.Status,
+                    AddressLine3 = user.AddressLine3,
+                    SubStatus = user.SubStatus,
+                    TitleId = user.NatoRankTitle.Id,
+                    ZipCode = user.ZipCode,
+                    RankTitle = user.NatoRankTitle.Name,
+                    Nationality = user.Nationality.Name
+                };
+                viewModel = GetModelWithPopulatedSelectLists(viewModel);
+
+                var activeGroups = GetRepository<Account>().Get(
+                    account =>
+                        account.User.Id == user.Id
+                        && account.Status == Account.AccountStatus.Activated);
+                viewModel.Accounts = activeGroups.ToList();
+
+                var currentUser = GetCurrentUser();
+                if (currentUser.Id == viewModel.Id)
+                {
+                    viewModel.IsCurrentUser = true;
+                    ViewBag.ShowEditButton = true;
+                }
+
+                result = View("Details", viewModel);
+            }
+            catch (EntityNotFoundException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "User not found",
+                    Message = "The requested user could not be found."
+                };
+
+                result = error.ErrorViewResult;
+            }
+            catch (UnauthorizedAccessException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "Unauthorised",
+                    Message = "You do not have the correct role to view this users details."
+                };
+
+                result = error.ErrorViewResult;
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -216,49 +439,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a list of pending support staff that the passed user can activate.
-        /// </summary>
-        /// <param name="currentUser">The user who can activate the requests.</param>
-        /// <returns>List of Support Staff manager accounts that are pending activation.</returns>
-        private List<Account> GetPendingSupportStaff(User currentUser)
-        {
-            var pendingSupportStaffApprovals = new List<Account>();
-
-            if (currentUser.AssociatedBody != null && !currentUser.SuperUser)
-            {
-                pendingSupportStaffApprovals.AddRange(
-                    GetRepository<Account>().Get()
-                        .Where(
-                            account =>
-                                account.Role == Role.GroupManager
-                                && account.Status == Account.AccountStatus.AwaitingActivation
-                                && currentUser.AssociatedBody.Id == account.Group.SupportStaff.Id)
-                        .ToList());
-            }
-
-            if (currentUser.SuperUser)
-            {
-                pendingSupportStaffApprovals.AddRange(
-                    GetRepository<Account>().Get()
-                        .Where(
-                            account =>
-                                account.Role == Role.GroupManager
-                                && account.Status == Account.AccountStatus.AwaitingActivation
-                                && !GetRepository<Account>().Get()
-                                    .Where(
-                                        acc =>
-                                            acc.Status == Account.AccountStatus.Activated
-                                            && acc.User.AssociatedBody != null
-                                            && account.User.AssociatedBody != null
-                                            && acc.User.AssociatedBody.Id == account.User.AssociatedBody.Id)
-                                    .Select(acc => acc.User.AssociatedBody.Id)
-                                    .Any()));
-            }
-
-            return pendingSupportStaffApprovals;
-        }
-
-        /// <summary>
         /// Processes a pending user using the action selected.
         /// </summary>
         /// <param name="model">Model of what to do to which user.</param>
@@ -320,362 +500,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             result = RedirectToAction("Pending", "User");
             return result;
-        }
-
-        /// <summary>
-        /// Gets the RequestAccess view model with the SelectLists filled with database data.
-        /// </summary>
-        /// <param name="model">The view model containing SelectLists to populate.</param>
-        /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
-        private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
-        {
-            model.Titles = new SelectList(
-                GetRepository<NatoRankTitle>().Get()
-                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
-                    .OrderBy(title => title.Name),
-                "Id",
-                "Name");
-            model.Ranks = new SelectList(
-                GetRepository<NatoRankTitle>().Get()
-                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
-                    .OrderBy(title => title.Name),
-                "Id",
-                "Name");
-
-            model.Nations = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
-
-            model.MilitaryServices = new SelectList(GetRepository<MilitaryService>().Get().OrderBy(service => service.Name), "Id", "Name");
-
-            return model;
-        }
-
-        /// <summary>
-        /// Shows the details of the passed user.
-        /// </summary>
-        /// <param name="id">Database ID of the user to get the details for.</param>
-        /// <returns>View containing the users details.</returns>
-        [HttpGet]
-        public ActionResult Details(int id)
-        {
-            ActionResult result;
-
-            try
-            {
-                CheckUserCanViewDetails(id);
-
-                var user = GetRepository<User>().Get(id);
-
-                var viewModel = new UserViewModel
-                {
-                    AddressLine1 = user.AddressLine1,
-                    AdditionalEmail = user.AdditionalEmail,
-                    City = user.City,
-                    CountryId = user.Country.Id,
-                    Email = user.Email,
-                    Fax = user.Fax,
-                    FirstName = user.FirstName,
-                    AddressLine2 = user.AddressLine2,
-                    Id = user.Id,
-                    LastName = user.LastName,
-                    NationId = user.Nationality.Id,
-                    NsnDsn = user.NsnDsn,
-                    Organisation = user.Organisation,
-                    Phone = user.Phone,
-                    Position = user.Position,
-                    RankId = user.NatoRankTitle.Id,
-                    RankTitleId = user.NatoRankTitle.Id,
-                    MilitaryServiceId = user.MilitaryService?.Id,
-                    MilitaryService = user.MilitaryService,
-                    State = user.State,
-                    Status = user.Status,
-                    AddressLine3 = user.AddressLine3,
-                    SubStatus = user.SubStatus,
-                    TitleId = user.NatoRankTitle.Id,
-                    ZipCode = user.ZipCode,
-                    RankTitle = user.NatoRankTitle.Name,
-                    Nationality = user.Nationality.Name
-                };
-                viewModel = GetModelWithPopulatedSelectLists(viewModel);
-
-                var activeGroups = GetRepository<Account>().Get(
-                    account =>
-                        account.User.Id == user.Id
-                        && account.Status == Account.AccountStatus.Activated);
-                viewModel.Accounts = activeGroups.ToList();
-
-                var currentUser = GetCurrentUser();
-                if (currentUser.Id == viewModel.Id)
-                {
-                    viewModel.IsCurrentUser = true;
-                    ViewBag.ShowEditButton = true;
-                }
-
-                result = View("Details", viewModel);
-            }
-            catch (EntityNotFoundException)
-            {
-                var error = new ErrorAlertView
-                {
-                    Title = "User not found",
-                    Message = "The requested user could not be found."
-                };
-
-                result = error.ErrorViewResult;
-            }
-            catch (UnauthorizedAccessException)
-            {
-                var error = new ErrorAlertView
-                {
-                    Title = "Unauthorised",
-                    Message = "You do not have the correct role to view this users details."
-                };
-
-                result = error.ErrorViewResult;
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Checks to see if the current user can view the requested users details.
-        /// Throws an exception if the user is unauthorised, otherwise does nothing.
-        /// </summary>
-        /// <param name="requestedId">ID of the requested user.</param>
-        private void CheckUserCanViewDetails(int requestedId)
-        {
-            var currentUser = GetCurrentUser();
-
-            if (currentUser.Id == requestedId || currentUser.SuperUser)
-            {
-                return;
-            }
-
-            var currentUserAdminGroups = GetRepository<Account>().Get(
-                account =>
-                    account.Status == Account.AccountStatus.Activated
-                    && account.User.Id == currentUser.Id
-                    && (account.Role == Role.GroupManager || account.Role == Role.Administrator));
-
-            var requestedUser = GetRepository<User>().Get(requestedId);
-            var requestedUsersAccounts = GetRepository<Account>().Get(
-                account =>
-                    account.Status == Account.AccountStatus.Activated
-                    && account.User.Id == requestedUser.Id);
-
-            if (!currentUserAdminGroups.Any(cu => requestedUsersAccounts.Any(ru => ru.Group.Id == cu.Group.Id)))
-            {
-                throw new UnauthorizedAccessException("Insufficient privileges to view this users details.");
-            }
-        }
-
-        /// <summary>
-        /// Gets the RankTitleId from RankId or TitleId, depending on which was selected.
-        /// </summary>
-        /// <param name="model">Request Access data to get the ID from.</param>
-        /// <returns>The RankTitleId from the passed view model.</returns>
-        private int GetRankTitleId(UserViewModel model)
-        {
-            var rankTitleId = default(int);
-
-            if (model.RankId != null)
-            {
-                rankTitleId = model.RankId.Value;
-            }
-            else
-            {
-                rankTitleId = model.TitleId.Value;
-            }
-
-            return rankTitleId;
-        }
-
-        /// <summary>
-        /// Processes the update form to change a users details.
-        /// </summary>
-        /// <param name="model">View model containg the data from the form.</param>
-        /// <returns>Redirect to the users detail page with message if successful, update form with errors otherwise.</returns>
-        [HttpPost]
-        [RequireUserIsCurrent("id")]
-        public override ActionResult Update(UserViewModel model)
-        {
-            var result = default(ActionResult);
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    var userRepository = GetRepository<User>();
-                    var user = userRepository.Get(model.Id);
-
-                    // Prevent user from changing their own nationality by resetting it to their current nationality.
-                    model.NationId = user.Nationality.Id;
-
-                    user = UpdateUser(user, model);
-                    userRepository.Save(user);
-
-                    TempData["UpdateSuccess"] = true;
-                    result = RedirectToAction("Details", "User", new { id = model.Id });
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                    result = View("Update", model);
-                }
-            }
-            else
-            {
-                result = View("Update", model);
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Updates the variables in the passed User using data within the passed User view model.
-        /// </summary>
-        /// <param name="user">The User to update.</param>
-        /// <param name="model">The view model containing the new data for the user.</param>
-        private User UpdateUser(User user, UserViewModel model)
-        {
-            var rankTitleId = GetRankTitleId(model);
-            var rankOrTitle = GetRepository<NatoRankTitle>().Get(rankTitleId);
-            var militaryService = model.MilitaryServiceId != null
-                ? GetRepository<MilitaryService>().Get(model.MilitaryServiceId.Value)
-                : null;
-
-            var nationality = GetRepository<Nation>().Get(model.NationId);
-            var country = GetRepository<Nation>().Get(model.CountryId);
-
-            user.Status = model.Status.Value;
-            user.SubStatus = model.SubStatus;
-
-            user.MilitaryService = militaryService;
-            user.NatoRankTitle = rankOrTitle;
-            user.LastName = model.LastName;
-            user.FirstName = model.FirstName;
-            user.Nationality = nationality;
-
-            user.Organisation = model.Organisation;
-            user.Position = model.Position;
-
-            user.AdditionalEmail = model.AdditionalEmail;
-
-            user.NsnDsn = model.NsnDsn;
-            user.Phone = model.Phone;
-            user.Fax = model.Fax;
-
-            user.AddressLine1 = model.AddressLine1;
-            user.AddressLine2 = model.AddressLine2;
-            user.AddressLine3 = model.AddressLine3;
-            user.City = model.City;
-            user.State = model.State;
-            user.ZipCode = model.ZipCode;
-            user.Country = country;
-
-            return user;
-        }
-
-        /// <summary>
-        /// Gets a view to create an account using an emailed creation token.
-        /// </summary>
-        /// <param name="token">The creation token from the email sent to the user.</param>
-        /// <returns>View with form to create account.</returns>
-        [HttpGet]
-        [AllowAnonymous]
-        [RequireAnonymous]
-        public ActionResult CreateFromEmailVerification(string token)
-        {
-            if (!CheckCreationTokenFormat(token))
-            {
-                return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
-            var creatingUser = GetRepository<User>()
-                .Get(user => user.CreationToken == token)
-                .SingleOrDefault();
-
-            if (creatingUser == null)
-            {
-                return HttpNotFound();
-            }
-
-            var model = new CreateAccountViewModel
-            {
-                CreationToken = token,
-                UserName = creatingUser.Email
-            };
-
-            return View("CreateFromEmailVerification", model);
-        }
-
-        /// <summary>
-        /// Proccess a request to create an account from an emailed creation token
-        /// </summary>
-        /// <param name="model">The data submitted from the user.</param>
-        /// <returns>Redirect to LogIn page with message on success. View with errors on failure.</returns>
-        [HttpPost]
-        [AllowAnonymous]
-        [RequireAnonymous]
-        [ValidateAntiForgeryToken]
-        public ActionResult CreateFromEmailVerification(CreateAccountViewModel model)
-        {
-            var result = default(ActionResult);
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    var User = GetRepository<User>()
-                        .Get(user => user.CreationToken == model.CreationToken)
-                        .SingleOrDefault();
-
-                    var membershipUserHelper = new MembershipUserHelper(GetRepository<User>(), _membershipService, User);
-                    membershipUserHelper.CreateUser(model.NewPassword);
-
-                    // TODO: Use actual site permissions once groups/roles are ready instead of adding to whole site as a owner.
-                    SharePointAdmin.AddUserToSiteAsOwner(User.Email);
-
-                    TempData["CreateAccountSuccess"] = true;
-                    result = RedirectToAction("LogIn", "User");
-                }
-                catch (Exception ex)
-                {
-                    Logger.LogUnhandledException(ex);
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                    result = View("CreateFromEmailVerification", model);
-                }
-            }
-            else
-            {
-                result = View("CreateFromEmailVerification", model);
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Changes the email notification setting for the specified acccount
-        /// </summary>
-        /// <param name="id">Account Id</param>
-        /// <param name="value">Value for the setting</param>
-        /// <returns></returns>
-        [HttpPost]
-        [ValidateAjaxAntiForgeryToken]
-        [RequireUserIsCurrentUserFromAccount("id")]
-        public JsonResult ChangeEmailNotificationSettingForAccount(int id, bool value)
-        {
-            var accountRepository = UnitOfWork.GetRepository<Account>();
-            var account = accountRepository.Get(id);
-            account.RecieveEmailNotifications = value;
-            accountRepository.Save(account);
-            return Json(account.RecieveEmailNotifications);
-        }
-
-        [HttpGet]
-        [RequireUserIsCurrent("id")]
-        public override ActionResult Update(int id)
-        {
-            return base.Update(id);
         }
 
         /// <summary>
@@ -783,87 +607,51 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the email message to send to the user who's account has been rejected.
+        /// Processes the update form to change a users details.
         /// </summary>
-        /// <param name="rejectedAccount">The account being rejected.</param>
-        /// <param name="userRejecting">The user which is performing the rejection.</param>
-        /// <param name="reason">The reason the account has been rejected.</param>
-        /// <returns>MailMessage to send to the user which owns the rejected account.</returns>
-        private MailMessage GetRejectionEmail(Account rejectedAccount, User userRejecting, string reason)
+        /// <param name="model">View model containg the data from the form.</param>
+        /// <returns>Redirect to the users detail page with message if successful, update form with errors otherwise.</returns>
+        [HttpPost]
+        [RequireUserIsCurrent("id")]
+        public override ActionResult Update(UserViewModel model)
         {
-            var email = _mailHandler.NewMailMessageFromSystem(
-                rejectedAccount.User.Email,
-                rejectedAccount.User.AdditionalEmail);
-            email.Subject = "CMS Account Rejected";
-            email.Body = string.Format(
-                "Your request for access to the {0} group has been rejected by a group {1}." +
-                " The reason was:" + Environment.NewLine + "{2}",
-                rejectedAccount.Group.Name,
-                userRejecting.GetRoleInGroup(rejectedAccount.Group),
-                reason);
-            return email;
+            var result = default(ActionResult);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var userRepository = GetRepository<User>();
+                    var user = userRepository.Get(model.Id);
+
+                    // Prevent user from changing their own nationality by resetting it to their current nationality.
+                    model.NationId = user.Nationality.Id;
+
+                    user = UpdateUser(user, model);
+                    userRepository.Save(user);
+
+                    TempData["UpdateSuccess"] = true;
+                    result = RedirectToAction("Details", "User", new { id = model.Id });
+                }
+                catch (Exception ex)
+                {
+                    ModelState.AddModelError(string.Empty, ex.Message);
+                    result = View("Update", model);
+                }
+            }
+            else
+            {
+                result = View("Update", model);
+            }
+
+            return result;
         }
 
-        /// <summary>
-        /// Checks to see if the currently logged in user has permission to approve or reject the passed account.
-        /// </summary>
-        /// <param name="userRejecting">The user attempting to reject an account.</param>
-        /// <param name="account">The account to check.</param>
-        /// <returns>True if user can approve/reject account, false otherwise.</returns>
-        private bool UserCanApproveOrRejectAccount(User userRejecting, Account account)
+        [HttpGet]
+        [RequireUserIsCurrent("id")]
+        public override ActionResult Update(int id)
         {
-            var canApproveRejectAccount = false;
-
-            if (account.Status == Account.AccountStatus.AwaitingApproval &&
-                account.Group.UserHasRoleInGroup(userRejecting, Role.NatoHeadOfDelegation))
-            {
-                canApproveRejectAccount = true;
-            }
-            else if (account.Status == Account.AccountStatus.AwaitingActivation &&
-                     account.Group.UserHasRoleInGroup(userRejecting, Role.GroupManager))
-            {
-                canApproveRejectAccount = true;
-            }
-            else if (GetPendingSupportStaff(userRejecting).Contains(account))
-            {
-                canApproveRejectAccount = true;
-            }
-
-            return canApproveRejectAccount;
-        }
-
-        /// <summary>
-        /// Checks to see if the passed account is awaiting approval from a HoD or Manager.
-        /// </summary>
-        /// <param name="account">The account to check.</param>
-        /// <returns>True if the account is awaiting approval, false otherwise.</returns>
-        private bool AccountIsAwaitingApproval(Account account)
-        {
-            var awaitingApproval = default(bool);
-
-            switch (account.Status)
-            {
-                case Account.AccountStatus.AwaitingApproval:
-                case Account.AccountStatus.AwaitingActivation:
-                case Account.AccountStatus.AwaitingSupportStaffActivation:
-                    awaitingApproval = true;
-                    break;
-                default:
-                    awaitingApproval = false;
-                    break;
-            }
-
-            return awaitingApproval;
-        }
-
-        /// <summary>
-        /// Checks to see if the passed creation token is in a correct format.
-        /// </summary>
-        /// <param name="token">The token to check.</param>
-        /// <returns>True if token is in a valid format, false otherwise.</returns>
-        private static bool CheckCreationTokenFormat(string token)
-        {
-            return token != null && token.Length == CreationTokenLength;
+            return base.Update(id);
         }
 
         /// <summary>
@@ -923,32 +711,14 @@ namespace Nato.Cms.App.Web.Controllers
             return viewModel;
         }
 
-        /// <summary>
-        /// Gets a list of accounts in a group with the passed status.
-        /// </summary>
-        /// <param name="group">The groups the accounts should match.</param>
-        /// <param name="status">The status the accounts have.</param>
-        /// <param name="participatingEntity">The participating entity of the users to return. If null users of all entities will be returned.</param>
-        /// <returns>List of accounts matching passed parameters.</returns>
-        private List<Account> GetAccountsInGroupsWithStatus(
-            IEnumerable<Group> group,
-            Account.AccountStatus status,
-            DocumentOwner participatingEntity = null)
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(UserViewModel model)
         {
-            var accounts = GetRepository<Account>().Get().Where(
-                account =>
-                    group.Contains(account.Group)
-                    && account.Status == status
-                    && account.Role != Role.GroupManager);
+            throw new NotImplementedException();
+        }
 
-            if (participatingEntity != null)
-            {
-                accounts = accounts.Where(
-                    account =>
-                        Equals(account.User.GetParticipatingEntity(), participatingEntity));
-            }
-
-            return accounts.ToList();
+        protected override ActionResult PrepareDeleteView(UserViewModel model)
+        {
+            throw new NotImplementedException();
         }
 
         /// <summary>
@@ -1034,6 +804,286 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Checks to see if the passed account is awaiting approval from a HoD or Manager.
+        /// </summary>
+        /// <param name="account">The account to check.</param>
+        /// <returns>True if the account is awaiting approval, false otherwise.</returns>
+        private bool AccountIsAwaitingApproval(Account account)
+        {
+            var awaitingApproval = default(bool);
+
+            switch (account.Status)
+            {
+                case Account.AccountStatus.AwaitingApproval:
+                case Account.AccountStatus.AwaitingActivation:
+                case Account.AccountStatus.AwaitingSupportStaffActivation:
+                    awaitingApproval = true;
+                    break;
+                default:
+                    awaitingApproval = false;
+                    break;
+            }
+
+            return awaitingApproval;
+        }
+
+        /// <summary>
+        /// Checks to see if the passed creation token is in a correct format.
+        /// </summary>
+        /// <param name="token">The token to check.</param>
+        /// <returns>True if token is in a valid format, false otherwise.</returns>
+        private static bool CheckCreationTokenFormat(string token)
+        {
+            return token != null && token.Length == CreationTokenLength;
+        }
+
+        /// <summary>
+        /// Checks to see if the current user can view the requested users details.
+        /// Throws an exception if the user is unauthorised, otherwise does nothing.
+        /// </summary>
+        /// <param name="requestedId">ID of the requested user.</param>
+        private void CheckUserCanViewDetails(int requestedId)
+        {
+            var currentUser = GetCurrentUser();
+
+            if (currentUser.Id == requestedId || currentUser.SuperUser)
+            {
+                return;
+            }
+
+            var currentUserAdminGroups = GetRepository<Account>().Get(
+                account =>
+                    account.Status == Account.AccountStatus.Activated
+                    && account.User.Id == currentUser.Id
+                    && (account.Role == Role.GroupManager || account.Role == Role.Administrator));
+
+            var requestedUser = GetRepository<User>().Get(requestedId);
+            var requestedUsersAccounts = GetRepository<Account>().Get(
+                account =>
+                    account.Status == Account.AccountStatus.Activated
+                    && account.User.Id == requestedUser.Id);
+
+            if (!currentUserAdminGroups.Any(cu => requestedUsersAccounts.Any(ru => ru.Group.Id == cu.Group.Id)))
+            {
+                throw new UnauthorizedAccessException("Insufficient privileges to view this users details.");
+            }
+        }
+
+        /// <summary>
+        /// Gets a list of accounts in a group with the passed status.
+        /// </summary>
+        /// <param name="group">The groups the accounts should match.</param>
+        /// <param name="status">The status the accounts have.</param>
+        /// <param name="participatingEntity">The participating entity of the users to return. If null users of all entities will be returned.</param>
+        /// <returns>List of accounts matching passed parameters.</returns>
+        private List<Account> GetAccountsInGroupsWithStatus(
+            IEnumerable<Group> group,
+            Account.AccountStatus status,
+            DocumentOwner participatingEntity = null)
+        {
+            var accounts = GetRepository<Account>().Get().Where(
+                account =>
+                    group.Contains(account.Group)
+                    && account.Status == status
+                    && account.Role != Role.GroupManager);
+
+            if (participatingEntity != null)
+            {
+                accounts = accounts.Where(
+                    account =>
+                        Equals(account.User.GetParticipatingEntity(), participatingEntity));
+            }
+
+            return accounts.ToList();
+        }
+
+        /// <summary>
+        /// Gets the RequestAccess view model with the SelectLists filled with database data.
+        /// </summary>
+        /// <param name="model">The view model containing SelectLists to populate.</param>
+        /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
+        private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
+        {
+            model.Titles = new SelectList(
+                GetRepository<NatoRankTitle>().Get()
+                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
+                    .OrderBy(title => title.Name),
+                "Id",
+                "Name");
+            model.Ranks = new SelectList(
+                GetRepository<NatoRankTitle>().Get()
+                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
+                    .OrderBy(title => title.Name),
+                "Id",
+                "Name");
+
+            model.Nations = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
+
+            model.MilitaryServices = new SelectList(GetRepository<MilitaryService>().Get().OrderBy(service => service.Name), "Id", "Name");
+
+            return model;
+        }
+
+        /// <summary>
+        /// Gets a list of pending support staff that the passed user can activate.
+        /// </summary>
+        /// <param name="currentUser">The user who can activate the requests.</param>
+        /// <returns>List of Support Staff manager accounts that are pending activation.</returns>
+        private List<Account> GetPendingSupportStaff(User currentUser)
+        {
+            var pendingSupportStaffApprovals = new List<Account>();
+
+            if (currentUser.AssociatedBody != null && !currentUser.SuperUser)
+            {
+                pendingSupportStaffApprovals.AddRange(
+                    GetRepository<Account>().Get()
+                        .Where(
+                            account =>
+                                account.Role == Role.GroupManager
+                                && account.Status == Account.AccountStatus.AwaitingActivation
+                                && currentUser.AssociatedBody.Id == account.Group.SupportStaff.Id)
+                        .ToList());
+            }
+
+            if (currentUser.SuperUser)
+            {
+                pendingSupportStaffApprovals.AddRange(
+                    GetRepository<Account>().Get()
+                        .Where(
+                            account =>
+                                account.Role == Role.GroupManager
+                                && account.Status == Account.AccountStatus.AwaitingActivation
+                                && !GetRepository<Account>().Get()
+                                    .Where(
+                                        acc =>
+                                            acc.Status == Account.AccountStatus.Activated
+                                            && acc.User.AssociatedBody != null
+                                            && account.User.AssociatedBody != null
+                                            && acc.User.AssociatedBody.Id == account.User.AssociatedBody.Id)
+                                    .Select(acc => acc.User.AssociatedBody.Id)
+                                    .Any()));
+            }
+
+            return pendingSupportStaffApprovals;
+        }
+
+        /// <summary>
+        /// Gets the RankTitleId from RankId or TitleId, depending on which was selected.
+        /// </summary>
+        /// <param name="model">Request Access data to get the ID from.</param>
+        /// <returns>The RankTitleId from the passed view model.</returns>
+        private int GetRankTitleId(UserViewModel model)
+        {
+            var rankTitleId = default(int);
+
+            if (model.RankId != null)
+            {
+                rankTitleId = model.RankId.Value;
+            }
+            else
+            {
+                rankTitleId = model.TitleId.Value;
+            }
+
+            return rankTitleId;
+        }
+
+        /// <summary>
+        /// Gets the email message to send to the user who's account has been rejected.
+        /// </summary>
+        /// <param name="rejectedAccount">The account being rejected.</param>
+        /// <param name="userRejecting">The user which is performing the rejection.</param>
+        /// <param name="reason">The reason the account has been rejected.</param>
+        /// <returns>MailMessage to send to the user which owns the rejected account.</returns>
+        private MailMessage GetRejectionEmail(Account rejectedAccount, User userRejecting, string reason)
+        {
+            var email = _mailHandler.NewMailMessageFromSystem(
+                rejectedAccount.User.Email,
+                rejectedAccount.User.AdditionalEmail);
+            email.Subject = "CMS Account Rejected";
+            email.Body = string.Format(
+                "Your request for access to the {0} group has been rejected by a group {1}." +
+                " The reason was:" + Environment.NewLine + "{2}",
+                rejectedAccount.Group.Name,
+                userRejecting.GetRoleInGroup(rejectedAccount.Group),
+                reason);
+            return email;
+        }
+
+        /// <summary>
+        /// Updates the variables in the passed User using data within the passed User view model.
+        /// </summary>
+        /// <param name="user">The User to update.</param>
+        /// <param name="model">The view model containing the new data for the user.</param>
+        private User UpdateUser(User user, UserViewModel model)
+        {
+            var rankTitleId = GetRankTitleId(model);
+            var rankOrTitle = GetRepository<NatoRankTitle>().Get(rankTitleId);
+            var militaryService = model.MilitaryServiceId != null
+                ? GetRepository<MilitaryService>().Get(model.MilitaryServiceId.Value)
+                : null;
+
+            var nationality = GetRepository<Nation>().Get(model.NationId);
+            var country = GetRepository<Nation>().Get(model.CountryId);
+
+            user.Status = model.Status.Value;
+            user.SubStatus = model.SubStatus;
+
+            user.MilitaryService = militaryService;
+            user.NatoRankTitle = rankOrTitle;
+            user.LastName = model.LastName;
+            user.FirstName = model.FirstName;
+            user.Nationality = nationality;
+
+            user.Organisation = model.Organisation;
+            user.Position = model.Position;
+
+            user.AdditionalEmail = model.AdditionalEmail;
+
+            user.NsnDsn = model.NsnDsn;
+            user.Phone = model.Phone;
+            user.Fax = model.Fax;
+
+            user.AddressLine1 = model.AddressLine1;
+            user.AddressLine2 = model.AddressLine2;
+            user.AddressLine3 = model.AddressLine3;
+            user.City = model.City;
+            user.State = model.State;
+            user.ZipCode = model.ZipCode;
+            user.Country = country;
+
+            return user;
+        }
+
+        /// <summary>
+        /// Checks to see if the currently logged in user has permission to approve or reject the passed account.
+        /// </summary>
+        /// <param name="userRejecting">The user attempting to reject an account.</param>
+        /// <param name="account">The account to check.</param>
+        /// <returns>True if user can approve/reject account, false otherwise.</returns>
+        private bool UserCanApproveOrRejectAccount(User userRejecting, Account account)
+        {
+            var canApproveRejectAccount = false;
+
+            if (account.Status == Account.AccountStatus.AwaitingApproval &&
+                account.Group.UserHasRoleInGroup(userRejecting, Role.NatoHeadOfDelegation))
+            {
+                canApproveRejectAccount = true;
+            }
+            else if (account.Status == Account.AccountStatus.AwaitingActivation &&
+                     account.Group.UserHasRoleInGroup(userRejecting, Role.GroupManager))
+            {
+                canApproveRejectAccount = true;
+            }
+            else if (GetPendingSupportStaff(userRejecting).Contains(account))
+            {
+                canApproveRejectAccount = true;
+            }
+
+            return canApproveRejectAccount;
+        }
+
+        /// <summary>
         /// Checks to see if a user exists in the CMS database.
         /// </summary>
         /// <param name="email">The email address of the user to look for.</param>
@@ -1042,56 +1092,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             const int ONE_USER = 1;
             return GetRepository<User>().Get(user => user.Email.ToLower() == email.ToLower()).Count() == ONE_USER;
-        }
-
-        protected override ActionResult PrepareDeleteView(UserViewModel model)
-        {
-            throw new NotImplementedException();
-        }
-
-        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(UserViewModel model)
-        {
-            throw new NotImplementedException();
-        }
-
-        /// <summary>
-        /// View to change the logged in users password.
-        /// </summary>
-        /// <returns>View with a change password form.</returns>
-        [HttpGet]
-        public ActionResult ChangePassword()
-        {
-            return View(new ChangePasswordViewModel());
-        }
-
-        /// <summary>
-        /// Handles a request to change the logged in users password.
-        /// </summary>
-        /// <param name="viewModel">The old/new password the user wants.</param>
-        /// <returns>Change password view with success or error message.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult ChangePassword(ChangePasswordViewModel viewModel)
-        {
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    var membershipUser = _membershipService.GetUser(GetCurrentUser().AspNetMembershipId);
-                    _membershipService.ChangePassword(membershipUser, viewModel.CurrentPassword, viewModel.NewPassword);
-                    viewModel.ChangePasswordSuccess = true;
-                }
-                catch (MembershipPasswordException)
-                {
-                    ModelState.AddModelError(string.Empty, "Ensure the current password is correct.");
-                }
-                catch (PasswordRequirementException)
-                {
-                    ModelState.AddModelError(string.Empty, "The new password does not meet security requirements.");
-                }
-            }
-
-            return View(viewModel);
         }
     }
 }
