@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Changes the email notification setting for the specified acccount
+        /// Changes the email notification setting for the specified account
         /// </summary>
         /// <param name="id">Account Id</param>
         /// <param name="value">Value for the setting</param>
@@ -166,7 +166,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Proccess a request to create an account from an emailed creation token
+        /// Process a request to create an account from an emailed creation token
         /// </summary>
         /// <param name="model">The data submitted from the user.</param>
         /// <returns>Redirect to LogIn page with message on success. View with errors on failure.</returns>
@@ -609,7 +609,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Processes the update form to change a users details.
         /// </summary>
-        /// <param name="model">View model containg the data from the form.</param>
+        /// <param name="model">View model containing the data from the form.</param>
         /// <returns>Redirect to the users detail page with message if successful, update form with errors otherwise.</returns>
         [HttpPost]
         [RequireUserIsCurrent("id")]
