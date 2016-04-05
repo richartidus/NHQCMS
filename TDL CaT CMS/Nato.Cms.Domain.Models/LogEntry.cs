@@ -10,27 +10,27 @@ namespace Nato.Cms.Domain.Models
     public class LogEntry : DataStoreEntityBase, ILogEntry
     {
         /// <summary>
-        /// The time the event occurred at.
+        /// Gets or sets the time the event occurred at.
         /// </summary>
         public DateTime Time { get; set; }
 
         /// <summary>
-        /// The severity of the event.
+        /// Gets or sets the severity of the event.
         /// </summary>
         public string Level { get; set; }
 
         /// <summary>
-        /// The logger that produced the event.
+        /// Gets or sets the logger that produced the event.
         /// </summary>
         public string Logger { get; set; }
 
         /// <summary>
-        /// The message for the event.
+        /// Gets or sets the message for the event.
         /// </summary>
         public string Message { get; set; }
 
         /// <summary>
-        /// Optional reference number for the error.
+        /// Gets or sets the optional reference number for the error.
         /// </summary>
         public string ErrorReference { get; set; }
     }
