@@ -13,7 +13,7 @@ namespace DocumentMigrationTool.SuperUserCreation
         public static void Run()
         {
             ConsoleHelpers.WriteTitle("Running in SUPERUSER CREATION mode");
-            
+
             Output.Write("Loading database models... ");
             var allNations = Repositories.GetRepository<Nation>().Get().OrderBy(nation => nation.Name);
             var allRanksOrTitles = Repositories.GetRepository<NatoRankTitle>().Get().OrderBy(rankTitle => rankTitle.Name);
@@ -45,13 +45,13 @@ namespace DocumentMigrationTool.SuperUserCreation
             var password = ReadPassword();
 
             Console.Write("\nCreating user... ");
-            
+
             var aspUser = Membership.CreateUser(userBeingCreated.Email, password, userBeingCreated.Email);
             userBeingCreated.AspNetMembershipId = Guid.Parse(aspUser.ProviderUserKey.ToString());
             Repositories.GetRepository<User>().Save(userBeingCreated);
 
             ConsoleHelpers.WriteSuccessString("Done");
-            
+
             Output.Write("Adding new user to TDL CaT... ");
             if (!Repositories.GetRepository<Account>().Get(account => account.UserId == userBeingCreated.Id).Any())
             {
@@ -173,7 +173,7 @@ namespace DocumentMigrationTool.SuperUserCreation
                 {
                     ConsoleHelpers.WriteWarningString(exception.Message);
                 }
-            } while (!validInput); 
+            } while (!validInput);
         }
 
         private static void ReadProperty(string displayName, Action<string> targetProperty)
@@ -192,7 +192,7 @@ namespace DocumentMigrationTool.SuperUserCreation
                 {
                     ConsoleHelpers.WriteWarningString(exception.Message);
                 }
-                
+
             } while (!validInput);
         }
     }
