@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Domain.Workflows.AccessRequests
+namespace Nato.Cms.Domain.Workflows.AccessRequests.Exceptions
 {
     /// <summary>
     /// Exception thrown if there are no users to notify.

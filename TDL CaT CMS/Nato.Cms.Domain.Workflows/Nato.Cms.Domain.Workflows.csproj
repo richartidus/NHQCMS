@@ -61,8 +61,8 @@
     </Compile>
     <Compile Include="AccessRequests\AccessRequestBaseWorkflow.cs" />
     <Compile Include="AccessRequests\AccessRequestNhqc3sWorkflow.cs" />
-    <Compile Include="AccessRequests\InvalidAccountStatusException.cs" />
-    <Compile Include="AccessRequests\NoNotificationUsersException.cs" />
+    <Compile Include="AccessRequests\Exceptions\InvalidAccountStatusException.cs" />
+    <Compile Include="AccessRequests\Exceptions\NoNotificationUsersException.cs" />
     <Compile Include="Documents\BaseDocumentWorkflow.cs" />
     <Compile Include="Documents\ChangeProposalWorkflow.cs" />
     <Compile Include="Documents\DocumentWorkflowFactory.cs" />
