@@ -1,11 +1,9 @@
-﻿using System;
-
 ﻿namespace Nato.Cms.Domain.Workflows.AccessRequests.Exceptions
 {
     /// <summary>
     /// Exception thrown when an account is not the correct status for the action being performed.
     /// </summary>
-    public class InvalidAccountStatusException : Exception
+    public class InvalidAccountStatusException : AccessRequestValidationException
     {
         /// <summary>
         /// Exception thrown when an account is not the correct status for the action being performed.
