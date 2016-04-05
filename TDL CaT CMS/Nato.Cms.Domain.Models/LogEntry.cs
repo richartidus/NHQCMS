@@ -15,11 +15,6 @@ namespace Nato.Cms.Domain.Models
         public int Id { get; set; }
 
         /// <summary>
-        /// Level of severity for the log entry.
-        /// </summary>
-        public string LogType { get; set; }
-
-        /// <summary>
         /// The time the event occurred at.
         /// </summary>
         public DateTime Time { get; set; }
