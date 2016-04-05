@@ -76,6 +76,7 @@
     </Compile>
     <Compile Include="AccessRequests\AccessRequestTestShared.cs" />
     <Compile Include="AccessRequests\AccessRequestUserHodWorkflow_Tests.cs" />
+    <Compile Include="AccessRequests\WorkflowWithMockedRepos.cs" />
     <Compile Include="Mocks\MockObject.cs" />
     <Compile Include="Mocks\UnitOfWorkMocker.cs" />
     <Compile Include="Mocks\UnitOfWorkMockExtensions.cs" />
