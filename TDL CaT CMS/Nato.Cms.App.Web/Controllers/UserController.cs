@@ -151,8 +151,10 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         result = Redirect(returnUrl);
                     }
-
-                    result = RedirectToAction("Index", "Home");
+                    else
+                    {
+                        result = RedirectToAction("Index", "Home");
+                    }
                 }
                 catch (ServerException)
                 {
