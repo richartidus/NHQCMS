@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Account Id</param>
         /// <param name="value">Value for the setting</param>
-        /// <returns></returns>
+        /// <returns>JSON with result of operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
         [RequireUserIsCurrentUserFromAccount("id")]
@@ -647,6 +647,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        /// <summary>
+        /// Gets a form to update a user's details.
+        /// </summary>
+        /// <param name="id">Database ID of <see cref="User"/> to update.</param>
+        /// <returns>Form to update the user's details.</returns>
         [HttpGet]
         [RequireUserIsCurrent("id")]
         public override ActionResult Update(int id)
@@ -711,11 +716,23 @@ namespace Nato.Cms.App.Web.Controllers
             return viewModel;
         }
 
+        /// <summary>
+        /// Prepares a redirect action following successful deletion of an entity in the data store.
+        /// </summary>
+        /// <param name="model">Model that can be used in the redirect.</param>
+        /// <returns>Redirect to route action.</returns>
+        /// <remarks>Users cannot be deleted, this is not implemented.</remarks>
         protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(UserViewModel model)
         {
             throw new NotImplementedException();
         }
 
+        /// <summary>
+        /// Prepares a view for deleting an entity using the supplied view model.
+        /// </summary>
+        /// <param name="model">The model to use in the view.</param>
+        /// <returns>The prepared view.</returns>
+        /// <remarks>Users cannot be deleted, this is not implemented.</remarks>
         protected override ActionResult PrepareDeleteView(UserViewModel model)
         {
             throw new NotImplementedException();
@@ -1015,6 +1032,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="user">The User to update.</param>
         /// <param name="model">The view model containing the new data for the user.</param>
+        /// <returns>Updated <see cref="User"/> model.</returns>
         private User UpdateUser(User user, UserViewModel model)
         {
             var rankTitleId = GetRankTitleId(model);
