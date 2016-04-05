@@ -158,17 +158,10 @@ namespace Nato.Cms.Logging
         /// <param name="reference">Unique reference id for the log entry.</param>
         private void Log(string message, LogType level, string reference)
         {
-            var entry = new LogEventInfo
-            {
-                Message = message,
-                Level = LogTypeToNLogLevel(level.ToString()),
-                LoggerName = _logger.Name,
-                TimeStamp = GetCurrentTimeIfNull(default(DateTime)),
-            };
+            var logEventInfo = NewLogEventInfo(null, level.ToString(), _logger.Name, message);
+            logEventInfo.Properties["ErrorReference"] = reference;
 
-            entry.Properties["ErrorReference"] = reference;
-
-            _logger.Log(entry);
+            _logger.Log(logEventInfo);
         }
 
         /// <summary>
@@ -179,15 +172,29 @@ namespace Nato.Cms.Logging
         /// <returns>LogEventInfo with data from LogEntry.</returns>
         private LogEventInfo LogEntryToNLogEventInfo(ILogEntry entry, Logger logger)
         {
+            var logEventInfo = NewLogEventInfo(entry.Time, entry.Level, logger.Name, entry.Message);
+            logEventInfo.Properties["ErrorReference"] = entry.ErrorReference;
+
+            return logEventInfo;
+        }
+
+        /// <summary>
+        /// Retrieve a new <see cref="LogEventInfo"/> object from the properties provided.
+        /// </summary>
+        /// <param name="time">The time that the log event was logged.</param>
+        /// <param name="level">The level of severity of the log event.</param>
+        /// <param name="loggerName">The name of the logger that is to log the event.</param>
+        /// <param name="message">Message of the log event.</param>
+        /// <returns>A new <see cref="LogEventInfo"/> object constructed from the properties provided.</returns>
+        private LogEventInfo NewLogEventInfo(DateTime? time, string level, string loggerName, string message)
+        {
             var logEventInfo = new LogEventInfo
             {
-                TimeStamp = GetCurrentTimeIfNull(entry.Time),
-                Level = LogTypeToNLogLevel(entry.Level),
-                LoggerName = logger.Name,
-                Message = entry.Message,
+                TimeStamp = GetCurrentTimeIfNull(time),
+                Level = LogTypeToNLogLevel(level.ToString()),
+                LoggerName = loggerName,
+                Message = message,
             };
-
-            logEventInfo.Properties["ErrorReference"] = entry.ErrorReference;
 
             return logEventInfo;
         }
@@ -197,14 +204,14 @@ namespace Nato.Cms.Logging
         /// </summary>
         /// <param name="entryDateTime">The DateTime to check for null.</param>
         /// <returns>The passed DateTime if it exists. The current DateTime if null is passed.</returns>
-        private DateTime GetCurrentTimeIfNull(DateTime entryDateTime)
+        private DateTime GetCurrentTimeIfNull(DateTime? entryDateTime)
         {
-            if (entryDateTime == default(DateTime))
+            if (entryDateTime == null)
             {
                 entryDateTime = DateTime.UtcNow;
             }
 
-            return entryDateTime;
+            return entryDateTime.Value;
         }
 
         /// <summary>
