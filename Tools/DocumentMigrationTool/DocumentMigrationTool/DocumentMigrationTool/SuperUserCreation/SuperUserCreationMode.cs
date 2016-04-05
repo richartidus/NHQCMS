@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Security;
 using DocumentMigrationTool.Common;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -14,7 +13,7 @@ namespace DocumentMigrationTool.SuperUserCreation
         public static void Run()
         {
             ConsoleHelpers.WriteTitle("Running in SUPERUSER CREATION mode");
-            
+
             Output.Write("Loading database models... ");
             var allNations = Repositories.GetRepository<Nation>().Get().OrderBy(nation => nation.Name);
             var allRanksOrTitles = Repositories.GetRepository<NatoRankTitle>().Get().OrderBy(rankTitle => rankTitle.Name);
@@ -33,7 +32,7 @@ namespace DocumentMigrationTool.SuperUserCreation
             ReadProperty("Email address (unique): ", email => userBeingCreated.Email = email);
             ReadProperty("Additional Email (optional): ", additionalEmail => userBeingCreated.AdditionalEmail = additionalEmail);
             ReadProperty("Phone (international format, numbers only [e.g. 441684377980]): ", phone => userBeingCreated.Phone = phone);
-            ReadProperty("NATO / National Communcation Network (optional): ", nsn => userBeingCreated.NsnDsn = nsn);
+            ReadProperty("NATO / National Communication Network (optional): ", nsn => userBeingCreated.NsnDsn = nsn);
             ReadProperty("Address Line 1 (optional): ", addressLine => userBeingCreated.AddressLine1 = addressLine);
             ReadProperty("Address Line 2 (optional): ", addressLine => userBeingCreated.AddressLine2 = addressLine);
             ReadProperty("Address Line 3 (optional): ", addressLine => userBeingCreated.AddressLine3 = addressLine);
@@ -46,13 +45,13 @@ namespace DocumentMigrationTool.SuperUserCreation
             var password = ReadPassword();
 
             Console.Write("\nCreating user... ");
-            
+
             var aspUser = Membership.CreateUser(userBeingCreated.Email, password, userBeingCreated.Email);
             userBeingCreated.AspNetMembershipId = Guid.Parse(aspUser.ProviderUserKey.ToString());
             Repositories.GetRepository<User>().Save(userBeingCreated);
 
             ConsoleHelpers.WriteSuccessString("Done");
-            
+
             Output.Write("Adding new user to TDL CaT... ");
             if (!Repositories.GetRepository<Account>().Get(account => account.UserId == userBeingCreated.Id).Any())
             {
@@ -63,7 +62,8 @@ namespace DocumentMigrationTool.SuperUserCreation
                     User = userBeingCreated,
                     Group = Repositories.GetRepository<CapabilityTeam>().Get(group => group.Name == "TDL CaT").First(),
                     Role = Role.GroupManager,
-                    Status = Account.AccountStatus.Activated
+                    Status = Account.AccountStatus.Activated,
+                    RecieveEmailNotifications = true
                 };
                 Repositories.GetRepository<Account>().Save(account);
                 ConsoleHelpers.WriteSuccessString("Done");
@@ -173,7 +173,7 @@ namespace DocumentMigrationTool.SuperUserCreation
                 {
                     ConsoleHelpers.WriteWarningString(exception.Message);
                 }
-            } while (!validInput); 
+            } while (!validInput);
         }
 
         private static void ReadProperty(string displayName, Action<string> targetProperty)
@@ -192,7 +192,7 @@ namespace DocumentMigrationTool.SuperUserCreation
                 {
                     ConsoleHelpers.WriteWarningString(exception.Message);
                 }
-                
+
             } while (!validInput);
         }
     }
