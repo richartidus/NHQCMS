@@ -8,27 +8,27 @@ namespace Nato.Cms.Logging
     public interface ILogEntry
     {
         /// <summary>
-        /// Optional reference number for the error.
+        /// Gets or sets the optional reference number for the error.
         /// </summary>
         string ErrorReference { get; set; }
 
         /// <summary>
-        /// The logger that produced the event.
+        /// Gets or sets the logger that produced the event.
         /// </summary>
         string Logger { get; set; }
 
         /// <summary>
-        /// Level of severity for the log entry.
+        /// Gets or sets the level of severity for the log entry.
         /// </summary>
         string Level { get; set; }
 
         /// <summary>
-        /// The message for the event.
+        /// Gets or sets the message for the event.
         /// </summary>
         string Message { get; set; }
 
         /// <summary>
-        /// The time the event occurred at.
+        /// Gets or sets the time the event occurred at.
         /// </summary>
         DateTime Time { get; set; }
     }
