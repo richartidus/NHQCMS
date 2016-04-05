@@ -52,14 +52,8 @@ namespace Nato.Cms.Logging
         /// <param name="logEntry">Entry to log.</param>
         public void Log(ILogEntry logEntry)
         {
-            try
-            {
                 var logEventInfo = LogEntryToNLogEventInfo(logEntry, _logger);
-                _logger.Log(logEventInfo);
-            }
-            catch (Exception)
-            {
-            }
+                LogEntry(logEventInfo);
         }
 
         /// <summary>
@@ -135,19 +129,32 @@ namespace Nato.Cms.Logging
         }
 
         /// <summary>
+        /// Log an entry, if the properties are in an acceptable state.
+        /// </summary>
+        /// <param name="logEntryInfo">Event info to log.</param>
+        private void LogEntry(LogEventInfo logEntryInfo)
+        {
+            if (_logger != null && logEntryInfo != null)
+            {
+                try
+                {
+                    _logger.Log(logEntryInfo);
+                }
+                catch (Exception)
+                { }
+            }
+        }
+
+        /// <summary>
         /// Logs message to the log as the provided log level.
         /// </summary>
         /// <param name="message">Message to write to the log.</param>
         /// <param name="level">The severity of the event.</param>
         private void Log(string message, LogType level)
         {
-            var entry = new LogEventInfo
-            {
-                Message = message,
-                Level = LogTypeToNLogLevel(level.ToString()),
-                LoggerName = _logger.Name,
-                TimeStamp = GetCurrentTimeIfNull(default(DateTime)),
-            };
+            var logEventInfo = NewLogEventInfo(null, level.ToString(), _logger?.Name, message);
+
+            LogEntry(logEventInfo);
         }
 
         /// <summary>
@@ -158,10 +165,10 @@ namespace Nato.Cms.Logging
         /// <param name="reference">Unique reference id for the log entry.</param>
         private void Log(string message, LogType level, string reference)
         {
-            var logEventInfo = NewLogEventInfo(null, level.ToString(), _logger.Name, message);
+            var logEventInfo = NewLogEventInfo(null, level.ToString(), _logger?.Name, message);
             logEventInfo.Properties["ErrorReference"] = reference;
 
-            _logger.Log(logEventInfo);
+            LogEntry(logEventInfo);
         }
 
         /// <summary>
