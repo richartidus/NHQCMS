@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// List of meetings that have meeting action items still open.
         /// </summary>
-        private List<Meeting> _meetingsWithOpenActionItems = new List<Meeting>();
+        private readonly List<Meeting> _meetingsWithOpenActionItems = new List<Meeting>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ActionItemStatusController"/> class.
