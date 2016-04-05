@@ -10,11 +10,6 @@ namespace Nato.Cms.Domain.Models
     public class LogEntry : DataStoreEntityBase, ILogEntry
     {
         /// <summary>
-        /// The database ID for the log entry.
-        /// </summary>
-        public int Id { get; set; }
-
-        /// <summary>
         /// The time the event occurred at.
         /// </summary>
         public DateTime Time { get; set; }
