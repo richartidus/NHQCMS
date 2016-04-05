@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// List of meetings that have meeting action items still open.
         /// </summary>
-        private List<Meeting> meetingsWithOpenActionItems = new List<Meeting>();
+        private List<Meeting> _meetingsWithOpenActionItems = new List<Meeting>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ActionItemStatusController"/> class.
@@ -276,7 +276,7 @@ namespace Nato.Cms.App.Web.Controllers
             var actionItemListViewModel = new ActionItemListViewModel
             {
                 ActionItems = actionItems.OrderByDescending(a => a.MeetingNumber),
-                MeetingsWithOpenActionItems = meetingsWithOpenActionItems,
+                MeetingsWithOpenActionItems = _meetingsWithOpenActionItems,
                 Meetings = meetings,
                 IsHeadOfDelegation = IsHeadOfDelegation,
                 MeetingBeingViewed = meeting
@@ -377,10 +377,10 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentsViewModel = new List<DocumentViewModel>();
             var user = GetCurrentUser();
-            var Documents = GetRepository<Document>().Get()
+            var documents = GetRepository<Document>().Get()
                 .Where(fr => fr.Originator.Id == user.GetParticipatingEntity().Id && !(fr is Ac322Document));
 
-            foreach (var document in Documents)
+            foreach (var document in documents)
             {
                 var latestRevision = document.GetLatestRevision();
                 if (latestRevision != null)
@@ -573,9 +573,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingNumber">A meeting number from an Action Item.</param>
         private void KeepTrackOfMeetingsWithOpenActionItems(Meeting meeting)
         {
-            if (!meetingsWithOpenActionItems.Contains(meeting))
+            if (!_meetingsWithOpenActionItems.Contains(meeting))
             {
-                meetingsWithOpenActionItems.Add(meeting);
+                _meetingsWithOpenActionItems.Add(meeting);
             }
         }
 
