@@ -204,7 +204,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var pendingSupportStaffApprovals = new List<Account>();
 
-            if (currentUser.AssociatedBody != null && !currentUser.SuperUser)
+            if (currentUser.AssociatedBody != null)
             {
                 pendingSupportStaffApprovals.AddRange(
                     GetRepository<Account>().Get()
