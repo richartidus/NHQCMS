@@ -61,7 +61,6 @@
     </Compile>
     <Compile Include="AccessRequests\AccessRequestBaseWorkflow.cs" />
     <Compile Include="AccessRequests\AccessRequestNhqc3sWorkflow.cs" />
-    <Compile Include="AccessRequests\Exceptions\AccessRequestValidationException.cs" />
     <Compile Include="AccessRequests\Exceptions\InvalidRoleException.cs" />
     <Compile Include="AccessRequests\Exceptions\InvalidAccountStatusException.cs" />
     <Compile Include="AccessRequests\Exceptions\NoNotificationUsersException.cs" />
