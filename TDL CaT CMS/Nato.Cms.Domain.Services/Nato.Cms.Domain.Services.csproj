@@ -175,6 +175,8 @@
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoFileSystemService.cs" />
     <Compile Include="ImsHeaderLogoService\NotUniqueException.cs" />
+    <Compile Include="LogService\ILogFilterQuery.cs" />
+    <Compile Include="LogService\LogService.cs" />
     <Compile Include="MilitaryServiceServices\MilitaryServiceService.cs" />
     <Compile Include="OfficeSymbolService.cs" />
     <Compile Include="PermissionService\Documents\BaseDocumentPermissionService.cs" />
