@@ -5,7 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.NTDLIP.Controllers;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 

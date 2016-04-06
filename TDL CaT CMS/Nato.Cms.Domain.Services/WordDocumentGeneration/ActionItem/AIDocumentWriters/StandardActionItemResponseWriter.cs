@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters
 {
@@ -103,7 +104,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
 
                             var currentMeeting = unitOfWork.GetRepository<Meeting>()
                                 .Get(meeting => meeting.Group.Id == groupsMeeting.Group.Id)
-                                .Where(m => m.Status == Models.Domain.Enums.MeetingStatus.Open)
+                                .Where(m => m.Status == MeetingStatus.Open)
                                 .FirstOrDefault();
 
                             paragraph = CreateParagraph(actionItemResponse, currentMeeting, withLinks);

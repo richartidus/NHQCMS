@@ -5,7 +5,7 @@ using System.Web.Optimization;
 using System.Web.Routing;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Ninject;
 using Ninject.Web.Common;
@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web
                 x =>
                 {
                     var scope = x.Request.ParentRequest.Service.FullName;
-                    var log = new NLogProxy(WebConfigurationManager.AppSettings["LogFolder"], scope);
+                    var log = new NLogLogger(WebConfigurationManager.AppSettings["LogFolder"], scope);
                     return log;
                 });
 

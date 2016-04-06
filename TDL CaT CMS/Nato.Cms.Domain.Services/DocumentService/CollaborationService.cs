@@ -1,4 +1,4 @@
-﻿using Nato.Cms.Common.Logging;
+﻿using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.UserService;

@@ -12,6 +12,7 @@ using System;
 using System.Collections.Generic;
 using System.Net.Mail;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -197,7 +198,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var mockUrlService = new Mock<IUrlService>();
             var notificationService = new NotificationService(MockUnitOfWork.Object, mockMailHandler.Object, mockUrlService.Object);
             var account = AccountModels.GetValidAccount();
-            account.Role = Models.Domain.Enums.Role.NatoHeadOfDelegation;
+            account.Role = Role.NatoHeadOfDelegation;
             var accounts = new List<Account>()
             {
                 account

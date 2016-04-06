@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
@@ -325,7 +325,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 else
                 {
-                    Logger.Log("End Elapsed Collaborations was accessed externally", LogEntry.LogType.Info);
+                    Logger.Info("End Elapsed Collaborations was accessed externally");
                 }
             }
             catch (Exception exception)
