@@ -1,0 +1,130 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Services.LogServices;
+using Nato.Cms.Logging;
+
+namespace Nato.Cms.App.Web.Builders.BuilderQueries
+{
+    /// <summary>
+    /// Represents a query for a <see cref="ILogEntry"/> data set.
+    /// </summary>
+    public class LogEntryQuery : ILogEntriesQuery
+    {
+        /// <summary>
+        /// The default <see cref="Date"/> value for the query.
+        /// </summary>
+        private DateTime _defaultDate = DateTime.UtcNow.Date;
+
+        /// <summary>
+        /// The default <see cref="FromTime"/> value for the query.
+        /// </summary>
+        private TimeSpan _defaultFromTime = new TimeSpan(DateTime.UtcNow.Hour, 0, 0);
+
+        /// <summary>
+        /// The default <see cref="ToTime"/> value for the query.
+        /// </summary>
+        private TimeSpan _defaultToTime = DateTime.UtcNow.TimeOfDay;
+
+        /// <summary>
+        /// The default <see cref="ErrorReference"/> value for the query.
+        /// </summary>
+        private string _defaultErrorReference = string.Empty;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="LogEntryQuery"/> class.
+        /// </summary>
+        /// <remarks>Query properties are initialized with standard values.</remarks>
+        public LogEntryQuery()
+        {
+            Date = _defaultDate;
+            FromTime = _defaultFromTime;
+            ToTime = _defaultToTime;
+            ErrorReference = _defaultErrorReference;
+        }
+
+        /// <summary>
+        /// Gets or sets the date that the logs will be retrieved for.
+        /// </summary>
+        public DateTime Date { get; set; }
+
+        /// <summary>
+        /// Gets or sets the starting time that the logs will be retrieved for.
+        /// </summary>
+        public TimeSpan FromTime { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ending time that the logs will be retrieved for.
+        /// </summary>
+        public TimeSpan ToTime { get; set; }
+
+        /// <summary>
+        /// Gets or sets the error reference that the logs will be retrieved for.
+        /// </summary>
+        public string ErrorReference { get; set; }
+
+        /// <summary>
+        /// Gets the types of log that the logs will be retrieved for.
+        /// </summary>
+        public IEnumerable<LogType> LogTypes { get; set; } = new List<LogType>();
+
+        /// <summary>
+        /// Provide a boolean value as to whether an entry
+        /// should be contained within the returned filtered objects via a date value.
+        /// </summary>
+        /// <param name="entry">Log Entry to determine filter compliance for.</param>
+        /// <returns>Boolean value as to whether an entry should be contained within the returned
+        /// filtered objects.</returns>
+        public bool ByDate(ILogEntry entry)
+        {
+            var filterBooking = false;
+            if (Date != null)
+            {
+                filterBooking = entry.Time.Date == Date.Date;
+            }
+
+            return filterBooking;
+        }
+
+        /// <summary>
+        /// Provide a boolean value as to whether an entry
+        /// should be contained within the returned filtered objects via an error type value.
+        /// </summary>
+        /// <param name="entry">Log Entry to determine filter compliance for.</param>
+        /// <returns>Boolean value as to whether an entry should be contained within the returned
+        /// filtered objects.</returns>
+        public bool ByErrorType(ILogEntry entry)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Provide a boolean value as to whether an entry
+        /// should be contained within the returned filtered objects via a starting time value.
+        /// </summary>
+        /// <param name="entry">Log Entry to determine filter compliance for.</param>
+        /// <returns>Boolean value as to whether an entry should be contained within the returned
+        /// filtered objects.</returns>
+        public bool ByFromTime(ILogEntry entry)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Provide a boolean value as to whether an entry
+        /// should be contained within the returned filtered objects via an ending time value.
+        /// </summary>
+        /// <param name="entry">Log Entry to determine filter compliance for.</param>
+        /// <returns>Boolean value as to whether an entry should be contained within the returned
+        /// filtered objects.</returns>
+        public bool ByToTime(ILogEntry entry)
+        {
+            throw new NotImplementedException();
+        }
+
+        public bool ByErrorReference(ILogEntry entry)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}
