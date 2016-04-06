@@ -79,7 +79,6 @@
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Helpers\EnumHelper_Tests.cs" />
-    <Compile Include="Logging\NLogProxy_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="StringExtensions_Tests.cs" />
   </ItemGroup>
@@ -91,10 +90,6 @@
     <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Domain.Models</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Logging\Nato.Cms.Logging.csproj">
-      <Project>{928e74b9-3ec7-4bdd-9a89-6462743ef162}</Project>
-      <Name>Nato.Cms.Logging</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
