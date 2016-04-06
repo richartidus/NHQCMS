@@ -83,7 +83,7 @@ namespace Nato.Cms.Logging.Tests
         /// Ensure the logger constructor fails silently if null is passed in as the parameter.
         /// </summary>
         [TestMethod]
-        public void ConstructorSilentlyFailsOnNullLogger_Test()
+        public void Constructor_GivenNull_FailsSilently()
         {
             new NLogLogger(null);
         }
@@ -92,7 +92,7 @@ namespace Nato.Cms.Logging.Tests
         /// Ensure the internalLogFolder/scope constructor fails silently if null is passed in as the parameters.
         /// </summary>
         [TestMethod]
-        public void ConstructorSilentlyFailsWithNullParams_Test()
+        public void Constructor_GivenNullParams_FailsSilently()
         {
             new NLogLogger(null, null);
         }
