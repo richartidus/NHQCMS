@@ -3,9 +3,9 @@
 namespace Nato.Cms.Domain.Services.LogServices
 {
     /// <summary>
-    /// Represents a query object for retrieving log filters
+    /// Represents a query object for retrieving log entries.
     /// </summary>
-    public interface ILogFilterQuery
+    public interface ILogEntriesQuery
     {
         /// <summary>
         /// Provide a boolean value as to whether an entry
