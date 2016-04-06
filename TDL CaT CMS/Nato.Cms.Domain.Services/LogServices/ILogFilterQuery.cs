@@ -1,6 +1,6 @@
 ﻿using Nato.Cms.Logging;
 
-namespace Nato.Cms.Domain.Services.LogService
+namespace Nato.Cms.Domain.Services.LogServices
 {
     /// <summary>
     /// Represents a query object for retrieving log filters
