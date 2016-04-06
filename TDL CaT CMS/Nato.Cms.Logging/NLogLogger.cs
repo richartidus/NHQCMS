@@ -18,7 +18,7 @@ namespace Nato.Cms.Logging
         /// <summary>
         /// Logger to use for logging operations.
         /// </summary>
-        private Logger _logger;
+        private readonly Logger _logger;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NLogLogger"/> class.
