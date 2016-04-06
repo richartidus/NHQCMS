@@ -50,5 +50,55 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
 
             Assert.IsFalse(isIncludedInDataset);
         }
+
+        /// <summary>
+        /// Ensure that the log entry is included within the filter if it is included within the list
+        /// of log types specified in the query.
+        /// </summary>
+        [TestMethod]
+        public void ByErrorType_GivenEntryIncludedWithinErrorTypes_IncludesEntryInFilter()
+        {
+            var acceptedLogTypes = new List<LogType>
+            {
+                LogType.Info,
+                LogType.Warn,
+                LogType.Error
+            };
+
+            var mockLogEntry = new Mock<ILogEntry>();
+            mockLogEntry.Setup(entry => entry.LogType).Returns(LogType.Info);
+
+            var query = new LogEntryQuery();
+            query.LogTypes = acceptedLogTypes;
+
+            var isIncludedInDataset = query.ByErrorType(mockLogEntry.Object);
+
+            Assert.IsTrue(isIncludedInDataset);
+        }
+
+        /// <summary>
+        /// Ensure that the log entry is not included within the filter if it is not included within
+        /// the list of log types specified in the query.
+        /// </summary>
+        [TestMethod]
+        public void ByErrorType_GivenEntryNotIncludedWithinErrorTypes_ExcludesEntryInFilter()
+        {
+            var acceptedLogtypes = new List<LogType>
+            {
+                LogType.Info,
+                LogType.Warn,
+                LogType.Error
+            };
+
+            var mockLogEntry = new Mock<ILogEntry>();
+            mockLogEntry.Setup(entry => entry.LogType).Returns(LogType.Debug);
+
+            var query = new LogEntryQuery();
+            query.LogTypes = acceptedLogtypes;
+
+            var isIncludedInDataset = query.ByErrorType(mockLogEntry.Object);
+
+            Assert.IsFalse(isIncludedInDataset);
+        }
     }
 }

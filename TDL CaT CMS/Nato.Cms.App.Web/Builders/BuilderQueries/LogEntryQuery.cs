@@ -95,7 +95,13 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// filtered objects.</returns>
         public bool ByErrorType(ILogEntry entry)
         {
-            throw new NotImplementedException();
+            var filterBooking = false;
+            if (LogTypes != null)
+            {
+                filterBooking = LogTypes.Contains(entry.LogType);
+            }
+
+            return filterBooking;
         }
 
         /// <summary>
