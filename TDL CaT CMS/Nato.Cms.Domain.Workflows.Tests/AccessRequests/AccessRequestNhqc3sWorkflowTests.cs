@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// the role if valid.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenValidRoleForSupportStaff_UseseRole()
+        public void CreateRequest_GivenValidRoleForSupportStaff_UsesRole()
         {
             const Role ValidNhqc3sRole = Role.NatoUser;
 
