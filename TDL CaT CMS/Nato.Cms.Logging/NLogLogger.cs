@@ -47,16 +47,6 @@ namespace Nato.Cms.Logging
         }
 
         /// <summary>
-        /// Logs an entry.
-        /// </summary>
-        /// <param name="logEntry">Entry to log.</param>
-        public void Log(ILogEntry logEntry)
-        {
-                var logEventInfo = LogEntryToNLogEventInfo(logEntry, _logger);
-                LogEntry(logEventInfo);
-        }
-
-        /// <summary>
         /// Logs a message as a fatal level event.
         /// </summary>
         /// <param name="message">Message to write to the log.</param>
@@ -169,26 +159,6 @@ namespace Nato.Cms.Logging
             logEventInfo.Properties["ErrorReference"] = reference;
 
             LogEntry(logEventInfo);
-        }
-
-        /// <summary>
-        /// Converts a LogEntry object to an NLog LogEventInfo object.
-        /// </summary>
-        /// <param name="entry">The entry to convert from.</param>
-        /// <param name="logger">The logger to use for the logger name.</param>
-        /// <returns>LogEventInfo with data from LogEntry.</returns>
-        private LogEventInfo LogEntryToNLogEventInfo(ILogEntry entry, Logger logger)
-        {
-            var logEventInfo = default(LogEventInfo);
-            try
-            {
-                logEventInfo = NewLogEventInfo(entry.Time, entry.Level, logger.Name, entry.Message);
-                logEventInfo.Properties["ErrorReference"] = entry.ErrorReference;
-            }
-            catch (Exception)
-            { }
-
-            return logEventInfo;
         }
 
         /// <summary>
