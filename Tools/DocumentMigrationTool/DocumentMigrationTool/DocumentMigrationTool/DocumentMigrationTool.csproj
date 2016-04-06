@@ -64,6 +64,9 @@
     <Reference Include="Nato.Cms.Domain.Services">
       <HintPath>references\Nato.Cms.Domain.Services.dll</HintPath>
     </Reference>
+    <Reference Include="Nato.Cms.Logging">
+      <HintPath>references\Nato.Cms.Logging.dll</HintPath>
+    </Reference>
     <Reference Include="Nato.Cms.Models.Domain">
       <HintPath>references\Nato.Cms.Models.Domain.dll</HintPath>
     </Reference>
