@@ -13,7 +13,7 @@ namespace Nato.Cms.Logging
         /// <summary>
         /// The file name to use for NLog's internal log.
         /// </summary>
-        private const string INTERNAL_LOG_FILE_NAME = "nlog.txt";
+        private const string InternalLogFileName = "nlog.txt";
 
         /// <summary>
         /// Logger to use for logging operations.
@@ -38,7 +38,7 @@ namespace Nato.Cms.Logging
         {
             try
             {
-                InternalLogger.LogFile = internalLogFolder + @"\" + INTERNAL_LOG_FILE_NAME;
+                InternalLogger.LogFile = internalLogFolder + @"\" + InternalLogFileName;
                 _logger = LogManager.GetLogger(scope);
             }
             catch (Exception)
@@ -131,7 +131,8 @@ namespace Nato.Cms.Logging
                     _logger.Log(logEntryInfo);
                 }
                 catch (Exception)
-                { }
+                {
+                }
             }
         }
 
