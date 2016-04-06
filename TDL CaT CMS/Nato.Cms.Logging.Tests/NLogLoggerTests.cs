@@ -95,8 +95,6 @@ namespace Nato.Cms.Logging.Tests
         public void ConstructorSilentlyFailsWithNullParams_Test()
         {
             var proxy = new NLogLogger(null, null);
-
-            proxy.Fatal("This tests to make sure there are no uncaught exceptions.");
         }
     }
 }
