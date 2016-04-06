@@ -10,7 +10,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
@@ -204,7 +204,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var pendingSupportStaffApprovals = new List<Account>();
 
-            if (currentUser.AssociatedBody != null && !currentUser.SuperUser)
+            // If user has AssociatedBody, get pending users with same associated body.
+            if (currentUser.AssociatedBody != null)
             {
                 pendingSupportStaffApprovals.AddRange(
                     GetRepository<Account>().Get()
@@ -216,6 +217,8 @@ namespace Nato.Cms.App.Web.Controllers
                         .ToList());
             }
 
+            // If user is super user, get any users applying for groups that do not
+            // have an existing group manager to activate them.
             if (currentUser.SuperUser)
             {
                 pendingSupportStaffApprovals.AddRange(

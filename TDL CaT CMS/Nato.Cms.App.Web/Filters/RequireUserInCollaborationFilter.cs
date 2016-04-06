@@ -8,7 +8,7 @@ using Ninject;
 using System;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Filters
 {

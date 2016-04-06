@@ -1,9 +1,10 @@
-﻿using System.Web.Mvc;
+﻿using System;
+using System.Web.Mvc;
 using System.Web.Routing;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Filters;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests.Filters
 {
@@ -16,12 +17,12 @@ namespace Nato.Cms.App.Web.Tests.Filters
         /// <summary>
         /// Exception message to use for mock exceptions.
         /// </summary>
-        private const string SAMPLE_EXCEPTION_MESSAGE = "Test exception message";
+        private const string SampleExceptionMessage = "Test exception message";
 
         /// <summary>
         /// Stack trace to use for mock exceptions.
         /// </summary>
-        private const string SAMPLE_EXCEPTION_STACK_TRACE = "   at line 10 etc....";
+        private const string SampleExceptionStackTrace = "   at line 10 etc....";
 
         /// <summary>
         /// Ensures that OnException logs an exception correctly.
@@ -29,20 +30,14 @@ namespace Nato.Cms.App.Web.Tests.Filters
         [TestMethod]
         public void OnException_Test()
         {
-            var passedLogEntry = default(LogEntry);
-
             var mockLogger = new Mock<ILogger>();
-            mockLogger.Setup(logger => logger.Log(It.IsAny<LogEntry>()))
-                .Callback<LogEntry>(passedParam => passedLogEntry = passedParam);
             var mockContext = GetMockContextWithException();
 
             var exceptionFilter = new UnhandledExceptionLogFilterAttribute(mockLogger.Object);
 
             exceptionFilter.OnException(mockContext.Object);
 
-            Assert.AreEqual(LogEntry.LogType.Fatal.ToString(), passedLogEntry.Level);
-            Assert.IsTrue(passedLogEntry.Message.Contains(SAMPLE_EXCEPTION_MESSAGE));
-            Assert.IsTrue(passedLogEntry.Message.Contains(SAMPLE_EXCEPTION_STACK_TRACE));
+            mockLogger.Verify(logger => logger.LogUnhandledException(It.IsAny<Exception>()));
         }
 
         /// <summary>
@@ -52,8 +47,8 @@ namespace Nato.Cms.App.Web.Tests.Filters
         private Mock<ExceptionContext> GetMockContextWithException()
         {
             var mockContext = new Mock<ExceptionContext>() { DefaultValue = DefaultValue.Mock };
-            mockContext.SetupGet(context => context.Exception.Message).Returns(SAMPLE_EXCEPTION_MESSAGE);
-            mockContext.SetupGet(context => context.Exception.StackTrace).Returns(SAMPLE_EXCEPTION_STACK_TRACE);
+            mockContext.SetupGet(context => context.Exception.Message).Returns(SampleExceptionMessage);
+            mockContext.SetupGet(context => context.Exception.StackTrace).Returns(SampleExceptionStackTrace);
 
             var mockRequestContext = new Mock<RequestContext>();
             mockRequestContext.SetupGet(requestContext => requestContext.HttpContext.Request.ContentType)
