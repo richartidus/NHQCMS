@@ -6,7 +6,7 @@ namespace Nato.Cms.Logging.Tests
     /// Integration tests for the <see cref="NLogLogger"/> class.
     /// </summary>
     [TestClass]
-    public class NLogProxy_Tests
+    public class NLogLoggerTests
     {
         /// <summary>
         /// Test string to use as a log message in tests.
