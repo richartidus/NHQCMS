@@ -8,12 +8,6 @@ namespace Nato.Cms.Logging
     public interface ILogger
     {
         /// <summary>
-        /// Writes a log entry to the log.
-        /// </summary>
-        /// <param name="logEntry">The entry to store in the log.</param>
-        void Log(ILogEntry logEntry);
-
-        /// <summary>
         /// Logs a message as a fatal level event.
         /// </summary>
         /// <param name="message">Message to write to the log.</param>

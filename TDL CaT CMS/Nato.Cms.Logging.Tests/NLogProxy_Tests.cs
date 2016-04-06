@@ -1,7 +1,4 @@
-﻿using System;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Logging;
+﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 
 namespace Nato.Cms.Logging.Tests
 {
@@ -12,23 +9,74 @@ namespace Nato.Cms.Logging.Tests
     public class NLogProxy_Tests
     {
         /// <summary>
-        /// Ensures the log method silently fails.
+        /// Test string to use as a log message in tests.
+        /// </summary>
+        private const string TestLogMessage = "Test log message.";
+
+        /// <summary>
+        /// Ensures that <see cref="NLogLogger.Fatal"/> fails silently.
         /// </summary>
         [TestMethod]
-        public void LogSilentlyFails_Test()
+        public void Fatal_GivenNoLogger_FailsSilently()
         {
             var proxy = new NLogLogger(null);
 
-            var logEntry = new LogEntry
-            {
-                Message = "Test log entry."
-            };
+            proxy.Fatal(TestLogMessage);
+        }
 
-            foreach (var level in Enum.GetValues(typeof(LogType)))
-            {
-                logEntry.Level = level.ToString();
-                proxy.Log(logEntry);
-            }
+        /// <summary>
+        /// Ensures that <see cref="NLogLogger.Error"/> fails silently.
+        /// </summary>
+        [TestMethod]
+        public void Error_GivenNoLogger_FailsSilently()
+        {
+            var proxy = new NLogLogger(null);
+
+            proxy.Error(TestLogMessage);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="NLogLogger.Warn"/> fails silently.
+        /// </summary>
+        [TestMethod]
+        public void Warn_GivenNoLogger_FailsSilently()
+        {
+            var proxy = new NLogLogger(null);
+
+            proxy.Warn(TestLogMessage);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="NLogLogger.Info"/> fails silently.
+        /// </summary>
+        [TestMethod]
+        public void Info_GivenNoLogger_FailsSilently()
+        {
+            var proxy = new NLogLogger(null);
+
+            proxy.Info(TestLogMessage);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="NLogLogger.Debug"/> fails silently.
+        /// </summary>
+        [TestMethod]
+        public void Debug_GivenNoLogger_FailsSilently()
+        {
+            var proxy = new NLogLogger(null);
+
+            proxy.Debug(TestLogMessage);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="NLogLogger.Trace"/> fails silently.
+        /// </summary>
+        [TestMethod]
+        public void Trace_GivenNoLogger_FailsSilently()
+        {
+            var proxy = new NLogLogger(null);
+
+            proxy.Trace(TestLogMessage);
         }
 
         /// <summary>
