@@ -70,14 +70,5 @@ namespace Nato.Cms.Models.Domain
 
             return false;
         }
-
-        /// <summary>
-        /// Retrieve the hash code for the object.
-        /// </summary>
-        /// <returns>Hash code for the object.</returns>
-        public override int GetHashCode()
-        {
-            return base.GetHashCode();
-        }
     }
 }
