@@ -3,9 +3,9 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Common.Logging;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests
 {

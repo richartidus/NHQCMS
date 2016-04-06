@@ -10,7 +10,7 @@ using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.NewDocument.Builder;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.App.Web.ViewConfigurationFactories;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
@@ -397,14 +397,14 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException ex)
             {
-                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                Logger.Error(ex.Message);
                 ViewData["ErrorTitle"] = "AC/322 Document not found";
                 ViewData["ErrorMessage"] = "The requested AC/322 Document could not be found.";
                 result = View("ErrorAlert");
             }
             catch (UnPublishedRevisionException ex)
             {
-                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                Logger.Error(ex.Message);
                 ViewData["ErrorTitle"] = "AC/322 Document Unpublished";
                 ViewData["ErrorMessage"] = ex.Message;
                 result = View("ErrorAlert");
@@ -639,12 +639,12 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException ex)
             {
-                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                Logger.Error(ex.Message);
                 result.Success = false;
             }
             catch (UnPublishedRevisionException ex)
             {
-                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                Logger.Error(ex.Message);
                 result.Success = false;
                 result.ErrorMessage = ex.Message;
             }

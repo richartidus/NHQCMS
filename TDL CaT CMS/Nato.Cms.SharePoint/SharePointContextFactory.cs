@@ -4,7 +4,7 @@ using System.Linq;
 using System.Net;
 using System.Web.Configuration;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.SharePoint
 {

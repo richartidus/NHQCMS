@@ -8,7 +8,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
@@ -288,7 +288,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
                 catch (RevisionFileNotFoundException ex)
                 {
-                    Logger.Log(ex.Message, LogEntry.LogType.Warn);
+                    Logger.Warn(ex.Message);
                     var error = new ZipFileErrorLogViewModel
                     {
                         ExceptionMessage = ex.Message,

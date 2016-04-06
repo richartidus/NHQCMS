@@ -11,7 +11,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -422,14 +422,14 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException ex)
             {
-                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                Logger.Error(ex.Message);
                 ViewData["ErrorTitle"] = "AC322 Document Not Found";
                 ViewData["ErrorMessage"] = "The requested document could not be found.";
                 returnResult = View("ErrorAlert");
             }
             catch (UnPublishedRevisionException ex)
             {
-                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                Logger.Error(ex.Message);
                 ViewData["ErrorTitle"] = "Document Not Published";
                 ViewData["ErrorMessage"] =
                     "The requested document to create an extension for has not been published. Please publish the document and try again.";

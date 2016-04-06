@@ -10,7 +10,7 @@ namespace Nato.Cms.Models.Domain
     public abstract class DataStoreEntityBase : IDataStoreEntity
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="DataStoreEntityBase"/> class.
         /// </summary>
         /// <param name="id">Id of the item in the database</param>
         protected DataStoreEntityBase(int id = default(int))
@@ -19,12 +19,13 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Unique identifier for an entity in the datastore
+        /// Gets the unique identifier for an entity in the datastore
         /// </summary>
         public int Id { get; private set; }
 
         /// <summary>
-        /// Whether the current entity has been archived (soft deleted)
+        /// Gets or sets a value indicating whether the current entity has been archived
+        /// (soft deleted)
         /// </summary>
         public bool Archived { get; set; }
 
@@ -57,14 +58,14 @@ namespace Nato.Cms.Models.Domain
 
             if (GetType() == obj.GetType())
             {
-                var dbEntity = obj as DataStoreEntityBase;
-                if (Id.Equals(default(int)) || dbEntity.Id.Equals(default(int)))
+                var databaseEntity = obj as DataStoreEntityBase;
+                if (Id.Equals(default(int)) || databaseEntity.Id.Equals(default(int)))
                 {
                     // if both have default ids then neither on in the database
                     return false;
                 }
 
-                return Id.Equals(dbEntity.Id);
+                return Id.Equals(databaseEntity.Id);
             }
 
             return false;

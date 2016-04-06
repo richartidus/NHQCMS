@@ -1,7 +1,7 @@
 ﻿using System;
 using System.IO;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;

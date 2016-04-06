@@ -80,7 +80,8 @@ namespace DocumentMigrationTool.Migration
                     User = cmsUser,
                     Group = Repositories.GetRepository<CapabilityTeam>().Get(group => group.Name == "TDL CaT").First(),
                     Role = Role.GroupManager,
-                    Status = Account.AccountStatus.Activated
+                    Status = Account.AccountStatus.Activated,
+                    RecieveEmailNotifications = true
                 };
                 Repositories.GetRepository<Account>().Save(account);
                 ConsoleHelpers.WriteSuccessString("Done");
@@ -114,7 +115,7 @@ namespace DocumentMigrationTool.Migration
                 throw new NullReferenceException("spUser is null.");
             }
             ConsoleHelpers.WriteSuccessString(string.Format("Done, got user {0}", spUser.UserId.NameId));
-            
+
             Output.Write("Adding {0} to web {1} as a site user... ", spUser.UserId.NameId, contextWeb.Title);
             contextWeb.SiteUsers.AddUser(spUser);
             SharePoint.Context.ExecuteQuery();

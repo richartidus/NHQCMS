@@ -1,6 +1,6 @@
 ﻿using System.Web.Mvc;
 using System.Web.Routing;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -76,7 +76,7 @@ namespace Nato.Cms.App.Web.Filters
                 controllerName,
                 actionName,
                 eventName);
-            m_logger.Log(message, LogEntry.LogType.Trace);
+            m_logger.Trace(message);
         }
     }
 }

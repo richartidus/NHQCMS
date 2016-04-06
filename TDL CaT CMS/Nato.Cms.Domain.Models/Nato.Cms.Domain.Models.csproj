@@ -107,9 +107,6 @@
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
-    <Compile Include="Exceptions\GroupAccountNotFoundException.cs" />
-    <Compile Include="Extensions\GroupExtensions.cs" />
-    <Compile Include="Extensions\UserExtensions.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />
@@ -160,6 +157,9 @@
     <Compile Include="Exceptions\CannotCommentOnDraftException.cs" />
     <Compile Include="Exceptions\CannotReviseDocumentException.cs" />
     <Compile Include="Exceptions\CyclicHeirarchyException.cs" />
+	<Compile Include="Exceptions\GroupAccountNotFoundException.cs" />
+    <Compile Include="Extensions\GroupExtensions.cs" />
+    <Compile Include="Extensions\UserExtensions.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
     <Compile Include="Exceptions\InvalidStatusException.cs" />
@@ -176,6 +176,7 @@
     <Compile Include="AgendaReleasability.cs">
       <SubType>Code</SubType>
     </Compile>
+	<Compile Include="LogEntry.cs" />
     <Compile Include="McmDocument.cs" />
     <Compile Include="MeetingManagement\BoldItem.cs" />
     <Compile Include="MilitaryService.cs" />
@@ -240,6 +241,10 @@
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
       <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
       <Name>Nato.Cms.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Logging\Nato.Cms.Logging.csproj">
+      <Project>{928e74b9-3ec7-4bdd-9a89-6462743ef162}</Project>
+      <Name>Nato.Cms.Logging</Name>
     </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj">
       <Project>{FC8F83C4-443B-4665-ACB8-935B1066E8AA}</Project>

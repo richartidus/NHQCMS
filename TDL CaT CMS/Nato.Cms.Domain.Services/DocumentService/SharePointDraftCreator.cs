@@ -2,7 +2,7 @@
 using System.IO;
 using System.Linq;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
 using Nato.Cms.Models.Domain;

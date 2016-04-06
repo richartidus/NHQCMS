@@ -7,7 +7,8 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
-using Nato.Cms.Common.Logging;
+using Nato.Cms.Logging;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DGWM;
@@ -326,7 +327,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException ex)
             {
-                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                Logger.Error(ex.Message);
                 ViewData["ErrorTitle"] = "Workflow not found";
                 ViewData["ErrorMessage"] = "The requested workflow";
                 returnResult = View("ErrorAlert");
@@ -353,7 +354,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityException ex)
             {
-                Logger.Log(ex.Message, LogEntry.LogType.Error);
+                Logger.Error(ex.Message);
                 viewModel = ConvertToProcessViewModel(workflowProcess, true, false);
                 returnResult = View("EditReviewLines", viewModel);
             }
@@ -405,7 +406,7 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (EntityException ex)
                 {
                     transaction.Rollback();
-                    Logger.Log(ex.Message, LogEntry.LogType.Error);
+                    Logger.Error(ex.Message);
                     viewModel = ConvertToProcessViewModel(workflowProcess, true, true);
                     returnResult = View("ConfirmReviewLines", viewModel);
                 }
@@ -1039,7 +1040,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (EntityNotFoundException ex)
             {
-                Logger.Log("Error finding workflow with id " + workflowId, LogEntry.LogType.Error);
+                Logger.Error("Error finding workflow with id " + workflowId);
                 ViewData["ErrorTitle"] = "Workflow Not Found";
                 ViewData["ErrorMessage"] = "The requested workflow could not be found or does not exist.";
                 returnPartial = View("ErrorAlert");

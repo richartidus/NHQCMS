@@ -920,6 +920,10 @@
     <Compile Include="Migrations\201603231514211_AddOfficeSymbol.Designer.cs">
       <DependentUpon>201603231514211_AddOfficeSymbol.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201604050952015_AddArchivedToLogEntry.cs" />
+    <Compile Include="Migrations\201604050952015_AddArchivedToLogEntry.Designer.cs">
+      <DependentUpon>201604050952015_AddArchivedToLogEntry.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1091,6 +1095,10 @@
     <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Domain.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Nato.Cms.Logging\Nato.Cms.Logging.csproj">
+      <Project>{928e74b9-3ec7-4bdd-9a89-6462743ef162}</Project>
+      <Name>Nato.Cms.Logging</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
@@ -1768,6 +1776,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201603231514211_AddOfficeSymbol.resx">
       <DependentUpon>201603231514211_AddOfficeSymbol.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201604050952015_AddArchivedToLogEntry.resx">
+      <DependentUpon>201604050952015_AddArchivedToLogEntry.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
