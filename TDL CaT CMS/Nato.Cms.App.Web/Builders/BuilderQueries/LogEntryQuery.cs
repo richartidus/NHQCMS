@@ -128,9 +128,16 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
             throw new NotImplementedException();
         }
 
+        /// <summary>
+        /// Provide a boolean value as to whether an entry
+        /// should be contained within the returned filtered objects via an error reference value.
+        /// </summary>
+        /// <param name="entry">Log Entry to determine filter compliance for.</param>
+        /// <returns>Boolean value as to whether an entry should be contained within the
+        /// returned filtered objects.</returns>
         public bool ByErrorReference(ILogEntry entry)
         {
-            throw new NotImplementedException();
+            return entry.ErrorReference.Contains(ErrorReference);
         }
     }
 }
