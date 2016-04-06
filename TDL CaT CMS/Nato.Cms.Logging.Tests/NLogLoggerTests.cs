@@ -3,7 +3,7 @@
 namespace Nato.Cms.Logging.Tests
 {
     /// <summary>
-    /// Integration tests for the <see cref="NLogLogger"/> class.
+    /// Unit tests for the <see cref="NLogLogger"/> class.
     /// </summary>
     [TestClass]
     public class NLogLoggerTests
