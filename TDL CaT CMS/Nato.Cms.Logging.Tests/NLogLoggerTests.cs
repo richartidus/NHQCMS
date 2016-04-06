@@ -85,7 +85,7 @@ namespace Nato.Cms.Logging.Tests
         [TestMethod]
         public void ConstructorSilentlyFailsOnNullLogger_Test()
         {
-            var proxy = new NLogLogger(null);
+            new NLogLogger(null);
         }
 
         /// <summary>
@@ -94,7 +94,7 @@ namespace Nato.Cms.Logging.Tests
         [TestMethod]
         public void ConstructorSilentlyFailsWithNullParams_Test()
         {
-            var proxy = new NLogLogger(null, null);
+            new NLogLogger(null, null);
         }
     }
 }
