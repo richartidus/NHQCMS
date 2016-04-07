@@ -44,6 +44,11 @@ namespace Nato.Cms.Domain.Services.LogServices
         /// <returns>Logs that have been filtered via the query provided.</returns>
         public IEnumerable<ILogEntry> GetLogsByQuery(ILogEntriesQuery query)
         {
+            if (query == null)
+            {
+                throw new ArgumentNullException(nameof(query), "Query cannot be null.");
+            }
+
             var logEntries = _logEntryQueryBuilder
                 .WithFilter(query.ByDate)
                 .WithFilter(query.ByFromTime)

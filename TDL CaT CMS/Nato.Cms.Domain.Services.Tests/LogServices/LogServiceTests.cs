@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.App.Web.Builders.BuilderQueries;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
@@ -40,9 +41,9 @@ namespace Nato.Cms.Domain.Services.Tests.LogServices
                 var logService = new LogService(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
-            catch (ArgumentNullException ex)
+            catch (ArgumentNullException exception)
             {
-                Assert.AreEqual("unitOfWork", ex.ParamName);
+                Assert.AreEqual("unitOfWork", exception.ParamName);
             }
         }
 
@@ -62,7 +63,7 @@ namespace Nato.Cms.Domain.Services.Tests.LogServices
         /// Ensures that providing an error reference to the service returns entities with that error reference.
         /// </summary>
         [TestMethod]
-        public void GetLogsByErrorReference_GivenEmptyErrorReference_ReturnsEntities()
+        public void GetLogsByErrorReference_GivenErrorReference_ReturnsEntities()
         {
             var logService = new LogService(_unitOfWork.Object);
             var errorReference = _repositoryEntities.First().ErrorReference;
@@ -70,6 +71,40 @@ namespace Nato.Cms.Domain.Services.Tests.LogServices
 
             Assert.IsTrue(retrievedLogEntities.Count() == 1);
             Assert.AreEqual(errorReference, retrievedLogEntities.First().ErrorReference);
+        }
+
+        /// <summary>
+        /// Ensures that providing a partial error reference to the service returns entities that
+        /// contain the error reference.
+        /// </summary>
+        [TestMethod]
+        public void GetLogsByErrorReference_GivenPartialErrorReference_ReturnsEntities()
+        {
+            var logService = new LogService(_unitOfWork.Object);
+            var errorReference = _repositoryEntities.First().ErrorReference.Substring(1, 8);
+            var retrievedLogEntities = logService.GetLogsByErrorReference(errorReference);
+
+            Assert.IsTrue(retrievedLogEntities.Count() == 1);
+            Assert.IsTrue(retrievedLogEntities.First().ErrorReference.Contains(errorReference));
+        }
+
+        /// <summary>
+        /// Ensure that providing a null value for the <see cref="LogService.GetLogsByQuery(ILogEntriesQuery)"/> method
+        /// throws an <see cref="ArgumentNullException"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetLogsByQuery_GivenNullQuery_ThrowsArgumentNullException()
+        {
+            var logService = new LogService(_unitOfWork.Object);
+            try
+            {
+                var entries = logService.GetLogsByQuery(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("query", exception.ParamName);
+            }
         }
 
         /// <summary>
