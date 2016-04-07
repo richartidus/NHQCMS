@@ -26,7 +26,8 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
                 Level = level,
                 Message = "A test message.",
                 Logger = "Test Logger",
-                ErrorReference = errorReference
+                ErrorReference = errorReference,
+                Time = DateTime.UtcNow
             };
 
             return logEntry;

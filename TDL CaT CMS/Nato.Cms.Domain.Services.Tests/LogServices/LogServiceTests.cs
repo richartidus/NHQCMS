@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.LogServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Logging;
 using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Services.Tests.LogServices
@@ -105,6 +106,38 @@ namespace Nato.Cms.Domain.Services.Tests.LogServices
             {
                 Assert.AreEqual("query", exception.ParamName);
             }
+        }
+
+        /// <summary>
+        /// Ensure that providing a query object filters the log entries as expected.
+        /// </summary>
+        [TestMethod]
+        public void GetLogsByQuery_GivenQuery_FiltersLogEntries()
+        {
+            var query = new LogEntryQuery()
+            {
+                Date = DateTime.UtcNow,
+                FromTime = DateTime.UtcNow.AddHours(-2).TimeOfDay,
+                ToTime = DateTime.UtcNow.AddHours(2).TimeOfDay,
+                LogTypes = new List<LogType>()
+                {
+                    LogType.Warn,
+                    LogType.Info
+                }
+            };
+
+            var logService = new LogService(_unitOfWork.Object);
+            var entries = logService.GetLogsByQuery(query);
+
+            var entriesAreCorrectTime = entries.All(entry => entry.Time.TimeOfDay > query.FromTime
+            && entry.Time.TimeOfDay < query.ToTime);
+            var entriesAreCorrectDate = entries.All(entry => entry.Time.Date == query.Date.Date);
+            var entriesAreCorrectLogTypes = entries.All(entry => query.LogTypes.Contains(entry.LogType));
+
+            Assert.IsTrue(entries.Count() == 4);
+            Assert.IsTrue(entriesAreCorrectDate);
+            Assert.IsTrue(entriesAreCorrectTime);
+            Assert.IsTrue(entriesAreCorrectLogTypes);
         }
 
         /// <summary>
