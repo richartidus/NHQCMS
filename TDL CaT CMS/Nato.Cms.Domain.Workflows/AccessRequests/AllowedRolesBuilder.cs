@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
@@ -30,7 +31,20 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>List of allowed roles for the request.</returns>
         public IEnumerable<Role> Build()
         {
+            Validate();
+
             return new List<Role>();
+        }
+
+        /// <summary>
+        /// Ensures that the builder is in a valid state to call <see cref="Build"/>.
+        /// </summary>
+        private void Validate()
+        {
+            if (_accessRequest == null)
+            {
+                throw new BuilderException($"{nameof(SetAccessRequest)} not called or set to null.", nameof(_accessRequest));
+            }
         }
     }
 }
