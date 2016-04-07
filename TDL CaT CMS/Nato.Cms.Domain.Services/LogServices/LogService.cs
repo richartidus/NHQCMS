@@ -17,6 +17,9 @@ namespace Nato.Cms.Domain.Services.LogServices
         /// </summary>
         private readonly UnitOfWork _unitOfwork;
 
+        /// <summary>
+        /// Log entry query builder for retrieving <see cref="LogEntry"/> entities based on a query.
+        /// </summary>
         private readonly LogEntryQueryBuilder _logEntryQueryBuilder;
 
         /// <summary>
@@ -58,9 +61,13 @@ namespace Nato.Cms.Domain.Services.LogServices
         /// <returns>Logs that have been filtered via the error reference provided.</returns>
         public IEnumerable<ILogEntry> GetLogsByErrorReference(string errorReference)
         {
-            var logEntries = _logEntryQueryBuilder
-                .WithErrorReference(errorReference)
-                .Build();
+            IEnumerable<ILogEntry> logEntries = new List<LogEntry>();
+            if (!string.IsNullOrWhiteSpace(errorReference))
+            {
+                logEntries = _logEntryQueryBuilder
+                       .WithErrorReference(errorReference)
+                       .Build();
+            }
 
             return logEntries;
         }
