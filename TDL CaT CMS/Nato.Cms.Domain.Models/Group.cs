@@ -338,8 +338,6 @@ namespace Nato.Cms.Models.Domain
             m_children.Remove(child);
         }
 
-
-
         /// <summary>
         /// Gets the name of the Group.
         /// </summary>
@@ -352,6 +350,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Whether the group is currently accepting new submissions
         /// </summary>
+        /// <returns>Boolean value indicating whether or not the group may accept new document submissions.</returns>
         public abstract bool AcceptingNewSubmissions();
 
         /// <summary>

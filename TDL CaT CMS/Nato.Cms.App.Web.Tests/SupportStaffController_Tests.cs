@@ -8,8 +8,6 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 
@@ -222,9 +220,7 @@ namespace Nato.Cms.App.Web.Tests
             repositoryMocker.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
             var controller = new SupportStaffController(
                 MockObject.Get<ILogger>(),
-                repositoryMocker.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                repositoryMocker.Object);
 
             return controller;
         }
@@ -243,9 +239,7 @@ namespace Nato.Cms.App.Web.Tests
             repositoryMocker.RegisterMockRepository(participatingRepo.Object);
             var controller = new SupportStaffController(
                 MockObject.Get<ILogger>(),
-                repositoryMocker.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                repositoryMocker.Object);
 
             return controller;
         }

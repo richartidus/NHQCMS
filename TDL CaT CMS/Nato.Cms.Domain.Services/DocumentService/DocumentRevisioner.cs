@@ -4,10 +4,10 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Exceptions;
 using File = Microsoft.SharePoint.Client.File;
+using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public void NewRevisionAtCurrentMeeting(
             Classification classification,
             Releasability releasability,
-            SystemUser author)
+            CmsUser author)
         {
             var currentMeeting = GetCurrentMeeting();
             CanReviseAtMeeting(currentMeeting);

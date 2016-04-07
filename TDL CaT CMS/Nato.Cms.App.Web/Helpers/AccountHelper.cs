@@ -1,14 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -61,21 +57,17 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="pendingAccount">The pending account that needs to be approved.</param>
         public static void NotifyApprovalUsers(
             Account pendingAccount,
-            IMembershipService membershipService,
-            IProfileService profileService,
             IUrlService urlService,
             IMailHandler mailHandler,
             UnitOfWork unitOfWork,
             bool isSupportStaff = false)
         {
-            var usersToNotify = new List<SystemUser>();
+            var usersToNotify = default(IEnumerable<User>);
 
             if (isSupportStaff)
             {
                 usersToNotify = GetGroupSupportStaffs(
                     pendingAccount.Group,
-                    membershipService,
-                    profileService,
                     unitOfWork);
             }
             else if (pendingAccount.Status == Account.AccountStatus.AwaitingApproval)
@@ -83,13 +75,11 @@ namespace Nato.Cms.App.Web.Helpers
                 usersToNotify = GetGroupNationHoDs(
                     pendingAccount.Group,
                     pendingAccount.User.Nationality,
-                    membershipService,
-                    profileService,
                     unitOfWork);
             }
             else
             {
-                usersToNotify = GetGroupManagers(pendingAccount.Group, membershipService, profileService, unitOfWork);
+                usersToNotify = GetGroupManagers(pendingAccount.Group, unitOfWork);
             }
 
             foreach (var userToNotify in usersToNotify)
@@ -98,7 +88,7 @@ namespace Nato.Cms.App.Web.Helpers
                 {
                     var notificationService = new NotificationService(unitOfWork, mailHandler, urlService);
                     notificationService.SendNotification(
-                        userToNotify.CmsUser,
+                        userToNotify,
                         pendingAccount.Group,
                         Notification.Categories.Action,
                         string.Format(
@@ -112,7 +102,7 @@ namespace Nato.Cms.App.Web.Helpers
                 {
                     var notificationService = new NotificationService(unitOfWork, mailHandler, urlService);
                     notificationService.SendNotification(
-                        userToNotify.CmsUser,
+                        userToNotify,
                         pendingAccount.Group,
                         Notification.Categories.Action,
                         string.Format(
@@ -130,11 +120,9 @@ namespace Nato.Cms.App.Web.Helpers
         /// Gets the managers for the passed group.
         /// </summary>
         /// <param name="group">The group to get managers for.</param>
-        /// <returns>List of SystemUsers for group managers.</returns>
-        private static List<SystemUser> GetGroupManagers(
+        /// <returns>List of Users for group managers.</returns>
+        private static List<User> GetGroupManagers(
             Group group,
-            IMembershipService membershipService,
-            IProfileService profileService,
             UnitOfWork unitOfWork)
         {
             var groupManagerAccounts = unitOfWork.GetRepository<Account>().Get().Where(
@@ -143,11 +131,8 @@ namespace Nato.Cms.App.Web.Helpers
                     && Equals(account.Group, group)
                     && account.Status == Account.AccountStatus.Activated);
 
-            var managerList = ConvertAccountEnumToSystemUserList(
-                groupManagerAccounts,
-                membershipService,
-                profileService,
-                unitOfWork);
+            var managerList = GetUsersForAccounts(
+                groupManagerAccounts);
             return managerList;
         }
 
@@ -156,12 +141,10 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         /// <param name="group">The group the nation belongs to.</param>
         /// <param name="nation">The nation the HoDs belong to.</param>
-        /// <returns>SystemUser containing the HoD accounts or null if HoD is not found.</returns>
-        private static List<SystemUser> GetGroupNationHoDs(
+        /// <returns>User containing the HoD accounts or null if HoD is not found.</returns>
+        private static List<User> GetGroupNationHoDs(
             Group group,
             Nation nation,
-            IMembershipService membershipService,
-            IProfileService profileService,
             UnitOfWork unitOfWork)
         {
             var accountsOfHoD = unitOfWork.GetRepository<Account>().Get().Where(
@@ -171,11 +154,8 @@ namespace Nato.Cms.App.Web.Helpers
                     && Equals(account.User.Nationality, nation)
                     && account.Status == Account.AccountStatus.Activated);
 
-            var listOfHoDs = ConvertAccountEnumToSystemUserList(
-                accountsOfHoD,
-                membershipService,
-                profileService,
-                unitOfWork);
+            var listOfHoDs = GetUsersForAccounts(
+                accountsOfHoD);
             return listOfHoDs;
         }
 
@@ -183,18 +163,11 @@ namespace Nato.Cms.App.Web.Helpers
         /// Gets the support staff members for the passed group.
         /// </summary>
         /// <param name="group">The group the support staff belongs to.</param>
-        /// <returns>SystemUser containing the Support Staff accounts or null if Support Staff accounts are not found.</returns>
-        private static List<SystemUser> GetGroupSupportStaffs(
+        /// <returns>User containing the Support Staff accounts or null if Support Staff accounts are not found.</returns>
+        private static IEnumerable<User> GetGroupSupportStaffs(
             Group group,
-            IMembershipService membershipService,
-            IProfileService profileService,
             UnitOfWork unitOfWork)
         {
-            if (group.SupportStaffId == null)
-            {
-                throw new Exception("Group does not have a support staff group assigned to it.");
-            }
-
             var accountsToNotify = unitOfWork.GetRepository<Account>().Get()
                 .Where(
                     account =>
@@ -215,12 +188,7 @@ namespace Nato.Cms.App.Web.Helpers
                     .Distinct();
             }
 
-            var listOfSupportStaffs = ConvertUserEnumToSystemUserList(
-                accountsToNotify,
-                membershipService,
-                profileService,
-                unitOfWork);
-            return listOfSupportStaffs;
+            return accountsToNotify;
         }
 
         /// <summary>
@@ -275,44 +243,18 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
-        /// Converts an IEnumerable of Account to a List of SystemUser.
+        /// Converts an IEnumerable of Account to a List of User.
         /// </summary>
         /// <param name="accounts">The accounts to convert.</param>
-        /// <returns>List of SystemUser accounts.</returns>
-        private static List<SystemUser> ConvertAccountEnumToSystemUserList(
-            IEnumerable<Account> accounts,
-            IMembershipService membershipService,
-            IProfileService profileService,
-            UnitOfWork unitOfWork)
+        /// <returns>List of User accounts.</returns>
+        private static List<User> GetUsersForAccounts(
+            IEnumerable<Account> accounts)
         {
-            var userList = new List<SystemUser>();
+            var userList = new List<User>();
 
             foreach (var account in accounts)
             {
-                var systemUser = SystemUser.GetByUser(account.User, membershipService, profileService, unitOfWork);
-                userList.Add(systemUser);
-            }
-
-            return userList;
-        }
-
-        /// <summary>
-        /// Converts an IEnumerable of User to a List of SystemUser.
-        /// </summary>
-        /// <param name="users">The users to convert.</param>
-        /// <returns>List of SystemUser accounts.</returns>
-        private static List<SystemUser> ConvertUserEnumToSystemUserList(
-            IEnumerable<User> users,
-            IMembershipService membershipService,
-            IProfileService profileService,
-            UnitOfWork unitOfWork)
-        {
-            var userList = new List<SystemUser>();
-
-            foreach (var user in users)
-            {
-                var systemUser = SystemUser.GetByUser(user, membershipService, profileService, unitOfWork);
-                userList.Add(systemUser);
+                userList.Add(account.User);
             }
 
             return userList;

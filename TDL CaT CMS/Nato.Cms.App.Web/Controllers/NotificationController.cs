@@ -4,8 +4,6 @@ using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -17,10 +15,8 @@ namespace Nato.Cms.App.Web.Controllers
     {
         public NotificationController(
             ILogger logger,
-            UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            UnitOfWork unitOfWork)
+            : base(logger, unitOfWork)
         {
         }
 
@@ -48,10 +44,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Open(int id)
         {
             ActionResult action;
-            var currentUser =
-                GetRepository<User>()
-                    .Get()
-                    .FirstOrDefault(x => x.Email.ToLower() == Membership.GetUser().Email.ToLower());
+            var currentUser = GetCurrentUser();
 
             var notification = GetRepository<Notification>().Get(id);
 
@@ -96,10 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Delete(int id)
         {
             ActionResult action;
-            var currentUser =
-                GetRepository<User>()
-                    .Get()
-                    .FirstOrDefault(x => x.Email.ToLower() == Membership.GetUser().Email.ToLower());
+            var currentUser = GetCurrentUser();
 
             var notification = GetRepository<Notification>().Get(id);
 

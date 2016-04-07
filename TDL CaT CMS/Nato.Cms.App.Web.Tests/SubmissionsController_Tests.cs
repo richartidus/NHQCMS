@@ -3,14 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
 using System.Web.Mvc;
-using System.Web.Security;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 
@@ -22,14 +20,13 @@ namespace Nato.Cms.App.Web.Tests
         /// <summary>
         /// A Mocked user to return <see cref="ImsDocument"/> for
         /// </summary>
-        /// <returns><see cref="User"/> with Email of example@example.com and AspNetMembershipId of 12341234-1234-1234-1234-123412341234</returns>
+        /// <returns><see cref="User"/> with Email of example@example.com</returns>
         private IEnumerable<User> GetMockedUser()
         {
             var returnValue = new List<User>();
 
             var user = new User(1234);
             user.Email = "example@example.com";
-            user.AspNetMembershipId = new Guid("12341234-1234-1234-1234-123412341234");
 
             returnValue.Add(user);
 
@@ -114,12 +111,6 @@ namespace Nato.Cms.App.Web.Tests
             // The unit of work
             var unitOfWork = UnitOfWorkMocker.MockUnitOfWork();
 
-            // Setup mocking of the membership services
-            var mockMembershipService = new Mock<IMembershipService>();
-            var mockMembershipUser = new Mock<MembershipUser>();
-            mockMembershipUser.SetupGet(x => x.ProviderUserKey).Returns("12341234-1234-1234-1234-123412341234");
-            mockMembershipService.Setup(set => set.GetUser()).Returns(mockMembershipUser.Object);
-
             // Setup mocking for the Ims document repository
             var mockImsDocument = new Mock<GenericRepository<ImsDocument>>();
             mockImsDocument.Setup(ims => ims.Get(It.IsAny<bool>()))
@@ -134,12 +125,13 @@ namespace Nato.Cms.App.Web.Tests
             // Add mock repositories to the unit of work
             unitOfWork.RegisterMockRepository(mockImsDocument.Object);
             unitOfWork.RegisterMockRepository(mockUserRepository.Object);
-
-            return new SubmissionsController(
+            var submissionController = new SubmissionsController(
                 It.IsAny<ILogger>(),
-                unitOfWork.Object,
-                mockMembershipService.Object,
-                MockObject.Get<IProfileService>());
+                unitOfWork.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref submissionController);
+
+            return submissionController;
         }
 
         /// <summary>
@@ -179,7 +171,6 @@ namespace Nato.Cms.App.Web.Tests
         public void DraftSubmissions_DoesNotReturnApprovedDocuments_ListContainsCorrectDocuments()
         {
             var controller = GetController();
-            var documentsForTestUser = GetDocumentsForUser();
 
             var result = controller.DraftSubmissions() as ViewResult;
             var model = result.Model as IEnumerable<ImsDocument>;

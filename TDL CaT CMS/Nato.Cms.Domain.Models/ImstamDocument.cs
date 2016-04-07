@@ -6,14 +6,7 @@
     public class ImstamDocument : ImsDocument
     {
         /// <summary>
-        /// EF constructor
-        /// </summary>
-        protected ImstamDocument()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="ImstamDocument"/> class.
         /// </summary>
         /// <param name="originatingUser">User that created the document</param>
         /// <param name="documentNumberBase">Immutable part of the document number</param>
@@ -39,13 +32,31 @@
         }
 
         /// <summary>
-        /// Year of the document
+        /// Initializes a new instance of the <see cref="ImstamDocument"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework purposes.</remarks>
+        protected ImstamDocument()
+        {
+        }
+
+        /// <summary>
+        /// Gets the year of the document
         /// </summary>
         public int Year { get; private set; }
 
         /// <summary>
-        /// Sequential number of the IMSTAM document
+        /// Gets the sequential number of the IMSTAM document
         /// </summary>
         public int Number { get; private set; }
+
+        /// <summary>
+        /// Checks whether a <see cref="User"/> can start a collaboration on the document.
+        /// </summary>
+        /// <param name="user">User to determine whether can start a collaboration on the document.</param>
+        /// <returns>Boolean value as to whether the user can start a collaboration on the document.</returns>
+        public override bool CanStartCollaborationOnDocument(User user)
+        {
+            return OriginatingUser.Id == user.Id;
+        }
     }
 }

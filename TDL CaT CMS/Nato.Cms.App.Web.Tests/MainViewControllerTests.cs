@@ -5,9 +5,8 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.NTDLIP.Controllers;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -20,9 +19,10 @@ namespace Nato.Cms.App.Web.Tests
             var facade = MockPermissionObjectsHelper.GetMockUnitOfWork();
             var controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                facade.Object,
-                MockPermissionObjectsHelper.GetMockMembershipService().Object,
-                MockObject.Get<IProfileService>());
+                facade.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
+
             var result = controller.Index(new SearchBarViewModel() { Submit = "Search" });
 
             Assert.IsInstanceOfType(result, typeof(ActionResult));
@@ -37,9 +37,9 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                unitOfWorkMock.Object,
-                MockPermissionObjectsHelper.GetMockMembershipService().Object,
-                MockObject.Get<IProfileService>());
+                unitOfWorkMock.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
             var result = controller.Index(new SearchBarViewModel() { Submit = "Search" }) as ViewResult;
 
@@ -81,9 +81,9 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                facade.Object,
-                MockPermissionObjectsHelper.GetMockMembershipService().Object,
-                MockObject.Get<IProfileService>());
+                facade.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
             var results = controller.Index(searchModel) as ViewResult;
 
@@ -118,9 +118,9 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                facade.Object,
-                MockPermissionObjectsHelper.GetMockMembershipService().Object,
-                MockObject.Get<IProfileService>());
+                facade.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
             var results = controller.Index(searchModel) as ViewResult;
 

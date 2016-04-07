@@ -13,54 +13,48 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <summary>
         /// The permission checker to use for checking permissions.
         /// </summary>
-        private readonly IPermissionChecker m_permissionChecker;
-
-        /// <summary>
-        /// The user to check the permissions of.
-        /// </summary>
-        private readonly SystemUser m_systemUser;
+        private readonly IPermissionChecker _permissionChecker;
 
         /// <summary>
         /// Repository for database interaction
         /// </summary>
-        private readonly UnitOfWork m_unitOfWork;
+        private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Creates a new factory to get document permission services for a document.
+        /// Initializes a new instance of the <see cref="DocumentPermissionServiceFactory"/> class.
         /// </summary>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="permissionChecker">The permission checker the services will use.</param>
-        /// <param name="systemUser">The user to check the permissions against.</param>
         public DocumentPermissionServiceFactory(
             UnitOfWork unitOfWork,
-            IPermissionChecker permissionChecker,
-            SystemUser systemUser)
+            IPermissionChecker permissionChecker)
         {
-            m_permissionChecker = permissionChecker;
-            m_systemUser = systemUser;
-            m_unitOfWork = unitOfWork;
+            _permissionChecker = permissionChecker;
+            _unitOfWork = unitOfWork;
         }
 
         /// <summary>
         /// Gets the correct document permissions service for the passed document.
         /// </summary>
         /// <param name="document">The document to get the permission service of.</param>
+        /// <param name="user">The user that the permission service is being created for.</param>
         /// <returns>The permission service for the document.</returns>
-        public IDocumentPermissionService GetServiceForDocument(Document document)
+        public IDocumentPermissionService GetServiceForDocument(Document document, User user)
         {
             var documentPermissionService = default(IDocumentPermissionService);
 
             if (document is CapabilityTeamDocument)
             {
                 documentPermissionService = new CapabilityTeamDocumentPermissionService(
-                    m_permissionChecker,
-                    m_systemUser);
+                    _permissionChecker,
+                    user);
             }
             else if (document is ImsDocument)
             {
                 documentPermissionService = new ImsDocumentPermissionService(
-                    m_unitOfWork,
-                    m_permissionChecker,
-                    m_systemUser);
+                    _unitOfWork,
+                    _permissionChecker,
+                    user);
             }
             else
             {

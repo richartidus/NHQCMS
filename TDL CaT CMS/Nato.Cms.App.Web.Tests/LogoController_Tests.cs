@@ -13,9 +13,9 @@ using Nato.Cms.App.Web.Models.GroupsLogo;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>Returns a mocked group where the user is apart of group (id = 8)</returns>
         private Mock<GenericRepository<Account>> GetMockedAccountWrongGroup()
         {
-            return MockAccount(new CapabilityTeam("Test Group", 8));
+            return MockAccount(GroupModels.GetInvalidGroup());
         }
 
         /// <summary>
@@ -94,9 +94,11 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Returns a Logo Controller for use in testing
+        /// Sets up a mock <see cref="UnitOfWork"/> object for use within tests.
         /// </summary>
-        private LogoController GetController(IMock<GenericRepository<Account>> mockAccount = null)
+        /// <param name="mockAccount">The mock <see cref="Account"/> object to populate unit of work with.</param>
+        /// <returns>Mock <see cref="UnitOfWork"/> object containing the <see cref="Account"/> provided.</returns>
+        private Mock<UnitOfWork> SetupUnitOfWork(IMock<GenericRepository<Account>> mockAccount = null)
         {
             var unitOfWorkMock = UnitOfWorkMocker.MockUnitOfWork();
 
@@ -106,18 +108,28 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockTransaction = new Mock<ITransaction>();
             var mockGroup = new Mock<GenericRepository<Group>>();
-            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(new NhqGroup("CaP One", 1));
+            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(GroupModels.GetValidGroup);
             mockGroup.Setup(mg => mg.BeginTransaction()).Returns(mockTransaction.Object);
             unitOfWorkMock.RegisterMockRepository(mockGroup.Object);
 
             unitOfWorkMock.RegisterMockRepository(mockAccount.Object);
 
+            return unitOfWorkMock;
+        }
+
+        /// <summary>
+        /// Returns a Logo Controller for use in testing.
+        /// </summary>
+        /// <param name="unitOfWorkMock">Mock <see cref="UnitOfWork"/> for constructing the controller.</param>
+        /// <returns>Logo Controller, constructed from the <see cref="UnitOfWork"/> provided.</returns>
+        private LogoController GetController(Mock<UnitOfWork> unitOfWorkMock)
+        {
             var controller = new LogoController(
                 MockObject.Get<ILogger>(),
                 unitOfWorkMock.Object,
-                MockPermissionObjectsHelper.GetMockMembershipService().Object,
-                MockObject.Get<IProfileService>(),
                 "http://www.example.com/");
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
             return controller;
         }
@@ -130,8 +142,9 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockPostedFile = new Mock<HttpPostedFileBase>();
             var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
+            var mockUnitOfWork = SetupUnitOfWork(GetMockedAccount());
 
-            var controllerResult = GetController(GetMockedAccount()).Save(viewModel) as ViewResult;
+            var controllerResult = GetController(mockUnitOfWork).Save(viewModel) as ViewResult;
 
             Assert.AreEqual("~\\Views\\Shared\\ErrorAlert.cshtml", controllerResult.ViewName);
         }
@@ -145,7 +158,10 @@ namespace Nato.Cms.App.Web.Tests
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
             var mockPostedFile = MockPostedFile(stream, "image/png", new string('*', 99));
             var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
-            var controllerResult = GetController(GetMockedAccountWrongGroup()).Save(viewModel) as ViewResult;
+            var mockUnitOfWork = SetupUnitOfWork(GetMockedAccount());
+            mockUnitOfWork.Setup(repository => repository.GetRepository<Group>()
+                .Get(It.IsAny<int>())).Returns(GroupModels.GetInvalidGroup);
+            var controllerResult = GetController(mockUnitOfWork).Save(viewModel) as ViewResult;
 
             Assert.AreEqual("Logo Upload Failed", controllerResult.ViewData["ErrorMessage"]);
 
@@ -161,7 +177,8 @@ namespace Nato.Cms.App.Web.Tests
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
             var mockPostedFile = MockPostedFile(stream, "invalid file type", new string('*', 99));
             var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
-            var controllerResult = GetController(GetMockedAccount()).Save(viewModel) as ViewResult;
+            var mockUnitOfWork = SetupUnitOfWork(GetMockedAccount());
+            var controllerResult = GetController(mockUnitOfWork).Save(viewModel) as ViewResult;
 
             Assert.AreEqual("~\\Views\\Shared\\ErrorAlert.cshtml", controllerResult.ViewName);
 
@@ -188,7 +205,8 @@ namespace Nato.Cms.App.Web.Tests
             {
                 var mockPostedFile = MockPostedFile(stream, fileType, new string('*', 99));
                 var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
-                var controllerResult = GetController(GetMockedAccount()).Save(viewModel) as RedirectToRouteResult;
+                var mockUnitOfWork = SetupUnitOfWork(GetMockedAccount());
+                var controllerResult = GetController(mockUnitOfWork).Save(viewModel) as RedirectToRouteResult;
 
                 Assert.AreEqual(
                     "Edit",
@@ -210,7 +228,8 @@ namespace Nato.Cms.App.Web.Tests
             var stream = GetImageMemoryStream(800, ImageFormat.Png);
             var mockPostedFile = MockPostedFile(stream, "image/png", new string('*', 100));
             var viewModel = new LogoViewModel { Image = mockPostedFile.Object };
-            var controllerResult = GetController(GetMockedAccount()).Save(viewModel) as ViewResult;
+            var mockUnitOfWork = SetupUnitOfWork(GetMockedAccount());
+            var controllerResult = GetController(mockUnitOfWork).Save(viewModel) as ViewResult;
 
             Assert.AreEqual("~\\Views\\Shared\\ErrorAlert.cshtml", controllerResult.ViewName);
 

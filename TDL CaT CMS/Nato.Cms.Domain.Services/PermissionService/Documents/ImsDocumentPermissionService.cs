@@ -6,6 +6,7 @@ using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.DGWMWorkflow;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
@@ -24,7 +25,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         public ImsDocumentPermissionService(
             UnitOfWork unitOfWork,
             IPermissionChecker permissionChecker,
-            SystemUser user)
+            User user)
             : base(permissionChecker, user)
         {
             m_unitOfWork = unitOfWork;
@@ -37,7 +38,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <returns>Manager Group account for the user this service is for.</returns>
         protected override Account GetUserGroupAccountForDocument(Document document)
         {
-            if (!User.CmsUser.IsNatoHqStaff())
+            if (!User.IsNatoHqStaff())
             {
                 throw new GroupAccountNotFoundException("User is not NATO HQ staff.");
             }
@@ -49,7 +50,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 throw new GroupAccountNotFoundException("User is not a group manager in any group.");
             }
 
-            return User.GetAccountForGroup(groupsWithGroupManagerRole.First());
+            return groupsWithGroupManagerRole.First().GetAccountForUser(User);
         }
 
         protected override bool CanViewDraftOfDocument(Document documentWithDraft)
@@ -59,12 +60,12 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             if (DocumentUnderReview(documentWithDraft))
             {
                 var workflowProcess = GetActiveWorkflowProcessForDocument(documentWithDraft);
-                canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.CmsUser.Id) ||
+                canViewDraft = workflowProcess.Workflow.ReviewerLines.Any(l => l.ReviewerId == User.Id) ||
                                UserIsIniHub();
             }
             else
             {
-                canViewDraft = documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
+                canViewDraft = documentWithDraft.UserCanWorkWithDrafts(User)
                                &&
                                HasDocumentPermissionFromProperty(
                                    documentWithDraft,
@@ -117,7 +118,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                     if (currentReviewLine != null)
                     {
                         var currentReviewer = currentReviewLine.Reviewer;
-                        canEdit = currentReviewer.Equals(User.CmsUser);
+                        canEdit = currentReviewer.Equals(User);
                     }
                 }
                 else
@@ -128,7 +129,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             else
             {
                 var document = documentWithDraft as ImsDocument;
-                canEdit = document.OriginatingUser.Equals(User.CmsUser);
+                canEdit = document.OriginatingUser.Equals(User);
             }
 
             return canEdit;
@@ -143,7 +144,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
             var users = m_unitOfWork.GetRepository<CmsGlobalRole>()
                 .Get(m => m.Role == GlobalRole.iHubPublishing)
                 .Select(r => m_unitOfWork.GetRepository<User>().Get(r.UserId.Value));
-            return users.Any(m => m.Id == User.CmsUser.Id);
+            return users.Any(m => m.Id == User.Id);
         }
     }
 }

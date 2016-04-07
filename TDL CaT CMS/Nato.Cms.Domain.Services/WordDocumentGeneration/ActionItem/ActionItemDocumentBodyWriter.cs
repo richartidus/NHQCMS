@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 
         private XDocument m_aiXmlReport = default(XDocument);
 
-        private SystemUser m_currentUser;
+        private User m_currentUser;
 
         private WordprocessingDocumentFacade m_Document = default(WordprocessingDocumentFacade);
 
@@ -38,7 +38,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             IActionItemResponseWriter responseWriter,
             UnitOfWork unitOfWork,
             DocumentSharePointConnector sharePoint,
-            SystemUser currentUser,
+            User currentUser,
             bool withLinks = false)
         {
             m_referenceWriter = referenceWriter;

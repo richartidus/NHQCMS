@@ -5,13 +5,11 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Ninject;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.App.Web.Filters.Authorization
 {
@@ -31,7 +29,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         private readonly Permission m_requiredPermission;
 
         /// <summary>
-        /// Requires a user's TDL CaT account to have a permission.
+        /// Initializes a new instance of the <see cref="RequireTdlCatPermissionFilter"/> class.
         /// </summary>
         /// <param name="logger">Logger to write messages to.</param>
         /// <param name="requiredPermission">The permission the users group account requires.</param>
@@ -53,16 +51,14 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
 
-            var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(),
-                kernel.Get<IProfileService>(),
-                kernel.Get<UnitOfWork>());
+            var currentUser = unitOfWork.GetRepository<User>()
+                .GetByUsername(filterContext.HttpContext.User.Identity.Name);
 
             try
             {
                 var tdlCatGroup = unitOfWork.GetRepository<Group>().GetTdlCat();
 
-                var account = currentUser.GetAccountForGroup(tdlCatGroup);
+                var account = tdlCatGroup.GetAccountForUser(currentUser);
                 var roleChecker = new PermissionChecker(
                     unitOfWork.GetRepository<GlobalPermission>(),
                     unitOfWork.GetRepository<AccountPermission>());

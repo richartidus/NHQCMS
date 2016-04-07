@@ -107,7 +107,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             foreach (var comment in commentSheets)
             {
                 if (comment.GetUnpublishedRevision() != null
-                    && comment.UserCanWorkWithDrafts(m_User.CmsUser))
+                    && comment.UserCanWorkWithDrafts(m_User))
                 {
                     var commentViewModel = new CommentSheetViewModel()
                     {

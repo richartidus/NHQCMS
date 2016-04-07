@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Web.Mvc;
-using DocumentFormat.OpenXml.Drawing;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Logging;
@@ -9,7 +8,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -30,25 +28,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger to write log messages.</param>
         /// <param name="unitOfWork">Pipeline to the database.</param>
         /// <param name="membershipService">Service to work with ASP.NET membership.</param>
-        /// <param name="profileService">Service to work with ASP.NET profiles.</param>
         /// <param name="mailHandler">Service to send email.</param>
         /// <param name="urlService">Service to create URLs.</param>
         public ResetPasswordController(
                 ILogger logger,
                 UnitOfWork unitOfWork,
                 IMembershipService membershipService,
-                IProfileService profileService,
                 IMailHandler mailHandler,
                 IUrlService urlService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            : base(logger, unitOfWork)
         {
             _userPasswordReset = new UserPasswordReset(
                 UnitOfWork,
                 mailHandler,
                 urlService,
                 logger,
-                membershipService,
-                profileService);
+                membershipService);
         }
 
         /// <summary>

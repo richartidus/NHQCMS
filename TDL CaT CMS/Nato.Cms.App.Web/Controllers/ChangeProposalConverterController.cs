@@ -5,8 +5,6 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Domain.Services.DocConversionService;
@@ -29,14 +27,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
         /// <param name="unitOfWork">Primary controller repository</param>
-        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
-        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
         public ChangeProposalConverterController(
             ILogger logger,
-            UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService)
-                : base(logger, unitOfWork, membershipService, profileService)
+            UnitOfWork unitOfWork)
+                : base(logger, unitOfWork)
         {
             _documentConversionService = new DocumentConversionService(unitOfWork);
         }

@@ -56,12 +56,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
             DateTime endDate,
             Revision revision,
             IEnumerable<Collaborator> collaborators,
-            SystemUser user,
+            User user,
             string message = "")
         {
             ValidateStartCollaborationParameters(endDate, revision, collaborators);
             var collaboration = CreateCollaboration(endDate, revision, collaborators);
-            collaboration.SetUserWhoStartedCollaboration(user.CmsUser);
+            collaboration.SetUserWhoStartedCollaboration(user);
             InitiateCollaboration(collaboration, message);
             AddMessageToCollaboration(collaboration, message, user);
             return collaboration;
@@ -159,7 +159,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="collaboration">The collaboration to add the message to.</param>
         /// <param name="message">Message to add to the collaboration.</param>
         /// <param name="user">The user who created the message.</param>
-        public void AddMessageToCollaboration(DocumentCollaboration collaboration, string message, SystemUser user)
+        public void AddMessageToCollaboration(DocumentCollaboration collaboration, string message, User user)
         {
             ValidateCollaboration(collaboration);
             ValidateUser(user);
@@ -167,7 +167,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 var collaborationMessage = new CollaborationMessage
                 {
-                    Author = user.CmsUser,
+                    Author = user,
                     Collaboration = collaboration,
                     Message = message,
                     TimeSubmitted = DateTime.UtcNow
@@ -330,10 +330,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Validate that a <see cref="SystemUser"/> object is in a state that can be used by the service.
+        /// Validate that a <see cref="User"/> object is in a state that can be used by the service.
         /// </summary>
         /// <param name="user">User object to validate.</param>
-        private void ValidateUser(SystemUser user)
+        private void ValidateUser(User user)
         {
             if (user == null)
             {

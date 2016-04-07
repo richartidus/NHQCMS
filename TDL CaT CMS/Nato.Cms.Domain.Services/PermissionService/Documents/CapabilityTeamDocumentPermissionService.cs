@@ -1,5 +1,5 @@
-﻿using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Models.Domain;
+﻿using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {
@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <summary>
         /// Creates a new service to check the permissions between a user and capability team document.
         /// </summary>
-        public CapabilityTeamDocumentPermissionService(IPermissionChecker permissionChecker, SystemUser user)
+        public CapabilityTeamDocumentPermissionService(IPermissionChecker permissionChecker, User user)
             : base(permissionChecker, user)
         {
         }
@@ -23,12 +23,12 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <returns>Group account for the user this service is for and for the group the document is for.</returns>
         protected override Account GetUserGroupAccountForDocument(Document document)
         {
-            return User.GetAccountForGroup(document.SubmittedTo());
+            return document.SubmittedTo().GetAccountForUser(User);
         }
 
         protected override bool CanViewDraftOfDocument(Document documentWithDraft)
         {
-            return documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
+            return documentWithDraft.UserCanWorkWithDrafts(User)
                    && HasDocumentPermissionFromProperty(documentWithDraft, document => document.ViewDraftPermission);
         }
 
@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <returns></returns>
         protected override bool CanEditDraftOfDocument(Document documentWithDraft)
         {
-            bool canEdit = documentWithDraft.UserCanWorkWithDrafts(User.CmsUser)
+            bool canEdit = documentWithDraft.UserCanWorkWithDrafts(User)
                            &&
                            HasDocumentPermissionFromProperty(
                                documentWithDraft,

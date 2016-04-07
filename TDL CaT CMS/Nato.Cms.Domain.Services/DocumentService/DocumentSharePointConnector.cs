@@ -12,13 +12,14 @@ using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using File = Nato.Cms.Models.Domain.File;
 using Group = Nato.Cms.Models.Domain.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
+using Nato.Cms.Models.Domain.Extensions;
+using CmsUser = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -222,7 +223,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return libraryList.RootFolder.Files;
         }
 
-        public void DraftDiscardCheckOut(Document document, SystemUser userDiscarding)
+        public void DraftDiscardCheckOut(Document document, CmsUser userDiscarding)
         {
             var revision = GetDraftRevision(document);
             var file = GetDraftRevisionFile(revision);
@@ -241,15 +242,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
         }
 
-        private bool IsCollaboratorOriginator(Revision revision, SystemUser systemUser)
+        private bool IsCollaboratorOriginator(Revision revision, CmsUser User)
         {
             var returnValue = false;
             if (revision.ActiveCollaboration != null)
             {
                 if (revision.Document is CapabilityTeamDocument)
                 {
-                    if (systemUser.IsActiveInGroup(revision.Document.SubmittedTo())
-                        && systemUser.ParticipatingEntity.Id == revision.Document.Originator.Id)
+                    if (revision.Document.SubmittedTo().IsActiveInGroup(User)
+                        && User.GetParticipatingEntity().Id == revision.Document.Originator.Id)
                     {
                         returnValue = true;
                     }
@@ -257,7 +258,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 else if (revision.Document is ImsDocument)
                 {
                     var imsDocument = revision.Document as ImsDocument;
-                    returnValue = imsDocument.OriginatingUser.Equals(systemUser.CmsUser);
+                    returnValue = imsDocument.OriginatingUser.Equals(User);
                 }
             }
 
@@ -269,7 +270,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="document"></param>
         /// <param name="discardingUser"></param>
-        public void ForceDiscardCheckout(Document document, SystemUser discardingUser)
+        public void ForceDiscardCheckout(Document document, CmsUser discardingUser)
         {
             var revision = GetDraftRevision(document);
             var file = GetDraftRevisionFile(revision);
@@ -287,7 +288,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
         }
 
-        private bool FileIsCheckedOutToUser(SharePointFile file, SystemUser user)
+        private bool FileIsCheckedOutToUser(SharePointFile file, CmsUser user)
         {
             var checkedOutToUser = false;
 
@@ -297,7 +298,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             if (string.Equals(
                 checkedOutToSpUser.UserId.NameId,
-                user.UserName,
+                user.Email,
                 StringComparison.CurrentCultureIgnoreCase))
             {
                 checkedOutToUser = true;
@@ -323,15 +324,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="document">The document containing the draft to check out.</param>
         /// <param name="user">The user to check the draft out to.</param>
-        public void DraftCheckOut(Document document, SystemUser user)
+        public void DraftCheckOut(Document document, CmsUser user)
         {
             var revision = GetDraftRevision(document);
 
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
                 m_unitOfWork,
-                m_permissionChecker,
-                user);
-            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(document);
+                m_permissionChecker);
+            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(document, user);
 
             if (!documentPermissionService.CanEditDraft(document))
             {
@@ -440,7 +440,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             Revision draftRevision,
             HttpPostedFileBase postedFile,
             string checkInComment,
-            SystemUser author)
+            CmsUser author)
         {
             var fileType = m_unitOfWork.GetRepository<FileType>()
                 .GetFileTypeFromFileName(postedFile.FileName);
@@ -461,7 +461,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             FileType fileType,
             Stream fileStream,
             string checkInComment,
-            SystemUser author)
+            CmsUser author)
         {
             try
             {
@@ -502,10 +502,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
             FileType fileType,
             Stream fileStream,
             string checkInComment,
-            SystemUser author)
+            CmsUser author)
         {
             CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
-            var cmsFile = new File(draftRevision.DocumentNumberForRevision, fileType, author.CmsUser);
+            var cmsFile = new File(draftRevision.DocumentNumberForRevision, fileType, author);
             draftRevision.AttachFile(cmsFile);
             m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
         }
@@ -572,13 +572,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
         }
 
-        public Stream GetDraftStream(Revision draftRevision, SystemUser userRequesting)
+        public Stream GetDraftStream(Revision draftRevision, CmsUser userRequesting)
         {
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
                 m_unitOfWork,
-                m_permissionChecker,
-                userRequesting);
-            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(draftRevision.Document);
+                m_permissionChecker);
+            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(draftRevision.Document, userRequesting);
             documentPermissionService.CanViewDraft(draftRevision.Document);
 
             var file = GetDraftRevisionFile(draftRevision);
@@ -597,13 +596,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>The file requested from SharePoint.</returns>
         /// <exception cref="RevisionFileNotFoundException">File does not exist in SharePoint.</exception>
         /// <exception cref="BasePermissionException">Thrown if requesting user does not have permission to access the file.</exception>
-        public Stream GetRevisionStream(Revision revision, SystemUser userRequesting)
+        public Stream GetRevisionStream(Revision revision, CmsUser userRequesting)
         {
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
                 m_unitOfWork,
-                m_permissionChecker,
-                userRequesting);
-            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(revision.Document);
+                m_permissionChecker);
+            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(revision.Document, userRequesting);
             documentPermissionService.HasDocumentPermission(
                 revision.Document,
                 Permission.DocumentsViewPublishedDocuments);

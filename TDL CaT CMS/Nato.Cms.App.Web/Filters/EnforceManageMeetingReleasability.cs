@@ -3,19 +3,22 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
 using Ninject;
 
 namespace Nato.Cms.App.Web.Filters
 {
+    /// <summary>
+    /// Authorization attribute that requires a meeting is required to check the Releasability for a component
+    /// within the Meeting Management.
+    /// /// </summary>
     public class EnforceManageMeetingReleasability : AuthorizeAttribute
     {
         /// <summary>
-        /// In order to check the Releasability for a component relating to the Meeting Management, the Meeting is required.
+        /// Initializes a new instance of the <see cref="EnforceManageMeetingReleasability"/> class.
         /// </summary>
+        /// <remarks>In order to check the Releasability for a component relating to the Meeting Management, the Meeting is required.</remarks>
         public EnforceManageMeetingReleasability(string meetingId)
         {
             if (string.IsNullOrEmpty(meetingId))
@@ -27,7 +30,7 @@ namespace Nato.Cms.App.Web.Filters
         }
 
         /// <summary>
-        /// The Meeting Id, used to get the Releasability for a meeting.
+        /// Gets or sets the Meeting Id, used to get the Releasability for a meeting.
         /// </summary>
         private string MeetingId { get; set; }
 
@@ -39,12 +42,12 @@ namespace Nato.Cms.App.Web.Filters
         public override void OnAuthorization(AuthorizationContext filterContext)
         {
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            var repository = kernel.Get<UnitOfWork>();
-            var user = SystemUser
-                .GetCurrentUser(kernel.Get<IMembershipService>(), kernel.Get<IProfileService>(), repository);
+            var unitOfWork = kernel.Get<UnitOfWork>();
+            var currentUser = unitOfWork.GetRepository<User>()
+                .GetByUsername(filterContext.HttpContext.User.Identity.Name);
 
             var meetingId = Convert.ToInt32(filterContext.Controller.ValueProvider.GetValue(MeetingId).AttemptedValue);
-            var agendaReleasability = repository.GetRepository<AgendaReleasability>()
+            var agendaReleasability = unitOfWork.GetRepository<AgendaReleasability>()
                 .Get(ar => ar.Meeting.Id == meetingId)
                 .ToList();
 
@@ -52,17 +55,17 @@ namespace Nato.Cms.App.Web.Filters
             {
                 var releasability = new Releasability("NATO")
                 {
-                    Communities = repository.GetRepository<Community>().Get(c => c.Abbreviation == "NATO").ToList()
+                    Communities = unitOfWork.GetRepository<Community>().Get(c => c.Abbreviation == "NATO").ToList()
                 };
-                CheckUserIsInReleasability(filterContext, user, releasability);
+                CheckUserIsInReleasability(filterContext, currentUser, releasability);
             }
             else
             {
                 foreach (var ar in agendaReleasability)
                 {
                     var releasability =
-                        repository.GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == ar.Releasability.Id);
-                    CheckUserIsInReleasability(filterContext, user, releasability);
+                        unitOfWork.GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == ar.Releasability.Id);
+                    CheckUserIsInReleasability(filterContext, currentUser, releasability);
                 }
             }
         }
@@ -72,7 +75,7 @@ namespace Nato.Cms.App.Web.Filters
         /// </summary>
         private void CheckUserIsInReleasability(
             AuthorizationContext filterContext,
-            SystemUser user,
+            User user,
             Releasability releasability)
         {
             if (!user.Nationality.IsInReleasability(releasability))

@@ -2,7 +2,6 @@
 using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.Tests.MockModels;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -42,85 +41,85 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckedOut(Document, SystemUser)"/>
+        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckedOut(Document, User)"/>
         /// method is called.
         /// </summary>
         [TestMethod]
         public void NotifyDraftCheckedOut_GivenDocument_EmailContainsTheDocumentNumber()
         {
             var document = NewDocument();
-            var systemUser = SystemUserModels.GetValidSystemUser();
+            var user = UserModels.GetValidUser();
             var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
                 "Draft document '{0}' has been checked out by {1} {2}.",
                 document.DocumentNumber,
-                systemUser.FirstName,
-                systemUser.LastName);
+                user.FirstName,
+                user.LastName);
 
-            notificationService.NotifyDraftCheckedOut(document, systemUser);
+            notificationService.NotifyDraftCheckedOut(document, user);
 
             Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
         }
 
         /// <summary>
-        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckOutDiscarded(Document, SystemUser)"/>
+        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckOutDiscarded(Document, User)"/>
         /// method is called.
         /// </summary>
         [TestMethod]
         public void NotifyDraftCheckOutDiscarded_GivenDocument_EmailContainsTheDocumentNumber()
         {
             var document = NewDocument();
-            var systemUser = SystemUserModels.GetValidSystemUser();
+            var user = UserModels.GetValidUser();
             var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
-                        "The check out on draft document '{0}' has been discarded by {1} {2}.",
-                        document.DocumentNumber,
-                        systemUser.FirstName,
-                        systemUser.LastName);
+                "The check out on draft document '{0}' has been discarded by {1} {2}.",
+                document.DocumentNumber,
+                user.FirstName,
+                user.LastName);
 
-            notificationService.NotifyDraftCheckOutDiscarded(document, systemUser);
+            notificationService.NotifyDraftCheckOutDiscarded(document, user);
 
             Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
         }
 
         /// <summary>
-        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckedIn(Document, SystemUser)"/>
+        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftCheckedIn(Document, User)"/>
         /// method is called.
         /// </summary>
         [TestMethod]
         public void NotifyDraftCheckedIn_GivenDocument_EmailContainsTheDocumentNumber()
         {
             var document = NewDocument();
-            var systemUser = SystemUserModels.GetValidSystemUser();
+            var user = UserModels.GetValidUser();
             var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
-                    "Draft document '{0}' has been checked in by {1} {2}.",
-                    document.DocumentNumber,
-                    systemUser.FirstName,
-                    systemUser.LastName);
+                "Draft document '{0}' has been checked in by {1} {2}.",
+                document.DocumentNumber,
+                user.FirstName,
+                user.LastName);
 
-            notificationService.NotifyDraftCheckedIn(document, systemUser);
+            notificationService.NotifyDraftCheckedIn(document, user);
 
             Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage));
         }
 
         /// <summary>
-        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftPublishRequest(Document, SystemUser)"/>
+        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftPublishRequest(Document, User)"/>
         /// method is called.
         /// </summary>
         [TestMethod]
         public void NotifyDraftPublishRequest_GivenDocument_EmailContainsTheDocumentNumber()
         {
             var document = NewDocument();
-            var systemUser = SystemUserModels.GetValidSystemUser();
+            var user = UserModels.GetValidUser();
             var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
-                        "{1} {2} has requested that draft document '{0}' should be published.",
-                        document.DocumentNumber,
-                        systemUser.FirstName,
-                        systemUser.LastName);
+                "{1} {2} has requested that draft document '{0}' should be published.",
+                document.DocumentNumber,
+                user.FirstName,
+                user.LastName);
 
-            notificationService.NotifyDraftPublishRequest(document, systemUser);
+            notificationService.NotifyDraftPublishRequest(document, user);
 
             Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage.Trim()));
         }
@@ -146,7 +145,7 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftRejection(Document, SystemUser, string)"/>
+        /// Ensure that the email body uses the Document Number for reference when the <see cref="NotificationService.NotifyDraftRejection(Document, User, string)"/>
         /// method is called.
         /// </summary>
         [TestMethod]
@@ -154,17 +153,17 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             var reason = "There was a spelling mistake";
             var document = NewDocument();
-            var systemUser = SystemUserModels.GetValidSystemUser();
+            var user = UserModels.GetValidUser();
             var notificationService = NewNotificationServiceForDocumentStatusChanging();
             var expectedMessage = string.Format(
                         "{1} {2} has rejected the request to publish the draft document '{0}'. The reason was:" +
                         Environment.NewLine + "{3}",
                         document.DocumentNumber,
-                        systemUser.FirstName,
-                        systemUser.LastName,
+                        user.FirstName,
+                        user.LastName,
                         reason);
 
-            notificationService.NotifyDraftRejection(document, systemUser, reason);
+            notificationService.NotifyDraftRejection(document, user, reason);
 
             Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage.Trim()));
         }

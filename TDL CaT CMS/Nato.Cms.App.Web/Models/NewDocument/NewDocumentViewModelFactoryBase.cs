@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <param name="unitOfWork">Unit of work to be used by the factory.</param>
         /// <param name="currentUser">User the view is for.</param>
         /// <param name="sourceGroup">Group the document is being submitted from.</param>
-        protected NewDocumentViewModelFactoryBase(UnitOfWork unitOfWork, SystemUser currentUser, Group sourceGroup)
+        protected NewDocumentViewModelFactoryBase(UnitOfWork unitOfWork, User currentUser, Group sourceGroup)
         {
             CurrentUser = currentUser;
             UnitOfWork = unitOfWork;
@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Gets the user requesting the view model.
         /// </summary>
-        protected SystemUser CurrentUser { get; private set; }
+        protected User CurrentUser { get; private set; }
 
         /// <summary>
         /// Gets the group the document is being submitted from.

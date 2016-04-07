@@ -2,7 +2,6 @@
 using System.Web.Security;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.UserService.AspNet
@@ -10,29 +9,58 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
     /// <summary>
     /// Methods for working with user accounts within SharePoint/Extranet Collaboration Manager/ASP.NET Membership.
     /// </summary>
-    public static class MembershipUserHelper
+    public class MembershipUserHelper
     {
         /// <summary>
-        /// Creates a new user in ASP.NET Membership (incl. SharePoint & Extranet) using an existing user from the CMS database.
+        /// Repository to use for accessing <see cref="User"/> objects.
         /// </summary>
-        /// <returns>MembershipUser object representing the new user.</returns>
-        public static MembershipUser CreateUser(
-            User cmsUser,
-            string password,
+        private GenericRepository<User> _userRepository;
+
+        /// <summary>
+        /// Service to use when interacting with <see cref="MembershipUser"/>.
+        /// </summary>
+        private IMembershipService _membershipService;
+
+        /// <summary>
+        /// CMS <see cref="User"/> to create the membership user for.
+        /// </summary>
+        private User _cmsUser;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MembershipUserHelper"/> class.
+        /// </summary>
+        /// <param name="userRepository">Repository to use for accessing <see cref="User"/> objects.</param>
+        /// <param name="membershipService">Service to use when interacting with <see cref="MembershipUser"/>.</param>
+        /// <param name="user">CMS <see cref="User"/> to create the membership user for.</param>
+        public MembershipUserHelper(
             GenericRepository<User> userRepository,
             IMembershipService membershipService,
-            IProfileService profileService)
+            User user)
         {
-            var membershipUser = CreateMembershipUser(password, cmsUser, membershipService, profileService);
+            _userRepository = userRepository;
+            _membershipService = membershipService;
+            _cmsUser = user;
+        }
+
+        /// <summary>
+        /// Creates a new user in ASP.NET Membership (incl. SharePoint and Extranet) using an existing user from the CMS database.
+        /// </summary>
+        /// <param name="password">Password for the new users login.</param>
+        /// <returns>MembershipUser object representing the new user.</returns>
+        public MembershipUser CreateUser(string password)
+        {
+            var membershipUser = _membershipService.CreateUser(_cmsUser.Email, password, _cmsUser.Email);
 
             if (membershipUser.ProviderUserKey != null)
             {
-                cmsUser.AspNetMembershipId = new Guid(membershipUser.ProviderUserKey.ToString());
-                userRepository.Save(cmsUser);
+                _cmsUser.AspNetMembershipId = new Guid(membershipUser.ProviderUserKey.ToString());
+                _userRepository.Save(_cmsUser);
+                ClearCreationToken();
+                ActivateAccountsAwaitingUserCreation();
             }
             else
             {
-                membershipService.DeleteUser(cmsUser.Email);
+                _membershipService.DeleteUser(_cmsUser.Email);
                 throw new MembershipCreateUserException("Provider user key was not set.");
             }
 
@@ -40,30 +68,27 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
         }
 
         /// <summary>
-        /// Creates a new user in the ASP.NET Membership database, used by SharePoint/Extranet Collaboration Manager.
+        /// Sets all accounts for the user with the status AwaitingUserCreation to Activated.
         /// </summary>
-        /// <param name="password">The password the user will use to log in.</param>
-        /// <param name="model">The User model of the user.</param>
-        /// <param name="membershipService">The MembershipService to use for working with ASP.NET Membership.</param>
-        /// <param name="profileService">The service to use to work with ASP.NET profiles.</param>
-        /// <returns>MembershipUser of the new user, or null on creation failure.</returns>
-        public static MembershipUser CreateMembershipUser(
-            string password,
-            User model,
-            IMembershipService membershipService,
-            IProfileService profileService)
+        private void ActivateAccountsAwaitingUserCreation()
         {
-            var membershipUser = membershipService.CreateUser(model.Email, password, model.Email);
+            var accountsToBeActivated = _cmsUser.GetAccountsWithStatus(Account.AccountStatus.AwaitingUserCreation);
 
-            var profile = profileService.GetUserProfile(model.Email);
-            profile.FirstName = model.FirstName;
-            profile.LastName = model.LastName;
-            profile.CompanyName = model.Organisation;
-            profile.JobTitle = model.Position;
-            profile.PhoneNumber = model.Phone;
-            profile.Save();
+            foreach (var account in accountsToBeActivated)
+            {
+                account.Status = Account.AccountStatus.Activated;
+            }
 
-            return membershipUser;
+            _userRepository.Save(_cmsUser);
+        }
+
+        /// <summary>
+        /// Removes the users creation token so an account can no longer be created using it and saves user changes.
+        /// </summary>
+        private void ClearCreationToken()
+        {
+            _cmsUser.CreationToken = null;
+            _userRepository.Save(_cmsUser);
         }
     }
 }

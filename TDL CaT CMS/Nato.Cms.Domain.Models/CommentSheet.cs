@@ -1,22 +1,20 @@
 ﻿using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Comment sheet made against a change proposal or multi document group
+    /// Comment sheet made against a change proposal or multi document group.
     /// </summary>
     public class CommentSheet : CapabilityTeamDocument
     {
         /// <summary>
-        /// Constructor for EF
+        /// Initializes a new instance of the <see cref="CommentSheet"/> class.
         /// </summary>
-        protected CommentSheet()
-        {
-        }
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
+        /// <param name="documentNumberBase">Immutable part of the document number</param>
+        /// <param name="originator">Originator of the document</param>
+        /// <param name="type">Type of document</param>
+        /// <param name="id">Id of the document</param>
         public CommentSheet(
             string documentNumberBase,
             DocumentOwner originator,
@@ -27,17 +25,25 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The Change Proposal the Comment Sheet is for (if single-link comment sheet).
+        /// Initializes a new instance of the <see cref="CommentSheet"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework purposes.</remarks>
+        protected CommentSheet()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the Change Proposal the Comment Sheet is for (if single-link comment sheet).
         /// </summary>
         public virtual ChangeProposal ChangeProposal { get; set; }
 
         /// <summary>
-        /// The Change Proposal Group Base the Comment Sheet is for (if multi-document comment sheet).
+        ///  Gets or sets the Change Proposal Group Base the Comment Sheet is for (if multi-document comment sheet).
         /// </summary>
         public virtual ChangeProposalGroupBase ChangeProposalGroupBase { get; set; }
 
         /// <summary>
-        /// The permission required to view the metadata of a comment sheet.
+        /// Gets the permission required to view the metadata of a comment sheet.
         /// </summary>
         public override Permission ViewPublishedMetadataPermission
         {
@@ -45,7 +51,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Permission required to raise a new comment sheet revision.
+        /// Gets the permission required to raise a new comment sheet revision.
         /// </summary>
         public override Permission NewRevisionPermission
         {
@@ -53,7 +59,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to check out/in a draft revision.
+        /// Gets the permission required to check out/in a draft revision.
         /// </summary>
         public override Permission CheckOutInDraftPermission
         {
@@ -61,7 +67,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Permission required to view draft revisions.
+        /// Gets the permission required to view draft revisions.
         /// </summary>
         public override Permission ViewDraftPermission
         {
@@ -69,7 +75,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Permission required to view published revisions.
+        /// Gets the permission required to view published revisions.
         /// </summary>
         public override Permission ViewPublishedRevisionPermission
         {
@@ -77,7 +83,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Permission required to request that a draft be published.
+        /// Gets the permission required to request that a draft be published.
         /// </summary>
         public override Permission RequestPublishPermission
         {
@@ -85,7 +91,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Permission required to publish or reject a draft revision.
+        /// Gets the permission required to publish or reject a draft revision.
         /// </summary>
         public override Permission PublishRejectPermission
         {
@@ -93,9 +99,20 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Checks whether a <see cref="User"/> can start a collaboration on the document.
+        /// </summary>
+        /// <param name="user">User to determine whether can start a collaboration on the document.</param>
+        /// <returns>Boolean value as to whether the user can start a collaboration on the document.</returns>
+        public override bool CanStartCollaborationOnDocument(User user)
+        {
+            return SubmittedTo().IsActiveInGroup(user)
+                && user.GetParticipatingEntity().Equals(Originator);
+        }
+
+        /// <summary>
         /// Conducts additional checks on whether a new revision of the comment sheet can be made
         /// </summary>
-        /// <param name="meetingToBeRaisedAt"></param>
+        /// <param name="meetingToBeRaisedAt">The meeting that the new revision is being raised at.</param>
         protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
         {
             // TODO: Additional checks required

@@ -9,7 +9,6 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
-using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Logging;
@@ -24,8 +23,6 @@ using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -75,8 +72,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for working with DB data.</param>
-        /// <param name="membershipService">Service to use for interacting with ASP.NET membership.</param>
-        /// <param name="profileService">Service to use for interacting with ASP.NET profiles.</param>
         /// <param name="mailHandler">Service to use for sending emails.</param>
         /// <param name="urlService">Service to use for creating URLs to the system.</param>
         /// <param name="notificationService">Service to use for creating notifications.</param>
@@ -85,14 +80,12 @@ namespace Nato.Cms.App.Web.Controllers
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService,
             IMailHandler mailHandler,
             IUrlService urlService,
             INotificationService notificationService,
             IImsHeaderLogoService imsHeaderLogoService,
             IGroupLogoService groupLogoService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
             _urlService = urlService;
@@ -103,8 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
                 groupLogoService);
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
                 unitOfWork,
-                PermissionChecker,
-                GetCurrentUser());
+                PermissionChecker);
             _collaborationMailBuilder = new CollaborationMailSender(notificationService);
             _imsHeaderLogoService = imsHeaderLogoService;
         }
@@ -124,7 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentCheckingInTo = GetRepository<Document>().Get(id);
 
                 var documentPermissionService =
-                    _documentPermissionServiceFactory.GetServiceForDocument(documentCheckingInTo);
+                    _documentPermissionServiceFactory.GetServiceForDocument(documentCheckingInTo, GetCurrentUser());
                 if (!documentPermissionService.CanEditDraft(documentCheckingInTo))
                 {
                     throw new MissingPermissionException(
@@ -172,7 +164,7 @@ namespace Nato.Cms.App.Web.Controllers
                 model.PopulateInformationProperties(documentCheckingIn);
 
                 var documentPermissionService =
-                    _documentPermissionServiceFactory.GetServiceForDocument(documentCheckingIn);
+                    _documentPermissionServiceFactory.GetServiceForDocument(documentCheckingIn, GetCurrentUser());
                 if (!documentPermissionService.CanEditDraft(documentCheckingIn))
                 {
                     throw new MissingPermissionException(
@@ -256,7 +248,7 @@ namespace Nato.Cms.App.Web.Controllers
             var result = default(ActionResult);
             var requestedDocument = GetRepository<Document>().Get(id);
 
-            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument);
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument, GetCurrentUser());
             documentPermissionService.RequireViewDocumentPermission(requestedDocument);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
@@ -265,8 +257,6 @@ namespace Nato.Cms.App.Web.Controllers
                 requestedDocument,
                 GetCurrentUser(),
                 GetSharePointContext(),
-                MembershipService,
-                ProfileService,
                 UnitOfWork,
                 Logger);
             if (requestedDocument is ImsDocument
@@ -276,10 +266,8 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentHelper = new SharePointDocumentHelper(requestedDocument, UnitOfWork, GetSharePointContext());
                 var model = (ImsDocumentViewModelBase)viewModel;
                 model.IsCheckedOutToUser = documentHelper.DocumentIsCheckedOutToUser(
-                    MembershipService,
-                    ProfileService,
                     Logger,
-                    GetCurrentUser().CmsUser);
+                    GetCurrentUser());
                 result = View(builder.ViewName, model);
             }
             else
@@ -305,7 +293,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentCheckingOut = GetRepository<Document>().Get(id);
 
                 var documentPermissionService =
-                    _documentPermissionServiceFactory.GetServiceForDocument(documentCheckingOut);
+                    _documentPermissionServiceFactory.GetServiceForDocument(documentCheckingOut, GetCurrentUser());
                 if (!documentPermissionService.CanEditDraft(documentCheckingOut))
                 {
                     throw new MissingPermissionException(
@@ -369,7 +357,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentDiscarding = GetRepository<Document>().Get(id);
 
                 var documentPermissionService =
-                    _documentPermissionServiceFactory.GetServiceForDocument(documentDiscarding);
+                    _documentPermissionServiceFactory.GetServiceForDocument(documentDiscarding, GetCurrentUser());
                 if (!documentPermissionService.CanEditDraft(documentDiscarding))
                 {
                     throw new MissingPermissionException(
@@ -412,7 +400,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var document = GetRepository<Ac322Document>().Get(id);
-                var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document);
+                var permissionService = _documentPermissionServiceFactory.GetServiceForDocument(document, GetCurrentUser());
                 permissionService.RequiresDocumentPermission(document, Permission.NewDgwmDocumentRevision);
 
                 if (document.GetUnpublishedRevision() != null)
@@ -466,7 +454,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var changeProposal = GetRepository<ChangeProposal>().Get(id);
 
-                var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(changeProposal);
+                var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(changeProposal, GetCurrentUser());
                 documentPermissionService.RequiresDocumentPermission(
                     changeProposal,
                     Permission.ChangeProposalCommentSheetGenerate);
@@ -519,7 +507,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 changeProposal = GetRepository<ChangeProposal>().Get(model.DocumentId);
 
-                var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(changeProposal);
+                var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(changeProposal, GetCurrentUser());
                 documentPermissionService.RequiresDocumentPermission(
                     changeProposal,
                     Permission.ChangeProposalCommentSheetGenerate);
@@ -534,7 +522,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var commentSheetId = _documentsService.RaiseCommentSheet(
                     changeProposal,
-                    GetCurrentUser().CmsUser,
+                    GetCurrentUser(),
                     classification,
                     releasability,
                     GetSharePointContext());
@@ -576,7 +564,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(id);
 
                 var documentPermissionService = _documentPermissionServiceFactory
-                    .GetServiceForDocument(changeProposalGroup.ChangeProposals.First());
+                    .GetServiceForDocument(changeProposalGroup.ChangeProposals.First(), GetCurrentUser());
                 documentPermissionService.RequiresDocumentPermission(
                     changeProposalGroup.ChangeProposals.First(),
                     Permission.ChangeProposalCommentSheetGenerate);
@@ -631,7 +619,7 @@ namespace Nato.Cms.App.Web.Controllers
                 changeProposalGroup = GetRepository<ChangeProposalGroupBase>().Get(model.MultiLinkGroupId);
 
                 var documentPermissionService = _documentPermissionServiceFactory
-                    .GetServiceForDocument(changeProposalGroup.ChangeProposals.First());
+                    .GetServiceForDocument(changeProposalGroup.ChangeProposals.First(), GetCurrentUser());
                 documentPermissionService.RequiresDocumentPermission(
                     changeProposalGroup.ChangeProposals.First(),
                     Permission.ChangeProposalCommentSheetGenerate);
@@ -646,7 +634,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var commentSheetId = _documentsService.RaiseMultiLinkCommentSheet(
                     changeProposalGroup,
-                    GetCurrentUser().CmsUser,
+                    GetCurrentUser(),
                     classification,
                     releasability,
                     GetSharePointContext());
@@ -688,7 +676,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var documentBeingRevised = GetRepository<CapabilityTeamDocument>().Get(id);
 
                 var documentPermissionService =
-                    _documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised);
+                    _documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised, GetCurrentUser());
                 documentPermissionService.RequiresDocumentPermissionFromProperty(
                     documentBeingRevised,
                     document => document.NewRevisionPermission);
@@ -750,7 +738,7 @@ namespace Nato.Cms.App.Web.Controllers
                 documentBeingRevised = GetRepository<CapabilityTeamDocument>().Get(model.DocumentId);
 
                 var documentPermissionService =
-                    _documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised);
+                    _documentPermissionServiceFactory.GetServiceForDocument(documentBeingRevised, GetCurrentUser());
                 documentPermissionService.RequiresDocumentPermissionFromProperty(
                     documentBeingRevised,
                     document => document.NewRevisionPermission);
@@ -798,7 +786,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentPublishing = GetRepository<Document>().Get(id);
 
-            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(documentPublishing);
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(documentPublishing, GetCurrentUser());
             documentPermissionService.RequiresDocumentPermissionFromProperty(
                 documentPublishing,
                 document => document.PublishRejectPermission);
@@ -840,7 +828,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var draftToReject = GetRepository<Document>().Get(model.Id).GetUnpublishedRevision();
 
                     var documentPermissionService =
-                        _documentPermissionServiceFactory.GetServiceForDocument(draftToReject.Document);
+                        _documentPermissionServiceFactory.GetServiceForDocument(draftToReject.Document, GetCurrentUser());
                     documentPermissionService.RequiresDocumentPermissionFromProperty(
                         draftToReject.Document,
                         document => document.PublishRejectPermission);
@@ -887,7 +875,7 @@ namespace Nato.Cms.App.Web.Controllers
             var draftRevision = GetRepository<Document>().Get(id).GetUnpublishedRevision();
 
             var documentPermissionService =
-                _documentPermissionServiceFactory.GetServiceForDocument(draftRevision.Document);
+                _documentPermissionServiceFactory.GetServiceForDocument(draftRevision.Document, GetCurrentUser());
             documentPermissionService.RequiresDocumentPermissionFromProperty(
                 draftRevision.Document,
                 document => document.RequestPublishPermission);
@@ -954,7 +942,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var documentPermissionService =
-                    _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument);
+                    _documentPermissionServiceFactory.GetServiceForDocument(requestedDocument, GetCurrentUser());
                 if (!documentPermissionService.CanViewDraft(requestedDocument))
                 {
                     throw new MissingPermissionException(
@@ -995,7 +983,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var revision = GetRepository<Revision>().Get(id);
 
                 var documentPermissionService =
-                    _documentPermissionServiceFactory.GetServiceForDocument(revision.Document);
+                    _documentPermissionServiceFactory.GetServiceForDocument(revision.Document, GetCurrentUser());
                 documentPermissionService.RequiresDocumentPermissionFromProperty(
                     revision.Document,
                     document => document.ViewPublishedRevisionPermission);
@@ -1183,7 +1171,7 @@ namespace Nato.Cms.App.Web.Controllers
                 return;
             }
 
-            if (documentCollaboration.OriginatorUser.Id != GetCurrentUser().CmsUser.Id)
+            if (documentCollaboration.OriginatorUser.Id != GetCurrentUser().Id)
             {
                 _collaborationMailBuilder
                     .SetDocumentCollaboration(documentCollaboration)

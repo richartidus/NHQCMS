@@ -107,7 +107,6 @@
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
-    <Compile Include="LogEntry.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />
@@ -158,6 +157,9 @@
     <Compile Include="Exceptions\CannotCommentOnDraftException.cs" />
     <Compile Include="Exceptions\CannotReviseDocumentException.cs" />
     <Compile Include="Exceptions\CyclicHeirarchyException.cs" />
+	<Compile Include="Exceptions\GroupAccountNotFoundException.cs" />
+    <Compile Include="Extensions\GroupExtensions.cs" />
+    <Compile Include="Extensions\UserExtensions.cs" />
     <Compile Include="Classification.cs" />
     <Compile Include="DocumentVotingLink.cs" />
     <Compile Include="Exceptions\InvalidStatusException.cs" />
@@ -174,6 +176,7 @@
     <Compile Include="AgendaReleasability.cs">
       <SubType>Code</SubType>
     </Compile>
+	<Compile Include="LogEntry.cs" />
     <Compile Include="McmDocument.cs" />
     <Compile Include="MeetingManagement\BoldItem.cs" />
     <Compile Include="MilitaryService.cs" />

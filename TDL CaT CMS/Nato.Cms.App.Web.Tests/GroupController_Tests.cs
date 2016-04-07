@@ -4,13 +4,13 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -128,8 +128,6 @@ namespace Nato.Cms.App.Web.Tests
         public void JoinGroupAsUser_Test()
         {
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
-            var mockMembershipService = UserMocks.GetMockMembershipService();
-            var mockProfile = new Mock<IProfileService>();
             var mockUrlService = new Mock<IUrlService>();
             var mockMail = new Mock<IMailHandler>();
             var mockNotification = new Mock<INotificationService>();
@@ -144,11 +142,11 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new GroupController(
                 mockLogger.Object,
                 mockRepository.Object,
-                mockMembershipService.Object,
-                mockProfile.Object,
                 mockUrlService.Object,
                 mockMail.Object,
                 mockNotification.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
             var viewModel = new RequestAccountViewModel
             {
@@ -170,8 +168,6 @@ namespace Nato.Cms.App.Web.Tests
         public void JoinGroupAsHoD_Test()
         {
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
-            var mockMembershipService = UserMocks.GetMockMembershipService();
-            var mockProfile = new Mock<IProfileService>();
             var mockMail = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
             var mockNotification = new Mock<INotificationService>();
@@ -187,11 +183,11 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new GroupController(
                 mockLogger.Object,
                 mockRepository.Object,
-                mockMembershipService.Object,
-                mockProfile.Object,
                 mockUrlService.Object,
                 mockMail.Object,
                 mockNotification.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
             var viewModel = new RequestAccountViewModel
             {
@@ -255,8 +251,6 @@ namespace Nato.Cms.App.Web.Tests
         private GroupController GetGroupControllerWithNoGroups()
         {
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
-            var mockMembershipService = UserMocks.GetMockMembershipService();
-            var mockProfile = new Mock<IProfileService>();
             var mockMail = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
             var mockNotification = new Mock<INotificationService>();
@@ -268,8 +262,6 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new GroupController(
                 mockLogger.Object,
                 mockRepository.Object,
-                mockMembershipService.Object,
-                mockProfile.Object,
                 mockUrlService.Object,
                 mockMail.Object,
                 mockNotification.Object);
@@ -296,8 +288,6 @@ namespace Nato.Cms.App.Web.Tests
         private GroupController GetGroupControllerWithExistingAccountForCurrentUser()
         {
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
-            var mockMembershipService = UserMocks.GetMockMembershipService();
-            var mockProfile = new Mock<IProfileService>();
             var mockMail = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
             var mockNotification = new Mock<INotificationService>();
@@ -309,11 +299,12 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new GroupController(
                 mockLogger.Object,
                 mockRepository.Object,
-                mockMembershipService.Object,
-                mockProfile.Object,
                 mockUrlService.Object,
                 mockMail.Object,
                 mockNotification.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
+
             return controller;
         }
 
@@ -324,8 +315,6 @@ namespace Nato.Cms.App.Web.Tests
         private GroupController GetGroupController()
         {
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
-            var mockMembershipService = UserMocks.GetMockMembershipService();
-            var mockProfile = new Mock<IProfileService>();
             var mockMail = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
             var mockNotification = new Mock<INotificationService>();
@@ -338,11 +327,12 @@ namespace Nato.Cms.App.Web.Tests
             var controller = new GroupController(
                 mockLogger.Object,
                 mockRepository.Object,
-                mockMembershipService.Object,
-                mockProfile.Object,
                 mockUrlService.Object,
                 mockMail.Object,
                 mockNotification.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
+
             return controller;
         }
     }

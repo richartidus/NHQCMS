@@ -7,73 +7,58 @@ using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
+using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Domain.Repositories.Extensions;
+using CmsUser = Nato.Cms.Models.Domain.User;
 using Group = Nato.Cms.Models.Domain.Group;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Base class from which other MVC controllers in the application can inherit from
+    /// Base class from which other MVC controllers in the application can inherit from.
     /// </summary>
     public abstract class CmsController : Controller
     {
         /// <summary>
-        /// Service to write log messages with.
-        /// </summary>
-        protected readonly ILogger Logger;
-
-        /// <summary>
-        /// Membership service to use for working with ASP.NET users.
-        /// </summary>
-        protected readonly IMembershipService MembershipService;
-
-        /// <summary>
-        /// Service to use for checking permissions on an account.
-        /// </summary>
-        protected readonly PermissionChecker PermissionChecker;
-
-        /// <summary>
-        /// Membership service to use for working with ASP.NET profiles.
-        /// </summary>
-        protected readonly IProfileService ProfileService;
-
-        /// <summary>
-        /// Primary repository the controller uses
-        /// </summary>
-        protected readonly UnitOfWork UnitOfWork;
-
-        /// <summary>
-        /// Standard constructor
+        /// Initializes a new instance of the <see cref="CmsController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
-        /// <param name="unitOfWork">Primary controller repository</param>
-        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
-        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
+        /// <param name="unitOfWork">Primary controller repository.</param>
         protected CmsController(
             ILogger logger,
-            UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService)
+            UnitOfWork unitOfWork)
         {
             Logger = logger;
             UnitOfWork = unitOfWork;
-            MembershipService = membershipService;
-            ProfileService = profileService;
             PermissionChecker = new PermissionChecker(
                 GetRepository<GlobalPermission>(),
                 GetRepository<AccountPermission>());
         }
 
         /// <summary>
-        /// Returns a repository for entity for specified Type
+        /// Gets service to write log messages with.
         /// </summary>
-        /// <returns></returns>
+        protected ILogger Logger { get; }
+
+        /// <summary>
+        /// Gets service to use for checking permissions on an account.
+        /// </summary>
+        protected PermissionChecker PermissionChecker { get; }
+
+        /// <summary>
+        /// Gets primary repository the controller uses.
+        /// </summary>
+        protected UnitOfWork UnitOfWork { get; }
+
+        /// <summary>
+        /// Returns a repository for entity for specified type.
+        /// </summary>
+        /// <typeparam name="T">Type of entity the repository is for.</typeparam>
+        /// <returns>Repository for the specified type.</returns>
         protected GenericRepository<T> GetRepository<T>()
             where T : DataStoreEntityBase
         {
@@ -84,10 +69,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Get the currently logged in user.
         /// </summary>
-        /// <returns>SystemUser containing the currently logged in users information, their CMS User model, and ASP.NET user object.</returns>
-        protected SystemUser GetCurrentUser()
+        /// <returns>User containing the currently logged in users information, their CMS User model, and ASP.NET user object.</returns>
+        protected CmsUser GetCurrentUser()
         {
-            var currentUser = SystemUser.GetCurrentUser(MembershipService, ProfileService, UnitOfWork);
+            var currentUserName = User.Identity.Name;
+            var currentUser = GetRepository<CmsUser>()
+                .GetByUsername(currentUserName);
             return currentUser;
         }
 
@@ -130,17 +117,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="permission">The permission to check for.</param>
         /// <returns>True if the users group account has the permission, false otherwise.</returns>
         /// <exception cref="GroupAccountNotFoundException">Thrown if the user doesn't have an account for the passed group.</exception>
-        protected bool UserHasGroupPermission(SystemUser user, Group group, Permission permission)
+        protected bool UserHasGroupPermission(CmsUser user, Group group, Permission permission)
         {
-            var groupAccount = user.GetAccountForGroup(group);
+            var groupAccount = group.GetAccountForUser(user);
             return PermissionChecker.HasPermission(groupAccount, permission);
         }
 
         /// <summary>
-        /// Add an error to the model state against the specified property
+        /// Add an error to the model state against the specified property.
         /// </summary>
-        /// <param name="property">Property with error</param>
-        /// <param name="message">Validation message for property</param>
+        /// <param name="property">Property with error.</param>
+        /// <param name="message">Validation message for property.</param>
+        /// <typeparam name="T">Type of view model containing the error.</typeparam>
         protected void AddErrorToModelState<T>(Expression<Func<T, object>> property, string message)
         {
             var fieldName = GetFieldName(property);
@@ -148,33 +136,16 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Add an error to the model state against the specified property
+        /// Add an error to the model state against the specified property.
         /// </summary>
-        /// <param name="property">Property with error</param>
-        /// <param name="message">Validation message for property</param>
+        /// <param name="property">Property with error.</param>
+        /// <param name="message">Validation message for property.</param>
+        /// <typeparam name="T">Type of view model containing the error.</typeparam>
+        /// <typeparam name="TDataType">Type of the property that has an error.</typeparam>
         protected void AddErrorToModelState<T, TDataType>(Expression<Func<T, TDataType>> property, string message)
         {
             var fieldName = GetFieldName(property);
             ModelState.AddModelError(fieldName, message);
-        }
-
-        /// <summary>
-        /// Gets the field name of a property.
-        /// Taken from: http://stackoverflow.com/questions/14159200/how-to-get-a-string-representation-of-a-property-name-of-a-model-in-mvc3
-        /// </summary>
-        /// <typeparam name="TModel">The model containing the property to get the field name for.</typeparam>
-        /// <typeparam name="TDataType">The data type of the property to get the name for.</typeparam>
-        /// <param name="field">Expression of the property.</param>
-        /// <returns>String representation of the fields name, otherwise null.</returns>
-        private static string GetFieldName<TModel, TDataType>(Expression<Func<TModel, TDataType>> field)
-        {
-            var me = field.Body as MemberExpression;
-            if (me != null)
-            {
-                return me.Member.Name;
-            }
-
-            return null;
         }
 
         /// <summary>
@@ -198,8 +169,22 @@ namespace Nato.Cms.App.Web.Controllers
         /// <exception cref="MissingPermissionException">Thrown if the user doesn't have the permission for the group.</exception>
         protected void RequireCurrentUserHasGroupPermission(Group group, Permission permission)
         {
-            var groupAccount = GetCurrentUser().GetAccountForGroup(group);
+            var groupAccount = group.GetAccountForUser(GetCurrentUser());
             PermissionChecker.RequirePermission(groupAccount, permission);
+        }
+
+        /// <summary>
+        /// Gets the field name of a property.
+        /// Taken from: http://stackoverflow.com/questions/14159200/how-to-get-a-string-representation-of-a-property-name-of-a-model-in-mvc3
+        /// </summary>
+        /// <typeparam name="TModel">The model containing the property to get the field name for.</typeparam>
+        /// <typeparam name="TDataType">The data type of the property to get the name for.</typeparam>
+        /// <param name="field">Expression of the property.</param>
+        /// <returns>String representation of the fields name, otherwise null.</returns>
+        private static string GetFieldName<TModel, TDataType>(Expression<Func<TModel, TDataType>> field)
+        {
+            var memberExpression = field.Body as MemberExpression;
+            return memberExpression?.Member.Name;
         }
     }
 }

@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             Group group,
             string releasability,
             DocumentSharePointConnector sharePoint,
-            SystemUser currentUser,
+            User currentUser,
             UnitOfWork unitOfWork = default(UnitOfWork),
             bool withLinks = false)
         {

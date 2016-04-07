@@ -128,6 +128,7 @@
     <Compile Include="Filters\GlobalActionLogFilterAttribute_Tests.cs" />
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute_Tests.cs" />
     <Compile Include="Helpers\CmsGlobalRoleHelper_Tests.cs" />
+    <Compile Include="Helpers\ControllerUserIdentityMocker.cs" />
     <Compile Include="Helpers\MockPermissionObjectsHelper.cs" />
     <Compile Include="Helpers\WebEnumHelper_Tests.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
@@ -144,7 +145,6 @@
     <Compile Include="ConfigurationItemEditionModelConverter_Tests.cs" />
     <Compile Include="ReleasabilityController_Tests.cs" />
     <Compile Include="MeetingController_Tests.cs" />
-    <Compile Include="SystemUser_Tests.cs" />
     <Compile Include="AgendaController_Tests.cs" />
     <Compile Include="GroupController_Tests.cs" />
     <Compile Include="SupportStaffController_Tests.cs" />
