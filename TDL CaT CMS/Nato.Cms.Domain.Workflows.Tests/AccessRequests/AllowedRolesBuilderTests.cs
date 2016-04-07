@@ -21,11 +21,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var request = new AccessRequest();
             var builder = new AllowedRolesBuilder();
 
-            var selectList = builder
+            var allowedRoles = builder
                 .SetAccessRequest(request)
                 .Build();
 
-            Assert.IsFalse(selectList.Any());
+            Assert.IsFalse(allowedRoles.Any());
         }
 
         /// <summary>
