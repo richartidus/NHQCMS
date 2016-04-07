@@ -1,0 +1,120 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Models.Domain.Tests.MockModels;
+
+namespace Nato.Cms.Models.Domain.Tests.Extensions
+{
+    /// <summary>
+    /// Unit tests for <see cref="GroupExtensions"/>.
+    /// </summary>
+    [TestClass]
+    public class GroupExtensionsTests
+    {
+        /// <summary>
+        /// Ensures that <see cref="GroupExtensions.GetNationsWithActiveHod"/> returns an
+        /// empty list when the group contains no Head of Delegations.
+        /// </summary>
+        [TestMethod]
+        public void GetNationsWithActiveHod_GivenGroupWithNoHods_ReturnsNothing()
+        {
+            var sampleGroup = GroupModels.GetValidGroup();
+            sampleGroup.Accounts = new List<Account>();
+
+            var nationsWithActiveHod = sampleGroup.GetNationsWithActiveHod();
+
+            Assert.IsFalse(nationsWithActiveHod.Any());
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="GroupExtensions.GetNationsWithActiveHod"/> returns a
+        /// nationality when there is an active Head of Delegation with that nationality.
+        /// </summary>
+        [TestMethod]
+        public void GetNationsWithActiveHod_GivenGroupWithHod_ReturnsHodsNationality()
+        {
+            var sampleHodAccount = AccountModels.GetValidAccount();
+            sampleHodAccount.Role = Role.NatoHeadOfDelegation;
+            var expectedNationality = sampleHodAccount.User.Nationality;
+            var sampleGroup = GroupModels.GetValidGroup();
+            sampleGroup.Accounts = new[] { sampleHodAccount };
+
+            var nationsWithActiveHod = sampleGroup.GetNationsWithActiveHod();
+
+            var nation = nationsWithActiveHod.Single();
+            Assert.AreEqual(expectedNationality, nation);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="GroupExtensions.GetNationsWithActiveHod"/> returns a
+        /// nationality once if there are multiple Head of Delegations assigned to it.
+        /// </summary>
+        [TestMethod]
+        public void GetNationsWithActiveHod_GivenGroupWithMultipleHodsForSameNationality_ReturnsNationalityOnce()
+        {
+            var sampleHodAccount = AccountModels.GetValidAccount();
+            sampleHodAccount.Role = Role.NatoHeadOfDelegation;
+            var expectedNationality = sampleHodAccount.User.Nationality;
+            var sampleGroup = GroupModels.GetValidGroup();
+            sampleGroup.Accounts = new[] { sampleHodAccount, sampleHodAccount };
+
+            var nationsWithActiveHod = sampleGroup.GetNationsWithActiveHod();
+
+            var nation = nationsWithActiveHod.Single();
+            Assert.AreEqual(expectedNationality, nation);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="GroupExtensions.GetNationsWithActiveHod"/> returns all
+        /// nationalities when there are multiple Head of Delegations in different nationalities.
+        /// </summary>
+        [TestMethod]
+        public void GetNationsWithActiveHod_GivenGroupWithMultipleNationalitiesWithHods_ReturnsAllNationalities()
+        {
+            var expectedNationalities = new[]
+            {
+                new Nation("Nation A", 1),
+                new Nation("Nation B", 2)
+            };
+
+            var sampleGroup = GroupModels.GetValidGroup();
+            sampleGroup.Accounts = new List<Account>();
+            foreach (var expectedNationality in expectedNationalities)
+            {
+                var mockUser = new Mock<User>();
+                mockUser.SetupGet(user => user.Nationality).Returns(expectedNationality);
+                var sampleHodAccount = new Account
+                {
+                    Status = Account.AccountStatus.Activated,
+                    Role = Role.NatoHeadOfDelegation,
+                    User = mockUser.Object
+                };
+                sampleGroup.Accounts.Add(sampleHodAccount);
+            }
+
+            var nationsWithActiveHod = sampleGroup.GetNationsWithActiveHod();
+
+            CollectionAssert.AreEquivalent(expectedNationalities, nationsWithActiveHod.ToList());
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="GroupExtensions.GetNationsWithActiveHod"/> returns an
+        /// empty list when the Head of Delegations are deactivated.
+        /// </summary>
+        [TestMethod]
+        public void GetNationsWithActiveHod_GivenGroupWithInactiveHods_IgnoresInactive()
+        {
+            var sampleHodAccount = AccountModels.GetValidAccount();
+            sampleHodAccount.Role = Role.NatoHeadOfDelegation;
+            sampleHodAccount.Status = Account.AccountStatus.Deactivated;
+            var sampleGroup = GroupModels.GetValidGroup();
+            sampleGroup.Accounts = new[] { sampleHodAccount };
+
+            var nationsWithActiveHod = sampleGroup.GetNationsWithActiveHod();
+            Assert.IsFalse(nationsWithActiveHod.Any());
+        }
+    }
+}

@@ -83,5 +83,22 @@ namespace Nato.Cms.Models.Domain.Extensions
 
             return accountExists;
         }
+
+        /// <summary>
+        /// Gets a list of nations which have an active Head of Delegation within the group.
+        /// </summary>
+        /// <param name="group">The group to get nations with HoDs.</param>
+        /// <returns>List of nations which have an active Head of Delegation.</returns>
+        public static IEnumerable<Nation> GetNationsWithActiveHod(this Group group)
+        {
+            var nations = group.Accounts
+                .Where(account =>
+                    account.Status == Account.AccountStatus.Activated
+                    && account.Role == Role.NatoHeadOfDelegation)
+                .Select(account => account.User.Nationality)
+                .Distinct();
+
+            return nations;
+        }
     }
 }
