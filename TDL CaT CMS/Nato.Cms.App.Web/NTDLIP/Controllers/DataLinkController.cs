@@ -7,8 +7,6 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.NTDLIP;
 
@@ -21,10 +19,8 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     {
         public DataLinkController(
             ILogger logger,
-            UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            UnitOfWork unitOfWork)
+            : base(logger, unitOfWork)
         {
         }
 

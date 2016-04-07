@@ -3,10 +3,8 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Repositories.Extensions;
 using User = Nato.Cms.Models.Domain.User;
 
 namespace Nato.Cms.App.Web.Helpers
@@ -44,13 +42,9 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// Returns a boolean value as to whether the document is checked out to the user
         /// </summary>
-        /// <param name="membershipService">Membership service to retieve users for </param>
-        /// <param name="profileService">The profile service for a user</param>
         /// <param name="logger">The Logger, used to log messages </param>
         /// <returns></returns>
         public bool DocumentIsCheckedOutToUser(
-            IMembershipService membershipService,
-            IProfileService profileService,
             ILogger logger,
             User user)
         {
@@ -62,16 +56,13 @@ namespace Nato.Cms.App.Web.Helpers
                 if (latestRevision != null)
                 {
                     var revisionSharePointFile = documentLoader.GetRevisionSharePointFile(latestRevision);
-                    var checkedOutUser = revisionSharePointFile.CheckedOutByUser;
-                    m_sharePointContext.Load(checkedOutUser);
+                    var checkedOutSharePointUser = revisionSharePointFile.CheckedOutByUser;
+                    m_sharePointContext.Load(checkedOutSharePointUser);
                     m_sharePointContext.ExecuteQuery();
-                    var userCheckedOutTo = SystemUser.GetUserBySharePointUser(
-                        checkedOutUser,
-                        membershipService,
-                        profileService,
-                        m_unitOfWork,
-                        logger);
-                    returnValue = userCheckedOutTo != null && userCheckedOutTo.CmsUser.Id == user.Id;
+                    var checkedOutCmsUser = m_unitOfWork.GetRepository<User>()
+                        .GetByUsername(checkedOutSharePointUser.Email);
+
+                    returnValue = checkedOutCmsUser != null && checkedOutCmsUser.Id == user.Id;
                 }
             }
             catch (ServerException)

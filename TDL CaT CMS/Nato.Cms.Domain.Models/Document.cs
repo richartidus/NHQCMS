@@ -15,18 +15,20 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Private collection behind <see cref="Revisions"/>
         /// </summary>
-        private readonly ICollection<Revision> m_revisions = new Collection<Revision>();
+        private readonly ICollection<Revision> _revisions = new Collection<Revision>();
 
         /// <summary>
-        /// EF constructor
+        /// Initializes a new instance of the <see cref="Document"/> class.
         /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework purposes.</remarks>
         protected Document()
         {
         }
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="Document"/> class.
         /// </summary>
+        /// <param name="documentNumberBase">Immutable part of the document number</param>
         /// <param name="originator">Originator of the document</param>
         /// <param name="type">Type of document</param>
         /// <param name="id">Id of the document</param>
@@ -43,17 +45,17 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Source of the document
+        /// Gets the source of the document
         /// </summary>
         public virtual DocumentOwner Originator { get; private set; }
 
         /// <summary>
-        /// Title of the document
+        /// Gets or sets the title of the document
         /// </summary>
         public string Title { get; set; }
 
         /// <summary>
-        /// Identifying number for the document
+        /// Gets the identifying number for the document
         /// </summary>
         public string DocumentNumber
         {
@@ -71,15 +73,15 @@ namespace Nato.Cms.Models.Domain
         public string DocumentNumberBase { get; protected set; }
 
         /// <summary>
-        /// Revisions for this document
+        /// Gets the revisions for this document
         /// </summary>
         public virtual ICollection<Revision> Revisions
         {
-            get { return m_revisions; }
+            get { return _revisions; }
         }
 
         /// <summary>
-        /// Current classification for the document
+        /// Gets the current classification for the document
         /// </summary>
         public Classification Classification
         {
@@ -91,7 +93,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Current Releasability of the document
+        /// Gets the current Releasability of the document
         /// </summary>
         public Releasability Releasability
         {
@@ -103,42 +105,42 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The type of document
+        /// Gets the type of document
         /// </summary>
         public virtual DocumentType Type { get; private set; }
 
         /// <summary>
-        /// The permission required to view metadata of the document.
+        /// Gets the permission required to view metadata of the document.
         /// </summary>
         public abstract Permission ViewPublishedMetadataPermission { get; }
 
         /// <summary>
-        /// The permission required to create a new revision.
+        /// Gets the permission required to create a new revision.
         /// </summary>
         public abstract Permission NewRevisionPermission { get; }
 
         /// <summary>
-        /// The permission required to check out/in a draft revision.
+        /// Gets the permission required to check out/in a draft revision.
         /// </summary>
         public abstract Permission CheckOutInDraftPermission { get; }
 
         /// <summary>
-        /// The permission required to view draft documents.
+        /// Gets the permission required to view draft documents.
         /// </summary>
         public abstract Permission ViewDraftPermission { get; }
 
         /// <summary>
-        /// The permission required to view published revisions.
+        /// Gets the permission required to view published revisions.
         /// </summary>
         public abstract Permission ViewPublishedRevisionPermission { get; }
 
         /// <summary>
-        /// The permission required to request that a draft be published.
+        /// Gets the permission required to request that a draft be published.
         /// </summary>
         public abstract Permission RequestPublishPermission { get; }
 
         /// <summary>
-        /// The permission required to publish or reject a draft revision.
+        /// Gets the permission required to publish or reject a draft revision.
         /// </summary>
         public abstract Permission PublishRejectPermission { get; }
 
@@ -157,7 +159,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Whether the document contains a revision in the draft status.
+        /// Gets a value indicating whether the document contains a revision in the draft status.
         /// True if only one draft exists, false otherwise.
         /// </summary>
         public bool HasDraft
@@ -166,7 +168,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Current revision number of the document
+        /// Gets the current revision number of the document
         /// </summary>
         /// <remarks>Revision number could be for a draft</remarks>
         public int RevisionNumber
@@ -175,7 +177,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Checks if the document only contains drafts (no published revisions).
+        /// Gets a value indicating whether the document only contains drafts (no published revisions).
         /// </summary>
         public bool OnlyContainsDrafts
         {
@@ -224,15 +226,15 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Group the document was submitted to
+        /// Group the document was submitted to.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The group the document was submitted to.</returns>
         public abstract Group SubmittedTo();
 
         /// <summary>
-        /// Returns the revisions of this document that are publicly available
+        /// Returns the revisions of this document that are publicly available.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The revisions of this document that are publicly available.</returns>
         public IEnumerable<Revision> GetPublishedRevisions()
         {
             return Revisions.Where(r => r.Status == RevisionStatus.Approved);
@@ -255,26 +257,17 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Gets the document number for a given revision from the class inheriting this
+        /// Checks whether a <see cref="User"/> can start a collaboration on the document.
         /// </summary>
-        /// <param name="revisionNumber">Revision number to get revision for</param>
-        /// <returns></returns>
-        protected abstract string GetDocumentNumberForRevision(int revisionNumber);
+        /// <param name="user">User to determine whether can start a collaboration on the document.</param>
+        /// <returns>Boolean value as to whether the user can start a collaboration on the document.</returns>
+        public abstract bool CanStartCollaborationOnDocument(User user);
 
         /// <summary>
-        /// Checks whether a revision with the supplied number exists
+        /// Returns version of document.
         /// </summary>
-        /// <param name="revisionNumber">Revision number to check for</param>
-        private bool ContainsRevision(int revisionNumber)
-        {
-            return Revisions.Any(r => r.RevisionNumber == revisionNumber);
-        }
-
-        /// <summary>
-        /// Returns version of document
-        /// </summary>
-        /// <param name="revisionNumber"></param>
-        /// <returns></returns>
+        /// <param name="revisionNumber">The number of the revision to return the version for.</param>
+        /// <returns>Version of the document, depending on the revision number provided.</returns>
         public Revision GetRevision(int revisionNumber)
         {
             return Revisions.FirstOrDefault(r => r.RevisionNumber == revisionNumber);
@@ -283,7 +276,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Used to find the latest published version of a Document for displaying in the Reference view.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The latest published revision of a document.</returns>
         public Revision GetLatestRevision()
         {
             Revision latestRevision = default(Revision);
@@ -301,7 +294,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Return the latest created revision, either draft or published.
         /// </summary>
-        /// <returns>The latest created revision, either draft or published</returns>
+        /// <returns>The latest created revision, either draft or published.</returns>
         public Revision GetLatestCreatedRevision()
         {
             Revision latestRevision = default(Revision);
@@ -322,10 +315,10 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Returns the unpublished revision for a document
+        /// Returns the unpublished revision for a document.
         /// </summary>
-        /// <returns>The unpublished revision</returns>
-        /// <remarks>Returns null if no draft available</remarks>
+        /// <returns>The unpublished revision.</returns>
+        /// <remarks>Returns null if no draft available.</remarks>
         public Revision GetUnpublishedRevision()
         {
             return Revisions
@@ -337,9 +330,17 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Query function which determines if there is a draft
+        /// Checks if a user can work with draft documents.
         /// </summary>
-        /// <returns></returns>
+        /// <param name="user">The user to check if they can work with drafts of this document.</param>
+        /// <returns>True if the user can work with drafts of the document, false otherwise.</returns>
+        public abstract bool UserCanWorkWithDrafts(User user);
+
+        /// <summary>
+        /// Query function which determines if there is a draft.
+        /// </summary>
+        /// <returns>A boolean value indicating whether there is a draft contained within the document's
+        /// list of revisions.</returns>
         protected bool HasDraftOrPending()
         {
             var drafts =
@@ -348,10 +349,20 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Checks if a user can work with draft documents.
+        /// Gets the document number for a given revision from the class inheriting this
         /// </summary>
-        /// <param name="user">The user to check if they can work with drafts of this document.</param>
-        /// <returns>True if the user can work with drafts of the document, false otherwise.</returns>
-        public abstract bool UserCanWorkWithDrafts(User user);
+        /// <param name="revisionNumber">Revision number to get revision for</param>
+        /// <returns>The document number for a given revision.</returns>
+        protected abstract string GetDocumentNumberForRevision(int revisionNumber);
+
+        /// <summary>
+        /// Checks whether a revision with the supplied number exists.
+        /// </summary>
+        /// <param name="revisionNumber">Revision number to check for.</param>
+        /// <returns>Boolean value indicating whether a revision with the supplied number exists.</returns>
+        private bool ContainsRevision(int revisionNumber)
+        {
+            return Revisions.Any(r => r.RevisionNumber == revisionNumber);
+        }
     }
 }

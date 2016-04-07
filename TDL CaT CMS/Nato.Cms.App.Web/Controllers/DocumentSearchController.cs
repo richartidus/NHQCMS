@@ -6,8 +6,6 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -23,14 +21,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger the controller will use.</param>
         /// <param name="unitOfWork">Unit of work controller will use</param>
-        /// <param name="membershipService">Membership service the controller will use.</param>
-        /// <param name="profileService">Profile service the controller will use.</param>
         public DocumentSearchController(
             ILogger logger,
-            UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            UnitOfWork unitOfWork)
+            : base(logger, unitOfWork)
         {
         }
 

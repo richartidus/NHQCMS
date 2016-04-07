@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Web.Security;
 using Moq;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Helpers
 {
@@ -15,17 +14,6 @@ namespace Nato.Cms.App.Web.Tests.Helpers
     /// </summary>
     public static class MockPermissionObjectsHelper
     {
-        /// <summary>
-        /// Gets a mock membership service which returns a logged in test user.
-        /// </summary>
-        /// <returns></returns>
-        public static Mock<IMembershipService> GetMockMembershipService()
-        {
-            var mockMembershipService = new Mock<IMembershipService>();
-            mockMembershipService.Setup(a => a.GetUser()).Returns(GetMockLoggedInMembershipUser);
-            return mockMembershipService;
-        }
-
         /// <summary>
         /// Gets a unit of work with mocked repositories to pass permission checks.
         /// </summary>
@@ -41,21 +29,6 @@ namespace Nato.Cms.App.Web.Tests.Helpers
             facade.RegisterMockRepository(GetMockGlobalPermissionRepository().Object);
 
             return facade;
-        }
-
-        /// <summary>
-        /// Gets a mocked membership user for the user returned by <see cref="GetSampleLoggedInUser"/>.
-        /// </summary>
-        /// <returns>Mocked membership user for the mocked CMS user.</returns>
-        private static MembershipUser GetMockLoggedInMembershipUser()
-        {
-            var mockMembershipUser = new Mock<MembershipUser>();
-
-            mockMembershipUser
-                .SetupGet(membershipUser => membershipUser.ProviderUserKey)
-                .Returns(GetSampleLoggedInUser().AspNetMembershipId);
-
-            return mockMembershipUser.Object;
         }
 
         /// <summary>
@@ -109,8 +82,8 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         {
             return new User(1)
             {
-                AspNetMembershipId = new Guid("12341234-1234-1234-1234-123412341234"),
-                AssociatedBody = GetSampleNation()
+                AssociatedBody = GetSampleNation(),
+                Email = UserModels.GetValidUser().Email
             };
         }
 
@@ -125,7 +98,10 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         /// <returns>Group called TDL CaT.</returns>
         private static CapabilityTeam GetSampleTdlCatGroup()
         {
-            return new CapabilityTeam("TDL CaT", 1);
+            return new CapabilityTeam("TDL CaT", 1)
+            {
+                Accounts = new[] { AccountModels.GetValidAccount() }
+            };
         }
 
         /// <summary>

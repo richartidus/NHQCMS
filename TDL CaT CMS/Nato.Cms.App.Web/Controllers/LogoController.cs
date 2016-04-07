@@ -6,10 +6,9 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.GroupsLogo;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -31,10 +30,8 @@ namespace Nato.Cms.App.Web.Controllers
         public LogoController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService,
             string serverPath = "")
-            : base(logger, unitOfWork, membershipService, profileService)
+            : base(logger, unitOfWork)
         {
             m_serverPath = serverPath == string.Empty
                 ? System.Web.HttpContext.Current.Server.MapPath(m_groupLogoDirectory)
@@ -68,7 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var group = groupRepository.Get(viewModel.GroupId);
-                    if (viewModel.IsValid() && GetCurrentUser().IsActiveInGroup(group))
+                    if (viewModel.IsValid() && group.IsActiveInGroup(GetCurrentUser()))
                     {
                         group.GroupLogoLocation = logoHelper
                             .SetViewModel(viewModel)

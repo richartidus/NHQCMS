@@ -13,8 +13,6 @@ using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
@@ -38,10 +36,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="repository"></param>
         public MeetingFileController(
             ILogger logger,
-            UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            UnitOfWork unitOfWork)
+            : base(logger, unitOfWork)
         {
             this.unitOfWork = unitOfWork;
         }
@@ -108,9 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var movementRecordController = new MovementRecordController(
                 Logger,
-                UnitOfWork,
-                MembershipService,
-                ProfileService);
+                UnitOfWork);
             var meeting = GetRepository<Meeting>().Get(id);
             var changeProposals = movementRecordController.GetChangeProposalsForMovementRecord(meeting);
             var documentSharePointConnector = new DocumentSharePointConnector(
@@ -243,9 +237,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var movementRecordController = new MovementRecordController(
                 Logger,
-                UnitOfWork,
-                MembershipService,
-                ProfileService);
+                UnitOfWork);
             var wordDoc = movementRecordController.GenerateMovementRecordWordDocument(id, true);
             string agendaLocationInZip = string.Format(
                 @"{0}\{1}.docx",

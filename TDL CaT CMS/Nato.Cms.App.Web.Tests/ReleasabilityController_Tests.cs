@@ -8,8 +8,6 @@ using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 
@@ -31,9 +29,7 @@ namespace Nato.Cms.App.Web.Tests
             mockContext.RegisterMockRepository(new Mock<GenericRepository<Releasability>>().Object);
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
-                mockContext.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                mockContext.Object);
             var view = controller.Index() as ViewResult;
 
             Assert.AreEqual("Index", view.ViewName);
@@ -62,9 +58,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
-                mockContext.Object,
-                UnitOfWorkMocker.MockMembershipService().Object,
-                MockObject.Get<IProfileService>());
+                mockContext.Object);
             var view = controller.New() as ViewResult;
 
             Assert.AreEqual("New", view.ViewName);
@@ -100,9 +94,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                mockFacade.Object);
             foreach (var model in testViewModels)
             {
                 controller.New(model);
@@ -164,9 +156,7 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.RegisterMockRepository(mockReleasabilityContext.Object);
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                mockFacade.Object);
 
             foreach (var model in testViewModels)
             {
@@ -238,9 +228,7 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.RegisterMockRepository(mockReleasabilityContext.Object);
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                mockFacade.Object);
             foreach (var model in testViewModels)
             {
                 controller.New(model);
@@ -336,9 +324,7 @@ namespace Nato.Cms.App.Web.Tests
             mockFacade.RegisterMockRepository(mockCommunityContext.Object);
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
-                mockFacade.Object,
-                MockObject.Get<IMembershipService>(),
-                MockObject.Get<IProfileService>());
+                mockFacade.Object);
             foreach (var model in testViewModels)
             {
                 controller.Update(model);

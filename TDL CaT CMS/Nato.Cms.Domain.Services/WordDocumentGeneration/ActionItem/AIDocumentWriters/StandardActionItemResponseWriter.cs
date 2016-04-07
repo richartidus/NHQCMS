@@ -22,7 +22,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
 
         private readonly XDocument m_aiReport;
 
-        private SystemUser m_currentUser;
+        private User m_currentUser;
 
         private DocumentSharePointConnector m_sharePoint;
 
@@ -78,7 +78,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             UnitOfWork unitOfWork,
             WordprocessingDocumentFacade wordDocument,
             DocumentSharePointConnector sharePoint,
-            SystemUser currentUser,
+            User currentUser,
             bool withLinks = false)
         {
             m_wordDocument = wordDocument;

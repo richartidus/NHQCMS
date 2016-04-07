@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Models.Domain.Tests.MockModels
+﻿using System.Collections.Generic;
+
+namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
     /// <summary>
     /// Mock groups for use in tests.
@@ -25,7 +27,8 @@
             return new CapabilityTeam("Valid Group", ValidGroupId)
             {
                 FullName = "Valid Group Full Name",
-                DocumentPrefix = "VGF"
+                DocumentPrefix = "VGF",
+                Accounts = new[] { AccountModels.GetValidAccount() }
             };
         }
 
@@ -35,7 +38,10 @@
         /// <returns>Invalid group model.</returns>
         public static CapabilityTeam GetInvalidGroup()
         {
-            return new CapabilityTeam("Invalid Group", InvalidGroupId);
+            return new CapabilityTeam("Invalid Group", InvalidGroupId)
+            {
+                Accounts = new List<Account>()
+            };
         }
     }
 }

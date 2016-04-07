@@ -6,7 +6,6 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.NewDocument.Builder;
 using Nato.Cms.App.Web.Models.Releasabilities;
@@ -19,8 +18,6 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
@@ -48,19 +45,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// Initializes a new instance of the <see cref="DocumentGenerationController"/> class.
         /// </summary>
         /// <param name="unitOfWork">UnitOfWork to use for accessing database data.</param>
-        /// <param name="membershipService">Service to use for accessing ASP.NET Membership information.</param>
-        /// <param name="profileService">Service to use for accessing ASP.NET Profile information.</param>
         /// <param name="logger">Logger to write event messages to.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
         public DocumentGenerationController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService,
             IImsHeaderLogoService imsHeaderLogoService,
             IGroupLogoService groupLogoService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            : base(logger, unitOfWork)
         {
             _imsHeaderLogoService = imsHeaderLogoService;
             _documentsService = new DocumentsService(
@@ -137,7 +130,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
 
-                var currentUser = GetCurrentUser().CmsUser;
+                var currentUser = GetCurrentUser();
                 var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
@@ -192,7 +185,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = new JsonContainer();
 
-            var currentUser = GetCurrentUser().CmsUser;
+            var currentUser = GetCurrentUser();
             var configurationItem = GetRepository<ConfigurationItem>().Get(request.ConfigurationItemId);
             var currentMeeting = configurationItem.Group.CurrentMeeting;
 
@@ -236,7 +229,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
 
-                var currentUser = GetCurrentUser().CmsUser;
+                var currentUser = GetCurrentUser();
                 var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
@@ -305,7 +298,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
 
-                var currentUser = GetCurrentUser().CmsUser;
+                var currentUser = GetCurrentUser();
                 var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
 
                 var edition = default(ConfigurationItemEdition);
@@ -831,7 +824,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
 
-                var currentUser = GetCurrentUser().CmsUser;
+                var currentUser = GetCurrentUser();
                 var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
 
@@ -899,7 +892,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if current user is NATO HQ Staff. False otherwise.</returns>
         private bool CurrentUserNatoHqStaff()
         {
-            return GetCurrentUser().ParticipatingEntity is SupportStaff;
+            return GetCurrentUser().GetParticipatingEntity() is SupportStaff;
         }
 
         /// <summary>
@@ -966,7 +959,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Remarks = model.Remarks,
                 ActionType = model.ActionType,
                 Addressee = model.Addressee,
-                DocumentCreator = GetCurrentUser().CmsUser,
+                DocumentCreator = GetCurrentUser(),
                 ImsHeaderLogo =
                     GetRepository<ImsHeaderLogo>().Get().FirstOrDefault(logo => logo.Id == model.ImsHeaderLogoId)
             };
@@ -1001,7 +994,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Remarks = model.Remarks,
                 ActionType = model.ActionType,
                 Addressee = model.Addressee,
-                DocumentCreator = GetCurrentUser().CmsUser,
+                DocumentCreator = GetCurrentUser(),
                 ImsHeaderLogo =
                     GetRepository<ImsHeaderLogo>().Get().FirstOrDefault(logo => logo.Id == model.ImsHeaderLogoId)
             };

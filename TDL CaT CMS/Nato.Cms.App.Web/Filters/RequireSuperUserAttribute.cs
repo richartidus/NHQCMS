@@ -1,9 +1,8 @@
 ﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Models.Domain;
 using Ninject;
 
 namespace Nato.Cms.App.Web.Filters
@@ -13,16 +12,18 @@ namespace Nato.Cms.App.Web.Filters
     /// </summary>
     public class RequireSuperUserAttribute : AuthorizeAttribute
     {
+        /// <summary>
+        /// Adds the Super User check to the standard MVC authorization method.
+        /// </summary>
+        /// <param name="filterContext">The context the authorization is running in.</param>
         public override void OnAuthorization(AuthorizationContext filterContext)
         {
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
+            var unitOfWork = kernel.Get<UnitOfWork>();
+            var currentUser = unitOfWork.GetRepository<User>()
+                .GetByUsername(filterContext.HttpContext.User.Identity.Name);
 
-            var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(),
-                kernel.Get<IProfileService>(),
-                kernel.Get<UnitOfWork>());
-
-            if (!currentUser.SuperUser)
+            if (currentUser == null || !currentUser.SuperUser)
             {
                 var errorAlert = new ErrorAlertView
                 {

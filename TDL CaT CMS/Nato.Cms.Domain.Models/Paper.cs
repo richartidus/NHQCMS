@@ -1,19 +1,21 @@
 ﻿using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.Models.Domain
 {
     /// <summary>
-    /// Represents a paper within the CMS
+    /// Represents a paper within the CMS.
     /// </summary>
     public class Paper : CapabilityTeamDocument
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="Paper"/> class.
         /// </summary>
-        /// <param name="originator">Originator of paper</param>
-        /// <param name="type">Type of paper</param>
-        /// <param name="id">Database id of paper</param>
+        /// <param name="documentNumberBase">The number base of the document.</param>
+        /// <param name="originator">Originator of paper.</param>
+        /// <param name="type">Type of paper.</param>
+        /// <param name="id">Database id of paper.</param>
         public Paper(
             string documentNumberBase,
             DocumentOwner originator,
@@ -24,15 +26,16 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Parameterless constructor for EF lazy loading.
+        /// Initializes a new instance of the <see cref="Paper"/> class.
         /// </summary>
+        /// <remarks>Parameterless constructor for EF lazy loading.</remarks>
         protected Paper()
             : base()
         {
         }
 
         /// <summary>
-        /// The permission required to view a papers metadata.
+        /// Gets the permission required to view a papers metadata.
         /// </summary>
         public override Permission ViewPublishedMetadataPermission
         {
@@ -40,7 +43,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to raise a new revision.
+        /// Gets the permission required to raise a new revision.
         /// </summary>
         public override Permission NewRevisionPermission
         {
@@ -48,7 +51,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to check out/in a draft revision.
+        /// Gets the permission required to check out/in a draft revision.
         /// </summary>
         public override Permission CheckOutInDraftPermission
         {
@@ -56,7 +59,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to view draft revisions.
+        /// Gets the permission required to view draft revisions.
         /// </summary>
         public override Permission ViewDraftPermission
         {
@@ -64,7 +67,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to view published documents.
+        /// Gets the permission required to view published documents.
         /// </summary>
         public override Permission ViewPublishedRevisionPermission
         {
@@ -72,7 +75,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to request a draft to be published.
+        /// Gets the permission required to request a draft to be published.
         /// </summary>
         public override Permission RequestPublishPermission
         {
@@ -80,7 +83,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The permission required to publish or reject draft documents.
+        /// Gets the permission required to publish or reject draft documents.
         /// </summary>
         public override Permission PublishRejectPermission
         {
@@ -88,18 +91,20 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Old CMDB documents migrated into the CMS have the title set to the document number.  If they're equal it's an old document
+        /// Checks whether a <see cref="User"/> can start a collaboration on the document.
         /// </summary>
-        /// <returns></returns>
-        private bool IsMigratedPaper()
+        /// <param name="user">User to determine whether can start a collaboration on the document.</param>
+        /// <returns>Boolean value as to whether the user can start a collaboration on the document.</returns>
+        public override bool CanStartCollaborationOnDocument(User user)
         {
-            return Title == DocumentNumberBase;
+            return SubmittedTo().IsActiveInGroup(user)
+                && user.GetParticipatingEntity().Equals(Originator);
         }
 
         /// <summary>
-        /// Conducts additional checks on whether a paper can be revised
+        /// Conducts additional checks on whether a paper can be revised.
         /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting to be raised at</param>
+        /// <param name="meetingToBeRaisedAt">Meeting to be raised at.</param>
         protected override void AdditionalNewRevisionChecks(Meeting meetingToBeRaisedAt)
         {
             if (GetRevision(0) != null)
@@ -112,20 +117,10 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Determines if this document was raised at the specified meeting
+        /// Returns the document number for a specific revision.
         /// </summary>
-        /// <param name="meetingToBeRaisedAt">Meeting to check</param>
-        /// <returns>Result of querry</returns>
-        private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
-        {
-            return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
-        }
-
-        /// <summary>
-        /// Returns the document number for a specific revision
-        /// </summary>
-        /// <param name="revisionNumber">Revision number</param>
-        /// <returns>Document number</returns>
+        /// <param name="revisionNumber">Revision number.</param>
+        /// <returns>Document number.</returns>
         protected override string GetDocumentNumberForRevision(int revisionNumber)
         {
             string documentNumber;
@@ -139,6 +134,29 @@ namespace Nato.Cms.Models.Domain
             }
 
             return documentNumber;
+        }
+
+        /// <summary>
+        /// Determines if this document was raised at the specified meeting.
+        /// </summary>
+        /// <param name="meetingToBeRaisedAt">Meeting to check.</param>
+        /// <returns>Result of query.</returns>
+        private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
+        {
+            return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
+        }
+
+        /// <summary>
+        /// Returns whether the paper is a migrated paper.
+        /// </summary>
+        /// <returns>Boolean value indicating whether the paper is a migrated paper.</returns>
+        /// <remarks>
+        /// Old CMDB documents migrated into the CMS have the title set to the document number.
+        /// If they're equal it's an old document.
+        /// </remarks>
+        private bool IsMigratedPaper()
+        {
+            return Title == DocumentNumberBase;
         }
     }
 }

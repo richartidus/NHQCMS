@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         /// <summary>
         /// User creating the new document.
         /// </summary>
-        private SystemUser _creatingUser;
+        private User _creatingUser;
 
         /// <summary>
         /// View model to use as the source of the document details.
@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         /// </summary>
         /// <param name="creatingUser">User to use as the document creator.</param>
         /// <returns>Builder with set creator.</returns>
-        public NewMcmDocumentViewModelToDetailsModelBuilder SetCreatedBy(SystemUser creatingUser)
+        public NewMcmDocumentViewModelToDetailsModelBuilder SetCreatedBy(User creatingUser)
         {
             _creatingUser = creatingUser;
             return this;
@@ -74,7 +74,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
                 Classification = classification,
                 Releasability = releasability,
                 Year = _viewModel.Year,
-                DocumentCreator = _creatingUser.CmsUser,
+                DocumentCreator = _creatingUser,
                 SequenceNumber = _viewModel.SequenceNumber.Value,
                 Title = _viewModel.Title,
                 ActionOfficer = actionOfficer,
@@ -94,7 +94,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
         {
             ValidateViewModel();
 
-            if (_creatingUser == default(SystemUser))
+            if (_creatingUser == default(User))
             {
                 throw new BuilderException($"{nameof(SetCreatedBy)} has not been called.", nameof(_creatingUser));
             }

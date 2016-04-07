@@ -530,7 +530,6 @@
     <Compile Include="Models\NavBarModel.cs" />
     <Compile Include="Models\Releasabilities\ReleasabilityViewModel.cs" />
     <Compile Include="Models\UserViewModel.cs" />
-    <Compile Include="Ninject\ProfileServiceDependancyResolver.cs" />
     <Compile Include="Ninject\MembershipServiceDependancyResolver.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="ViewConfigurationFactories\ViewConfiguration.cs" />

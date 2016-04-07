@@ -267,6 +267,14 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// The users full name.
+        /// </summary>
+        public string FullName
+        {
+            get { return string.Format("{0} {1}", FirstName, LastName); }
+        }
+
+        /// <summary>
         /// The status the user belongs to.
         /// </summary>
         public Statuses Status

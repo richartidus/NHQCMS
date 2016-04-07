@@ -2,11 +2,11 @@
 using Nato.Cms.App.Web.Filters.Authorization.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain.Enums;
 using Ninject;
+using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -42,10 +42,8 @@ namespace Nato.Cms.App.Web.Filters
             // Services are injected here; injecting in constructor causes caching issue.
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
-            var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(),
-                kernel.Get<IProfileService>(),
-                kernel.Get<UnitOfWork>());
+            var currentUser = unitOfWork.GetRepository<User>()
+                .GetByUsername(filterContext.HttpContext.User.Identity.Name);
 
             var groupResolverFactory = new GroupResolverFactory(unitOfWork);
             var groupResolver = new IdResolver(unitOfWork);
@@ -56,11 +54,11 @@ namespace Nato.Cms.App.Web.Filters
                 var userIsAuthorized = false;
                 if (m_requiredRole == Role.None)
                 {
-                    userIsAuthorized = currentUser.IsActiveInGroup(group);
+                    userIsAuthorized = group.IsActiveInGroup(currentUser);
                 }
                 else
                 {
-                    userIsAuthorized = currentUser.IsActiveInGroupWithRole(group, m_requiredRole);
+                    userIsAuthorized = group.IsActiveInGroupWithRole(currentUser, m_requiredRole);
                 }
 
                 if (!userIsAuthorized)

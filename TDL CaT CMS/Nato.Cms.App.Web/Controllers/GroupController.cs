@@ -14,14 +14,13 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using Nato.Cms.Domain.Services.RequestAccessService;
 using Nato.Cms.Domain.Services.SupportStaffServices;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -55,20 +54,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Service for adding log entries.</param>
         /// <param name="unitOfWork">Repositories to use for data access.</param>
-        /// <param name="membershipService">Service to use when working with ASP.NET membership.</param>
-        /// <param name="profileService">Service to use when accessing ASP.NET profile data.</param>
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
         /// <param name="notificationService">Service for providing notifications to users.</param>
         public GroupController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService,
             IUrlService urlService,
             IMailHandler mailHandler,
             INotificationService notificationService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            : base(logger, unitOfWork)
         {
             _urlService = urlService;
             _mailHandler = mailHandler;
@@ -440,7 +435,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             // groupView.DocumentTypes= _repositoryFacade.DocumentTypeRepository.Get().Select(dt => dt).ToList();
             var currentUser = GetCurrentUser();
-            groupView.CurrentUserIsManager = currentUser.UserHasRoleInGroup(Role.GroupManager, group);
+            groupView.CurrentUserIsManager = group.UserHasRoleInGroup(currentUser, Role.GroupManager);
 
             homeModel = homeGroupRepo.Get(m => m.GroupId == id).FirstOrDefault();
 
@@ -563,7 +558,7 @@ namespace Nato.Cms.App.Web.Controllers
             var moreUserDetailsAllowed = false;
             var currentUser = GetCurrentUser();
 
-            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser.CmsUser, groupId) == Role.GroupManager)
+            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser, groupId) == Role.GroupManager)
             {
                 moreUserDetailsAllowed = true;
             }
@@ -774,7 +769,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Name = group.Name,
                         UserStatusInGroup =
                             GetAccountStatus(
-                                group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser.CmsUser)))
+                                group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser)))
                     });
 
             return View("JoinList", groupViewModels);
@@ -857,11 +852,9 @@ namespace Nato.Cms.App.Web.Controllers
 
                     var currentUser = GetCurrentUser();
                     model.UserType = GetCorrectUserType(model);
-                    var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser.CmsUser, UnitOfWork);
+                    var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser, UnitOfWork);
                     AccountHelper.NotifyApprovalUsers(
                         newAccount,
-                        MembershipService,
-                        ProfileService,
                         _urlService,
                         _mailHandler,
                         UnitOfWork);
@@ -896,7 +889,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = GetCurrentUser();
 
-            return group.Accounts.Any(account => account.User.Equals(currentUser.CmsUser));
+            return group.Accounts.Any(account => account.User.Equals(currentUser));
         }
 
         /// <summary>
@@ -999,7 +992,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var accountId = GetRepository<Account>().Get(
                             account =>
-                                account.User.Id == currentUser.CmsUser.Id
+                                account.User.Id == currentUser.Id
                                 && account.Group.Id == model.Id
                                 && account.Status == Account.AccountStatus.Activated)
                             .Select(account => account.Id).First();

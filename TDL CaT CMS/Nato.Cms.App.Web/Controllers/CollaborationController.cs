@@ -10,12 +10,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Domain.Services.GroupLogoService;
-using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using User = Nato.Cms.Models.Domain.User;
 using Nato.Cms.App.Web.Filters;
@@ -32,19 +27,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
         /// <param name="unitOfWork">Primary controller repository</param>
-        /// <param name="membershipService">Membership service to use for working with ASP.NET users.</param>
-        /// <param name="profileService">Membership service to use for working with ASP.NET profiles.</param>
-        /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
-        /// <param name="groupLogoService">Service to use when working with group logos.</param>
         public CollaborationController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            INotificationService notificationService,
-            IMembershipService membershipService,
-            IProfileService profileService,
-            IImsHeaderLogoService imsHeaderLogoService,
-            IGroupLogoService groupLogoService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            INotificationService notificationService)
+            : base(logger, unitOfWork)
         {
             CollaborationService = new CollaborationService(unitOfWork, new CollaborationMailSender(notificationService), logger);
         }
@@ -133,8 +120,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         protected bool CanCurrentUserStartCollaborationOnDocument(Document document)
         {
-            var currentUser = GetCurrentUser();
-            return currentUser.CanStartCollaborationOnDocument(document);
+            return document.CanStartCollaborationOnDocument(GetCurrentUser());
         }
 
         /// <summary>
@@ -281,7 +267,7 @@ namespace Nato.Cms.App.Web.Controllers
                     user =>
 
                         // Filter out the current user.
-                        user.Id != GetCurrentUser().CmsUser.Id);
+                        user.Id != GetCurrentUser().Id);
 
             return elgiblieUsers;
         }
@@ -518,17 +504,13 @@ namespace Nato.Cms.App.Web.Controllers
                 var sharePointFile = documentLoader.GetRevisionSharePointFile(documentCollaboration.Revision);
                 sharePointContext.Load(sharePointFile, file => file.CheckedOutByUser);
                 sharePointContext.ExecuteQuery();
-                var systemUser = SystemUser.GetUserBySharePointUser(
-                    sharePointFile.CheckedOutByUser,
-                    MembershipService,
-                    ProfileService,
-                    UnitOfWork,
-                    Logger);
+                var cmsUser = GetRepository<User>()
+                    .GetByUsername(sharePointFile.CheckedOutByUser.Email);
 
                 CollaborationService.NotifyIntentionToStopCollaboration(
                     documentCollaboration,
                     CollaborationChangeReason.OriginatorWantsToStopCollaboration,
-                    systemUser.CmsUser);
+                    cmsUser);
             }
         }
 

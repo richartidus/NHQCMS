@@ -4,7 +4,6 @@ using System.Linq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -93,7 +92,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="document">The document where the check out has been discarded.</param>
         /// <param name="userDiscardingCheckOut">The user that has discarded the check out.</param>
-        public void NotifyDraftCheckOutDiscarded(Document document, SystemUser userDiscardingCheckOut)
+        public void NotifyDraftCheckOutDiscarded(Document document, User userDiscardingCheckOut)
         {
             var draftRevision = document.GetUnpublishedRevision();
 
@@ -123,7 +122,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="document">The document that has been checked out.</param>
         /// <param name="userCheckingOut">The user that the document has been checked out to.</param>
-        public void NotifyDraftCheckedOut(Document document, SystemUser userCheckingOut)
+        public void NotifyDraftCheckedOut(Document document, User userCheckingOut)
         {
             var draftRevision = document.GetUnpublishedRevision();
 
@@ -152,7 +151,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="document">The document that has been checked in.</param>
         /// <param name="userCheckingIn">The user that the document was checked out to.</param>
-        public void NotifyDraftCheckedIn(Document document, SystemUser userCheckingIn)
+        public void NotifyDraftCheckedIn(Document document, User userCheckingIn)
         {
             var draftRevision = document.GetUnpublishedRevision();
 
@@ -181,7 +180,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="document">The document containing the draft that the user is requesting to publish.</param>
         /// <param name="userRequestingPublish">The user that is requesting a draft be publish.</param>
-        public void NotifyDraftPublishRequest(Document document, SystemUser userRequestingPublish)
+        public void NotifyDraftPublishRequest(Document document, User userRequestingPublish)
         {
             var draftRevision = document.GetUnpublishedRevision();
 
@@ -241,7 +240,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="document">The document containing the draft that the user is rejecting.</param>
         /// <param name="userRejectingDraft">The user that is rejecting the draft.</param>
-        public void NotifyDraftRejection(Document document, SystemUser userRejectingDraft, string reason)
+        public void NotifyDraftRejection(Document document, User userRejectingDraft, string reason)
         {
             var draftRevision = document.GetUnpublishedRevision();
 

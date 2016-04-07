@@ -5,6 +5,7 @@ using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.UserService;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces
 {
@@ -19,7 +20,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             UnitOfWork unitOfWork,
             WordprocessingDocumentFacade wordDocument,
             DocumentSharePointConnector sharePoint,
-            SystemUser currentUser,
+            User currentUser,
             bool withLinks = false);
     }
 }

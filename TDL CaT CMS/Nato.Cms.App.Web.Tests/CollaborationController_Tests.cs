@@ -14,10 +14,6 @@ using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.GroupLogoService;
-using Nato.Cms.Domain.Services.ImsHeaderLogoService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests;
@@ -81,7 +77,7 @@ namespace Nato.Cms.App.Web.Tests
                 1234,
                 new DateTime(2015, 1, 2),
                 new DateTime(2015, 2, 3),
-                new CapabilityTeam("TDL CaT", 1));
+                GroupModels.GetValidGroup());
 
             var classification = new Classification("Test Classification", true);
 
@@ -97,34 +93,19 @@ namespace Nato.Cms.App.Web.Tests
         }
 
         /// <summary>
-        /// Get a <see cref="CollaborationController"/> for use within a test.
-        /// </summary>
-        /// <returns>Returns a <see cref="CollaborationController"/> with Mocked objects.</returns>
-        private CollaborationController GetMockedCollaborationsController()
-        {
-            var mockContext = UnitOfWorkMocker.MockUnitOfWork();
-            return GetCollaborationController(mockContext);
-        }
-
-        /// <summary>
         /// Builds a <see cref="CollaborationController"/> with a mocked context
         /// </summary>
         /// <param name="mockContext">Mocked Unit of Work</param>
         /// <returns>Returns a mocked Collaboration Controller</returns>
         private CollaborationController GetCollaborationController(Mock<UnitOfWork> mockContext)
         {
-            var mockMembership = new Mock<IMembershipService>();
-            mockMembership.Setup(m => m.GetUser())
-                .Returns(UserMocks.GetMockMembershipUser());
-
             var collaborationController = new CollaborationController(
                 MockObject.Get<ILogger>(),
                 mockContext.Object,
-                MockObject.Get<INotificationService>(),
-                mockMembership.Object,
-                MockObject.Get<IProfileService>(),
-                MockObject.Get<IImsHeaderLogoService>(),
-                MockObject.Get<IGroupLogoService>());
+                MockObject.Get<INotificationService>());
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref collaborationController);
+
             return collaborationController;
         }
 

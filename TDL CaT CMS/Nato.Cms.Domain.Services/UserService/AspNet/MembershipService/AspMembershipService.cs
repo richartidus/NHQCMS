@@ -1,4 +1,6 @@
-﻿using System.Web.Security;
+﻿using Nato.Cms.Domain.Services.UserService.Exceptions;
+using System;
+using System.Web.Security;
 
 namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
 {
@@ -66,12 +68,49 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         }
 
         /// <summary>
-        /// Commits change to a MembershipUser to the underlying data store.
+        /// Changes the password for the underlying ASP.NET membership user.
         /// </summary>
-        /// <param name="membershipUser">The membership user and data to save.</param>
-        public void UpdateUser(MembershipUser membershipUser)
+        /// <param name="membershipUser">The Membership User to change the password for.</param>
+        /// <param name="oldPassword">The users current password.</param>
+        /// <param name="newPassword">The users new password.</param>
+        /// <exception cref="MembershipPasswordException">
+        /// Thrown when the password could not be updated.
+        /// Can be caused by an invalid current password or new password or an ASP.NET error.
+        /// </exception>
+        /// <exception cref="ArgumentException">
+        /// Thrown when the passed passwords does not meet the necessary requirements.
+        /// </exception>
+        public void ChangePassword(MembershipUser membershipUser, string oldPassword, string newPassword)
         {
-            Membership.UpdateUser(membershipUser);
+            try
+            {
+                if (!membershipUser.ChangePassword(oldPassword, newPassword))
+                {
+                    throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
+                }
+            }
+            catch (ArgumentException exception)
+            {
+                // Appears to be thrown on password requirements not being met.
+                throw new PasswordRequirementException(exception.Message);
+            }
+        }
+
+        /// <summary>
+        /// Reset a users password to a new one provided.
+        /// </summary>
+        /// <param name="membershipUser">The Membership User to change the password for.</param>
+        /// <param name="newPassword">The new password to use.</param>
+        /// <exception cref="MembershipPasswordException">If the password reset fails.</exception>
+        public void ResetPassword(MembershipUser membershipUser, string newPassword)
+        {
+            if (membershipUser != null)
+            {
+                if (!membershipUser.ChangePassword(membershipUser.ResetPassword(), newPassword))
+                {
+                    throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
+                }
+            }
         }
     }
 }

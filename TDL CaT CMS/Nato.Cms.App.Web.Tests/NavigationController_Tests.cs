@@ -4,14 +4,14 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -27,13 +27,9 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void SideBar_Test()
         {
-            var mockMembershipService = new Mock<IMembershipService>();
-            var mockProfileService = new Mock<IProfileService>();
             var controller = new NavigationController(
                 MockObject.Get<ILogger>(),
-                UnitOfWorkMocker.MockUnitOfWork().Object,
-                mockMembershipService.Object,
-                mockProfileService.Object);
+                UnitOfWorkMocker.MockUnitOfWork().Object);
 
             var result = controller.SideBar() as PartialViewResult;
 
@@ -46,15 +42,13 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void NtdlipActiveTest()
         {
-            var mockMembership = UnitOfWorkMocker.MockMembershipService().Object;
-            var mockProfile = new Mock<IProfileService>().Object;
-
             var mockFacade = SetUpRepositoryFacadeForNtdlipActiveTest();
             var controller = new NavigationController(
                 MockObject.Get<ILogger>(),
-                mockFacade,
-                mockMembership,
-                mockProfile);
+                mockFacade);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
+
             controller.TempData.Add("SideBar_GroupId", 3);
             var result = controller.SideBar();
 
@@ -73,7 +67,8 @@ namespace Nato.Cms.App.Web.Tests
             CapabilityTeam sampleGroup = new CapabilityTeam("TDL CaT", 3)
             {
                 DocumentPrefix = "TDL",
-                GroupType = GroupType.CATLevel
+                GroupType = GroupType.CATLevel,
+                Accounts = new[] { AccountModels.GetValidAccount() }
             };
             var groupRepo = new Mock<GenericRepository<Group>>();
 

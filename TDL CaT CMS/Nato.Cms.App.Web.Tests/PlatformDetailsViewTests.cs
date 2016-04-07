@@ -5,35 +5,44 @@ using Moq;
 using Nato.Cms.App.Web.NTDLIP.Controllers;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
-using Nato.Cms.App.Web.Tests.TestShared;
-using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Logging;
 using Nato.Cms.Models.Domain.NTDLIP;
 
 namespace Nato.Cms.App.Web.Tests
 {
+    /// <summary>
+    /// Tests for the <see cref="PlatformController"/> class.
+    /// </summary>
     [TestClass]
     public class PlatformDetailsViewTests
     {
-        private Mock<UnitOfWork> mockUnitOfWork { get; set; }
+        /// <summary>
+        /// Mock <see cref="UnitOfWork"/> for testing purposes.
+        /// </summary>
+        private Mock<UnitOfWork> _mockUnitOfWork;
 
-        private PlatformController controller { get; set; }
+        /// <summary>
+        /// The <see cref="Platform"/> controller for testing purposes.
+        /// </summary>
+        private PlatformController _controller;
 
+        /// <summary>
+        /// Setup mock objects needed for each test.
+        /// </summary>
         [TestInitialize]
         public void TestInitialize()
         {
-            mockUnitOfWork = MockPermissionObjectsHelper.GetMockUnitOfWork();
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockPlatformSetup().Object);
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockDocumentOwnerSetup().Object);
-
-            var mockMembershipService = UserMocks.GetMockMembershipService();
-            controller = new PlatformController(
+            _mockUnitOfWork = MockPermissionObjectsHelper.GetMockUnitOfWork();
+            _mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockPlatformSetup().Object);
+            _mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockDocumentOwnerSetup().Object);
+            
+            _controller = new PlatformController(
                 MockObject.Get<ILogger>(),
-                mockUnitOfWork.Object,
-                mockMembershipService.Object,
-                MockObject.Get<IProfileService>());
+                _mockUnitOfWork.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref _controller);
         }
 
         /// <summary>
@@ -42,7 +51,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void PlatformNotExist()
         {
-            var result = controller.ViewDetails(40000) as HttpStatusCodeResult;
+            var result = _controller.ViewDetails(40000) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)result.StatusCode);
         }
 
@@ -70,7 +79,7 @@ namespace Nato.Cms.App.Web.Tests
             Assert.IsNotNull(result);
             var model = result.Model as PlatformDetailsViewModel;
             Assert.IsNotNull(model);
-            var expectedPlatform = mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
+            var expectedPlatform = _mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
 
             AssertDataDisplayedIsCorrect(expectedPlatform, model);
         }
@@ -82,8 +91,8 @@ namespace Nato.Cms.App.Web.Tests
         public void PlatformNullRole()
         {
             var platController = GetPlatformController();
-            var expectedPlatform = mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
-            mockUnitOfWork.Object.GetRepository<Platform>().Get(1).Role = null;
+            var expectedPlatform = _mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
+            _mockUnitOfWork.Object.GetRepository<Platform>().Get(1).Role = null;
             var result = platController.ViewDetails(1) as PartialViewResult;
             expectedPlatform.Role = new PlatformRole(string.Empty, 1);
             var model = result.Model as PlatformDetailsViewModel;
@@ -97,11 +106,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void PlatformNullRetirementDate()
         {
-            var expectedPlatform = mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
+            var expectedPlatform = _mockUnitOfWork.Object.GetRepository<Platform>().Get(1);
             expectedPlatform.RetirementDate = null;
-            mockUnitOfWork.Object.GetRepository<Platform>().Get(1).RetirementDate = null;
+            _mockUnitOfWork.Object.GetRepository<Platform>().Get(1).RetirementDate = null;
 
-            var result = controller.ViewDetails(1) as PartialViewResult;
+            var result = _controller.ViewDetails(1) as PartialViewResult;
             var model = result.Model as PlatformDetailsViewModel;
             AssertDataDisplayedIsCorrect(expectedPlatform, model);
         }
@@ -133,15 +142,14 @@ namespace Nato.Cms.App.Web.Tests
 
         private PlatformController GetPlatformController()
         {
-            var mockMembershipService = MockPermissionObjectsHelper.GetMockMembershipService();
-            var mockProfile = new Mock<IProfileService>();
             var mockLogger = new Mock<ILogger>();
 
             var platformController = new PlatformController(
                 mockLogger.Object,
-                mockUnitOfWork.Object,
-                mockMembershipService.Object,
-                mockProfile.Object);
+                _mockUnitOfWork.Object);
+
+            ControllerUserIdentityMocker.MockControllerUserIdentity(ref platformController);
+
             return platformController;
         }
     }

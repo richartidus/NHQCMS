@@ -703,7 +703,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public Ac322Document GenerateNewAc322Extension(
             NewAc322ExtensionDetails details,
             ClientContext sharePointContext,
-            SystemUser currentUser)
+            User currentUser)
         {
             var document = default(Ac322Document);
             if (details.SubType == Ac322DocumentSubType.Revision)
@@ -721,7 +721,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private Ac322Document GenerateDuplicateAc322Extension(
             NewAc322ExtensionDetails details,
             ClientContext sharePointContext,
-            SystemUser currentUser)
+            User currentUser)
         {
             var returnDocument = default(Ac322Document);
             var repo = GetRepository<Ac322Document>();

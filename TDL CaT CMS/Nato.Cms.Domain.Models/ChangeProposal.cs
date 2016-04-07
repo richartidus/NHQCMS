@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -295,6 +296,17 @@ namespace Nato.Cms.Models.Domain
                 meetingRaisedAt.Number);
 
             return commentSheetNumber;
+        }
+
+        /// <summary>
+        /// Checks whether a <see cref="User"/> can start a collaboration on the document.
+        /// </summary>
+        /// <param name="user">User to determine whether can start a collaboration on the document.</param>
+        /// <returns>Boolean value as to whether the user can start a collaboration on the document.</returns>
+        public override bool CanStartCollaborationOnDocument(User user)
+        {
+            return SubmittedTo().IsActiveInGroup(user)
+                && user.GetParticipatingEntity().Equals(Originator);
         }
 
         /// <summary>

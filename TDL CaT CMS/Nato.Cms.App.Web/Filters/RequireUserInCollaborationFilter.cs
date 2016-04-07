@@ -1,13 +1,11 @@
 ﻿using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Ninject;
 using System;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Filters
@@ -30,7 +28,7 @@ namespace Nato.Cms.App.Web.Filters
         /// <summary>
         /// The current user.
         /// </summary>
-        private SystemUser _currentUser;
+        private User _currentUser;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="RequireUserInCollaborationFilter"/> class.
@@ -54,10 +52,8 @@ namespace Nato.Cms.App.Web.Filters
             // Services are injected here; injecting in constructor causes caching issue.
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var unitOfWork = kernel.Get<UnitOfWork>();
-            _currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(),
-                kernel.Get<IProfileService>(),
-                kernel.Get<UnitOfWork>());
+            _currentUser = unitOfWork.GetRepository<User>()
+                .GetByUsername(filterContext.HttpContext.User.Identity.Name);
 
             try
             {
@@ -99,8 +95,8 @@ namespace Nato.Cms.App.Web.Filters
         {
             var id = Convert.ToInt32(context.Controller.ValueProvider.GetValue(_idProperty).AttemptedValue);
             var collaboration = unitOfWork.GetRepository<DocumentCollaboration>().Get(id);
-            var isCollaborator = collaboration.Collaborators.Any(collaborator => collaborator.User.Id == _currentUser.CmsUser.Id);
-            var isOriginator = collaboration.OriginatorUser.Id == _currentUser.CmsUser.Id;
+            var isCollaborator = collaboration.Collaborators.Any(collaborator => collaborator.User.Id == _currentUser.Id);
+            var isOriginator = collaboration.OriginatorUser.Id == _currentUser.Id;
             return isCollaborator || isOriginator;
         }
     }

@@ -1,12 +1,9 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Mvc;
-using System.Web.Security;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -24,14 +21,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger this object will use</param>
         /// <param name="unitOfWork">Unit of work this controller will use</param>
-        /// <param name="membershipService">Membership service to be used</param>
-        /// <param name="profileService">Profile service to used</param>
         public NavigationController(
             ILogger logger,
-            UnitOfWork unitOfWork,
-            IMembershipService membershipService,
-            IProfileService profileService)
-            : base(logger, unitOfWork, membershipService, profileService)
+            UnitOfWork unitOfWork)
+            : base(logger, unitOfWork)
         {
         }
 
@@ -49,8 +42,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var userEmail = Membership.GetUser().Email.ToLower();
-
                 var currentUser = GetCurrentUser();
                 var groups = currentUser.GetActiveGroups();
 
@@ -62,11 +53,11 @@ namespace Nato.Cms.App.Web.Controllers
                     UnreadNotifications =
                         GetRepository<Notification>()
                             .Get()
-                            .Where(x => x.User.Email.ToLower() == userEmail && x.Read == false)
+                            .Where(x => x.User.Email.ToLower() == currentUser.Email && x.Read == false)
                             .OrderByDescending(x => x.Time),
                     CurrentUserIsSuperUser = currentUser.SuperUser,
-                    CurrentUserIsNatoHqStaff = currentUser.CmsUser.IsNatoHqStaff(),
-                    CurrentUserId = currentUser.CmsUser.Id
+                    CurrentUserIsNatoHqStaff = currentUser.IsNatoHqStaff(),
+                    CurrentUserId = currentUser.Id
                 };
 
                 view = PartialView("_NavBar", navBarModel);

@@ -2,12 +2,11 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.AspNet.ProfileService;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Ninject;
+using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -54,19 +53,19 @@ namespace Nato.Cms.App.Web.Filters
             var kernel = NinjectHelper.GetDbResolverWithTransientScope();
             var groupRepository = kernel.Get<GenericRepository<Group>>();
             var meetingRepository = kernel.Get<GenericRepository<Meeting>>();
+            var unitOfWork = kernel.Get<UnitOfWork>();
 
-            var currentUser = SystemUser.GetCurrentUser(
-                kernel.Get<IMembershipService>(),
-                kernel.Get<IProfileService>(),
-                kernel.Get<UnitOfWork>());
+            var currentUser = unitOfWork.GetRepository<User>()
+                 .GetByUsername(filterContext.HttpContext.User.Identity.Name);
+
             var meeting = meetingRepository.Get(meetingId);
 
             var group = groupRepository.Get(meeting.Group.Id);
 
             var isAuthorized = default(bool);
 
-            if (currentUser.IsActiveInGroupWithRole(group, FirstRole) ||
-                currentUser.IsActiveInGroupWithRole(group, SecondRole))
+            if (group.IsActiveInGroupWithRole(currentUser, FirstRole) ||
+                group.IsActiveInGroupWithRole(currentUser, SecondRole))
             {
                 isAuthorized = true;
             }

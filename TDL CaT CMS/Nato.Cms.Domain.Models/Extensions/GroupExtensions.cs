@@ -1,0 +1,87 @@
+﻿using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Models.Domain.Enums;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Nato.Cms.Models.Domain.Extensions
+{
+    /// <summary>
+    /// Extension methods for the <see cref="Group"/> class.
+    /// </summary>
+    public static class GroupExtensions
+    {
+        /// <summary>
+        /// Gets a users account for the group.
+        /// </summary>
+        /// <param name="group">The group to get the user account for.</param>
+        /// <param name="user">The user to get the group account for.</param>
+        /// <returns>The users account for the group.</returns>
+        /// <exception cref="GroupAccountNotFoundException">Thrown if the user does not have an account for the group.</exception>
+        public static Account GetAccountForUser(this Group group, User user)
+        {
+            var userAccount = group.Accounts.FirstOrDefault(account => account.User.Id == user.Id);
+
+            if (userAccount == null)
+            {
+                throw new GroupAccountNotFoundException(
+                    string.Format(
+                        "Account for User ID: {0} | Group ID: {1} could not be found.",
+                        user.Id,
+                        group.Id));
+            }
+
+            return userAccount;
+        }
+
+        /// <summary>
+        /// Checks to see if the user has an activated account with the passed role in the passed group.
+        /// </summary>
+        /// <param name="group">The group to check for an account.</param>
+        /// <param name="user">The user to check for an account for.</param>
+        /// <param name="role">The role the user needs to have.</param>
+        /// <returns>True if the user is in the group with an active account and the specified role, false otherwise.</returns>
+        public static bool IsActiveInGroupWithRole(this Group group, User user, Role role)
+        {
+            var groupAccount = group.Accounts.Any(
+                account => group.IsActiveInGroup(user)
+                && account.Role == role);
+
+            return groupAccount;
+        }
+
+        /// <summary>
+        /// Checks to see if the user has the passed role in the passed group.
+        /// </summary>
+        /// <param name="group">The group to get the users role from.</param>
+        /// <param name="user">The user to check whether has a role in the group.</param>
+        /// <param name="role">The role to check for.</param>
+        /// <returns>True if the user has the role in the group, false otherwise.</returns>
+        public static bool UserHasRoleInGroup(this Group group, User user, Role role)
+        {
+            var groupAccount = group.Accounts.Where(
+                account => account.User.Id == user.Id
+                && account.Status == Account.AccountStatus.Activated)
+                .Select(account => account.Role).FirstOrDefault();
+
+            return groupAccount == role;
+        }
+
+        /// <summary>
+        /// Checks to see if the group has an activated account for the provided user.
+        /// </summary>
+        /// <param name="group">Group to check whether user is active in.</param>
+        /// <param name="user">The user to check for an account.</param>
+        /// <returns>True if the user is in the group with an active account, false otherwise.</returns>
+        public static bool IsActiveInGroup(this Group group, User user)
+        {
+            var accountExists = group.Accounts.Any(
+                account => account.User.Id == user.Id
+                && account.Status == Account.AccountStatus.Activated);
+
+            return accountExists;
+        }
+    }
+}
