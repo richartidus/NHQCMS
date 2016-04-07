@@ -22,13 +22,13 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         public void ByDate_GivenEntrySameAsDate_IncludesEntryInFilter()
         {
             var date = new DateTime(2016, 01, 03);
-            var mockLogEntry = new Mock<ILogEntry>();
-            mockLogEntry.Setup(entry => entry.Time).Returns(date);
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.Time = date;
 
             var query = new LogEntryQuery();
             query.Date = date.AddHours(3);
 
-            var isIncludedInDataSet = query.ByDate(mockLogEntry.Object);
+            var isIncludedInDataSet = query.ByDate(mockLogEntry);
 
             Assert.IsTrue(isIncludedInDataSet);
         }
@@ -41,13 +41,13 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         public void ByDate_GivenEntryDifferentToDate_ExcludesEntryInFilter()
         {
             var date = new DateTime(2016, 01, 03);
-            var mockLogEntry = new Mock<ILogEntry>();
-            mockLogEntry.Setup(entry => entry.Time).Returns(date);
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.Time = date;
 
             var query = new LogEntryQuery();
             query.Date = date.AddDays(10);
 
-            var isIncludedInDataset = query.ByDate(mockLogEntry.Object);
+            var isIncludedInDataset = query.ByDate(mockLogEntry);
 
             Assert.IsFalse(isIncludedInDataset);
         }
@@ -66,13 +66,13 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
                 LogType.Error
             };
 
-            var mockLogEntry = new Mock<ILogEntry>();
-            mockLogEntry.Setup(entry => entry.LogType).Returns(LogType.Info);
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.Level = "Info";
 
             var query = new LogEntryQuery();
             query.LogTypes = acceptedLogTypes;
 
-            var isIncludedInDataset = query.ByErrorType(mockLogEntry.Object);
+            var isIncludedInDataset = query.ByErrorType(mockLogEntry);
 
             Assert.IsTrue(isIncludedInDataset);
         }
@@ -91,13 +91,13 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
                 LogType.Error
             };
 
-            var mockLogEntry = new Mock<ILogEntry>();
-            mockLogEntry.Setup(entry => entry.LogType).Returns(LogType.Debug);
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.Level = "Debug";
 
             var query = new LogEntryQuery();
             query.LogTypes = acceptedLogtypes;
 
-            var isIncludedInDataset = query.ByErrorType(mockLogEntry.Object);
+            var isIncludedInDataset = query.ByErrorType(mockLogEntry);
 
             Assert.IsFalse(isIncludedInDataset);
         }
@@ -110,13 +110,13 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         public void ByErrorReference_GivenEntrySameErrorReference_IncludesEntryInFilter()
         {
             var errorReference = Guid.NewGuid().ToString();
-            var mockLogEntry = new Mock<ILogEntry>();
-            mockLogEntry.Setup(entry => entry.ErrorReference).Returns(errorReference);
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.ErrorReference = errorReference;
 
             var query = new LogEntryQuery();
             query.ErrorReference = errorReference;
 
-            var isIncludedInDataset = query.ByErrorReference(mockLogEntry.Object);
+            var isIncludedInDataset = query.ByErrorReference(mockLogEntry);
 
             Assert.IsTrue(isIncludedInDataset);
         }
@@ -129,13 +129,13 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         public void ByErrorReference_GivenEntryDifferentErrorReference_ExcludesEntryInFilter()
         {
             var errorReference = Guid.NewGuid().ToString();
-            var mockLogEntry = new Mock<ILogEntry>();
-            mockLogEntry.Setup(entry => entry.ErrorReference).Returns(errorReference);
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.ErrorReference = errorReference;
 
             var query = new LogEntryQuery();
             query.ErrorReference = Guid.NewGuid().ToString();
 
-            var isIncludedInDataset = query.ByErrorReference(mockLogEntry.Object);
+            var isIncludedInDataset = query.ByErrorReference(mockLogEntry);
 
             Assert.IsFalse(isIncludedInDataset);
         }
@@ -147,72 +147,131 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         public void ByErrorReference_GivenEntrySubSearchString_IncludesEntryIfReferenceContains()
         {
             var errorReference = Guid.NewGuid().ToString();
-            var mockLogEntry = new Mock<ILogEntry>();
-            mockLogEntry.Setup(entry => entry.ErrorReference).Returns(errorReference);
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.ErrorReference = errorReference;
 
             var query = new LogEntryQuery();
             query.ErrorReference = errorReference.Substring(1, 8);
 
-            var isIncludedInDataset = query.ByErrorReference(mockLogEntry.Object);
+            var isIncludedInDataset = query.ByErrorReference(mockLogEntry);
 
             Assert.IsTrue(isIncludedInDataset);
         }
 
         /// <summary>
         /// Ensure that the log entry is included within the filter if its entry time is before the <see cref="LogEntryQuery.FromTime"/>
-        /// value.
+        /// value specified within the query.
         /// </summary>
         [TestMethod]
         public void ByToTime_GivenEntry_IncludesEntryIfBeforeToTime()
         {
             var queryToTime = new DateTime(2016, 03, 01, 10, 30, 0);
             var entryTime = new DateTime(2016, 03, 01, 8, 30, 0);
-            var mockLogEntry = new Mock<ILogEntry>();
-            mockLogEntry.Setup(entry => entry.Time).Returns(entryTime);
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.Time = entryTime;
 
             var query = new LogEntryQuery();
             query.ToTime = queryToTime.TimeOfDay;
 
-            var isIncludedInDataset = query.ByToTime(mockLogEntry.Object);
+            var isIncludedInDataset = query.ByToTime(mockLogEntry);
 
             Assert.IsTrue(isIncludedInDataset);
         }
 
         /// <summary>
         /// Ensure that the log entry is not included within the filter if its entry time is after the
-        /// <see cref="LogEntryQuery.FromTime"/> value.
+        /// <see cref="LogEntryQuery.FromTime"/> value specified within the query.
         /// </summary>
         [TestMethod]
         public void ByToTime_GivenEntry_ExcludesEntryIfNotBeforeToTime()
         {
             var queryToTime = new DateTime(2016, 03, 01, 10, 30, 0);
             var entryTime = new DateTime(2016, 03, 01, 12, 30, 0);
-            var mockLogEntry = new Mock<ILogEntry>();
-            mockLogEntry.Setup(entry => entry.Time).Returns(entryTime);
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.Time = entryTime;
 
             var query = new LogEntryQuery();
             query.ToTime = queryToTime.TimeOfDay;
 
-            var isIncludedInDataset = query.ByToTime(mockLogEntry.Object);
+            var isIncludedInDataset = query.ByToTime(mockLogEntry);
 
             Assert.IsFalse(isIncludedInDataset);
         }
 
         /// <summary>
         /// Ensure that the log entry is included within the filter if its entry time is equal to the
-        /// <see cref="LogEntryQuery.ToTime"/> value.
+        /// <see cref="LogEntryQuery.ToTime"/> value specified within the query.
         /// </summary>
         [TestMethod]
         public void ByToTime_GivenEntry_IncludesEntryIfSameTime()
         {
             var queryToTime = new DateTime(2016, 03, 01, 10, 30, 0);
-            var mockLogEntry = new Mock<ILogEntry>();
-            mockLogEntry.Setup(entry => entry.Time).Returns(queryToTime);
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.Time = queryToTime;
 
             var query = new LogEntryQuery();
             query.ToTime = queryToTime.TimeOfDay;
 
-            var isIncludedInDataset = query.ByToTime(mockLogEntry.Object);
+            var isIncludedInDataset = query.ByToTime(mockLogEntry);
+
+            Assert.IsTrue(isIncludedInDataset);
+        }
+
+        /// <summary>
+        /// Ensure that the log entry is included within the filter if its entry time is later than the
+        /// <see cref="LogEntryQuery.FromTime"/> value.
+        /// </summary>
+        [TestMethod]
+        public void ByFromTime_GivenEntry_IncludesEntryIfLater()
+        {
+            var queryFromTime = new DateTime(2016, 03, 01, 8, 10, 0);
+            var logEntryFromTime = new DateTime(2016, 03, 01, 10, 10, 0);
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.Time = logEntryFromTime;
+
+            var query = new LogEntryQuery();
+            query.FromTime = queryFromTime.TimeOfDay;
+
+            var isIncludedInDataset = query.ByFromTime(mockLogEntry);
+
+            Assert.IsTrue(isIncludedInDataset);
+        }
+
+        /// <summary>
+        /// Ensure that the log entry is not included within the filter if its entry time is earlier than the
+        /// <see cref="LogEntryQuery.FromTime"/> value.
+        /// </summary>
+        [TestMethod]
+        public void ByFromTime_GivenEntry_ExcludesEntryIfNotLater()
+        {
+            var queryFromTime = new DateTime(2016, 03, 01, 10, 30, 0);
+            var logEntryFromTime = new DateTime(2016, 03, 01, 8, 30, 0);
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.Time = logEntryFromTime;
+
+            var query = new LogEntryQuery();
+            query.FromTime = queryFromTime.TimeOfDay;
+
+            var isIncludedInDataset = query.ByFromTime(mockLogEntry);
+
+            Assert.IsFalse(isIncludedInDataset);
+        }
+
+        /// <summary>
+        /// Ensure that the log entry is included within the filter if its entry time is the same as the
+        /// <see cref="LogEntryQuery.FromTime"/> value.
+        /// </summary>
+        [TestMethod]
+        public void ByFromTime_GivenEntry_IncludesEntryIfSameTime()
+        {
+            var queryFromTime = new DateTime(2016, 03, 01, 10, 0, 0);
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.Time = queryFromTime;
+
+            var query = new LogEntryQuery();
+            query.FromTime = queryFromTime.TimeOfDay;
+
+            var isIncludedInDataset = query.ByFromTime(mockLogEntry);
 
             Assert.IsTrue(isIncludedInDataset);
         }

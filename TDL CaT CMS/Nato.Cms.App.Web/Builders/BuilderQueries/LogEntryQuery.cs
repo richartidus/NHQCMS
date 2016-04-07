@@ -113,7 +113,14 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// filtered objects.</returns>
         public bool ByFromTime(ILogEntry entry)
         {
-            throw new NotImplementedException();
+            var filterBooking = false;
+            if (FromTime != null)
+            {
+                var entryTime = entry.Time.TimeOfDay;
+                filterBooking = FromTime <= entryTime;
+            }
+
+            return filterBooking;
         }
 
         /// <summary>
@@ -126,7 +133,7 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         public bool ByToTime(ILogEntry entry)
         {
             var filterBooking = false;
-            if (FromTime != null)
+            if (ToTime != null)
             {
                 var entryTime = entry.Time.TimeOfDay;
                 filterBooking = ToTime >= entryTime;
