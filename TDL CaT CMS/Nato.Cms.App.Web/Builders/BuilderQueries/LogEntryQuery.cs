@@ -14,54 +14,87 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// <summary>
         /// The default <see cref="Date"/> value for the query.
         /// </summary>
-        private DateTime _defaultDate = DateTime.UtcNow.Date;
+        private DateTime _date = DateTime.UtcNow.Date;
 
         /// <summary>
         /// The default <see cref="FromTime"/> value for the query.
         /// </summary>
-        private TimeSpan _defaultFromTime = GetDefaultFromTime();
+        private TimeSpan _fromTime = GetDefaultFromTime();
 
         /// <summary>
         /// The default <see cref="ToTime"/> value for the query.
         /// </summary>
-        private TimeSpan _defaultToTime = DateTime.UtcNow.TimeOfDay;
+        private TimeSpan _toTime = DateTime.UtcNow.TimeOfDay;
 
         /// <summary>
         /// The default <see cref="ErrorReference"/> value for the query.
         /// </summary>
-        private string _defaultErrorReference = string.Empty;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="LogEntryQuery"/> class.
-        /// </summary>
-        /// <remarks>Query properties are initialized with standard values.</remarks>
-        public LogEntryQuery()
-        {
-            Date = _defaultDate;
-            FromTime = _defaultFromTime;
-            ToTime = _defaultToTime;
-            ErrorReference = _defaultErrorReference;
-        }
+        private string _errorReference = string.Empty;
 
         /// <summary>
         /// Gets or sets the date that the logs will be retrieved for.
         /// </summary>
-        public DateTime Date { get; set; }
+        public DateTime Date
+        {
+            get
+            {
+                return _date;
+            }
+
+            set
+            {
+                _date = value;
+            }
+        }
 
         /// <summary>
         /// Gets or sets the starting time that the logs will be retrieved for.
         /// </summary>
-        public TimeSpan FromTime { get; set; }
+        public TimeSpan FromTime
+        {
+            get
+            {
+                return _fromTime;
+            }
+
+            set
+            {
+                ValidateFromTime(value);
+                _fromTime = value;
+            }
+        }
 
         /// <summary>
         /// Gets or sets the ending time that the logs will be retrieved for.
         /// </summary>
-        public TimeSpan ToTime { get; set; }
+        public TimeSpan ToTime
+        {
+            get
+            {
+                return _toTime;
+            }
+
+            set
+            {
+                _toTime = value;
+            }
+        }
 
         /// <summary>
         /// Gets or sets the error reference that the logs will be retrieved for.
         /// </summary>
-        public string ErrorReference { get; set; }
+        public string ErrorReference
+        {
+            get
+            {
+                return _errorReference;
+            }
+
+            set
+            {
+                _errorReference = value;
+            }
+        }
 
         /// <summary>
         /// Gets or sets the types of log that the logs will be retrieved for.
@@ -172,6 +205,21 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
             }
 
             return defaultFromTime;
+        }
+
+        /// <summary>
+        /// Validate a value that is being provided as a new <see cref="FromTime"/> value.
+        /// </summary>
+        /// <param name="fromTimevalue">Value that has been provided as a new <see cref="FromTime"/> value.</param>
+        /// <exception cref="ArgumentException">Thrown when the value is greater or equal to the <see cref="FromTime"/> property.</exception>
+        private void ValidateFromTime(TimeSpan fromTimevalue)
+        {
+            if (fromTimevalue >= ToTime)
+            {
+                throw new ArgumentException(
+                    $"{nameof(FromTime)} must be greater than {nameof(ToTime)}",
+                    nameof(FromTime));
+            }
         }
     }
 }
