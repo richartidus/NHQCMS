@@ -1,12 +1,17 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Net.Mail;
+using System.Reflection;
 using Moq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -54,8 +59,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var groups = new List<Group>
             {
-                new CapabilityTeam("Test Group 1", 1),
-                new CapabilityTeam("Test Group 2", 2)
+                new CapabilityTeam("Test Group 1", 1) { SupportStaff = DocumentOwnerModels.GetValidSupportStaff() },
+                new CapabilityTeam("Test Group 2", 2) { SupportStaff = DocumentOwnerModels.GetValidSupportStaff() }
             };
 
             return groups;
@@ -314,6 +319,81 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                     });
 
             return mockMailHandler;
+        }
+
+        /// <summary>
+        /// Gets a mocked URL service that returns URLs.
+        /// </summary>
+        /// <returns>Mocked URL service.</returns>
+        public static Mock<IUrlService> GetMockedUrlService()
+        {
+            var mockUrlService = new Mock<IUrlService>();
+            mockUrlService.Setup(
+                service => service.GetAbsoluteUrl(It.IsAny<string>(), It.IsAny<string>(), It.IsAny<object>()))
+                .Returns(
+                    (string controller, string action, object routeValues) =>
+                    {
+                        var queryValues = string.Empty;
+
+                        var routeValuesType = routeValues.GetType();
+                        var routeValueProperties = new List<PropertyInfo>(routeValuesType.GetProperties());
+
+                        foreach (var property in routeValueProperties)
+                        {
+                            var value = Convert.ToString(property.GetValue(routeValues, null));
+                            queryValues += property.Name + "=" + value + "&";
+                        }
+
+                        queryValues = queryValues.TrimEnd('&');
+
+                        return string.Format("http://testdomain.local/{0}/{1}?{2}", controller, action, queryValues);
+                    });
+
+            return mockUrlService;
+        }
+
+        /// <summary>
+        /// Gets <see cref="WorkflowWithMockedRepos"/> with the repository properties mocked.
+        /// </summary>
+        /// <returns>Object containing mocked repositories to use in a work flow.</returns>
+        public static WorkflowWithMockedRepos GetPreparedReposForMockWorkflow()
+        {
+            var mockUrlService = GetMockedUrlService();
+            var mockMailHandler = GetMockedMailHandler();
+
+            var mockRankTitleRepo = GetPreparedMockNatoRankTitleRepository();
+            var mockNationRepo = GetPreparedMockNationRepo();
+            var mockSupportStaffRepo = GetPreparedMockSupportStaffRepo();
+            var mockNatoOrganisationRepo = GetPreparedMockNatoBodyRepo();
+            var mockNatoAgencyRepo = GetPreparedMockNatoAgencyRepo();
+            var mockAccountRepo = GetPreparedMockAccountRepository();
+            var mockGroupRepo = GetPreparedMockGroupRepository();
+            var mockUserRepo = new Mock<GenericRepository<User>>();
+            var mockNotificationRepo = new Mock<GenericRepository<Notification>>();
+
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(mockRankTitleRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNationRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockSupportStaffRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNatoOrganisationRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockAccountRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNotificationRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNatoAgencyRepo.Object);
+
+            var workflowTestObject = new WorkflowWithMockedRepos
+            {
+                MockUnitOfWork = mockUnitOfWork,
+                MockRankTitleRepo = mockRankTitleRepo,
+                MockNationRepo = mockNationRepo,
+                MockUserRepo = mockUserRepo,
+                MockAccountRepo = mockAccountRepo,
+                MockUrlService = mockUrlService,
+                MockMailHandler = mockMailHandler
+            };
+
+            return workflowTestObject;
         }
     }
 }

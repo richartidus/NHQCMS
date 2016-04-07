@@ -4,6 +4,7 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
@@ -316,7 +317,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (RequestIsForSupportStaff(request))
             {
-                role = Role.GroupManager;
+                role = GetSupportStaffRole(request);
             }
             else
             {
@@ -324,6 +325,23 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
 
             return role;
+        }
+
+        /// <summary>
+        /// Gets the role for a support staff request.
+        /// </summary>
+        /// <param name="request">Request to get the role from.</param>
+        /// <returns>Role for support staff.</returns>
+        private Role GetSupportStaffRole(IAccessRequest request)
+        {
+            switch (request.UserType)
+            {
+                case Role.GroupManager:
+                case Role.NatoUser:
+                    return request.UserType.Value;
+                default:
+                    throw new InvalidRoleException("Invalid user type for a Support Staff request.");
+            }
         }
 
         /// <summary>

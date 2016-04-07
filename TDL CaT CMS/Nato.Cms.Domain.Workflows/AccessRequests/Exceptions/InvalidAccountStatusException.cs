@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Domain.Workflows.AccessRequests
+namespace Nato.Cms.Domain.Workflows.AccessRequests.Exceptions
 {
     /// <summary>
     /// Exception thrown when an account is not the correct status for the action being performed.
