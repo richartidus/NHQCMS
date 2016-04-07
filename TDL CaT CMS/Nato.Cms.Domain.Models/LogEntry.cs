@@ -10,6 +10,15 @@ namespace Nato.Cms.Domain.Models
     public class LogEntry : DataStoreEntityBase, ILogEntry
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="LogEntry"/> class.
+        /// </summary>
+        /// <param name="id">Unique identifier for the entity.</param>
+        public LogEntry(int id = 0)
+            : base(id)
+        {
+        }
+
+        /// <summary>
         /// Gets or sets the time the event occurred at.
         /// </summary>
         public DateTime Time { get; set; }
