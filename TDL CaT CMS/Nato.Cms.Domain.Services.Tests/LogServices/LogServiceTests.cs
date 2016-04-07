@@ -19,6 +19,16 @@ namespace Nato.Cms.Domain.Services.Tests.LogServices
     public class LogServiceTests
     {
         /// <summary>
+        /// Mock unit of work, used to simulate database interaction.
+        /// </summary>
+        private Mock<UnitOfWork> _unitOfWork;
+
+        /// <summary>
+        /// The entities that are returned by the <see cref="_unitOfWork"/>.
+        /// </summary>
+        private IEnumerable<LogEntry> _repositoryEntities;
+
+        /// <summary>
         /// Ensures that an <see cref="ArgumentNullException"/> is thrown when a null <see cref="UnitOfWork"/>
         /// is provided as a constructor argument.
         /// </summary>
@@ -42,20 +52,44 @@ namespace Nato.Cms.Domain.Services.Tests.LogServices
         [TestMethod]
         public void GetLogsByErrorReference_GivenEmptyErrorReference_ReturnsNoEntites()
         {
-            var unitOfWork = new Mock<UnitOfWork>();
-            var entities = new List<LogEntry>
+            var logService = new LogService(_unitOfWork.Object);
+            var retrievedLogEntities = logService.GetLogsByErrorReference(string.Empty);
+
+            Assert.IsTrue(retrievedLogEntities.Count() == 0);
+        }
+
+        /// <summary>
+        /// Ensures that providing an error reference to the service returns entities with that error reference.
+        /// </summary>
+        [TestMethod]
+        public void GetLogsByErrorReference_GivenEmptyErrorReference_ReturnsEntities()
+        {
+            var logService = new LogService(_unitOfWork.Object);
+            var errorReference = _repositoryEntities.First().ErrorReference;
+            var retrievedLogEntities = logService.GetLogsByErrorReference(errorReference);
+
+            Assert.IsTrue(retrievedLogEntities.Count() == 1);
+            Assert.AreEqual(errorReference, retrievedLogEntities.First().ErrorReference);
+        }
+
+        /// <summary>
+        /// Setup the <see cref="_unitOfWork"/> value at the start of each test.
+        /// </summary>
+        [TestInitialize]
+        public void SetupUnitOfWork()
+        {
+            _repositoryEntities = new List<LogEntry>()
             {
-                LogEntryModels.GetValidLogEntry(1),
-                LogEntryModels.GetValidLogEntry(2),
-                LogEntryModels.GetValidLogEntry(3)
+                LogEntryModels.GetValidLogEntry(1, "Warn", Guid.NewGuid().ToString()),
+                LogEntryModels.GetValidLogEntry(2, "Info", Guid.NewGuid().ToString()),
+                LogEntryModels.GetValidLogEntry(3, "Error", Guid.NewGuid().ToString()),
+                LogEntryModels.GetValidLogEntry(4, "Warn", Guid.NewGuid().ToString()),
+                LogEntryModels.GetValidLogEntry(5, "Warn", Guid.NewGuid().ToString())
             };
 
-            var repo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<LogEntry>, LogEntry>(entities);
-            unitOfWork.RegisterMockRepository(repo.Object);
-
-            var logService = new LogService(unitOfWork.Object);
-            var retrievedLogEntities = logService.GetLogsByErrorReference(string.Empty);
-            Assert.IsTrue(retrievedLogEntities.Count() == 0);
+            var repository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<LogEntry>, LogEntry>(_repositoryEntities);
+            _unitOfWork = new Mock<UnitOfWork>();
+            _unitOfWork.RegisterMockRepository(repository.Object);
         }
     }
 }
