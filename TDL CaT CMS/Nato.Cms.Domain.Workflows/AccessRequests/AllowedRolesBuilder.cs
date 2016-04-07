@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
@@ -33,7 +35,21 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             Validate();
 
-            return new List<Role>();
+            var allowedRoles = new List<Role>();
+
+            switch (_accessRequest.Status)
+            {
+                case User.Statuses.Industry:
+                case User.Statuses.National:
+                    allowedRoles.Add(Role.NatoHeadOfDelegation);
+                    break;
+                case null:
+                    break;
+                default:
+                    throw new NotImplementedException($"{_accessRequest.Status} not implemented.");
+            }
+
+            return allowedRoles;
         }
 
         /// <summary>
