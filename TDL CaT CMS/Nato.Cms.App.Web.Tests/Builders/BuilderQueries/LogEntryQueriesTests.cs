@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         [TestMethod]
         public void ByDate_GivenEntrySameAsDate_IncludesEntryInFilter()
         {
-            var date = new DateTime(2016, 01, 03);
+            var date = DateTime.UtcNow;
             var mockLogEntry = new LogEntry();
             mockLogEntry.Time = date;
 
@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         [TestMethod]
         public void ByDate_GivenEntryDifferentToDate_ExcludesEntryInFilter()
         {
-            var date = new DateTime(2016, 01, 03);
+            var date = DateTime.UtcNow;
             var mockLogEntry = new LogEntry();
             mockLogEntry.Time = date;
 
@@ -165,8 +165,8 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         [TestMethod]
         public void ByToTime_GivenEntry_IncludesEntryIfBeforeToTime()
         {
-            var queryToTime = new DateTime(2016, 03, 01, 10, 30, 0);
-            var entryTime = new DateTime(2016, 03, 01, 8, 30, 0);
+            var queryToTime = DateTime.UtcNow.AddHours(2);
+            var entryTime = DateTime.UtcNow.AddHours(1);
             var mockLogEntry = new LogEntry();
             mockLogEntry.Time = entryTime;
 
@@ -185,8 +185,8 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         [TestMethod]
         public void ByToTime_GivenEntry_ExcludesEntryIfNotBeforeToTime()
         {
-            var queryToTime = new DateTime(2016, 03, 01, 10, 30, 0);
-            var entryTime = new DateTime(2016, 03, 01, 12, 30, 0);
+            var queryToTime = DateTime.UtcNow.AddHours(1);
+            var entryTime = DateTime.UtcNow.AddHours(2);
             var mockLogEntry = new LogEntry();
             mockLogEntry.Time = entryTime;
 
@@ -205,7 +205,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         [TestMethod]
         public void ByToTime_GivenEntry_IncludesEntryIfSameTime()
         {
-            var queryToTime = new DateTime(2016, 03, 01, 10, 30, 0);
+            var queryToTime = DateTime.UtcNow.AddHours(1);
             var mockLogEntry = new LogEntry();
             mockLogEntry.Time = queryToTime;
 
@@ -224,8 +224,8 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         [TestMethod]
         public void ByFromTime_GivenEntry_IncludesEntryIfLater()
         {
-            var queryFromTime = new DateTime(2016, 03, 01, 8, 10, 0);
-            var logEntryFromTime = new DateTime(2016, 03, 01, 10, 10, 0);
+            var queryFromTime = DateTime.UtcNow.AddHours(-2);
+            var logEntryFromTime = DateTime.UtcNow.AddHours(-1);
             var mockLogEntry = new LogEntry();
             mockLogEntry.Time = logEntryFromTime;
 
@@ -244,8 +244,8 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         [TestMethod]
         public void ByFromTime_GivenEntry_ExcludesEntryIfNotLater()
         {
-            var queryFromTime = new DateTime(2016, 03, 01, 10, 30, 0);
-            var logEntryFromTime = new DateTime(2016, 03, 01, 8, 30, 0);
+            var queryFromTime = DateTime.UtcNow.AddHours(-1);
+            var logEntryFromTime = DateTime.UtcNow.AddHours(-2);
             var mockLogEntry = new LogEntry();
             mockLogEntry.Time = logEntryFromTime;
 
@@ -264,7 +264,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         [TestMethod]
         public void ByFromTime_GivenEntry_IncludesEntryIfSameTime()
         {
-            var queryFromTime = new DateTime(2016, 03, 01, 10, 0, 0);
+            var queryFromTime = DateTime.UtcNow.AddHours(-1);
             var mockLogEntry = new LogEntry();
             mockLogEntry.Time = queryFromTime;
 
