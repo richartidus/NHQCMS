@@ -275,5 +275,25 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
 
             Assert.IsTrue(isIncludedInDataset);
         }
+
+        /// <summary>
+        /// Ensure that a <see cref="ArgumentException"/> is thrown when the <see cref="LogEntryQuery.FromTime"/> value
+        /// provided is greater than the <see cref="LogEntryQuery.ToTime"/> property.
+        /// </summary>
+        [TestMethod]
+        public void ByFromTime_ChangeTimeToBeLargerThanToTime()
+        {
+            var query = new LogEntryQuery();
+            try
+            {
+                query.ToTime = new TimeSpan(8, 30, 0);
+                query.FromTime = new TimeSpan(10, 30, 0);
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException ex)
+            {
+                Assert.AreEqual(ex.ParamName, "FromTime");
+            }
+        }
     }
 }
