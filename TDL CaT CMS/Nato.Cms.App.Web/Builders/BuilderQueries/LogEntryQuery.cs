@@ -76,6 +76,7 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
 
             set
             {
+                ValidateToTime(value);
                 _toTime = value;
             }
         }
@@ -110,13 +111,7 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// filtered objects.</returns>
         public bool ByDate(ILogEntry entry)
         {
-            var filterBooking = false;
-            if (Date != null)
-            {
-                filterBooking = entry.Time.Date == Date.Date;
-            }
-
-            return filterBooking;
+            return entry.Time.Date == Date.Date;
         }
 
         /// <summary>
@@ -165,14 +160,7 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// filtered objects.</returns>
         public bool ByToTime(ILogEntry entry)
         {
-            var filterBooking = false;
-            if (ToTime != null)
-            {
-                var entryTime = entry.Time.TimeOfDay;
-                filterBooking = ToTime >= entryTime;
-            }
-
-            return filterBooking;
+            return ToTime >= entry.Time.TimeOfDay;
         }
 
         /// <summary>
