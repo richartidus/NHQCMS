@@ -281,18 +281,41 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         /// provided is greater than the <see cref="LogEntryQuery.ToTime"/> property.
         /// </summary>
         [TestMethod]
-        public void ByFromTime_ChangeTimeToBeLargerThanToTime()
+        public void ByFromTime_ChangeTimeToBeLargerThanToTime_ThrowsArgumentException()
         {
             var query = new LogEntryQuery();
+            var fromTime = DateTime.UtcNow.AddHours(2);
+            var toTime = DateTime.UtcNow.AddHours(1);
             try
             {
-                query.ToTime = new TimeSpan(8, 30, 0);
-                query.FromTime = new TimeSpan(10, 30, 0);
+                query.FromTime = fromTime.TimeOfDay;
+                query.ToTime = toTime.TimeOfDay;
                 Assert.Fail($"{nameof(ArgumentException)} not thrown.");
             }
             catch (ArgumentException ex)
             {
-                Assert.AreEqual(ex.ParamName, "FromTime");
+                Assert.AreEqual(nameof(LogEntryQuery.FromTime), ex.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensure that a <see cref="ArgumentException"/> is thrown when the <see cref="LogEntryQuery.FromTime"/> value
+        /// provided it is equal to the <see cref="LogEntryQuery.ToTime"/> property.
+        /// </summary>
+        [TestMethod]
+        public void ByFromTime_ChangeTimeToBeTheSameThanToTime_ThrowsArgumentException()
+        {
+            var query = new LogEntryQuery();
+            var time = DateTime.UtcNow.AddHours(2);
+            try
+            {
+                query.ToTime = time.TimeOfDay;
+                query.FromTime = time.TimeOfDay;
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException ex)
+            {
+                Assert.AreEqual(nameof(LogEntryQuery.FromTime), ex.ParamName);
             }
         }
     }

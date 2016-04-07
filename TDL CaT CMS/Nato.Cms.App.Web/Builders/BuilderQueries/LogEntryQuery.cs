@@ -210,15 +210,30 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// <summary>
         /// Validate a value that is being provided as a new <see cref="FromTime"/> value.
         /// </summary>
-        /// <param name="fromTimevalue">Value that has been provided as a new <see cref="FromTime"/> value.</param>
-        /// <exception cref="ArgumentException">Thrown when the value is greater or equal to the <see cref="FromTime"/> property.</exception>
-        private void ValidateFromTime(TimeSpan fromTimevalue)
+        /// <param name="fromTimeValue">Value that has been provided as a new <see cref="FromTime"/> value.</param>
+        /// <exception cref="ArgumentException">Thrown when the value is greater or equal to the <see cref="ToTime"/> property.</exception>
+        private void ValidateFromTime(TimeSpan fromTimeValue)
         {
-            if (fromTimevalue >= ToTime)
+            if (fromTimeValue >= ToTime)
             {
                 throw new ArgumentException(
                     $"{nameof(FromTime)} must be greater than {nameof(ToTime)}",
                     nameof(FromTime));
+            }
+        }
+
+        /// <summary>
+        /// Validate a value that is being provided as a new <see cref="ToTime"/> value.
+        /// </summary>
+        /// <param name="toTimeValue">Value that has been provided as a new <see cref="ToTime"/> value.</param>
+        /// <exception cref="ArgumentException">Thrown when the value is lesser or equal to the <see cref="FromTime"/> property.</exception>
+        private void ValidateToTime(TimeSpan toTimeValue)
+        {
+            if (toTimeValue <= FromTime)
+            {
+                throw new ArgumentException(
+                    $"{nameof(ToTime)} must be greater than {nameof(FromTime)}",
+                    nameof(ToTime));
             }
         }
     }
