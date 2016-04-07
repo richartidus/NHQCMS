@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.Builders
     /// <summary>
     /// Builder for a <see cref="ILogEntriesQuery"/> result set.
     /// </summary>
-    internal class LogEntryQueryBuilder
+    public class LogEntryQueryBuilder
     {
         /// <summary>
         /// List of filters to be run against the returned data set from the database.
@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Services.Builders
         {
             if (unitOfWork == null)
             {
-                throw new ArgumentNullException("Unit of work cannot be null.", nameof(unitOfWork));
+                throw new ArgumentNullException(nameof(unitOfWork), "Unit of work cannot be null.");
             }
 
             _unitOfwork = unitOfWork;
