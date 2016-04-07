@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// <summary>
         /// The default <see cref="FromTime"/> value for the query.
         /// </summary>
-        private TimeSpan _defaultFromTime = new TimeSpan(DateTime.UtcNow.Hour - 1, DateTime.UtcNow.Minute, DateTime.UtcNow.Second);
+        private TimeSpan _defaultFromTime = GetDefaultFromTime();
 
         /// <summary>
         /// The default <see cref="ToTime"/> value for the query.
@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         public string ErrorReference { get; set; }
 
         /// <summary>
-        /// Gets the types of log that the logs will be retrieved for.
+        /// Gets or sets the types of log that the logs will be retrieved for.
         /// </summary>
         public IEnumerable<LogType> LogTypes { get; set; } = new List<LogType>();
 
@@ -152,6 +152,26 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         public bool ByErrorReference(ILogEntry entry)
         {
             return entry.ErrorReference.Contains(ErrorReference);
+        }
+
+        /// <summary>
+        /// Retrieve the default <see cref="FromTime"/> value.
+        /// </summary>
+        /// <returns>Default <see cref="FromTime"/> value.</returns>
+        /// <remarks>Default time is -1 hour from the current time. If the hours property is less than 1,
+        /// the time is set to 0:00:00.</remarks>
+        private static TimeSpan GetDefaultFromTime()
+        {
+            var defaultFromTime = new TimeSpan(0, 0, 0);
+            if (DateTime.UtcNow.TimeOfDay.Hours > 0)
+            {
+                defaultFromTime = new TimeSpan(
+                    DateTime.UtcNow.Hour - 1,
+                    DateTime.UtcNow.Minute,
+                    DateTime.UtcNow.Second);
+            }
+
+            return defaultFromTime;
         }
     }
 }
