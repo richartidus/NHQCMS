@@ -103,62 +103,6 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         }
 
         /// <summary>
-        /// Ensure that the log entry is included within the filter if it has the same error reference as the
-        /// <see cref="LogEntryQuery.ErrorReference"/> specified in the query.
-        /// </summary>
-        [TestMethod]
-        public void ByErrorReference_GivenEntrySameErrorReference_IncludesEntryInFilter()
-        {
-            var errorReference = Guid.NewGuid().ToString();
-            var mockLogEntry = new LogEntry();
-            mockLogEntry.ErrorReference = errorReference;
-
-            var query = new LogEntryQuery();
-            query.ErrorReference = errorReference;
-
-            var isIncludedInDataset = query.ByErrorReference(mockLogEntry);
-
-            Assert.IsTrue(isIncludedInDataset);
-        }
-
-        /// <summary>
-        /// Ensure that the log entry is not included within the filter if it does not have the same error reference as the
-        /// <see cref="LogEntryQuery.ErrorReference"/> specified in the query.
-        /// </summary>
-        [TestMethod]
-        public void ByErrorReference_GivenEntryDifferentErrorReference_ExcludesEntryInFilter()
-        {
-            var errorReference = Guid.NewGuid().ToString();
-            var mockLogEntry = new LogEntry();
-            mockLogEntry.ErrorReference = errorReference;
-
-            var query = new LogEntryQuery();
-            query.ErrorReference = Guid.NewGuid().ToString();
-
-            var isIncludedInDataset = query.ByErrorReference(mockLogEntry);
-
-            Assert.IsFalse(isIncludedInDataset);
-        }
-
-        /// <summary>
-        /// Ensure that the log entry is included within the filter if the query contains a partial error reference value.
-        /// </summary>
-        [TestMethod]
-        public void ByErrorReference_GivenEntrySubSearchString_IncludesEntryIfReferenceContains()
-        {
-            var errorReference = Guid.NewGuid().ToString();
-            var mockLogEntry = new LogEntry();
-            mockLogEntry.ErrorReference = errorReference;
-
-            var query = new LogEntryQuery();
-            query.ErrorReference = errorReference.Substring(1, 8);
-
-            var isIncludedInDataset = query.ByErrorReference(mockLogEntry);
-
-            Assert.IsTrue(isIncludedInDataset);
-        }
-
-        /// <summary>
         /// Ensure that the log entry is included within the filter if its entry time is before the <see cref="LogEntryQuery.FromTime"/>
         /// value specified within the query.
         /// </summary>

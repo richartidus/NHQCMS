@@ -82,22 +82,6 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         }
 
         /// <summary>
-        /// Gets or sets the error reference that the logs will be retrieved for.
-        /// </summary>
-        public string ErrorReference
-        {
-            get
-            {
-                return _errorReference;
-            }
-
-            set
-            {
-                _errorReference = value;
-            }
-        }
-
-        /// <summary>
         /// Gets or sets the types of log that the logs will be retrieved for.
         /// </summary>
         public IEnumerable<LogType> LogTypes { get; set; } = new List<LogType>();
@@ -161,18 +145,6 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         public bool ByToTime(ILogEntry entry)
         {
             return ToTime >= entry.Time.TimeOfDay;
-        }
-
-        /// <summary>
-        /// Provide a boolean value as to whether an entry
-        /// should be contained within the returned filtered objects via an error reference value.
-        /// </summary>
-        /// <param name="entry">Log Entry to determine filter compliance for.</param>
-        /// <returns>Boolean value as to whether an entry should be contained within the
-        /// returned filtered objects.</returns>
-        public bool ByErrorReference(ILogEntry entry)
-        {
-            return entry.ErrorReference.Contains(ErrorReference);
         }
 
         /// <summary>
