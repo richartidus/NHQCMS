@@ -53,6 +53,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Gets or sets the <see cref="Group"/> the support staff works for.
+        /// </summary>
+        public virtual Group Group { get; set; }
+
+        /// <summary>
         /// Gets the name of the support staff team.
         /// </summary>
         /// <returns>The name of the support staff team.</returns>
