@@ -1,8 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -12,9 +15,30 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     public class AllowedRolesBuilder
     {
         /// <summary>
+        /// Repository to use for accessing <see cref="Group"/> models.
+        /// </summary>
+        private readonly GenericRepository<Group> _groupRepository;
+
+        /// <summary>
+        /// Repository to use for accessing <see cref="Nation"/> models.
+        /// </summary>
+        private readonly GenericRepository<Nation> _nationRepository;
+
+        /// <summary>
         /// The access request to get roles for.
         /// </summary>
         private IAccessRequest _accessRequest;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AllowedRolesBuilder"/> class.
+        /// </summary>
+        /// <param name="groupRepository">Repository to use for accessing <see cref="Group"/> models.</param>
+        /// <param name="nationRepository">Repository to use for accessing <see cref="Nation"/> models.</param>
+        public AllowedRolesBuilder(GenericRepository<Group> groupRepository, GenericRepository<Nation> nationRepository)
+        {
+            _groupRepository = groupRepository;
+            _nationRepository = nationRepository;
+        }
 
         /// <summary>
         /// Sets the access request to use in the builder.
@@ -35,18 +59,44 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             Validate();
 
-            var allowedRoles = new List<Role>();
+            IEnumerable<Role> allowedRoles = new List<Role>();
 
             switch (_accessRequest.Status)
             {
                 case User.Statuses.Industry:
                 case User.Statuses.National:
-                    allowedRoles.Add(Role.NatoHeadOfDelegation);
+                    allowedRoles = GetNonNatoRoles();
                     break;
                 case null:
                     break;
                 default:
                     throw new NotImplementedException($"{_accessRequest.Status} not implemented.");
+            }
+
+            return allowedRoles;
+        }
+
+        /// <summary>
+        /// Gets roles for access requests where <see cref="IAccessRequest.Status"/> is non-NATO.
+        /// </summary>
+        /// <returns>Allowed roles for the access request.</returns>
+        private IEnumerable<Role> GetNonNatoRoles()
+        {
+            IEnumerable<Role> allowedRoles = new List<Role>();
+
+            if (_accessRequest.GroupId.HasValue)
+            {
+                var targetGroup = _groupRepository.Get(_accessRequest.GroupId.Value);
+                var targetNation = _nationRepository.Get(_accessRequest.NationId);
+
+                if (targetGroup.GetNationsWithActiveHod().Contains(targetNation))
+                {
+                    allowedRoles = new[] { Role.NatoHeadOfDelegation, Role.NatoUser };
+                }
+                else
+                {
+                    allowedRoles = new[] { Role.NatoHeadOfDelegation };
+                }
             }
 
             return allowedRoles;

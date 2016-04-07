@@ -1,6 +1,9 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -22,7 +25,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void Build_BlankRequest_NoRoles()
         {
             var request = new AccessRequest();
-            var builder = new AllowedRolesBuilder();
+            var builder = GetBuilderWithRepositories();
 
             var allowedRoles = builder
                 .SetAccessRequest(request)
@@ -39,7 +42,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Build_NullRequest_Throws()
         {
-            var builder = new AllowedRolesBuilder();
+            var builder = GetBuilderWithRepositories();
 
             try
             {
@@ -66,7 +69,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 GroupId = GroupModels.GetValidGroup().Id,
                 NationId = NationModels.GetValidNation().Id
             };
-            var builder = new AllowedRolesBuilder();
+            var builder = GetBuilderWithRepositories();
 
             var allowedRoles = builder
                 .SetAccessRequest(request)
@@ -74,6 +77,83 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var singleRole = allowedRoles.Single();
             Assert.AreEqual(Role.NatoHeadOfDelegation, singleRole);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="AllowedRolesBuilder.Build"/> returns the
+        /// Head of Delegation and User role if the request is non-NATO and there is
+        /// an existing HoD for the nationality in the group.
+        /// </summary>
+        [TestMethod]
+        public void Build_NonNatoRequestWithExistingHod_HodAndUser()
+        {
+            var expectedRoles = new List<Role>
+            {
+                Role.NatoHeadOfDelegation,
+                Role.NatoUser
+            };
+
+            var builder = GetBuilderWithRepositories(GetGroupRepositoryWithHodAccount());
+            var request = new AccessRequest
+            {
+                Status = User.Statuses.Industry,
+                GroupId = GroupModels.GetValidGroup().Id,
+                NationId = NationModels.GetValidNation().Id
+            };
+
+            var allowedRoles = builder
+                .SetAccessRequest(request)
+                .Build();
+
+            CollectionAssert.AreEquivalent(expectedRoles, allowedRoles.ToList());
+        }
+
+        /// <summary>
+        /// Gets a group repository with a group containing a Head of Delegation user account in it.
+        /// </summary>
+        /// <returns>Group repository.</returns>
+        private static GenericRepository<Group> GetGroupRepositoryWithHodAccount()
+        {
+            var groupWithExistingHodForNationality = GroupModels.GetValidGroup();
+            groupWithExistingHodForNationality.Accounts = new List<Account>
+            {
+                new Account
+                {
+                    Role = Role.NatoHeadOfDelegation,
+                    Status = Account.AccountStatus.Activated,
+                    User = UserModels.GetValidUser()
+                }
+            };
+
+            var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { groupWithExistingHodForNationality });
+
+            return mockGroupRepository.Object;
+        }
+
+        /// <summary>
+        /// Gets a builder with mocked repositories.
+        /// </summary>
+        /// <param name="groupRepository">Repository to use as the mock group repository.</param>
+        /// <param name="nationRepository">Repository to use as the mock nation repository.</param>
+        /// <returns>Builder with sample repositories.</returns>
+        private static AllowedRolesBuilder GetBuilderWithRepositories(
+            GenericRepository<Group> groupRepository = null,
+            GenericRepository<Nation> nationRepository = null)
+        {
+            if (groupRepository == null)
+            {
+                groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                    new[] { GroupModels.GetValidGroup() }).Object;
+            }
+
+            if (nationRepository == null)
+            {
+                nationRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(
+                    new[] { NationModels.GetValidNation() }).Object;
+            }
+
+            return new AllowedRolesBuilder(groupRepository, nationRepository);
         }
     }
 }
