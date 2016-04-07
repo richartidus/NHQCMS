@@ -176,7 +176,6 @@
     <Compile Include="App_Start\FilterConfig.cs" />
     <Compile Include="App_Start\LessTransform.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
-    <Compile Include="Builders\Exceptions\BuilderException.cs" />
     <Compile Include="Builders\MilitaryServiceViewModelBuilder.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
     <Compile Include="Controllers\ActionItemController.cs" />

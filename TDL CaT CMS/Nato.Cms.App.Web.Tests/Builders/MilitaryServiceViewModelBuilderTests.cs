@@ -1,6 +1,6 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Builders;
-using Nato.Cms.App.Web.Builders.Exceptions;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests.MockModels;
 

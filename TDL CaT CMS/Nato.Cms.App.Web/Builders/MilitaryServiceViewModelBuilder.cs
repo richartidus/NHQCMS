@@ -1,5 +1,5 @@
-﻿using Nato.Cms.App.Web.Builders.Exceptions;
-using Nato.Cms.App.Web.Models;
+﻿using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Builders
