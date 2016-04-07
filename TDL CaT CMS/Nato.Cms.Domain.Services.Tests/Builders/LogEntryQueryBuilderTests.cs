@@ -80,6 +80,23 @@ namespace Nato.Cms.Domain.Services.Tests.Builders
         }
 
         /// <summary>
+        /// Ensure that providing an error reference before calling <see cref="LogEntryQueryBuilder.Build"/>
+        /// filters the data set as expected.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenErrorReference_ReturnsFilteredEntities()
+        {
+            var errorReference = _repositoryEntities.First().ErrorReference;
+            var builder = new LogEntryQueryBuilder(_unitOfWork.Object);
+            var entries = builder
+                .WithErrorReference(errorReference)
+                .Build();
+
+            Assert.IsNotNull(entries.SingleOrDefault());
+            Assert.AreEqual(errorReference, entries.SingleOrDefault().ErrorReference);
+        }
+
+        /// <summary>
         /// Setup the <see cref="_unitOfWork"/> value at the start of each test.
         /// </summary>
         [TestInitialize]
