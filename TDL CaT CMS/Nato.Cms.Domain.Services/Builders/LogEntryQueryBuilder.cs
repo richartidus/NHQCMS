@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Services.Builders
         /// <returns>Builder with the error reference filter applied.</returns>
         public LogEntryQueryBuilder WithErrorReference(string errorReference)
         {
-            _filters.Add((entry) => errorReference == entry.ErrorReference);
+            _filters.Add((entry) => entry.ErrorReference.Contains(errorReference));
 
             return this;
         }
