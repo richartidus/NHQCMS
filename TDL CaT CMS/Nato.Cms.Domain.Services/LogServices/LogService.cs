@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.Builders;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Services.LogServices
@@ -16,6 +17,8 @@ namespace Nato.Cms.Domain.Services.LogServices
         /// </summary>
         private readonly UnitOfWork _unitOfwork;
 
+        private readonly LogEntryQueryBuilder _logEntryQueryBuilder;
+
         /// <summary>
         /// Initializes a new instance of the <see cref="LogService"/> class.
         /// </summary>
@@ -28,6 +31,7 @@ namespace Nato.Cms.Domain.Services.LogServices
             }
 
             _unitOfwork = unitOfWork;
+            _logEntryQueryBuilder = new LogEntryQueryBuilder(unitOfWork);
         }
 
         /// <summary>
@@ -35,9 +39,30 @@ namespace Nato.Cms.Domain.Services.LogServices
         /// </summary>
         /// <param name="query">Query to filter the log entries by.</param>
         /// <returns>Logs that have been filtered via the query provided.</returns>
-        public IEnumerable<ILogEntry> GetLogs(ILogEntriesQuery query)
+        public IEnumerable<ILogEntry> GetLogsByQuery(ILogEntriesQuery query)
         {
-            throw new NotImplementedException();
+            var logEntries = _logEntryQueryBuilder
+                .WithFilter(query.ByDate)
+                .WithFilter(query.ByFromTime)
+                .WithFilter(query.ByToTime)
+                .WithFilter(query.ByErrorType)
+                .Build();
+
+            return logEntries;
+        }
+
+        /// <summary>
+        /// Retrieve logs based on the <see cref="ILogEntry.ErrorReference"/>
+        /// </summary>
+        /// <param name="errorReference">Value to retrieve logs based on the <see cref="ILogEntry.ErrorReference"/></param>
+        /// <returns>Logs that have been filtered via the error reference provided.</returns>
+        public IEnumerable<ILogEntry> GetLogsByErrorReference(string errorReference)
+        {
+            var logEntries = _logEntryQueryBuilder
+                .WithErrorReference(errorReference)
+                .Build();
+
+            return logEntries;
         }
     }
 }
