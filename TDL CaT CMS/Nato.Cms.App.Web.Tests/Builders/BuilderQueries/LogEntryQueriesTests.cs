@@ -15,8 +15,8 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
     public class LogEntryQueriesTests
     {
         /// <summary>
-        /// Ensure that the log entry is included within the filter if it is of the same date
-        /// specified within the query.
+        /// Ensure that the log entry is included within the filter if it is of the same
+        /// <see cref="LogEntryQuery.Date"/> specified within the query.
         /// </summary>
         [TestMethod]
         public void ByDate_GivenEntrySameAsDate_IncludesEntryInFilter()
@@ -35,7 +35,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
 
         /// <summary>
         /// Ensure that the log entry is not included within the filter if it is not of the same
-        /// date specified within the query.
+        /// <see cref="LogEntryQuery.Date"/> specified within the query.
         /// </summary>
         [TestMethod]
         public void ByDate_GivenEntryDifferentToDate_ExcludesEntryInFilter()
@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
 
         /// <summary>
         /// Ensure that the log entry is included within the filter if it is included within the list
-        /// of log types specified in the query.
+        /// of <see cref="LogEntryQuery.LogTypes"/> specified in the query.
         /// </summary>
         [TestMethod]
         public void ByErrorType_GivenEntryIncludedWithinErrorTypes_IncludesEntryInFilter()
@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
 
         /// <summary>
         /// Ensure that the log entry is not included within the filter if it is not included within
-        /// the list of log types specified in the query.
+        /// the list of <see cref="LogEntryQuery.LogTypes"/> specified in the query.
         /// </summary>
         [TestMethod]
         public void ByErrorType_GivenEntryNotIncludedWithinErrorTypes_ExcludesEntryInFilter()
@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
 
         /// <summary>
         /// Ensure that the log entry is included within the filter if it has the same error reference as the
-        /// error reference specified in the query.
+        /// <see cref="LogEntryQuery.ErrorReference"/> specified in the query.
         /// </summary>
         [TestMethod]
         public void ByErrorReference_GivenEntrySameErrorReference_IncludesEntryInFilter()
@@ -123,7 +123,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
 
         /// <summary>
         /// Ensure that the log entry is not included within the filter if it does not have the same error reference as the
-        /// error reference specified in the query.
+        /// <see cref="LogEntryQuery.ErrorReference"/> specified in the query.
         /// </summary>
         [TestMethod]
         public void ByErrorReference_GivenEntryDifferentErrorReference_ExcludesEntryInFilter()
@@ -154,6 +154,65 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
             query.ErrorReference = errorReference.Substring(1, 8);
 
             var isIncludedInDataset = query.ByErrorReference(mockLogEntry.Object);
+
+            Assert.IsTrue(isIncludedInDataset);
+        }
+
+        /// <summary>
+        /// Ensure that the log entry is included within the filter if its entry time is before the <see cref="LogEntryQuery.FromTime"/>
+        /// value.
+        /// </summary>
+        [TestMethod]
+        public void ByToTime_GivenEntry_IncludesEntryIfBeforeToTime()
+        {
+            var queryToTime = new DateTime(2016, 03, 01, 10, 30, 0);
+            var entryTime = new DateTime(2016, 03, 01, 8, 30, 0);
+            var mockLogEntry = new Mock<ILogEntry>();
+            mockLogEntry.Setup(entry => entry.Time).Returns(entryTime);
+
+            var query = new LogEntryQuery();
+            query.ToTime = queryToTime.TimeOfDay;
+
+            var isIncludedInDataset = query.ByToTime(mockLogEntry.Object);
+
+            Assert.IsTrue(isIncludedInDataset);
+        }
+
+        /// <summary>
+        /// Ensure that the log entry is not included within the filter if its entry time is after the
+        /// <see cref="LogEntryQuery.FromTime"/> value.
+        /// </summary>
+        [TestMethod]
+        public void ByToTime_GivenEntry_ExcludesEntryIfNotBeforeToTime()
+        {
+            var queryToTime = new DateTime(2016, 03, 01, 10, 30, 0);
+            var entryTime = new DateTime(2016, 03, 01, 12, 30, 0);
+            var mockLogEntry = new Mock<ILogEntry>();
+            mockLogEntry.Setup(entry => entry.Time).Returns(entryTime);
+
+            var query = new LogEntryQuery();
+            query.ToTime = queryToTime.TimeOfDay;
+
+            var isIncludedInDataset = query.ByToTime(mockLogEntry.Object);
+
+            Assert.IsFalse(isIncludedInDataset);
+        }
+
+        /// <summary>
+        /// Ensure that the log entry is included within the filter if its entry time is equal to the
+        /// <see cref="LogEntryQuery.ToTime"/> value.
+        /// </summary>
+        [TestMethod]
+        public void ByToTime_GivenEntry_IncludesEntryIfSameTime()
+        {
+            var queryToTime = new DateTime(2016, 03, 01, 10, 30, 0);
+            var mockLogEntry = new Mock<ILogEntry>();
+            mockLogEntry.Setup(entry => entry.Time).Returns(queryToTime);
+
+            var query = new LogEntryQuery();
+            query.ToTime = queryToTime.TimeOfDay;
+
+            var isIncludedInDataset = query.ByToTime(mockLogEntry.Object);
 
             Assert.IsTrue(isIncludedInDataset);
         }

@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// <summary>
         /// The default <see cref="FromTime"/> value for the query.
         /// </summary>
-        private TimeSpan _defaultFromTime = new TimeSpan(DateTime.UtcNow.Hour, 0, 0);
+        private TimeSpan _defaultFromTime = new TimeSpan(DateTime.UtcNow.Hour - 1, DateTime.UtcNow.Minute, DateTime.UtcNow.Second);
 
         /// <summary>
         /// The default <see cref="ToTime"/> value for the query.
@@ -125,7 +125,14 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// filtered objects.</returns>
         public bool ByToTime(ILogEntry entry)
         {
-            throw new NotImplementedException();
+            var filterBooking = false;
+            if (FromTime != null)
+            {
+                var entryTime = entry.Time.TimeOfDay;
+                filterBooking = ToTime >= entryTime;
+            }
+
+            return filterBooking;
         }
 
         /// <summary>
