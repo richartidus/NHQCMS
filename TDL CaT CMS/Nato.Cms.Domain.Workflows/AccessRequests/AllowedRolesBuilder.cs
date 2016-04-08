@@ -68,12 +68,32 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     allowedRoles = GetNonNatoRoles();
                     break;
                 case User.Statuses.NATO:
-                    allowedRoles = new[] { Role.NatoUser };
+                    allowedRoles = GetNatoRoles();
                     break;
                 case null:
                     break;
                 default:
                     throw new NotImplementedException($"{_accessRequest.Status} not implemented.");
+            }
+
+            return allowedRoles;
+        }
+
+        /// <summary>
+        /// Gets roles for access requests where <see cref="IAccessRequest.Status"/> is NATO.
+        /// </summary>
+        /// <returns>Allowed roles for the access request.</returns>
+        private IEnumerable<Role> GetNatoRoles()
+        {
+            IEnumerable<Role> allowedRoles = new List<Role>();
+
+            if (_accessRequest.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            {
+                allowedRoles = new[] { Role.GroupManager };
+            }
+            else
+            {
+                allowedRoles = new[] { Role.NatoUser };
             }
 
             return allowedRoles;

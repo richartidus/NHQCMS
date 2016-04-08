@@ -130,6 +130,29 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures that <see cref="AllowedRolesBuilder.Build"/> returns the
+        /// Group Manager role if the request is for an NHQC3S team that has no
+        /// existing managers.
+        /// </summary>
+        [TestMethod]
+        public void Build_Nhqc3sRequestWithNoManager_OnlyManager()
+        {
+            var request = new AccessRequest
+            {
+                Status = User.Statuses.NATO,
+                OrganisationId = (int)User.NatoOrganisations.NHQC3S
+            };
+            var builder = GetBuilderWithRepositories();
+
+            var allowedRoles = builder
+                .SetAccessRequest(request)
+                .Build();
+
+            var singleRole = allowedRoles.Single();
+            Assert.AreEqual(Role.GroupManager, singleRole);
+        }
+
+        /// <summary>
         /// Gets a group repository with a group containing a Head of Delegation user account in it.
         /// </summary>
         /// <returns>Group repository.</returns>
