@@ -25,6 +25,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private readonly GenericRepository<Nation> _nationRepository;
 
         /// <summary>
+        /// Repository to use for accessing <see cref="SupportStaff"/> models.
+        /// </summary>
+        private readonly GenericRepository<SupportStaff> _supportStaffRepository;
+
+        /// <summary>
         /// The access request to get roles for.
         /// </summary>
         private IAccessRequest _accessRequest;
@@ -34,10 +39,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="groupRepository">Repository to use for accessing <see cref="Group"/> models.</param>
         /// <param name="nationRepository">Repository to use for accessing <see cref="Nation"/> models.</param>
-        public AllowedRolesBuilder(GenericRepository<Group> groupRepository, GenericRepository<Nation> nationRepository)
+        /// <param name="supportStaffRepository">Repository to use for accessing <see cref="SupportStaff"/> models.</param>
+        public AllowedRolesBuilder(
+            GenericRepository<Group> groupRepository,
+            GenericRepository<Nation> nationRepository,
+            GenericRepository<SupportStaff> supportStaffRepository)
         {
             _groupRepository = groupRepository;
             _nationRepository = nationRepository;
+            _supportStaffRepository = supportStaffRepository;
         }
 
         /// <summary>
@@ -89,11 +99,37 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (_accessRequest.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
             {
-                allowedRoles = new[] { Role.GroupManager };
+                allowedRoles = GetNhqc3sRoles();
             }
             else
             {
                 allowedRoles = new[] { Role.NatoUser };
+            }
+
+            return allowedRoles;
+        }
+
+        /// <summary>
+        /// Gets roles for access requests where <see cref="IAccessRequest.Status"/> is NATO
+        /// and <see cref="IAccessRequest.OrganisationId"/> is for NHQC3S.
+        /// </summary>
+        /// <returns>Allowed roles for the access request.</returns>
+        private IEnumerable<Role> GetNhqc3sRoles()
+        {
+            IEnumerable<Role> allowedRoles = new List<Role>();
+
+            if (_accessRequest.AssociatedBodyId.HasValue)
+            {
+                var targetSupportStaffTeam = _supportStaffRepository.Get(_accessRequest.AssociatedBodyId.Value);
+
+                if (targetSupportStaffTeam.HasManager())
+                {
+                    allowedRoles = new[] { Role.GroupManager, Role.NatoUser };
+                }
+                else
+                {
+                    allowedRoles = new[] { Role.GroupManager };
+                }
             }
 
             return allowedRoles;

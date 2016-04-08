@@ -140,7 +140,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var request = new AccessRequest
             {
                 Status = User.Statuses.NATO,
-                OrganisationId = (int)User.NatoOrganisations.NHQC3S
+                OrganisationId = (int)User.NatoOrganisations.NHQC3S,
+                AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id
             };
             var builder = GetBuilderWithRepositories();
 
@@ -150,6 +151,61 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var singleRole = allowedRoles.Single();
             Assert.AreEqual(Role.GroupManager, singleRole);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="AllowedRolesBuilder.Build"/> returns the
+        /// Group Manager and User roles if the request is for an NHQC3S team that
+        /// has existing managers.
+        /// </summary>
+        [TestMethod]
+        public void Build_Nhqc3sRequestWithExistingManager_ManagerAndUser()
+        {
+            var expectedRoles = new List<Role>
+            {
+                Role.GroupManager,
+                Role.NatoUser
+            };
+
+            var builder = GetBuilderWithRepositories(null, null, GetSupportStaffRepositoryWithManagerAccount());
+            var request = new AccessRequest
+            {
+                Status = User.Statuses.NATO,
+                OrganisationId = (int)User.NatoOrganisations.NHQC3S,
+                AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id
+            };
+
+            var allowedRoles = builder
+                .SetAccessRequest(request)
+                .Build();
+
+            CollectionAssert.AreEquivalent(expectedRoles, allowedRoles.ToList());
+        }
+
+        /// <summary>
+        /// Gets a repository with a support staff associated with a group containing a Group
+        /// Manager user account in it.
+        /// </summary>
+        /// <returns>Support Staff repository.</returns>
+        private static GenericRepository<SupportStaff> GetSupportStaffRepositoryWithManagerAccount()
+        {
+            var supportStaffWithManager = DocumentOwnerModels.GetValidSupportStaff();
+            var managerUser = UserModels.GetValidUser();
+            managerUser.AssociatedBody = supportStaffWithManager;
+            supportStaffWithManager.Group.Accounts = new List<Account>
+            {
+                new Account
+                {
+                    Role = Role.GroupManager,
+                    Status = Account.AccountStatus.Activated,
+                    User = managerUser
+                }
+            };
+
+            var mockSupportStaffRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<SupportStaff>, SupportStaff>(
+                new[] { supportStaffWithManager });
+
+            return mockSupportStaffRepository.Object;
         }
 
         /// <summary>
@@ -180,10 +236,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// </summary>
         /// <param name="groupRepository">Repository to use as the mock group repository.</param>
         /// <param name="nationRepository">Repository to use as the mock nation repository.</param>
+        /// <param name="supportStaffRepository">Repository to use as the mock support staff repository.</param>
         /// <returns>Builder with sample repositories.</returns>
         private static AllowedRolesBuilder GetBuilderWithRepositories(
             GenericRepository<Group> groupRepository = null,
-            GenericRepository<Nation> nationRepository = null)
+            GenericRepository<Nation> nationRepository = null,
+            GenericRepository<SupportStaff> supportStaffRepository = null)
         {
             if (groupRepository == null)
             {
@@ -197,7 +255,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                     new[] { NationModels.GetValidNation() }).Object;
             }
 
-            return new AllowedRolesBuilder(groupRepository, nationRepository);
+            if (supportStaffRepository == null)
+            {
+                supportStaffRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<SupportStaff>, SupportStaff>(
+                    new[] { DocumentOwnerModels.GetValidSupportStaff() }).Object;
+            }
+
+            return new AllowedRolesBuilder(groupRepository, nationRepository, supportStaffRepository);
         }
     }
 }
