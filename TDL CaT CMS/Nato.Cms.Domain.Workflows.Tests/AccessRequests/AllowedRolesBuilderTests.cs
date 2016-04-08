@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 Role.NatoUser
             };
 
-            var builder = GetBuilderWithRepositories(GetGroupRepositoryWithHodAccount());
+            var builder = GetBuilderWithRepositories(groupRepository: GetGroupRepositoryWithHodAccount());
             var request = new AccessRequest
             {
                 Status = User.Statuses.Industry,
@@ -167,7 +167,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 Role.NatoUser
             };
 
-            var builder = GetBuilderWithRepositories(null, null, GetSupportStaffRepositoryWithManagerAccount());
+            var builder = GetBuilderWithRepositories(supportStaffRepository: GetSupportStaffRepositoryWithManagerAccount());
             var request = new AccessRequest
             {
                 Status = User.Statuses.NATO,
