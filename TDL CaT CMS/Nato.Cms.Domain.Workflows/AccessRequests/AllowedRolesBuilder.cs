@@ -95,15 +95,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>Allowed roles for the access request.</returns>
         private IEnumerable<Role> GetNatoRoles()
         {
-            IEnumerable<Role> allowedRoles = new List<Role>();
+            IEnumerable<Role> allowedRoles = new[] { Role.NatoUser };
 
             if (_accessRequest.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
             {
                 allowedRoles = GetNhqc3sRoles();
-            }
-            else
-            {
-                allowedRoles = new[] { Role.NatoUser };
             }
 
             return allowedRoles;
