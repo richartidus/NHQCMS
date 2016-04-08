@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
     /// <summary>
     /// Represents a query for a <see cref="ILogEntry"/> data set.
     /// </summary>
-    public class LogEntryQuery : ILogEntriesQuery
+    public class LogEntryQuery : ILogEntryQuery
     {
         /// <summary>
         /// The default <see cref="Date"/> value for the query.

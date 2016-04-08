@@ -9,7 +9,7 @@ using Nato.Cms.Logging;
 namespace Nato.Cms.Domain.Services.Builders
 {
     /// <summary>
-    /// Builder for a <see cref="ILogEntriesQuery"/> result set.
+    /// Builder for a <see cref="ILogEntryQuery"/> result set.
     /// </summary>
     public class LogEntryQueryBuilder
     {

@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Services.LogServices
         /// </summary>
         /// <param name="query">Query to filter the log entries by.</param>
         /// <returns>Logs that have been filtered via the query provided.</returns>
-        public IEnumerable<ILogEntry> GetLogsByQuery(ILogEntriesQuery query)
+        public IEnumerable<ILogEntry> GetLogsByQuery(ILogEntryQuery query)
         {
             if (query == null)
             {

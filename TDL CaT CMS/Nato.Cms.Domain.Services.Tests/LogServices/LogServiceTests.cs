@@ -90,7 +90,7 @@ namespace Nato.Cms.Domain.Services.Tests.LogServices
         }
 
         /// <summary>
-        /// Ensure that providing a null value for the <see cref="LogService.GetLogsByQuery(ILogEntriesQuery)"/> method
+        /// Ensure that providing a null value for the <see cref="LogService.GetLogsByQuery(ILogEntryQuery)"/> method
         /// throws an <see cref="ArgumentNullException"/>.
         /// </summary>
         [TestMethod]
