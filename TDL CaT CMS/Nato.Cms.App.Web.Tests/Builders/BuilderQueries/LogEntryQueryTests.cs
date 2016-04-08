@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Logging;
@@ -12,7 +11,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
     /// Tests for the <see cref="LogEntryQuery"/> class.
     /// </summary>
     [TestClass]
-    public class LogEntryQueriesTests
+    public class LogEntryQueryTests
     {
         /// <summary>
         /// Ensure that the log entry is included within the filter if it is of the same
