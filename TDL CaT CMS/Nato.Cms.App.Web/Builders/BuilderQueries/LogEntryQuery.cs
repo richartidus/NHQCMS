@@ -27,11 +27,6 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         private TimeSpan _toTime = DateTime.UtcNow.TimeOfDay;
 
         /// <summary>
-        /// The default <see cref="ErrorReference"/> value for the query.
-        /// </summary>
-        private string _errorReference = string.Empty;
-
-        /// <summary>
         /// Gets or sets the date that the logs will be retrieved for.
         /// </summary>
         public DateTime Date
