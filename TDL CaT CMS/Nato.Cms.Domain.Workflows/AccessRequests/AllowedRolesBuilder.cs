@@ -67,6 +67,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 case User.Statuses.National:
                     allowedRoles = GetNonNatoRoles();
                     break;
+                case User.Statuses.NATO:
+                    allowedRoles = new[] { Role.NatoUser };
+                    break;
                 case null:
                     break;
                 default:

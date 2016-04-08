@@ -109,6 +109,27 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures that <see cref="AllowedRolesBuilder.Build"/> returns the
+        /// User role if the request is for NATO (not NHQC3S).
+        /// </summary>
+        [TestMethod]
+        public void Build_NatoRequest_OnlyUser()
+        {
+            var request = new AccessRequest
+            {
+                Status = User.Statuses.NATO
+            };
+            var builder = GetBuilderWithRepositories();
+
+            var allowedRoles = builder
+                .SetAccessRequest(request)
+                .Build();
+
+            var singleRole = allowedRoles.Single();
+            Assert.AreEqual(Role.NatoUser, singleRole);
+        }
+
+        /// <summary>
         /// Gets a group repository with a group containing a Head of Delegation user account in it.
         /// </summary>
         /// <returns>Group repository.</returns>
