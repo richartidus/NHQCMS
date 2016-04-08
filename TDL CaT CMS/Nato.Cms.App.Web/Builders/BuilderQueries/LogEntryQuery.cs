@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// <param name="entry">Log Entry to determine filter compliance for.</param>
         /// <returns>Boolean value as to whether an entry should be contained within the returned
         /// filtered objects.</returns>
-        public bool ByDate(ILogEntry entry)
+        public bool ByFromDate(ILogEntry entry)
         {
             return entry.Time.Date == Date.Date;
         }

@@ -9,12 +9,21 @@ namespace Nato.Cms.Domain.Services.LogServices
     {
         /// <summary>
         /// Provide a boolean value as to whether an entry
-        /// should be contained within the returned filtered objects via a date value.
+        /// should be contained within the returned filtered objects via a starting date value.
         /// </summary>
         /// <param name="entry">Log Entry to determine filter compliance for.</param>
         /// <returns>Boolean value as to whether an entry should be contained within the returned
         /// filtered objects.</returns>
-        bool ByDate(ILogEntry entry);
+        bool ByFromDate(ILogEntry entry);
+
+        /// <summary>
+        /// Provide a boolean value as to whether an entry
+        /// should be contained within the returned filtered objects via a finishing date value.
+        /// </summary>
+        /// <param name="entry">Log Entry to determine filter compliance for.</param>
+        /// <returns>Boolean value as to whether an entry should be contained within the returned
+        /// filtered objects.</returns>
+        bool ByToDate(ILogEntry entry);
 
         /// <summary>
         /// Provide a boolean value as to whether an entry

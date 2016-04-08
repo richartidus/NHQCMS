@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
             var query = new LogEntryQuery();
             query.Date = date.AddHours(3);
 
-            var isIncludedInDataSet = query.ByDate(mockLogEntry);
+            var isIncludedInDataSet = query.ByFromDate(mockLogEntry);
 
             Assert.IsTrue(isIncludedInDataSet);
         }
@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
             var query = new LogEntryQuery();
             query.Date = date.AddDays(10);
 
-            var isIncludedInDataset = query.ByDate(mockLogEntry);
+            var isIncludedInDataset = query.ByFromDate(mockLogEntry);
 
             Assert.IsFalse(isIncludedInDataset);
         }
