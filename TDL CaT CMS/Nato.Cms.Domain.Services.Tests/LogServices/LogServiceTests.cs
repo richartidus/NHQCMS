@@ -116,7 +116,6 @@ namespace Nato.Cms.Domain.Services.Tests.LogServices
         {
             var query = new LogEntryQuery()
             {
-                Date = DateTime.UtcNow,
                 FromTime = DateTime.UtcNow.AddHours(-2).TimeOfDay,
                 ToTime = DateTime.UtcNow.AddHours(2).TimeOfDay,
                 LogTypes = new List<LogType>()
@@ -131,7 +130,7 @@ namespace Nato.Cms.Domain.Services.Tests.LogServices
 
             var entriesAreCorrectTime = entries.All(entry => entry.Time.TimeOfDay > query.FromTime
             && entry.Time.TimeOfDay < query.ToTime);
-            var entriesAreCorrectDate = entries.All(entry => entry.Time.Date == query.Date.Date);
+            var entriesAreCorrectDate = entries.All(entry => entry.Time.Date == query.FromDate.Date);
             var entriesAreCorrectLogTypes = entries.All(entry => query.LogTypes.Contains(entry.LogType));
 
             Assert.IsTrue(entries.Count() == 4);

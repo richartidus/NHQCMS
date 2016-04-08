@@ -15,17 +15,18 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
     {
         /// <summary>
         /// Ensure that the log entry is included within the filter if it is of the same
-        /// <see cref="LogEntryQuery.Date"/> specified within the query.
+        /// <see cref="LogEntryQuery.FromDate"/> specified within the query.
         /// </summary>
         [TestMethod]
-        public void ByDate_GivenEntrySameAsDate_IncludesEntryInFilter()
+        public void ByFromDate_GivenEntrySameAsFromDate_IncludesEntryInFilter()
         {
             var date = DateTime.UtcNow;
             var mockLogEntry = new LogEntry();
             mockLogEntry.Time = date;
 
             var query = new LogEntryQuery();
-            query.Date = date.AddHours(3);
+            query.ToDate = date.AddHours(10);
+            query.FromDate = date.AddHours(3);
 
             var isIncludedInDataSet = query.ByFromDate(mockLogEntry);
 
@@ -34,21 +35,106 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
 
         /// <summary>
         /// Ensure that the log entry is not included within the filter if it is not of the same
-        /// <see cref="LogEntryQuery.Date"/> specified within the query.
+        /// <see cref="LogEntryQuery.FromDate"/> specified within the query.
         /// </summary>
         [TestMethod]
-        public void ByDate_GivenEntryDifferentToDate_ExcludesEntryInFilter()
+        public void ByFromDate_GivenEntryDifferentToDate_ExcludesEntryInFilter()
         {
             var date = DateTime.UtcNow;
             var mockLogEntry = new LogEntry();
             mockLogEntry.Time = date;
 
             var query = new LogEntryQuery();
-            query.Date = date.AddDays(10);
+            query.ToDate = date.AddDays(10);
+            query.FromDate = date.AddDays(10);
 
             var isIncludedInDataset = query.ByFromDate(mockLogEntry);
 
             Assert.IsFalse(isIncludedInDataset);
+        }
+
+        /// <summary>
+        /// Ensures that the log entry is included within the filter if it is of the same
+        /// <see cref="LogEntryQuery.ToDate"/> specified within the query.
+        /// </summary>
+        [TestMethod]
+        public void ByToDate_GivenEntrySameAsToDate_IncludesEntryInFilter()
+        {
+            var date = DateTime.UtcNow;
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.Time = date;
+            var query = new LogEntryQuery
+            {
+                ToDate = date
+            };
+
+            var isIncludedInDataset = query.ByToDate(mockLogEntry);
+
+            Assert.IsTrue(isIncludedInDataset);
+        }
+
+        /// <summary>
+        /// Ensures that the log entry is excluded within teh filter if it is after the
+        /// <see cref="LogEntryQuery.ToDate"/> value.
+        /// </summary>
+        [TestMethod]
+        public void ByToDate_GivenEntryAfterToDate_ExcludesEntryInFilter()
+        {
+            var date = DateTime.UtcNow;
+            var mockLogEntry = new LogEntry();
+            mockLogEntry.Time = date.AddDays(3);
+            var query = new LogEntryQuery()
+            {
+                ToDate = date
+            };
+
+            var isIncludedInDataset = query.ByToDate(mockLogEntry);
+
+            Assert.IsFalse(isIncludedInDataset);
+        }
+
+        /// <summary>
+        /// Ensures that attempting to change the <see cref="LogEntryQuery.ToDate"/> value to
+        /// a value earlier than the <see cref="LogEntryQuery.FromDate"/> value throws an
+        /// <see cref="ArgumentException"/>
+        /// </summary>
+        [TestMethod]
+        public void ToDate_GivenToDateEarlierThanFromDate_ThrowsArgumentException()
+        {
+            try
+            {
+                var query = new LogEntryQuery()
+                {
+                    ToDate = DateTime.UtcNow.AddDays(-1)
+                };
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual(nameof(LogEntryQuery.ToDate), exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that attempting to change the <see cref="LogEntryQuery.FromTime"/> value to
+        /// a value later than the <see cref="LogEntryQuery.ToDate"/> value throws an
+        /// <see cref="ArgumentException"/>
+        /// </summary>
+        [TestMethod]
+        public void FromDate_GivenFromDateLaterThanToDate_ThrowsArgumentException()
+        {
+            try
+            {
+                var query = new LogEntryQuery()
+                {
+                    FromDate = DateTime.UtcNow.AddDays(1)
+                };
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual(nameof(LogEntryQuery.FromDate), exception.ParamName);
+            }
         }
 
         /// <summary>

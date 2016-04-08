@@ -12,9 +12,14 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
     public class LogEntryQuery : ILogEntryQuery
     {
         /// <summary>
-        /// The default <see cref="Date"/> value for the query.
+        /// The default <see cref="FromDate"/> value for the query.
         /// </summary>
-        private DateTime _date = DateTime.UtcNow.Date;
+        private DateTime _fromDate = DateTime.UtcNow.Date;
+
+        /// <summary>
+        /// The default <see cref="ToDate"/> value for the query.
+        /// </summary>
+        private DateTime _toDate = DateTime.UtcNow.Date;
 
         /// <summary>
         /// The default <see cref="FromTime"/> value for the query.
@@ -27,18 +32,36 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         private TimeSpan _toTime = DateTime.UtcNow.TimeOfDay;
 
         /// <summary>
-        /// Gets or sets the date that the logs will be retrieved for.
+        /// Gets or sets the starting date that the logs will be retrieved for.
         /// </summary>
-        public DateTime Date
+        public DateTime FromDate
         {
             get
             {
-                return _date;
+                return _fromDate;
             }
 
             set
             {
-                _date = value;
+                ValidateFromDate(value.Date);
+                _fromDate = value.Date;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the ending date that the logs will be retrieved for.
+        /// </summary>
+        public DateTime ToDate
+        {
+            get
+            {
+                return _toDate;
+            }
+
+            set
+            {
+                ValidateToDate(value.Date);
+                _toDate = value.Date;
             }
         }
 
@@ -83,14 +106,26 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
 
         /// <summary>
         /// Provide a boolean value as to whether an entry
-        /// should be contained within the returned filtered objects via a date value.
+        /// should be contained within the returned filtered objects via a starting date value.
         /// </summary>
         /// <param name="entry">Log Entry to determine filter compliance for.</param>
         /// <returns>Boolean value as to whether an entry should be contained within the returned
         /// filtered objects.</returns>
         public bool ByFromDate(ILogEntry entry)
         {
-            return entry.Time.Date == Date.Date;
+            return entry.Time.Date >= FromDate.Date;
+        }
+
+        /// <summary>
+        /// Provide a boolean value as to whether an entry
+        /// should be contained within the returned filtered objects via an ending date value.
+        /// </summary>
+        /// <param name="entry">Log Entry to determine filter compliance for.</param>
+        /// <returns>Boolean value as to whether an entry should be contained within the returned
+        /// filtered objects.</returns>
+        public bool ByToDate(ILogEntry entry)
+        {
+            return entry.Time.Date <= ToDate.Date;
         }
 
         /// <summary>
@@ -163,6 +198,36 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         }
 
         /// <summary>
+        /// Validate a value that is being provided as a new <see cref="ToDate"/> value.
+        /// </summary>
+        /// <param name="toDateValue">Value that has been provided as a new <see cref="ToDate"/> value.</param>
+        /// <exception cref="ArgumentException">Thrown when the value is lesser than the <see cref="FromDate"/> value.</exception>
+        private void ValidateToDate(DateTime toDateValue)
+        {
+            if (toDateValue < FromDate)
+            {
+                throw new ArgumentException(
+                    $"{nameof(ToDate)} must be equal to or greater than {nameof(FromTime)}",
+                    nameof(ToDate));
+            }
+        }
+
+        /// <summary>
+        /// Validate a value that is being provided as a new <see cref="FromDate"/> value.
+        /// </summary>
+        /// <param name="fromDateValue">Value that has been provided as a new <see cref="FromDate"/> value.</param>
+        /// <exception cref="ArgumentException">Thrown when the value is greater than the <see cref="ToDate"/> value.</exception>
+        private void ValidateFromDate(DateTime fromDateValue)
+        {
+            if (fromDateValue > ToDate)
+            {
+                throw new ArgumentException(
+                    $"{nameof(ToDate)} must be equal to or greater than {nameof(FromTime)}",
+                    nameof(FromDate));
+            }
+        }
+
+        /// <summary>
         /// Validate a value that is being provided as a new <see cref="FromTime"/> value.
         /// </summary>
         /// <param name="fromTimeValue">Value that has been provided as a new <see cref="FromTime"/> value.</param>
@@ -172,7 +237,7 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
             if (fromTimeValue >= ToTime)
             {
                 throw new ArgumentException(
-                    $"{nameof(FromTime)} must be greater than {nameof(ToTime)}",
+                    $"{nameof(ToTime)} must be greater than {nameof(FromTime)}",
                     nameof(FromTime));
             }
         }
