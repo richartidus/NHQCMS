@@ -8,6 +8,7 @@ using Nato.Cms.Models.Domain.Enums;
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -405,6 +406,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void RequireUserIsGroupManagerWhenNHQC3SSupportStaffGroupDoesNotHaveManager_Test()
         {
             var supportStaff = new SupportStaff("Test Support Staff", 1);
+            supportStaff.Group = GroupModels.GetValidGroup();
             var groups = new List<Group>()
             {
                 new NhqGroup("Test Group", 1) { SupportStaff = supportStaff }

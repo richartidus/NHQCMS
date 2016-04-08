@@ -3,6 +3,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using System;
 using System.Linq;
+using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.Domain.Services.RequestAccessService
 {
@@ -65,18 +66,7 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
 
             if (supportStaff != null)
             {
-                var groupWithSupportStaff = _unitOfWork.GetRepository<Group>()
-                    .Get(group => group.SupportStaff.Id == supportStaff.Id)
-                    .FirstOrDefault();
-
-                if (groupWithSupportStaff != null)
-                {
-                    hasGroupManager = _unitOfWork.GetRepository<Account>()
-                      .Get(account => account.Group.Id == groupWithSupportStaff.Id)
-                      .Where(account => account.Status == Account.AccountStatus.Activated)
-                      .Where(account => account.Role == Role.GroupManager)
-                      .Any();
-                }
+                hasGroupManager = supportStaff.HasManager();
             }
 
             return hasGroupManager;

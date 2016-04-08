@@ -7,6 +7,7 @@ using Nato.Cms.Models.Domain.Enums;
 using System;
 using System.Collections.Generic;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 {
@@ -146,10 +147,15 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
                group
             };
 
+            var userInSupportStaffGroup = UserModels.GetValidUser();
+            userInSupportStaffGroup.AssociatedBody = supportStaff;
             var accounts = new List<Account>
             {
-                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.GroupManager }
+                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.GroupManager, User = userInSupportStaffGroup }
             };
+
+            supportStaff.Group = group;
+            group.Accounts = accounts;
 
             var mockAccountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
             var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groups);
@@ -179,9 +185,12 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 
             var accounts = new List<Account>
             {
-                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.Administrator },
-                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.NatoHeadOfDelegation }
+                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.Administrator, User = UserModels.GetValidUser() },
+                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.NatoHeadOfDelegation, User = UserModels.GetValidUser() }
             };
+
+            supportStaff.Group = group;
+            group.Accounts = accounts;
 
             var mockAccountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
             var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groups);

@@ -23,7 +23,6 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Valid group model.</returns>
         public static CapabilityTeam GetValidGroup()
         {
-
             return new CapabilityTeam("Valid Group", ValidGroupId)
             {
                 FullName = "Valid Group Full Name",
