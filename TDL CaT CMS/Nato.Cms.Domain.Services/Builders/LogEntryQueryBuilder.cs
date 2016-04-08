@@ -38,6 +38,17 @@ namespace Nato.Cms.Domain.Services.Builders
         }
 
         /// <summary>
+        /// Create a new query for the builder to run.
+        /// </summary>
+        /// <returns>Query builder with filters removed.</returns>
+        public LogEntryQueryBuilder NewQuery()
+        {
+            _filters = new List<Func<LogEntry, bool>>();
+
+            return this;
+        }
+
+        /// <summary>
         /// Add a filter to the dataset which will be applied against the returned dataset
         /// via a <see cref="LogEntry.ErrorReference"/>.
         /// </summary>
