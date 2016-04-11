@@ -155,14 +155,7 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// filtered objects.</returns>
         public bool ByFromTime(ILogEntry entry)
         {
-            var filterBooking = false;
-            if (FromTime != null)
-            {
-                var entryTime = entry.Time.TimeOfDay;
-                filterBooking = FromTime <= entryTime;
-            }
-
-            return filterBooking;
+            return FromTime <= entry.Time.TimeOfDay;
         }
 
         /// <summary>
