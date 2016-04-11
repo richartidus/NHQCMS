@@ -81,12 +81,14 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="Builders\LogEntryQueryBuilderTests.cs" />
     <Compile Include="DeleteImsHeaderLogoTests.cs" />
     <Compile Include="DocumentConversionServiceTests\DocumentConversionServiceTests.cs" />
     <Compile Include="DocumentService\CollaborationServiceTests.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\Ims\Models\Ac322MetadataModel_Tests.cs" />
     <Compile Include="DocumentsServiceTests.cs" />
     <Compile Include="Ac322ExtensionNumberGeneratorTests.cs" />
+    <Compile Include="LogServices\LogServiceTests.cs" />
     <Compile Include="MilitaryServiceServices\MilitaryServiceServiceTests.cs" />
     <Compile Include="MvcUrlServiceTests.cs" />
     <Compile Include="NotificationServiceTests.cs" />
