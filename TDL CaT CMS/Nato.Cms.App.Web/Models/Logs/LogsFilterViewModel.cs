@@ -44,10 +44,16 @@ namespace Nato.Cms.App.Web.Models.Logs
         public DateTime TimeTo { get; set; }
 
         /// <summary>
-        /// Gets or sets the types of logs that the log entities should be
+        /// Gets or sets the available types of logs that the log entities can be filtered by. Also stores
+        /// the default selection values.
+        /// </summary>
+        public Dictionary<LogType, bool> LogTypes { get; set; }
+
+        /// <summary>
+        /// Gets or sets the log types that have been selected for filtering the entities.
         /// </summary>
         [Required]
-        public Dictionary<LogType, bool> LogTypes { get; set; }
+        public IEnumerable<LogType> SelectedLogTypes { get; set; }
 
         /// <summary>
         /// Create a new <see cref="Dictionary{TKey, TValue}"/> containing all of the values
