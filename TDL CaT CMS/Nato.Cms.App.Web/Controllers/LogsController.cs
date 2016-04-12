@@ -4,7 +4,6 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models.Logs;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.LogServices;
 using Nato.Cms.Logging;
 
@@ -26,11 +25,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
         /// <param name="unitOfWork">Unit of Work for interaction with the database.</param>
-        /// <param name="notificationService">Service to use for creating notifications.</param>
         public LogsController(
             ILogger logger,
-            UnitOfWork unitOfWork,
-            INotificationService notificationService)
+            UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
             _logService = new LogService(unitOfWork);
