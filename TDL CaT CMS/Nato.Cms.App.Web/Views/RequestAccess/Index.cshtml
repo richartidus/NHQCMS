@@ -383,7 +383,6 @@
             /// The values to replace the select list with. All values must have a property named 'Value' and 'Text'.
             /// </param>
 
-            selectList.empty();
             selectList.append($("<option/>"));
             $.each(values, function(key, value) {
                 appendSelectListItem(selectList, value.Value, value.Text);
@@ -487,9 +486,10 @@
 
         function onGroupChange() {
             /// <summary>Event handler for when the Group field is changed. Will set User Type to Head of Delegation if no users exist in the group for the nation.</summary>
-
             var selectedGroup = inputHelpers.getValueAsInt(groupInput);
             var selectedNationality = inputHelpers.getValueAsInt(nationalityInput);
+            userTypeInput.empty();
+
             if (selectedGroup && selectedNationality) {
                 $.ajax({
                     method: "POST",
@@ -500,11 +500,14 @@
                     console.log(json);
                     if (json.Success) {
                         repopulateSelectList(userTypeInput, json.Values);
-                    } 
-                    else {
+                        inputHelpers.showInput(userTypeInput);
+                    } else {
                         alert("An error has occured. Please refresh the page and try again.");
                     }
                 });
+            }
+            else {
+                inputHelpers.hideInput(userTypeInput);
             }
         }
 
