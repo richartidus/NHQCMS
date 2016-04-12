@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
@@ -201,8 +202,7 @@ namespace Nato.Cms.App.Web.Controllers
                         .OrderBy(group => group.Name),
                     "Id",
                     "Name");
-            model.UserTypes =
-                WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
+            model.UserTypes = GetInitialUserTypes(model);
 
             model.Titles = new SelectList(
                 GetRepository<NatoRankTitle>().Get()
@@ -231,6 +231,34 @@ namespace Nato.Cms.App.Web.Controllers
                 "Name");
 
             return model;
+        }
+
+        /// <summary>
+        /// Gets the initial page load select list for the <see cref="IAccessRequest.UserType"/> field.
+        /// </summary>
+        /// <param name="accessRequest">The access request to get the initial user types for.</param>
+        /// <returns>Populated select list for initial page load.</returns>
+        /// <remarks>
+        /// The select list is changed via JavaScript depending on selections the user makes.
+        /// This method only returns the initial select list to show on page load.
+        /// </remarks>
+        private SelectList GetInitialUserTypes(IAccessRequest accessRequest)
+        {
+            var allowedRolesBuilder = new AllowedRolesBuilder(
+                GetRepository<Group>(),
+                GetRepository<Nation>(),
+                GetRepository<SupportStaff>());
+
+            var allowedRoles = allowedRolesBuilder
+                .SetAccessRequest(accessRequest)
+                .Build();
+
+            var selectListItems = allowedRoles
+                .Select(allowedRole =>
+                    new SelectListItem { Value = ((int)allowedRole).ToString(), Text = EnumHelper.GetValueDisplayName<Role>(allowedRole) })
+                .ToList();
+
+            return new SelectList(selectListItems, "Value", "Text");
         }
 
         /// <summary>
