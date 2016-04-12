@@ -406,7 +406,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void RequireUserIsGroupManagerWhenNHQC3SSupportStaffGroupDoesNotHaveManager_Test()
         {
             var supportStaff = new SupportStaff("Test Support Staff", 1);
-            supportStaff.Group = GroupModels.GetValidGroup();
             var groups = new List<Group>()
             {
                 GroupModels.GetValidGroup()

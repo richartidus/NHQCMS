@@ -5,6 +5,12 @@ namespace Nato.Cms.Models.Domain
     /// <summary>
     /// Represents a support staff team.
     /// </summary>
+    /// <remarks>
+    /// This entity has a 0:1 relationship with <see cref="Group"/>. This entity should
+    /// contain a navigation property to the associated <see cref="Group"/>, however EF
+    /// migrations break when it is added. To work out the relationship between the two
+    /// entities use the <see cref="Group.SupportStaff"/> property.
+    /// </remarks>
     public class SupportStaff : DocumentOwner
     {
         /// <summary>
@@ -51,11 +57,6 @@ namespace Nato.Cms.Models.Domain
             : this(string.Empty)
         {
         }
-
-        /// <summary>
-        /// Gets or sets the <see cref="Group"/> the support staff works for.
-        /// </summary>
-        public virtual Group Group { get; set; }
 
         /// <summary>
         /// Gets the name of the support staff team.

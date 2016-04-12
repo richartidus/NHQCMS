@@ -154,7 +154,6 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
                 new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.GroupManager, User = userInSupportStaffGroup }
             };
 
-            supportStaff.Group = group;
             group.Accounts = accounts;
 
             var mockAccountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
@@ -189,7 +188,6 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
                 new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.NatoHeadOfDelegation, User = UserModels.GetValidUser() }
             };
 
-            supportStaff.Group = group;
             group.Accounts = accounts;
 
             var mockAccountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
