@@ -12,23 +12,23 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <summary>
         /// Gets the TDL CaT group from the database.
         /// </summary>
-        /// <param name="repository">The Group repository the extension method applies to.</param>
+        /// <param name="repository">The group repository this extension will be applied to.</param>
         /// <returns>TDL CaT group.</returns>
         public static Group GetTdlCat(this GenericRepository<Group> repository)
         {
-            const string TDL_CAT_NAME = "TDL CaT";
-            return repository.Get(group => group.Name == TDL_CAT_NAME).First();
+            const string tdlCatName = "TDL CaT";
+            return repository.Get(group => group.Name == tdlCatName).First();
         }
 
         /// <summary>
-        /// Gets the NHQC3S group from the database
+        /// Gets the NHQC3S group from the database.
         /// </summary>
-        /// <param name="repository">The group repository this extension will be applied to</param>
-        /// <returns>The Nhqc3s group</returns>
+        /// <param name="repository">The group repository this extension will be applied to.</param>
+        /// <returns>NHQC3S group.</returns>
         public static Group GetNhqc3s(this GenericRepository<Group> repository)
         {
-            const string NHQC3S_NAME = "NHQC3S";
-            return repository.Get(group => group.Name == NHQC3S_NAME).First();
+            const string nhqc3sName = "NHQC3S";
+            return repository.Get(group => group.Name == nhqc3sName).First();
         }
 
         /// <summary>
