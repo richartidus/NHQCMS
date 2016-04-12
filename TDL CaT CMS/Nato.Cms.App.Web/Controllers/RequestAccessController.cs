@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net.Mail;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Logging;
@@ -133,6 +134,37 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
+        }
+
+        /// <summary>
+        /// Provide the valid user types available to a user, from their access request.
+        /// </summary>
+        /// <param name="accessRequest">Access request to derive user types from.</param>
+        /// <returns>User types available to a user, from their access request.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult ValidUserTypes(AccessRequestViewModel accessRequest)
+        {
+            var allowedRolesBuilder = new AllowedRolesBuilder(
+                GetRepository<Group>(),
+                GetRepository<Nation>(),
+                GetRepository<SupportStaff>());
+
+            var allowedRoles = allowedRolesBuilder
+                .SetAccessRequest(accessRequest)
+                .Build();
+
+            var result = new JsonContainer
+            {
+                Success = true,
+                Values = allowedRoles.Select(role => new
+                {
+                    Value = (int)role,
+                    Text = EnumHelper.GetValueDisplayName<Role>(role)
+                })
+            };
+
+            return Json(result);
         }
 
         /// <summary>
