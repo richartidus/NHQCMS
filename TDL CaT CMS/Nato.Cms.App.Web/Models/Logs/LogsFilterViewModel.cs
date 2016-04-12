@@ -24,6 +24,14 @@ namespace Nato.Cms.App.Web.Models.Logs
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="LogsFilterViewModel"/> class.
+        /// </summary>
+        /// <remarks>Empty constructor required by MVC binding.</remarks>
+        public LogsFilterViewModel()
+        {
+        }
+
+        /// <summary>
         /// Gets or sets the starting time and date that the log entities should be equal to or later.
         /// </summary>
         [Required]
