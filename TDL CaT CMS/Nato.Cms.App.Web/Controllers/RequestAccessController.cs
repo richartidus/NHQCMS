@@ -145,24 +145,36 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAjaxAntiForgeryToken]
         public JsonResult ValidUserTypes(AccessRequestViewModel accessRequest)
         {
-            var allowedRolesBuilder = new AllowedRolesBuilder(
-                GetRepository<Group>(),
-                GetRepository<Nation>(),
-                GetRepository<SupportStaff>());
-
-            var allowedRoles = allowedRolesBuilder
-                .SetAccessRequest(accessRequest)
-                .Build();
-
-            var result = new JsonContainer
+            var result = default(JsonContainer);
+            try
             {
-                Success = true,
-                Values = allowedRoles.Select(role => new
+                var allowedRolesBuilder = new AllowedRolesBuilder(
+                    GetRepository<Group>(),
+                    GetRepository<Nation>(),
+                    GetRepository<SupportStaff>());
+
+                var allowedRoles = allowedRolesBuilder
+                    .SetAccessRequest(accessRequest)
+                    .Build();
+
+                result = new JsonContainer
                 {
-                    Value = (int)role,
-                    Text = EnumHelper.GetValueDisplayName<Role>(role)
-                })
-            };
+                    Success = true,
+                    Values = allowedRoles.Select(role => new
+                    {
+                        Value = (int)role,
+                        Text = EnumHelper.GetValueDisplayName<Role>(role)
+                    })
+                };
+            }
+            catch (Exception exception)
+            {
+                result = new JsonContainer
+                {
+                    Success = false,
+                    ErrorMessage = exception.Message
+                };
+            }
 
             return Json(result);
         }
