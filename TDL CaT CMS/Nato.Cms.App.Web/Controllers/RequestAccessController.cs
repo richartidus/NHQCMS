@@ -351,21 +351,5 @@ namespace Nato.Cms.App.Web.Controllers
 
             return Json(json);
         }
-
-        /// <summary>
-        /// Returns a JSON result as to whether a specified support staffs associated group has a Group Manager.
-        /// </summary>
-        /// <param name="supportStaffId">The Id of the <see cref="SupportStaff"/> to check.</param>
-        /// <returns>True or False depending on the outcome.</returns>
-        public JsonResult SupportStaffGroupHasGroupManager(int supportStaffId)
-        {
-            var supportStaff = GetRepository<SupportStaff>().Get(supportStaffId);
-            var result = new
-            {
-                HasGroupManager = _requestAccessService.SupportStaffGroupHasGroupManager(supportStaff)
-            };
-
-            return Json(result, JsonRequestBehavior.AllowGet);
-        }
     }
 }

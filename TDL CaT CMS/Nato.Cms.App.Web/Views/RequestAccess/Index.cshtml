@@ -343,36 +343,9 @@
             /// <summary>Event handler for when the Support Staff field is changed. Shows other inputs depending on selection.</summary>
 
             var selectedSupportStaff = inputHelpers.getValueAsInt(associatedBodyInput);
+            userTypeInput.empty();
             if (!isNaN(selectedSupportStaff)) {
-                inputHelpers.showAndRequireInput(userTypeInput);
-                $.ajax({
-                    method: "POST",
-                    url: "@Url.Action("SupportStaffGroupHasGroupManager")",
-                    dataType: "json",
-                    data: { supportStaffId: selectedSupportStaff }
-                }).done(function(result) {
-                    showGroupManagerSelectList(result);
-                });
-            } else {
-                inputHelpers.hideInput(userTypeInput);
-            }
-        }
-
-        function showGroupManagerSelectList(result) {
-            /// <summary>Modify the User Input field to show the 'Group Manager' value, depending on the JSON result provided.</summary>
-            /// <param name="result" type="String">The JSON result to determine whether to show the 'Group Manager' option.</param>
-
-            appendSelectListItem(userTypeInput, @((int)Role.GroupManager), "@groupManagerName")
-
-            if (!result.HasGroupManager) {
-                removeSelectListItem(userTypeInput, @((int)Role.NatoHeadOfDelegation));
-                removeSelectListItem(userTypeInput, @((int)Role.NatoUser));
-                userTypeInput.val(@((int)Role.GroupManager));
-                inputHelpers.applyReadonlySelectList(userTypeInput);
-            } else {
-                removeSelectListItem(userTypeInput, @((int)Role.NatoHeadOfDelegation));
-                appendSelectListItem(userTypeInput, @((int)Role.NatoUser), "@natoUserName");
-                inputHelpers.removeReadonlySelectList(userTypeInput);
+                getValidUserTypes();
             }
         }
 
@@ -484,27 +457,33 @@
             inputHelpers.hideInputs(inputsToHide);
         }
 
+        function getValidUserTypes() {
+            /// <summary>Retrieve the valid user types for the request via AJAX.</summary>
+
+            $.ajax({
+                method: "POST",
+                url: "@Url.Action("ValidUserTypes")",
+                dataType: "json",
+                data: $("form").serialize()
+            }).done(function(json) {
+                if (json.Success) {
+                    repopulateSelectList(userTypeInput, json.Values);
+                    inputHelpers.showInput(userTypeInput);
+                } else {
+                    alert("An error has occured. Please refresh the page and try again.");
+                }
+            });
+        }
+
         function onGroupChange() {
             /// <summary>Event handler for when the Group field is changed. Will set User Type to Head of Delegation if no users exist in the group for the nation.</summary>
+
             var selectedGroup = inputHelpers.getValueAsInt(groupInput);
             var selectedNationality = inputHelpers.getValueAsInt(nationalityInput);
             userTypeInput.empty();
 
             if (selectedGroup && selectedNationality) {
-                $.ajax({
-                    method: "POST",
-                    url: "@Url.Action("ValidUserTypes")",
-                    dataType: "json",
-                    data: $("form").serialize()
-                }).done(function(json) {
-                    console.log(json);
-                    if (json.Success) {
-                        repopulateSelectList(userTypeInput, json.Values);
-                        inputHelpers.showInput(userTypeInput);
-                    } else {
-                        alert("An error has occured. Please refresh the page and try again.");
-                    }
-                });
+                getValidUserTypes();
             }
             else {
                 inputHelpers.hideInput(userTypeInput);
