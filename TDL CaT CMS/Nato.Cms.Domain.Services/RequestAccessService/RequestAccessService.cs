@@ -1,9 +1,9 @@
-﻿using Nato.Cms.Domain.Repositories;
+﻿using System;
+using System.Linq;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
-using System;
-using System.Linq;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.Domain.Services.RequestAccessService
