@@ -43,12 +43,14 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
             bool groupHasUsers = false;
             if (group != null && nation != null)
             {
-                groupHasUsers = _unitOfWork.GetRepository<Account>()
-                  .Get(account => account.Group.Id == group.Id)
-                  .Where(account => account.User.Nationality.Id == nation.Id)
-                  .Where(account => account.Status == Account.AccountStatus.Activated)
-                  .Where(account => account.Role != Role.GroupManager)
-                  .Any();
+                groupHasUsers = _unitOfWork
+                    .GetRepository<Account>()
+                    .Get(account =>
+                        account.Group.Id == group.Id
+                        && account.User.Nationality.Id == nation.Id
+                        && account.Status == Account.AccountStatus.Activated
+                        && account.Role != Role.GroupManager)
+                    .Any();
             }
 
             return groupHasUsers;
