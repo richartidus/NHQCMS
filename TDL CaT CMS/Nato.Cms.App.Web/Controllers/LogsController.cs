@@ -37,6 +37,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// View for viewing logs.
         /// </summary>
         /// <returns>Index page.</returns>
+        [HttpGet]
         public ActionResult Index()
         {
             var filterViewModel = new LogsFilterViewModel(new LogEntryQuery());
