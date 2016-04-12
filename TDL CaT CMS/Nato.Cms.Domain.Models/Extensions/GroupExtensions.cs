@@ -103,7 +103,7 @@ namespace Nato.Cms.Models.Domain.Extensions
         /// </summary>
         /// <param name="group">Group containing the support staff team to check for managers in.</param>
         /// <returns>True if there is an active manager, false otherwise.</returns>
-        public static bool HasManager(this Group group)
+        public static bool SupportStaffHasManager(this Group group)
         {
             return group.Accounts.Any(account =>
                 account.User.AssociatedBody != null

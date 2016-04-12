@@ -120,7 +120,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 var targetSupportStaffTeam = _supportStaffRepository.Get(_accessRequest.AssociatedBodyId.Value);
                 var targetGroup = _groupRepository.GetBySupportStaff(targetSupportStaffTeam);
 
-                if (targetGroup.HasManager())
+                if (targetGroup.SupportStaffHasManager())
                 {
                     allowedRoles = new[] { Role.GroupManager, Role.NatoUser };
                 }

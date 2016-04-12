@@ -70,7 +70,7 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
             if (supportStaff != null)
             {
                 var associatedGroup = _unitOfWork.GetRepository<Group>().GetBySupportStaff(supportStaff);
-                hasGroupManager = associatedGroup.HasManager();
+                hasGroupManager = associatedGroup.SupportStaffHasManager();
             }
 
             return hasGroupManager;

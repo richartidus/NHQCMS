@@ -118,11 +118,11 @@ namespace Nato.Cms.Models.Domain.Tests.Extensions
         }
 
         /// <summary>
-        /// Ensures that <see cref="GroupExtensions.HasManager"/> returns
+        /// Ensures that <see cref="GroupExtensions.SupportStaffHasManager"/> returns
         /// true if there is an active manager in the associated group.
         /// </summary>
         [TestMethod]
-        public void HasManager_ContainsManager_ReturnsTrue()
+        public void SupportStaffHasManager_ContainsManager_ReturnsTrue()
         {
             var group = GroupModels.GetValidGroup();
             var groupManagerUser = UserModels.GetValidUser();
@@ -137,19 +137,19 @@ namespace Nato.Cms.Models.Domain.Tests.Extensions
                 }
             };
 
-            Assert.IsTrue(group.HasManager());
+            Assert.IsTrue(group.SupportStaffHasManager());
         }
 
         /// <summary>
-        /// Ensures that <see cref="GroupExtensions.HasManager"/> returns
+        /// Ensures that <see cref="GroupExtensions.SupportStaffHasManager"/> returns
         /// false if there is no active manager in the associated group.
         /// </summary>
         [TestMethod]
-        public void HasManager_NoManager_ReturnsFalse()
+        public void SupportStaffHasManager_NoManager_ReturnsFalse()
         {
             var group = GroupModels.GetValidGroup();
 
-            Assert.IsFalse(group.HasManager());
+            Assert.IsFalse(group.SupportStaffHasManager());
         }
     }
 }
