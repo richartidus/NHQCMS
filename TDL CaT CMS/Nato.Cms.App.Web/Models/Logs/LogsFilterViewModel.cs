@@ -1,0 +1,66 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using System.Linq;
+using Nato.Cms.App.Web.Builders.BuilderQueries;
+using Nato.Cms.Logging;
+
+namespace Nato.Cms.App.Web.Models.Logs
+{
+    /// <summary>
+    /// View model used to represent the filters provided for retrieving Log entities.
+    /// </summary>
+    public class LogsFilterViewModel
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="LogsFilterViewModel"/> class.
+        /// </summary>
+        /// <param name="query">Query to construct the view model from.</param>
+        public LogsFilterViewModel(LogEntryQuery query)
+        {
+            TimeFrom = query.FromDate.AddTicks(query.FromTime.Ticks);
+            TimeTo = query.ToDate.AddTicks(query.ToTime.Ticks);
+            LogTypes = GetLogTypes(query.LogTypes);
+        }
+
+        /// <summary>
+        /// Gets or sets the starting time and date that the log entities should be equal to or later.
+        /// </summary>
+        [Required]
+        public DateTime TimeFrom { get; set; }
+
+        /// <summary>
+        /// Gets or sets the ending time and date that the log entities should be equal to or earlier.
+        /// </summary>
+        [Required]
+        public DateTime TimeTo { get; set; }
+
+        /// <summary>
+        /// Gets or sets the types of logs that the log entities should be
+        /// </summary>
+        [Required]
+        public Dictionary<LogType, bool> LogTypes { get; set; }
+
+        /// <summary>
+        /// Create a new <see cref="Dictionary{TKey, TValue}"/> containing all of the values
+        /// within the <see cref="LogType"/> enum, and a boolean value indicating whether the
+        /// value has been selected.
+        /// </summary>
+        /// <param name="logTypes">Log types that have been selected.</param>
+        /// <returns>New <see cref="Dictionary{TKey, TValue}"/>, indicating which values
+        /// have been selected.
+        /// </returns>
+        private Dictionary<LogType, bool> GetLogTypes(IEnumerable<LogType> logTypes)
+        {
+            var enumValues = Enum.GetValues(typeof(LogType)).Cast<LogType>();
+            var dictionary = new Dictionary<LogType, bool>();
+            foreach (var enumValue in enumValues)
+            {
+                var isSelected = logTypes.Contains(enumValue);
+                dictionary.Add(enumValue, isSelected);
+            }
+
+            return dictionary;
+        }
+    }
+}
