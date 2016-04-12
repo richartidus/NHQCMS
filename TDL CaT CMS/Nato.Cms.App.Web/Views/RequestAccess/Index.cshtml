@@ -261,7 +261,7 @@
         /// <field name="initialUserTypes" type="String">Original HTML of the User Type input contents at page load.</field>
         var initialUserTypes;
 
-        $(document).ready(function () {
+        $(document).ready(function() {
             /// <summary>Runs initialisation functions once the DOM is ready.</summary>
 
             assignInputsToVars();
@@ -317,7 +317,7 @@
                 militaryServiceInput
             ];
 
-            jQuery.each(inputsToCheck, function (index, input) {
+            jQuery.each(inputsToCheck, function(index, input) {
                 if (input.val() !== "" || input.hasClass("input-validation-error")) {
                     inputHelpers.showInput(input);
                 }
@@ -333,8 +333,7 @@
             groupInput.change(onGroupChange);
             nationalityInput.change(onGroupChange);
             associatedBodyInput.change(onSupportStaffChange);
-            associatedBodyInput.on('hide', function()
-            {
+            associatedBodyInput.on('hide', function() {
                 userTypeInput.html(initialUserTypes);
                 inputHelpers.removeReadonlySelectList(userTypeInput);
             });
@@ -351,11 +350,10 @@
                     url: "@Url.Action("SupportStaffGroupHasGroupManager")",
                     dataType: "json",
                     data: { supportStaffId: selectedSupportStaff }
-                }).done(function (result) {
+                }).done(function(result) {
                     showGroupManagerSelectList(result);
                 });
-            }
-            else {
+            } else {
                 inputHelpers.hideInput(userTypeInput);
             }
         }
@@ -371,21 +369,33 @@
                 removeSelectListItem(userTypeInput, @((int)Role.NatoUser));
                 userTypeInput.val(@((int)Role.GroupManager));
                 inputHelpers.applyReadonlySelectList(userTypeInput);
-            }
-            else
-            {
+            } else {
                 removeSelectListItem(userTypeInput, @((int)Role.NatoHeadOfDelegation));
                 appendSelectListItem(userTypeInput, @((int)Role.NatoUser), "@natoUserName");
                 inputHelpers.removeReadonlySelectList(userTypeInput);
             }
         }
 
-        function removeSelectListItem(selectList, value){
+        function repopulateSelectList(selectList, values) {
+            /// <summary>Remove and replace all elements within an input select list.</summary>
+            /// <param name="selectList" type="Object">The jQuery select list object to refresh.</param>
+            /// <param name="values" type="Object">
+            /// The values to replace the select list with. All values must have a property named 'Value' and 'Text'.
+            /// </param>
+
+            selectList.empty();
+            selectList.append($("<option/>"));
+            $.each(values, function(key, value) {
+                appendSelectListItem(selectList, value.Value, value.Text);
+            });
+        }
+
+        function removeSelectListItem(selectList, value) {
             /// <summary>Remove an option from an input select list.</summary>
             /// <param name="selectList" type="Object">The jQuery select list object to remove item from.</param>
             /// <param name="value" type="String">The value of the item to remove.</param>
 
-            selectList.find('option[value="'+ value + '"]').remove();
+            selectList.find('option[value="' + value + '"]').remove();
         }
 
         function appendSelectListItem(selectList, value, itemName) {
@@ -394,10 +404,9 @@
             /// <param name="value" type="String">The value of the appended select list item.</param>
             /// <param name="itemName" type="String">The text that will be shown for the appended item.</param>
 
-            var groupManagerValue = selectList.find('option[value="'+ value +'"]').length > 0;
+            var groupManagerValue = selectList.find('option[value="' + value + '"]').length > 0;
 
-            if(groupManagerValue === false)
-            {
+            if (groupManagerValue === false) {
                 selectList.append($('<option>', {
                     value: value,
                     text: itemName
@@ -418,18 +427,18 @@
 
             var inputsToRequire = [];
             switch (selectedStatus) {
-                case Enum.Statuses.National:
-                    inputsToRequire = [subStatusInput, organisationInput, groupInput, userTypeInput, positionInput];
-                    break;
-                case Enum.Statuses.NATO:
-                    inputsToRequire = [subStatusInput, natoOrganisationInput, positionInput];
-                    break;
-                case Enum.Statuses.Industry:
-                    inputsToRequire = [titleInput, groupInput, userTypeInput, organisationInput, positionInput];
-                    break;
+            case Enum.Statuses.National:
+                inputsToRequire = [subStatusInput, organisationInput, groupInput, userTypeInput, positionInput];
+                break;
+            case Enum.Statuses.NATO:
+                inputsToRequire = [subStatusInput, natoOrganisationInput, positionInput];
+                break;
+            case Enum.Statuses.Industry:
+                inputsToRequire = [titleInput, groupInput, userTypeInput, organisationInput, positionInput];
+                break;
             }
 
-            jQuery.each(inputsToRequire, function (index, input) {
+            jQuery.each(inputsToRequire, function(index, input) {
                 inputHelpers.showAndRequireInput(input);
             });
 
@@ -445,13 +454,13 @@
             var selectedSubStatus = inputHelpers.getValueAsInt(subStatusInput);
 
             switch (selectedSubStatus) {
-                case Enum.SubStatuses.Military:
-                    inputHelpers.showAndRequireInput(rankInput);
-                    inputHelpers.showAndRequireInput(militaryServiceInput);
-                    break;
-                case Enum.SubStatuses.Civilian:
-                    inputHelpers.showAndRequireInput(titleInput);
-                    break;
+            case Enum.SubStatuses.Military:
+                inputHelpers.showAndRequireInput(rankInput);
+                inputHelpers.showAndRequireInput(militaryServiceInput);
+                break;
+            case Enum.SubStatuses.Civilian:
+                inputHelpers.showAndRequireInput(titleInput);
+                break;
             }
         }
 
@@ -484,16 +493,16 @@
             if (selectedGroup && selectedNationality) {
                 $.ajax({
                     method: "POST",
-                    url: "@Url.Action("GroupContainsUsersOfNation")",
+                    url: "@Url.Action("ValidUserTypes")",
                     dataType: "json",
-                    data: { groupId: selectedGroup, nationId: selectedNationality }
-                }).done(function (json) {
-                    if (!json.HasUsers) {
-                        userTypeInput.val(@((int)Role.NatoHeadOfDelegation));
-                        inputHelpers.applyReadonlySelectList(userTypeInput);
-                    }
+                    data: $("form").serialize()
+                }).done(function(json) {
+                    console.log(json);
+                    if (json.Success) {
+                        repopulateSelectList(userTypeInput, json.Values);
+                    } 
                     else {
-                        inputHelpers.removeReadonlySelectList(userTypeInput);
+                        alert("An error has occured. Please refresh the page and try again.");
                     }
                 });
             }
