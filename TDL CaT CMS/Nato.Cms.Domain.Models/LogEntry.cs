@@ -22,7 +22,7 @@ namespace Nato.Cms.Domain.Models
         /// Initializes a new instance of the <see cref="LogEntry"/> class.
         /// </summary>
         /// <remarks>Empty constructor required by Entity Framework.</remarks>
-        public LogEntry()
+        protected LogEntry()
         {
         }
 
