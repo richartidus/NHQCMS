@@ -1,6 +1,7 @@
 ﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models.Logs;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
@@ -41,7 +42,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Index page.</returns>
         public ActionResult Index()
         {
-            return View();
+            var filterViewModel = new LogsFilterViewModel(new LogEntryQuery());
+            return View(filterViewModel);
         }
 
         /// <summary>
