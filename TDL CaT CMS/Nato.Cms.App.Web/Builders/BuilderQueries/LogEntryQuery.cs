@@ -102,7 +102,8 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// <summary>
         /// Gets or sets the types of log that the logs will be retrieved for.
         /// </summary>
-        public IEnumerable<LogType> LogTypes { get; set; } = new List<LogType>();
+        public IEnumerable<LogType> LogTypes { get; set; }
+            = new List<LogType> { LogType.Error, LogType.Fatal, LogType.Warn, LogType.Info };
 
         /// <summary>
         /// Provide a boolean value as to whether an entry
