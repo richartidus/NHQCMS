@@ -212,7 +212,7 @@ BEGIN
     (343);
 
     SET IDENTITY_INSERT [cms].[dbo].[Group] ON;
-    INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId", "GroupType", "DocumentPrefix", "Archived", "SupportStaffId", "GroupLogoLocation", "Discriminator", "FullName") VALUES
+    INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId", "GroupType", "DocumentPrefix", "Archived", "SupportStaff_Id", "GroupLogoLocation", "Discriminator", "FullName") VALUES
         (3, N'TDL CaT', 11, 3, N'TDL', 0, 308, N'6c0d2ed2-c5b3-4ddd-baa3-026b7f52cb9a.png', N'CapabilityTeam', NULL),
         (4, N'C3 Board', NULL, 1, N'AC/322', 0, 300, N'5917f8c7-b166-4f4b-9d55-b50556869ada.png', N'NhqGroup', N'CONSULTATION, COMMAND AND CONTROL BOARD(C3B)'),
         (5, N'MC3 CaT', 4, 3, N'MC3', 0, 301, N'920e9e61-cad2-4bc7-bb12-75e7301f9aef.png', N'CapabilityTeam', NULL),
