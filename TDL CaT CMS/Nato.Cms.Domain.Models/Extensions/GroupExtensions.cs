@@ -1,10 +1,7 @@
-﻿using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Models.Domain.Enums;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.Extensions
 {
