@@ -53,5 +53,18 @@ namespace Nato.Cms.Domain.Repositories.Tests
 
             return repository;
         }
+
+        /// <summary>
+        /// Gets an empty mocked repository.
+        /// </summary>
+        /// <typeparam name="TRepository">The type of repository to mock.</typeparam>
+        /// <typeparam name="TModel">The model to use in the mock repository.</typeparam>
+        /// <returns>Mocked repository containing no entities.</returns>
+        public static Mock<TRepository> GetEmptyMockedRepository<TRepository, TModel>()
+            where TRepository : class, IRepository<TModel>
+            where TModel : DataStoreEntityBase
+        {
+            return GetMockedRepositoryWithSamples<TRepository, TModel>(new List<TModel>());
+        }
     }
 }
