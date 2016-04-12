@@ -61,7 +61,8 @@ namespace Nato.Cms.App.Web.Models.Logs
         /// value has been selected.
         /// </summary>
         /// <param name="logTypes">Log types that have been selected.</param>
-        /// <returns>New <see cref="Dictionary{TKey, TValue}"/>, indicating which values
+        /// <returns>
+        /// New <see cref="Dictionary{TKey, TValue}"/>, indicating which values
         /// have been selected.
         /// </returns>
         private Dictionary<LogType, bool> GetLogTypes(IEnumerable<LogType> logTypes)
