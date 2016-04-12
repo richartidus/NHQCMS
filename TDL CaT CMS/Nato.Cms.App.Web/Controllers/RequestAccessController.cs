@@ -4,7 +4,6 @@ using System.Linq;
 using System.Net.Mail;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Logging;
@@ -287,45 +286,6 @@ namespace Nato.Cms.App.Web.Controllers
             organisations = organisations.OrderBy(natoBody => natoBody.Name).ToList();
 
             return organisations;
-        }
-
-        /// <summary>
-        /// Gets a list of NATO Agencies associated with a senior NATO body.
-        /// </summary>
-        /// <param name="id">The database ID of the NATO organisation.</param>
-        /// <returns>JSON of associated NATO agencies.</returns>
-        [HttpPost]
-        [ValidateAjaxAntiForgeryToken]
-        public JsonResult GetAssociatedAgencies(int id)
-        {
-            var result = default(JsonResult);
-
-            var associatedAgencies = GetRepository<NatoAgency>().Get(agency => agency.SeniorNatoBody.Id == id).ToList();
-
-            if (!associatedAgencies.Any())
-            {
-                var errorModel = new ErrorAlertView
-                {
-                    Title = "No Associated Agencies",
-                    Description = "No associated agencies could be found for the selected NATO body."
-                };
-
-                result = errorModel.ErrorJsonResult;
-            }
-            else
-            {
-                var container = new JsonContainer
-                {
-                    Success = true,
-                    Values = associatedAgencies
-                        .Select(agency => new { agency.Id, agency.Name })
-                        .OrderBy(agency => agency.Name)
-                };
-
-                result = Json(container);
-            }
-
-            return result;
         }
 
         /// <summary>
