@@ -167,7 +167,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 Role.NatoUser
             };
 
-            var builder = GetBuilderWithRepositories(supportStaffRepository: GetSupportStaffRepositoryWithManagerAccount());
+            var builder = GetBuilderWithRepositories(groupRepository: GetGroupRepositoryWithManagerAccount());
             var request = new AccessRequest
             {
                 Status = User.Statuses.NATO,
@@ -187,12 +187,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Manager user account in it.
         /// </summary>
         /// <returns>Support Staff repository.</returns>
-        private static GenericRepository<SupportStaff> GetSupportStaffRepositoryWithManagerAccount()
+        private static GenericRepository<Group> GetGroupRepositoryWithManagerAccount()
         {
-            var supportStaffWithManager = DocumentOwnerModels.GetValidSupportStaff();
+            var groupWithManager = GroupModels.GetValidGroup();
             var managerUser = UserModels.GetValidUser();
-            managerUser.AssociatedBody = supportStaffWithManager;
-            supportStaffWithManager.Group.Accounts = new List<Account>
+            managerUser.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
+            groupWithManager.Accounts = new List<Account>
             {
                 new Account
                 {
@@ -202,10 +202,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 }
             };
 
-            var mockSupportStaffRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<SupportStaff>, SupportStaff>(
-                new[] { supportStaffWithManager });
+            var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { groupWithManager });
 
-            return mockSupportStaffRepository.Object;
+            return mockGroupRepository.Object;
         }
 
         /// <summary>

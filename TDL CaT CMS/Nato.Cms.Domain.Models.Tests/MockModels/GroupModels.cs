@@ -27,7 +27,8 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
             {
                 FullName = "Valid Group Full Name",
                 DocumentPrefix = "VGF",
-                Accounts = new[] { AccountModels.GetValidAccount() }
+                Accounts = new[] { AccountModels.GetValidAccount() },
+                SupportStaff = DocumentOwnerModels.GetValidSupportStaff()
             };
         }
 

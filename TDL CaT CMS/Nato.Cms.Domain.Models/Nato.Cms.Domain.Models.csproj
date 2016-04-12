@@ -108,7 +108,6 @@
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
     <Compile Include="Exceptions\MissingGroupException.cs" />
-    <Compile Include="Extensions\SupportStaffExtensions.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />

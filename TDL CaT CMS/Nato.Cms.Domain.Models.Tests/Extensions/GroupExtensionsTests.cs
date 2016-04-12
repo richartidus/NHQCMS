@@ -116,5 +116,40 @@ namespace Nato.Cms.Models.Domain.Tests.Extensions
             var nationsWithActiveHod = sampleGroup.GetNationsWithActiveHod();
             Assert.IsFalse(nationsWithActiveHod.Any());
         }
+
+        /// <summary>
+        /// Ensures that <see cref="GroupExtensions.HasManager"/> returns
+        /// true if there is an active manager in the associated group.
+        /// </summary>
+        [TestMethod]
+        public void HasManager_ContainsManager_ReturnsTrue()
+        {
+            var group = GroupModels.GetValidGroup();
+            var groupManagerUser = UserModels.GetValidUser();
+            groupManagerUser.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
+            group.Accounts = new List<Account>
+            {
+                new Account
+                {
+                    Status = Account.AccountStatus.Activated,
+                    Role = Role.GroupManager,
+                    User = groupManagerUser
+                }
+            };
+
+            Assert.IsTrue(group.HasManager());
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="GroupExtensions.HasManager"/> returns
+        /// false if there is no active manager in the associated group.
+        /// </summary>
+        [TestMethod]
+        public void HasManager_NoManager_ReturnsFalse()
+        {
+            var group = GroupModels.GetValidGroup();
+
+            Assert.IsFalse(group.HasManager());
+        }
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Extensions;
@@ -117,8 +118,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             if (_accessRequest.AssociatedBodyId.HasValue)
             {
                 var targetSupportStaffTeam = _supportStaffRepository.Get(_accessRequest.AssociatedBodyId.Value);
+                var targetGroup = _groupRepository.GetBySupportStaff(targetSupportStaffTeam);
 
-                if (targetSupportStaffTeam.HasManager())
+                if (targetGroup.HasManager())
                 {
                     allowedRoles = new[] { Role.GroupManager, Role.NatoUser };
                 }

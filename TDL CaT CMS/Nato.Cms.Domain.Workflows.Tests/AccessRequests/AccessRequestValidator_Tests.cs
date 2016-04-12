@@ -409,7 +409,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             supportStaff.Group = GroupModels.GetValidGroup();
             var groups = new List<Group>()
             {
-                new NhqGroup("Test Group", 1) { SupportStaff = supportStaff }
+                GroupModels.GetValidGroup()
             };
 
             var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groups);

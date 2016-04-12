@@ -21,10 +21,7 @@
         /// <returns>Support staff that is considered valid in tests.</returns>
         public static SupportStaff GetValidSupportStaff()
         {
-            return new SupportStaff("A Support Staff", 1)
-            {
-                Group = GroupModels.GetValidGroup()
-            };
+            return new SupportStaff("A Support Staff", 1);
         }
     }
 }

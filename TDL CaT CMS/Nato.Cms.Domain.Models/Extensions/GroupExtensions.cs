@@ -100,5 +100,19 @@ namespace Nato.Cms.Models.Domain.Extensions
 
             return nations;
         }
+
+        /// <summary>
+        /// Checks whether the support staff team for the group has an active Group Manager.
+        /// </summary>
+        /// <param name="group">Group containing the support staff team to check for managers in.</param>
+        /// <returns>True if there is an active manager, false otherwise.</returns>
+        public static bool HasManager(this Group group)
+        {
+            return group.Accounts.Any(account =>
+                account.User.AssociatedBody != null
+                && account.User.AssociatedBody.Equals(group.SupportStaff)
+                && account.Status == Account.AccountStatus.Activated
+                && account.Role == Role.GroupManager);
+        }
     }
 }
