@@ -78,6 +78,14 @@
                             <input id="txtErrorReference" type="text" class="form-control no-max-width" />
                         </div>
                     </div>
+
+                    <div id="errorReferenceValidationMessage" class="hidden form-group">
+                        <div class="alert alert-danger" role="alert">
+                            <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+                            <span class="sr-only">Error:</span>
+                            <span id="errorReferenceValidationError"></span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -206,15 +214,22 @@
             }).done(function (result) {
                 if (result.Success)
                 {
-                    $("#queryValidationMessage").addClass("hidden");
+                    ClearErrorMessages();
                     UpdateDataTable(result.Values)
                 }
                 else
                 {
                     $("#queryValidationMessage").removeClass("hidden");
-                    $("#queryValidationError").text(result.ErrorMessage);
+                    $("#queryValidationError").html(result.ErrorMessage);
                 }
             });
+        }
+
+        function ClearErrorMessages() {
+            /// <summary>Clears the error message fields.</summary>
+
+            $("#queryValidationMessage").addClass("hidden");
+            $("#errorReferenceValidationMessage").addClass("hidden");
         }
 
         function GetLogDataFromErrorReference() {
@@ -230,8 +245,15 @@
                     errorReference: errorReference
                 }
             }).done(function (result) {
-                $("#queryValidationMessage").addClass("hidden");
-                UpdateDataTable(result);
+                if (result.Success) {
+                    ClearErrorMessages();
+                    UpdateDataTable(result.Values);
+                }
+                else
+                {
+                    $("#errorReferenceValidationMessage").removeClass("hidden");
+                    $("#errorReferenceValidationError").html(result.ErrorMessage);
+                }
             });
         }
     </script>
