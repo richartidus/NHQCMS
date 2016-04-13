@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult Logs(LogsFilterViewModel viewModel)
         {
-            var query = new LogEntryQuery();
+            var query = viewModel.ToQuery();
             var logs = _logService.GetLogsByQuery(query);
             return Json(logs, JsonRequestBehavior.AllowGet);
         }

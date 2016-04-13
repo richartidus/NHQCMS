@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
+using Nato.Cms.Domain.Services.LogServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Models.Logs
@@ -54,6 +55,24 @@ namespace Nato.Cms.App.Web.Models.Logs
         /// </summary>
         [Required]
         public IEnumerable<LogType> SelectedLogTypes { get; set; }
+
+        /// <summary>
+        /// Convert the view model into a query object.
+        /// </summary>
+        /// <returns>Query object, constructed from the view model.</returns>
+        public ILogEntryQuery ToQuery()
+        {
+            var query = new LogEntryQuery()
+            {
+                FromDate = TimeFrom.Date,
+                FromTime = TimeFrom.TimeOfDay,
+                ToDate = TimeTo.Date,
+                ToTime = TimeTo.TimeOfDay,
+                LogTypes = SelectedLogTypes
+            };
+
+            return query;
+        }
 
         /// <summary>
         /// Create a new <see cref="Dictionary{TKey, TValue}"/> containing all of the values
