@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Builders
 {
@@ -23,7 +24,8 @@ namespace Nato.Cms.App.Web.Tests.Builders
         {
             var account = new Account
             {
-                User = new User(1)
+                User = UserModels.GetValidUser(),
+                Status = Account.AccountStatus.AwaitingApproval
             };
             var hodAccounts = new List<Account>
             {
@@ -86,7 +88,8 @@ namespace Nato.Cms.App.Web.Tests.Builders
         {
             var account = new Account
             {
-                User = new User(1)
+                User = UserModels.GetValidUser(),
+                Status = Account.AccountStatus.AwaitingApproval
             };
             var managerAccounts = new List<Account>
             {
@@ -149,7 +152,8 @@ namespace Nato.Cms.App.Web.Tests.Builders
         {
             var account = new Account
             {
-                User = new User(1)
+                User = UserModels.GetValidUser(),
+                Status = Account.AccountStatus.AwaitingApproval
             };
             var supportStaffAccounts = new List<Account>
             {
