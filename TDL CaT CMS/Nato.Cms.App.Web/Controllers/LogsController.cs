@@ -82,8 +82,9 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (Exception exception)
             {
-                Logger.LogUnhandledException(exception);
-                jsonContainer.ErrorMessage = exception.Message;
+                var reference = Logger.LogUnhandledException(exception);
+                jsonContainer.ErrorMessage =
+                    $"An error occurred executing the query. Please contact your system administrator. Error Reference: {reference}";
             }
 
             return Json(jsonContainer, JsonRequestBehavior.AllowGet);
