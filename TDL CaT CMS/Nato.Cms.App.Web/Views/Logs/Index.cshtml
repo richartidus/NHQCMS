@@ -9,7 +9,7 @@
             </div>
 
             <div class="panel-body">
-                <div class="form form-horizontal">
+                <form id="queryForm" class="form form-horizontal">
                     <div class="form-group">
                         <label for="startDateTime" class="col-sm-2 control-label">Date From</label>
                         <div class="input-group date col-sm-7" id="startDateTime">
@@ -40,18 +40,18 @@
                                         <input type="checkbox"
                                                name="@Html.NameFor(model => model.SelectedLogTypes)"
                                                value="@logType.Key"
-                                               checked="@logType.Value"/>
+                                               checked="@logType.Value" />
                                         @logType.Key
                                     </label>
                                 }
                             </div>
                         </div>
                     </div>
-                </div>
+                </form>
             </div>
 
             <div class="panel-footer text-right">
-                <input type="submit" class="btn btn-primary" value="Filter"/>
+                <input type="submit" class="btn btn-primary" value="Filter" />
             </div>
         </div>
     </div>
@@ -67,14 +67,14 @@
                     <div class="form-group">
                         <label for="errorReferenceEntry" class="col-sm-3 control-label">Error Reference</label>
                         <div class="col-sm-6" id="errorReferenceEntry">
-                            <input type="text" class="form-control no-max-width"/>
+                            <input type="text" class="form-control no-max-width" />
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="panel-footer text-right">
-                <input type="button" class="btn btn-primary" value="Filter"/>
+                <input type="button" class="btn btn-primary" value="Filter" />
             </div>
         </div>
     </div>
@@ -115,23 +115,15 @@
 
     <script>
         $(function () {
-            var data = [
-                {
-                    "Time": "2016-03-15 09:22:43.763",
-                    "Level": "Error",
-                    "Message": "Something went very wrong.",
-                    "ErrorReference": "A21-34-239234923"
-                },
-                {
-                    "Time": "2016-04-15 09:10:43.763",
-                    "Level": "Error",
-                    "Message": "Something went very wrong. It's broke even more things.",
-                    "ErrorReference": "A21-34-239234923"
-                }
-            ];
+            SetupDatePicker();
+            GetLogDataFromQuery();
+        });
+
+        function SetupDataTable(jsonData) {
+            /// <summary> Performs the initial setup of the data table used to display query data. </summary>
 
             $("#logTable").DataTable({
-                data: data,
+                data : jsonData,
                 columns: [
                     { data: "Time" },
                     { data: "Level" },
@@ -139,12 +131,17 @@
                     { data: "ErrorReference" }
                 ]
             });
+        }
+
+        function SetupDatePicker() {
+            /// <summary> Performs the initial setup of the date picker options within the page. </summary>
 
             var dateTimePickerOptions = {
                 useCurrent: false,
                 sideBySide: true,
                 format: "DD/MM/YYYY HH:mm:ss"
             };
+
             $("#startDateTime").datetimepicker(dateTimePickerOptions);
             $("#endDateTime").datetimepicker(dateTimePickerOptions);
 
@@ -154,6 +151,20 @@
             $("#endDateTime").on("dp.change", function (event) {
                 $("#startDateTime").data("DateTimePicker").maxDate(event.date);
             });
-        });
+        }
+
+        function GetLogDataFromQuery() {
+            /// <summary> Retreives log data by submitting the query form via an AJAX query. </summary>
+            /// <returns type="Object"> JSON data retrieved from the query. </returns>
+
+            $.ajax({
+                method: "POST",
+                url: "@Url.Action("Logs", "Logs")",
+                dataType: "json",
+                data: $("#queryForm").serialize()
+            }).done(function (result) {
+                SetupDataTable(result);
+            });
+        }
     </script>
 }
