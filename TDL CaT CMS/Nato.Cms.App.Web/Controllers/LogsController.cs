@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
+using Nato.Cms.App.Web.Builders.Exceptions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Logs;
@@ -74,10 +75,15 @@ namespace Nato.Cms.App.Web.Controllers
                 jsonContainer.Success = true;
                 jsonContainer.Values = logs;
             }
-            catch (Exception ex)
+            catch (TimeComparisonException exception)
             {
-                jsonContainer.ErrorMessage = ex.Message;
-                jsonContainer.Success = false;
+                Logger.Error(exception.Message);
+                jsonContainer.ErrorMessage = "To Date must be greater than From Date.";
+            }
+            catch (Exception exception)
+            {
+                Logger.LogUnhandledException(exception);
+                jsonContainer.ErrorMessage = exception.Message;
             }
 
             return Json(jsonContainer, JsonRequestBehavior.AllowGet);
