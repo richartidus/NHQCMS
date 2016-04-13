@@ -19,6 +19,14 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="LogEntry"/> class.
+        /// </summary>
+        /// <remarks>Empty constructor required by Entity Framework.</remarks>
+        protected LogEntry()
+        {
+        }
+
+        /// <summary>
         /// Gets or sets the time the event occurred at.
         /// </summary>
         public DateTime Time { get; set; }

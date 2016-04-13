@@ -212,6 +212,7 @@
     <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
+    <Compile Include="Models\Logs\LogsFilterViewModel.cs" />
     <Compile Include="Models\McmDocumentViewModel.cs" />
     <Compile Include="Models\MilitaryServiceViewModel.cs" />
     <Compile Include="Models\NewCollaborationMessageViewModel.cs" />
