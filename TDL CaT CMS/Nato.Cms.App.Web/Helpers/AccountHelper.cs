@@ -173,7 +173,7 @@ namespace Nato.Cms.App.Web.Helpers
                     account =>
                         account.Status == Account.AccountStatus.Activated
                         && account.User.AssociatedBody != null
-                        && account.User.AssociatedBody.Id == group.SupportStaffId)
+                        && account.User.AssociatedBody.Id == group.SupportStaff.Id)
                 .Select(account => account.User)
                 .Distinct();
 

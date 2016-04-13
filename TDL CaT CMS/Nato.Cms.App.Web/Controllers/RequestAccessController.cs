@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
@@ -136,6 +137,49 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Provide the valid user types available to a user, from their access request.
+        /// </summary>
+        /// <param name="accessRequest">Access request to derive user types from.</param>
+        /// <returns>User types available to a user, from their access request.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        public JsonResult ValidUserTypes(AccessRequestViewModel accessRequest)
+        {
+            var result = default(JsonContainer);
+            try
+            {
+                var allowedRolesBuilder = new AllowedRolesBuilder(
+                    GetRepository<Group>(),
+                    GetRepository<Nation>(),
+                    GetRepository<SupportStaff>());
+
+                var allowedRoles = allowedRolesBuilder
+                    .SetAccessRequest(accessRequest)
+                    .Build();
+
+                result = new JsonContainer
+                {
+                    Success = true,
+                    Values = allowedRoles.Select(role => new
+                    {
+                        Value = (int)role,
+                        Text = EnumHelper.GetValueDisplayName<Role>(role)
+                    })
+                };
+            }
+            catch (Exception exception)
+            {
+                result = new JsonContainer
+                {
+                    Success = false,
+                    ErrorMessage = exception.Message
+                };
+            }
+
+            return Json(result);
+        }
+
+        /// <summary>
         /// Adds errors within a AccessRequestValidationResult to the controllers ModelState.
         /// </summary>
         /// <param name="result">The validation result containing errors to add to the ModelState.</param>
@@ -201,8 +245,7 @@ namespace Nato.Cms.App.Web.Controllers
                         .OrderBy(group => group.Name),
                     "Id",
                     "Name");
-            model.UserTypes =
-                WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
+            model.UserTypes = GetInitialUserTypes(model);
 
             model.Titles = new SelectList(
                 GetRepository<NatoRankTitle>().Get()
@@ -234,6 +277,34 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the initial page load select list for the <see cref="IAccessRequest.UserType"/> field.
+        /// </summary>
+        /// <param name="accessRequest">The access request to get the initial user types for.</param>
+        /// <returns>Populated select list for initial page load.</returns>
+        /// <remarks>
+        /// The select list is changed via JavaScript depending on selections the user makes.
+        /// This method only returns the initial select list to show on page load.
+        /// </remarks>
+        private SelectList GetInitialUserTypes(IAccessRequest accessRequest)
+        {
+            var allowedRolesBuilder = new AllowedRolesBuilder(
+                GetRepository<Group>(),
+                GetRepository<Nation>(),
+                GetRepository<SupportStaff>());
+
+            var allowedRoles = allowedRolesBuilder
+                .SetAccessRequest(accessRequest)
+                .Build();
+
+            var selectListItems = allowedRoles
+                .Select(allowedRole =>
+                    new SelectListItem { Value = ((int)allowedRole).ToString(), Text = EnumHelper.GetValueDisplayName<Role>(allowedRole) })
+                .ToList();
+
+            return new SelectList(selectListItems, "Value", "Text");
+        }
+
+        /// <summary>
         /// Get a select list of <see cref="SupportStaff"/> entities, that have a group association.
         /// </summary>
         /// <returns>A select list of <see cref="SupportStaff"/> entities, that have a group association.</returns>
@@ -262,45 +333,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a list of NATO Agencies associated with a senior NATO body.
-        /// </summary>
-        /// <param name="id">The database ID of the NATO organisation.</param>
-        /// <returns>JSON of associated NATO agencies.</returns>
-        [HttpPost]
-        [ValidateAjaxAntiForgeryToken]
-        public JsonResult GetAssociatedAgencies(int id)
-        {
-            var result = default(JsonResult);
-
-            var associatedAgencies = GetRepository<NatoAgency>().Get(agency => agency.SeniorNatoBody.Id == id).ToList();
-
-            if (!associatedAgencies.Any())
-            {
-                var errorModel = new ErrorAlertView
-                {
-                    Title = "No Associated Agencies",
-                    Description = "No associated agencies could be found for the selected NATO body."
-                };
-
-                result = errorModel.ErrorJsonResult;
-            }
-            else
-            {
-                var container = new JsonContainer
-                {
-                    Success = true,
-                    Values = associatedAgencies
-                        .Select(agency => new { agency.Id, agency.Name })
-                        .OrderBy(agency => agency.Name)
-                };
-
-                result = Json(container);
-            }
-
-            return result;
-        }
-
-        /// <summary>
         /// Return a JSON result as to whether a specified group contains activated users of a specific nation.
         /// </summary>
         /// <param name="groupId">Id of the group to check if activated users exist for.</param>
@@ -318,22 +350,6 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return Json(json);
-        }
-
-        /// <summary>
-        /// Returns a JSON result as to whether a specified support staffs associated group has a Group Manager.
-        /// </summary>
-        /// <param name="supportStaffId">The Id of the <see cref="SupportStaff"/> to check.</param>
-        /// <returns>True or False depending on the outcome.</returns>
-        public JsonResult SupportStaffGroupHasGroupManager(int supportStaffId)
-        {
-            var supportStaff = GetRepository<SupportStaff>().Get(supportStaffId);
-            var result = new
-            {
-                HasGroupManager = _requestAccessService.SupportStaffGroupHasGroupManager(supportStaff)
-            };
-
-            return Json(result, JsonRequestBehavior.AllowGet);
         }
     }
 }

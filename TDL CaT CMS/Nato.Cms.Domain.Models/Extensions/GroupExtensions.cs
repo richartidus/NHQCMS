@@ -1,10 +1,7 @@
-﻿using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Models.Domain.Enums;
-using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.Extensions
 {
@@ -82,6 +79,37 @@ namespace Nato.Cms.Models.Domain.Extensions
                 && account.Status == Account.AccountStatus.Activated);
 
             return accountExists;
+        }
+
+        /// <summary>
+        /// Gets a list of nations which have an active Head of Delegation within the group.
+        /// </summary>
+        /// <param name="group">The group to get nations with HoDs.</param>
+        /// <returns>List of nations which have an active Head of Delegation.</returns>
+        public static IEnumerable<Nation> GetNationsWithActiveHod(this Group group)
+        {
+            var nations = group.Accounts
+                .Where(account =>
+                    account.Status == Account.AccountStatus.Activated
+                    && account.Role == Role.NatoHeadOfDelegation)
+                .Select(account => account.User.Nationality)
+                .Distinct();
+
+            return nations;
+        }
+
+        /// <summary>
+        /// Checks whether the support staff team for the group has an active Group Manager.
+        /// </summary>
+        /// <param name="group">Group containing the support staff team to check for managers in.</param>
+        /// <returns>True if there is an active manager, false otherwise.</returns>
+        public static bool SupportStaffHasManager(this Group group)
+        {
+            return group.Accounts.Any(account =>
+                account.User.AssociatedBody != null
+                && account.User.AssociatedBody.Equals(group.SupportStaff)
+                && account.Status == Account.AccountStatus.Activated
+                && account.Role == Role.GroupManager);
         }
     }
 }
