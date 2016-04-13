@@ -45,12 +45,24 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Return <see cref="LogEntry"/> entities, using an error reference.
+        /// </summary>
+        /// <param name="errorReference">Error reference to retrieve logs with.</param>
+        /// <returns><see cref="LogEntry"/> entities, using an error reference.</returns>
+        [HttpPost]
+        public JsonResult LogsByReference(string errorReference)
+        {
+            var logs = _logService.GetLogsByErrorReference(errorReference);
+            return Json(logs, JsonRequestBehavior.AllowGet);
+        }
+
+        /// <summary>
         /// Return <see cref="LogEntry"/> entities, using default query values.
         /// </summary>
         /// <returns><see cref="LogEntry"/> entities, using default query values.</returns>
         /// <param name="viewModel">View model containing filter information.</param>
         [HttpPost]
-        public JsonResult Logs(LogsFilterViewModel viewModel)
+        public JsonResult LogsByQuery(LogsFilterViewModel viewModel)
         {
             var query = viewModel.ToQuery();
             var logs = _logService.GetLogsByQuery(query);
