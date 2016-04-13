@@ -1,6 +1,8 @@
-﻿using System.Web.Mvc;
+﻿using System;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Logs;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -64,9 +66,21 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult LogsByQuery(LogsFilterViewModel viewModel)
         {
-            var query = viewModel.ToQuery();
-            var logs = _logService.GetLogsByQuery(query);
-            return Json(logs, JsonRequestBehavior.AllowGet);
+            var jsonContainer = new JsonContainer();
+            try
+            {
+                var query = viewModel.ToQuery();
+                var logs = _logService.GetLogsByQuery(query);
+                jsonContainer.Success = true;
+                jsonContainer.Values = logs;
+            }
+            catch (Exception ex)
+            {
+                jsonContainer.ErrorMessage = ex.Message;
+                jsonContainer.Success = false;
+            }
+
+            return Json(jsonContainer, JsonRequestBehavior.AllowGet);
         }
     }
 }
