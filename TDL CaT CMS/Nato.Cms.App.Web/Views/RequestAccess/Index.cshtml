@@ -321,9 +321,7 @@
             groupInput.change(onGroupNationalityChange);
             nationalityInput.change(onGroupNationalityChange);
             associatedBodyInput.change(onAssociatedBodyChange);
-            associatedBodyInput.on('hide', function() {
-                inputHelpers.removeReadonlySelectList(userTypeInput);
-            });
+            associatedBodyInput.on('hide', onAssociatedBodyHide);
         }
 
         // =======================================
@@ -423,6 +421,12 @@
             if (!isNaN(selectedSupportStaff)) {
                 getValidUserTypes();
             }
+        }
+
+        function onAssociatedBodyHide() {
+            /// <summary>Event handler for when the Associated Body field is hidden.</summary>
+
+            inputHelpers.removeReadonlySelectList(userTypeInput);
         }
 
         // =======================================
