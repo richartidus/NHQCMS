@@ -503,7 +503,7 @@
         function nonNatoNationsValueFilter(index, element) {
             /// <summary>Filter method (for use with jQuery.filter()). Checks if the value of an element is the same as a NATO nation ID.</summary>
             /// <param name="index" type="Number">The array offset of the current item being filtered.</param>
-            /// <param name="element" type="object">DOM object (not jQuery) of the element being checked.</param>
+            /// <param name="element" type="Object">DOM object (not jQuery) of the element being checked.</param>
             /// <returns type="boolean">True if the passed elements value is not a NATO nation ID, false if it is a NATO nation ID.</returns>
 
             var NATO_NATION_IDS = razorOutputWrapper(@Html.Raw(Json.Encode(Model.NatoNations.Select(nation => nation.Id))));
