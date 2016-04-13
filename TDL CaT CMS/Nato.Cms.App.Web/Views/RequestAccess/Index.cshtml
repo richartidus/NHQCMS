@@ -318,9 +318,9 @@
             statusInput.change(onStatusChange);
             subStatusInput.change(onSubStatusChange);
             natoOrganisationInput.change(onNatoOrganisationChange);
-            groupInput.change(onGroupChange);
-            nationalityInput.change(onGroupChange);
-            associatedBodyInput.change(onSupportStaffChange);
+            groupInput.change(onGroupNationalityChange);
+            nationalityInput.change(onGroupNationalityChange);
+            associatedBodyInput.change(onAssociatedBodyChange);
             associatedBodyInput.on('hide', function() {
                 inputHelpers.removeReadonlySelectList(userTypeInput);
             });
@@ -400,8 +400,8 @@
             inputHelpers.hideInputs(inputsToHide);
         }
 
-        function onGroupChange() {
-            /// <summary>Event handler for when the Group field is changed. Reloads User Types field from server.</summary>
+        function onGroupNationalityChange() {
+            /// <summary>Event handler for when the Group or Nationality fields are changed. Reloads User Types field from server.</summary>
 
             var selectedGroup = inputHelpers.getValueAsInt(groupInput);
             var selectedNationality = inputHelpers.getValueAsInt(nationalityInput);
@@ -415,7 +415,7 @@
             }
         }
 
-        function onSupportStaffChange() {
+        function onAssociatedBodyChange() {
             /// <summary>Event handler for when the Support Staff field is changed. Shows other inputs depending on selection.</summary>
 
             var selectedSupportStaff = inputHelpers.getValueAsInt(associatedBodyInput);
