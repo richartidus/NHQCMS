@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
+using Nato.Cms.App.Web.Builders.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Logging;
 
@@ -101,15 +102,17 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         [TestMethod]
         public void ToDate_GivenToDateEarlierThanFromDate_ThrowsArgumentException()
         {
+            var logEntry = new LogEntry();
             try
             {
                 var query = new LogEntryQuery()
                 {
                     ToDate = DateTime.UtcNow.AddDays(-1)
                 };
-                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+                query.ByToDate(logEntry);
+                Assert.Fail($"{nameof(TimeComparisonException)} not thrown.");
             }
-            catch (ArgumentException exception)
+            catch (TimeComparisonException exception)
             {
                 Assert.AreEqual(nameof(LogEntryQuery.ToDate), exception.ParamName);
             }
@@ -123,15 +126,18 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         [TestMethod]
         public void FromDate_GivenFromDateLaterThanToDate_ThrowsArgumentException()
         {
+            var logEntry = new LogEntry();
             try
             {
                 var query = new LogEntryQuery()
                 {
                     FromDate = DateTime.UtcNow.AddDays(1)
                 };
-                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+                query.ByFromDate(logEntry);
+
+                Assert.Fail($"{nameof(TimeComparisonException)} not thrown.");
             }
-            catch (ArgumentException exception)
+            catch (TimeComparisonException exception)
             {
                 Assert.AreEqual(nameof(LogEntryQuery.FromDate), exception.ParamName);
             }
@@ -313,15 +319,17 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         public void ByFromTime_ChangeTimeToBeLargerThanToTime_ThrowsArgumentException()
         {
             var query = new LogEntryQuery();
+            var logEntry = new LogEntry();
             var fromTime = DateTime.UtcNow.AddHours(2);
             var toTime = DateTime.UtcNow.AddHours(1);
             try
             {
                 query.FromTime = fromTime.TimeOfDay;
                 query.ToTime = toTime.TimeOfDay;
-                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+                query.ByFromTime(logEntry);
+                Assert.Fail($"{nameof(TimeComparisonException)} not thrown.");
             }
-            catch (ArgumentException ex)
+            catch (TimeComparisonException ex)
             {
                 Assert.AreEqual(nameof(LogEntryQuery.FromTime), ex.ParamName);
             }
@@ -335,14 +343,16 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         public void ByFromTime_ChangeTimeToBeTheSameThanToTime_ThrowsArgumentException()
         {
             var query = new LogEntryQuery();
+            var logEntry = new LogEntry();
             var time = DateTime.UtcNow.AddHours(2);
             try
             {
                 query.ToTime = time.TimeOfDay;
                 query.FromTime = time.TimeOfDay;
-                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+                query.ByFromTime(logEntry);
+                Assert.Fail($"{nameof(TimeComparisonException)} not thrown.");
             }
-            catch (ArgumentException ex)
+            catch (TimeComparisonException ex)
             {
                 Assert.AreEqual(nameof(LogEntryQuery.FromTime), ex.ParamName);
             }
