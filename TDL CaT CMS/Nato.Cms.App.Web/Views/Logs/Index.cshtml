@@ -67,14 +67,14 @@
                     <div class="form-group">
                         <label for="errorReferenceEntry" class="col-sm-3 control-label">Error Reference</label>
                         <div class="col-sm-6" id="errorReferenceEntry">
-                            <input type="text" class="form-control no-max-width" />
+                            <input id="txtErrorReference" type="text" class="form-control no-max-width" />
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="panel-footer text-right">
-                <input type="button" class="btn btn-primary" value="Filter" />
+                <input id="btnErrorReferenceForm" type="button" class="btn btn-primary" value="Filter" />
             </div>
         </div>
     </div>
@@ -131,6 +131,7 @@
             /// <summary>Bind event handlers to triggers.</summary.
 
             $("#btnQueryForm").click(GetLogDataFromQuery);
+            $("#btnErrorReferenceForm").click(GetLogDataFromErrorReference);
         }
 
         function UpdateDataTable(jsonData) {
@@ -180,11 +181,28 @@
 
             $.ajax({
                 method: "POST",
-                url: "@Url.Action("Logs", "Logs")",
+                url: "@Url.Action("LogsByQuery", "Logs")",
                 dataType: "json",
                 data: $("#queryForm").serialize()
             }).done(function (result) {
                 UpdateDataTable(result)
+            });
+        }
+
+        function GetLogDataFromErrorReference() {
+            /// <summary>Retrieves log data by submitting the error reference via an AJAX query.</summary>
+            /// <returns type="Object">JSON data retrieved from the query.</returns>
+
+            var errorReference = $("#txtErrorReference").val();
+            $.ajax({
+                method: "POST",
+                url: "@Url.Action("LogsByReference", "Logs")",
+                dataType: "json",
+                data: {
+                    errorReference: errorReference
+                }
+            }).done(function (result) {
+                UpdateDataTable(result);
             });
         }
     </script>
