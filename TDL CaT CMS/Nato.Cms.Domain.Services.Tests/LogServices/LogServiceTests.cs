@@ -116,8 +116,8 @@ namespace Nato.Cms.Domain.Services.Tests.LogServices
         {
             var query = new LogEntryQuery()
             {
-                FromTime = DateTime.UtcNow.AddHours(-2).TimeOfDay,
-                ToTime = DateTime.UtcNow.AddHours(2).TimeOfDay,
+                FromDate = DateTime.UtcNow.AddHours(-2),
+                ToDate = DateTime.UtcNow.AddHours(2),
                 LogTypes = new List<LogType>()
                 {
                     LogType.Warn,
@@ -128,8 +128,8 @@ namespace Nato.Cms.Domain.Services.Tests.LogServices
             var logService = new LogService(_unitOfWork.Object);
             var entries = logService.GetLogsByQuery(query);
 
-            var entriesAreCorrectTime = entries.All(entry => entry.Time.TimeOfDay > query.FromTime
-            && entry.Time.TimeOfDay < query.ToTime);
+            var entriesAreCorrectTime = entries.All(entry => entry.Time > query.FromDate
+            && entry.Time < query.ToDate);
             var entriesAreCorrectDate = entries.All(entry => entry.Time.Date == query.FromDate.Date);
             var entriesAreCorrectLogTypes = entries.All(entry => query.LogTypes.Contains(entry.LogType));
 

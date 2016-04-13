@@ -15,22 +15,12 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// <summary>
         /// Gets or sets the starting date that the logs will be retrieved for.
         /// </summary>
-        public DateTime FromDate { get; set; } = DateTime.UtcNow.Date;
+        public DateTime FromDate { get; set; } = DateTime.UtcNow.AddDays(-1);
 
         /// <summary>
         /// Gets or sets the ending date that the logs will be retrieved for.
         /// </summary>
-        public DateTime ToDate { get; set; } = DateTime.UtcNow.Date;
-
-        /// <summary>
-        /// Gets or sets the starting time that the logs will be retrieved for.
-        /// </summary>
-        public TimeSpan FromTime { get; set; } = GetDefaultFromTime();
-
-        /// <summary>
-        /// Gets or sets the ending time that the logs will be retrieved for.
-        /// </summary>
-        public TimeSpan ToTime { get; set; } = DateTime.UtcNow.TimeOfDay;
+        public DateTime ToDate { get; set; } = DateTime.UtcNow;
 
         /// <summary>
         /// Gets or sets the types of log that the logs will be retrieved for.
@@ -48,7 +38,7 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         public bool ByFromDate(ILogEntry entry)
         {
             ValidateFromDate();
-            return entry.Time.Date >= FromDate.Date;
+            return entry.Time >= FromDate;
         }
 
         /// <summary>
@@ -61,7 +51,7 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         public bool ByToDate(ILogEntry entry)
         {
             ValidateToDate();
-            return entry.Time.Date <= ToDate.Date;
+            return entry.Time <= ToDate;
         }
 
         /// <summary>
@@ -83,61 +73,15 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         }
 
         /// <summary>
-        /// Provide a boolean value as to whether an entry
-        /// should be contained within the returned filtered objects via a starting time value.
-        /// </summary>
-        /// <param name="entry">Log Entry to determine filter compliance for.</param>
-        /// <returns>Boolean value as to whether an entry should be contained within the returned
-        /// filtered objects.</returns>
-        public bool ByFromTime(ILogEntry entry)
-        {
-            ValidateFromTime();
-            return FromTime <= entry.Time.TimeOfDay;
-        }
-
-        /// <summary>
-        /// Provide a boolean value as to whether an entry
-        /// should be contained within the returned filtered objects via an ending time value.
-        /// </summary>
-        /// <param name="entry">Log Entry to determine filter compliance for.</param>
-        /// <returns>Boolean value as to whether an entry should be contained within the returned
-        /// filtered objects.</returns>
-        public bool ByToTime(ILogEntry entry)
-        {
-            ValidateToTime();
-            return ToTime >= entry.Time.TimeOfDay;
-        }
-
-        /// <summary>
-        /// Retrieve the default <see cref="FromTime"/> value.
-        /// </summary>
-        /// <returns>Default <see cref="FromTime"/> value.</returns>
-        /// <remarks>Default time is -1 hour from the current time. If the hours property is less than 1,
-        /// the time is set to 0:00:00.</remarks>
-        private static TimeSpan GetDefaultFromTime()
-        {
-            var defaultFromTime = new TimeSpan(0, 0, 0);
-            if (DateTime.UtcNow.TimeOfDay.Hours > 0)
-            {
-                defaultFromTime = new TimeSpan(
-                    DateTime.UtcNow.Hour - 1,
-                    DateTime.UtcNow.Minute,
-                    DateTime.UtcNow.Second);
-            }
-
-            return defaultFromTime;
-        }
-
-        /// <summary>
         /// Validate a value that is being provided as a new <see cref="ToDate"/> value.
         /// </summary>
         /// <exception cref="TimeComparisonException">Thrown when the value is lesser than the <see cref="FromDate"/> value.</exception>
         private void ValidateToDate()
         {
-            if (ToDate < FromDate)
+            if (ToDate <= FromDate)
             {
                 throw new TimeComparisonException(
-                    $"{nameof(ToDate)} must be equal to or greater than {nameof(FromTime)}",
+                    $"{nameof(ToDate)} must be greater than {nameof(FromDate)}",
                     nameof(ToDate));
             }
         }
@@ -148,39 +92,11 @@ namespace Nato.Cms.App.Web.Builders.BuilderQueries
         /// <exception cref="TimeComparisonException">Thrown when the value is greater than the <see cref="ToDate"/> value.</exception>
         private void ValidateFromDate()
         {
-            if (FromDate > ToDate)
+            if (FromDate >= ToDate)
             {
                 throw new TimeComparisonException(
-                    $"{nameof(ToDate)} must be equal to or greater than {nameof(FromTime)}",
+                    $"{nameof(ToDate)} must be greater than {nameof(FromDate)}",
                     nameof(FromDate));
-            }
-        }
-
-        /// <summary>
-        /// Validate a value that is being provided as a new <see cref="FromTime"/> value.
-        /// </summary>
-        /// <exception cref="TimeComparisonException">Thrown when the value is greater or equal to the <see cref="ToTime"/> property.</exception>
-        private void ValidateFromTime()
-        {
-            if (FromTime >= ToTime)
-            {
-                throw new TimeComparisonException(
-                    $"{nameof(ToTime)} must be greater than {nameof(FromTime)}",
-                    nameof(FromTime));
-            }
-        }
-
-        /// <summary>
-        /// Validate a value that is being provided as a new <see cref="ToTime"/> value.
-        /// </summary>
-        /// <exception cref="TimeComparisonException">Thrown when the value is lesser or equal to the <see cref="FromTime"/> property.</exception>
-        private void ValidateToTime()
-        {
-            if (ToTime <= FromTime)
-            {
-                throw new TimeComparisonException(
-                    $"{nameof(ToTime)} must be greater than {nameof(FromTime)}",
-                    nameof(ToTime));
             }
         }
     }

@@ -19,8 +19,8 @@ namespace Nato.Cms.App.Web.Models.Logs
         /// <param name="query">Query to construct the view model from.</param>
         public LogsFilterViewModel(LogEntryQuery query)
         {
-            TimeFrom = query.FromDate.AddTicks(query.FromTime.Ticks);
-            TimeTo = query.ToDate.AddTicks(query.ToTime.Ticks);
+            TimeFrom = query.FromDate;
+            TimeTo = query.ToDate;
             LogTypes = GetLogTypes(query.LogTypes);
         }
 
@@ -64,10 +64,8 @@ namespace Nato.Cms.App.Web.Models.Logs
         {
             var query = new LogEntryQuery()
             {
-                FromDate = TimeFrom.Date,
-                FromTime = TimeFrom.TimeOfDay,
-                ToDate = TimeTo.Date,
-                ToTime = TimeTo.TimeOfDay,
+                FromDate = TimeFrom,
+                ToDate = TimeTo,
                 LogTypes = SelectedLogTypes
             };
 

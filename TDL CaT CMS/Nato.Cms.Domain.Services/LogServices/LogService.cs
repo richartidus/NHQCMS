@@ -52,8 +52,6 @@ namespace Nato.Cms.Domain.Services.LogServices
             var logEntries = _logEntryQueryBuilder
                 .WithFilter(query.ByFromDate)
                 .WithFilter(query.ByToDate)
-                .WithFilter(query.ByFromTime)
-                .WithFilter(query.ByToTime)
                 .WithFilter(query.ByErrorType)
                 .Build();
 
