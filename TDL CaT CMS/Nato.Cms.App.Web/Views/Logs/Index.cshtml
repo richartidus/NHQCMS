@@ -148,12 +148,26 @@
 
             dataTable = dataTable.DataTable({
                 columns: [
-                    { data: "Time" },
+                    {
+                        data: "Time",
+                        render: function (data) {
+                            var date = ToJavaScriptDate(data);
+                            return date;
+                        }
+                    },
                     { data: "Level" },
                     { data: "Message" },
                     { data: "ErrorReference" }
                 ]
             });
+        }
+
+        function ToJavaScriptDate(value) {
+            /// <summary>Parse a JSON date value into a Javascript date. Substring is used to remove the '/Date' value.</summary>
+            /// <param name="value" type="String">JSON date value to parse into a Javascript date.</param>
+
+            var date = new Date(parseInt(value.substr(6)));
+            return date.toUTCString();
         }
 
         function SetupDatePicker() {
