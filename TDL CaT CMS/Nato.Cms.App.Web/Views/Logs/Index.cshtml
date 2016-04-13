@@ -51,7 +51,7 @@
             </div>
 
             <div class="panel-footer text-right">
-                <input type="submit" class="btn btn-primary" value="Filter" />
+                <input id="btnQueryForm" type="button" class="btn btn-primary" value="Filter" />
             </div>
         </div>
     </div>
@@ -114,16 +114,38 @@
     @Scripts.Render("~/bundles/dateTimePicker")
 
     <script>
+
+        /// <field name="dataTable" type="Object">jQuery object for the DataTable.</field>
+        var dataTable = $("#logTable");
+
         $(function () {
+            /// <summary>Perform initial processes once the page is ready.</summary>
+
+            SetupDataTable();
+            BindEventHandlers();
             SetupDatePicker();
             GetLogDataFromQuery();
         });
 
-        function SetupDataTable(jsonData) {
-            /// <summary> Performs the initial setup of the data table used to display query data. </summary>
+        function BindEventHandlers() {
+            /// <summary>Bind event handlers to triggers.</summary.
 
-            $("#logTable").DataTable({
-                data : jsonData,
+            $("#btnQueryForm").click(GetLogDataFromQuery);
+        }
+
+        function UpdateDataTable(jsonData) {
+            /// <summary>Updates the data table with the data provided.</summary>
+            /// <param name="jsonData" type="Object">JSON data to update the datatable with.</summary.
+
+            dataTable.clear();
+            dataTable.rows.add(jsonData);
+            dataTable.draw();
+        }
+
+        function SetupDataTable() {
+            /// <summary>Performs the initial setup of the data table used to display query data.</summary>
+
+            dataTable = dataTable.DataTable({
                 columns: [
                     { data: "Time" },
                     { data: "Level" },
@@ -134,14 +156,13 @@
         }
 
         function SetupDatePicker() {
-            /// <summary> Performs the initial setup of the date picker options within the page. </summary>
+            /// <summary>Performs the initial setup of the date picker options within the page.</summary>
 
             var dateTimePickerOptions = {
                 useCurrent: false,
                 sideBySide: true,
                 format: "DD/MM/YYYY HH:mm:ss"
             };
-
             $("#startDateTime").datetimepicker(dateTimePickerOptions);
             $("#endDateTime").datetimepicker(dateTimePickerOptions);
 
@@ -154,8 +175,8 @@
         }
 
         function GetLogDataFromQuery() {
-            /// <summary> Retreives log data by submitting the query form via an AJAX query. </summary>
-            /// <returns type="Object"> JSON data retrieved from the query. </returns>
+            /// <summary>Retreives log data by submitting the query form via an AJAX query.</summary>
+            /// <returns type="Object">JSON data retrieved from the query.</returns>
 
             $.ajax({
                 method: "POST",
@@ -163,7 +184,7 @@
                 dataType: "json",
                 data: $("#queryForm").serialize()
             }).done(function (result) {
-                SetupDataTable(result);
+                UpdateDataTable(result)
             });
         }
     </script>
