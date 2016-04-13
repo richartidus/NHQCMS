@@ -296,12 +296,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .SetAccessRequest(accessRequest)
                 .Build();
 
-            var selectListItems = allowedRoles
-                .Select(allowedRole =>
-                    new SelectListItem { Value = ((int)allowedRole).ToString(), Text = EnumHelper.GetValueDisplayName<Role>(allowedRole) })
-                .ToList();
-
-            return new SelectList(selectListItems, "Value", "Text");
+            return WebEnumHelper.GetSelectListFromEnumList(allowedRoles);
         }
 
         /// <summary>
