@@ -36,6 +36,7 @@ namespace Nato.Cms.App.Web.Builders.Exceptions
         public TimeComparisonException(string message, string paramName)
             : base($"{message} | Parameter : {paramName}")
         {
+            ParamName = paramName;
         }
 
         /// <summary>
@@ -57,5 +58,10 @@ namespace Nato.Cms.App.Web.Builders.Exceptions
             : base(info, context)
         {
         }
+
+        /// <summary>
+        /// Gets the name of the parameter that caused the exception.
+        /// </summary>
+        public string ParamName { get; private set; }
     }
 }
