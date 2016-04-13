@@ -47,6 +47,14 @@
                             </div>
                         </div>
                     </div>
+
+                    <div id="queryValidationMessage" class="hidden form-group">
+                        <div class="alert alert-danger" role="alert">
+                            <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+                            <span class="sr-only">Error:</span>
+                            <span id="queryValidationError"></span>
+                        </div>
+                    </div>
                 </form>
             </div>
 
@@ -196,7 +204,16 @@
                 dataType: "json",
                 data: $("#queryForm").serialize()
             }).done(function (result) {
-                UpdateDataTable(result)
+                if (result.Success)
+                {
+                    $("#queryValidationMessage").addClass("hidden");
+                    UpdateDataTable(result.Values)
+                }
+                else
+                {
+                    $("#queryValidationMessage").removeClass("hidden");
+                    $("#queryValidationError").text(result.ErrorMessage);
+                }
             });
         }
 
@@ -213,6 +230,7 @@
                     errorReference: errorReference
                 }
             }).done(function (result) {
+                $("#queryValidationMessage").addClass("hidden");
                 UpdateDataTable(result);
             });
         }
