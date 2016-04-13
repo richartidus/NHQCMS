@@ -252,6 +252,10 @@
         /// <field name="initialNationalities" type="String">Original HTML of the Nationality input contents at page load.</field>
         var initialNationalities;
 
+
+        // =======================================
+        // PAGE INITIALISATION
+        // =======================================
         $(document).ready(function() {
             /// <summary>Runs initialisation functions once the DOM is ready.</summary>
 
@@ -260,12 +264,6 @@
             showInputsWithValues();
             bindEventHandlers();
         });
-
-        function storeNationalityInitialState() {
-            /// <summary>Stores the current HTML of the Nationality input into the intialNationalities variable.</summary>
-
-            initialNationalities = nationalityInput.html();
-        }
 
         function assignInputsToVars() {
             /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
@@ -283,6 +281,12 @@
             groupInput = $("#@Html.IdFor(model => model.GroupId)");
             userTypeInput = $("#@Html.IdFor(model => model.UserType)");
             militaryServiceInput = $("#@Html.IdFor(model => model.MilitaryServiceId)");
+        }
+
+        function storeNationalityInitialState() {
+            /// <summary>Stores the current HTML of the Nationality input into the intialNationalities variable.</summary>
+
+            initialNationalities = nationalityInput.html();
         }
 
         function showInputsWithValues() {
@@ -322,53 +326,9 @@
             });
         }
 
-        function onSupportStaffChange() {
-            /// <summary>Event handler for when the Support Staff field is changed. Shows other inputs depending on selection.</summary>
-
-            var selectedSupportStaff = inputHelpers.getValueAsInt(associatedBodyInput);
-            userTypeInput.empty();
-            if (!isNaN(selectedSupportStaff)) {
-                getValidUserTypes();
-            }
-        }
-
-        function repopulateSelectList(selectList, values) {
-            /// <summary>Remove and replace all elements within an input select list.</summary>
-            /// <param name="selectList" type="Object">The jQuery select list object to refresh.</param>
-            /// <param name="values" type="Object">
-            /// The values to replace the select list with. All values must have a property named 'Value' and 'Text'.
-            /// </param>
-
-            selectList.append($("<option/>"));
-            $.each(values, function(key, value) {
-                appendSelectListItem(selectList, value.Value, value.Text);
-            });
-        }
-
-        function removeSelectListItem(selectList, value) {
-            /// <summary>Remove an option from an input select list.</summary>
-            /// <param name="selectList" type="Object">The jQuery select list object to remove item from.</param>
-            /// <param name="value" type="String">The value of the item to remove.</param>
-
-            selectList.find('option[value="' + value + '"]').remove();
-        }
-
-        function appendSelectListItem(selectList, value, itemName) {
-            /// <summary>Append a option to an input select list, if one does not exist already.</summary>
-            /// <param name="selectList" type="Object">The jQuery select list object to append item to.</param>
-            /// <param name="value" type="String">The value of the appended select list item.</param>
-            /// <param name="itemName" type="String">The text that will be shown for the appended item.</param>
-
-            var groupManagerValue = selectList.find('option[value="' + value + '"]').length > 0;
-
-            if (groupManagerValue === false) {
-                selectList.append($('<option>', {
-                    value: value,
-                    text: itemName
-                }));
-            }
-        }
-
+        // =======================================
+        // EVENT HANDLERS
+        // =======================================
         function onStatusChange() {
             /// <summary>Event handler for when the Status field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
@@ -440,6 +400,71 @@
             inputHelpers.hideInputs(inputsToHide);
         }
 
+        function onGroupChange() {
+            /// <summary>Event handler for when the Group field is changed. Reloads User Types field from server.</summary>
+
+            var selectedGroup = inputHelpers.getValueAsInt(groupInput);
+            var selectedNationality = inputHelpers.getValueAsInt(nationalityInput);
+            userTypeInput.empty();
+
+            if (selectedGroup && selectedNationality) {
+                getValidUserTypes();
+            }
+            else {
+                inputHelpers.hideInput(userTypeInput);
+            }
+        }
+
+        function onSupportStaffChange() {
+            /// <summary>Event handler for when the Support Staff field is changed. Shows other inputs depending on selection.</summary>
+
+            var selectedSupportStaff = inputHelpers.getValueAsInt(associatedBodyInput);
+            userTypeInput.empty();
+            if (!isNaN(selectedSupportStaff)) {
+                getValidUserTypes();
+            }
+        }
+
+        // =======================================
+        // HELPER FUNCTIONS
+        // =======================================
+        function repopulateSelectList(selectList, values) {
+            /// <summary>Remove and replace all elements within an input select list.</summary>
+            /// <param name="selectList" type="Object">The jQuery select list object to refresh.</param>
+            /// <param name="values" type="Object">
+            /// The values to replace the select list with. All values must have a property named 'Value' and 'Text'.
+            /// </param>
+
+            selectList.append($("<option/>"));
+            $.each(values, function(key, value) {
+                appendSelectListItem(selectList, value.Value, value.Text);
+            });
+        }
+
+        function removeSelectListItem(selectList, value) {
+            /// <summary>Remove an option from an input select list.</summary>
+            /// <param name="selectList" type="Object">The jQuery select list object to remove item from.</param>
+            /// <param name="value" type="String">The value of the item to remove.</param>
+
+            selectList.find('option[value="' + value + '"]').remove();
+        }
+
+        function appendSelectListItem(selectList, value, itemName) {
+            /// <summary>Append a option to an input select list, if one does not exist already.</summary>
+            /// <param name="selectList" type="Object">The jQuery select list object to append item to.</param>
+            /// <param name="value" type="String">The value of the appended select list item.</param>
+            /// <param name="itemName" type="String">The text that will be shown for the appended item.</param>
+
+            var groupManagerValue = selectList.find('option[value="' + value + '"]').length > 0;
+
+            if (groupManagerValue === false) {
+                selectList.append($('<option>', {
+                    value: value,
+                    text: itemName
+                }));
+            }
+        }
+
         function getValidUserTypes() {
             /// <summary>Retrieve the valid user types for the request via AJAX.</summary>
 
@@ -456,21 +481,6 @@
                     alert("An error has occured. Please refresh the page and try again.");
                 }
             });
-        }
-
-        function onGroupChange() {
-            /// <summary>Event handler for when the Group field is changed. Reloads User Types field from server.</summary>
-
-            var selectedGroup = inputHelpers.getValueAsInt(groupInput);
-            var selectedNationality = inputHelpers.getValueAsInt(nationalityInput);
-            userTypeInput.empty();
-
-            if (selectedGroup && selectedNationality) {
-                getValidUserTypes();
-            }
-            else {
-                inputHelpers.hideInput(userTypeInput);
-            }
         }
 
         function updateNationalityDropdown(selectedStatus) {
