@@ -84,6 +84,7 @@
     <Compile Include="CapabilityTeam_Tests.cs" />
     <Compile Include="Extensions\GroupExtensionsTests.cs" />
     <Compile Include="Group_Tests.cs" />
+    <Compile Include="LogEntryTests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\AccountModels.cs" />
@@ -91,6 +92,7 @@
     <Compile Include="MockModels\DocumentModels.cs" />
     <Compile Include="MockModels\DocumentOwnerModels.cs" />
     <Compile Include="MockModels\DocumentTypeModels.cs" />
+    <Compile Include="MockModels\LogEntryModels.cs" />
     <Compile Include="MockModels\McmDocumentModels.cs" />
     <Compile Include="MockModels\MeetingModels.cs" />
     <Compile Include="MockModels\MilitaryServiceModel.cs" />

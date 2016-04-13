@@ -69,6 +69,7 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="Builders\LogEntryQueryBuilder.cs" />
     <Compile Include="DocConversionService\DocumentConversionService.cs" />
     <Compile Include="DocumentService\CollaborationService.cs" />
     <Compile Include="DocumentService\Enums\ShowOnNewPartialAttribute.cs" />
@@ -175,6 +176,8 @@
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoFileSystemService.cs" />
     <Compile Include="ImsHeaderLogoService\NotUniqueException.cs" />
+    <Compile Include="LogServices\ILogEntryQuery.cs" />
+    <Compile Include="LogServices\LogService.cs" />
     <Compile Include="MilitaryServiceServices\MilitaryServiceService.cs" />
     <Compile Include="OfficeSymbolService.cs" />
     <Compile Include="PermissionService\Documents\BaseDocumentPermissionService.cs" />
