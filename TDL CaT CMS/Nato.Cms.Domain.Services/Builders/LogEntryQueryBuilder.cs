@@ -91,7 +91,7 @@ namespace Nato.Cms.Domain.Services.Builders
                 logEntries = logEntries.Where(filter);
             }
 
-            return logEntries;
+            return logEntries.ToList();
         }
     }
 }
