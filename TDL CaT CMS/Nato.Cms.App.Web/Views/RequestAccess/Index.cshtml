@@ -253,24 +253,14 @@
         /// <field name="initialNationalities" type="String">Original HTML of the Nationality input contents at page load.</field>
         var initialNationalities;
 
-        /// <field name="initialUserTypes" type="String">Original HTML of the User Type input contents at page load.</field>
-        var initialUserTypes;
-
         $(document).ready(function() {
             /// <summary>Runs initialisation functions once the DOM is ready.</summary>
 
             assignInputsToVars();
             storeNationalityInitialState();
-            storeUserTypeInitialState();
             showInputsWithValues();
             bindEventHandlers();
         });
-
-        function storeUserTypeInitialState() {
-            /// <summary>Stores the current HTML of the User Type input into the initialUserTypes variable.</summary>
-
-            initialUserTypes = userTypeInput.html();
-        }
 
         function storeNationalityInitialState() {
             /// <summary>Stores the current HTML of the Nationality input into the intialNationalities variable.</summary>
@@ -329,7 +319,6 @@
             nationalityInput.change(onGroupChange);
             associatedBodyInput.change(onSupportStaffChange);
             associatedBodyInput.on('hide', function() {
-                userTypeInput.html(initialUserTypes);
                 inputHelpers.removeReadonlySelectList(userTypeInput);
             });
         }
