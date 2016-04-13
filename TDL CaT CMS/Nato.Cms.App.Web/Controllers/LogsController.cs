@@ -48,8 +48,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Return <see cref="LogEntry"/> entities, using default query values.
         /// </summary>
         /// <returns><see cref="LogEntry"/> entities, using default query values.</returns>
-        [HttpGet]
-        public JsonResult Logs()
+        /// <param name="viewModel">View model containing filter information.</param>
+        [HttpPost]
+        public JsonResult Logs(LogsFilterViewModel viewModel)
         {
             var query = new LogEntryQuery();
             var logs = _logService.GetLogsByQuery(query);
