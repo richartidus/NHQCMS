@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -664,6 +665,45 @@ namespace Nato.Cms.Models.Domain.Tests
 
             Assert.AreEqual(associatedBody, participatingEntity);
             Assert.AreNotEqual(nation, participatingEntity);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="User.NatoOrganisation"/> returns NHQC3S if the user
+        /// is associated with a support staff team.
+        /// </summary>
+        [TestMethod]
+        public void NatoOrganisation_SupportStaffUser_IsNhqc3s()
+        {
+            var user = UserModels.GetValidUser();
+            user.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
+
+            Assert.AreEqual(User.NatoOrganisations.NHQC3S, user.NatoOrganisation);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="User.NatoOrganisation"/> returns Other if the user
+        /// is associated with a NATO body that is not a support staff team.
+        /// </summary>
+        [TestMethod]
+        public void NatoOrganisation_NatoBodyUser_IsOther()
+        {
+            var user = UserModels.GetValidUser();
+            user.AssociatedBody = DocumentOwnerModels.GetValidNatoBody(1);
+
+            Assert.AreEqual(User.NatoOrganisations.Other, user.NatoOrganisation);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="User.NatoOrganisation"/> returns null if the user
+        /// is not associated with a NATO body or support staff team.
+        /// </summary>
+        [TestMethod]
+        public void NatoOrganisation_NonNatoUser_Null()
+        {
+            var user = UserModels.GetValidUser();
+            user.AssociatedBody = null;
+
+            Assert.IsNull(user.NatoOrganisation);
         }
     }
 }
