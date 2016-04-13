@@ -150,10 +150,7 @@
                 columns: [
                     {
                         data: "Time",
-                        render: function (data) {
-                            var date = ToJavaScriptDate(data);
-                            return date;
-                        }
+                        render: ToJavaScriptDate
                     },
                     { data: "Level" },
                     { data: "Message" },
