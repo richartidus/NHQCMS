@@ -472,7 +472,7 @@
                 method: "POST",
                 url: "@Url.Action("ValidUserTypes")",
                 dataType: "json",
-                data: $("form").serialize()
+                data: requestAccessForm.serialize()
             }).done(function(json) {
                 if (json.Success) {
                     repopulateSelectList(userTypeInput, json.Values);
