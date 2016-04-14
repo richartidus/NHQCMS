@@ -147,7 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (InvalidOperationException exception)
             {
-                Logger.Error(exception.Message);
+                Logger.Warn(exception.Message);
                 json = GetJsonErrorContainerResult("Query range is too large for data set. Please reduce query range.");
             }
 
