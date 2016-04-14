@@ -5,13 +5,13 @@ using Nato.Cms.Models.Domain.Tests.MockModels;
 namespace Nato.Cms.Models.Domain.Tests
 {
     /// <summary>
-    /// Tests for the User domain object
+    /// Unit tests for the <see cref="User"/> domain object.
     /// </summary>
     [TestClass]
     public class UserTests
     {
         /// <summary>
-        /// Makes sure valid Last Names can be correctly set
+        /// Makes sure valid <see cref="User.LastName"/> values can be correctly set.
         /// </summary>
         [TestMethod]
         public void ValidLastName_Test()
@@ -31,7 +31,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the Last Name property
+        /// Make sure whitespace is correctly trimmed from <see cref="User.LastName"/>.
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnLastName_Test()
@@ -53,7 +53,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid First Names can be correctly set
+        /// Makes sure valid <see cref="User.FirstName"/> values can be correctly set.
         /// </summary>
         [TestMethod]
         public void ValidFirstName_Test()
@@ -72,7 +72,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the Last Name property
+        /// Make sure whitespace is correctly trimmed from <see cref="User.FirstName"/>.
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnFirstName_Test()
@@ -94,7 +94,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid organisations can be correctly set
+        /// Makes sure valid <see cref="User.Organisation"/> values can be correctly set.
         /// </summary>
         [TestMethod]
         public void ValidOrganisation_Test()
@@ -114,7 +114,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the organisation property
+        /// Make sure whitespace is correctly trimmed from <see cref="User.Organisation"/>.
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnOrganisation_Test()
@@ -136,7 +136,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid positions can be correctly set
+        /// Makes sure valid <see cref="User.Position"/> values can be correctly set.
         /// </summary>
         [TestMethod]
         public void ValidPosition_Test()
@@ -155,7 +155,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the position property
+        /// Make sure whitespace is correctly trimmed from <see cref="User.Position"/>.
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnPosition_Test()
@@ -177,7 +177,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure invalid emails cannot be set
+        /// Make sure invalid <see cref="User.Email"/> values cannot be set.
         /// </summary>
         [TestMethod]
         public void InvalidEmail_Test()
@@ -200,7 +200,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid emails can be correctly set
+        /// Makes sure valid <see cref="User.Email"/> values can be correctly set.
         /// </summary>
         [TestMethod]
         public void ValidEmail_Test()
@@ -219,7 +219,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the email property
+        /// Make sure whitespace is correctly trimmed from <see cref="User.Email"/>.
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnEmail_Test()
@@ -241,7 +241,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure invalid additional emails cannot be set
+        /// Make sure invalid <see cref="User.AdditionalEmail"/> values cannot be set.
         /// </summary>
         [TestMethod]
         public void InvalidAdditonalEmail_Test()
@@ -264,7 +264,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid additional emails can be correctly set
+        /// Makes sure valid <see cref="User.AdditionalEmail"/> values can be correctly set.
         /// </summary>
         [TestMethod]
         public void ValidAdditionalEmail_Test()
@@ -283,7 +283,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the additional email property
+        /// Make sure whitespace is correctly trimmed from <see cref="User.AdditionalEmail"/>.
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnAdditionalEmail_Test()
@@ -305,7 +305,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure invalid phones cannot be set
+        /// Make sure invalid <see cref="User.Phone"/> values cannot be set.
         /// </summary>
         [TestMethod]
         public void InvalidPhone_Test()
@@ -326,7 +326,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid phones can be correctly set
+        /// Makes sure valid <see cref="User.Phone"/> values can be correctly set.
         /// </summary>
         [TestMethod]
         public void ValidPhone_Test()
@@ -345,7 +345,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the phone property
+        /// Make sure whitespace is correctly trimmed from <see cref="User.Phone"/>.
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnPhone_Test()
@@ -367,7 +367,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure invalid fax cannot be set
+        /// Make sure invalid <see cref="User.Fax"/> values cannot be set.
         /// </summary>
         [TestMethod]
         public void InvalidFax_Test()
@@ -388,7 +388,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid fax can be correctly set
+        /// Makes sure valid <see cref="User.Fax"/> values can be correctly set.
         /// </summary>
         [TestMethod]
         public void ValidFax_Test()
@@ -407,7 +407,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the fax property
+        /// Make sure whitespace is correctly trimmed from <see cref="User.Fax"/>.
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnFax_Test()
@@ -429,7 +429,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid address line 1 can be correctly set
+        /// Makes sure valid <see cref="User.AddressLine1"/> values can be correctly set.
         /// </summary>
         [TestMethod]
         public void ValidAddressLine1_Test()
@@ -446,7 +446,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the address line 1 property
+        /// Make sure whitespace is correctly trimmed from <see cref="User.AddressLine1"/>.
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnAddressLine1_Test()
@@ -468,7 +468,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid address line 2 can be correctly set
+        /// Makes sure valid <see cref="User.AddressLine2"/> values can be correctly set.
         /// </summary>
         [TestMethod]
         public void ValidAddressLine2_Test()
@@ -485,7 +485,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the address line 2 property
+        /// Make sure whitespace is correctly trimmed from <see cref="User.AddressLine2"/>.
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnAddressLine2_Test()
@@ -507,7 +507,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid address line 3 can be correctly set
+        /// Makes sure valid <see cref="User.AddressLine3"/> values can be correctly set.
         /// </summary>
         [TestMethod]
         public void ValidAddressLine3_Test()
@@ -524,7 +524,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the address line 3 property
+        /// Make sure whitespace is correctly trimmed from <see cref="User.AddressLine3"/>.
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnAddressLine3_Test()
@@ -546,7 +546,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid zip codes can be correctly set
+        /// Makes sure valid <see cref="User.ZipCode"/> values can be correctly set.
         /// </summary>
         [TestMethod]
         public void ValidZip_Test()
@@ -564,7 +564,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the additional address info property
+        /// Make sure whitespace is correctly trimmed from the <see cref="User.ZipCode"/>.
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnZip_Test()
@@ -586,7 +586,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure valid states can be correctly set
+        /// Makes sure valid <see cref="User.State"/> values can be correctly set.
         /// </summary>
         [TestMethod]
         public void ValidState_Test()
@@ -604,7 +604,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the state property
+        /// Make sure whitespace is correctly trimmed from <see cref="User.State"/>.
         /// </summary>
         [TestMethod]
         public void TrimWhiteSpaceOnState_Test()
@@ -626,7 +626,7 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Makes sure the SuperUser property can be set correctly.
+        /// Makes sure <see cref="User.SuperUser"/> can be set correctly.
         /// </summary>
         [TestMethod]
         public void SetSuperUser_Test()
@@ -638,7 +638,8 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Ensures that GetParticipatingEntity returns the nation when the user does not have an associated body.
+        /// Ensures that <see cref="User.GetParticipatingEntity"/> returns the nation when
+        /// the user does not have an associated body.
         /// </summary>
         [TestMethod]
         public void GetParticipatingEntityWithoutAssocBody_Test()
@@ -652,7 +653,8 @@ namespace Nato.Cms.Models.Domain.Tests
         }
 
         /// <summary>
-        /// Ensures that GetParticipatingEntity returns the associated body when the user has one.
+        /// Ensures that <see cref="User.GetParticipatingEntity"/> returns the associated body
+        /// when the user has one.
         /// </summary>
         [TestMethod]
         public void GetParticipatingEntityWithAssocBody_Test()
