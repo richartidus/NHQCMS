@@ -21,7 +21,7 @@ It must contain the following appSettings.
 	upgrade the CMS IIS package. -->
   <add key="GroupLogoRelativeFolder" value="~/Content/img/GroupLogos" />
   <add key="ImsHeaderLogoRelativeFolder" value="~/Content/img/ImsHeaderLogo" />
-  
+
   <!-- Other settings -->
   <add key="ClientValidationEnabled" value="true" />
   <add key="UnobtrusiveJavaScriptEnabled" value="true" />
