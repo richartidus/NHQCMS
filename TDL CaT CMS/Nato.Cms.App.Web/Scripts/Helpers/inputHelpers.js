@@ -110,7 +110,6 @@ var inputHelpers = {
         /// <summary>Changes a button element to show a processing message and spinner.</summary>
         /// <param name="button" type="object">jQuery object of the button to change.</param>
         /// <param name="isProcessing" type="boolean">Indicates whether the button is processing.</param>
-        /// <param name="textValue" type="string">Text value for the button in its current state.</param>
 
         if (isProcessing) {
             button.attr("disabled", "disabled").html('<i class="fa fa-spinner fa-spin"></i> Processing...');
