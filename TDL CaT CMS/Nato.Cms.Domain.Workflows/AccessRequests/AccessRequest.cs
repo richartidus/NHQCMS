@@ -183,39 +183,49 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     $"Cannot cast to {nameof(AccessRequest)} when {nameof(Account)} is not a request.");
             }
 
-            return new AccessRequest
-            {
-                Id = account.User.Id,
-                RankTitleId = account.User.NatoRankTitle.Id,
-                RankTitle = account.User.NatoRankTitle.Name,
-                Nationality = account.User.Nationality.Name,
-                GroupId = account.Group?.Id,
-                UserType = account.Role,
-                Status = account.User.Status,
-                SubStatus = account.User.SubStatus,
-                LastName = account.User.LastName,
-                FirstName = account.User.FirstName,
-                NationId = account.User.Nationality.Id,
-                Organisation = account.User.Organisation,
-                Position = account.User.Position,
-                Email = account.User.Email,
-                AdditionalEmail = account.User.AdditionalEmail,
-                NsnDsn = account.User.NsnDsn,
-                Phone = account.User.Phone,
-                Fax = account.User.Fax,
-                AddressLine1 = account.User.AddressLine1,
-                AddressLine2 = account.User.AddressLine2,
-                AddressLine3 = account.User.AddressLine3,
-                City = account.User.City,
-                State = account.User.State,
-                ZipCode = account.User.ZipCode,
-                CountryId = account.User.Country.Id,
-                OrganisationId = (int?)account.User.NatoOrganisation,
-                AssociatedBodyId = account.User.AssociatedBody?.Id,
-                NatoAgencyId = account.User.NatoAgency?.Id,
-                Reason = account.RequestReason,
-                MilitaryServiceId = account.User.MilitaryService?.Id
-            };
+            var accessRequest = new AccessRequest();
+            accessRequest.SetUserProperties(account.User);
+
+            accessRequest.GroupId = account.Group?.Id;
+            accessRequest.UserType = account.Role;
+            accessRequest.Reason = account.RequestReason;
+
+            return accessRequest;
+        }
+
+        /// <summary>
+        /// Sets the properties related to <see cref="User"/>.
+        /// </summary>
+        /// <param name="user">The user to populate from.</param>
+        private void SetUserProperties(User user)
+        {
+            Id = user.Id;
+            RankTitleId = user.NatoRankTitle.Id;
+            RankTitle = user.NatoRankTitle.Name;
+            Nationality = user.Nationality.Name;
+            Status = user.Status;
+            SubStatus = user.SubStatus;
+            LastName = user.LastName;
+            FirstName = user.FirstName;
+            NationId = user.Nationality.Id;
+            Organisation = user.Organisation;
+            Position = user.Position;
+            Email = user.Email;
+            AdditionalEmail = user.AdditionalEmail;
+            NsnDsn = user.NsnDsn;
+            Phone = user.Phone;
+            Fax = user.Fax;
+            AddressLine1 = user.AddressLine1;
+            AddressLine2 = user.AddressLine2;
+            AddressLine3 = user.AddressLine3;
+            City = user.City;
+            State = user.State;
+            ZipCode = user.ZipCode;
+            CountryId = user.Country.Id;
+            OrganisationId = (int?)user.NatoOrganisation;
+            AssociatedBodyId = user.AssociatedBody?.Id;
+            NatoAgencyId = user.NatoAgency?.Id;
+            MilitaryServiceId = user.MilitaryService?.Id;
         }
     }
 }
