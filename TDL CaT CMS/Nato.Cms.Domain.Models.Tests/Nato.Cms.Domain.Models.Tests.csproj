@@ -128,7 +128,7 @@
     <Compile Include="DgwmWorkflowProcess_Tests.cs" />
     <Compile Include="PasswordResetTests.cs" />
     <Compile Include="McmDocumentTests.cs" />
-    <Compile Include="User_Tests.cs" />
+    <Compile Include="UserTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DatabaseEntityBase_Tests.cs" />
     <Compile Include="Community_Tests.cs" />

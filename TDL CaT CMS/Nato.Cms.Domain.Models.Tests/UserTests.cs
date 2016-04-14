@@ -8,7 +8,7 @@ namespace Nato.Cms.Models.Domain.Tests
     /// Tests for the User domain object
     /// </summary>
     [TestClass]
-    public class User_Tests
+    public class UserTests
     {
         /// <summary>
         /// Makes sure valid Last Names can be correctly set
