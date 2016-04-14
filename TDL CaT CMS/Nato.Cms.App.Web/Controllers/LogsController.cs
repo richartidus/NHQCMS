@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var reference = Logger.LogUnhandledException(exception);
                 jsonContainer.ErrorMessage =
-                    $"An error occurred executing the query. Please contact your system administrator. <br/> Error Reference: {reference}";
+                    $"An error occurred executing the query. Please contact your system administrator.<br/>Error Reference: {reference}";
             }
 
             return Json(jsonContainer, JsonRequestBehavior.AllowGet);
@@ -98,7 +98,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var reference = Logger.LogUnhandledException(exception);
                 json = GetJsonErrorContainerResult(
-                    $"An error occurred executing the query. Please contact your system administrator. <br/> Error Reference: {reference}");
+                    $"An error occurred executing the query. Please contact your system administrator.<br/>Error Reference: {reference}");
             }
 
             return new ContentResult
