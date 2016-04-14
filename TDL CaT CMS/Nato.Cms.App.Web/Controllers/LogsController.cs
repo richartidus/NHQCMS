@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Web.Mvc;
+using System.Web.Script.Serialization;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
 using Nato.Cms.App.Web.Builders.Exceptions;
 using Nato.Cms.App.Web.Filters;
@@ -56,6 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult LogsByReference(string errorReference)
         {
             var jsonContainer = new JsonContainer();
+
             try
             {
                 var logs = _logService.GetLogsByErrorReference(errorReference);
@@ -78,31 +80,83 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns><see cref="LogEntry"/> entities, using default query values.</returns>
         /// <param name="viewModel">View model containing filter information.</param>
         [HttpPost]
-        public JsonResult LogsByQuery(LogsFilterViewModel viewModel)
+        public ActionResult LogsByQuery(LogsFilterViewModel viewModel)
         {
-            var result = default(JsonResult);
-            var jsonContainer = new JsonContainer();
-            try
+            var json = string.Empty;
+            if (ModelState.IsValid)
             {
-                var query = viewModel.ToQuery();
-                var logs = _logService.GetLogsByQuery(query);
-                jsonContainer.Success = true;
-                jsonContainer.Values = logs;
-                result = Json(jsonContainer, JsonRequestBehavior.AllowGet);
+                try
+                {
+                    json = GetLogsJson(viewModel);
+                }
+                catch (TimeComparisonException exception)
+                {
+                    Logger.Error(exception.Message);
+                    json = GetJsonErrorContainerResult("To Date must be greater than From Date.");
+                }
+                catch (Exception exception)
+                {
+                    var reference = Logger.LogUnhandledException(exception);
+                    json = GetJsonErrorContainerResult(
+                        $"An error occurred executing the query. Please contact your system administrator. <br/> Error Reference: {reference}");
+                }
             }
-            catch (TimeComparisonException exception)
+            else
             {
-                Logger.Error(exception.Message);
-                jsonContainer.ErrorMessage = "To Date must be greater than From Date.";
-            }
-            catch (Exception exception)
-            {
-                var reference = Logger.LogUnhandledException(exception);
-                jsonContainer.ErrorMessage =
-                    $"An error occurred executing the query. Please contact your system administrator. <br/> Error Reference: {reference}";
+                json = GetJsonErrorContainerResult("Model State invalid. Please ensure all required fields are provided.");
             }
 
-            return result;
+            return new ContentResult
+            {
+                Content = json,
+                ContentType = "application/json"
+            };
+        }
+
+        /// <summary>
+        /// Retrieve a <see cref="JsonContainer"/> error result in a JSON format.
+        /// </summary>
+        /// <param name="message">Message to use as the <see cref="JsonContainer.ErrorMessage"/> value.</param>
+        /// <returns>JSON object with <see cref="JsonContainer"/> error value.</returns>
+        private string GetJsonErrorContainerResult(string message)
+        {
+            var jsonSerializer = new JavaScriptSerializer();
+            var jsonContainer = new JsonContainer()
+            {
+                ErrorMessage = message
+            };
+
+            return jsonSerializer.Serialize(jsonContainer);
+        }
+
+        /// <summary>
+        /// Retrieve the logs via the query specified, in a JSON format using a <see cref="JsonContainer"/>.
+        /// </summary>
+        /// <param name="viewModel">Query to retrieve logs with. </param>
+        /// <returns>JSON object containing logs requested via the query, in a JSON format using a <see cref="JsonContainer"/>.</returns>
+        private string GetLogsJson(LogsFilterViewModel viewModel)
+        {
+            var jsonSerializer = new JavaScriptSerializer();
+            var json = string.Empty;
+            var logs = _logService.GetLogsByQuery(viewModel.ToQuery());
+
+            var jsonContainer = new JsonContainer()
+            {
+                Values = logs,
+                Success = true
+            };
+
+            try
+            {
+                json = jsonSerializer.Serialize(jsonContainer);
+            }
+            catch (InvalidOperationException exception)
+            {
+                Logger.Error(exception.Message);
+                json = GetJsonErrorContainerResult("Query range is too large for data set. Please reduce query range.");
+            }
+
+            return json;
         }
     }
 }
