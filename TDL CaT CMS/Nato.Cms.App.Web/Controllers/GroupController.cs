@@ -20,6 +20,7 @@ using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.SharePoint;
 using Nato.Cms.Domain.Services.RequestAccessService;
 using Nato.Cms.Domain.Services.SupportStaffServices;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -799,7 +800,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     GroupId = group.Id,
                     GroupName = group.Name,
-                    UserTypes = GetUserTypesForRequest(group, GetCurrentUser().Nationality)
+                    UserTypes = GetUserTypesForRequest(group)
                 };
 
                 result = View("JoinRequest", viewModel);
@@ -900,7 +901,7 @@ namespace Nato.Cms.App.Web.Controllers
             var group = GetRepository<Group>().Get(model.GroupId);
 
             model.GroupName = group.Name;
-            model.UserTypes = GetUserTypesForRequest(group, GetCurrentUser().Nationality);
+            model.UserTypes = GetUserTypesForRequest(group);
 
             return model;
         }
@@ -1030,24 +1031,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Retrieves the correct user types within a select list for an access request.
         /// </summary>
-        /// <param name="group">Group that the user is requesting access to.</param>
-        /// <param name="nation">Nation that the user belongs to.</param>
+        /// <param name="targetGroup">Group that the user is requesting access to.</param>
         /// <returns>Select list containing the correct user types within a select list for an access request.</returns>
-        /// <remarks>If no users exist of the same nation, the select list will only contain the <see cref="Role.NatoHeadOfDelegation"/> role.</remarks>
-        private SelectList GetUserTypesForRequest(Group group, Nation nation)
+        private SelectList GetUserTypesForRequest(Group targetGroup)
         {
-            var userTypes = default(SelectList);
-            var groupHasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
-            if (groupHasUsers)
-            {
-                userTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
-            }
-            else
-            {
-                userTypes = WebEnumHelper.GetSelectListWithRole(Role.NatoHeadOfDelegation);
-            }
+            var allowedRolesBuilder = new AllowedRolesBuilder(
+                GetRepository<Group>(),
+                GetRepository<Nation>(),
+                GetRepository<SupportStaff>());
 
-            return userTypes;
+            var allowedRoles = allowedRolesBuilder
+                .SetAccessRequest(AccessRequest.CreateAccessRequestForExistingUser(GetCurrentUser(), targetGroup))
+                .Build();
+
+            return WebEnumHelper.GetSelectListFromEnumList(allowedRoles);
         }
 
         /// <summary>
