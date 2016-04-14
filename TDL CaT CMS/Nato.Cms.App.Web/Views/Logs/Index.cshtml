@@ -59,7 +59,7 @@
             </div>
 
             <div class="panel-footer text-right">
-                <input id="btnQueryForm" type="button" class="btn btn-primary" value="Filter" />
+                <button data-initial="Filter" id="btnQueryForm" class="btn btn-primary">Filter</button>
             </div>
         </div>
     </div>
@@ -90,7 +90,7 @@
             </div>
 
             <div class="panel-footer text-right">
-                <input id="btnErrorReferenceForm" type="button" class="btn btn-primary" value="Filter" />
+                <button id="btnErrorReferenceForm" data-initial="Filter" class="btn btn-primary">Filter</button>
             </div>
         </div>
     </div>
@@ -128,6 +128,7 @@
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
     @Scripts.Render("~/bundles/dateTimePicker")
+    @Scripts.Render("~/bundles/jqueryval")
 
     <script>
 
@@ -146,8 +147,22 @@
         function BindEventHandlers() {
             /// <summary>Bind event handlers to triggers.</summary.
 
-            $("#btnQueryForm").click(GetLogDataFromQuery);
-            $("#btnErrorReferenceForm").click(GetLogDataFromErrorReference);
+            $("#btnQueryForm").click(SubmitQuery);
+            $("#btnErrorReferenceForm").click(SubmitErrorReference);
+        }
+
+        function SubmitErrorReference() {
+            /// <summary> Submit the error reference query, setting the button to a processing state.</summary>
+
+            inputHelpers.setButtonProcessingState($("#btnErrorReferenceForm"), true);
+            GetLogDataFromErrorReference();
+        }
+
+        function SubmitQuery() {
+            /// <summary> Submit the query, setting the button to a processing state.</summary>
+
+            inputHelpers.setButtonProcessingState($("#btnQueryForm"), true);
+            GetLogDataFromQuery();
         }
 
         function UpdateDataTable(jsonData) {
@@ -223,6 +238,8 @@
                     $("#queryValidationMessage").removeClass("hidden");
                     $("#queryValidationError").html(result.ErrorMessage);
                 }
+
+                inputHelpers.setButtonProcessingState($("#btnQueryForm"), false);
             });
         }
 
@@ -255,6 +272,8 @@
                     $("#errorReferenceValidationMessage").removeClass("hidden");
                     $("#errorReferenceValidationError").html(result.ErrorMessage);
                 }
+
+                inputHelpers.setButtonProcessingState($("#btnErrorReferenceForm"), false);
             });
         }
     </script>
