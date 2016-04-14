@@ -901,8 +901,7 @@ namespace Nato.Cms.App.Web.Controllers
             var accounts = GetRepository<Account>().Get().Where(
                 account =>
                     group.Contains(account.Group)
-                    && account.Status == status
-                    && account.Role != Role.GroupManager);
+                    && account.Status == status);
 
             if (participatingEntity != null)
             {
