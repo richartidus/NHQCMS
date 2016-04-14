@@ -194,7 +194,7 @@ namespace Nato.Cms.Models.Domain
         /// Checks if the account is a request for access.
         /// </summary>
         /// <returns>True if the account is non-active and a request, false otherwise.</returns>
-        private bool AccountIsRequest()
+        public bool AccountIsRequest()
         {
             return Status == AccountStatus.AwaitingApproval ||
                    Status == AccountStatus.AwaitingActivation ||

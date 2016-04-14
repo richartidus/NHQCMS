@@ -139,13 +139,18 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Activates the request to a NHQC3S support staff group.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
-        /// <param name="actualRole">Only here to match signature of overridden method.</param>
+        /// <param name="actualRole">The actual role the users account should have.</param>
         public override void Activate(User invoker, Role? actualRole = null)
         {
             CheckInvokerCanPerformAction(invoker);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
 
             User.AssociatedBody = Account.Group.SupportStaff;
+            if (actualRole.HasValue)
+            {
+                Account.Role = actualRole.Value;
+            }
+
             Account.Activated = true;
 
             var supportStaffGroupAccounts = new List<Account>();

@@ -51,5 +51,44 @@ namespace Nato.Cms.App.Web.Helpers
             items.Add((int)role, EnumHelper.GetValueDisplayName<Role>(role));
             return new SelectList(items, "key", "value");
         }
+
+        /// <summary>
+        /// Casts a list of enumerable values to a <see cref="SelectList"/>.
+        /// </summary>
+        /// <typeparam name="TEnum">Type of enum being iterated over.</typeparam>
+        /// <param name="enumList">The list of enum values to convert to a select list.</param>
+        /// <returns>SelectList of passed enum values.</returns>
+        /// <remarks>
+        /// This method expects the data type of the enum to be an <see cref="int"/>.
+        /// Enum based on other types will fail.
+        /// </remarks>
+        public static SelectList GetSelectListFromEnumList<TEnum>(IEnumerable<TEnum> enumList)
+        {
+            var enumType = typeof(TEnum);
+            if (!enumType.IsEnum)
+            {
+                throw new ArgumentException($"{nameof(TEnum)} is not an enum type.");
+            }
+
+            if (enumType.GetEnumUnderlyingType() != typeof(int))
+            {
+                throw new ArgumentException($"The underlying type of {nameof(TEnum)} is not int.");
+            }
+
+            var selectListItems = new List<SelectListItem>();
+            foreach (var enumItem in enumList)
+            {
+                var enumValue = Enum.Parse(enumType, enumItem.ToString());
+                var intValue = Convert.ToInt32(enumValue);
+
+                selectListItems.Add(new SelectListItem
+                {
+                    Value = intValue.ToString(),
+                    Text = EnumHelper.GetValueDisplayName<TEnum>((Enum)enumValue)
+                });
+            }
+
+            return new SelectList(selectListItems, "Value", "Text");
+        }
     }
 }
