@@ -127,7 +127,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Retrieve the logs via the query specified, in a JSON format using a <see cref="JsonContainer"/>.
         /// </summary>
-        /// <param name="viewModel">Query to retrieve logs with. </param>
+        /// <param name="viewModel">Query to retrieve logs with.</param>
         /// <returns>JSON object containing logs requested via the query, in a JSON format using a <see cref="JsonContainer"/>.</returns>
         private string GetLogsJson(LogsFilterViewModel viewModel)
         {
