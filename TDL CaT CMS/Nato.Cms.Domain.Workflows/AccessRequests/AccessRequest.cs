@@ -194,6 +194,22 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
+        /// Creates an access request for when an existing user is requesting access to a new group.
+        /// </summary>
+        /// <param name="user">The user the request is for.</param>
+        /// <param name="group">The group being joined.</param>
+        /// <returns>Access request for the user / group.</returns>
+        public static AccessRequest CreateAccessRequestForExistingUser(User user, Group group)
+        {
+            var accessRequest = new AccessRequest();
+            accessRequest.SetUserProperties(user);
+
+            accessRequest.GroupId = group.Id;
+
+            return accessRequest;
+        }
+
+        /// <summary>
         /// Sets the properties related to <see cref="User"/>.
         /// </summary>
         /// <param name="user">The user to populate from.</param>
