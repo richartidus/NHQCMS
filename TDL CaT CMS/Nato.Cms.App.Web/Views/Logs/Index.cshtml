@@ -155,6 +155,7 @@
             /// <summary> Submit the error reference query, setting the button to a processing state.</summary>
 
             inputHelpers.setButtonProcessingState($("#btnErrorReferenceForm"), true);
+            ClearDataTable();
             GetLogDataFromErrorReference();
         }
 
@@ -162,7 +163,15 @@
             /// <summary> Submit the query, setting the button to a processing state.</summary>
 
             inputHelpers.setButtonProcessingState($("#btnQueryForm"), true);
+            ClearDataTable();
             GetLogDataFromQuery();
+        }
+
+        function ClearDataTable() {
+            /// <summary> Clears the datatable. </summary>
+
+            dataTable.clear();
+            dataTable.draw();
         }
 
         function UpdateDataTable(jsonData) {
