@@ -113,9 +113,7 @@ var inputHelpers = {
 
         if (isProcessing) {
             button.attr("disabled", "disabled").html('<i class="fa fa-spinner fa-spin"></i> Processing...');
-        }
-        else
-        {
+        } else {
             var textValue = button.data("initial");
             button.removeAttr("disabled", "disabled").html(textValue);
         }
