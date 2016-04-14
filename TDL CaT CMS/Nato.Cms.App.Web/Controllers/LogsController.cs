@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var filterViewModel = new LogsFilterViewModel(new LogEntryQuery(), LogService.GetLogViewingLimit());
+            var filterViewModel = new LogsFilterViewModel(new LogEntryQuery());
             return View(filterViewModel);
         }
 

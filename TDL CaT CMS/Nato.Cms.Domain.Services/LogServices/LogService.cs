@@ -40,16 +40,6 @@ namespace Nato.Cms.Domain.Services.LogServices
         }
 
         /// <summary>
-        /// Retrieve the limit for the amount of logs that can be viewed at any one time.
-        /// </summary>
-        /// <returns>Limit for the amount of logs that can be viewed at any one time.</returns>
-        public static int GetLogViewingLimit()
-        {
-            var limitValue = WebConfigurationManager.AppSettings["LogViewingLimit"];
-            return Convert.ToInt32(limitValue);
-        }
-
-        /// <summary>
         /// Retrieve logs based on the provided filter.
         /// </summary>
         /// <param name="query">Query to filter the log entries by.</param>
@@ -67,11 +57,7 @@ namespace Nato.Cms.Domain.Services.LogServices
                 .WithFilter(query.ByErrorType)
                 .Build();
 
-            var limitedEntries = logEntries
-                .OrderByDescending(entry => entry.Time)
-                .Take(GetLogViewingLimit());
-
-            return limitedEntries;
+            return logEntries;
         }
 
         /// <summary>
