@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Web.Configuration;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -66,7 +67,11 @@ namespace Nato.Cms.Domain.Services.LogServices
                 .WithFilter(query.ByErrorType)
                 .Build();
 
-            return logEntries;
+            var limitedEntries = logEntries
+                .OrderByDescending(entry => entry.Time)
+                .Take(GetLogViewingLimit());
+
+            return limitedEntries;
         }
 
         /// <summary>
