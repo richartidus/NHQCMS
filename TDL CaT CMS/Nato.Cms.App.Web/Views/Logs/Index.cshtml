@@ -235,13 +235,10 @@
                 dataType: "json",
                 data: $("#queryForm").serialize()
             }).done(function (result) {
-                if (result.Success)
-                {
+                if (result.Success) {
                     ClearErrorMessages();
-                    UpdateDataTable(result.Values)
-                }
-                else
-                {
+                    UpdateDataTable(result.Values);
+                } else {
                     $("#queryValidationMessage").removeClass("hidden");
                     $("#queryValidationError").html(result.ErrorMessage);
                 }
@@ -272,9 +269,7 @@
                 if (result.Success) {
                     ClearErrorMessages();
                     UpdateDataTable(result.Values);
-                }
-                else
-                {
+                } else {
                     $("#errorReferenceValidationMessage").removeClass("hidden");
                     $("#errorReferenceValidationError").html(result.ErrorMessage);
                 }
