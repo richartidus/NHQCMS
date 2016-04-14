@@ -1,15 +1,10 @@
-﻿using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Common.Helpers;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.RequestAccessService;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Builders
 {
@@ -19,9 +14,9 @@ namespace Nato.Cms.App.Web.Builders
     public class PendingAccountsViewModelBuilder
     {
         /// <summary>
-        /// Request Access Service for working with the requesting of access to the system.
+        /// Builder to get roles allowed for User Type selections.
         /// </summary>
-        private readonly RequestAccessService _requestAccessService;
+        private readonly AllowedRolesBuilder _allowedRolesBuilder;
 
         /// <summary>
         /// The pending accounts for HoD requested users.
@@ -44,7 +39,10 @@ namespace Nato.Cms.App.Web.Builders
         /// <param name="unitOfWork">Unit of work to retrieve repositories from.</param>
         public PendingAccountsViewModelBuilder(UnitOfWork unitOfWork)
         {
-            _requestAccessService = new RequestAccessService(unitOfWork);
+            _allowedRolesBuilder = new AllowedRolesBuilder(
+                unitOfWork.GetRepository<Group>(),
+                unitOfWork.GetRepository<Nation>(),
+                unitOfWork.GetRepository<SupportStaff>());
         }
 
         /// <summary>
@@ -116,13 +114,11 @@ namespace Nato.Cms.App.Web.Builders
         /// <returns>A select list of the correct user types for the account request.</returns>
         private SelectList GetAvailableUserTypesForApprovalRequest(Account account)
         {
-            var userTypes = WebEnumHelper.GetSelectListWithOnlyAttributes<Role>(typeof(ShowOnRequestAccessPageAttribute));
-            if (!_requestAccessService.GroupHasUsersExcludingGroupManagers(account.Group, account.User.Nationality))
-            {
-                userTypes = WebEnumHelper.GetSelectListWithRole(Role.NatoHeadOfDelegation);
-            }
+            var allowedRoles = _allowedRolesBuilder
+                .SetAccessRequest((AccessRequest)account)
+                .Build();
 
-            return userTypes;
+            return WebEnumHelper.GetSelectListFromEnumList(allowedRoles);
         }
     }
 }

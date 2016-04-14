@@ -70,7 +70,7 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
         {
             var groupsWithSupportStaff = new List<Group>
             {
-                new NhqGroup("Test Group", 1) { SupportStaff = supportStaff, SupportStaffId = supportStaff.Id }
+                new NhqGroup("Test Group", 1) { SupportStaff = supportStaff }
             };
 
             return groupsWithSupportStaff;

@@ -70,5 +70,18 @@ namespace Nato.Cms.Models.Domain
 
             return false;
         }
+
+        /// <summary>
+        /// Gets the hash representation of the object.
+        /// </summary>
+        /// <returns>Hash code for the object.</returns>
+        /// <remarks>
+        /// Data store objects are considered equal if they have the same ID,
+        /// so only the ID is used in the hash.
+        /// </remarks>
+        public override int GetHashCode()
+        {
+            return Id;
+        }
     }
 }

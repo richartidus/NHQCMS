@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Models.Domain;
+﻿using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
+using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
@@ -169,5 +170,52 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets or sets the military service the user is identified by.
         /// </summary>
         public int? MilitaryServiceId { get; set; }
+
+        /// <summary>
+        /// Casts an <see cref="Account"/> to an <see cref="AccessRequest"/>.
+        /// </summary>
+        /// <param name="account">Account to cast from.</param>
+        public static explicit operator AccessRequest(Account account)
+        {
+            if (!account.AccountIsRequest())
+            {
+                throw new InvalidAccountStatusException(
+                    $"Cannot cast to {nameof(AccessRequest)} when {nameof(Account)} is not a request.");
+            }
+
+            return new AccessRequest
+            {
+                Id = account.User.Id,
+                RankTitleId = account.User.NatoRankTitle.Id,
+                RankTitle = account.User.NatoRankTitle.Name,
+                Nationality = account.User.Nationality.Name,
+                GroupId = account.Group?.Id,
+                UserType = account.Role,
+                Status = account.User.Status,
+                SubStatus = account.User.SubStatus,
+                LastName = account.User.LastName,
+                FirstName = account.User.FirstName,
+                NationId = account.User.Nationality.Id,
+                Organisation = account.User.Organisation,
+                Position = account.User.Position,
+                Email = account.User.Email,
+                AdditionalEmail = account.User.AdditionalEmail,
+                NsnDsn = account.User.NsnDsn,
+                Phone = account.User.Phone,
+                Fax = account.User.Fax,
+                AddressLine1 = account.User.AddressLine1,
+                AddressLine2 = account.User.AddressLine2,
+                AddressLine3 = account.User.AddressLine3,
+                City = account.User.City,
+                State = account.User.State,
+                ZipCode = account.User.ZipCode,
+                CountryId = account.User.Country.Id,
+                OrganisationId = (int?)account.User.NatoOrganisation,
+                AssociatedBodyId = account.User.AssociatedBody?.Id,
+                NatoAgencyId = account.User.NatoAgency?.Id,
+                Reason = account.RequestReason,
+                MilitaryServiceId = account.User.MilitaryService?.Id
+            };
+        }
     }
 }

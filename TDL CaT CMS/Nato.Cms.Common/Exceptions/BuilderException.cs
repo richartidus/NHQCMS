@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.Serialization;
 
-namespace Nato.Cms.App.Web.Builders.Exceptions
+namespace Nato.Cms.Common.Exceptions
 {
     /// <summary>
     /// Custom exception for builders to throw when calling Build.

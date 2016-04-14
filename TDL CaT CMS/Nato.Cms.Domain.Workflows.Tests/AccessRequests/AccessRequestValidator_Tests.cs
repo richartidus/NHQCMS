@@ -8,6 +8,7 @@ using Nato.Cms.Models.Domain.Enums;
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -407,7 +408,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var supportStaff = new SupportStaff("Test Support Staff", 1);
             var groups = new List<Group>()
             {
-                new NhqGroup("Test Group", 1) { SupportStaff = supportStaff }
+                GroupModels.GetValidGroup()
             };
 
             var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groups);

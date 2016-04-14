@@ -75,7 +75,7 @@ BEGIN
     --Create the NHQ group  
     SET IDENTITY_INSERT [cms].[dbo].[Group] ON
     
-        INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId","DocumentPrefix","GroupType","Archived","Discriminator", "SupportStaffId") VALUES
+        INSERT INTO [cms].[dbo].[Group] ("Id", "Name", "ParentId","DocumentPrefix","GroupType","Archived","Discriminator", "SupportStaff_Id") VALUES
             (49, 'NHQC3S', NULL, NULL, 4,0,'NhqGroup',344);
 
     SET IDENTITY_INSERT [cms].[dbo].[Group] OFF

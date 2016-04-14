@@ -1,4 +1,4 @@
-﻿using Nato.Cms.App.Web.Builders.Exceptions;
+﻿using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
 using Nato.Cms.Domain.Services.UserService;

@@ -23,12 +23,12 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Valid group model.</returns>
         public static CapabilityTeam GetValidGroup()
         {
-
             return new CapabilityTeam("Valid Group", ValidGroupId)
             {
                 FullName = "Valid Group Full Name",
                 DocumentPrefix = "VGF",
-                Accounts = new[] { AccountModels.GetValidAccount() }
+                Accounts = new[] { AccountModels.GetValidAccount() },
+                SupportStaff = DocumentOwnerModels.GetValidSupportStaff()
             };
         }
 

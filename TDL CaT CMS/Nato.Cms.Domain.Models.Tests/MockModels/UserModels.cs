@@ -1,6 +1,4 @@
-﻿using Moq;
-
-namespace Nato.Cms.Models.Domain.Tests.MockModels
+﻿namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
     /// <summary>
     /// Mocked user models for use in tests.
@@ -29,6 +27,9 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
             mockUser.City = "Malvern";
             mockUser.State = "Worcestershire";
             mockUser.ZipCode = "WR14 3SZ";
+            mockUser.Country = NationModels.GetValidNation();
+            mockUser.NatoRankTitle = NatoRankTitleModels.GetValidNatoRankTitle();
+            mockUser.Status = User.Statuses.Industry;
 
             return mockUser;
         }
