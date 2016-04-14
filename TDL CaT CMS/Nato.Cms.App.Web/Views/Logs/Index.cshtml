@@ -130,8 +130,7 @@
     @Scripts.Render("~/bundles/dateTimePicker")
 
     <script>
-
-        /// <field name="dataTable" type="Object">jQuery object for the DataTable.</field>
+        /// <field name="dataTable" type="Object">jQuery object for the datatable.</field>
         var dataTable = $("#logTable");
 
         $(function () {
@@ -144,14 +143,14 @@
         });
 
         function BindEventHandlers() {
-            /// <summary>Bind event handlers to triggers.</summary.
+            /// <summary>Bind event handlers to triggers.</summary>
 
             $("#btnQueryForm").click(SubmitQuery);
             $("#btnErrorReferenceForm").click(SubmitErrorReference);
         }
 
         function SubmitErrorReference() {
-            /// <summary> Submit the error reference query, setting the button to a processing state.</summary>
+            /// <summary>Submit the error reference query, setting the button to a processing state.</summary>
 
             inputHelpers.setButtonProcessingState($("#btnErrorReferenceForm"), true);
             ClearDataTable();
@@ -159,7 +158,7 @@
         }
 
         function SubmitQuery() {
-            /// <summary> Submit the query, setting the button to a processing state.</summary>
+            /// <summary>Submit the query, setting the button to a processing state.</summary>
 
             inputHelpers.setButtonProcessingState($("#btnQueryForm"), true);
             ClearDataTable();
@@ -167,7 +166,7 @@
         }
 
         function ClearDataTable() {
-            /// <summary> Clears the datatable. </summary>
+            /// <summary>Clears the datatable.</summary>
 
             dataTable.clear();
             dataTable.draw();
@@ -175,7 +174,7 @@
 
         function UpdateDataTable(jsonData) {
             /// <summary>Updates the data table with the data provided.</summary>
-            /// <param name="jsonData" type="Object">JSON data to update the datatable with.</summary.
+            /// <param name="jsonData" type="Object">JSON data to update the datatable with.</param>
 
             dataTable.clear();
             dataTable.rows.add(jsonData);
@@ -183,7 +182,7 @@
         }
 
         function SetupDataTable() {
-            /// <summary>Performs the initial setup of the data table used to display query data.</summary>
+            /// <summary>Performs the initial setup of the datatable used to display query data.</summary>
 
             dataTable = dataTable.DataTable({
                 columns: [
@@ -202,6 +201,7 @@
         function ToJavaScriptDate(value) {
             /// <summary>Parse a JSON date value into a Javascript date. Substring is used to remove the '/Date' value.</summary>
             /// <param name="value" type="String">JSON date value to parse into a Javascript date.</param>
+            /// <returns type="String">Parsed date string.</returns>
 
             var date = new Date(parseInt(value.substr(6)));
             return date.toUTCString();
@@ -228,7 +228,6 @@
 
         function GetLogDataFromQuery() {
             /// <summary>Retreives log data by submitting the query form via an AJAX query.</summary>
-            /// <returns type="Object">JSON data retrieved from the query.</returns>
 
             $.ajax({
                 method: "POST",
@@ -260,7 +259,6 @@
 
         function GetLogDataFromErrorReference() {
             /// <summary>Retrieves log data by submitting the error reference via an AJAX query.</summary>
-            /// <returns type="Object">JSON data retrieved from the query.</returns>
 
             var errorReference = $("#txtErrorReference").val();
             $.ajax({
