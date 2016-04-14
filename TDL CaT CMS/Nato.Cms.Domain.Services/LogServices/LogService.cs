@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Web.Configuration;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.Builders;
@@ -35,6 +36,16 @@ namespace Nato.Cms.Domain.Services.LogServices
 
             _unitOfwork = unitOfWork;
             _logEntryQueryBuilder = new LogEntryQueryBuilder(unitOfWork);
+        }
+
+        /// <summary>
+        /// Retrieve the limit for the amount of logs that can be viewed at any one time.
+        /// </summary>
+        /// <returns>Limit for the amount of logs that can be viewed at any one time.</returns>
+        public static int GetLogViewingLimit()
+        {
+            var limitValue = WebConfigurationManager.AppSettings["LogViewingLimit"];
+            return Convert.ToInt32(limitValue);
         }
 
         /// <summary>

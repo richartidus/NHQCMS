@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Linq;
+using System.Web.Configuration;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
 using Nato.Cms.Domain.Services.LogServices;
 using Nato.Cms.Logging;
@@ -17,11 +18,13 @@ namespace Nato.Cms.App.Web.Models.Logs
         /// Initializes a new instance of the <see cref="LogsFilterViewModel"/> class.
         /// </summary>
         /// <param name="query">Query to construct the view model from.</param>
-        public LogsFilterViewModel(LogEntryQuery query)
+        /// <param name="logViewingLimit">Viewing limit for logs.</param>
+        public LogsFilterViewModel(LogEntryQuery query, int logViewingLimit)
         {
             TimeFrom = query.FromDate;
             TimeTo = query.ToDate;
             LogTypes = GetLogTypes(query.LogTypes);
+            LogViewingLimit = logViewingLimit;
         }
 
         /// <summary>
@@ -55,6 +58,11 @@ namespace Nato.Cms.App.Web.Models.Logs
         /// </summary>
         [Required]
         public IEnumerable<LogType> SelectedLogTypes { get; set; }
+
+        /// <summary>
+        /// Gets the limit of the amount of logs that can be viewed at any one time.
+        /// </summary>
+        public int LogViewingLimit { get; private set; }
 
         /// <summary>
         /// Convert the view model into a query object.

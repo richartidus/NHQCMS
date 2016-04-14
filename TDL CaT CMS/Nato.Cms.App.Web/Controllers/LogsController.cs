@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var filterViewModel = new LogsFilterViewModel(new LogEntryQuery());
+            var filterViewModel = new LogsFilterViewModel(new LogEntryQuery(), LogService.GetLogViewingLimit());
             return View(filterViewModel);
         }
 
@@ -55,8 +55,21 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult LogsByReference(string errorReference)
         {
-            var logs = _logService.GetLogsByErrorReference(errorReference);
-            return Json(logs, JsonRequestBehavior.AllowGet);
+            var jsonContainer = new JsonContainer();
+            try
+            {
+                var logs = _logService.GetLogsByErrorReference(errorReference);
+                jsonContainer.Success = true;
+                jsonContainer.Values = logs;
+            }
+            catch (Exception exception)
+            {
+                var reference = Logger.LogUnhandledException(exception);
+                jsonContainer.ErrorMessage =
+                    $"An error occurred executing the query. Please contact your system administrator. <br/> Error Reference: {reference}";
+            }
+
+            return Json(jsonContainer, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -67,6 +80,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public JsonResult LogsByQuery(LogsFilterViewModel viewModel)
         {
+            var result = default(JsonResult);
             var jsonContainer = new JsonContainer();
             try
             {
@@ -74,6 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var logs = _logService.GetLogsByQuery(query);
                 jsonContainer.Success = true;
                 jsonContainer.Values = logs;
+                result = Json(jsonContainer, JsonRequestBehavior.AllowGet);
             }
             catch (TimeComparisonException exception)
             {
@@ -84,10 +99,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var reference = Logger.LogUnhandledException(exception);
                 jsonContainer.ErrorMessage =
-                    $"An error occurred executing the query. Please contact your system administrator. Error Reference: {reference}";
+                    $"An error occurred executing the query. Please contact your system administrator. <br/> Error Reference: {reference}";
             }
 
-            return Json(jsonContainer, JsonRequestBehavior.AllowGet);
+            return result;
         }
     }
 }
