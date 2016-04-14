@@ -9,11 +9,13 @@ using Nato.Cms.App.Web.Tests.TestShared;
 using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -131,10 +133,21 @@ namespace Nato.Cms.App.Web.Tests
             var mockUrlService = new Mock<IUrlService>();
             var mockMail = new Mock<IMailHandler>();
             var mockNotification = new Mock<INotificationService>();
-            mockRepository.RegisterMockRepository(UserMocks.GetMockGroupRepoWithGroup(false).Object);
-            mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser().Object);
 
-            var mockAccountRepo = GetMockAccountRepoWithAccountAndCallback();
+            var sampleGroup = GroupModels.GetValidGroup();
+            var sampleAccount = new Mock<Account>();
+            sampleAccount.SetupGet(account => account.Group).Returns(sampleGroup);
+            sampleAccount.Object.Role = Role.NatoHeadOfDelegation;
+            sampleAccount.SetupGet(account => account.User).Returns(new User(2));
+            sampleAccount.Object.Status = Account.AccountStatus.Activated;
+
+            sampleGroup.Accounts = new List<Account> { sampleAccount.Object };
+            var mockGroupRepository = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                    new List<Group> { sampleGroup });
+            mockRepository.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
+            mockRepository.RegisterMockRepository(mockGroupRepository.Object);
+            var mockAccountRepo = new Mock<GenericRepository<Account>>();
             mockRepository.RegisterMockRepository(mockAccountRepo.Object);
 
             var mockLogger = new Mock<ILogger>();
