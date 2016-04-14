@@ -113,7 +113,7 @@ var inputHelpers = {
         /// <param name="textValue" type="string">Text value for the button in its current state.</param>
 
         if (isProcessing) {
-            button.attr("disabled", "disabled").html('<i class="fa fa-spinner fa-spin"></i>' + " Processing...");
+            button.attr("disabled", "disabled").html('<i class="fa fa-spinner fa-spin"></i> Processing...');
         }
         else
         {
