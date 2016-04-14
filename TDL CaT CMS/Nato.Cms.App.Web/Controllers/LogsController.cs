@@ -54,6 +54,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="errorReference">Error reference to retrieve logs with.</param>
         /// <returns><see cref="LogEntry"/> entities, using an error reference.</returns>
         [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
         public JsonResult LogsByReference(string errorReference)
         {
             var jsonContainer = new JsonContainer();
@@ -80,6 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns><see cref="LogEntry"/> entities, using default query values.</returns>
         /// <param name="viewModel">View model containing filter information.</param>
         [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
         public ActionResult LogsByQuery(LogsFilterViewModel viewModel)
         {
             var json = string.Empty;
