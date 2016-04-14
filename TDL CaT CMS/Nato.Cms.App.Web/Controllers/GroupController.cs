@@ -21,6 +21,7 @@ using Nato.Cms.SharePoint;
 using Nato.Cms.Domain.Services.RequestAccessService;
 using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Models.Domain.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -1050,6 +1051,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Return the correct user type for an access request, depending on whether a group has users of a specified nation.
         /// </summary>
+        /// <param name="user">The user to validate the type against.</param>
+        /// <param name="targetGroup">The group the user is attempting to join.</param>
+        /// <param name="requestedRole">The role the user is requesting.</param>
+        /// <exception cref="InvalidRoleException">Thrown if role is invalid.</exception>
         private void ValidateUserType(User user, Group targetGroup, Role requestedRole)
         {
             var allowedRolesBuilder = new AllowedRolesBuilder(
@@ -1063,7 +1068,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (!allowedRoles.Contains(requestedRole))
             {
-                throw new Exception("Invalid role.");
+                throw new InvalidRoleException($"Role {requestedRole} is not valid.");
             }
         }
     }
