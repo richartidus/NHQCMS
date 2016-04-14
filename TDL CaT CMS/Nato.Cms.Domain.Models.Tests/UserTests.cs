@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure valid <see cref="User.LastName"/> values can be correctly set.
         /// </summary>
         [TestMethod]
-        public void ValidLastName_Test()
+        public void LastName_Valid_Stores()
         {
             var validValues = new[]
             {
@@ -34,7 +34,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure whitespace is correctly trimmed from <see cref="User.LastName"/>.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnLastName_Test()
+        public void LastName_Whitespace_Trims()
         {
             const string expectedValue = "Smith";
             var untrimmedValues = new[]
@@ -56,7 +56,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure valid <see cref="User.FirstName"/> values can be correctly set.
         /// </summary>
         [TestMethod]
-        public void ValidFirstName_Test()
+        public void FirstName_Valid_Stores()
         {
             var validValues = new[]
             {
@@ -75,7 +75,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure whitespace is correctly trimmed from <see cref="User.FirstName"/>.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnFirstName_Test()
+        public void FirstName_Whitespace_Trims()
         {
             const string expectedValue = "John";
             var untrimmedValues = new[]
@@ -97,7 +97,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure valid <see cref="User.Organisation"/> values can be correctly set.
         /// </summary>
         [TestMethod]
-        public void ValidOrganisation_Test()
+        public void Organisation_Valid_Stores()
         {
             var validValues = new[]
             {
@@ -117,7 +117,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure whitespace is correctly trimmed from <see cref="User.Organisation"/>.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnOrganisation_Test()
+        public void Organisation_Whitespace_Trims()
         {
             const string expectedValue = "NATO";
             var untrimmedValues = new[]
@@ -139,7 +139,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure valid <see cref="User.Position"/> values can be correctly set.
         /// </summary>
         [TestMethod]
-        public void ValidPosition_Test()
+        public void Position_Valid_Stores()
         {
             var validValues = new[]
             {
@@ -158,7 +158,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure whitespace is correctly trimmed from <see cref="User.Position"/>.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnPosition_Test()
+        public void Position_Whitespace_Trims()
         {
             const string expectedValue = "Engineer";
             var untrimmedValues = new[]
@@ -180,7 +180,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure invalid <see cref="User.Email"/> values cannot be set.
         /// </summary>
         [TestMethod]
-        public void InvalidEmail_Test()
+        public void Email_Invalid_Throws()
         {
             var invalidValues = new[]
             {
@@ -203,7 +203,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure valid <see cref="User.Email"/> values can be correctly set.
         /// </summary>
         [TestMethod]
-        public void ValidEmail_Test()
+        public void Email_Valid_Stores()
         {
             var validValues = new[]
             {
@@ -222,7 +222,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure whitespace is correctly trimmed from <see cref="User.Email"/>.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnEmail_Test()
+        public void Email_Whitespace_Trims()
         {
             const string expectedValue = "test@example.com";
             var untrimmedValues = new[]
@@ -244,7 +244,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure invalid <see cref="User.AdditionalEmail"/> values cannot be set.
         /// </summary>
         [TestMethod]
-        public void InvalidAdditonalEmail_Test()
+        public void AdditionalEmail_Invalid_Throws()
         {
             var invalidValues = new[]
             {
@@ -267,7 +267,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure valid <see cref="User.AdditionalEmail"/> values can be correctly set.
         /// </summary>
         [TestMethod]
-        public void ValidAdditionalEmail_Test()
+        public void AdditionalEmail_Valid_Stores()
         {
             var validValues = new[]
             {
@@ -286,7 +286,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure whitespace is correctly trimmed from <see cref="User.AdditionalEmail"/>.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnAdditionalEmail_Test()
+        public void AdditionalEmail_Whitespace_Trims()
         {
             const string expectedValue = "test@example.com";
             var untrimmedValues = new[]
@@ -308,7 +308,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure invalid <see cref="User.Phone"/> values cannot be set.
         /// </summary>
         [TestMethod]
-        public void InvalidPhone_Test()
+        public void Phone_Invalid_Throws()
         {
             var invalidValues = new[]
             {
@@ -329,7 +329,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure valid <see cref="User.Phone"/> values can be correctly set.
         /// </summary>
         [TestMethod]
-        public void ValidPhone_Test()
+        public void Phone_Valid_Stores()
         {
             var validValues = new[]
             {
@@ -348,7 +348,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure whitespace is correctly trimmed from <see cref="User.Phone"/>.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnPhone_Test()
+        public void Phone_Whitespace_Trims()
         {
             const string expectedValue = "441684377980";
             var untrimmedValues = new[]
@@ -370,7 +370,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure invalid <see cref="User.Fax"/> values cannot be set.
         /// </summary>
         [TestMethod]
-        public void InvalidFax_Test()
+        public void Fax_Invalid_Throws()
         {
             var invalidValues = new[]
             {
@@ -391,7 +391,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure valid <see cref="User.Fax"/> values can be correctly set.
         /// </summary>
         [TestMethod]
-        public void ValidFax_Test()
+        public void Fax_Valid_Stores()
         {
             var validValues = new[]
             {
@@ -410,7 +410,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure whitespace is correctly trimmed from <see cref="User.Fax"/>.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnFax_Test()
+        public void Fax_Whitespace_Trims()
         {
             const string expectedValue = "441684377980";
             var untrimmedValues = new[]
@@ -432,7 +432,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure valid <see cref="User.AddressLine1"/> values can be correctly set.
         /// </summary>
         [TestMethod]
-        public void ValidAddressLine1_Test()
+        public void AddressLine1_Valid_Stores()
         {
             var validValues = new[]
             {
@@ -449,7 +449,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure whitespace is correctly trimmed from <see cref="User.AddressLine1"/>.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnAddressLine1_Test()
+        public void AddressLine1_Whitespace_Trims()
         {
             const string expectedValue = "NATO HQ";
             var untrimmedValues = new[]
@@ -471,7 +471,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure valid <see cref="User.AddressLine2"/> values can be correctly set.
         /// </summary>
         [TestMethod]
-        public void ValidAddressLine2_Test()
+        public void AddressLine2_Valid_Stores()
         {
             var validValues = new[]
             {
@@ -488,7 +488,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure whitespace is correctly trimmed from <see cref="User.AddressLine2"/>.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnAddressLine2_Test()
+        public void AddressLine2_Whitespace_Trims()
         {
             const string expectedValue = "5";
             var untrimmedValues = new[]
@@ -510,7 +510,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure valid <see cref="User.AddressLine3"/> values can be correctly set.
         /// </summary>
         [TestMethod]
-        public void ValidAddressLine3_Test()
+        public void AddressLine3_Valid_Stores()
         {
             var validValues = new[]
             {
@@ -527,7 +527,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure whitespace is correctly trimmed from <see cref="User.AddressLine3"/>.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnAddressLine3_Test()
+        public void AddressLine3_Whitespace_Trims()
         {
             const string expectedValue = "High Street";
             var untrimmedValues = new[]
@@ -549,7 +549,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure valid <see cref="User.ZipCode"/> values can be correctly set.
         /// </summary>
         [TestMethod]
-        public void ValidZip_Test()
+        public void ZipCode_Valid_Stores()
         {
             var validValues = new[]
             {
@@ -567,7 +567,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure whitespace is correctly trimmed from the <see cref="User.ZipCode"/>.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnZip_Test()
+        public void ZipCode_Whitespace_Trims()
         {
             const string expectedValue = "AB12 3CD";
             var untrimmedValues = new[]
@@ -589,7 +589,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure valid <see cref="User.State"/> values can be correctly set.
         /// </summary>
         [TestMethod]
-        public void ValidState_Test()
+        public void State_Valid_Stores()
         {
             var validValues = new[]
             {
@@ -607,7 +607,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Make sure whitespace is correctly trimmed from <see cref="User.State"/>.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnState_Test()
+        public void State_Whitespace_Trims()
         {
             const string expectedValue = "Worcestershire";
             var untrimmedValues = new[]
@@ -629,7 +629,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// Makes sure <see cref="User.SuperUser"/> can be set correctly.
         /// </summary>
         [TestMethod]
-        public void SetSuperUser_Test()
+        public void SuperUser_Valid_Stores()
         {
             var expectedValue = true;
 
@@ -642,7 +642,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// the user does not have an associated body.
         /// </summary>
         [TestMethod]
-        public void GetParticipatingEntityWithoutAssocBody_Test()
+        public void GetParticipatingEntity_WithoutAssociatedBody_IsNation()
         {
             var nation = new Nation("Test Nation");
             var user = new User { Nationality = nation };
@@ -657,7 +657,7 @@ namespace Nato.Cms.Models.Domain.Tests
         /// when the user has one.
         /// </summary>
         [TestMethod]
-        public void GetParticipatingEntityWithAssocBody_Test()
+        public void GetParticipatingEntity_WithAssociatedBody_IsAssociatedBody()
         {
             var nation = new Nation("Test Nation");
             var associatedBody = new NatoBody("Allied Command Operations");
