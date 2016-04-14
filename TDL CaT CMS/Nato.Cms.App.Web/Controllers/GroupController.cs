@@ -850,7 +850,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     var currentUser = GetCurrentUser();
-                    model.UserType = GetCorrectUserType(model);
+                    ValidateUserType(GetCurrentUser(), group, model.UserType);
                     var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser, UnitOfWork);
                     AccountHelper.NotifyApprovalUsers(
                         newAccount,
@@ -1050,19 +1050,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Return the correct user type for an access request, depending on whether a group has users of a specified nation.
         /// </summary>
-        /// <param name="model">Access request provided from the view.</param>
-        /// <returns>The correct user type for an access request.</returns>
-        private Role GetCorrectUserType(RequestAccountViewModel model)
+        private void ValidateUserType(User user, Group targetGroup, Role requestedRole)
         {
-            var userType = model.UserType;
-            var group = GetRepository<Group>().Get(model.GroupId);
-            var groupHasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, GetCurrentUser().Nationality);
-            if (!groupHasUsers)
-            {
-                userType = Role.NatoHeadOfDelegation;
-            }
+            var allowedRolesBuilder = new AllowedRolesBuilder(
+                GetRepository<Group>(),
+                GetRepository<Nation>(),
+                GetRepository<SupportStaff>());
 
-            return userType;
+            var allowedRoles = allowedRolesBuilder
+                .SetAccessRequest(AccessRequest.CreateAccessRequestForExistingUser(user, targetGroup))
+                .Build();
+
+            if (!allowedRoles.Contains(requestedRole))
+            {
+                throw new Exception("Invalid role.");
+            }
         }
     }
 }
