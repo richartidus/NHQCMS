@@ -116,7 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
         private string GetJsonErrorContainerResult(string message)
         {
             var jsonSerializer = new JavaScriptSerializer();
-            var jsonContainer = new JsonContainer()
+            var jsonContainer = new JsonContainer
             {
                 ErrorMessage = message
             };
