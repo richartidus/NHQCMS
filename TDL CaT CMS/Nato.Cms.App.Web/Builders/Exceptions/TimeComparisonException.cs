@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Runtime.Serialization;
 
 namespace Nato.Cms.App.Web.Builders.Exceptions
 {
@@ -12,48 +11,12 @@ namespace Nato.Cms.App.Web.Builders.Exceptions
         /// <summary>
         /// Initializes a new instance of the <see cref="TimeComparisonException"/> class.
         /// </summary>
-        public TimeComparisonException()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="TimeComparisonException"/> class.
-        /// </summary>
-        /// <param name="message">The message to create the exception with.</param>
-        public TimeComparisonException(string message)
-            : base(message)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="TimeComparisonException"/> class.
-        /// </summary>
         /// <param name="message">The message to create the exception with.</param>
         /// <param name="paramName">Name of the parameter that caused the exception.</param>
         public TimeComparisonException(string message, string paramName)
             : base($"{message} | Parameter : {paramName}")
         {
             ParamName = paramName;
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="TimeComparisonException"/> class.
-        /// </summary>
-        /// <param name="message">The message to create the exception with.</param>
-        /// <param name="inner">Any inner exception to keep the stack trace.</param>
-        public TimeComparisonException(string message, Exception inner)
-            : base(message, inner)
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="TimeComparisonException"/> class.
-        /// </summary>
-        /// <param name="info">Serialization information.</param>
-        /// <param name="context">Streaming context.</param>
-        protected TimeComparisonException(SerializationInfo info, StreamingContext context)
-            : base(info, context)
-        {
         }
 
         /// <summary>
