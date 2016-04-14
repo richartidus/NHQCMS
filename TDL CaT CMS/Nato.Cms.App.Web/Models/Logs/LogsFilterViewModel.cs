@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
 using Nato.Cms.Domain.Services.LogServices;
@@ -34,11 +35,13 @@ namespace Nato.Cms.App.Web.Models.Logs
         /// <summary>
         /// Gets or sets the starting time and date that the log entities should be equal to or later.
         /// </summary>
+        [DisplayName("Date From")]
         public DateTime TimeFrom { get; set; }
 
         /// <summary>
         /// Gets or sets the ending time and date that the log entities should be equal to or earlier.
         /// </summary>
+        [DisplayName("Date To")]
         public DateTime TimeTo { get; set; }
 
         /// <summary>

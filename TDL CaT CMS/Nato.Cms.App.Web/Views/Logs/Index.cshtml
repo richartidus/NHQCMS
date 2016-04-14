@@ -15,7 +15,7 @@
             <div class="panel-body">
                 <form id="queryForm" class="form form-horizontal">
                     <div class="form-group">
-                        <label for="startDateTime" class="col-sm-2 control-label">Date From</label>
+                        @Html.LabelFor(model => model.TimeFrom, new { @class = "control-label col-sm-2" })
                         <div class="input-group date col-sm-7" id="startDateTime">
                             @Html.TextBoxFor(model => model.TimeFrom, new { @class = "form-control no-max-width" })
                             <span class="input-group-addon">
@@ -25,7 +25,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="endDateTime" class="col-sm-2 control-label">Date To</label>
+                        @Html.LabelFor(model => model.TimeTo, new { @class = "control-label col-sm-2" })
                         <div class="input-group date col-sm-7" id="endDateTime">
                             @Html.TextBoxFor(model => model.TimeTo, new { @class = "form-control no-max-width" })
                             <span class="input-group-addon">
