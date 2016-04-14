@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             catch (TimeComparisonException exception)
             {
-                Logger.Error(exception.Message);
+                Logger.Trace(exception.Message);
                 json = GetJsonErrorContainerResult("To Date must be greater than From Date.");
             }
             catch (Exception exception)
