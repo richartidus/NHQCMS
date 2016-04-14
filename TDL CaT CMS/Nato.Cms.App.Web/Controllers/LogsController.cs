@@ -83,27 +83,20 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult LogsByQuery(LogsFilterViewModel viewModel)
         {
             var json = string.Empty;
-            if (ModelState.IsValid)
+            try
             {
-                try
-                {
-                    json = GetLogsJson(viewModel);
-                }
-                catch (TimeComparisonException exception)
-                {
-                    Logger.Error(exception.Message);
-                    json = GetJsonErrorContainerResult("To Date must be greater than From Date.");
-                }
-                catch (Exception exception)
-                {
-                    var reference = Logger.LogUnhandledException(exception);
-                    json = GetJsonErrorContainerResult(
-                        $"An error occurred executing the query. Please contact your system administrator. <br/> Error Reference: {reference}");
-                }
+                json = GetLogsJson(viewModel);
             }
-            else
+            catch (TimeComparisonException exception)
             {
-                json = GetJsonErrorContainerResult("Model State invalid. Please ensure all required fields are provided.");
+                Logger.Error(exception.Message);
+                json = GetJsonErrorContainerResult("To Date must be greater than From Date.");
+            }
+            catch (Exception exception)
+            {
+                var reference = Logger.LogUnhandledException(exception);
+                json = GetJsonErrorContainerResult(
+                    $"An error occurred executing the query. Please contact your system administrator. <br/> Error Reference: {reference}");
             }
 
             return new ContentResult

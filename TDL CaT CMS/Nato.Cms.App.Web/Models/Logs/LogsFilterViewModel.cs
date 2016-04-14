@@ -36,13 +36,11 @@ namespace Nato.Cms.App.Web.Models.Logs
         /// <summary>
         /// Gets or sets the starting time and date that the log entities should be equal to or later.
         /// </summary>
-        [Required]
         public DateTime TimeFrom { get; set; }
 
         /// <summary>
         /// Gets or sets the ending time and date that the log entities should be equal to or earlier.
         /// </summary>
-        [Required]
         public DateTime TimeTo { get; set; }
 
         /// <summary>
@@ -54,7 +52,6 @@ namespace Nato.Cms.App.Web.Models.Logs
         /// <summary>
         /// Gets or sets the log types that have been selected for filtering the entities.
         /// </summary>
-        [Required]
         public IEnumerable<LogType> SelectedLogTypes { get; set; }
 
         /// <summary>
