@@ -23,7 +23,7 @@ It must contain the following appSettings.
   <add key="ImsHeaderLogoRelativeFolder" value="~/Content/img/ImsHeaderLogo" />
 
   <!--Log viewing settings-->
-  <add key="LogViewingLimit" value="8000" />
+  <add key="LogViewingLimit" value="5000" />
   
   <!-- Other settings -->
   <add key="ClientValidationEnabled" value="true" />
