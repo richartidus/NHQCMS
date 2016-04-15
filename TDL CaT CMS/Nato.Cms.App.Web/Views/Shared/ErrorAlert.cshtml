@@ -7,7 +7,26 @@
 <div class="row-fluid">
     <div class="alert alert-danger" role="alert">
         <strong>
-            <span class="glyphicon glyphicon-exclamation-sign"></span> @ViewBag.ErrorMessage</strong>
-        <br/>@ViewBag.ErrorDescription
+            <span class="glyphicon glyphicon-exclamation-sign"></span> @ViewBag.ErrorMessage
+        </strong>
+        @if (!string.IsNullOrWhiteSpace(ViewBag.ErrorDescription))
+        {
+            <br />@ViewBag.ErrorDescription
+        }
+        @if (ViewBag.ErrorReference != null)
+        {
+            <br />
+            <span>
+                Error Reference:
+                @if (ViewBag.IsSuperUser)
+                {
+                    <a href="#">@ViewBag.ErrorReference</a>
+                }
+                else
+                {
+                    @ViewBag.ErrorReference
+                }
+            </span>
+        }
     </div>
 </div>
