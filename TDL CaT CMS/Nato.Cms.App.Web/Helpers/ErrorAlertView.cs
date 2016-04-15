@@ -12,20 +12,20 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// The name of the view to use for error alerts.
         /// </summary>
-        private const string ERROR_ALERT_VIEW_NAME = @"~\Views\Shared\ErrorAlert.cshtml";
+        private const string ErrorAlertViewName = @"~\Views\Shared\ErrorAlert.cshtml";
 
         /// <summary>
-        /// The text to show for the title of the error alert page.
+        /// Sets the text to show for the title of the error alert page.
         /// </summary>
         public string Title { private get; set; }
 
         /// <summary>
-        /// Summary of the error that has occured. Shown in bold text on the error alert page.
+        /// Sets the summary of the error that has occured. Shown in bold text on the error alert page.
         /// </summary>
         public string Message { private get; set; }
 
         /// <summary>
-        /// Description of the error to show on the error alert page.
+        /// Sets the description of the error to show on the error alert page.
         /// </summary>
         public string Description { private get; set; }
 
@@ -35,13 +35,18 @@ namespace Nato.Cms.App.Web.Helpers
         public Guid ErrorReference { private get; set; }
 
         /// <summary>
+        /// Sets a value indicating whether the user is a Super User.
+        /// </summary>
+        public bool IsSuperUser { private get; set; }
+
+        /// <summary>
         /// Gets the ViewResult for the error alert view.
         /// </summary>
         public ViewResult ErrorViewResult
         {
             get
             {
-                var viewResult = new ViewResult { ViewName = ERROR_ALERT_VIEW_NAME };
+                var viewResult = new ViewResult { ViewName = ErrorAlertViewName };
 
                 viewResult.ViewBag.ErrorTitle = Title;
                 viewResult.ViewBag.ErrorMessage = Message;
@@ -58,7 +63,7 @@ namespace Nato.Cms.App.Web.Helpers
         {
             get
             {
-                var partialResult = new PartialViewResult { ViewName = ERROR_ALERT_VIEW_NAME };
+                var partialResult = new PartialViewResult { ViewName = ErrorAlertViewName };
 
                 partialResult.ViewBag.ErrorTitle = Title;
                 partialResult.ViewBag.ErrorMessage = Message;
@@ -68,6 +73,9 @@ namespace Nato.Cms.App.Web.Helpers
             }
         }
 
+        /// <summary>
+        /// Gets the error alert as a JSON result.
+        /// </summary>
         public JsonResult ErrorJsonResult
         {
             get
