@@ -1,4 +1,5 @@
-﻿using System.Web.Mvc;
+﻿using System;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 
 namespace Nato.Cms.App.Web.Helpers
@@ -27,6 +28,11 @@ namespace Nato.Cms.App.Web.Helpers
         /// Description of the error to show on the error alert page.
         /// </summary>
         public string Description { private get; set; }
+
+        /// <summary>
+        /// Sets the error reference provided by logging.
+        /// </summary>
+        public Guid ErrorReference { private get; set; }
 
         /// <summary>
         /// Gets the ViewResult for the error alert view.
