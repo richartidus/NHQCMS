@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// Sets the error reference provided by logging.
         /// </summary>
-        public Guid ErrorReference { private get; set; }
+        public Guid? ErrorReference { private get; set; }
 
         /// <summary>
         /// Sets a value indicating whether the user is a Super User.
@@ -51,6 +51,8 @@ namespace Nato.Cms.App.Web.Helpers
                 viewResult.ViewBag.ErrorTitle = Title;
                 viewResult.ViewBag.ErrorMessage = Message;
                 viewResult.ViewBag.ErrorDescription = Description;
+                viewResult.ViewBag.ErrorReference = ErrorReference;
+                viewResult.ViewBag.IsSuperUser = IsSuperUser;
 
                 return viewResult;
             }
