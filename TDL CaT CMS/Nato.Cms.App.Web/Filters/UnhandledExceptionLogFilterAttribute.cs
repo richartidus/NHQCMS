@@ -5,7 +5,6 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Repositories;
-using Ninject;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Domain.Repositories.Extensions;
 
@@ -22,12 +21,19 @@ namespace Nato.Cms.App.Web.Filters
         private readonly ILogger m_logger;
 
         /// <summary>
+        /// Repository to get <see cref="User"/> information from.
+        /// </summary>
+        private readonly GenericRepository<User> _userRepository;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="UnhandledExceptionLogFilterAttribute"/> class.
         /// </summary>
         /// <param name="logger">The logger to log the exceptions to.</param>
-        public UnhandledExceptionLogFilterAttribute(ILogger logger)
+        /// <param name="userRepository">Repository to get <see cref="User"/> information from.</param>
+        public UnhandledExceptionLogFilterAttribute(ILogger logger, GenericRepository<User> userRepository)
         {
             m_logger = logger;
+            _userRepository = userRepository;
         }
 
         /// <summary>
@@ -94,11 +100,8 @@ namespace Nato.Cms.App.Web.Filters
         /// </returns>
         private bool UserIsSuperUser(ExceptionContext filterContext)
         {
-            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
-            var unitOfWork = kernel.Get<UnitOfWork>();
-
             var userName = filterContext.HttpContext.User.Identity.Name;
-            var user = unitOfWork.GetRepository<User>().GetByUsername(userName);
+            var user = _userRepository.GetByUsername(userName);
 
             return user != null && user.SuperUser;
         }
