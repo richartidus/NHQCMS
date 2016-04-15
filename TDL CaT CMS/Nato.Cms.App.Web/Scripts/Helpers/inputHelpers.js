@@ -106,11 +106,17 @@ var inputHelpers = {
         return field.prop("checked");
     },
 
-    setButtonProcessingState: function(button) {
+    setButtonProcessingState: function(button, isProcessing) {
         /// <summary>Changes a button element to show a processing message and spinner.</summary>
         /// <param name="button" type="object">jQuery object of the button to change.</param>
+        /// <param name="isProcessing" type="boolean">Indicates whether the button is processing.</param>
 
-        button.attr("disabled", "disabled").html('<i class="fa fa-spinner fa-spin"></i> Processing...');
+        if (isProcessing) {
+            button.attr("disabled", "disabled").html('<i class="fa fa-spinner fa-spin"></i> Processing...');
+        } else {
+            var textValue = button.data("initial");
+            button.removeAttr("disabled", "disabled").html(textValue);
+        }
     },
 
     formIsValid: function(form) {

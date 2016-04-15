@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
+using Nato.Cms.App.Web.Builders.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Logging;
 
@@ -22,11 +23,11 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         {
             var date = DateTime.UtcNow;
             var mockLogEntry = new LogEntry();
-            mockLogEntry.Time = date;
 
             var query = new LogEntryQuery();
             query.ToDate = date.AddHours(10);
-            query.FromDate = date.AddHours(3);
+            query.FromDate = date.AddHours(-3);
+            mockLogEntry.Time = query.FromDate;
 
             var isIncludedInDataSet = query.ByFromDate(mockLogEntry);
 
@@ -45,7 +46,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
             mockLogEntry.Time = date;
 
             var query = new LogEntryQuery();
-            query.ToDate = date.AddDays(10);
+            query.ToDate = date.AddDays(10).AddHours(1);
             query.FromDate = date.AddDays(10);
 
             var isIncludedInDataset = query.ByFromDate(mockLogEntry);
@@ -74,7 +75,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         }
 
         /// <summary>
-        /// Ensures that the log entry is excluded within teh filter if it is after the
+        /// Ensures that the log entry is excluded within the filter if it is after the
         /// <see cref="LogEntryQuery.ToDate"/> value.
         /// </summary>
         [TestMethod]
@@ -96,42 +97,49 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         /// <summary>
         /// Ensures that attempting to change the <see cref="LogEntryQuery.ToDate"/> value to
         /// a value earlier than the <see cref="LogEntryQuery.FromDate"/> value throws an
-        /// <see cref="ArgumentException"/>
+        /// <see cref="TimeComparisonException"/>
         /// </summary>
         [TestMethod]
         public void ToDate_GivenToDateEarlierThanFromDate_ThrowsArgumentException()
         {
+            var logEntry = new LogEntry();
             try
             {
                 var query = new LogEntryQuery()
                 {
-                    ToDate = DateTime.UtcNow.AddDays(-1)
+                    ToDate = DateTime.UtcNow.AddDays(-1),
+                    FromDate = DateTime.UtcNow.AddDays(1)
                 };
-                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+
+                query.ByToDate(logEntry);
+                Assert.Fail($"{nameof(TimeComparisonException)} not thrown.");
             }
-            catch (ArgumentException exception)
+            catch (TimeComparisonException exception)
             {
                 Assert.AreEqual(nameof(LogEntryQuery.ToDate), exception.ParamName);
             }
         }
 
         /// <summary>
-        /// Ensures that attempting to change the <see cref="LogEntryQuery.FromTime"/> value to
+        /// Ensures that attempting to change the <see cref="LogEntryQuery.FromDate"/> value to
         /// a value later than the <see cref="LogEntryQuery.ToDate"/> value throws an
-        /// <see cref="ArgumentException"/>
+        /// <see cref="TimeComparisonException"/>
         /// </summary>
         [TestMethod]
         public void FromDate_GivenFromDateLaterThanToDate_ThrowsArgumentException()
         {
+            var logEntry = new LogEntry();
             try
             {
                 var query = new LogEntryQuery()
                 {
                     FromDate = DateTime.UtcNow.AddDays(1)
                 };
-                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+                query.ByFromDate(logEntry);
+
+                Assert.Fail($"{nameof(TimeComparisonException)} not thrown.");
             }
-            catch (ArgumentException exception)
+            catch (TimeComparisonException exception)
             {
                 Assert.AreEqual(nameof(LogEntryQuery.FromDate), exception.ParamName);
             }
@@ -188,7 +196,7 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
         }
 
         /// <summary>
-        /// Ensure that the log entry is included within the filter if its entry time is before the <see cref="LogEntryQuery.FromTime"/>
+        /// Ensure that the log entry is included within the filter if its entry time is before the <see cref="LogEntryQuery.FromDate"/>
         /// value specified within the query.
         /// </summary>
         [TestMethod]
@@ -200,16 +208,16 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
             mockLogEntry.Time = entryTime;
 
             var query = new LogEntryQuery();
-            query.ToTime = queryToTime.TimeOfDay;
+            query.ToDate = queryToTime;
 
-            var isIncludedInDataset = query.ByToTime(mockLogEntry);
+            var isIncludedInDataset = query.ByToDate(mockLogEntry);
 
             Assert.IsTrue(isIncludedInDataset);
         }
 
         /// <summary>
         /// Ensure that the log entry is not included within the filter if its entry time is after the
-        /// <see cref="LogEntryQuery.FromTime"/> value specified within the query.
+        /// <see cref="LogEntryQuery.FromDate"/> value specified within the query.
         /// </summary>
         [TestMethod]
         public void ByToTime_GivenEntry_ExcludesEntryIfNotBeforeToTime()
@@ -220,16 +228,16 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
             mockLogEntry.Time = entryTime;
 
             var query = new LogEntryQuery();
-            query.ToTime = queryToTime.TimeOfDay;
+            query.ToDate = queryToTime;
 
-            var isIncludedInDataset = query.ByToTime(mockLogEntry);
+            var isIncludedInDataset = query.ByToDate(mockLogEntry);
 
             Assert.IsFalse(isIncludedInDataset);
         }
 
         /// <summary>
         /// Ensure that the log entry is included within the filter if its entry time is equal to the
-        /// <see cref="LogEntryQuery.ToTime"/> value specified within the query.
+        /// <see cref="LogEntryQuery.ToDate"/> value specified within the query.
         /// </summary>
         [TestMethod]
         public void ByToTime_GivenEntry_IncludesEntryIfSameTime()
@@ -239,16 +247,16 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
             mockLogEntry.Time = queryToTime;
 
             var query = new LogEntryQuery();
-            query.ToTime = queryToTime.TimeOfDay;
+            query.ToDate = queryToTime;
 
-            var isIncludedInDataset = query.ByToTime(mockLogEntry);
+            var isIncludedInDataset = query.ByToDate(mockLogEntry);
 
             Assert.IsTrue(isIncludedInDataset);
         }
 
         /// <summary>
         /// Ensure that the log entry is included within the filter if its entry time is later than the
-        /// <see cref="LogEntryQuery.FromTime"/> value.
+        /// <see cref="LogEntryQuery.ToDate"/> value.
         /// </summary>
         [TestMethod]
         public void ByFromTime_GivenEntry_IncludesEntryIfLater()
@@ -259,16 +267,16 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
             mockLogEntry.Time = logEntryFromTime;
 
             var query = new LogEntryQuery();
-            query.FromTime = queryFromTime.TimeOfDay;
+            query.FromDate = queryFromTime;
 
-            var isIncludedInDataset = query.ByFromTime(mockLogEntry);
+            var isIncludedInDataset = query.ByFromDate(mockLogEntry);
 
             Assert.IsTrue(isIncludedInDataset);
         }
 
         /// <summary>
         /// Ensure that the log entry is not included within the filter if its entry time is earlier than the
-        /// <see cref="LogEntryQuery.FromTime"/> value.
+        /// <see cref="LogEntryQuery.FromDate"/> value.
         /// </summary>
         [TestMethod]
         public void ByFromTime_GivenEntry_ExcludesEntryIfNotLater()
@@ -279,16 +287,16 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
             mockLogEntry.Time = logEntryFromTime;
 
             var query = new LogEntryQuery();
-            query.FromTime = queryFromTime.TimeOfDay;
+            query.FromDate = queryFromTime;
 
-            var isIncludedInDataset = query.ByFromTime(mockLogEntry);
+            var isIncludedInDataset = query.ByFromDate(mockLogEntry);
 
             Assert.IsFalse(isIncludedInDataset);
         }
 
         /// <summary>
         /// Ensure that the log entry is included within the filter if its entry time is the same as the
-        /// <see cref="LogEntryQuery.FromTime"/> value.
+        /// <see cref="LogEntryQuery.FromDate"/> value.
         /// </summary>
         [TestMethod]
         public void ByFromTime_GivenEntry_IncludesEntryIfSameTime()
@@ -298,53 +306,57 @@ namespace Nato.Cms.App.Web.Tests.Builders.BuilderQueries
             mockLogEntry.Time = queryFromTime;
 
             var query = new LogEntryQuery();
-            query.FromTime = queryFromTime.TimeOfDay;
+            query.FromDate = queryFromTime;
 
-            var isIncludedInDataset = query.ByFromTime(mockLogEntry);
+            var isIncludedInDataset = query.ByFromDate(mockLogEntry);
 
             Assert.IsTrue(isIncludedInDataset);
         }
 
         /// <summary>
-        /// Ensure that a <see cref="ArgumentException"/> is thrown when the <see cref="LogEntryQuery.FromTime"/> value
-        /// provided is greater than the <see cref="LogEntryQuery.ToTime"/> property.
+        /// Ensure that a <see cref="TimeComparisonException"/> is thrown when the <see cref="LogEntryQuery.FromDate"/> value
+        /// provided is greater than the <see cref="LogEntryQuery.ToDate"/> property.
         /// </summary>
         [TestMethod]
         public void ByFromTime_ChangeTimeToBeLargerThanToTime_ThrowsArgumentException()
         {
             var query = new LogEntryQuery();
+            var logEntry = new LogEntry();
             var fromTime = DateTime.UtcNow.AddHours(2);
             var toTime = DateTime.UtcNow.AddHours(1);
             try
             {
-                query.FromTime = fromTime.TimeOfDay;
-                query.ToTime = toTime.TimeOfDay;
-                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+                query.FromDate = fromTime;
+                query.ToDate = toTime;
+                query.ByFromDate(logEntry);
+                Assert.Fail($"{nameof(TimeComparisonException)} not thrown.");
             }
-            catch (ArgumentException ex)
+            catch (TimeComparisonException ex)
             {
-                Assert.AreEqual(nameof(LogEntryQuery.FromTime), ex.ParamName);
+                Assert.AreEqual(nameof(LogEntryQuery.FromDate), ex.ParamName);
             }
         }
 
         /// <summary>
-        /// Ensure that a <see cref="ArgumentException"/> is thrown when the <see cref="LogEntryQuery.FromTime"/> value
-        /// provided it is equal to the <see cref="LogEntryQuery.ToTime"/> property.
+        /// Ensure that a <see cref="TimeComparisonException"/> is thrown when the <see cref="LogEntryQuery.FromDate"/> value
+        /// provided it is equal to the <see cref="LogEntryQuery.ToDate"/> property.
         /// </summary>
         [TestMethod]
         public void ByFromTime_ChangeTimeToBeTheSameThanToTime_ThrowsArgumentException()
         {
             var query = new LogEntryQuery();
+            var logEntry = new LogEntry();
             var time = DateTime.UtcNow.AddHours(2);
             try
             {
-                query.ToTime = time.TimeOfDay;
-                query.FromTime = time.TimeOfDay;
-                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+                query.ToDate = time;
+                query.FromDate = time;
+                query.ByFromDate(logEntry);
+                Assert.Fail($"{nameof(TimeComparisonException)} not thrown.");
             }
-            catch (ArgumentException ex)
+            catch (TimeComparisonException ex)
             {
-                Assert.AreEqual(nameof(LogEntryQuery.FromTime), ex.ParamName);
+                Assert.AreEqual(nameof(LogEntryQuery.FromDate), ex.ParamName);
             }
         }
     }

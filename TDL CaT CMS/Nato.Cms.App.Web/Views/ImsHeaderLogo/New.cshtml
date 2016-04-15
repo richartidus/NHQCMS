@@ -39,7 +39,7 @@
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <button type="submit" class="btn btn-primary">Create</button>
+                    <button type="submit" class="btn btn-primary" data-initial="Create">Create</button>
                 </div>
             </div>
         </div>
@@ -64,7 +64,7 @@
             var submittedForm = $(this);
             if (inputHelpers.formIsValid(submittedForm)) {
                 var submitButton = submittedForm.find(":submit");
-                inputHelpers.setButtonProcessingState(submitButton);
+                inputHelpers.setButtonProcessingState(submitButton, true);
             }
         }
     </script>

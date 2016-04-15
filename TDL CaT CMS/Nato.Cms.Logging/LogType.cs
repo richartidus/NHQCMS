@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Logging
+﻿using Nato.Cms.Logging.Attributes;
+
+namespace Nato.Cms.Logging
 {
     /// <summary>
     /// Levels of severity a log entry can have.
@@ -12,6 +14,7 @@
         /// <summary>
         /// Turn off logging.
         /// </summary>
+        [ExcludeLog]
         Off = 0,
 
         /// <summary>

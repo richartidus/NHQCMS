@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+using System.ComponentModel;
 using System.Linq;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
+using Nato.Cms.Domain.Services.LogServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Models.Logs
@@ -18,8 +19,8 @@ namespace Nato.Cms.App.Web.Models.Logs
         /// <param name="query">Query to construct the view model from.</param>
         public LogsFilterViewModel(LogEntryQuery query)
         {
-            TimeFrom = query.FromDate.AddTicks(query.FromTime.Ticks);
-            TimeTo = query.ToDate.AddTicks(query.ToTime.Ticks);
+            TimeFrom = query.FromDate;
+            TimeTo = query.ToDate;
             LogTypes = GetLogTypes(query.LogTypes);
         }
 
@@ -34,13 +35,13 @@ namespace Nato.Cms.App.Web.Models.Logs
         /// <summary>
         /// Gets or sets the starting time and date that the log entities should be equal to or later.
         /// </summary>
-        [Required]
+        [DisplayName("Date From")]
         public DateTime TimeFrom { get; set; }
 
         /// <summary>
         /// Gets or sets the ending time and date that the log entities should be equal to or earlier.
         /// </summary>
-        [Required]
+        [DisplayName("Date To")]
         public DateTime TimeTo { get; set; }
 
         /// <summary>
@@ -52,8 +53,23 @@ namespace Nato.Cms.App.Web.Models.Logs
         /// <summary>
         /// Gets or sets the log types that have been selected for filtering the entities.
         /// </summary>
-        [Required]
         public IEnumerable<LogType> SelectedLogTypes { get; set; }
+
+        /// <summary>
+        /// Convert the view model into a query object.
+        /// </summary>
+        /// <returns>Query object, constructed from the view model.</returns>
+        public ILogEntryQuery ToQuery()
+        {
+            var query = new LogEntryQuery()
+            {
+                FromDate = TimeFrom,
+                ToDate = TimeTo,
+                LogTypes = SelectedLogTypes
+            };
+
+            return query;
+        }
 
         /// <summary>
         /// Create a new <see cref="Dictionary{TKey, TValue}"/> containing all of the values
@@ -67,7 +83,7 @@ namespace Nato.Cms.App.Web.Models.Logs
         /// </returns>
         private Dictionary<LogType, bool> GetLogTypes(IEnumerable<LogType> logTypes)
         {
-            var enumValues = Enum.GetValues(typeof(LogType)).Cast<LogType>();
+            var enumValues = LogService.GetFilterableLogTypes();
             var dictionary = new Dictionary<LogType, bool>();
             foreach (var enumValue in enumValues)
             {

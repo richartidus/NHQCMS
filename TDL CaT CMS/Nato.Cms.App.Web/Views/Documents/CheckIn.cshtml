@@ -42,7 +42,7 @@
 
                 <div class="panel-footer text-right">
                     @Html.ActionLink("Cancel", "Document", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
-                    <button type="submit" class="btn btn-primary">Check In</button>
+                    <button type="submit" data-initial="Check In" class="btn btn-primary">Check In</button>
                 </div>
             }
         </div>
@@ -65,7 +65,7 @@
             var submittedForm = $(this);
             if (inputHelpers.formIsValid(submittedForm)) {
                 var submitButton = submittedForm.find(":submit");
-                inputHelpers.setButtonProcessingState(submitButton);
+                inputHelpers.setButtonProcessingState(submitButton, true);
             }
         }
     </script>

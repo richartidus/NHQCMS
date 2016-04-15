@@ -928,6 +928,10 @@
     <Compile Include="Migrations\201604121051073_UpdateGroupSupportStaffIdColumn.Designer.cs">
       <DependentUpon>201604121051073_UpdateGroupSupportStaffIdColumn.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201604151021171_ChangeLogEntryToDateTimeOffset.cs" />
+    <Compile Include="Migrations\201604151021171_ChangeLogEntryToDateTimeOffset.Designer.cs">
+      <DependentUpon>201604151021171_ChangeLogEntryToDateTimeOffset.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1786,6 +1790,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201604121051073_UpdateGroupSupportStaffIdColumn.resx">
       <DependentUpon>201604121051073_UpdateGroupSupportStaffIdColumn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201604151021171_ChangeLogEntryToDateTimeOffset.resx">
+      <DependentUpon>201604151021171_ChangeLogEntryToDateTimeOffset.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

@@ -1,6 +1,10 @@
 ﻿@model Nato.Cms.App.Web.Models.Logs.LogsFilterViewModel
-<h2>Logs</h2>
 
+@{
+    ViewBag.Title = "Log Management";
+}
+
+<h2>@ViewBag.Title</h2>
 <div class="row">
     <div class="col-md-6">
         <div class="panel panel-primary">
@@ -9,9 +13,9 @@
             </div>
 
             <div class="panel-body">
-                <div class="form form-horizontal">
+                <form id="queryForm" class="form form-horizontal">
                     <div class="form-group">
-                        <label for="startDateTime" class="col-sm-2 control-label">Date From</label>
+                        @Html.LabelFor(model => model.TimeFrom, new { @class = "control-label col-sm-2" })
                         <div class="input-group date col-sm-7" id="startDateTime">
                             @Html.TextBoxFor(model => model.TimeFrom, new { @class = "form-control no-max-width" })
                             <span class="input-group-addon">
@@ -21,7 +25,7 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="endDateTime" class="col-sm-2 control-label">Date To</label>
+                        @Html.LabelFor(model => model.TimeTo, new { @class = "control-label col-sm-2" })
                         <div class="input-group date col-sm-7" id="endDateTime">
                             @Html.TextBoxFor(model => model.TimeTo, new { @class = "form-control no-max-width" })
                             <span class="input-group-addon">
@@ -40,18 +44,24 @@
                                         <input type="checkbox"
                                                name="@Html.NameFor(model => model.SelectedLogTypes)"
                                                value="@logType.Key"
-                                               checked="@logType.Value"/>
+                                               checked="@logType.Value" />
                                         @logType.Key
                                     </label>
                                 }
                             </div>
                         </div>
                     </div>
-                </div>
+
+                    <div id="queryValidationMessage" class="alert alert-danger hidden" role="alert">
+                        <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+                        <span class="sr-only">Error:</span>
+                        <span id="queryValidationError"></span>
+                    </div>
+                </form>
             </div>
 
             <div class="panel-footer text-right">
-                <input type="submit" class="btn btn-primary" value="Filter"/>
+                <button data-initial="Filter" id="btnQueryForm" class="btn btn-primary">Filter</button>
             </div>
         </div>
     </div>
@@ -65,16 +75,22 @@
             <div class="panel-body">
                 <div class="form form-horizontal">
                     <div class="form-group">
-                        <label for="errorReferenceEntry" class="col-sm-3 control-label">Error Reference</label>
+                        <label for="txtErrorReference" class="col-sm-3 control-label">Error Reference</label>
                         <div class="col-sm-6" id="errorReferenceEntry">
-                            <input type="text" class="form-control no-max-width"/>
+                            <input id="txtErrorReference" type="text" class="form-control no-max-width" />
                         </div>
+                    </div>
+
+                    <div id="errorReferenceValidationMessage" class="alert alert-danger hidden" role="alert">
+                        <span class="glyphicon glyphicon-exclamation-sign" aria-hidden="true"></span>
+                        <span class="sr-only">Error:</span>
+                        <span id="errorReferenceValidationError"></span>
                     </div>
                 </div>
             </div>
 
             <div class="panel-footer text-right">
-                <input type="button" class="btn btn-primary" value="Filter"/>
+                <button id="btnErrorReferenceForm" data-initial="Filter" class="btn btn-primary">Filter</button>
             </div>
         </div>
     </div>
@@ -114,31 +130,85 @@
     @Scripts.Render("~/bundles/dateTimePicker")
 
     <script>
-        $(function () {
-            var data = [
-                {
-                    "Time": "2016-03-15 09:22:43.763",
-                    "Level": "Error",
-                    "Message": "Something went very wrong.",
-                    "ErrorReference": "A21-34-239234923"
-                },
-                {
-                    "Time": "2016-04-15 09:10:43.763",
-                    "Level": "Error",
-                    "Message": "Something went very wrong. It's broke even more things.",
-                    "ErrorReference": "A21-34-239234923"
-                }
-            ];
+        /// <field name="dataTable" type="Object">jQuery object for the datatable.</field>
+        var dataTable = $("#logTable");
 
-            $("#logTable").DataTable({
-                data: data,
+        $(function () {
+            /// <summary>Perform initial processes once the page is ready.</summary>
+
+            SetupDataTable();
+            BindEventHandlers();
+            SetupDatePicker();
+            GetLogDataFromQuery();
+        });
+
+        function BindEventHandlers() {
+            /// <summary>Bind event handlers to triggers.</summary>
+
+            $("#btnQueryForm").click(SubmitQuery);
+            $("#btnErrorReferenceForm").click(SubmitErrorReference);
+        }
+
+        function SubmitErrorReference() {
+            /// <summary>Submit the error reference query, setting the button to a processing state.</summary>
+
+            inputHelpers.setButtonProcessingState($("#btnErrorReferenceForm"), true);
+            ClearDataTable();
+            GetLogDataFromErrorReference();
+        }
+
+        function SubmitQuery() {
+            /// <summary>Submit the query, setting the button to a processing state.</summary>
+
+            inputHelpers.setButtonProcessingState($("#btnQueryForm"), true);
+            ClearDataTable();
+            GetLogDataFromQuery();
+        }
+
+        function ClearDataTable() {
+            /// <summary>Clears the datatable.</summary>
+
+            dataTable.clear();
+            dataTable.draw();
+        }
+
+        function UpdateDataTable(jsonData) {
+            /// <summary>Updates the data table with the data provided.</summary>
+            /// <param name="jsonData" type="Object">JSON data to update the datatable with.</param>
+
+            dataTable.clear();
+            dataTable.rows.add(jsonData);
+            dataTable.draw();
+        }
+
+        function SetupDataTable() {
+            /// <summary>Performs the initial setup of the datatable used to display query data.</summary>
+
+            dataTable = dataTable.DataTable({
                 columns: [
-                    { data: "Time" },
+                    {
+                        data: "Time",
+                        render: ToJavaScriptDate
+                    },
                     { data: "Level" },
                     { data: "Message" },
                     { data: "ErrorReference" }
-                ]
+                ],
+                order: [[0, "desc"]]
             });
+        }
+
+        function ToJavaScriptDate(value) {
+            /// <summary>Parse a JSON date value into a Javascript date. Substring is used to remove the '/Date' value.</summary>
+            /// <param name="value" type="String">JSON date value to parse into a Javascript date.</param>
+            /// <returns type="String">Parsed date string.</returns>
+
+            var date = new Date(parseInt(value.substr(6)));
+            return date.toUTCString();
+        }
+
+        function SetupDatePicker() {
+            /// <summary>Performs the initial setup of the date picker options within the page.</summary>
 
             var dateTimePickerOptions = {
                 useCurrent: false,
@@ -154,6 +224,58 @@
             $("#endDateTime").on("dp.change", function (event) {
                 $("#startDateTime").data("DateTimePicker").maxDate(event.date);
             });
-        });
+        }
+
+        function GetLogDataFromQuery() {
+            /// <summary>Retreives log data by submitting the query form via an AJAX query.</summary>
+
+            $.ajax({
+                method: "POST",
+                url: "@Url.Action("LogsByQuery", "Logs")",
+                dataType: "json",
+                data: $("#queryForm").serialize()
+            }).done(function (result) {
+                if (result.Success) {
+                    ClearErrorMessages();
+                    UpdateDataTable(result.Values);
+                } else {
+                    $("#queryValidationMessage").removeClass("hidden");
+                    $("#queryValidationError").html(result.ErrorMessage);
+                }
+
+                inputHelpers.setButtonProcessingState($("#btnQueryForm"), false);
+            });
+        }
+
+        function ClearErrorMessages() {
+            /// <summary>Clears the error message fields.</summary>
+
+            $("#queryValidationMessage").addClass("hidden");
+            $("#errorReferenceValidationMessage").addClass("hidden");
+        }
+
+        function GetLogDataFromErrorReference() {
+            /// <summary>Retrieves log data by submitting the error reference via an AJAX query.</summary>
+
+            var errorReference = $("#txtErrorReference").val();
+            $.ajax({
+                method: "POST",
+                url: "@Url.Action("LogsByReference", "Logs")",
+                dataType: "json",
+                data: {
+                    errorReference: errorReference
+                }
+            }).done(function (result) {
+                if (result.Success) {
+                    ClearErrorMessages();
+                    UpdateDataTable(result.Values);
+                } else {
+                    $("#errorReferenceValidationMessage").removeClass("hidden");
+                    $("#errorReferenceValidationError").html(result.ErrorMessage);
+                }
+
+                inputHelpers.setButtonProcessingState($("#btnErrorReferenceForm"), false);
+            });
+        }
     </script>
 }

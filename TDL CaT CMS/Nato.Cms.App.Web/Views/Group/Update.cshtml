@@ -67,7 +67,7 @@
 
             <div class="form-group">
                 <div class="col-md-offset-2 col-md-10">
-                    <button type="submit" class="btn btn-primary">Update</button>
+                    <button type="submit" data-initial="Update" class="btn btn-primary">Update</button>
                 </div>
             </div>
         </div>
@@ -92,7 +92,7 @@
             var submittedForm = $(this);
             if (inputHelpers.formIsValid(submittedForm)) {
                 var submitButton = submittedForm.find(":submit");
-                inputHelpers.setButtonProcessingState(submitButton);
+                inputHelpers.setButtonProcessingState(submitButton, true);
             }
         }
     </script>

@@ -30,7 +30,7 @@ namespace Nato.Cms.Logging
         /// <summary>
         /// Gets or sets the time the event occurred at.
         /// </summary>
-        DateTime Time { get; set; }
+        DateTimeOffset Time { get; set; }
 
         /// <summary>
         /// Gets the Log Type representation of the <see cref="Level"/> property.
