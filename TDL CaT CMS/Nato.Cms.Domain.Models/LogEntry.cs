@@ -29,7 +29,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the time the event occurred at.
         /// </summary>
-        public DateTime Time { get; set; }
+        public DateTimeOffset Time { get; set; }
 
         /// <summary>
         /// Gets or sets the severity of the event.
