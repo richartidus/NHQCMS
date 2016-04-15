@@ -138,9 +138,28 @@
 
             SetupDataTable();
             BindEventHandlers();
+            InitialDataLoad();
             SetupDatePicker();
-            GetLogDataFromQuery();
         });
+
+        function InitialDataLoad() {
+            /// <summary>Loads the initial data using speified filters.</summary>
+
+            var initialErrorReference = GetErrorReference();
+            if (initialErrorReference) {
+                $("#txtErrorReference").val(initialErrorReference);
+                GetLogDataFromErrorReference();
+            } else {
+                GetLogDataFromQuery();
+            }
+        }
+
+        function GetErrorReference() {
+            /// <summary>Gets an error reference specified in the URL (if any).</summary>
+
+            var errorReference = urlHelpers.getUrlHashValueForKey("errorReference");
+            return errorReference;
+        }
 
         function BindEventHandlers() {
             /// <summary>Bind event handlers to triggers.</summary>

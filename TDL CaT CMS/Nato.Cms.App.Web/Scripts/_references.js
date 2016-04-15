@@ -61,6 +61,7 @@
 /// <reference path="helpers/ajaxhelpers.js" />
 /// <reference path="helpers/inputhelpers.js" />
 /// <reference path="helpers/modalhelpers.js" />
+/// <reference path="helpers/urlhelpers.js" />
 /// <reference path="html5shiv.js" />
 /// <reference path="html5shiv-printshiv.js" />
 /// <reference path="jquery.unobtrusive-ajax.min.js" />

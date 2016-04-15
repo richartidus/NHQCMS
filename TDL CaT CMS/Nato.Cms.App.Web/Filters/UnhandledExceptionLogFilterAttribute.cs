@@ -4,6 +4,9 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -18,12 +21,19 @@ namespace Nato.Cms.App.Web.Filters
         private readonly ILogger m_logger;
 
         /// <summary>
-        /// Creates a new unhandled exception filter.
+        /// Repository to get <see cref="User"/> information from.
+        /// </summary>
+        private readonly GenericRepository<User> _userRepository;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UnhandledExceptionLogFilterAttribute"/> class.
         /// </summary>
         /// <param name="logger">The logger to log the exceptions to.</param>
-        public UnhandledExceptionLogFilterAttribute(ILogger logger)
+        /// <param name="userRepository">Repository to get <see cref="User"/> information from.</param>
+        public UnhandledExceptionLogFilterAttribute(ILogger logger, GenericRepository<User> userRepository)
         {
             m_logger = logger;
+            _userRepository = userRepository;
         }
 
         /// <summary>
@@ -42,8 +52,10 @@ namespace Nato.Cms.App.Web.Filters
                     Title = "Permission Denied",
                     Message = "You do not have the correct permission(s) to perform this action.",
                     Description =
-                        "If you believe this to be an error contact system support with the following error reference: " +
-                        assignedErrorId
+                        "If you believe this to be an error contact system support with the following: " +
+                        assignedErrorId,
+                    ErrorReference = assignedErrorId,
+                    IsSuperUser = UserIsSuperUser(filterContext)
                 };
             }
             else
@@ -52,7 +64,8 @@ namespace Nato.Cms.App.Web.Filters
                 {
                     Title = "System Error",
                     Message = "An unknown error has occurred within the system.",
-                    Description = "Error Reference: " + assignedErrorId
+                    ErrorReference = assignedErrorId,
+                    IsSuperUser = UserIsSuperUser(filterContext)
                 };
             }
 
@@ -74,6 +87,23 @@ namespace Nato.Cms.App.Web.Filters
 
             filterContext.ExceptionHandled = true;
             base.OnException(filterContext);
+        }
+
+        /// <summary>
+        /// Indicates whether the user stored within the context is a super user, and is a member
+        /// of the system.
+        /// </summary>
+        /// <param name="filterContext">Filter context to determine user information from.</param>
+        /// <returns>
+        /// Boolean value indicating whether the user stored within the context is a super user, and
+        /// is a member of the system.
+        /// </returns>
+        private bool UserIsSuperUser(ExceptionContext filterContext)
+        {
+            var userName = filterContext.HttpContext.User.Identity.Name;
+            var user = _userRepository.GetByUsername(userName);
+
+            return user != null && user.SuperUser;
         }
     }
 }

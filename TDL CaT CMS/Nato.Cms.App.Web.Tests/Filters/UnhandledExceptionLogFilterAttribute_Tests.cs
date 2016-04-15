@@ -4,7 +4,9 @@ using System.Web.Routing;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Logging;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Tests.Filters
 {
@@ -32,8 +34,9 @@ namespace Nato.Cms.App.Web.Tests.Filters
         {
             var mockLogger = new Mock<ILogger>();
             var mockContext = GetMockContextWithException();
+            var mockUserRepository = new Mock<GenericRepository<User>>();
 
-            var exceptionFilter = new UnhandledExceptionLogFilterAttribute(mockLogger.Object);
+            var exceptionFilter = new UnhandledExceptionLogFilterAttribute(mockLogger.Object, mockUserRepository.Object);
 
             exceptionFilter.OnException(mockContext.Object);
 
