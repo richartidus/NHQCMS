@@ -1,9 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Reflection;
+using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.Builders;
 using Nato.Cms.Logging;
+using Nato.Cms.Logging.Attributes;
 
 namespace Nato.Cms.Domain.Services.LogServices
 {
@@ -35,6 +38,29 @@ namespace Nato.Cms.Domain.Services.LogServices
 
             _unitOfwork = unitOfWork;
             _logEntryQueryBuilder = new LogEntryQueryBuilder(unitOfWork);
+        }
+
+        /// <summary>
+        /// Gets a list of filterable log types.
+        /// </summary>
+        /// <returns>Logs types that can be filtered by.</returns>
+        public static IEnumerable<LogType> GetFilterableLogTypes()
+        {
+            var filterableLogTypes = new List<LogType>();
+
+            var enumType = typeof(LogType);
+            var fieldInfos = enumType.GetFields(BindingFlags.Public | BindingFlags.Static);
+
+            foreach (var fieldInfo in fieldInfos)
+            {
+                if (!EnumHelper.CheckIfAttributeExistsOnField(fieldInfo, typeof(ExcludeLogAttribute)))
+                {
+                    var constantValue = EnumHelper.GetFieldConstantValue(fieldInfo);
+                    filterableLogTypes.Add((LogType)constantValue);
+                }
+            }
+
+            return filterableLogTypes;
         }
 
         /// <summary>

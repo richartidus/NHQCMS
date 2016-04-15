@@ -83,7 +83,7 @@ namespace Nato.Cms.App.Web.Models.Logs
         /// </returns>
         private Dictionary<LogType, bool> GetLogTypes(IEnumerable<LogType> logTypes)
         {
-            var enumValues = Enum.GetValues(typeof(LogType)).Cast<LogType>();
+            var enumValues = LogService.GetFilterableLogTypes();
             var dictionary = new Dictionary<LogType, bool>();
             foreach (var enumValue in enumValues)
             {
