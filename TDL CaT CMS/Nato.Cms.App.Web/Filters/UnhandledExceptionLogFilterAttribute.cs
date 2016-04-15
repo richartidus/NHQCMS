@@ -4,6 +4,10 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
+using Nato.Cms.Domain.Repositories;
+using Ninject;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Filters
 {
@@ -43,7 +47,9 @@ namespace Nato.Cms.App.Web.Filters
                     Message = "You do not have the correct permission(s) to perform this action.",
                     Description =
                         "If you believe this to be an error contact system support with the following error reference: " +
-                        assignedErrorId
+                        assignedErrorId,
+                    ErrorReference = assignedErrorId,
+                    IsSuperUser = UserIsSuperUser(filterContext)
                 };
             }
             else
@@ -74,6 +80,26 @@ namespace Nato.Cms.App.Web.Filters
 
             filterContext.ExceptionHandled = true;
             base.OnException(filterContext);
+        }
+
+        /// <summary>
+        /// Indicates whether the user stored within the context is a super user, and is a member
+        /// of the system.
+        /// </summary>
+        /// <param name="filterContext">Filter context to determine user information from.</param>
+        /// <returns>
+        /// Boolean value indicating whether the user stored within the context is a super user, and
+        /// is a member of the system.
+        /// </returns>
+        private bool UserIsSuperUser(ExceptionContext filterContext)
+        {
+            var kernel = NinjectHelper.GetDbResolverWithTransientScope();
+            var unitOfWork = kernel.Get<UnitOfWork>();
+
+            var userName = filterContext.HttpContext.User.Identity.Name;
+            var user = unitOfWork.GetRepository<User>().GetByUsername(userName);
+
+            return user != null && user.SuperUser;
         }
     }
 }
