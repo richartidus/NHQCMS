@@ -729,6 +729,7 @@
     <Content Include="Scripts\Dgwm\review-action-sorter.js" />
     <Content Include="Scripts\Editors\MatrixTableEditor.js" />
     <Content Include="Scripts\Editors\ReleasabilityMembersEditor.js" />
+    <Content Include="Scripts\Helpers\urlHelpers.js" />
     <Content Include="Scripts\sprintf.js-1.0.3\demo\angular.html" />
     <Content Include="Scripts\sprintf.js-1.0.3\dist\angular-sprintf.min.js" />
     <Content Include="Scripts\sprintf.js-1.0.3\dist\sprintf.min.js" />
