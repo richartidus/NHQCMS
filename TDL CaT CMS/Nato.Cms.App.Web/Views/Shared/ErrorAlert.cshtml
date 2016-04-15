@@ -20,7 +20,7 @@
                 Error Reference:
                 @if (ViewBag.IsSuperUser)
                 {
-                    <a href="#">@ViewBag.ErrorReference</a>
+                    @Html.ActionLink(((Guid)ViewBag.ErrorReference).ToString(), "Index", "Logs", null, null, string.Format("errorReference={0}", (Guid)ViewBag.ErrorReference), null, null)
                 }
                 else
                 {
