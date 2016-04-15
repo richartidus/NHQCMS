@@ -52,6 +52,7 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="Attributes\ExcludeLogAttribute.cs" />
     <Compile Include="ILogEntry.cs" />
     <Compile Include="ILogger.cs" />
     <Compile Include="LogType.cs" />
