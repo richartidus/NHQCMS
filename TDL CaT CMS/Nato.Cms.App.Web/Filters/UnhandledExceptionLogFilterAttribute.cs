@@ -12,7 +12,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 namespace Nato.Cms.App.Web.Filters
 {
     /// <summary>
-    /// Filter that logs unhandled exceptions.
+    /// Filter that logs un-handled exceptions.
     /// </summary>
     public class UnhandledExceptionLogFilterAttribute : HandleErrorAttribute
     {
@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Filters
         private readonly ILogger m_logger;
 
         /// <summary>
-        /// Creates a new unhandled exception filter.
+        /// Initializes a new instance of the <see cref="UnhandledExceptionLogFilterAttribute"/> class.
         /// </summary>
         /// <param name="logger">The logger to log the exceptions to.</param>
         public UnhandledExceptionLogFilterAttribute(ILogger logger)
