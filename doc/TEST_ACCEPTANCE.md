@@ -2,7 +2,7 @@
 [TOC]
 
 ## Introduction
-This document contains the instructions required to perform formal testing of the overall system with respect to user needs, requirements, and business processes. These acceptance tests form part of the overall User Acceptance Test (UAT) and are used to peform:
+This document contains the instructions required to perform formal testing of the overall system with respect to user needs, requirements, and business processes. These acceptance tests form part of the overall User Acceptance Test (UAT) and are used to perform:
 
 * Factory Acceptance Test (FAT) using borwell's staging infrastructure.
 * Site Acceptance Test (SAT) using the customer's staging and/or production infrastructure.
