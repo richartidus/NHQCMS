@@ -125,7 +125,7 @@ Ensure a super user can delete a IMS header logo from the application.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a super user, navigate to the IMS Header Logo Management page, by clicking on `Administration` > `IMS Header Logos` in the menu bar. | The IMS Header Logo Management page should load. |
-2 | Click on the delete button (red X) to the right of the `Test IMS Header` logo creted in test 4.2. | A confirmation dialog is displayed. |
+2 | Click on the delete button (red X) to the right of the `Test IMS Header` logo created in test 4.2. | A confirmation dialog is displayed. |
 3 | Click `Cancel`. | The confirmation dialog closes, and the `Test IMS Header` logo remains in the list. |
 4 | Repeat step 2. Click `Delete`. | The IMS Header Logo Management page reloads, and the `Test IMS Header` logo no longer appears in the list. |
 
