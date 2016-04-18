@@ -67,28 +67,28 @@ Ensure a user can log in to the system.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1.1.1 | While logged out navigate to the CMS home page. | The login form should load. |
-1.1.2 | With the login form blank, click the Log In button. | Error messages should be displayed on the Username and Password fields showing that they are required. |
-1.1.3 | Attempt to log in using a random username and password combination. | An error should be displayed saying the username or password is incorrect. |
-1.1.4 | Attempt to log in using the username provided at the start of the test, but use an incorrect password. | An error should be displayed saying the username or password is incorrect. |
-1.1.5 | Attempt to log in using the username and password provided at the start of the test. | The system should log in and redirect to the CMS home page. The username of the account should be shown on the top-right corner of the screen. |
+1 | While logged out navigate to the CMS home page. | The login form should load. |
+2 | With the login form blank, click the `Log In` button. | Error messages should be displayed on the Username and Password fields showing that they are required. |
+3 | Attempt to log in using a random username and password combination. | An error should be displayed saying the username or password is incorrect. |
+4 | Attempt to log in using the username provided at the start of the test, but use an incorrect password. | An error should be displayed saying the username or password is incorrect. |
+5 | Attempt to log in using the username and password provided at the start of the test. | The system should log in and redirect to the CMS home page. The username of the account should be shown on the top-right corner of the screen. |
 
 #### 1.2 Logout
 Ensure a user can log in to the system.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1.2.1 | Ensure you have logged in to the system (If logged out, complete test 1.1).  Navigate to the CMS home page, using the URL provided. | The CMS home page should load. |
-1.2.2 | Click on the username in the top-right corner of the screen and select Log Out. | The system will log out and redirect to the Log In page. |
-1.2.3 | Attempt to navigate to the CMS home page. | The system should still be logged out and redirect back to the Log In page. |
+1 | Ensure you have logged in to the system (If logged out, complete test 1.1).  Navigate to the CMS home page, using the URL provided. | The CMS home page should load. |
+2 | Click on the username in the top-right corner of the screen and select `Log Out`. | The system will log out and redirect to the Log In page. |
+3 | Attempt to navigate to the CMS home page. | The system should still be logged out and redirect back to the Log In page. |
 
 #### 1.3 Login via URL
 Ensure a user is redirected to the correct page when logging in via a URL.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1.3.1 | While logged out navigate to the Notifications URL (URL provided at start of test/Notification). | The system should redirect to the login page. |
-1.3.2 | Enter the username and password provided at the start of the test and click Log In. | The system should redirect the user to the Notifications page. |
+1 | While logged out navigate to the Notifications URL (URL provided at start of test/Notification). | The system should redirect to the login page. |
+2 | Enter the username and password provided at the start of the test and click Log In. | The system should redirect the user to the Notifications page. |
 
 ### 3. Users
 ### 4. IMS Header Logos
@@ -98,7 +98,7 @@ Ensure an administrator can navigate to the IMS Header Logo Management screen.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-4.1.1 | As a superuser, navigate to the IMS Header Logo Management page, by clicking on 'Administration > IMS Header Logos' in the menu bar. | The IMS Header Logo Management page should load. The view will contain a list of IMS Header Logos already populated in the system. |
+1 | As a super user, navigate to the IMS Header Logo Management page, by clicking on `Administration` > `IMS Header Logos` in the menu bar. | The IMS Header Logo Management page should load. The view will contain a list of IMS Header Logos already populated in the system. |
 
 ### 5. Home Content Management
 ### 6. Classifications
