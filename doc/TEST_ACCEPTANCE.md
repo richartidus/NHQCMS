@@ -305,6 +305,53 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Attempt to archive the NATO Agency again, and click the `Archive` button on the confirmation page. | The `NATO Agency Management` page is shown, with the NATO Agency removed from the list.|
 
 ### 8. Communities
+This section tests the functionality for managing Communities.
+
+#### 8.1 Manage Communities View
+Ensure a super user can navigate to the Community Management screen.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a super user, navigate to the Communities management page, by clicking on the `Administration` > `Communities` in the menu bar. | The Community Management page should load. The view will contain a list of Communities already populated in the system. |
+
+#### 8.2 New Community
+Ensure a super user can add a Community to the application.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | From the Community Management screen click on `New...` | The New Community page will load. |
+2 | With the form blank click `Create`. | The following error messages will be shown: "The Name field is required", "The Abbreviation field is required." |
+3 | Enter the Name of a Community that already exists. Click `Create`. | A message is shown, preventing the saving of the community: "Community with the same name already exists. Please enter an alternative name.". |
+4 | Enter the Name of a Community that does not yet exist and enter an abbreviation that already exists. Click `Create`. | A message is shown, preventing the saving of the community: "Community with the same abbreviation already exists. Please enter an alternative name." |
+5 | The following is valid input: - Name can contain letters and spaces. - Name is required. - Names must be unique (i.e.) EAPC can only appear once in the database. Understanding these rules attempt to enter incorrect values and click `Create`. | With each attempt to insert wrong inputs into the system, the system should prevent the creation of the Community. |
+6 | Repeat step 1. Attempt to create the "Test Community" community. Use TC as the abbreviation. | Application should accept the input and redirect to the Community Management page. On the Communities page the new Community should be visible. |
+7 | Repeat step 1. Click on `Back to List`. | Application should return to the Communities page without adding a new Community. |
+
+#### 8.3 Update Community
+Ensure a super user can update an existing Community.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Community Management screen. | List of Communities already stored will be displayed. |
+2 | Click on the name of the Community created in test 8.2. | Application should navigate to the Update Community details page. |
+3 | Modify the name of the Community and click `Back to List`. | Application will navigate back to the Community Management screen. The appended value to the community name should not have been saved. |
+4 | Repeat steps 1 and 2. Enter the Name of an existing Community and click `Save`. | An error message is shown, preventing the saving of the Community: "Community with the same name already exists. Please enter an alternative name." |
+5 | Repeat steps 1 and 2. Enter the Abbreviation of an existing Community and click `Save`. | An error message is shown, preventing the saving of the Community: "Community with the same abbreviation already exists. Please enter an alternative name." |
+6 | Modify the name of the Community to a name that does not already exist, and click `Save`. | Application should navigate back to the Community Management screen. The details for the Community will now have changed. |
+7 | Navigate back to the update screen and revert the changes made in step 6. Click `Save`. | Application should navigate back to the Community Management screen. The details should have changed again. |
+8 | Navigate back to the update screen and change the Abbreviation of the community to an abbreviation that does not already exist. | Application should navigate back to the Community Management screen. The Abbreviation of the Community has changed. |
+9 | Navigate back to the update screen and revert the changes made in step 8. Click `Save`. | Application should navigate back to the Community Management screen. The details should have changed again. |
+
+#### 8.4 Delete Community
+Ensure a super user can delete a Community from the application.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Communities screen. | List of Communities already stored will be displayed. |
+2 | Click on the `Delete` button for the community create in test 8.2. | A confirmation page is shown requesting confirmation that the community is to be deleted. |
+3 | Click on the `Cancel` button within the confirmation page. | The user is taken back to the Community Management page. |
+4 | Repeat step 2. Click the `Delete` button on the confirmation page. | The user is returned to the Community Management page. The community deleted no longer appears in the list of communities provided. |
+
 ### 9. Nations
 > Prerequisite: Component 9 must be completed.
 
