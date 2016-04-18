@@ -115,6 +115,16 @@ Step | Action | Expected Results | Success (Y/N)
 8 | Enter the Display Name `Test IMS Header`. Set IMS Document Type to `IMSTAM`. Set Header Logo File to any image file less than 5MB in size. Click `Create`. | Application should accept the input and redirect to the IMS Header Logo Management page. The new IMS Header Logo should be visible. |
 9 | Repeat step 1. Click `Back to List`. | Application should return to the IMS Header Logo Management page without adding a new logo. |
 
+#### 4.3 Delete IMS Header Logo
+Ensure a super user can delete a IMS header logo from the application.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a super user, navigate to the IMS Header Logo Management page, by clicking on `Administration` > `IMS Header Logos` in the menu bar. | The IMS Header Logo Management page should load. |
+2 | Click on the delete button (red X) to the right of the `Test IMS Header` logo creted in test 4.2. | A confirmation dialog is displayed. |
+3 | Click `Cancel`. | The confirmation dialog closes, and the `Test IMS Header` logo remains in the list. |
+4 | Repeat step 2. Click `Delete`. | The IMS Header Logo Management page reloads, and the `Test IMS Header` logo no longer appears in the list. |
+
 ### 5. Home Content Management
 ### 6. Classifications
 ### 7. NATO Bodies
