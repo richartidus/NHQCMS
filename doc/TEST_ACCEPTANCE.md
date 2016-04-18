@@ -82,6 +82,13 @@ Step | Action | Expected Results | Success (Y/N)
 1.2.2 | Click on the username in the top-right corner of the screen and select Log Out. | The system will log out and redirect to the Log In page. |
 1.2.3 | Attempt to navigate to the CMS home page. | The system should still be logged out and redirect back to the Log In page. |
 
+#### 1.3 Login via URL
+Ensure a user is redirected to the correct page when logging in via a URL.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1.3.1 | While logged out navigate to the Notifications URL (URL provided at start of test/Notification). | The system should redirect to the login page. |
+1.3.2 | Enter the username and password provided at the start of the test and click Log In. | The system should redirect the user to the Notifications page. |
 
 ### 3. Users
 ### 4. IMS Header Logos
