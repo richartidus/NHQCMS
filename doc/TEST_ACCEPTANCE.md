@@ -95,7 +95,19 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 2. Users
 
+Super Users can view all of the Users that are registerd on the CMS, via an interface.
+
+### 2.1 Users - View
+
+Ensure a Super User can view all of the active users on the CMS.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a super user, navigate to the User Management screen, by clicking on `Administration` > `Users` in the menu bar. | The `User Management` screen is shown with all of the users that are registered on the CMS. |
+
 ### 3. IMS Header Logos
+
+IMS Document Header Logos can be managed via an interface accessible by Super Users.
 
 #### 3.1 IMS Header Logo Management View
 Ensure a super user can navigate to the IMS Header Logo Management screen.
@@ -131,13 +143,13 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 4. Web Content Management
 
-The Landing Page for the CMS can be managed via an interface accessible to Administrator users. 
+The Landing Page for the CMS can be managed via an interface accessible to Super User users. 
 
-> Prerequisite: User must have the Administrator role.
+> Prerequisite: User must have the Super User role.
 
 #### 4.1 Web Content Management - View
 
-Ensure an Administrator user can view the Web Content Management page, and that the default values are shown.
+Ensure an Super User user can view the Web Content Management page, and that the default values are shown.
 
 > Make a note of the values included on the NHQC3S landing page, when first logging in.
 
@@ -149,7 +161,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 4.2 Web Content Management - Edit
 
-Ensure an Administrator user can edit the landing page for the CMS, using the Home Content Management page.
+Ensure an Super User user can edit the landing page for the CMS, using the Home Content Management page.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -208,13 +220,13 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 6. NATO Bodies
 
-NATO Body entities can be managed via an interface accessible to Administrator users.
+NATO Body entities can be managed via an interface accessible to Super User users.
 
-> Prerequisite: User must have the Administrator role.
+> Prerequisite: User must have the Super User role.
 
 #### 6.1 NATO Body Management - View
 
-Ensure that an Administrator user can access the `NATO Body Management` screen, and that the existing NATO Bodies are listed.
+Ensure that an Super User user can access the `NATO Body Management` screen, and that the existing NATO Bodies are listed.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -222,7 +234,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 6.2 NATO Body Management - New
 
-Ensure that an Administrator user can create a new NATO Body entity.
+Ensure that an Super User user can create a new NATO Body entity.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -233,15 +245,58 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 6.3 NATO Body Management - Edit
 
-Ensure that an Administrator user can edit an existing NATO Body entity.
+Ensure that an Super User user can edit an existing NATO Body entity.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click on the `Name` of an existing NATO Body. | The details of the NATO Body are shown. |
 2 | Change the `Name` of the NATO Body and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated.|
 3 | Change the `Abbreviation` of the NATO Body used in Step 2 and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated.|
+
 ### 7. NATO Agencies
-> Prerequisite: Component 6 must be completed.
+
+NATO Agency entities can be managed via an interface accessible to Super User users.
+
+> Prerequisite: Previous module must be completed.
+
+#### 7.1 NATO Agency Management - View
+
+Ensure that an Super User user can view the existing NATO Agency entities.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `NATO Agencies` link within the `Administration` navigation menu. | The `NATO Agency Management` page is shown, with a list of the existing NATO Agencies.|
+
+#### 7.2 NATO Agency Management - New
+
+Ensure that an Super User user can add a new NATO Agency entity.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `New` link. | The `New NATO Agency` page is shown for the enttry of new NATO Agency entities. |
+2 | Click the `Create` button. | An error message is shown stating that the `Name` and `Senior Body` fields are required. |
+3 | Click on the `Senior Body` drop down list. | The NATO Body created in `Module 6` is included within the list. |
+4 | Enter a `Name` and select the  `Senior Body` to be the same as the NATO Body created in `Module 6`. Click the `Create` button. | The `NATO Agency Management` page is shown. The created NATO Agency is shown within the list.|
+
+#### 7.3 NATO Agency Management - Edit
+
+Ensure that an Super User user can edit and existing NATO Agency entity.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `Name` of an existing NATO Agency entity. | The details of the NATO Agency are shown. |
+2 | Change the `Name` of the NATO Agency, and click the `Update` button. | The `NATO Agency Management` page is shown. The NATO Agency's `Name` value has changed. |
+3 | Select the NATO Agency used in step 2. Change the `Senior Body` to be another value. Click the `Update` button. | The `NATO Agency Management` page is shown. The NATO Agency's `Senior Nato Body` value has changed. |
+
+#### 7.4 NATO Agency Management - Archive
+
+Ensure that an Super User user can archive an existing NATO Agency entity.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `Archive` button next to an existing entity on the `NATO Agency Management` page. | An archive confirmation page is shown. |
+2 | Click `Cancel`. | The `NATO Agency Management` page is shown. The NATO Agency has not been archived. |
+3 | Attempt to archive the NATO Agency again, and click the `Archive` button on the confirmation page. | The `NATO Agency Management` page is shown, with the NATO Agency removed from the list.|
 
 ### 8. Communities
 This section tests the functionality for managing Communities.
@@ -299,13 +354,13 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 11. Support Staff
 
-Support Staff entities can be managed via an interface accessible to Administrator users.
+Support Staff entities can be managed via an interface accessible to Super User users.
 
-> Prerequisite: User must have the Administrator role.
+> Prerequisite: User must have the Super User role.
 
 #### 11.1 Support Staff Management - View
 
-Ensure that an Administrator user can access the Support Staff Management screen, and that the existing Support Staff entities are shown.
+Ensure that an Super User user can access the Support Staff Management screen, and that the existing Support Staff entities are shown.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -313,7 +368,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 11.2 Support Staff Management - New
 
-Ensure that an Administrator user can create new Support Staff entities.
+Ensure that an Super User user can create new Support Staff entities.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -326,7 +381,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 11.3 Support Staff Management - Edit
 
-Ensure that an Administrator user can edit existing Support Staff entities.
+Ensure that an Super User user can edit existing Support Staff entities.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -337,18 +392,18 @@ Step | Action | Expected Results | Success (Y/N)
 ### 12. Groups
 ### 13. Log Management
 
-Log viewing is supported in the CMS, via a panel accessible to Administrator users. 
+Log viewing is supported in the CMS, via a panel accessible to Super User users. 
 
-These tests will ensure that an Administrator user can view the logs and filter the results.
+These tests will ensure that an Super User user can view the logs and filter the results.
 
-> Prerequisites: User must have the Administrator role.
+> Prerequisites: User must have the Super User role.
 
 > **Notes:**
 1. The amount of logs returned from a query may be too large. If this is the case, reduce the date range of the query.
 2. To produce an optimal amount of logs, complete the previous tests to add `Information` and `Trace` log data.
 
 #### 13.1 Viewing Logs
-Ensures that an Administrator user can access the Log Management screen, and that data is loaded.
+Ensures that an Super User user can access the Log Management screen, and that data is loaded.
 
 
 Step | Action | Expected Results | Success (Y/N)
@@ -360,7 +415,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Examine the `Error Reference` text box. | The text box is empty. |
 
 #### 13.2 Filtering Logs
-Ensures that an Administrator user can filter logs based on a query or via a direct Error Reference.
+Ensures that an Super User user can filter logs based on a query or via a direct Error Reference.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
