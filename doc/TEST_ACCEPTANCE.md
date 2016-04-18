@@ -1,0 +1,87 @@
+# NATO - CMS: Acceptance Tests
+[TOC]
+
+## Introduction
+This document contains the instructions required to perform formal testing of the overall system with respect to user needs, requirements, and business processes. These acceptance tests form part of the overall User Acceptance Test (UAT) and are used to peform:
+
+* Factory Acceptance Test (FAT) using borwell's staging infrastructure.
+* Site Acceptance Test (SAT) using the customer's staging and/or production infrastructure.
+
+The results of these tests will determine whether a system satisfies the acceptance criteria and will enable the customer to determine whether or not to accept the system at sign off.
+
+## Test Information
+### System Details
+
+Detail | Value
+:---|:---
+System Version | **~~X.Y.Z~~**
+Installer Name | **~~Jane Doe~~**
+Installed Date | **~~DD/MM/YYYY~~**
+Host Name | **~~BW-TEST-SERVER~~**
+Seed Data | **~~Database Backup DD/MM/YYYY~~**
+
+### Tester Details
+
+Detail | Value
+:---|:---
+Tester Name | **~~Joe Bloggs~~**
+Tester Organisation | **~~borwell Ltd~~**
+Host Name | **~~BW-TEST-1~~**
+Host Hardware Specification | **~~Core i7, 16GB RAM, 500GB SSD~~**
+Host Operating System | **~~Windows 10~~**
+Host Web Browser | **~~Chrome v50.0.2661.75m~~**
+
+### Witness Details
+
+Detail | Value
+:---|:---
+Witness Name | **~~John Doe~~**
+Witness Organisation | **~~borwell Ltd~~**
+
+### Test Details
+
+Detail | Value
+:---|:---
+Location | **~~borwell Ltd, Mavlern Office~~**
+Started Date | **~~DD/MM/YYYY~~**
+Finished Date | **~~DD/MM/YYYY~~**
+
+## Acceptance Tests
+Below are the acceptance tests that the tester should carry out during the FAT/SAT.
+
+When a test step `Action` meets the `Expected Results`, mark the `Success` column with **`Y`**. 
+
+When a test step `Action` fails to meet the `Expected Results`, mark the `Success` column with **`N`** and record the details on the failure in the [Test Failures](#TestFailures) table in the [Results](Results) section. 
+
+Whilst performing the acceptance tests, the tester might discover an area of the system that could benefit from a user interface change, additional feature, etc... These observations should be recorded in the [Observations](#Observations) table in the [Results](Results) section.
+
+### 1. Component 1 Tests
+~~Brief description of the component 1 tests~~
+
+> Prerequisite: ~~Clean installation with seed data~~
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1.1 | ~~Press ABC~~ | ~~XYZ appears~~ | ~~Y~~ 
+
+### 2. Component 2 Tests
+~~Brief description of the component 2 test~~
+
+> Prerequisite: ~~Component 1 must have an item created~~
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+2.1 | ~~Press DEF~~ | ~~XYZ disappears~~ | ~~N~~ 
+
+## Results
+### Test Failures
+
+Step | Comment | Action
+:----|:--------|:------
+2.1 | ~~XYZ still appears~~ | Raised [ABC123-213](https://v-jira/issues/ABC123-213)
+
+### Observations
+
+Step | Comment | Action
+:----|:--------|:------
+1.1 | ~~Make text bigger to aid user~~ | Raised [ABC123-214](https://v-jira/issues/ABC123-214)
