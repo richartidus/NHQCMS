@@ -92,6 +92,14 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 3. Users
 ### 4. IMS Header Logos
+
+#### 4.1 IMS Header Logo Management View
+Ensure an administrator can navigate to the IMS Header Logo Management screen.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+4.1.1 | As a superuser, navigate to the IMS Header Logo Management page, by clicking on 'Administration > IMS Header Logos' in the menu bar. | The IMS Header Logo Management page should load. The view will contain a list of IMS Header Logos already populated in the system. |
+
 ### 5. Home Content Management
 ### 6. Classifications
 ### 7. NATO Bodies
