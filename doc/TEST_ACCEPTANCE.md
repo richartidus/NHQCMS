@@ -70,24 +70,24 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1.1 | ~~Press ABC~~ | ~~XYZ appears~~ | ~~Y~~ 
 
-### 2. Logs
-### 3. IMS Header Logos
-### 4. Home Content Management
-### 5. Classifications
-### 6. NATO Bodies
-### 7. NATO Agencies
+### 3. Users
+### 4. IMS Header Logos
+### 5. Home Content Management
+### 6. Classifications
+### 7. NATO Bodies
+### 8. NATO Agencies
 > Prerequisite: Component 6 must be completed.
 
-### 8. Communities
-### 9. Nations
+### 9. Communities
+### 10. Nations
 > Prerequisite: Component 9 must be completed.
 
-### 10. Releasability
+### 11. Releasability
 > Prerequisite: Componenet 10 must be completed.
 
-### 11. Support Staffs
-### 12. Groups
-### 13. Users
+### 12. Support Staffs
+### 13. Groups
+### 2. Logs
 
 ## Results
 ### Test Failures
