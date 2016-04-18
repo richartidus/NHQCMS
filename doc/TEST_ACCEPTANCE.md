@@ -100,6 +100,21 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a super user, navigate to the IMS Header Logo Management page, by clicking on `Administration` > `IMS Header Logos` in the menu bar. | The IMS Header Logo Management page should load. The view will contain a list of IMS Header Logos already populated in the system. |
 
+#### 4.2 New IMS Header Logo
+Ensure a super user can add a IMS header logo to the application.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | From the IMS Header Logo Management screen click on `New...` | The New IMS Header Logo page will load. |
+2 | With the form blank click `Create`. | The following error messages will be shown: "The Display Name field is required.", "The IMS Document Type field is required." |
+3 | Enter the Display Name `AC/322 NAC`. Set IMS Document Type to `AC/322`. Set the Header Logo File to any image file. Click `Create`. | A message is shown, preventing the saving of the IMS header logo: "The display name is not unique." |
+4 | Enter a unique Display Name. Set IMS Document Type to any value other than the blank option. Leave Header Logo File with no file chosen. Click `Create`. | A message is shown, preventing the saving of the IMS header logo: "The Header Logo File field is required." |
+5 | Enter a unique Display Name. Set IMS Document Type to any value other than the blank option. Set Header Logo File to a non-image file (e.g. a Word document). Click `Create`. | A message is shown, preventing the saving of the IMS header logo: "The provided file is not a supported image file." |
+6 | Enter a unique Display Name. Set IMS Document Type to any value other than the blank option. Set Header Logo File to an image file which is greater than 5MB in size. Click `Create`. | A message is shown, preventing the saving of the IMS header logo: "The provided image cannot exceed 5MB." |
+7 | The following is valid input: - Display Name is required. - Display Name must be 50 characters or less. - Display Name must be unique within the list. - IMS Document Type is required. - Header Logo File is required. Understanding these rules attempt to enter incorrect values and click `Create`. | With each attempt to insert wrong inputs into the system, the system should prevent the creation of the IMS Header Logo. |
+8 | Enter the Display Name `Test IMS Header`. Set IMS Document Type to `IMSTAM`. Set Header Logo File to any image file less than 5MB in size. Click `Create`. | Application should accept the input and redirect to the IMS Header Logo Management page. The new IMS Header Logo should be visible. |
+9 | Repeat step 1. Click `Back to List`. | Application should return to the IMS Header Logo Management page without adding a new logo. |
+
 ### 5. Home Content Management
 ### 6. Classifications
 ### 7. NATO Bodies
