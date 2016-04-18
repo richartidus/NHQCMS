@@ -97,6 +97,8 @@ Step | Action | Expected Results | Success (Y/N)
 
 Super Users can view all of the Users that are registerd on the CMS, via an interface.
 
+> Prerequisite: User must have the Super User role.
+
 ### 2.1 Users - View
 
 Ensure a Super User can view all of the active users on the CMS.
@@ -108,6 +110,8 @@ Step | Action | Expected Results | Success (Y/N)
 ### 3. IMS Header Logos
 
 IMS Document Header Logos can be managed via an interface accessible by Super Users.
+
+> Prerequisite: User must have the Super User role.
 
 #### 3.1 IMS Header Logo Management View
 Ensure a super user can navigate to the IMS Header Logo Management screen.
@@ -177,6 +181,8 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 5. Classifications
 These tests ensure Classifications can be managed by a super user.
+
+> Prerequisite: User must have the Super User role.
 
 #### 5.1 Manage Classifications View
 Ensure a super user can navigate to the Classifications management screen.
@@ -431,6 +437,27 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Change the `Abbreviation` value of the Support Staff used in step 2. Click the `Save` button. | The Support Staff Management page is shown. The Support Staff has been updated with the `Abbreviation` value provided. |
 
 ### 12. Groups
+
+Group entities can be managed via an interface accessible to Super User users.
+
+> Prerequisite: User must have the Super User role.
+
+#### 12.1 Group Management - View
+
+Ensure that a Super User can view the groups that are active within the CMS.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1| Click on the `Groups` link within the `Administration` navigation menu. | The existing groups are shown within a list on the `Group Management`. |
+
+#### 12.2 Group Management - New
+
+Ensure that a Super User can create a new group.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1| Click on the `New` link. | The `New Group` page is shown, with a form for creating new groups.|
+2| Click on the `Create` button. | Error messages are shown stating that the `Name` and `Support Staff Group` fields are required. |
 ### 13. Log Management
 
 Log viewing is supported in the CMS, via a panel accessible to Super User users. 
