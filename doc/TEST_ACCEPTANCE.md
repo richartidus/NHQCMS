@@ -113,7 +113,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Message Header` field. | The value is the same as the `Welcome` panel header on the landing page.  |
 3 | Examine the `Message Body` field. | The value is the same as the content of the `Welcome` panel on the landing page. |
 
-### 4.2 Web Content Management - Edit
+#### 4.2 Web Content Management - Edit
 
 Ensure an Administrator user can edit the landing page for the CMS, using the Home Content Management page.
 
@@ -131,6 +131,39 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 5. Classifications
 ### 6. NATO Bodies
+
+NATO Body entities can be managed via an interface accessible to Administrator users.
+
+> Prerequisite: User must have the Administrator role.
+
+#### 6.1 NATO Body Management - View
+
+Ensure that an Administrator user can access the `NATO Body Management` screen, and that the existing NATO Bodies are listed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `NATO Bodies` link within the `Administration` navigation menu. | The existing Nato Body entities are shown. |
+
+#### 6.2 NATO Body Management - New
+
+Ensure that an Administrator user can create a new NATO Body entity.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `New` link. | A form is shown for creating a new NATO body entity.|
+2 | Click on the `Create` button. | Error messages are shown stating that the `Name` and `Abbreviation` fields are required.|
+3 | Enter a value into the `Name` field and the value `2AA` into the `Abbreviation` field. Click the `Create` button. | An error message is shown stating that the `Abbreviation` field can only contain upper characters. |
+4 | Enter valid values into the `Name` and `Abbreviation` fields. Example: `'Test NATO Body'` and `'TNB'`. Click the `Create` button. | The `NATO Body Management` screen is shown, with the newly created NATO Body included within the list. |
+
+#### 6.3 NATO Body Management - Edit
+
+Ensure that an Administrator user can edit an existing NATO Body entity.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `Name` of an existing NATO Body. | The details of the NATO Body are shown. |
+2 | Change the `Name` of the NATO Body and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated.|
+3 | Change the `Abbreviation` of the NATO Body used in Step 2 and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated.|
 ### 7. NATO Agencies
 > Prerequisite: Component 6 must be completed.
 
@@ -147,7 +180,7 @@ Support Staff entities can be managed via an interface accessible to Administrat
 
 > Prerequisite: User must have the Administrator role.
 
-### 11.1 Support Staff Management - View
+#### 11.1 Support Staff Management - View
 
 Ensure that an Administrator user can access the Support Staff Management screen, and that the existing Support Staff entities are shown.
 
@@ -155,7 +188,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click on the `Support Staff` link within the `Administration` navigation menu. | The existing Support Staff entities are shown in a list. |
 
-### 11.2 Support Staff Management - New
+#### 11.2 Support Staff Management - New
 
 Ensure that an Administrator user can create new Support Staff entities.
 
@@ -168,7 +201,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Attempt to create a new Support Staff entity with the same `Abbreviation` value as the Support Staff created in step 4. | Error message is shown stating that the value is already in use. |
 6 | Attempt to create a new Support Staff entity with the same `Name` value as the Support Staff created in step 4. | Error message is shown stating that the value is already in use. |
 
-### 11.3 Support Staff Management - Edit
+#### 11.3 Support Staff Management - Edit
 
 Ensure that an Administrator user can edit existing Support Staff entities.
 
