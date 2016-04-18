@@ -73,6 +73,15 @@ Step | Action | Expected Results | Success (Y/N)
 1.1.4 | Attempt to log in using the username provided at the start of the test, but use an incorrect password. | An error should be displayed saying the username or password is incorrect. |
 1.1.5 | Attempt to log in using the username and password provided at the start of the test. | The system should log in and redirect to the CMS home page. The username of the account should be shown on the top-right corner of the screen. |
 
+#### 1.2 Logout
+Ensure a user can log in to the system.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1.2.1 | Ensure you have logged in to the system (If logged out, complete test 1.1).  Navigate to the CMS home page, using the URL provided. | The CMS home page should load. |
+1.2.2 | Click on the username in the top-right corner of the screen and select Log Out. | The system will log out and redirect to the Log In page. |
+1.2.3 | Attempt to navigate to the CMS home page. | The system should still be logged out and redirect back to the Log In page. |
+
 
 ### 3. Users
 ### 4. IMS Header Logos
