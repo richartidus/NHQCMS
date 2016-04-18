@@ -125,7 +125,7 @@ Ensure a super user can delete a IMS header logo from the application.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a super user, navigate to the IMS Header Logo Management page, by clicking on `Administration` > `IMS Header Logos` in the menu bar. | The IMS Header Logo Management page should load. |
-2 | Click on the delete button (red X) to the right of the `Test IMS Header` logo creted in test 4.2. | A confirmation dialog is displayed. |
+2 | Click on the delete button (red X) to the right of the `Test IMS Header` logo created in test 4.2. | A confirmation dialog is displayed. |
 3 | Click `Cancel`. | The confirmation dialog closes, and the `Test IMS Header` logo remains in the list. |
 4 | Repeat step 2. Click `Delete`. | The IMS Header Logo Management page reloads, and the `Test IMS Header` logo no longer appears in the list. |
 
@@ -163,10 +163,49 @@ Step | Action | Expected Results | Success (Y/N)
 8 | Return to the Web Content Management page, and click the `Delete` button next to the link previously added. | Link is removed from the list of added links. |
 9 | Click the `Save` button. | Link is no longer shown within the `Quick Links` panel. The text `'There are no links to display'` is shown in its place. |
 
-
-
-
 ### 5. Classifications
+These tests ensure Classifications can be managed by a super user.
+
+#### 5.1 Manage Classifications View
+Ensure a super user can navigate to the Classifications management screen.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Classification Management page. | The Classification Management page will load. The view contains a list of Classifications already in the system. |
+
+#### 5.2 New Classification
+Ensure a super user can add a Classification to the application.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | From the Classification Management screen click on `New...` | New Classification page will load. |
+2 | With the form blank click `Create`. | A message is shown, preventing the saving of the Classification: "The Name field is required." |
+3 | The following is valid input: - Name can contain letters and spaces. - Name is required. - Numbers and special characters should be prohibited. - Names must be unique (i.e. NATO Unclassified can only appear once in the list). - Internet Transmissible can be either checked or unchecked. Understanding these rules attempt to enter incorrect values and click `Create`. | With each attempt the system should prevent the creation of the Classification. |
+4 | Enter the Name "Test Classification". Leave Internet Transmissible unchecked. Click `Create`. | Application should accept the input and redirect to the Classification Management page. On the management page the new Classification should be visible. |
+5 | Repeat step 1. Click `Back to List`. | Application should return to the Classification Management page without adding a new Classification. |
+
+#### 5.3 Update Classification
+Ensure a super user can update an existing Classification.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Classification Management screen. | List of Classifications already stored will be displayed. |
+2 | Click on the name of Test Classification created in test 5.2. | Application should navigate to the Update Classification details page. |
+3 | Add an additional s to the end of the Name and click `Back to List`. | Application will navigate back to the Classification Management screen. The s appended to the Test Classification community is not saved. |
+4 | Repeat steps 1 and 2. The following is valid input: - Name can contain letters and spaces. - Name is required. - Names must be unique (i.e. NATO Unclassified can only appear once in the list). - Internet Transmissible can be either checked or unchecked. Attempt to enter invalid data and update the Community. | The application should prevent the saving of the updated Classification. |
+5 | Change the Name of the Test Classification to Test Classifications and click `Update`. | Application should navigate back to the Classification Management screen. The details for the Test Classification will now have changed. |
+6 | Navigate back to the Test Classifications update screen and revert the changes made in step 5. Click `Update`. | Application should navigate back to the Classification Management screen. The details should have changed back. |
+
+#### 5.4 Delete Classification
+Ensure a super user can delete a Classification from the application.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a super user, navigate to the Classification Management page, by clicking on `Administration` > `Classifications` in the menu bar. | The Classification Management page should load. |
+2 | Click on the `Delete` button to the right of the `Test Classification` classification created in test 5.3. | A confirmation page is displayed. |
+3 | Click `Cancel`. | The application redirects to the Classification Management page, and the `Test Classification` classification remains in the list. |
+4 | Repeat step 2. Click `Delete`. | The Classification Management page reloads, and the `Test Classification` classification no longer appears in the list. |
+
 ### 6. NATO Bodies
 
 NATO Body entities can be managed via an interface accessible to Administrator users.
