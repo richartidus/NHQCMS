@@ -62,13 +62,17 @@ Whilst performing the acceptance tests, the tester might discover an area of the
 3. DGWMUpdatedScript.sql
 4. StagingUsers.sql
 
-#### 1.1 Component 1 Tests
-~~Brief description of the component 1 tests~~
-
+#### 1.1 Login
+Ensure a user can log in to the system.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1.1 | ~~Press ABC~~ | ~~XYZ appears~~ | ~~Y~~ 
+1.1.1 | While logged out navigate to the CMS home page. | The login form should load. |
+1.1.2 | With the login form blank, click the Log In button. | Error messages should be displayed on the Username and Password fields showing that they are required. |
+1.1.3 | Attempt to log in using a random username and password combination. | An error should be displayed saying the username or password is incorrect. |
+1.1.4 | Attempt to log in using the username provided at the start of the test, but use an incorrect password. | An error should be displayed saying the username or password is incorrect. |
+1.1.5 | Attempt to log in using the username and password provided at the start of the test. | The system should log in and redirect to the CMS home page. The username of the account should be shown on the top-right corner of the screen. |
+
 
 ### 3. Users
 ### 4. IMS Header Logos
