@@ -175,6 +175,8 @@ Ensure that an Administrator user can edit existing Support Staff entities.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Within the Support Staff Management page, click on the name of an existing Support Staff. | The details of the Support Staff are shown. |
+2 | Change the `Name` value of the Support Staff. Click the `Save` button. | The Support Staff Management page is shown. The Support Staff has been updated with the `Name` value provided. |
+3 | Change the `Abbreviation` value of the Support Staff used in step 2. Click the `Save` button. | The Support Staff Management page is shown. The Support Staff has been updated with the `Abbreviation` value provided. |
 
 ### 12. Groups
 ### 13. Log Management
@@ -183,7 +185,11 @@ Log viewing is supported in the CMS, via a panel accessible to Administrator use
 
 These tests will ensure that an Administrator user can view the logs and filter the results.
 
-> Prerequisite: User must have the Administrator role.
+> Prerequisites: User must have the Administrator role.
+
+> **Notes:**
+1. The amount of logs returned from a query may be too large. If this is the case, reduce the date range of the query.
+2. To produce an optimal amount of logs, complete the previous tests to add `Information` and `Trace` log data.
 
 #### 13.1 Viewing Logs
 Ensures that an Administrator user can access the Log Management screen, and that data is loaded.
@@ -191,16 +197,23 @@ Ensures that an Administrator user can access the Log Management screen, and tha
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Click on the Logs link within the Administration navigation menu.  | The Log Management page is shown. | 
-2 | Examine the Date From field. | The value is exactly a day previous to the current date and time. |
-3 | Examine the Date To field. | The value is the current date and time. |
-4 | Examine the Error Type checkboxes. | The values selected are Fatal, Error, Warn and Info. |
-5 | Examine the Error Reference Filter | The text box is empty. |
+1 | Click on the `Logs` link within the `Administration` navigation menu.  | The `Log Management` page is shown. | 
+2 | Examine the `Date From` field. | The value is exactly a day previous to the current date and time. |
+3 | Examine the `Date To` field. | The value is the current date and time. |
+4 | Examine the `Error Type` checkboxes. | The values selected are `Fatal`, `Error`, `Warn` and `Info`. |
+5 | Examine the `Error Reference` text box. | The text box is empty. |
 
 #### 13.2 Filtering Logs
 Ensures that an Administrator user can filter logs based on a query or via a direct Error Reference.
 
-> TO DO 
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Deselect all `Error Type` checkboxes, and select the `Trace` error type. Click the `Filter` button for the `Log Filter` panel. | Results are displayed within the `Log Entries` table.| 
+2 | Examine the entries within the `Log Entries` table. | All entries are of the `Trace` Level type. |
+3 | Click on the `Time` header within the `Log Entries` table. | The entries are ordered by time ascending. |
+4 | Click on the `Message` header within the `Log Entries` table. | The entries are ordered by alphabetical ascending. |
+5 | Change the `Date From` value to be larger than the `Date To` value. Click the `Filter` button. | An error message is shown stating that the `Date From` value cannot be equal or greater than the `Date To` value.
+6 | Change the date range to valid values, and click the `Filter` button. | Entries are filtered by the date range provided. |
 
 ## Results
 ### Test Failures
