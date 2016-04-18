@@ -58,7 +58,12 @@ Whilst performing the acceptance tests, the tester might discover an area of the
 ### 1. Component 1 Tests
 ~~Brief description of the component 1 tests~~
 
-> Prerequisite: ~~Clean installation with seed data~~
+> Prerequisite: Clean installation with seed data. Please ensure the following scripts have been run on the database, in the order specified:
+1. InstallationAndMigrationScript.sql
+2. NTDLIPMigrationScript.sql
+3. DGWMUpdatedScript.sql
+4. StagingUsers.sql
+
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
