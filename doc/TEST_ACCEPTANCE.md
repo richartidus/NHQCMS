@@ -70,24 +70,47 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1.1 | ~~Press ABC~~ | ~~XYZ appears~~ | ~~Y~~ 
 
-### 3. Users
-### 4. IMS Header Logos
-### 5. Home Content Management
-### 6. Classifications
-### 7. NATO Bodies
-### 8. NATO Agencies
+### 2. Users
+### 3. IMS Header Logos
+### 4. Home Content Management
+### 5. Classifications
+### 6. NATO Bodies
+### 7. NATO Agencies
 > Prerequisite: Component 6 must be completed.
 
-### 9. Communities
-### 10. Nations
+### 8. Communities
+### 9. Nations
 > Prerequisite: Component 9 must be completed.
 
-### 11. Releasability
+### 10. Releasability
 > Prerequisite: Componenet 10 must be completed.
 
-### 12. Support Staffs
-### 13. Groups
-### 2. Logs
+### 11. Support Staffs
+### 12. Groups
+### 13. Log Management
+
+Log viewing is supported in the CMS, via a panel accessible to Administrator users. 
+
+These tests will ensure that an Administrator user can view the logs and filter the results.
+
+> Prerequisite: User must be an Administrator.
+
+#### 13.1 Viewing Logs
+Ensures that an Administrator user can access the Log Management screen, and that data is loaded.
+
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the Logs link within the Administration navigation menu.  | The Log Management page is shown. | 
+2 | Examine the Date From field. | The value is exactly a day previous to the current date and time. |
+3 | Examine the Date To field. | The value is the current date and time. |
+4 | Examine the Error Type checkboxes. | The values selected are Fatal, Error, Warn and Info. |
+5 | Examine the Error Reference Filter | The text box is empty. |
+
+#### 13.2 Filtering Logs
+Ensures that an Administrator user can filter logs based on a query or via a direct Error Reference.
+
+> TO DO 
 
 ## Results
 ### Test Failures
