@@ -62,13 +62,33 @@ Whilst performing the acceptance tests, the tester might discover an area of the
 3. DGWMUpdatedScript.sql
 4. StagingUsers.sql
 
-#### 1.1 Component 1 Tests
-~~Brief description of the component 1 tests~~
-
+#### 1.1 Login
+Ensure a user can log in to the system.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1.1 | ~~Press ABC~~ | ~~XYZ appears~~ | ~~Y~~ 
+1.1.1 | While logged out navigate to the CMS home page. | The login form should load. |
+1.1.2 | With the login form blank, click the Log In button. | Error messages should be displayed on the Username and Password fields showing that they are required. |
+1.1.3 | Attempt to log in using a random username and password combination. | An error should be displayed saying the username or password is incorrect. |
+1.1.4 | Attempt to log in using the username provided at the start of the test, but use an incorrect password. | An error should be displayed saying the username or password is incorrect. |
+1.1.5 | Attempt to log in using the username and password provided at the start of the test. | The system should log in and redirect to the CMS home page. The username of the account should be shown on the top-right corner of the screen. |
+
+#### 1.2 Logout
+Ensure a user can log in to the system.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1.2.1 | Ensure you have logged in to the system (If logged out, complete test 1.1).  Navigate to the CMS home page, using the URL provided. | The CMS home page should load. |
+1.2.2 | Click on the username in the top-right corner of the screen and select Log Out. | The system will log out and redirect to the Log In page. |
+1.2.3 | Attempt to navigate to the CMS home page. | The system should still be logged out and redirect back to the Log In page. |
+
+#### 1.3 Login via URL
+Ensure a user is redirected to the correct page when logging in via a URL.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1.3.1 | While logged out navigate to the Notifications URL (URL provided at start of test/Notification). | The system should redirect to the login page. |
+1.3.2 | Enter the username and password provided at the start of the test and click Log In. | The system should redirect the user to the Notifications page. |
 
 ### 2. Users
 ### 3. IMS Header Logos
