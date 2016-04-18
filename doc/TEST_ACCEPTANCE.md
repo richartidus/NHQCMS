@@ -92,7 +92,30 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 2. Users
 ### 3. IMS Header Logos
-### 4. Home Content Management
+### 4. Web Content Management
+
+The Landing Page for the CMS can be managed via an interface accessible to Administrator users. 
+
+> Prerequisite: User must be an Administrator.
+
+#### 4.1 Web Content Management - View
+Ensure an Administrator user can view the Web Content Management page, and that the default values are shown.
+
+> Make a note of the values included on the NHQC3S landing page, when first logging in.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the Web Content link within the Administration navigation menu. | The Web Content Management page is shown. |
+2 | Examine the Message Header field. | The value is the same as the Welcome panel header on the landing page.  |
+3 | Examine the Message Body field. | The value is the same as the content of the Welcome panel on the landing page. |
+
+### 4.2 Web Content Management - Edit
+Ensure an Administrator user can edit the landing page for the CMS, using the Home Content Management page.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Clear the Message Header value, and click the Save button. | The landing page is shown, with the placeholder 'Header' shown for the Welcome panel header. |
+2 | Return to the Web Content Management p
 ### 5. Classifications
 ### 6. NATO Bodies
 ### 7. NATO Agencies
