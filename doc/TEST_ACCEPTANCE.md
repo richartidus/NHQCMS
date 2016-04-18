@@ -94,7 +94,7 @@ Step | Action | Expected Results | Success (Y/N)
 ### 4. IMS Header Logos
 
 #### 4.1 IMS Header Logo Management View
-Ensure an administrator can navigate to the IMS Header Logo Management screen.
+Ensure a super user can navigate to the IMS Header Logo Management screen.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
