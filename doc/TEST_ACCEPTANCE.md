@@ -63,6 +63,7 @@ Whilst performing the acceptance tests, the tester might discover an area of the
 4. StagingUsers.sql
 
 #### 1.1 Login
+
 Ensure a user can log in to the system.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -74,6 +75,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Attempt to log in using the username and password provided at the start of the test. | The system should log in and redirect to the CMS home page. The username of the account should be shown on the top-right corner of the screen. |
 
 #### 1.2 Logout
+
 Ensure a user can log in to the system.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -83,6 +85,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Attempt to navigate to the CMS home page. | The system should still be logged out and redirect back to the Log In page. |
 
 #### 1.3 Login via URL
+
 Ensure a user is redirected to the correct page when logging in via a URL.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -90,7 +93,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | While logged out navigate to the Notifications URL (URL provided at start of test/Notification). | The system should redirect to the login page. |
 2 | Enter the username and password provided at the start of the test and click Log In. | The system should redirect the user to the Notifications page. |
 
-### 3. Users
+### 2. Users
 ### 4. IMS Header Logos
 
 #### 4.1 IMS Header Logo Management View
@@ -125,22 +128,128 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click `Cancel`. | The confirmation dialog closes, and the `Test IMS Header` logo remains in the list. |
 4 | Repeat step 2. Click `Delete`. | The IMS Header Logo Management page reloads, and the `Test IMS Header` logo no longer appears in the list. |
 
-### 5. Home Content Management
-### 6. Classifications
-### 7. NATO Bodies
-### 8. NATO Agencies
+### 4. Web Content Management
+
+The Landing Page for the CMS can be managed via an interface accessible to Administrator users. 
+
+> Prerequisite: User must have the Administrator role.
+
+#### 4.1 Web Content Management - View
+
+Ensure an Administrator user can view the Web Content Management page, and that the default values are shown.
+
+> Make a note of the values included on the NHQC3S landing page, when first logging in.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `Web Content` link within the Administration navigation menu. | The Web Content Management page is shown. |
+2 | Examine the `Message Header` field. | The value is the same as the `Welcome` panel header on the landing page.  |
+3 | Examine the `Message Body` field. | The value is the same as the content of the `Welcome` panel on the landing page. |
+
+### 4.2 Web Content Management - Edit
+
+Ensure an Administrator user can edit the landing page for the CMS, using the Home Content Management page.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Clear the `Message Header` value, and click the `Save` button. | The landing page is shown, with the placeholder `'Header'` shown for the `Welcome` panel header. |
+2 | Return to the Web Content Management page, clear the `Message Body` value, and click the `Save` button. | The landing page is shown, with no content shown within the `Welcome` panel body. |
+3 | Return to the Web Content Management page, and enter values for both the `Message Header` and `Message Body` fields. Click the `Save` Button. | The landing page is shown, with the values shown for the `Welcome` panel body and header. |
+4 | Return to the Web Content Management page, and enter a value into the `Link Text` and `URL` fields. Example: `'Google Search'` and `'http://google.com'`. Click the `Save` Link button. | Values are added as seperate text fields above the form entry. |
+5 | Click the `Save` button. | The landing page is shown, with the new link added in the `Quick Links` panel. |
+6 | Click on the link within the `Quick Links` panel. | User is taken to the URL specified in step 5. |
+7 | Return to the Web Content Management page, change the `Link Text` for the value added and click the `Save` button. | The landing page is shown, with the updated link text shown within the `Quick Links` panel. |
+8 | Return to the Web Content Management page, and click the `Delete` button next to the link previously added. | Link is removed from the list of added links. |
+9 | Click the `Save` button. | Link is no longer shown within the `Quick Links` panel. The text `'There are no links to display'` is shown in its place. |
+
+
+
+
+### 5. Classifications
+### 6. NATO Bodies
+### 7. NATO Agencies
 > Prerequisite: Component 6 must be completed.
 
-### 9. Communities
-### 10. Nations
+### 8. Communities
+### 9. Nations
 > Prerequisite: Component 9 must be completed.
 
-### 11. Releasability
+### 10. Releasability
 > Prerequisite: Componenet 10 must be completed.
 
-### 12. Support Staffs
-### 13. Groups
-### 2. Logs
+### 11. Support Staff
+
+Support Staff entities can be managed via an interface accessible to Administrator users.
+
+> Prerequisite: User must have the Administrator role.
+
+### 11.1 Support Staff Management - View
+
+Ensure that an Administrator user can access the Support Staff Management screen, and that the existing Support Staff entities are shown.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `Support Staff` link within the `Administration` navigation menu. | The existing Support Staff entities are shown in a list. |
+
+### 11.2 Support Staff Management - New
+
+Ensure that an Administrator user can create new Support Staff entities.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `New` link. | The `New Support Staff` page is shown for the entry of new Support Staff entities. |
+2 | Click the `Create` button. | Error messages are shown stating that the `Name` and `Abbreviation` fields are required. |
+3 | Enter the abbreviation `'aab'` | An error message is shown stating that `'Abbreviation can only contain upper case characters and numbers'`.|
+4 | Enter a correct value in to the `Name` and `Abbreviation` text fields. Example: `'Test Support Staff'` and `'TEST'`. Click the `Save` button. | Support Staff Management page is shown, new entry is shown within the list. |
+5 | Attempt to create a new Support Staff entity with the same `Abbreviation` value as the Support Staff created in step 4. | Error message is shown stating that the value is already in use. |
+6 | Attempt to create a new Support Staff entity with the same `Name` value as the Support Staff created in step 4. | Error message is shown stating that the value is already in use. |
+
+### 11.3 Support Staff Management - Edit
+
+Ensure that an Administrator user can edit existing Support Staff entities.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the Support Staff Management page, click on the name of an existing Support Staff. | The details of the Support Staff are shown. |
+2 | Change the `Name` value of the Support Staff. Click the `Save` button. | The Support Staff Management page is shown. The Support Staff has been updated with the `Name` value provided. |
+3 | Change the `Abbreviation` value of the Support Staff used in step 2. Click the `Save` button. | The Support Staff Management page is shown. The Support Staff has been updated with the `Abbreviation` value provided. |
+
+### 12. Groups
+### 13. Log Management
+
+Log viewing is supported in the CMS, via a panel accessible to Administrator users. 
+
+These tests will ensure that an Administrator user can view the logs and filter the results.
+
+> Prerequisites: User must have the Administrator role.
+
+> **Notes:**
+1. The amount of logs returned from a query may be too large. If this is the case, reduce the date range of the query.
+2. To produce an optimal amount of logs, complete the previous tests to add `Information` and `Trace` log data.
+
+#### 13.1 Viewing Logs
+Ensures that an Administrator user can access the Log Management screen, and that data is loaded.
+
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `Logs` link within the `Administration` navigation menu.  | The `Log Management` page is shown. | 
+2 | Examine the `Date From` field. | The value is exactly a day previous to the current date and time. |
+3 | Examine the `Date To` field. | The value is the current date and time. |
+4 | Examine the `Error Type` checkboxes. | The values selected are `Fatal`, `Error`, `Warn` and `Info`. |
+5 | Examine the `Error Reference` text box. | The text box is empty. |
+
+#### 13.2 Filtering Logs
+Ensures that an Administrator user can filter logs based on a query or via a direct Error Reference.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Deselect all `Error Type` checkboxes, and select the `Trace` error type. Click the `Filter` button for the `Log Filter` panel. | Results are displayed within the `Log Entries` table.| 
+2 | Examine the entries within the `Log Entries` table. | All entries are of the `Trace` Level type. |
+3 | Click on the `Time` header within the `Log Entries` table. | The entries are ordered by time ascending. |
+4 | Click on the `Message` header within the `Log Entries` table. | The entries are ordered by alphabetical ascending. |
+5 | Change the `Date From` value to be larger than the `Date To` value. Click the `Filter` button. | An error message is shown stating that the `Date From` value cannot be equal or greater than the `Date To` value.
+6 | Change the date range to valid values, and click the `Filter` button. | Entries are filtered by the date range provided. |
 
 ## Results
 ### Test Failures
