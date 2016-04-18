@@ -55,28 +55,39 @@ When a test step `Action` fails to meet the `Expected Results`, mark the `Succes
 
 Whilst performing the acceptance tests, the tester might discover an area of the system that could benefit from a user interface change, additional feature, etc... These observations should be recorded in the [Observations](#Observations) table in the [Results](Results) section.
 
-### 1. Component 1 Tests
-~~Brief description of the component 1 tests~~
-
+### 1. Logging In/Out
 > Prerequisite: Clean installation with seed data. Please ensure the following scripts have been run on the database, in the order specified:
 1. InstallationAndMigrationScript.sql
 2. NTDLIPMigrationScript.sql
 3. DGWMUpdatedScript.sql
 4. StagingUsers.sql
 
+#### 1.1 Component 1 Tests
+~~Brief description of the component 1 tests~~
+
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1.1 | ~~Press ABC~~ | ~~XYZ appears~~ | ~~Y~~ 
 
-### 2. Component 2 Tests
-~~Brief description of the component 2 test~~
+### 2. Logs
+### 3. IMS Header Logos
+### 4. Home Content Management
+### 5. Classifications
+### 6. NATO Bodies
+### 7. NATO Agencies
+> Prerequisite: Component 6 must be completed.
 
-> Prerequisite: ~~Component 1 must have an item created~~
+### 8. Communities
+### 9. Nations
+> Prerequisite: Component 9 must be completed.
 
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-2.1 | ~~Press DEF~~ | ~~XYZ disappears~~ | ~~N~~ 
+### 10. Releasability
+> Prerequisite: Componenet 10 must be completed.
+
+### 11. Support Staffs
+### 12. Groups
+### 13. Users
 
 ## Results
 ### Test Failures
