@@ -201,8 +201,51 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Click on the `Name` of an existing NATO Body. | The details of the NATO Body are shown. |
 2 | Change the `Name` of the NATO Body and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated.|
 3 | Change the `Abbreviation` of the NATO Body used in Step 2 and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated.|
+
 ### 7. NATO Agencies
-> Prerequisite: Component 6 must be completed.
+
+NATO Agency entities can be managed via an interface accessible to Administrator users.
+
+> Prerequisite: Previous module must be completed.
+
+#### 7.1 NATO Agency Management - View
+
+Ensure that an Administrator user can view the existing NATO Agency entities.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `NATO Agencies` link within the `Administration` navigation menu. | The `NATO Agency Management` page is shown, with a list of the existing NATO Agencies.|
+
+#### 7.2 NATO Agency Management - New
+
+Ensure that an Administrator user can add a new NATO Agency entity.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `New` link. | The `New NATO Agency` page is shown for the enttry of new NATO Agency entities. |
+2 | Click the `Create` button. | An error message is shown stating that the `Name` and `Senior Body` fields are required. |
+3 | Click on the `Senior Body` drop down list. | The NATO Body created in `Module 6` is included within the list. |
+4 | Enter a `Name` and select the  `Senior Body` to be the same as the NATO Body created in `Module 6`. Click the `Create` button. | The `NATO Agency Management` page is shown. The created NATO Agency is shown within the list.|
+
+#### 7.3 NATO Agency Management - Edit
+
+Ensure that an Administrator user can edit and existing NATO Agency entity.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `Name` of an existing NATO Agency entity. | The details of the NATO Agency are shown. |
+2 | Change the `Name` of the NATO Agency, and click the `Update` button. | The `NATO Agency Management` page is shown. The NATO Agency's `Name` value has changed. |
+3 | Select the NATO Agency used in step 2. Change the `Senior Body` to be another value. Click the `Update` button. | The `NATO Agency Management` page is shown. The NATO Agency's `Senior Nato Body` value has changed. |
+
+#### 7.4 NATO Agency Management - Archive
+
+Ensure that an Administrator user can archive an existing NATO Agency entity.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click on the `Archive` button next to an existing entity on the `NATO Agency Management` page. | An archive confirmation page is shown. |
+2 | Click `Cancel`. | The `NATO Agency Management` page is shown. The NATO Agency has not been archived. |
+3 | Attempt to archive the NATO Agency again, and click the `Archive` button on the confirmation page. | The `NATO Agency Management` page is shown, with the NATO Agency removed from the list.|
 
 ### 8. Communities
 ### 9. Nations
