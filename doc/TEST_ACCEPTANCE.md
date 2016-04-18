@@ -347,7 +347,48 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Repeat step 2. Click the `Delete` button on the confirmation page. | The user is returned to the Community Management page. The community deleted no longer appears in the list of communities provided. |
 
 ### 9. Nations
-> Prerequisite: Component 9 must be completed.
+This section tests the functionality for managing Nations.
+
+#### 9.1 Nation Management View
+Ensure a super user can navigate to the Nation Management screen.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a super user, navigate to the Nation Management page. This can be achieved by clicking on `Administration` > `Nations` within the main menu. | The Nation Management page will load. The view will contain a list of Nations already populated in the system. |
+
+#### 9.2 Add Nation
+Ensure a Nation can be added to the application.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | From the Nation Management screen click on `New...`. | New Nation screen will be shown. |
+2 | With the form blank click `Create`. | Error message will be shown: "Unable to Create Nation.". Corresponding error messages will be attributed to each field name that is blank. This is due to the Name, Abbreviation and Short Abbreviation fields requiring entry. |
+3 | Enter non-Latin alphabet characters into the `Name` field (e.g. 'Nation#') and click `Create`. | A message is shown stating: "Nation name can only contain characters from the Latin alphabet and spaces". |
+4 | Enter three lowercase letters into the `Abbreviation` field and click `Create`. | A message is shown stating: "Abbreviation can only contain upper characters from the Latin alphabet". |
+5 | The following is valid input: - Name can contain letters and spaces. - Name cannot contain numbers. - Name, both Abbreviations and Community are required. - Both Abbreviations can only contain capital letters. - Abbreviation should only be 3 characters long. - Short Abbreviation should only be 2 characters long. - Names and Abbreviations must all be unique (i.e. United States, USA and US can only appear once in the list). - A Community must be selected. Understanding these rules attempt to enter incorrect values and click `Create`. | With each attempt to insert wrong inputs into the system, the system should prevent the creation of the Nation. |
+6 | Attempt to create a nation with the name "Test Nation". Use TES and TE as the abbreviations and Contact Countries as the Community. | Application should accept the input and redirect to the Nation Management Screen. On the Nation Management screen the new Nation should be visible. |
+
+#### 9.3 Update Nation
+Ensure a super user can edit a Nation.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Nation Management screen. | List of nations already stored will be displayed. |
+2 | Click on the name of the Nation created in test 9.2. | Application should navigate to the Update Nation page. |
+3 | Add an additional letter s to the end of the name and click `Cancel`. | Application will navigate back to the Nation Management screen. The s appended to the name should not have been saved. |
+4 | Repeat steps 1 and 2. The following is valid input: - Name can contain letters and spaces. - Name cannot contain numbers. - Name, both abbreviations and Community are required. - Both abbreviations can only contain capital letters. - Abbreviation should only be 3 characters long. - Short Abbreviation should only be 2 characters long. - Names and abbreviations must all be unique (i.e. United States, USA and US can only appear once in the list). - A Community must be selected. Attempt to save combinations of invalid data and update the Nation. | The application should prevent the saving of the updated details. |
+5 | Change the details of the test nation to: Test Nations, TST, TS, PfP and click `Update`. | Application should navigate back to the Nation Management screen. The details for the Test Nation will now have changed. |
+6 | Navigate back to the Test Nation update screen and revert the changes made in step 5. Click `Update`. | Application should navigate back to the Nation Management screen. The details should have changed again. |
+
+#### 9.4 Delete Nation
+Ensure a super user can delete a Nation from the application.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Nation Management screen. | List of nations already stored will be displayed. |
+2 | Click the `Delete` button to the right of the Test Nation. | The Delete Nation view is shown with details of the Nation to be deleted. |
+3 | Click the `Cancel` button. | The user is taken back to the 'Nation Management' screen. |
+4 | Repeat step 2. Click `Delete`. | The user is returned to the 'Nation Management' screen. The Nation deleted is removed from the list of nations. |
 
 ### 10. Releasability
 > Prerequisite: Componenet 10 must be completed.
