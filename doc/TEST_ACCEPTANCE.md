@@ -397,7 +397,48 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Repeat step 2. Click `Delete`. | The user is returned to the 'Nation Management' screen. The Nation deleted is removed from the list of nations. |
 
 ### 10. Releasability
-> Prerequisite: Componenet 10 must be completed.
+These tests ensure Releasabilities can be managed by a super user.
+
+#### 10.1 Releasability Management View
+Ensure a super user can navigate to the Releasability Management screen.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Releasability Management page. | The Releasability management page should load. The view will contain a list of Releasabilities already in the system. |
+
+#### 10.2 Add Releasability
+Ensure a super user can add a Releasability to the application.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | From the Releasability management screen click on `New...` | New Releasability page will load. |
+2 | With the form blank click `Create`. | Error message will be shown. |
+3 | The following is valid input: - Name can contain letters and spaces. - Name is required. - Numbers are allowed. - Names must be unique (i.e. EAPC and Australia can only appear once in the database). - Any number of Communities or Nations can be selected. Understanding these rules attempt to enter incorrect values and click Create. | With each attempt the system should prevent the creation of the Releasability. |
+4 | Select the North Atlantic Treaty Organisation community for inclusion. | Members of the NATO community should be hidden from the Nations list. |
+5 | In the name box enter "Test Releasability". Keep the North Atlantic Treaty Organisation community checked. From the Nations list check Afghanistan and then click the `Create` button. | Application should accept the input and redirect to the Releasability page. On the Releasability page the new Releasability should be visible. |
+6 | Repeat step 1. Click on Back to List. | Application should return to the Releasability page without adding a new Releasability. |
+
+#### 10.3 Update Releasability
+Ensure a super user can update an existing Releasability.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Releasability screen. | List of Releasabilities already stored will be displayed. |
+2 | Click on the name of the releasability created in test 10.2. | Application should navigate to the Update Releasability details page. |
+3 | Add an additional s to the end of the Name and click Back to List. | Application will navigate back to the Releasability screen.  The s appended to the name of the community should not have been saved. |
+4 | The following is valid input: - Name can contain letters and spaces. - Name is required. - Numbers are allowed. - Names must be unique. (i.e. EAPC and Australia can only appear once in the database). - Any number of Communities or Nations can be selected. Attempt to save invalid data and update the Releasability. | The application should prevent the saving of the updated Releasability. |
+5 | Navigate back to the Test Releasability update screen and change the nations to also include another nation. Click `Save`. | Application should navigate back to the Releasability screen. |
+6 | Navigate back to the Test Releasability update screen and revert the changes made in step 5. Click `Save`. | Application should navigate back to the Releasability screen. The details should have changed again. |
+
+#### 10.4 Delete Releasability
+Ensure a super user can delete a Releasability from the application.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Releasability Management screen. | List of releasabilities already stored will be displayed. |
+2 | Click the `Delete` button to the right of the Test Releasability. | The Delete Releasability view is shown with details of the Nation to be deleted. |
+3 | Click the `Cancel` button. | The user is taken back to the 'Releasability Management' screen. |
+4 | Repeat step 2. Click `Delete`. | The user is returned to the 'Releasability Management' screen. The Releasability deleted is removed from the list of releasabilities. |
 
 ### 11. Support Staff
 
