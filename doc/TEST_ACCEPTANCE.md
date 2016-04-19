@@ -539,7 +539,95 @@ Step | Action | Expected Results | Success (Y/N)
 
 ## 2. User Management
 
-## 3. Meeting Management
+## 3. Meeting Management Module
+
+### 3.1 Meeting Management
+
+Meetings can be created and managed for a group, acessible via an interface to a user with the `Group Manager role.
+
+>Prerequisite: User must have the Group Manager role.
+
+#### 3.1.1 Meetings - View
+
+Ensure a Group Manager can view the list of meetings that have been held, and are planned.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, navigate to `My Group` and select a group. On the left hand side navigation bar, click `Manage Meetings`. | The `Meetings` page is displayed, showing the current and previous meetings to be/have been held. This list may be empty if there are no previous meetings for the group. |
+2 | On the `Meetings` page, observe that the table contains the following headings: `Number`, `Start Date`, `End Date`, `Host`, `Location` and `Meeting Status`. Also observe that each column in the table is sortable. | The stated table headings are present within the table and each column is sortable.| 
+3 | On the `Meetings` page, click the `New…` link. | The `New Meeting` page is shown, with a form for creating a new Meeting. |
+4 | On the `New Meeting` page, ensure that the following form elements are present: `Number`, `Start Date`, `End Date`, `Host`, `Location` and `Releasability`. | The form contains the stated elements with the stated elements being pre-populated with the correct values. |
+5 | Click on the `Start Date` field. | A datepicker is shown. |
+6 | Click on the `End Date` field. | A datepicker is shown. |
+7 | Click on the `Host` drop down list. | The list is pre-populated with all of the Nations configured within the CMS, sorted alphabetically. |
+8 | Click on the `Releasability` drop down list. | The list is pre-populated with all of the Releasabilities configured within the CMS. |
+
+<a id="NewMeetings"></a> 
+#### 3.1.2 Meetings - New
+
+Ensure a Group Manager can create a new meeting.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, navigate to the `New Meeting` page. Remove data from all fields, and click the `Create` button. | Error message shown stating that the `Location`, `Host`, `Releasability`, `Number`, `Start Date` and `End Date` fields are required. |
+2 | Select a `Start Date` to be later than the `End Date`. Also fill out the `Meeting Number`, `Host`, `Nation` and `Location` fields. | An error message is shown stating that the meeting cannot be started before it is ended. |
+3 | Refresh the page. Enter the `Start Date` value to be the current date, and the `End Date` value to be a week from the current date. Select a `Host`, enter a `Location` and select a `Releasability`. Click the `Create` button. | The `Meetings` page is shown, with the newly created meeting being present within the list shown. The `Status` of the meeting should be set to `Planned` if a previous meeting existed, or `Open` if the new meeting was the first meeting for a Group. |
+
+<a id="EditMeetings"></a>
+#### 3.1.3 Meetings - Edit
+
+Ensure a Group Manager can edit the details of a meeting.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, navigate to the `Meetings` page. Click on the `Number` link for the meeting created in test [3.1.2](#NewMeetings). | The Update Meeting form is shown. |
+2 | Change the `Start Date` field to be greater than the `End Date` field. Click the `Update` button. | An error message is shown stating that the `Start Date` cannot be set to after the `End Date`. |
+3 | Remove the value from the `Number` field and click the `Update` button. | An error message is shown stating that the `Number` field is required. |
+4 | Remove the value from the `Location` field and click the `Update` button. | An error message is shown stating that the `Number` field is required. |
+5 | Select a blank `Releasability` value and click the `Update` button. | An error message is shown stating that the `Releasability` field is required. |
+6 | Select a blank `Host` value and click the `Update` button. | An error message is shown stating that the `Host` field is required. |
+7 | Change the `Number` value to a different number and click the `Update` button. | The `Meetings` page is shown. The `Number` value has been updated for the meeting. |
+8 | Change the `Host` value to a different host and click the `Update` button. | The `Meetings` page is shown. The `Host` value has been updated for the meeting. |
+9 | Change the `Location` value to a different value and click the `Update` button. | The `Meetings` page is shown. The `Location` value has been updated for the meeting. |
+10 | Change the `Releasability` value to a different value and click the `Update` button. | The `Meetings` page is shown. The `Releasability` value has been updated for the meeting. |
+11 | Change the `Start Date` value to be two days before the current date. Click the `Update` button. | The `Meetings` page is shown. The `Start Date` value has been updated for the meeting. |
+12 | Change the `End Date` value to be two weeks after the current date. Click the `Update` button. | The `Meetings` page is shown. The `End Date` value has been udpated for the meeting. |
+
+#### 3.1.4 Meetings - Start
+
+Ensure a Group manager can start a meeting that is planned.
+
+**Note:**
+1. If a meeting is currently taking place, then a new meeting cannot be started.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | On the `Meetings` page, click on the `Number` of the meeting created in test [3.1.3](#NewMeetings). | The details of the meeting are shown within the `Update Meeting` page. |
+2 | Click on the `Open Meeting` button to open a meeting. | The fields for starting a Voting Period are shown. |
+3 | Examine the `Period Start` field. | The value is the same as the current date, as that is when the Voting Period starts. |
+4 | Examine the `Period End` field. | The value is two Friday dates from the `Start Date` value provided in test [3.1.3](#NewMeetings). |
+5 | Examine the `Document Voting Association End` field. | The value is two Friday dates from the `Period End` value. |
+6 | Change the `Document Voting Association End` to be before the `Period End` value. | An error message is shown stating that the value cannot be before the `Period End` value. |
+7 | Change the `Voting Period` to be before the `Period Start` field. | An error message is shown stating that the `Period End` cannot be before the `Period Start`. 
+8 | Select a valid `Period End` and `Document Voting Association End`, and click the `Create` button. | The `Meetings` page is shown, and the meeting that has been updated has a status of `Open`.
+
+
+### 3.2 Meeting Agenda Management
+#### 3.1.2 Meeting Agenda - Add Section
+#### 3.1.3 Meeting Agenda - Edit Section
+#### 3.1.4 Meeting Agenda - Delete Section
+#### 3.1.5 Meeting Agenda - Add Agenda Item
+#### 3.1.6 Meeting Agenda - Edit Agenda Item
+#### 3.1.7 Meeting Agenda - Delete Agenda Item 
+#### 3.1.8 Meeting Agenda - Add Reference
+#### 3.1.9 Meeting Agenda - Delete Reference
+#### 3.1.10 Meeting Agenda - Add Action
+#### 3.1.11 Meeting Agenda - Edit Action
+#### 3.1.12 Meeting Agenda - Delete Action
+#### 3.1.13 Meeting Agenda - View
+#### 3.1.14 Meeting Agenda - Download Word Document
+#### 3.1.15 Meeting Agenda - Agree Agenda
+
 
 ## Results
 ### Test Failures
