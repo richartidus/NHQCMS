@@ -55,6 +55,8 @@ When a test step `Action` fails to meet the `Expected Results`, mark the `Succes
 
 Whilst performing the acceptance tests, the tester might discover an area of the system that could benefit from a user interface change, additional feature, etc... These observations should be recorded in the [Observations](#Observations) table in the [Results](Results) section.
 
+## 1. List Management
+
 ### 1. Logging In/Out
 > Prerequisite: Clean installation with seed data. Please ensure the following scripts have been run on the database, in the order specified:
 1. InstallationAndMigrationScript.sql
@@ -62,7 +64,7 @@ Whilst performing the acceptance tests, the tester might discover an area of the
 3. DGWMUpdatedScript.sql
 4. StagingUsers.sql
 
-#### 1.1 Login
+#### 1.1.1 Login
 
 Ensure a user can log in to the system.
 
@@ -74,7 +76,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Attempt to log in using the username provided at the start of the test, but use an incorrect password. | An error should be displayed saying the username or password is incorrect. |
 5 | Attempt to log in using the username and password provided at the start of the test. | The system should log in and redirect to the CMS home page. The username of the account should be shown on the top-right corner of the screen. |
 
-#### 1.2 Logout
+#### 1.1.2 Logout
 
 Ensure a user can log in to the system.
 
@@ -84,7 +86,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click on the username in the top-right corner of the screen and select `Log Out`. | The system will log out and redirect to the Log In page. |
 3 | Attempt to navigate to the CMS home page. | The system should still be logged out and redirect back to the Log In page. |
 
-#### 1.3 Login via URL
+#### 1.1.3 Login via URL
 
 Ensure a user is redirected to the correct page when logging in via a URL.
 
@@ -93,13 +95,13 @@ Step | Action | Expected Results | Success (Y/N)
 1 | While logged out navigate to the Notifications URL (URL provided at start of test/Notification). | The system should redirect to the login page. |
 2 | Enter the username and password provided at the start of the test and click Log In. | The system should redirect the user to the Notifications page. |
 
-### 2. Users
+### 1.2. Users
 
 Super Users can view all of the Users that are registerd on the CMS, via an interface.
 
 > Prerequisite: User must have the Super User role.
 
-### 2.1 Users - View
+### 1.2.1 Users - View
 
 Ensure a Super User can view all of the active users on the CMS.
 
@@ -107,20 +109,20 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a super user, navigate to the User Management screen, by clicking on `Administration` > `Users` in the menu bar. | The `User Management` screen is shown with all of the users that are registered on the CMS. |
 
-### 3. IMS Header Logos
+### 1.3. IMS Header Logos
 
 IMS Document Header Logos can be managed via an interface accessible by Super Users.
 
 > Prerequisite: User must have the Super User role.
 
-#### 3.1 IMS Header Logo Management View
+#### 1.3.1 IMS Header Logo Management View
 Ensure a super user can navigate to the IMS Header Logo Management screen.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a super user, navigate to the IMS Header Logo Management page, by clicking on `Administration` > `IMS Header Logos` in the menu bar. | The IMS Header Logo Management page should load. The view will contain a list of IMS Header Logos already populated in the system. |
 
-#### 3.2 New IMS Header Logo
+#### 1.3.2 New IMS Header Logo
 Ensure a super user can add a IMS header logo to the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -135,7 +137,7 @@ Step | Action | Expected Results | Success (Y/N)
 8 | Enter the Display Name `Test IMS Header`. Set IMS Document Type to `IMSTAM`. Set Header Logo File to any image file less than 5MB in size. Click `Create`. | Application should accept the input and redirect to the IMS Header Logo Management page. The new IMS Header Logo should be visible. |
 9 | Repeat step 1. Click `Back to List`. | Application should return to the IMS Header Logo Management page without adding a new logo. |
 
-#### 3.3 Delete IMS Header Logo
+#### 1.3.3 Delete IMS Header Logo
 Ensure a super user can delete a IMS header logo from the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -145,13 +147,13 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click `Cancel`. | The confirmation dialog closes, and the `Test IMS Header` logo remains in the list. |
 4 | Repeat step 2. Click `Delete`. | The IMS Header Logo Management page reloads, and the `Test IMS Header` logo no longer appears in the list. |
 
-### 4. Web Content Management
+### 1.4. Web Content Management
 
-The Landing Page for the CMS can be managed via an interface accessible to Super User users. 
+The Landing Page for the CMS can be managed via an interface accessible to Super User users.
 
 > Prerequisite: User must have the Super User role.
 
-#### 4.1 Web Content Management - View
+#### 1.4.1 Web Content Management - View
 
 Ensure an Super User user can view the Web Content Management page, and that the default values are shown.
 
@@ -163,7 +165,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Message Header` field. | The value is the same as the `Welcome` panel header on the landing page.  |
 3 | Examine the `Message Body` field. | The value is the same as the content of the `Welcome` panel on the landing page. |
 
-#### 4.2 Web Content Management - Edit
+#### 1.4.2 Web Content Management - Edit
 
 Ensure an Super User user can edit the landing page for the CMS, using the Home Content Management page.
 
@@ -179,19 +181,19 @@ Step | Action | Expected Results | Success (Y/N)
 8 | Return to the Web Content Management page, and click the `Delete` button next to the link previously added. | Link is removed from the list of added links. |
 9 | Click the `Save` button. | Link is no longer shown within the `Quick Links` panel. The text `'There are no links to display'` is shown in its place. |
 
-### 5. Classifications
+### 1.5. Classifications
 These tests ensure Classifications can be managed by a super user.
 
 > Prerequisite: User must have the Super User role.
 
-#### 5.1 Manage Classifications View
+#### 1.5.1 Manage Classifications View
 Ensure a super user can navigate to the Classifications management screen.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the Classification Management page. | The Classification Management page will load. The view contains a list of Classifications already in the system. |
 
-#### 5.2 New Classification
+#### 1.5.2 New Classification
 Ensure a super user can add a Classification to the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -202,7 +204,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the Name "Test Classification". Leave Internet Transmissible unchecked. Click `Create`. | Application should accept the input and redirect to the Classification Management page. On the management page the new Classification should be visible. |
 5 | Repeat step 1. Click `Back to List`. | Application should return to the Classification Management page without adding a new Classification. |
 
-#### 5.3 Update Classification
+#### 1.5.3 Update Classification
 Ensure a super user can update an existing Classification.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -214,7 +216,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Change the Name of the Test Classification to Test Classifications and click `Update`. | Application should navigate back to the Classification Management screen. The details for the Test Classification will now have changed. |
 6 | Navigate back to the Test Classifications update screen and revert the changes made in step 5. Click `Update`. | Application should navigate back to the Classification Management screen. The details should have changed back. |
 
-#### 5.4 Delete Classification
+#### 1.5.4 Delete Classification
 Ensure a super user can delete a Classification from the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -224,13 +226,13 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click `Cancel`. | The application redirects to the Classification Management page, and the `Test Classification` classification remains in the list. |
 4 | Repeat step 2. Click `Delete`. | The Classification Management page reloads, and the `Test Classification` classification no longer appears in the list. |
 
-### 6. NATO Bodies
+### 1.6. NATO Bodies
 
 NATO Body entities can be managed via an interface accessible to Super User users.
 
 > Prerequisite: User must have the Super User role.
 
-#### 6.1 NATO Body Management - View
+#### 1.6.1 NATO Body Management - View
 
 Ensure that an Super User user can access the `NATO Body Management` screen, and that the existing NATO Bodies are listed.
 
@@ -238,7 +240,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click on the `NATO Bodies` link within the `Administration` navigation menu. | The existing Nato Body entities are shown. |
 
-#### 6.2 NATO Body Management - New
+#### 1.6.2 NATO Body Management - New
 
 Ensure that an Super User user can create a new NATO Body entity.
 
@@ -249,7 +251,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Enter a value into the `Name` field and the value `2AA` into the `Abbreviation` field. Click the `Create` button. | An error message is shown stating that the `Abbreviation` field can only contain upper characters. |
 4 | Enter valid values into the `Name` and `Abbreviation` fields. Example: `'Test NATO Body'` and `'TNB'`. Click the `Create` button. | The `NATO Body Management` screen is shown, with the newly created NATO Body included within the list. |
 
-#### 6.3 NATO Body Management - Edit
+#### 1.6.3 NATO Body Management - Edit
 
 Ensure that an Super User user can edit an existing NATO Body entity.
 
@@ -259,13 +261,13 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Change the `Name` of the NATO Body and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated.|
 3 | Change the `Abbreviation` of the NATO Body used in Step 2 and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated.|
 
-### 7. NATO Agencies
+### 1.7. NATO Agencies
 
 NATO Agency entities can be managed via an interface accessible to Super User users.
 
 > Prerequisite: Previous module must be completed.
 
-#### 7.1 NATO Agency Management - View
+#### 1.7.1 NATO Agency Management - View
 
 Ensure that an Super User user can view the existing NATO Agency entities.
 
@@ -273,7 +275,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click on the `NATO Agencies` link within the `Administration` navigation menu. | The `NATO Agency Management` page is shown, with a list of the existing NATO Agencies.|
 
-#### 7.2 NATO Agency Management - New
+#### 1.7.2 NATO Agency Management - New
 
 Ensure that an Super User user can add a new NATO Agency entity.
 
@@ -284,7 +286,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click on the `Senior Body` drop down list. | The NATO Body created in `Module 6` is included within the list. |
 4 | Enter a `Name` and select the  `Senior Body` to be the same as the NATO Body created in `Module 6`. Click the `Create` button. | The `NATO Agency Management` page is shown. The created NATO Agency is shown within the list.|
 
-#### 7.3 NATO Agency Management - Edit
+#### 1.7.3 NATO Agency Management - Edit
 
 Ensure that an Super User user can edit and existing NATO Agency entity.
 
@@ -294,7 +296,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Change the `Name` of the NATO Agency, and click the `Update` button. | The `NATO Agency Management` page is shown. The NATO Agency's `Name` value has changed. |
 3 | Select the NATO Agency used in step 2. Change the `Senior Body` to be another value. Click the `Update` button. | The `NATO Agency Management` page is shown. The NATO Agency's `Senior Nato Body` value has changed. |
 
-#### 7.4 NATO Agency Management - Archive
+#### 1.7.4 NATO Agency Management - Archive
 
 Ensure that an Super User user can archive an existing NATO Agency entity.
 
@@ -304,17 +306,17 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click `Cancel`. | The `NATO Agency Management` page is shown. The NATO Agency has not been archived. |
 3 | Attempt to archive the NATO Agency again, and click the `Archive` button on the confirmation page. | The `NATO Agency Management` page is shown, with the NATO Agency removed from the list.|
 
-### 8. Communities
+### 1.8. Communities
 This section tests the functionality for managing Communities.
 
-#### 8.1 Manage Communities View
+#### 1.8.1 Manage Communities View
 Ensure a super user can navigate to the Community Management screen.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a super user, navigate to the Communities management page, by clicking on the `Administration` > `Communities` in the menu bar. | The Community Management page should load. The view will contain a list of Communities already populated in the system. |
 
-#### 8.2 New Community
+#### 1.8.2 New Community
 Ensure a super user can add a Community to the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -327,7 +329,7 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Repeat step 1. Attempt to create the "Test Community" community. Use TC as the abbreviation. | Application should accept the input and redirect to the Community Management page. On the Communities page the new Community should be visible. |
 7 | Repeat step 1. Click on `Back to List`. | Application should return to the Communities page without adding a new Community. |
 
-#### 8.3 Update Community
+#### 1.8.3 Update Community
 Ensure a super user can update an existing Community.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -342,7 +344,7 @@ Step | Action | Expected Results | Success (Y/N)
 8 | Navigate back to the update screen and change the Abbreviation of the community to an abbreviation that does not already exist. | Application should navigate back to the Community Management screen. The Abbreviation of the Community has changed. |
 9 | Navigate back to the update screen and revert the changes made in step 8. Click `Save`. | Application should navigate back to the Community Management screen. The details should have changed again. |
 
-#### 8.4 Delete Community
+#### 1.8.4 Delete Community
 Ensure a super user can delete a Community from the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -352,17 +354,17 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click on the `Cancel` button within the confirmation page. | The user is taken back to the Community Management page. |
 4 | Repeat step 2. Click the `Delete` button on the confirmation page. | The user is returned to the Community Management page. The community deleted no longer appears in the list of communities provided. |
 
-### 9. Nations
+### 1.9. Nations
 This section tests the functionality for managing Nations.
 
-#### 9.1 Nation Management View
+#### 1.9.1 Nation Management View
 Ensure a super user can navigate to the Nation Management screen.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a super user, navigate to the Nation Management page. This can be achieved by clicking on `Administration` > `Nations` within the main menu. | The Nation Management page will load. The view will contain a list of Nations already populated in the system. |
 
-#### 9.2 Add Nation
+#### 1.9.2 Add Nation
 Ensure a Nation can be added to the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -374,7 +376,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | The following is valid input: - Name can contain letters and spaces. - Name cannot contain numbers. - Name, both Abbreviations and Community are required. - Both Abbreviations can only contain capital letters. - Abbreviation should only be 3 characters long. - Short Abbreviation should only be 2 characters long. - Names and Abbreviations must all be unique (i.e. United States, USA and US can only appear once in the list). - A Community must be selected. Understanding these rules attempt to enter incorrect values and click `Create`. | With each attempt to insert wrong inputs into the system, the system should prevent the creation of the Nation. |
 6 | Attempt to create a nation with the name "Test Nation". Use TES and TE as the abbreviations and Contact Countries as the Community. | Application should accept the input and redirect to the Nation Management Screen. On the Nation Management screen the new Nation should be visible. |
 
-#### 9.3 Update Nation
+#### 1.9.3 Update Nation
 Ensure a super user can edit a Nation.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -386,7 +388,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Change the details of the test nation to: Test Nations, TST, TS, PfP and click `Update`. | Application should navigate back to the Nation Management screen. The details for the Test Nation will now have changed. |
 6 | Navigate back to the Test Nation update screen and revert the changes made in step 5. Click `Update`. | Application should navigate back to the Nation Management screen. The details should have changed again. |
 
-#### 9.4 Delete Nation
+#### 1.9.4 Delete Nation
 Ensure a super user can delete a Nation from the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -396,17 +398,17 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click the `Cancel` button. | The user is taken back to the 'Nation Management' screen. |
 4 | Repeat step 2. Click `Delete`. | The user is returned to the 'Nation Management' screen. The Nation deleted is removed from the list of nations. |
 
-### 10. Releasability
+### 1.10. Releasability
 These tests ensure Releasabilities can be managed by a super user.
 
-#### 10.1 Releasability Management View
+#### 1.10.1 Releasability Management View
 Ensure a super user can navigate to the Releasability Management screen.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the Releasability Management page. | The Releasability management page should load. The view will contain a list of Releasabilities already in the system. |
 
-#### 10.2 Add Releasability
+#### 1.10.2 Add Releasability
 Ensure a super user can add a Releasability to the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -418,7 +420,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | In the name box enter "Test Releasability". Keep the North Atlantic Treaty Organisation community checked. From the Nations list check Afghanistan and then click the `Create` button. | Application should accept the input and redirect to the Releasability page. On the Releasability page the new Releasability should be visible. |
 6 | Repeat step 1. Click on Back to List. | Application should return to the Releasability page without adding a new Releasability. |
 
-#### 10.3 Update Releasability
+#### 1.10.3 Update Releasability
 Ensure a super user can update an existing Releasability.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -430,7 +432,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Navigate back to the Test Releasability update screen and change the nations to also include another nation. Click `Save`. | Application should navigate back to the Releasability screen. |
 6 | Navigate back to the Test Releasability update screen and revert the changes made in step 5. Click `Save`. | Application should navigate back to the Releasability screen. The details should have changed again. |
 
-#### 10.4 Delete Releasability
+#### 1.10.4 Delete Releasability
 Ensure a super user can delete a Releasability from the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -440,13 +442,13 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click the `Cancel` button. | The user is taken back to the 'Releasability Management' screen. |
 4 | Repeat step 2. Click `Delete`. | The user is returned to the 'Releasability Management' screen. The Releasability deleted is removed from the list of releasabilities. |
 
-### 11. Support Staff
+### 1.11. Support Staff
 
 Support Staff entities can be managed via an interface accessible to Super User users.
 
 > Prerequisite: User must have the Super User role.
 
-#### 11.1 Support Staff Management - View
+#### 1.11.1 Support Staff Management - View
 
 Ensure that an Super User user can access the Support Staff Management screen, and that the existing Support Staff entities are shown.
 
@@ -454,7 +456,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click on the `Support Staff` link within the `Administration` navigation menu. | The existing Support Staff entities are shown in a list. |
 
-#### 11.2 Support Staff Management - New
+#### 1.11.2 Support Staff Management - New
 
 Ensure that an Super User user can create new Support Staff entities.
 
@@ -467,7 +469,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Attempt to create a new Support Staff entity with the same `Abbreviation` value as the Support Staff created in step 4. | Error message is shown stating that the value is already in use. |
 6 | Attempt to create a new Support Staff entity with the same `Name` value as the Support Staff created in step 4. | Error message is shown stating that the value is already in use. |
 
-#### 11.3 Support Staff Management - Edit
+#### 1.11.3 Support Staff Management - Edit
 
 Ensure that an Super User user can edit existing Support Staff entities.
 
@@ -477,13 +479,13 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Change the `Name` value of the Support Staff. Click the `Save` button. | The Support Staff Management page is shown. The Support Staff has been updated with the `Name` value provided. |
 3 | Change the `Abbreviation` value of the Support Staff used in step 2. Click the `Save` button. | The Support Staff Management page is shown. The Support Staff has been updated with the `Abbreviation` value provided. |
 
-### 12. Groups
+### 1.12. Groups
 
 Group entities can be managed via an interface accessible to Super User users.
 
 > Prerequisite: User must have the Super User role.
 
-#### 12.1 Group Management - View
+#### 1.12.1 Group Management - View
 
 Ensure that a Super User can view the groups that are active within the CMS.
 
@@ -491,7 +493,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1| Click on the `Groups` link within the `Administration` navigation menu. | The existing groups are shown within a list on the `Group Management`. |
 
-#### 12.2 Group Management - New
+#### 1.12.2 Group Management - New
 
 Ensure that a Super User can create a new group.
 
@@ -499,9 +501,9 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1| Click on the `New` link. | The `New Group` page is shown, with a form for creating new groups.|
 2| Click on the `Create` button. | Error messages are shown stating that the `Name` and `Support Staff Group` fields are required. |
-### 13. Log Management
+### 1.13. Log Management
 
-Log viewing is supported in the CMS, via a panel accessible to Super User users. 
+Log viewing is supported in the CMS, via a panel accessible to Super User users.
 
 These tests will ensure that an Super User user can view the logs and filter the results.
 
@@ -511,7 +513,7 @@ These tests will ensure that an Super User user can view the logs and filter the
 1. The amount of logs returned from a query may be too large. If this is the case, reduce the date range of the query.
 2. To produce an optimal amount of logs, complete the previous tests to add `Information` and `Trace` log data.
 
-#### 13.1 Viewing Logs
+#### 1.13.1 Viewing Logs
 Ensures that an Super User user can access the Log Management screen, and that data is loaded.
 
 
@@ -523,7 +525,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Error Type` checkboxes. | The values selected are `Fatal`, `Error`, `Warn` and `Info`. |
 5 | Examine the `Error Reference` text box. | The text box is empty. |
 
-#### 13.2 Filtering Logs
+#### 1.13.2 Filtering Logs
 Ensures that an Super User user can filter logs based on a query or via a direct Error Reference.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -534,6 +536,10 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Click on the `Message` header within the `Log Entries` table. | The entries are ordered by alphabetical ascending. |
 5 | Change the `Date From` value to be larger than the `Date To` value. Click the `Filter` button. | An error message is shown stating that the `Date From` value cannot be equal or greater than the `Date To` value.
 6 | Change the date range to valid values, and click the `Filter` button. | Entries are filtered by the date range provided. |
+
+## 2. User Management
+
+## 3. Meeting Management
 
 ## Results
 ### Test Failures
