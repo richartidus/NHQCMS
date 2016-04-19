@@ -539,6 +539,98 @@ Step | Action | Expected Results | Success (Y/N)
 
 ## 2. User Management
 
+### 2.1 Request Access
+These tests ensure the request access functionality works correctly.
+
+#### 2.1.1 Field Requirements
+> 1. Working Entity
+>    - Required
+> 2. Mil/Civ
+>    - Required if _Working Entity_ is not set to Industry
+> 3. Rank
+>    - Required if _Mil/Civ_ is set to Military
+> 4. Title
+>    - Required if _Working Entity_ is set to Industry or if _Mil/Civ_ is set to Civilian
+> 5. Last Name
+>    - Required
+>    - Max length: 50
+> 6. First Name
+>    - Required
+>    - Max length: 50
+> 7. Nationality
+>    - Required
+> 8. Organisation / Company
+>    - Required if _Working Entity_ is not set to NATO
+>    - Max length: 50
+> 9. NATO Organisation
+>    - Required if _Working Entity_ is set to NATO
+> 10. Support Staff Group
+>    - Required if _NATO Organisation_ is set to NHQC3S
+> 11. Group
+>    - Required if _Working Entity_ is not set to NATO or if _NATO Organisation_ is not set to NHQC3S.
+> 12. User Type
+>    - Required if there is more than one User Type option. User Type options are worked out as shown in the User Type flow chart (see section 2.1.2).
+> 13. Position / Job Title
+>    - Required
+>    - Max length: 50
+> 14. Reason for Request
+>    - Requried
+> 15. Email
+>    - Required
+>    - Must be a valid email address
+> 16. Additional Email
+>    - Optional
+>    - Must be a valid email address
+> 17. NATO / National Communications Network
+>    - Optional
+>    - Can only contains letters, numbers, hyphens and spaces
+> 18. Phone
+>    - Required
+>    - Can only contain numbers
+> 19. Fax
+>    - Optional
+>    - Can only contain numbers
+> 20. Address Line 1
+> 21. Address Line 2
+> 22. Address Line 3
+>    - At least one is required
+>    - Max length: 200
+> 23. City
+>    - Required
+>    - Max length: 200
+> 24. State
+>    - Optional
+>    - Max length: 200
+> 25. ZIP Code
+>    - Required
+>    - Max length: 200
+> 26. Country
+>    - Required
+
+#### 2.1.2 User type flow chart
+```
+graph TB
+A{Which Working Entity?}
+B{Does selected Group have an existing<br/>Head of Delegation for selected Nationality?}
+C{Which NATO Organisation?}
+D[- Head of Delegation<br/>- User]
+E[- Group Manager<br/>- User]
+F[User]
+G{Does selected support staff<br/>have an existing manager?}
+I[Group Manager]
+J[Head of Delegation]
+
+A-->|Industry|B
+A-->|Military|B
+A-->|NATO|C
+B-->|Yes|D
+B-->|No|J
+C-->|NHQC3S|G
+G-->|Yes|E
+G-->|No|I
+C-->|Other|F
+```
+
 ## 3. Meeting Management
 
 ## Results
