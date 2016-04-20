@@ -631,8 +631,8 @@ G-->|No|I
 C-->|Other|F
 ```
 
-#### 2.1.3 Request Access as a Group Manager
-Ensure a new user can request access to the system as a Group Manager.
+#### 2.1.3 Request Access as a Support Staff Group Manager
+Ensure a new user can request access to the system as a Group Manager of a Support Staff.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
