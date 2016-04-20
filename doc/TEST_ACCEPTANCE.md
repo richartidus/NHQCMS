@@ -621,7 +621,7 @@ I[Group Manager]
 J[Head of Delegation]
 
 A-->|Industry|B
-A-->|Military|B
+A-->|National|B
 A-->|NATO|C
 B-->|Yes|D
 B-->|No|J
