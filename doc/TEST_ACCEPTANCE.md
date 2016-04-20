@@ -631,6 +631,30 @@ G-->|No|I
 C-->|Other|F
 ```
 
+#### 2.1.3 Request Access as a Group Manager
+Ensure a new user can request access to the system as a Group Manager.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log out of the system (see test 1.1.2). While logged out of the system navigate to the Log In screen. | The Log In form should be displayed. |
+2 | Click the `Request Access` button. | The Request Access form should be displayed. |
+3 | Attempt to enter invalid data into the form and click the `Send Request` button. Requirements for each field are shown in the Field Requirements (see section 2.1.1). | Error messages should be shown on fields which contain invalid data. |
+4 | Click `Cancel`. | The system should return to the Log In page. |
+5 | Repeat step 2. Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: NHQC3S<br>- Support Staff Group: (Support staff group created in test 1.11.2)<br>- User Type: Group Manager<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@groupmanager.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by all super users. | 
+6 | Click `Close`. | System redirects to the log in page. | 
+7 | Open the email sent to the super user account at the end of step 5. Open the notification link in the email. | System shows the log in page. |
+8 | Log in using the super user credentials provided at the start of the test. | System shows the Pending users page. The request made in step 5 is shown. |
+9 | At the bottom of the request made in step 5 are controls for activating the request. Click `Activate`. | Error is displayed stating `Actual User Type` is required. | 
+10 | At the bottom of the request made in step 5 are controls for activating the request. Set `Actual User Type` to `Group Manager`. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified in step 5. | 
+11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+12 | Open the email sent to the additional email address at the end of step 10. Open the account creation link in the email. | Create Account page is shown. `Username` contains the address of the `Email` field from step 5. | 
+13 | Click `Create Account`. | Password fields show an error stating they are required. | 
+14 | Enter a valid password in the `New Password` field. Enter a different password in the `Confirm Password` field. Click `Create Account`. | Error message is shown on `Confirm Password` stating that the passwords do not match. | 
+15 | Enter an invalid password in the `New Password` field (less than 8 characters). Enter the same password in `Confirm Password`. Click `Create Account`. |  Error messages are shown stating the passwords must be at least 8 characters. | 
+16 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
+17 | Enter the email address from step 5 in `Username`. Enter the password from step 16 in `Password`. Click `Log In`. | System logs in. The email address from step 5 is shown in the top-right corner. | 
+18 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+
 ## 3. Meeting Management
 
 ## Results
