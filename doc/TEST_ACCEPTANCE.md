@@ -597,8 +597,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure a Group manager can start a meeting that is planned.
 
-**Note:**
-1. If a meeting is currently taking place, then a new meeting cannot be started.
+**Note: If a meeting is currently taking place, then a new meeting cannot be started.**
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -613,20 +612,81 @@ Step | Action | Expected Results | Success (Y/N)
 
 
 ### 3.2 Meeting Agenda Management
-#### 3.1.2 Meeting Agenda - Add Section
-#### 3.1.3 Meeting Agenda - Edit Section
-#### 3.1.4 Meeting Agenda - Delete Section
-#### 3.1.5 Meeting Agenda - Add Agenda Item
-#### 3.1.6 Meeting Agenda - Edit Agenda Item
-#### 3.1.7 Meeting Agenda - Delete Agenda Item 
-#### 3.1.8 Meeting Agenda - Add Reference
-#### 3.1.9 Meeting Agenda - Delete Reference
-#### 3.1.10 Meeting Agenda - Add Action
-#### 3.1.11 Meeting Agenda - Edit Action
-#### 3.1.12 Meeting Agenda - Delete Action
-#### 3.1.13 Meeting Agenda - View
-#### 3.1.14 Meeting Agenda - Download Word Document
-#### 3.1.15 Meeting Agenda - Agree Agenda
+
+Once a meeting has been created and is under way, a Group Manager for the meeting may edit the items to be discussed within the agenda for the meeting.
+
+The agenda can be modified via an interface accessible to Group Manager users.
+
+> Prerequisite: User must have the Group Manager role.
+
+### 3.2.1 Meeting Agenda - Manage Meeting
+
+Ensure that a Group Manager can view the `Manage Meeting` page. 
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, navigate to the `Meetings` page for the group that was used in Module `3.2`. Click on the `View Meeting Reports` link for the meeting that was created. | The `Manage Meeting` view is shown. |
+
+### 3.2.2 Meeting Agenda - Manage Agenda
+
+Ensure that a Group Manager can view the `Manage Agenda` page.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Manage Meeting` page, click on the `Meeting Agenda` button. | The `Manage Agenda` page is shown. |
+
+#### 3.2.3 Meeting Agenda - Add Section
+
+Ensure that a Group Manager can add a Section to Agenda for a meeting. 
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Manage Meeting` page, click on the `Add` button within the `Sections` panel. | The `Section Title` and `Position In Agenda` fields are shown within the panel. |
+2 | Click the red cross in the corner of the panel. | The fields are removed from the panel. |
+3 | Click on the 'Add' button within the 'Sections' panel. click the `Save` button. | An error message is shown stating that the `Section Title` field cannot be blank. |
+4 | Add a `Section Title` value, such as `'Introduction'`, and click the `Save` button. | The panel is hidden, and the header is displayed in the right hand of the screen, with the number `'1.'` associated with it. |
+5 | Examine the drop down list included within the `Sections` panel. | The `Section Title` entered in step 4 is shown within the drop down list. |
+6 | Create another Section, changing the `Position In Agenda` value to be `'1'`. | The new Section is positioned above the previously created Section. |
+
+#### 3.2.2 Meeting Agenda - Edit Section
+
+Ensure that a Group manager can edit a Section that has already been added to the Agenda.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, select an added Section via the drop down list within the `Sections` panel. Click the `Edit` button. | The values for the Section are shown, with the header `Edit (Section Name)` shown. |
+2 | Change the `Position in Agenda` value to be a different value. Click the `Update` button. | The Section will be inserted in the order provided in the `Position in Agenda` field. The other section(s) will be moved below. |
+3 | Remove the `Section Title` field value. Click the `Update` button. | An error message is shown stating that the `Section Title` cannot be blank. |
+4 | Change the `Section Title` to be a valid value, and click the `Update` button. | The Section shown within the right panel is updated. |
+
+#### 3.2.3 Meeting Agenda - Delete Section
+
+Ensure that a Group Manager can delete a Section that has been added to the Agenda.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, select an added Section via the drop down list within the `Sections` panel. Click on the `Edit` button. | The values for the Section are shown underneath the `Edit Introduction` header. |
+2 | Click the `Delete` button. | A modal is shown confirming whether to delete the Section. |
+3 | Click the `Cancel` button. | The modal is hidden. |
+4 | Click the `Delete` button once more, and click the `Delete` button within the confirmation modal. | The Section is removed from the right hand panel. |
+5 | Examine the dropdown list within the `Sections` panel. | The value deleted in step 4 is not included within the dropdown list. |
+
+#### 3.2.4 Meeting Agenda - Add Agenda Item
+
+Ensure that a Group Manager can add an Agenda Item to an Agenda.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+#### 3.2.5 Meeting Agenda - Edit Agenda Item
+#### 3.2.6 Meeting Agenda - Delete Agenda Item 
+#### 3.2.7 Meeting Agenda - Add Reference
+#### 3.2.8 Meeting Agenda - Delete Reference
+#### 3.2.9 Meeting Agenda - Add Action
+#### 3.2.10 Meeting Agenda - Edit Action
+#### 3.2.11 Meeting Agenda - Delete Action
+#### 3.2.12 Meeting Agenda - View
+#### 3.2.13 Meeting Agenda - Download Word Document
+#### 3.2.14 Meeting Agenda - Agree Agenda
 
 
 ## Results
