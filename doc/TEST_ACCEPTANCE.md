@@ -723,6 +723,27 @@ Step | Action | Expected Results | Success (Y/N)
 10 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
 11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 
+#### 2.1.7 Request Access as a User
+Ensure a new user can request access to the system as a national / industry user.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the `Request Access` button. | The Request Access form should be displayed. |
+2 | Enter the following values:<br>- Working Entity: National<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Nation created in test 1.9.2)<br>- Organisation / Company: (Any value)<br>- Group: (Group created in test 1.12.2)<br>- User Type: User<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by the head of delegation created in test 2.1.6. | 
+3 | Click `Close`. | System redirects to the log in page. | 
+4 | Open the email sent to the head of delegation account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the email and password for the head of delegation account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for approving the request. Set `Actual User Type` to `User`. Click `Approve`. | Success message is shown. An email is recieved by the group manager created in test 2.1.3. | 
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+8 | Open the email sent to the group manager account at the end of step 6. Open the notification link in the email. | System shows the log in page. |
+9 | Log in using the email and password for the group manager account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
+10 | At the bottom of the request made in step 2 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified in step 2. | 
+11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+12 | Open the email sent to the additional email address at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the address of the `Email` field from step 2. | 
+13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the username and password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
+14 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
+15 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+
 ## 3. Meeting Management Module
 
 ### 3.1 Meeting Management
