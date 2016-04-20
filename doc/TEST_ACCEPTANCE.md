@@ -651,8 +651,8 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Click `Create Account`. | Password fields show an error stating they are required. | 
 14 | Enter a valid password in the `New Password` field. Enter a different password in the `Confirm Password` field. Click `Create Account`. | Error message is shown on `Confirm Password` stating that the passwords do not match. | 
 15 | Enter an invalid password in the `New Password` field (less than 8 characters). Enter the same password in `Confirm Password`. Click `Create Account`. |  Error messages are shown stating the passwords must be at least 8 characters. | 
-16 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
-17 | Enter the email address from step 5 in `Username`. Enter the password from step 16 in `Password`. Click `Log In`. | System logs in. The email address from step 5 is shown in the top-right corner. | 
+16 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the username and password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
+17 | Enter the email address from step 16 in `Username`. Enter the password from step 16 in `Password`. Click `Log In`. | System logs in. The email address from step 16 is shown in the top-right corner. | 
 18 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 
 ## 3. Meeting Management Module
