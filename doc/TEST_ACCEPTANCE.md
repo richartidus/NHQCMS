@@ -538,6 +538,216 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Change the date range to valid values, and click the `Filter` button. | Entries are filtered by the date range provided. |
 
 ## 2. User Management
+These tests ensure that the user management modules of the CMS work correctly.
+
+### 2.1 Request Access
+These tests ensure the request access functionality works correctly.
+
+#### 2.1.1 Field Requirements
+> 1. Working Entity
+>    - Required
+> 2. Mil/Civ
+>    - Required if _Working Entity_ is not set to Industry
+> 3. Rank
+>    - Required if _Mil/Civ_ is set to Military
+> 4. Title
+>    - Required if _Working Entity_ is set to Industry or if _Mil/Civ_ is set to Civilian
+> 5. Last Name
+>    - Required
+>    - Max length: 50
+> 6. First Name
+>    - Required
+>    - Max length: 50
+> 7. Nationality
+>    - Required
+> 8. Organisation / Company
+>    - Required if _Working Entity_ is not set to NATO
+>    - Max length: 50
+> 9. NATO Organisation
+>    - Required if _Working Entity_ is set to NATO
+> 10. Support Staff Group
+>    - Required if _NATO Organisation_ is set to NHQC3S
+> 11. Group
+>    - Required if _Working Entity_ is not set to NATO or if _NATO Organisation_ is not set to NHQC3S.
+> 12. User Type
+>    - Required if there is more than one User Type option. User Type options are worked out as shown in the User Type flow chart (see section 2.1.2).
+> 13. Position / Job Title
+>    - Required
+>    - Max length: 50
+> 14. Reason for Request
+>    - Requried
+> 15. Email
+>    - Required
+>    - Must be a valid email address
+> 16. Additional Email
+>    - Optional
+>    - Must be a valid email address
+> 17. NATO / National Communications Network
+>    - Optional
+>    - Can only contains letters, numbers, hyphens and spaces
+> 18. Phone
+>    - Required
+>    - Can only contain numbers
+> 19. Fax
+>    - Optional
+>    - Can only contain numbers
+> 20. Address Line 1
+> 21. Address Line 2
+> 22. Address Line 3
+>    - At least one is required
+>    - Max length: 200
+> 23. City
+>    - Required
+>    - Max length: 200
+> 24. State
+>    - Optional
+>    - Max length: 200
+> 25. ZIP Code
+>    - Required
+>    - Max length: 200
+> 26. Country
+>    - Required
+
+#### 2.1.2 User type flow chart
+```
+graph TB
+A{Which Working Entity?}
+B{Does selected Group have an existing<br/>Head of Delegation for selected Nationality?}
+C{Which NATO Organisation?}
+D[- Head of Delegation<br/>- User]
+E[- Group Manager<br/>- User]
+F[User]
+G{Does selected support staff<br/>have an existing manager?}
+I[Group Manager]
+J[Head of Delegation]
+
+A-->|Industry|B
+A-->|National|B
+A-->|NATO|C
+B-->|Yes|D
+B-->|No|J
+C-->|NHQC3S|G
+G-->|Yes|E
+G-->|No|I
+C-->|Other|F
+```
+
+#### 2.1.3 Request Access as a Support Staff Group Manager
+Ensure a new user can request access to the system as a Group Manager of a Support Staff.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log out of the system (see test 1.1.2). While logged out of the system navigate to the Log In screen. | The Log In form should be displayed. |
+2 | Click the `Request Access` button. | The Request Access form should be displayed. |
+3 | Attempt to enter invalid data into the form and click the `Send Request` button. Requirements for each field are shown in the Field Requirements (see section 2.1.1). | Error messages should be shown on fields which contain invalid data. |
+4 | Click `Cancel`. | The system should return to the Log In page. |
+5 | Repeat step 2. Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: NHQC3S<br>- Support Staff Group: (Support staff group created in test 1.11.2)<br>- User Type: Group Manager<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@supportstaffmanager.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by all super users. | 
+6 | Click `Close`. | System redirects to the log in page. | 
+7 | Open the email sent to the super user account at the end of step 5. Open the notification link in the email. | System shows the log in page. |
+8 | Log in using the super user credentials provided at the start of the test. | System shows the Pending users page. The request made in step 5 is shown. |
+9 | At the bottom of the request made in step 5 are controls for activating the request. Click `Activate`. | Error is displayed stating `Actual User Type` is required. | 
+10 | At the bottom of the request made in step 5 are controls for activating the request. Set `Actual User Type` to `Group Manager`. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified in step 5. | 
+11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+12 | Open the email sent to the additional email address at the end of step 10. Open the account creation link in the email. | Create Account page is shown. `Username` contains the address of the `Email` field from step 5. | 
+13 | Click `Create Account`. | Password fields show an error stating they are required. | 
+14 | Enter a valid password in the `New Password` field. Enter a different password in the `Confirm Password` field. Click `Create Account`. | Error message is shown on `Confirm Password` stating that the passwords do not match. | 
+15 | Enter an invalid password in the `New Password` field (less than 8 characters). Enter the same password in `Confirm Password`. Click `Create Account`. |  Error messages are shown stating the passwords must be at least 8 characters. | 
+16 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the username and password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
+17 | Enter the email address from step 16 in `Username`. Enter the password from step 16 in `Password`. Click `Log In`. | System logs in. The email address from step 16 is shown in the top-right corner. | 
+18 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+
+#### 2.1.4 Request Access as a Support Staff User
+Ensure a new user can request access to the system as a User of a Support Staff.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the `Request Access` button. | The Request Access form should be displayed. |
+2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: NHQC3S<br>- Support Staff Group: (Support staff group created in test 1.11.2)<br>- User Type: User<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@supportstaffuser.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by the group manager created in test 2.1.3. | 
+3 | Click `Close`. | System redirects to the log in page. | 
+4 | Open the email sent to the group manager account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the email and password for the group manager account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for activating the request. Set `Actual User Type` to `User`. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified in step 2. | 
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+8 | Open the email sent to the additional email address at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the address of the `Email` field from step 2. | 
+9 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the username and password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
+10 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
+11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+
+#### 2.1.5 Request Access as a NATO User (non-NHQC3S)
+Ensure a new user can request access to the system as a User who works for NATO.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the `Request Access` button. | The Request Access form should be displayed. |
+2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: (Any value which is not NHQC3S)<br>- Group: (Group created in test 1.12.2)<br>- User Type: User<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@natouser.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by the group manager created in test 2.1.3. | 
+3 | Click `Close`. | System redirects to the log in page. | 
+4 | Open the email sent to the group manager account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the email and password for the group manager account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for activating the request. Set `Actual User Type` to `User`. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified in step 2. | 
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+8 | Open the email sent to the additional email address at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the address of the `Email` field from step 2. | 
+9 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the username and password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
+10 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
+11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+
+#### 2.1.6 Request Access as a Head of Delegation
+Ensure a new user can request access to the system as a Head of Delegation.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the `Request Access` button. | The Request Access form should be displayed. |
+2 | Enter the following values:<br>- Working Entity: National<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Nation created in test 1.9.2)<br>- Organisation / Company: (Any value)<br>- Group: (Group created in test 1.12.2)<br>- User Type: Head of Delegation<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@headofdelegation.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by the group manager created in test 2.1.3. | 
+3 | Click `Close`. | System redirects to the log in page. | 
+4 | Open the email sent to the group manager account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the email and password for the group manager account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for activating the request. Set `Actual User Type` to `Head of Delegation`. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified in step 2. | 
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+8 | Open the email sent to the additional email address at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the address of the `Email` field from step 2. | 
+9 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the username and password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
+10 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
+11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+
+#### 2.1.7 Request Access as a User
+Ensure a new user can request access to the system as a national / industry user.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the `Request Access` button. | The Request Access form should be displayed. |
+2 | Enter the following values:<br>- Working Entity: National<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Nation created in test 1.9.2)<br>- Organisation / Company: (Any value)<br>- Group: (Group created in test 1.12.2)<br>- User Type: User<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by the head of delegation created in test 2.1.6. | 
+3 | Click `Close`. | System redirects to the log in page. | 
+4 | Open the email sent to the head of delegation account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the email and password for the head of delegation account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for approving the request. Set `Actual User Type` to `User`. Click `Approve`. | Success message is shown. An email is recieved by the group manager created in test 2.1.3. | 
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+8 | Open the email sent to the group manager account at the end of step 6. Open the notification link in the email. | System shows the log in page. |
+9 | Log in using the email and password for the group manager account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
+10 | At the bottom of the request made in step 2 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified in step 2. | 
+11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+12 | Open the email sent to the additional email address at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the address of the `Email` field from step 2. | 
+13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the username and password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
+14 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
+15 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+
+#### 2.1.8 Add Group as Group Manager
+This test ensures existing group managers of the system can add an additional group to their accounts.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a new Group for the user to join (see test 1.12.2). | A new group is created for the purpose of this test. |
+2 | Request access as a new support staff manager for the group created in step 1 (see test 2.1.3). | The group created in step 1 has a manager. | 
+3 | Log in to the system using the credentials for the group manager created in test 2.1.3. | The home page is shown. | 
+4 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. The group created in step 1 should be listed. | 
+5 | Click the `Request Access` button next to the group created in step 1. | The Request Access screen is shown. | 
+6 | Click `Send Request`. | All fields show an error stating they are required. |
+7 | Set `User Type` to `Group Manager`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in step 2. | 
+8 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+9 | Open the email sent to the group manager account at the end of step 7. Open the notification link in the email. | System shows the log in page. |
+10 | Log in using the email and password for the group manager account created in step 2. | System shows the Pending users page. The request made in step 6 is shown. |
+11 | At the bottom of the request made in step 6 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
+12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+13 | Log in to the system using the credentials for the group manager created in test 2.1.3. | The home page is shown. | 
+14 | In the nav bar click `My Groups`. | The added group is listed. | 
+15 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 
 ## 3. Meeting Management Module
 
@@ -687,7 +897,6 @@ Step | Action | Expected Results | Success (Y/N)
 #### 3.2.12 Meeting Agenda - View
 #### 3.2.13 Meeting Agenda - Download Word Document
 #### 3.2.14 Meeting Agenda - Agree Agenda
-
 
 ## Results
 ### Test Failures
