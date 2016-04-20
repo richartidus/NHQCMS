@@ -672,23 +672,6 @@ Step | Action | Expected Results | Success (Y/N)
 10 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
 11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 
-#### 2.1.4 Request Access as a Support Staff User
-Ensure a new user can request access to the system as a User of a Support Staff.
-
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-1 | Click the `Request Access` button. | The Request Access form should be displayed. |
-2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: NHQC3S<br>- Support Staff Group: (Support staff group created in test 1.11.2)<br>- User Type: User<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@supportstaffuser.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by the group manager created in test 2.1.3. | 
-3 | Click `Close`. | System redirects to the log in page. | 
-4 | Open the email sent to the group manager account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
-5 | Log in using the email and password for the group manager account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
-6 | At the bottom of the request made in step 2 are controls for activating the request. Set `Actual User Type` to `User`. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified in step 2. | 
-7 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-8 | Open the email sent to the additional email address at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the address of the `Email` field from step 2. | 
-9 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the username and password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
-10 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
-11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-
 #### 2.1.5 Request Access as a NATO User (non-NHQC3S)
 Ensure a new user can request access to the system as a User who works for NATO.
 
