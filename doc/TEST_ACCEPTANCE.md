@@ -538,6 +538,7 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Change the date range to valid values, and click the `Filter` button. | Entries are filtered by the date range provided. |
 
 ## 2. User Management
+These tests ensure that the user management modules of the CMS work correctly.
 
 ### 2.1 Request Access
 These tests ensure the request access functionality works correctly.
