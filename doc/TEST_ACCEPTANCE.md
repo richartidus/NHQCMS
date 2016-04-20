@@ -42,7 +42,7 @@ Witness Organisation | **~~borwell Ltd~~**
 
 Detail | Value
 :---|:---
-Location | **~~borwell Ltd, Mavlern Office~~**
+Location | **~~borwell Ltd, Malvern Office~~**
 Started Date | **~~DD/MM/YYYY~~**
 Finished Date | **~~DD/MM/YYYY~~**
 
