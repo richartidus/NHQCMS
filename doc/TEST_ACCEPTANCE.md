@@ -728,8 +728,8 @@ Step | Action | Expected Results | Success (Y/N)
 14 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
 15 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 
-#### 2.1.8 Add Group as Group Manager
-This test ensures existing group managers of the system can add an additional group to their accounts.
+#### 2.1.8 Add Group as Group Manager joining as Group Manager
+This test ensures existing group managers of the system can add an additional group to their account with a user type of group manager.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
