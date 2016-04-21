@@ -1,36 +1,45 @@
-﻿using System.Web.Mvc;
+﻿using System;
+using System.Web;
+using System.Web.Mvc;
 
 namespace Nato.Cms.Domain.Services.UrlService
 {
     /// <summary>
-    /// Url Service for use in Mvc projects
+    /// Generates URLs within MVC projects.
     /// </summary>
     public class MvcUrlService : IUrlService
     {
         /// <summary>
-        /// Url helper
+        /// MVC <see cref="UrlHelper"/> for the current request context.
         /// </summary>
-        private readonly UrlHelper m_urlHelper;
+        private readonly UrlHelper _urlHelper;
 
         /// <summary>
-        /// Constructor
+        /// The URI of the request from which the URLs are being generated from.
         /// </summary>
-        /// <param name="urlHelper">Url helper this class will use to create Urls</param>
-        public MvcUrlService(UrlHelper urlHelper)
+        private readonly Uri _requestUri;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MvcUrlService"/> class.
+        /// </summary>
+        /// <param name="httpRequest">Request within which the URLs will be generated.</param>
+        public MvcUrlService(HttpRequest httpRequest)
         {
-            m_urlHelper = urlHelper;
+            _urlHelper = new UrlHelper(httpRequest.RequestContext);
+            _requestUri = httpRequest.Url;
         }
 
         /// <summary>
-        /// Gets the absolute url for a controller action
+        /// Gets the absolute URL for a controller action.
         /// </summary>
-        /// <param name="controller">Name of Controller</param>
-        /// <param name="action">Name of action</param>
-        /// <param name="routeValues">Additional route value</param>
-        /// <returns>Absolute url</returns>
+        /// <param name="controller">Name of controller.</param>
+        /// <param name="action">Name of action.</param>
+        /// <param name="routeValues">Additional route values.</param>
+        /// <returns>Absolute URL.</returns>
         public string GetAbsoluteUrl(string controller, string action, object routeValues = null)
         {
-            var absoluteUrl = m_urlHelper.Action(action, controller, routeValues, "https");
+            var absoluteUrl =
+                $"{_requestUri.Scheme}://{_requestUri.Authority}{_urlHelper.Action(action, controller, routeValues)}";
 
             if (absoluteUrl != null)
             {
