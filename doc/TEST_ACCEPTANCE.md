@@ -728,8 +728,8 @@ Step | Action | Expected Results | Success (Y/N)
 14 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
 15 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 
-#### 2.1.8 Add Group as Group Manager joining as Group Manager
-This test ensures existing group managers of the system can add an additional group to their account with a user type of group manager.
+#### 2.1.8 Add Group as Support Staff Group Manager joining as Group Manager
+This test ensures existing support staff managers of the system can add an additional group to their account with a user type of group manager.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -749,8 +749,8 @@ Step | Action | Expected Results | Success (Y/N)
 14 | In the nav bar click `My Groups`. | The added group is listed. | 
 15 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 
-#### 2.1.9 Add Group as Group Manager joining as User
-This test ensures existing group managers of the system can add an additional group to their account with a user type of user.
+#### 2.1.9 Add Group as Support Staff Group Manager joining as User
+This test ensures existing support staff managers of the system can add an additional group to their account with a user type of user.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
