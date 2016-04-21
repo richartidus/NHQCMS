@@ -22,7 +22,8 @@ namespace Nato.Cms.Domain.Services.UrlService
         /// <summary>
         /// Initializes a new instance of the <see cref="MvcUrlService"/> class.
         /// </summary>
-        /// <param name="httpRequest">Request within which the URLs will be generated.</param>
+        /// <param name="urlHelper">URL helper to use generate relative URLs to actions.</param>
+        /// <param name="requestUri">URI of the request generating the URLs.</param>
         public MvcUrlService(UrlHelper urlHelper, Uri requestUri)
         {
             _urlHelper = urlHelper;
