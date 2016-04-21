@@ -891,20 +891,118 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click the red cross in the corner of the `Add New Agenda Item` panel. | New Agenda Item fields are removed from the panel. |
 3 | Click the `Add` button within the `Agenda Item` panel. Click the `Save` button. | An error message is shown stating that the `Agenda Title` field cannot be blank. |
 4 | Enter the `Agenda Title` value of `'Apologies on Behalf'`. Click the `Save` button. | The Agenda Item is add to the preview panel on the right of the screen. |
+5 | Create an additional Agenda Item with the `Position in Agenda` value of `'1'`. | The Agenda Item is placed above the Agenda Item created in step 4. |
 
 #### 3.2.5 Meeting Agenda - Edit Agenda Item
 
 Ensure that a Group Manager can edit an Agenda Item that has already been created.
 
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. Click the `Edit` button. | The values for the Agenda Item are shown within the panel. |
+2 | Change the `Agenda Title` value, and click the `Update` button within the `Agenda Item` panel. | The values are hidden, and the name of the Agenda Item is shown within the drop down list, and in the preview screen on the right of the screen. |
+3 | Change the `Position in Agenda` value to be later or before another Agenda Item. Click the `Update` button. | The Agenda Item is moved to the order specified. |
+
 #### 3.2.6 Meeting Agenda - Delete Agenda Item 
+
+Ensure that a Group Manager can delete an Agenda Item that has already been created.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. Click the `Edit` button. | The values for the Agenda Item are shown within the panel. |
+2 | Click the `Delete` button within the panel. | A confirmation modal is shown asking to confirm the deletion operation. |
+3 | Click the `Cancel` button within the modal. | The mdodal is hidden from the page. |
+4 | Click the `Delete` button within the panel, and the `Delete` button within the confirmation modal. | The Agenda Item is removed from the drop-down list within the `Agenda Item` panel, and from the preview area on the right of the screen. |
+
 #### 3.2.7 Meeting Agenda - Add Reference
+
+Ensure that a Group Manager can add a Reference to an Agenda. 
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. | The `References` panel is shown. |
+2 | Examine the `Filter By Group` field. | The drop down list is populated with all groups within the CMS. |
+3 | Examine the `Filter By Type` field. | The different types of documents are displayed within the drop down list. |
+4 | Examine the `Document` field. | The documents within the `Group` and `Type` selected are displayed within the drop down list. |
+5 | Select a `Group` that has documents associated to it (The `'TDL CAT'` group is an example of this.). Select a type of document, such as the `'Working Paper'` type. Select a `Document`, provide an `Order` of `'1'`, and click the `Add` button. |  The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
+6 | Create a new Reference, providing an Order of `'1'`. | The new Reference is added, placed above the Reference created in step 5. |
+
 #### 3.2.8 Meeting Agenda - Delete Reference
+
+Ensure that a Group Manager can delete a Reference that has already been created.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda Item within a Section that contains references. | The `References` panel is shown. |
+2 | Click on the `Delete` button for one of the references shown. | A modal is shown asking for confirmation of the delete action. | 
+3 | Click on the `Cancel` button within the `Confirm Removal` modal. | The modal is hidden. |
+4 | Click on the `Delete` button for one of the references shown, and click the `Delete` button within the `Confirm Removal` modal. | The Reference is removed from the list below the `References` panel, and is also removed from the preview panel on the right of the page. |
+
 #### 3.2.9 Meeting Agenda - Add Action
+
+Ensure that a Group Manager can add an Action to an Agenda.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. | The `Actions` panel is shown. |
+2 | Click the `Add` button within the `Actions` panel. An error message is shown stating that the `Title` field cannot be blank. |
+3 | Enter a `Title` value, and click the `Add` button. | The Action is added to the list of actions within the `Actions` panel, and is also added to the preview area to the right of the page. |
+4 | Create another Action, with a Position of `'1'`. | The Action is created, but is placed above the Action created in step 3. |
+
 #### 3.2.10 Meeting Agenda - Edit Action
+
+Ensure that a Group Manager can edit an Action already created for an Agenda.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda Item within a Section, that contains Actions. | The `Actions` panel is shown. |
+2 | For one of the Actions, click the `Edit`. | A modal is shown containing the values for the Action. |
+3 | Change the value of the `Description` field, and click the `Close` button. | The modal is hidden, and the Action has not been modified. |
+4 | Click the `Edit` button, and remove the `Description` field value. Click the `Update` button. | An error message is shown within the modal stating that the `Description` field cannot be blank. |
+5 | Change the `Position` button to be less or more than an Action that already exists for the Agenda Item. Click the `Update` button. | The Action is re-ordered within the list in the `Actions` panel. Also, the Action is reordered in the preview panel on the right of the page. |
+6 | Clikc the `Edit` button, and change the `Title` value for the Action. Click the `Update` button. | The Action's `Title` is updated within the list in the `Actions` panel. Also, the Action's `Title` within the preview panel on the right of the page is also updated. |
+
+
 #### 3.2.11 Meeting Agenda - Delete Action
-#### 3.2.12 Meeting Agenda - View
+
+Ensure that a Group Manager can delete an Action already created for an Agenda.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda item within a Section, that contains Actions. | The `Actions` panel is shown. |
+2 | Click on the `Delete` button for one of the Actions. | A modal is shown asking for confirmation of the delete action. |
+3 | Click on the `Cancel` button within the `Confirm Removal` modal. | The modal is hidden. |
+4 | Click on the `Delete` button for one of the references shown, and click the `Delete` button within the `Confirm Removal` modal. | the Action is removed from the list below the `Actions` panel, and is also removed from the preview panel on the right of the page. |
+
+#### 3.2.12 Meeting Agenda - View Agenda
+
+Ensure that a Group Manager can view an Agenda, containing all of the elements that have been added to it.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Manage Agenda for Meeting` page, click on the `View Agenda` button. | A new window is opened, containing a plain text representation of the Agenda within the page. |
+2 | Return to the `Manage Meeting` page, and click on the `Meeting Agenda` button underneath the `View Meeting Reports` header. | The same page is shown as in step 2. |
+ 
 #### 3.2.13 Meeting Agenda - Download Word Document
+
+Ensure that a Group Manager can download a copy of the Agenda in a Word document.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Manage Agenda for Meeting` page, click on the `Download Agenda Document` button. | A word document is downloaded. |
+2 | Examine the Word document downloaded in step 1. | The Word Document contains the same headers as defined in the Agenda configuration. |
+3 | Navigate to the `View Agenda` page, by clicking on the `View Agenda` button within the `Manage Agenda For Meeting` page. | The Agenda is shown in plain text. |
+4 | Click on the `Download As Word Document` button. | A word document is downloaded. |
+5 | Examine the Word document downloaded in step 4. | The Word document contains the same headers as defined in the `View Agenda` page. |
+
 #### 3.2.14 Meeting Agenda - Agree Agenda
+
+Ensure that a Group Manager can agree the Agenda and use it as a template for the Record of Meeting. 
+
+**Note: It is only possible to agree the Agenda if the meeting start-end date contains the current date. If this is not the case, modify the meeting start-end dates. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
 
 ## Results
 ### Test Failures
