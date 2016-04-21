@@ -877,6 +877,23 @@ Step | Action | Expected Results | Success (Y/N)
 11 | In the nav bar click `My Groups`. | The added group is listed. | 
 12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 
+#### 2.1.16 Add Group as User joining as a User
+This test ensures existing User of the system can add an additional group to their account with a user type of User.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system using the credentials for the User created in test 2.1.7. | The home page is shown. | 
+2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. The group created in test 2.1.9 step 1 should be listed. | 
+3 | Click the `Request Access` button next to the group created in test 2.1.9 step 1. | The Request Access screen is shown. | 
+4 | Set `User Type` to `User`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in test 2.1.9 step 2. | 
+5 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+6 | Open the email sent to the group manager account at the end of step 4. Open the notification link in the email. | System shows the log in page. |
+7 | Log in using the email and password for the group manager account created in test 2.1.9 step 1. | System shows the Pending users page. The request made in step 4 is shown. |
+8 | At the bottom of the request made in step 4 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
+9 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+10 | Log in to the system using the credentials for the user created in test 2.1.7. | The home page is shown. | 
+11 | In the nav bar click `My Groups`. | The added group is listed. | 
+12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 
 
 ## 3. Meeting Management Module
