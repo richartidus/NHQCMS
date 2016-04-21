@@ -1167,6 +1167,57 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click the `Close` button. | The modal is hidden, and the agenda is not agreed. |
 3 | Click the `Agree Agenda` button, and the `Confirm` button within the modal. | The `Record of Meeting` page is shown, and the agenda is agreed. |
 
+### 3.3 Record of Meeting Management
+
+A Record of Meeting is a processing of logging the interactions in a meeting, including comments on items raised in the Agenda, and raising Action Items. 
+
+In order for a Record of Meeting to be underway, the Agenda for the meeting must be agreed by the Group Manager.
+
+#### 3.3.1 Record of Meeting - View
+
+Ensure that a Group Manager can view the Record of Meeting page.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, navigate to the `Manage Meetings` page. | If the Agenda has been agreed, a button will be shown labelled `Record of Meeting`. |
+2 | Click on the `Record of Meeting` button. | The `Record of Meeting` page is shown, which details the Agenda that has been agreed. |
+
+#### 3.3.2 Record of Meeting - Add Section Comments
+
+Ensure a Group manager can add Section comments.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, navigate to the `Record of Meeting ` page. Under the `Sections` panel, click on the `Insert Meeting Comments` button. | A modal is shown for inserting comments into the Section. |
+2 | Enter text into the field, and click the `Close` button. | The modal is hidden, and no comment is added to the Section. |
+3 | Click the `Insert Meeting Comments` button, and enter text into the field. Click the `Save` button. | The modal is hidden, and the comment is added underneath the relevant Section within the preview panel on the right of the screen. |
+4 | Add another comment, placing it on a new line within the comment field. | The comment is added to the relevant Section within the preview window, with a number indicating which comment is which. |
+
+#### 3.3.3 Record of Meeting - Add Agenda Item Comments
+
+Ensure a Group Manager can add Agenda Item comments.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, navigate to the `Record of Meeting ` page. Under the `Agenda Items` panel, click on the `Insert Meeting Comments` button. | A modal is shown for inserting comments into the Agenda Item. |
+2 | Enter text into the field, and click the `Close` button. | The modal is hidden, and no comment is added to the Agenda Item. |
+3 | Click the `Insert Meeting Comments` button, and enter text into the field. Click the `Save` button. | The modal is hidden, and the comment is added underneath the relevant Agenda Item within the preview panel on the right of the screen. |
+4 | Add another comment, placing it on a new line within the comment field. | The comment is added to the relevant Agenda Item within the preview window, with a number indicating which comment is which. |
+
+#### 3.3.4 Record of Meeting - Add Action Comments
+
+Ensure a Group Manager can add Action comments.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, navigate to the `Record of Meeting ` page. Under the `Actions` panel, click on the `Insert Meeting Comments` button. | A modal is shown for inserting comments into the Action. |
+2 | Enter text into the field, and click the `Close` button. | The modal is hidden, and no comment is added to the Action. |
+3 | Click the `Insert Meeting Comments` button, and enter text into the field. Click the `Save` button. | The modal is hidden, and the comment is added underneath the relevant Action within the preview panel on the right of the screen. |
+4 | Add another comment, placing it on a new line within the comment field. | The comment is added to the relevant Action within the preview window, with a number indicating which comment is which. |
+
+
+#### 3.3.5 Record of Meeting
+
 ## Results
 ### Test Failures
 
