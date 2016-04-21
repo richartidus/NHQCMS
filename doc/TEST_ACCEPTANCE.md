@@ -823,6 +823,24 @@ Step | Action | Expected Results | Success (Y/N)
 11 | In the nav bar click `My Groups`. | The added group is listed. | 
 12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 
+#### 2.1.13 Add Group as Head of Delegation joining as a Head of Delegation
+This test ensures existing Head of Delegation users of the system can add an additional group to their account with a user type of Head of Delegation.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system using the credentials for the Head of Delegation user created in test 2.1.6. | The home page is shown. | 
+2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. The group created in test 2.1.8 step 1 should be listed. | 
+3 | Click the `Request Access` button next to the group created in test 2.1.8 step 1. | The Request Access screen is shown. | 
+4 | Set `User Type` to `Head of Delegation`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in test 2.1.8 step 2. | 
+5 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+6 | Open the email sent to the group manager account at the end of step 4. Open the notification link in the email. | System shows the log in page. |
+7 | Log in using the email and password for the group manager account created in test 2.1.8 step 1. | System shows the Pending users page. The request made in step 4 is shown. |
+8 | At the bottom of the request made in step 4 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
+9 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+10 | Log in to the system using the credentials for the user created in test 2.1.6. | The home page is shown. | 
+11 | In the nav bar click `My Groups`. | The added group is listed. | 
+12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+
 ## 3. Meeting Management Module
 
 ### 3.1 Meeting Management
@@ -961,15 +979,7 @@ Ensure that a Group Manager can add an Agenda Item to an Agenda.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select a section within the `Sections` panel. Click the `Add` button within the `Agenda Item` panel. | Fields for adding a new Agenda Item are shown, under the header `Add New Agenda Item`. |
-2 | Click the red cross in the corner of the `Add New Agenda Item` panel. | New Agenda Item fields are removed from the panel. |
-3 | Click the `Add` button within the `Agenda Item` panel. Click the `Save` button. | An error message is shown stating that the `Agenda Title` field cannot be blank. |
-4 | Enter the `Agenda Title` value of `'Apologies on Behalf'`. Click the `Save` button. | The Agenda Item is add to the preview panel on the right of the screen. |
-
 #### 3.2.5 Meeting Agenda - Edit Agenda Item
-
-Ensure that a Group Manager can edit an Agenda Item that has already been created.
-
 #### 3.2.6 Meeting Agenda - Delete Agenda Item 
 #### 3.2.7 Meeting Agenda - Add Reference
 #### 3.2.8 Meeting Agenda - Delete Reference
