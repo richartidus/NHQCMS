@@ -543,6 +543,17 @@ These tests ensure that the user management modules of the CMS work correctly.
 ### 2.1 Request Access
 These tests ensure the request access functionality works correctly.
 
+#### Users Created
+
+ _ | Test 2.1.3 | Test 2.1.4 | Test 2.1.5 | Test 2.1.6 | Test 2.1.7
+:--|:--|:--|:--|:--|:--
+Username / Email | 
+Password | 
+Role | Support Staff Manager | Support Staff User | NATO User | Head of Delegation | User
+Nationality | N/A | N/A | N/A | | 
+Support Staff | | | N/A | N/A | N/A
+Group | 
+
 #### 2.1.1 Field Requirements
 > 1. Working Entity
 >    - Required
