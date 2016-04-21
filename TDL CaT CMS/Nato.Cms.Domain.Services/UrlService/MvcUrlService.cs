@@ -38,15 +38,8 @@ namespace Nato.Cms.Domain.Services.UrlService
         /// <returns>Absolute URL.</returns>
         public string GetAbsoluteUrl(string controller, string action, object routeValues = null)
         {
-            var absoluteUrl =
-                $"{_requestUri.Scheme}://{_requestUri.Authority}{_urlHelper.Action(action, controller, routeValues)}";
-
-            if (absoluteUrl != null)
-            {
-                absoluteUrl = absoluteUrl.Replace(" ", "%20");
-            }
-
-            return absoluteUrl;
+            return $"{_requestUri.Scheme}://{_requestUri.Authority}{_urlHelper.Action(action, controller, routeValues)}"
+                .Replace(" ", "%20");
         }
     }
 }
