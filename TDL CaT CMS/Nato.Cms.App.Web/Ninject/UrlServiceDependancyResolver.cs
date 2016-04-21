@@ -1,4 +1,5 @@
 ﻿using System.Web;
+using System.Web.Mvc;
 using Nato.Cms.Domain.Services.UrlService;
 using Ninject.Modules;
 using Ninject.Web.Common;
@@ -19,7 +20,8 @@ namespace Nato.Cms.App.Web.Ninject
         public override void Load()
         {
             Bind<IUrlService>()
-                .ToMethod(context => new MvcUrlService(HttpContext.Current.Request))
+                .ToMethod(ninjectContext =>
+                    new MvcUrlService(new UrlHelper(HttpContext.Current.Request.RequestContext), HttpContext.Current.Request.Url))
                 .InRequestScope();
         }
     }
