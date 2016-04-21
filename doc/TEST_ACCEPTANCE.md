@@ -1163,6 +1163,9 @@ Ensure that a Group Manager can agree the Agenda and use it as a template for th
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Manage Agenda for Meeting` page, click on the `Agree Agenda` button. | A modal is shown confirming whether the agenda should be agreed. |
+2 | Click the `Close` button. | The modal is hidden, and the agenda is not agreed. |
+3 | Click the `Agree Agenda` button, and the `Confirm` button within the modal. | The `Record of Meeting` page is shown, and the agenda is agreed. |
 
 ## Results
 ### Test Failures
