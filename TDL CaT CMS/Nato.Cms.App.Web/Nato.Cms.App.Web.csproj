@@ -455,7 +455,7 @@
     <Compile Include="Models\SubmissionMeetingListViewModel.cs" />
     <Compile Include="Models\ZipFileErrorLogViewModel.cs" />
     <Compile Include="Ninject\NotificationServiceDependancyResolver.cs" />
-    <Compile Include="Ninject\UrlServiceDependancyResolver.cs" />
+    <Compile Include="Ninject\UrlServiceDependencyResolver.cs" />
     <Compile Include="Ninject\MailHandlerDependancyResolver.cs" />
     <Compile Include="Models\ReportReferencesViewModel.cs" />
     <Compile Include="Models\ReportSectionHeaderViewModel.cs" />
