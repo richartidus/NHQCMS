@@ -749,6 +749,20 @@ Step | Action | Expected Results | Success (Y/N)
 14 | In the nav bar click `My Groups`. | The added group is listed. | 
 15 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 
+#### 2.1.9 Add Group as Group Manager joining as User
+This test ensures existing group managers of the system can add an additional group to their account with a user type of user.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a new Group for the user to join (see test 1.12.2). | A new group is created for the purpose of this test. |
+2 | Request access as a new support staff manager for the group created in step 1 (see test 2.1.3). | The group created in step 1 has a manager. | 
+3 | Log in to the system using the credentials for the group manager created in test 2.1.3. | The home page is shown. | 
+4 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. The group created in step 1 should be listed. | 
+5 | Click the `Request Access` button next to the group created in step 1. | The Request Access screen is shown. | 
+6 | Set `User Type` to `User`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in step 2. | 
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+8 | Open the email sent to the group manager account at the end of step 7. Open the notification link in the email. | System shows the log in page. |
+9 | Log in using the email and password for the group manager account created in step 2. | System shows the Pending users page. The request made in step 6 is shown. |
 11 | At the bottom of the request made in step 6 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
 12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 13 | Log in to the system using the credentials for the group manager created in test 2.1.3. | The home page is shown. | 
