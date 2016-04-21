@@ -887,7 +887,15 @@ Ensure that a Group Manager can add an Agenda Item to an Agenda.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select a section within the `Sections` panel. Click the `Add` button within the `Agenda Item` panel. | Fields for adding a new Agenda Item are shown, under the header `Add New Agenda Item`. |
+2 | Click the red cross in the corner of the `Add New Agenda Item` panel. | New Agenda Item fields are removed from the panel. |
+3 | Click the `Add` button within the `Agenda Item` panel. Click the `Save` button. | An error message is shown stating that the `Agenda Title` field cannot be blank. |
+4 | Enter the `Agenda Title` value of `'Apologies on Behalf'`. Click the `Save` button. | The Agenda Item is add to the preview panel on the right of the screen. |
+
 #### 3.2.5 Meeting Agenda - Edit Agenda Item
+
+Ensure that a Group Manager can edit an Agenda Item that has already been created.
+
 #### 3.2.6 Meeting Agenda - Delete Agenda Item 
 #### 3.2.7 Meeting Agenda - Add Reference
 #### 3.2.8 Meeting Agenda - Delete Reference
