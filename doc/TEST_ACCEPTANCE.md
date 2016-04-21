@@ -742,7 +742,13 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Set `User Type` to `Group Manager`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in step 2. | 
 8 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 9 | Open the email sent to the group manager account at the end of step 7. Open the notification link in the email. | System shows the log in page. |
-10 | Log in using the email and password for the group manager account created in step 2. | System shows the Pending users page. The request made in step 6 is shown. |
+10 | Log in using the email and password for the group manager account created in step 2. | System shows the Pending users page. The request made in step 7 is shown. |
+11 | At the bottom of the request made in step 7 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
+12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+13 | Log in to the system using the credentials for the group manager created in test 2.1.3. | The home page is shown. | 
+14 | In the nav bar click `My Groups`. | The added group is listed. | 
+15 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+
 11 | At the bottom of the request made in step 6 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
 12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 13 | Log in to the system using the credentials for the group manager created in test 2.1.3. | The home page is shown. | 
