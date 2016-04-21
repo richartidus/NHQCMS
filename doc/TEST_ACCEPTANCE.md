@@ -895,6 +895,20 @@ Step | Action | Expected Results | Success (Y/N)
 11 | In the nav bar click `My Groups`. | The added group is listed. | 
 12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 
+#### 2.1.17 Rejecting Request
+This test ensures that an access request can be rejected.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the `Request Access` button. | The Request Access form should be displayed. |
+2 | Enter the following values:<br>- Working Entity: National<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Nation created in test 1.9.2)<br>- Organisation / Company: (Any value)<br>- Group: (Group created in test 1.12.2)<br>- User Type: User<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@rejecting.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by the head of delegation created in test 2.1.6. | 
+3 | Click `Close`. | System redirects to the log in page. | 
+4 | Open the email sent to the head of delegation account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the email and password for the head of delegation account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for approving the request. Click `Reject`. | Reject page is shown. | 
+7 | Click `Reject`. | Error message is shown stating a reason is required. | 
+8 | Enter any value into the rejection reason field. Click `Reject`. | Pending page is displayed. A message is shown stating the account has been rejected. An email is recieved at the additional email address of the rejected account. |
+
 ## 3. Meeting Management Module
 
 ### 3.1 Meeting Management
