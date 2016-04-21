@@ -895,7 +895,6 @@ Step | Action | Expected Results | Success (Y/N)
 11 | In the nav bar click `My Groups`. | The added group is listed. | 
 12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
 
-
 ## 3. Meeting Management Module
 
 ### 3.1 Meeting Management
