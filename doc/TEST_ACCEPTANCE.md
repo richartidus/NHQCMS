@@ -1175,7 +1175,7 @@ In order for a Record of Meeting to be underway, the Agenda for the meeting must
 
 The Record of Meeting can be modified via an interface accessible to Group Manager users.
 
-> Prerequisite: User must have the Group Manager role.
+> Prerequisite: User must have the Group Manager role. User must be member of the group that the meeting is being held for.
 
 #### 3.3.1 Record of Meeting - View
 
@@ -1370,11 +1370,52 @@ Ensure that the Action Items raised at a Record of Meeting are indicated within 
 
 #### 3.4.1 Action Item Status List - View
 
-#### 3.4.1 Action Item Status List - Respond
+Ensure that users can view the Action Items raised at a Record of Meeting.
+
+> Prerequisites:  Users must be a member of the group the Record of Meeting was raised for.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
+1 | As a Group Manager, add an Action Item to a Record of Meeting. Add all of the nations as Actionees. Make sure the `Deadline` value is in the future. See test `3.3.14` for more information on adding Action Items. | The Action Item is created successfully. |
+2 | As a user with the `User` role, navigate to the `Action Item Status List` page. | The `Action Item Status List` page is shown, stating the Action Items that have been raised at the meeting. No button is shown to respond to the Action Item. |
+3 | Examine the `Actionees` column on the Action Item created in step 1. | The abbreviations of the Actionees are shown, the abbreviation for the user's Nationality is highlighted. |
 
+#### 3.4.1 Action Item Status List - Respond
+
+Ensure that a Group Manager can respond to the Action Item raised at a Record of Meeting.
+
+** Note: ** Action Items can only be responded to if:
+1. The user is a Group Manager.
+2. The user is not associated with a Support Staff.
+3. The nationality of the user is included within the list of Actionees.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, create an Action Item with a deadline in the future and including all nations as Actionees. | The Action Item is created successfully. |
+2 | View the `Action Item Status List` page. | The `Action Item Status List` page is shown. The Action Item created in step 1 is included within the list of Action Items. |
+3 | Examine the `Action` column for the Action Item created in step 1. | A button is shown labelled `Action`. |
+4 | Click the `Action` button. | The `Respond to Action Item` page is shown. | 
+5 | Examine the `Group` field within the `Filter Documents By` panel. | The drop down list is populated with the groups within the CMS. |
+6 | Examine the `Type` field within the `Filter Documents By` panel. | The different types of document are included within the drop down list. |
+7 | Examine the `Documents` field within the `Documents` panel. | Documents populated within the list belong to the `Group` and `Type` specified in the `Filter Documents By` panel. |
+8 | Select a Document, and click the `Add Response` button. | The name of the document is added to the `Responses Received` column. |
+9 | Click the `Add Response` button again. | An error message is shown stating that the Document already exists as a response. |
+10 | Select a `Group` and `Type` that does not contain any documents. | The `Documents` panel displays a message that no documents exist. |
+11 | Click on the `Exempt Self` button. | The button's text changes to `'Are you Sure?'`. |
+12 | Click on the `'Are you sure?'` button. | A message is shown stating that the user can not longer respond to the Action Item. The `Documents` and `Filter Documents By` panels are hidden. |
+13 | Return to the `Action Item Status List` page. | The user's Nation's abbreviation has been added to the `Exemptions` list. The `Responses Recieved` column has been updated with the response added in step 8. |
+14 | As a Group Manager, return to the `Record of Meeting` page. Click on the `Edit` button for the Action Item responded to in step 8. | The `Exempt Actionees` value has been updated with the exempt nation added in step 12. | 
+
+
+#### 3.4.1 Action Item Status List - Download As Word Document
+
+Ensure that a user can download the `Action Item Status` within a Word Document. This is accessible to a user of any Role. However, they must be a member of the group that has held the meeting. |
+ 
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a user of the group the meeting is held for, navigate to the `Action Item Status List` page. | The `Action Item Status List` page is shown, with the Action Items raised at the meeting shown. |
+2 | Click on the `Download As Word Document` button. | A Word Document is downloaded. |
+3 | Examine the Word document downloaded in Step 2. | The document contains a list of the Action Items shown in the `Action Item Status List` page.
 
 ## Results
 ### Test Failures
