@@ -1444,7 +1444,7 @@ Group Managers have the ability to close a Meeting, if the following conditions 
 
 ** Note: ** This test module does not test the voting of movements for a document. In order to test this functionality, see the `Voting - Movements` module.
  
-### Close Meeting - Close
+### 3.5.1 Close Meeting - Close
 
 Ensure that a Group Manager can close a meeting.
 
@@ -1467,13 +1467,17 @@ Step | Action | Expected Results | Success (Y/N)
 11 | Navigate to the `Close Meeting` page. Make sure that all of the Change Proposal documents associated with the meeting have movements associated with them (see the `Voting` module). | No error messages are shown, and the `Confirm voting End Dates` are shown. |
 12 | Select a `Voting End Period` and a `Document Association Period End` value, and click the `Close Meeting` button. | A message is shown stating that the next meeting's Agenda has been created. |
 
-### Close Meeting - View Agenda
+### 3.5.2 Close Meeting - View Agenda
 
 Ensure that an Agenda that has been carried on from a previous meeting contains the elements that were to be re-vesited. 
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-
+1 | As a Group Manager, view the Agenda that has proceeded from the meeting closed within the previous test. | The Agenda for the meeting is shown. |
+2 | Examine the `Sections` panel. | The sections from the previous meeting that were marked as `Add to Next Agenda` are shown. |
+3 | Examine the `Actions` panel. | The Actions from the previous meeting that were marked as `Add to Next Agenda` are shown. |
+4 | Examine the `References` panel. | The References from the previous meeting that were **not** marked as `Mark for Deletion` are shown. |
+5 | Examine the `Previous Meeting Action Items` panel. | The Action Items from the previous meeting there were marked as `Revisit` are shown here.
 
 ### Voting - Movements
 ## Results
