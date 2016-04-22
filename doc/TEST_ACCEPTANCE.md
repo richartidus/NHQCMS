@@ -554,70 +554,53 @@ Nationality | N/A | N/A | N/A | |
 Support Staff | | | N/A | N/A | N/A
 Group | 
 
-#### 2.1.1 Field Requirements
-> 1. Working Entity
->    - Required
-> 2. Mil/Civ
->    - Required if _Working Entity_ is not set to Industry
-> 3. Rank
->    - Required if _Mil/Civ_ is set to Military
-> 4. Title
->    - Required if _Working Entity_ is set to Industry or if _Mil/Civ_ is set to Civilian
-> 5. Last Name
->    - Required
->    - Max length: 50
-> 6. First Name
->    - Required
->    - Max length: 50
-> 7. Nationality
->    - Required
-> 8. Organisation / Company
->    - Required if _Working Entity_ is not set to NATO
->    - Max length: 50
-> 9. NATO Organisation
->    - Required if _Working Entity_ is set to NATO
-> 10. Support Staff Group
->    - Required if _NATO Organisation_ is set to NHQC3S
-> 11. Group
->    - Required if _Working Entity_ is not set to NATO or if _NATO Organisation_ is not set to NHQC3S.
-> 12. User Type
->    - Required if there is more than one User Type option. User Type options are worked out as shown in the User Type flow chart (see section 2.1.2).
-> 13. Position / Job Title
->    - Required
->    - Max length: 50
-> 14. Reason for Request
->    - Requried
-> 15. Email
->    - Required
->    - Must be a valid email address
-> 16. Additional Email
->    - Optional
->    - Must be a valid email address
-> 17. NATO / National Communications Network
->    - Optional
->    - Can only contains letters, numbers, hyphens and spaces
-> 18. Phone
->    - Required
->    - Can only contain numbers
-> 19. Fax
->    - Optional
->    - Can only contain numbers
-> 20. Address Line 1
-> 21. Address Line 2
-> 22. Address Line 3
->    - At least one is required
->    - Max length: 200
-> 23. City
->    - Required
->    - Max length: 200
-> 24. State
->    - Optional
->    - Max length: 200
-> 25. ZIP Code
->    - Required
->    - Max length: 200
-> 26. Country
->    - Required
+#### Request Access Field Validation
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Working Entity | Required | 
+Mil/Civ | Required if `Working Entity` is not set to `Industry` | 
+Rank | Required if `Mil/Civ` is set to `Military` | 
+Military Service | Required if `Mil/Civ` is set to `Military` | 
+Title | Required if `Working Entity` is set to `Industry` or if `Mil/Civ` is set to `Civilian` | 
+Last Name | Required | 
+&nbsp; | Maximum length: 50 characters | 
+First Name | Required | 
+&nbsp; | Maximum length: 50 characters | 
+Nationality | Required | 
+Organisation / Company | Required if `Working Entity` is not set to `NATO` | 
+&nbsp; | Maximum length: 50 characters | 
+NATO Organisation | Required if `Working Entity` is set to `NATO` | 
+Support Staff Group | Required if `NATO Organsiation` is set to `NHQC3S` | 
+Group | Required if `Working Entity` is not set to `NATO` or if `NATO Organisation` is not set to `NHQC3S` | 
+User Type | Required | 
+Position / Job Title | Required | 
+&nbsp; | Maximum length: 50 characters | 
+Reason for Request | Required | 
+Email | Required | 
+&nbsp; | Must be a valid email address | 
+&nbsp; | Maximum length: 255 characters | 
+Additional Email | Optional | 
+&nbsp; | Must be a valid email address | 
+&nbsp; | Maximum length: 255 characters | 
+NATO / National Communications Network | Optional | 
+&nbsp; | Can only contain letters, numbers, hyphens and spaces | 
+&nbsp; | Maximum length: 20 characters | 
+Phone | Required | 
+&nbsp; | Can only contain numbers | 
+&nbsp; | Maximum length: 20 characters | 
+Fax | Required | 
+&nbsp; | Can only contain numbers | 
+&nbsp; | Maximum length: 20 characters | 
+Address Line 1<br>Address Line 2<br>Address Line 3 | At least one is required<br>(Only validates if the rest of form is valid and the `Send Request` button is clicked) | 
+&nbsp; | Maximum length: 200 characters | 
+City | Required | 
+&nbsp; | Maximum length: 200 characters | 
+State | Optional | 
+&nbsp; | Maximum length: 200 characters | 
+ZIP Code | Required | 
+&nbsp; | Maximum length: 200 characters | 
+Country | Required | 
 
 #### 2.1.2 User type flow chart
 ```
