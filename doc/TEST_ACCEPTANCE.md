@@ -1173,6 +1173,10 @@ A Record of Meeting is a processing of logging the interactions in a meeting, in
 
 In order for a Record of Meeting to be underway, the Agenda for the meeting must be agreed by the Group Manager.
 
+The Record of Meeting can be modified via an interface accessible to Group Manager users.
+
+> Prerequisite: User must have the Group Manager role.
+
 #### 3.3.1 Record of Meeting - View
 
 Ensure that a Group Manager can view the Record of Meeting page.
@@ -1215,8 +1219,162 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click the `Insert Meeting Comments` button, and enter text into the field. Click the `Save` button. | The modal is hidden, and the comment is added underneath the relevant Action within the preview panel on the right of the screen. |
 4 | Add another comment, placing it on a new line within the comment field. | The comment is added to the relevant Action within the preview window, with a number indicating which comment is which. |
 
+#### 3.3.5 Record of Meeting - Add Section
 
-#### 3.3.5 Record of Meeting
+Ensure that a Group Manager can add a Section to a Record of Meeting. 
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Record of Meeting` page, click on the `Add` button within the `Sections` panel. | The `Section Title` and `Position In Report` fields are shown within the panel. |
+2 | Click the red cross in the corner of the panel. | The fields are removed from the panel. |
+3 | Click on the 'Add' button within the 'Sections' panel. click the `Save` button. | An error message is shown stating that the `Section Title` field cannot be blank. |
+4 | Add a `Section Title` value, such as `'Introduction'`, and click the `Save` button. | The panel is hidden, and the header is displayed in the right hand of the screen, with the number `'1.'` associated with it. |
+5 | Examine the drop down list included within the `Sections` panel. | The `Section Title` entered in step 4 is shown within the drop down list. |
+6 | Create another Section, changing the `Position In Report` value to be `'1'`. | The new Section is positioned above the previously created Section. |
+
+#### 3.3.6 Record of Meeting - Edit Section
+
+Ensure that a Group manager can edit a Section that has already been added to the Record of Meeting.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, select an added Section via the drop down list within the `Sections` panel. Click the `Edit` button. | The values for the Section are shown, with the header `Edit (Section Name)` shown. |
+2 | Change the `Position in Report` value to be a different value. Click the `Update` button. | The Section will be inserted in the order provided in the `Position in Report` field. The other section(s) will be moved below. |
+3 | Remove the `Section Title` field value. Click the `Update` button. | An error message is shown stating that the `Section Title` cannot be blank. |
+4 | Change the `Section Title` to be a valid value, and click the `Update` button. | The Section shown within the right panel is updated. |
+
+#### 3.3.7 Record of Meeting - Add Agenda Item
+
+Ensure that a Group Manager can add an Agenda Item to a Record of Meeting.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Record of Meeting` page, select a section within the `Sections` panel. Click the `Add` button within the `Agenda Item` panel. | Fields for adding a new Agenda Item are shown, under the header `Add New Agenda Item`. |
+2 | Click the red cross in the corner of the `Add New Agenda Item` panel. | New Agenda Item fields are removed from the panel. |
+3 | Click the `Add` button within the `Agenda Item` panel. Click the `Save` button. | An error message is shown stating that the `Agenda Item` field cannot be blank. |
+4 | Enter the `Agenda Item` value of `'Discussion on Item'`. Click the `Save` button. | The Agenda Item is add to the preview panel on the right of the screen. |
+5 | Create an additional Agenda Item with the `Position in Agenda` value of `'1'`. | The Agenda Item is placed above the Agenda Item created in step 4. |
+
+#### 3.3.8 Record of Meeting - Edit Agenda Item
+
+Ensure that a Group Manager can edit an Agenda Item that has already been created for a Record of Meeting.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Record of Meeting` page, select an Agenda Item within a Section. Click the `Edit` button. | The values for the Agenda Item are shown within the panel. |
+2 | Change the `Agenda Title` value, and click the `Update` button within the `Agenda Item` panel. | The values are hidden, and the name of the Agenda Item is shown within the drop down list, and in the preview screen on the right of the screen. |
+3 | Change the `Position within Section` value to be later or before another Agenda Item. Click the `Update` button. | The Agenda Item is moved to the order specified. |
+
+#### 3.3.9 Record of Meeting - Add Action
+
+Ensure that a Group Manager can add an Action to Record of Meeting.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Record of Meeting` page, select an Agenda Item within a Section. | The `Actions` panel is shown. |
+2 | Click the `Add` button within the `Actions` panel. An error message is shown stating that the `Title` field cannot be blank. |
+3 | Enter a `Title` value, and click the `Add` button. | The Action is added to the list of actions within the `Actions` panel, and is also added to the preview area to the right of the page. |
+4 | Create another Action, with a Position of `'1'`. | The Action is created, but is placed above the Action created in step 3. |
+
+#### 3.3.10 Record of Meeting - Edit Action
+
+Ensure that a Group Manager can edit an Action already created for a Record of Meeting.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Record of Meeting` page, select an Agenda Item within a Section, that contains Actions. | The `Actions` panel is shown. |
+2 | For one of the Actions, click the `Edit`. | A modal is shown containing the values for the Action. |
+3 | Change the value of the `Description` field, and click the `Close` button. | The modal is hidden, and the Action has not been modified. |
+4 | Click the `Edit` button, and remove the `Description` field value. Click the `Update` button. | An error message is shown within the modal stating that the `Description` field cannot be blank. |
+5 | Change the `Position` button to be less or more than an Action that already exists for the Agenda Item. Click the `Update` button. | The Action is re-ordered within the list in the `Actions` panel. Also, the Action is reordered in the preview panel on the right of the page. |
+6 | Clikc the `Edit` button, and change the `Title` value for the Action. Click the `Update` button. | The Action's `Title` is updated within the list in the `Actions` panel. Also, the Action's `Title` within the preview panel on the right of the page is also updated. |
+
+
+#### 3.3.11 Record of Meeting - Add Reference
+
+Ensure that a Group Manager can add a Reference to a Record of Meeting.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Record of Meeting` page, select an Agenda Item within a Section. | The `References` panel is shown. |
+2 | Examine the `Filter By Group` field. | The drop down list is populated with all groups within the CMS. |
+3 | Examine the `Filter By Type` field. | The different types of documents are displayed within the drop down list. |
+4 | Examine the `Document` field. | The documents within the `Group` and `Type` selected are displayed within the drop down list. |
+5 | Select a `Group` that has documents associated to it (The `'TDL CAT'` group is an example of this.). Select a type of document, such as the `'Working Paper'` type. Select a `Document`, provide an `Order` of `'1'`, and click the `Add` button. |  The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
+6 | Create a new Reference, providing an Order of `'1'`. | The new Reference is added, placed above the Reference created in step 5. |
+
+#### 3.3.12 Record of Meeting - Edit Reference
+
+Ensure that a Group Manager can add a Reference to an Record of Meeting. 
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Record of Meeting` page, select an Agenda Item within a Section. | The `References` panel is shown. |
+2 | Examine the `Filter By Group` field. | The drop down list is populated with all groups within the CMS. |
+3 | Examine the `Filter By Type` field. | The different types of documents are displayed within the drop down list. |
+4 | Examine the `Document` field. | The documents within the `Group` and `Type` selected are displayed within the drop down list. |
+5 | Select a `Group` that has documents associated to it (The `'TDL CAT'` group is an example of this.). Select a type of document, such as the `'Working Paper'` type. Select a `Document`, provide an `Order` of `'1'`, and click the `Add` button. |  The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
+6 | Create a new Reference, providing an Order of `'1'`. | The new Reference is added, placed above the Reference created in step 5. |
+
+#### 3.3.13 Record of Meeting - Add Reference Comments
+
+Ensure that a Group Manager can add Comments to a Reference that has been added to a Record of Meeting.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Record of Meeting` page, select an Agenda Item within a Section that has References. | A list of References is shown within the `References` panel. |
+2 | Click on the `Insert Meeting Comments` button. | A modal is shown, providing a text box for inserting comments. |
+3 | Enter text into the field, and click the `Close` button. | The modal is hidden, and no comment is added to the Action. |
+4 | Click the `Insert Meeting Comments` button, and enter text into the field. Click the `Save` button. | The modal is hidden, and the comment is added underneath the relevant Reference within the preview panel on the right of the screen. |
+5 | Add another comment, placing it on a new line within the comment field. | The comment is added to the relevant Reference within the preview window, with a number indicating which comment is which. |
+
+#### 3.3.14 Record of Meeting - Add Action Item
+
+Ensure that a Group Manager can add Action Items to a Record of Meeting.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Record of Meeting` page, click on the `Add` button within the `Action Items` panel. | A modal is shown for adding a new Action Item. |
+2 | Click the `Save` button. | Error message are shown stating that the `Action` and `Deadline` fields must have a value. |
+3 | Examine the `Select From Actionees` field. | The values inside it are the abbreviations of all the countries. |
+4 | Click on the `All nations and SC's` checkbox. | The `Included Actionees` field is hidden, as all nations are now selected. |
+5 | Deselect the `All nations and SC's` checkbox selected in step 4. | The `Included Actionees` field is shown within the form. |
+6 | Select a nation from the list of `Actionees`. Click on the `Include` button. | The Actionee is placed into the `Included Actionees` list box. |
+7 | Select a nation from the list of `Actionees`. Click on the `Exempt` button. | The Actionee is placed into the `Exempt Actionees` list box. |
+8 | Select a nation from the list of `Exempt Actionees`. Click on the arrow pointing to the left. | The Actionee is placed into the `Included Actionees` list box. |
+9 | Select the nation moved in step 8 from the `Included Actionees` field. Click on the arrow pointing to the right. | The Actionee is placed into the `Exempt Actionees` list box. |
+10 | Click on the `Toggle Lists` button. | The `Included Actionees` and `Exempt Actionees` values are swapped. |
+11 | Enter text into the `Action` field, such as `'Ammend additions to Document'`, and enter a deadline date. Select one Actionee and exampt one Actioneed. Click the `Save` button. | The Action Item is added to the list of Action Items at the bottom of the `Action Items` panel, and added to the preview panel on the right of the screen. Within the preview screen, the action item is ` |  
+12 | Create an additional Action Item for editing purposes in future tests. | Action Item is added successfully. |
+
+#### 3.3.15 Record of Meeting - Edit Action Item
+
+Ensure that a Group Manager can edit an Action Item that has been added to a Record of Meeting.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, from the `Record of Meeting` page, click on the `Edit` button for an existing Action Item. | The values for the Action Item are shown. |
+2 | Remove the `Action` field value and click `Save`. | An error message is shown stating that the Action needs to be filled in. |
+3 | Remove the `Deadline` field value and click `Save`. | An error message is shown stating that the Deadline needs to be filled in. |
+4 | Add new `Deadline` and `Action` values and click the `Save` button. | The modal is hidden, and the Action Item is updated with the values. |
+
+### 3.4 Action Item Status List
+
+When Action Items are raised at a meeting, this is reflected within the `Action Item Status List` for the current meeting. 
+
+This page can be viewed by a user of any Role, as long as they are part of the group that the meeting is for. 
+
+However, only `Group Manager` users can respond to the Action Items.
+
+Ensure that the Action Items raised at a Record of Meeting are indicated within the `Action Item Status List` page.
+
+#### 3.4.1 Action Item Status List - View
+
+#### 3.4.1 Action Item Status List - Respond
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+
 
 ## Results
 ### Test Failures
