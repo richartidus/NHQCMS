@@ -1380,7 +1380,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | As a user with the `User` role, navigate to the `Action Item Status List` page. | The `Action Item Status List` page is shown, stating the Action Items that have been raised at the meeting. No button is shown to respond to the Action Item. |
 3 | Examine the `Actionees` column on the Action Item created in step 1. | The abbreviations of the Actionees are shown, the abbreviation for the user's Nationality is highlighted. |
 
-#### 3.4.1 Action Item Status List - Respond
+#### 3.4.2 Action Item Status List - Respond
 
 Ensure that a Group Manager can respond to the Action Item raised at a Record of Meeting.
 
@@ -1406,8 +1406,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Return to the `Action Item Status List` page. | The user's Nation's abbreviation has been added to the `Exemptions` list. The `Responses Recieved` column has been updated with the response added in step 8. |
 14 | As a Group Manager, return to the `Record of Meeting` page. Click on the `Edit` button for the Action Item responded to in step 8. | The `Exempt Actionees` value has been updated with the exempt nation added in step 12. | 
 
-
-#### 3.4.1 Action Item Status List - Download As Word Document
+#### 3.4.3 Action Item Status List - Download As Word Document
 
 Ensure that a user can download the `Action Item Status` within a Word Document. This is accessible to a user of any Role. However, they must be a member of the group that has held the meeting. |
  
@@ -1417,6 +1416,47 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click on the `Download As Word Document` button. | A Word Document is downloaded. |
 3 | Examine the Word document downloaded in Step 2. | The document contains a list of the Action Items shown in the `Action Item Status List` page.
 
+### 3.5 Close Meeting
+
+Group Managers have the ability to close a Meeting, if the following conditions are met:
+1. A new Meeting has been created.
+2. All Actions must be discussed (Set to the `Closed` or `Revisit` state).
+3. All Change Proposals have a movement for the meeting. 
+
+** Note: ** This test module does not test the voting of movements for a document. In order to test this functionality, see the `Voting - Movements` module.
+ 
+### Close Meeting - Close
+
+Ensure that a Group Manager can close a meeting.
+
+> Prerequisite: The meeting must have Actions associated to it.
+
+**Note:** Make a note of the elements within the Record of Meeting that are marked for deletion or not added to the next Agenda.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a Group Manager, navigate to the `Record of Meeting` page. Select an Action, and change the `Status` column within the table to `Open.` | The Action Item within the preview window is not appended with the `strikethrough` style. |
+2 | Return to the `Manage Meeting` screen. Click the `Close Meeting` button. | A message is shown stating that the Actions have not been discussed. |
+3 | Return to the `Record of Meeting` page, and change the status of the Action selected in Step 1 to be `Closed`. | Within the preview window, the action has had the `'strikethrough'` style appended to it. |
+4 | Return to the `Close Meeting` page. | The message stating that Actions had not been discussed is changed to all Actions have been completed. |
+5 | Examine the message below the `Actions` message. | If a meeting has been planned to start after the current meeting, the message will state that the next meeting has opened. Otherwise, an error message will be shown stating that the next meeting must be opened. |
+6 | (**Situational**) If no meeting has been created to follow the current meeting, create a meeting to start after the current meeting. Return to the `Close Meeting` page. | The Meeting message states that the next meeting has been opened. |
+7 | Return to the `Record of Meeting` page. Add a new Agenda Item, however do not select the `Add to Next Agenda` field. This will refrain from adding the Agenda Item to the next Agenda. | The Agenda Item is created successfully. |
+8 | Create a new Section, but do not select the `Add to Next Agenda` field. This will refrain from adding the Section to the next Agenda. | The section is created successfully. |
+9 | Create a new Action, but do not select the `Add to Next Agenda` field. This will refrain from adding the Action to the next Agenda. | The Action is created successfully. |
+10 | Create a new Reference, but select the `Mark for Deletion` checkbox. This will refrain from adding the Reference to the next Agenda. | The Reference is created sucessfully. |
+11 | Navigate to the `Close Meeting` page. Make sure that all of the Change Proposal documents associated with the meeting have movements associated with them (see the `Voting` module). | No error messages are shown, and the `Confirm voting End Dates` are shown. |
+12 | Select a `Voting End Period` and a `Document Association Period End` value, and click the `Close Meeting` button. | A message is shown stating that the next meeting's Agenda has been created. |
+
+### Close Meeting - View Agenda
+
+Ensure that an Agenda that has been carried on from a previous meeting contains the elements that were to be re-vesited. 
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+
+
+### Voting - Movements
 ## Results
 ### Test Failures
 
