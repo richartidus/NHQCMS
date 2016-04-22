@@ -554,7 +554,18 @@ Nationality | N/A | N/A | N/A | |
 Support Staff | | | N/A | N/A | N/A
 Group | 
 
-#### Request Access Field Validation
+#### 2.1.1 Request Access Form Validation
+This test ensures that validation of input fields on the Request Access form behave correctly.
+
+> Prerequisistes: User is logged out of the CMS
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Log In screen. Click the `Request Access` button. | The Request Access form is displayed. | 
+2 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+3 | Click `Cancel`. | The system returns to the Log In page. | 
+
+##### Request Access Field Validation Table
 
 Field | Expected Validation | Validates (Y/N)
 :--|:--|:-:
