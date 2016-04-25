@@ -38,6 +38,6 @@ Select a meeting to generate report: @Html.DropDownListFor(m => m.Id, Model.Othe
 <script>
     $('#Id').on("change", function() {
         var id = $('#Id :selected').val();
-        location.href = '@Url.Action("Log", "SubmissionLog", new { id = string.Empty }) ' + "/" + id;
+        location.href = '@Url.Action("Log", "SubmissionLog", new { id = string.Empty })' + "/" + id;
     });
 </script>
