@@ -1522,7 +1522,7 @@ Group Managers have the ability to close a Meeting, if the following conditions 
 
 ** Note: ** This test module does not test the voting of movements for a document. In order to test this functionality, see the `Voting - Movements` module.
  
-### 3.5.1 Close Meeting - Close
+#### 3.5.1 Close Meeting - Close
 
 Ensure that a Group Manager can close a meeting.
 
@@ -1545,7 +1545,7 @@ Step | Action | Expected Results | Success (Y/N)
 11 | Navigate to the `Close Meeting` page. Make sure that all of the Change Proposal documents associated with the meeting have movements associated with them (see the `Voting` module). | No error messages are shown, and the `Confirm voting End Dates` are shown. |
 12 | Select a `Voting End Period` and a `Document Association Period End` value, and click the `Close Meeting` button. | A message is shown stating that the next meeting's Agenda has been created. |
 
-### 3.5.2 Close Meeting - View Agenda
+#### 3.5.2 Close Meeting - View Agenda
 
 Ensure that an Agenda that has been carried on from a previous meeting contains the elements that were to be re-vesited. 
 
@@ -1556,6 +1556,82 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Actions` panel. | The Actions from the previous meeting that were marked as `Add to Next Agenda` are shown. |
 4 | Examine the `References` panel. | The References from the previous meeting that were **not** marked as `Mark for Deletion` are shown. |
 5 | Examine the `Previous Meeting Action Items` panel. | The Action Items from the previous meeting there were marked as `Revisit` are shown here.
+
+### 3.6 Documents
+
+Documents can be uploaded, checked out and viewed via an interface within the CMS. 
+
+The permissions for these operations is controlled via the `Permissions Matrix` interface, accessible to an Administrator user.
+
+To change the permissions for a user, see module `Permissions Matrix Management`. 
+
+> Prerequisites: A meeting must already be open.
+
+### 3.6.1 Create Document - Working Paper - Upload Document
+
+Ensure that a user can create a Working Paper document from scratch, without using a template.
+
+> Prerequisites: The user must have the `View Draft Details` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a user without the `Create/Edit Draft Documents` permission, navigate to the `Create Document` page for the group. | The `Create Document` page is shown. |
+2 | Examine the `Selected Group` panel. | The current group is selected within the panel. |
+3 | Click on  the `Working Paper` document type within the `Select Document Type` panel. | An error is shown stating that the user does not have the relevant permissions. |
+4 | As a user **with** the `Creat/Edit Draft Documents`, follow steps `1-3`. | The `Document Details` panel is shown. |
+5 | Examine the `Classification` field. | All of the Classifications defined within the CMS are shown within the drop down list. |
+6 | Examine the `Releasability` field. | All of the Releasabilities defined within the CMS are shown within the drop down list. |
+7 | Leave the `Title`, `Classification` and `Releasability` fields blank, and click the `Create Working Paper` button. | An error is shown stating that the `Title`, `Classification` and `Releasability` field are required. |
+8 | Leave the `Template Type` blank. Click the `Create Working Paper` button. | An error is shown stating that the `Template Type` is required. |
+9 | Enter text into the `Title` field. | The `Document Number` is appended with the content of the `Title` field. |
+10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `'WP'` and incremental number of the Working Paper added to the meeting. For example - `'WP04'` would represent the 4th Working Paper submitted at the meeting. <br/> 5. Title of the document. 
+11 | Enter a `Title`, select a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
+12 | Click the `Upload Document` button. | A message is shown stating that an electroncic copy of the draft revision does not exist. |
+
+### 3.6.2 Create Document - Working Paper - Template (Document)
+
+Ensure that a user can create a Working Paper document from a `Document` template. 
+
+> Prerequisites: The user must have the `View Draft Details` permission, and the `Create/Edit Draft Documents` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Create Document` page. Select a group and the `Working Paper` Document Type. | The `Document Details` panel is shown. |
+2 | Enter a `Title`, select a `Classification` and select a `Releasability` that contains the Nation of the current user. Make sure the `Template` field is selected to `Use Template`. Leave the `Template Type` blank. Click the `Create Working Paper` button. | An error message is shown stating that the `Template Type` is required. |
+3 | Select the `Document` Template type. Click the `Create Working Paper` button. | The `Document Details` page is shown. The `Draft Revision` panel shows that the document has been created, and is currently checked out to the current user. |
+
+### 3.6.3 Create Document - Working Paper - Template (Spreadsheet)
+
+Ensure that a user can create a Working Paper document from a `Spreadsheet` template.
+
+> Prerequisites: The user must have the `View Draft Details` permission, and the `Create/Edit Draft Documents` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Create Document` page. Select a group and the `Working Paper` Document Type. | The `Document Details` panel is shown. |
+2 | Enter a `Title`, and select a `Classification` and select a `Releasability` that contains the Nation of the current user. Make sure the `Template` field is selected to `Use Template`. Select the `Spreadsheet` Document Type. Click the `Create Working Paper` button. | The Document Details page is shown. The `Draft Revision` panel shows that the document has been created, and is currently checked out to the current user. |
+
+### 3.6.2 Discard Document - Working Paper
+### 3.6.3 View Document - Working Paper
+### 3.6.4 Check Out Document - Working Paper
+### 3.6.5 Edit Document - Working Paper
+### 3.6.6 Check In Document - Working Paper
+### 3.6.7 Publish Document - Working paper
+### 3.6.8 Create Revision - Working Paper
+### 3.6.9 Create Revision - Working Paper
+### 3.6.10 Discard Revision - Working Paper
+### 3.6.11 View Revision - Working Paper
+### 3.6.12 Check Out Revision - Working Paper
+### 3.6.13 Edit Revision - Working Paper
+### 3.6.14 Check In Revision - Working Paper
+### 3.6.15 Publish Revision - Working paper
+
+MORE STUFF TO DO HERE.
+
+### 3.6.16 Comment Sheets - Change Proposals
+### 3.6.17 Collaboration - Change Proposals
+### 3.6.18 My Submissions
+### 3.6.19 Change Proposals
 
 ### Voting - Movements
 ## Results
