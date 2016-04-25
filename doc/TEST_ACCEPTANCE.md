@@ -543,83 +543,221 @@ These tests ensure that the user management modules of the CMS work correctly.
 ### 2.1 Request Access
 These tests ensure the request access functionality works correctly.
 
-#### 2.1.1 Field Requirements
-> 1. Working Entity
->    - Required
-> 2. Mil/Civ
->    - Required if _Working Entity_ is not set to Industry
-> 3. Rank
->    - Required if _Mil/Civ_ is set to Military
-> 4. Title
->    - Required if _Working Entity_ is set to Industry or if _Mil/Civ_ is set to Civilian
-> 5. Last Name
->    - Required
->    - Max length: 50
-> 6. First Name
->    - Required
->    - Max length: 50
-> 7. Nationality
->    - Required
-> 8. Organisation / Company
->    - Required if _Working Entity_ is not set to NATO
->    - Max length: 50
-> 9. NATO Organisation
->    - Required if _Working Entity_ is set to NATO
-> 10. Support Staff Group
->    - Required if _NATO Organisation_ is set to NHQC3S
-> 11. Group
->    - Required if _Working Entity_ is not set to NATO or if _NATO Organisation_ is not set to NHQC3S.
-> 12. User Type
->    - Required if there is more than one User Type option. User Type options are worked out as shown in the User Type flow chart (see section 2.1.2).
-> 13. Position / Job Title
->    - Required
->    - Max length: 50
-> 14. Reason for Request
->    - Requried
-> 15. Email
->    - Required
->    - Must be a valid email address
-> 16. Additional Email
->    - Optional
->    - Must be a valid email address
-> 17. NATO / National Communications Network
->    - Optional
->    - Can only contains letters, numbers, hyphens and spaces
-> 18. Phone
->    - Required
->    - Can only contain numbers
-> 19. Fax
->    - Optional
->    - Can only contain numbers
-> 20. Address Line 1
-> 21. Address Line 2
-> 22. Address Line 3
->    - At least one is required
->    - Max length: 200
-> 23. City
->    - Required
->    - Max length: 200
-> 24. State
->    - Optional
->    - Max length: 200
-> 25. ZIP Code
->    - Required
->    - Max length: 200
-> 26. Country
->    - Required
+#### Groups Created
+Use the following table to keep track of the groups that are created while performing the Request Access tests. The tests will inform you when to fill in this table.
 
-#### 2.1.2 User type flow chart
+&nbsp; | Group Name | Support Staff
+:--|:--|:--
+Group 1 |  |
+Group 2 |  |
+Group 3 |  |
+
+#### Users Created
+Use the following table to keep track of the users that are created while performing the Request Access tests. The tests will inform you when to fill in this table.
+
+&nbsp; | Username | Password | Working Entity | Group 1 Role | Group 2 Role | Group 3 Role |
+:--|:--|:--|:--|:--|:--|:--|:--
+Super User |  |  | N/A | N/A | N/A | N/A
+User 1 |  |  | NHQC3S (NATO) | Group Manager | Group Manager | N/A
+User 2 |  |  | NHQC3S (NATO) | User | Group Manager | User
+User 3 |  |  | NATO | User | User | N/A
+User 4 |  |  | National / Industry | Head of Delegation | Head of Delegation | User
+User 5 |  |  | National / Industry | User | User | Head of Delegation
+User 6 |  |  | NHQC3S (NATO) | N/A | Group Manager | User
+User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager
+
+#### 2.1.1 Request Access as a Support Staff Group Manager
+Ensure a new user can request access to the system as a Group Manager of a Support Staff.
+
+> Prerequisites:
+> - User must be logged out of the system.
+> - A new support staff must be created (see test 1.11.2) (note the created `Support Staff` for `Group 1`).
+> - A new group must be created using the support staff created above (see test 1.12.2) (note the created `Group Name` for `Group 1`).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Log In screen. Click the `Request Access` button. | The Request Access form is displayed. |
+2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: NHQC3S<br>- Support Staff Group: (Support Staff for `Group 1`) (Note this group as the `Support Staff` for `User 1`)<br>- User Type: Group Manager<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.1<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user1.example) (Note this address as the `Username` for `User 1`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by all super user's. |
+3 | Click `Close`. | System redirects to the log in page. |
+4 | Open the email sent to the super user accounts at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the super user credentials provided at the start of the test. | System shows the Pending user's page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for activating the request. Click `Activate`. | Error is displayed stating `Actual User Type` is required. |
+7 | Set `Actual User Type` to `Group Manager`. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
+8 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+9 | Open the email sent to the email addresses at the end of step 7. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 1`. |
+10 | Click `Create Account`. | Password fields show an error stating they are required. |
+11 | Enter a valid password in the `New Password` field. Enter a different password in the `Confirm Password` field. Click `Create Account`. | Error message is shown on `Confirm Password` stating that the passwords do not match. |
+12 | Enter an invalid password in the `New Password` field (less than 8 characters). Enter the same password in `Confirm Password`. Click `Create Account`. | Error messages are shown stating the passwords must be at least 8 characters. |
+13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 1`). Click `Create Account`. | Log in page is shown with an account created message. |
+14 | Enter the `Username` and `Password` for `User 1`. Click `Log In`. | System logs in. The `Username` for `User 1` is shown in the top-right corner. |
+15 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
+16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.2 Request Access as a Support Staff User
+Ensure a new user can request access to the system as a User of a Support Staff.
+
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.1 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Log In screen. Click the `Request Access` button. | The Request Access form is displayed. |
+2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: NHQC3S<br>- Support Staff Group: (Support Staff for `Group 1`) (Note this group as the `Support Staff` for `User 2`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.2<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user2.example) (Note this address as the `Username` for `User 2`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 1`. |
+3 | Click `Close`. | System redirects to the log in page. |
+4 | Open the email sent to `User 1` at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the username and password for `User 1`. | System shows the Pending user's page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for activating the request. Set `Actual User Type` to `User`. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+8 | Open the email sent to the email addresses at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 2`. |
+9 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 2`). Click `Create Account`. | Log in page is shown with an account created message. |
+10 | Enter the `Username` and `Password` for `User 2`. Click `Log In`. | System logs in. The `Username` for `User 2` is shown in the top-right corner. |
+11 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
+12 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.3 Request Access as a NATO User (non-NHQC3S)
+Ensure a new user can request access to the system as a User who works for NATO.
+
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.1 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the `Request Access` button. | The Request Access form should be displayed. |
+2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: (Any value which is not NHQC3S)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.3<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user3.example) (Note this address as the `Username` for `User 3`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 1`. |
+3 | Click `Close`. | System redirects to the log in page. |
+4 | Open the email sent to `User 1` at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the username and password for `User 1`. | System shows the Pending user's page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for activating the request. Set `Actual User Type` to `User`. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+8 | Open the email sent to the email addresses at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 3`. |
+9 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 3`). Click `Create Account`. | Log in page is shown with an account created message. |
+10 | Enter the `Username` and `Password` for `User 3`. Click `Log In`. | System logs in. The `Username` for `User 3` is shown in the top-right corner. |
+11 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
+12 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.4 Request Access as a Head of Delegation
+Ensure a new user can request access to the system as a Head of Delegation.
+
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.1 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the `Request Access` button. | The Request Access form should be displayed. |
+2 | Enter the following values:<br>- Working Entity: (Any value which is not NATO)<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 1`)<br>- User Type: Head of Delegation<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.4<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user4.example) (Note this address as the `Username` for `User 4`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 1`. |
+3 | Click `Close`. | System redirects to the log in page. |
+4 | Open the email sent to `User 1` at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the username and password for `User 1`. | System shows the Pending user's page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for activating the request. Set `Actual User Type` to `Head of Delegation`. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+8 | Open the email sent to the email addresses at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 4`. |
+9 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 4`). Click `Create Account`. | Log in page is shown with an account created message. |
+11 | Enter the `Username` and `Password` for `User 4`. Click `Log In`. | System logs in. The `Username` for `User 4` is shown in the top-right corner. |
+12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
+13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.5 Request Access as a User
+Ensure a new user can request access to the system as a national / industry user.
+
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.4 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the `Request Access` button. | The Request Access form should be displayed. |
+2 | Enter the following values:<br>- Working Entity: (Any value which is not NATO)<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.5<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user5.example) (Note this address as the `Username` for `User 5`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 4`. |
+3 | Click `Close`. | System redirects to the log in page. |
+4 | Open the email sent to `User 4` at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the username and password for `User 4`. | System shows the Pending user's page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for approving the request. Set `Actual User Type` to `Head of Delegation`. Click `Approve`. | Success message is shown. An email is received at the addresses specified for `User 1`. |
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+8 | Open the email sent to `User 1` at the end of step 6. Open the notification link in the email. | System shows the log in page. |
+9 | Log in using the username and password for `User 1`. | System shows the Pending user's page. The request approved in step 6 is shown. |
+10 | At the bottom of the request from step 6 are controls for activating the request. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
+11 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+12 | Open the email sent to the email addresses at the end of step 10. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 5`. |
+13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 5`). Click `Create Account`. | Log in page is shown with an account created message. |
+14 | Enter the `Username` and `Password` for `User 5`. Click `Log In`. | System logs in. The `Username` for `User 5` is shown in the top-right corner. |
+15 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
+16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.6 Request Access Form Validation
+This test ensures that validation of input fields on the Request Access form behave correctly.
+
+> Prerequisites: User is logged out of the CMS.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Log In screen. Click the `Request Access` button. | The Request Access form is displayed. |
+2 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+3 | Click `Cancel`. | The system returns to the Log In page. |
+
+##### Request Access Field Validation Table
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Working Entity | Required |
+Mil/Civ | Required if `Working Entity` is not set to `Industry` |
+Rank | Required if `Mil/Civ` is set to `Military` |
+Military Service | Required if `Mil/Civ` is set to `Military` |
+Title | Required if `Working Entity` is set to `Industry` or if `Mil/Civ` is set to `Civilian` |
+Last Name | Required |
+&nbsp; | Maximum length: 50 characters |
+First Name | Required |
+&nbsp; | Maximum length: 50 characters |
+Nationality | Required |
+Organisation / Company | Required if `Working Entity` is not set to `NATO` |
+&nbsp; | Maximum length: 50 characters |
+NATO Organisation | Required if `Working Entity` is set to `NATO` |
+Support Staff Group | Required if `NATO Organisation` is set to `NHQC3S` |
+Group | Required if `Working Entity` is not set to `NATO` or if `NATO Organisation` is not set to `NHQC3S` |
+User Type | Required |
+User Type | Only allowed options must be shown. A diagram after this table shows which options should be displayed depending on the values of other fields. |
+Position / Job Title | Required |
+&nbsp; | Maximum length: 50 characters |
+Reason for Request | Required |
+Email | Required |
+&nbsp; | Must be a valid email address |
+&nbsp; | Maximum length: 255 characters |
+Additional Email | Optional |
+&nbsp; | Must be a valid email address |
+&nbsp; | Maximum length: 255 characters |
+NATO / National Communications Network | Optional |
+&nbsp; | Can only contain letters, numbers, hyphens and spaces |
+&nbsp; | Maximum length: 20 characters |
+Phone | Required |
+&nbsp; | Can only contain numbers |
+&nbsp; | Maximum length: 20 characters |
+Fax | Required |
+&nbsp; | Can only contain numbers |
+&nbsp; | Maximum length: 20 characters |
+Address Line 1<br>Address Line 2<br>Address Line 3 | At least one is required<br>(Only validates if the rest of form is valid and the `Send Request` button is clicked) |
+&nbsp; | Maximum length: 200 characters |
+City | Required |
+&nbsp; | Maximum length: 200 characters |
+State | Optional |
+&nbsp; | Maximum length: 200 characters |
+ZIP Code | Required |
+&nbsp; | Maximum length: 200 characters |
+Country | Required |
+
+##### User Type Options Diagram
+
 ```
 graph TB
-A{Which Working Entity?}
-B{Does selected Group have an existing<br/>Head of Delegation for selected Nationality?}
-C{Which NATO Organisation?}
-D[- Head of Delegation<br/>- User]
-E[- Group Manager<br/>- User]
-F[User]
-G{Does selected support staff<br/>have an existing manager?}
-I[Group Manager]
-J[Head of Delegation]
+A{Working Entity}
+B{Does selected Group have an<br>existing Head of Delegation<br>for selected Nationality?}
+C{NATO Organisation}
+D[Allowed User Types:<br>- Head of Delegation<br>- User]
+E[Allowed User Types:<br>- Group Manager<br>- User]
+F[Allowed User Types:<br>- User]
+G{Does selected Support Staff<br/>have an existing Manager?}
+I[Allowed User Types:<br>- Group Manager]
+J[Allowed User Types:<br>- Head of Delegation]
 
 A-->|Industry|B
 A-->|National|B
@@ -632,282 +770,241 @@ G-->|No|I
 C-->|Other|F
 ```
 
-#### 2.1.3 Request Access as a Support Staff Group Manager
-Ensure a new user can request access to the system as a Group Manager of a Support Staff.
-
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-1 | Log out of the system (see test 1.1.2). While logged out of the system navigate to the Log In screen. | The Log In form should be displayed. |
-2 | Click the `Request Access` button. | The Request Access form should be displayed. |
-3 | Attempt to enter invalid data into the form and click the `Send Request` button. Requirements for each field are shown in the Field Requirements (see section 2.1.1). | Error messages should be shown on fields which contain invalid data. |
-4 | Click `Cancel`. | The system should return to the Log In page. |
-5 | Repeat step 2. Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: NHQC3S<br>- Support Staff Group: (Support staff group created in test 1.11.2)<br>- User Type: Group Manager<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@supportstaffmanager.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by all super users. | 
-6 | Click `Close`. | System redirects to the log in page. | 
-7 | Open the email sent to the super user account at the end of step 5. Open the notification link in the email. | System shows the log in page. |
-8 | Log in using the super user credentials provided at the start of the test. | System shows the Pending users page. The request made in step 5 is shown. |
-9 | At the bottom of the request made in step 5 are controls for activating the request. Click `Activate`. | Error is displayed stating `Actual User Type` is required. | 
-10 | At the bottom of the request made in step 5 are controls for activating the request. Set `Actual User Type` to `Group Manager`. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified in step 5. | 
-11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-12 | Open the email sent to the additional email address at the end of step 10. Open the account creation link in the email. | Create Account page is shown. `Username` contains the address of the `Email` field from step 5. | 
-13 | Click `Create Account`. | Password fields show an error stating they are required. | 
-14 | Enter a valid password in the `New Password` field. Enter a different password in the `Confirm Password` field. Click `Create Account`. | Error message is shown on `Confirm Password` stating that the passwords do not match. | 
-15 | Enter an invalid password in the `New Password` field (less than 8 characters). Enter the same password in `Confirm Password`. Click `Create Account`. |  Error messages are shown stating the passwords must be at least 8 characters. | 
-16 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the username and password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
-17 | Enter the email address from step 16 in `Username`. Enter the password from step 16 in `Password`. Click `Log In`. | System logs in. The email address from step 16 is shown in the top-right corner. | 
-18 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-
-#### 2.1.4 Request Access as a Support Staff User
-Ensure a new user can request access to the system as a User of a Support Staff.
-
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-1 | Click the `Request Access` button. | The Request Access form should be displayed. |
-2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: NHQC3S<br>- Support Staff Group: (Support staff group created in test 1.11.2)<br>- User Type: User<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@supportstaffuser.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by the group manager created in test 2.1.3. | 
-3 | Click `Close`. | System redirects to the log in page. | 
-4 | Open the email sent to the group manager account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
-5 | Log in using the email and password for the group manager account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
-6 | At the bottom of the request made in step 2 are controls for activating the request. Set `Actual User Type` to `User`. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified in step 2. | 
-7 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-8 | Open the email sent to the additional email address at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the address of the `Email` field from step 2. | 
-9 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the username and password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
-10 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
-11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-
-#### 2.1.5 Request Access as a NATO User (non-NHQC3S)
-Ensure a new user can request access to the system as a User who works for NATO.
-
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-1 | Click the `Request Access` button. | The Request Access form should be displayed. |
-2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: (Any value which is not NHQC3S)<br>- Group: (Group created in test 1.12.2)<br>- User Type: User<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@natouser.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by the group manager created in test 2.1.3. | 
-3 | Click `Close`. | System redirects to the log in page. | 
-4 | Open the email sent to the group manager account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
-5 | Log in using the email and password for the group manager account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
-6 | At the bottom of the request made in step 2 are controls for activating the request. Set `Actual User Type` to `User`. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified in step 2. | 
-7 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-8 | Open the email sent to the additional email address at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the address of the `Email` field from step 2. | 
-9 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the username and password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
-10 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
-11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-
-#### 2.1.6 Request Access as a Head of Delegation
-Ensure a new user can request access to the system as a Head of Delegation.
-
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-1 | Click the `Request Access` button. | The Request Access form should be displayed. |
-2 | Enter the following values:<br>- Working Entity: National<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Nation created in test 1.9.2)<br>- Organisation / Company: (Any value)<br>- Group: (Group created in test 1.12.2)<br>- User Type: Head of Delegation<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@headofdelegation.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by the group manager created in test 2.1.3. | 
-3 | Click `Close`. | System redirects to the log in page. | 
-4 | Open the email sent to the group manager account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
-5 | Log in using the email and password for the group manager account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
-6 | At the bottom of the request made in step 2 are controls for activating the request. Set `Actual User Type` to `Head of Delegation`. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified in step 2. | 
-7 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-8 | Open the email sent to the additional email address at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the address of the `Email` field from step 2. | 
-9 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the username and password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
-10 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
-11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-
-#### 2.1.7 Request Access as a User
-Ensure a new user can request access to the system as a national / industry user.
-
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-1 | Click the `Request Access` button. | The Request Access form should be displayed. |
-2 | Enter the following values:<br>- Working Entity: National<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Nation created in test 1.9.2)<br>- Organisation / Company: (Any value)<br>- Group: (Group created in test 1.12.2)<br>- User Type: User<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by the head of delegation created in test 2.1.6. | 
-3 | Click `Close`. | System redirects to the log in page. | 
-4 | Open the email sent to the head of delegation account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
-5 | Log in using the email and password for the head of delegation account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
-6 | At the bottom of the request made in step 2 are controls for approving the request. Set `Actual User Type` to `User`. Click `Approve`. | Success message is shown. An email is recieved by the group manager created in test 2.1.3. | 
-7 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-8 | Open the email sent to the group manager account at the end of step 6. Open the notification link in the email. | System shows the log in page. |
-9 | Log in using the email and password for the group manager account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
-10 | At the bottom of the request made in step 2 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified in step 2. | 
-11 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-12 | Open the email sent to the additional email address at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the address of the `Email` field from step 2. | 
-13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password`. Make a note of the username and password as this account will be required in later tests. Click `Create Account`. | Log in page is shown with an account created message. | 
-14 | Enter the email address from step 9 in `Username`. Enter the password from step 9 in `Password`. Click `Log In`. | System logs in. The email address from step 9 is shown in the top-right corner. | 
-15 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-
-#### 2.1.8 Add Group as Support Staff Group Manager joining as Group Manager
+#### 2.1.7 Add Group as Support Staff Group Manager joining as Group Manager
 This test ensures existing support staff managers of the system can add an additional group to their account with a user type of group manager.
 
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.1 must be completed.
+> - A new support staff must be created (see test 1.11.2) (note the created `Support Staff` for `Group 2`).
+> - A new group must be created using the support staff created above (see test 1.12.2) (note the created `Group Name` for `Group 2`).
+> - A new `Group Manager` access request must be made and activated to the support staff group created above (see test 2.1.1). Note the details of the created user as `User 6`.
+
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Create a new Group for the user to join (see test 1.12.2). | A new group is created for the purpose of this test. |
-2 | Request access as a new support staff manager for the group created in step 1 (see test 2.1.3). | The group created in step 1 has a manager. | 
-3 | Log in to the system using the credentials for the group manager created in test 2.1.3. | The home page is shown. | 
-4 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. The group created in step 1 should be listed. | 
-5 | Click the `Request Access` button next to the group created in step 1. | The Request Access screen is shown. | 
-6 | Click `Send Request`. | All fields show an error stating they are required. |
-7 | Set `User Type` to `Group Manager`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in step 2. | 
-8 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-9 | Open the email sent to the group manager account at the end of step 7. Open the notification link in the email. | System shows the log in page. |
-10 | Log in using the email and password for the group manager account created in step 2. | System shows the Pending users page. The request made in step 7 is shown. |
-11 | At the bottom of the request made in step 7 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
-12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-13 | Log in to the system using the credentials for the group manager created in test 2.1.3. | The home page is shown. | 
-14 | In the nav bar click `My Groups`. | The added group is listed. | 
-15 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+1 | Log in to the system using the credentials for `User 1`. | The home page is shown. |
+2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. `Group 2` should be listed. |
+3 | Click the `Request Access` button next to `Group 2`. | The Request Access screen is shown. |
+4 | Click `Send Request`. | All fields show an error stating they are required. |
+5 | Set `User Type` to `Group Manager`. Set `Reason for Request` to Test 2.1.7. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is received by `User 6`. |
+6 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+7 | Open the email sent to `User 6` at the end of step 5. Open the notification link in the email. | System shows the log in page. |
+8 | Log in using the username and password for `User 6`. | System shows the Pending user's page. The request made in step 5 is shown. |
+9 | At the bottom of the request made in step 5 are controls for activating the request. Set `Actual User Type` to `Group Manager`. Click `Activate`. | Success message is shown. An email is received at the addresses for `User 1`. |
+10 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+11 | Click the link in the notification email sent to `User 1`. | The log in page is shown. |
+12 | Log in using the credentials for `User 1`. | The home page for `Group 2` is shown. |
+13 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 2` appears in the list of `Authorised Groups`. |
+14 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.9 Add Group as Support Staff Group Manager joining as User
+#### 2.1.8 Add Group as Support Staff Group Manager joining as User
 This test ensures existing support staff managers of the system can add an additional group to their account with a user type of user.
 
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.7 must be completed.
+> - A new support staff must be created (see test 1.11.2) (note the created `Support Staff` for `Group 3`).
+> - A new group must be created using the support staff created above (see test 1.12.2) (note the created `Group Name` for `Group 3`).
+> - A new `Group Manager` access request must be made and activated to the support staff group created above (see test 2.1.1). Note the details of the created user as `User 7`.
+
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Create a new Group for the user to join (see test 1.12.2). | A new group is created for the purpose of this test. |
-2 | Request access as a new support staff manager for the group created in step 1 (see test 2.1.3). | The group created in step 1 has a manager. | 
-3 | Log in to the system using the credentials for the group manager created in test 2.1.3. | The home page is shown. | 
-4 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. The group created in step 1 should be listed. | 
-5 | Click the `Request Access` button next to the group created in step 1. | The Request Access screen is shown. | 
-6 | Set `User Type` to `User`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in step 2. | 
-7 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-8 | Open the email sent to the group manager account at the end of step 7. Open the notification link in the email. | System shows the log in page. |
-9 | Log in using the email and password for the group manager account created in step 2. | System shows the Pending users page. The request made in step 6 is shown. |
-11 | At the bottom of the request made in step 6 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
-12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-13 | Log in to the system using the credentials for the group manager created in test 2.1.3. | The home page is shown. | 
-14 | In the nav bar click `My Groups`. | The added group is listed. | 
-15 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+1 | Log in to the system using the credentials for `User 6`. | The home page is shown. |
+2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. `Group 3` should be listed. |
+3 | Click the `Request Access` button next to `Group 3`. | The Request Access screen is shown. |
+4 | Set `User Type` to `User`. Set `Reason for Request` to Test 2.1.8. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is received by `User 7`. |
+5 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+6 | Open the email sent to `User 7` at the end of step 4. Open the notification link in the email. | System shows the log in page. |
+7 | Log in using the username and password for `User 7`. | System shows the Pending user's page. The request made in step 4 is shown. |
+8 | At the bottom of the request made in step 4 are controls for activating the request. Set `Actual User Type` to `User`. Click `Activate`. | Success message is shown. An email is received at the addresses for `User 6`. |
+9 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+10 | Click the link in the notification email sent to `User 6`. | The log in page is shown. |
+11 | Log in using the credentials for `User 6`. | The home page for `Group 3` is shown. |
+12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 3` appears in the list of `Authorised Groups`. |
+13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.10 Add Group as Support Staff User joining as Group Manager
+#### 2.1.9 Add Group as Support Staff User joining as Group Manager
 This test ensures existing support staff users of the system can add an additional group to their account with a user type of group manager.
 
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.7 must be completed.
+
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in to the system using the credentials for the support staff user created in step 2.1.4. | The home page is shown. | 
-2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. The group created in test 2.1.8 step 1 should be listed. | 
-3 | Click the `Request Access` button next to the group created in test 2.1.8 step 1. | The Request Access screen is shown. | 
-4 | Set `User Type` to `Group Manager`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in test 2.1.8 step 2. | 
-5 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-6 | Open the email sent to the group manager account at the end of step 4. Open the notification link in the email. | System shows the log in page. |
-7 | Log in using the email and password for the group manager account created in test 2.1.8 step 1. | System shows the Pending users page. The request made in step 4 is shown. |
-8 | At the bottom of the request made in step 4 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
-9 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-10 | Log in to the system using the credentials for the user created in step 2.1.4. | The home page is shown. | 
-11 | In the nav bar click `My Groups`. | The added group is listed. | 
-12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+1 | Log in to the system using the credentials for `User 3`. | The home page is shown. |
+2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. `Group 2` should be listed. |
+3 | Click the `Request Access` button next to `Group 2`. | The Request Access screen is shown. |
+4 | Set `User Type` to `Group Manager`. Set `Reason for Request` to Test 2.1.9. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is received by `User 1` and `User 6`. |
+5 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+6 | Open the email sent to `User 1` or `User 6` at the end of step 4. Open the notification link in the email. | System shows the log in page. |
+7 | Log in using the username and password for `User 1` or `User 6`. | System shows the Pending user's page. The request made in step 4 is shown. |
+8 | At the bottom of the request made in step 4 are controls for activating the request. Set `Actual User Type` to `Group Manager`. Click `Activate`. | Success message is shown. An email is received at the addresses for `User 3`. |
+9 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+10 | Click the link in the notification email sent to `User 3`. | The log in page is shown. |
+11 | Log in using the credentials for `User 3`. | The home page for `Group 2` is shown. |
+12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 2` appears in the list of `Authorised Groups`. |
+13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.11 Add Group as Support Staff User joining as User
+#### 2.1.10 Add Group as Support Staff User joining as User
 This test ensures existing support staff users of the system can add an additional group to their account with a user type of User.
 
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-1 | Log in to the system using the credentials for the support staff user created in step 2.1.4. | The home page is shown. | 
-2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. The group created in test 2.1.9 step 1 should be listed. | 
-3 | Click the `Request Access` button next to the group created in test 2.1.9 step 1. | The Request Access screen is shown. | 
-4 | Set `User Type` to `User`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in test 2.1.9 step 2. | 
-5 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-6 | Open the email sent to the group manager account at the end of step 4. Open the notification link in the email. | System shows the log in page. |
-7 | Log in using the email and password for the group manager account created in test 2.1.9 step 1. | System shows the Pending users page. The request made in step 4 is shown. |
-8 | At the bottom of the request made in step 4 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
-9 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-10 | Log in to the system using the credentials for the user created in step 2.1.4. | The home page is shown. | 
-11 | In the nav bar click `My Groups`. | The added group is listed. | 
-12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-
-#### 2.1.12 Add Group as a NATO (non-NHQC3S) User
-This test ensures existing NATO Users of the system can add an additional group to their account.
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.8 must be completed.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in to the system using the credentials for the NATO user created in test 2.1.5. | The home page is shown. | 
-2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. The group created in test 2.1.8 step 1 should be listed. | 
-3 | Click the `Request Access` button next to the group created in test 2.1.8 step 1. | The Request Access screen is shown. | 
-4 | Set `User Type` to `User`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in test 2.1.8 step 2. | 
-5 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-6 | Open the email sent to the group manager account at the end of step 4. Open the notification link in the email. | System shows the log in page. |
-7 | Log in using the email and password for the group manager account created in test 2.1.8 step 1. | System shows the Pending users page. The request made in step 4 is shown. |
-8 | At the bottom of the request made in step 4 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
-9 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-10 | Log in to the system using the credentials for the user created in test 2.1.5. | The home page is shown. | 
-11 | In the nav bar click `My Groups`. | The added group is listed. | 
-12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+1 | Log in to the system using the credentials for `User 2`. | The home page is shown. |
+2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. `Group 3` should be listed. |
+3 | Click the `Request Access` button next to `Group 3`. | The Request Access screen is shown. |
+4 | Set `User Type` to `User`. Set `Reason for Request` to Test 2.1.10. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is received by `User 7`. |
+5 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+6 | Open the email sent to `User 7` at the end of step 4. Open the notification link in the email. | System shows the log in page. |
+7 | Log in using the username and password for `User 7`. | System shows the Pending user's page. The request made in step 4 is shown. |
+8 | At the bottom of the request made in step 4 are controls for activating the request. Set `Actual User Type` to `User`. Click `Activate`. | Success message is shown. An email is received at the addresses for `User 2`. |
+9 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+10 | Click the link in the notification email sent to `User 2`. | The log in page is shown. |
+11 | Log in using the credentials for `User 2`. | The home page for `Group 3` is shown. |
+12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 3` appears in the list of `Authorised Groups`. |
+13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.13 Add Group as Head of Delegation joining as a Head of Delegation
+#### 2.1.11 Add Group as a NATO (non-NHQC3S) User
+This test ensures existing NATO users of the system can add an additional group to their account.
+
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.7 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system using the credentials for `User 3`. | The home page is shown. |
+2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. `Group 2` should be listed. |
+3 | Click the `Request Access` button next to `Group 2`. | The Request Access screen is shown. |
+4 | Set `User Type` to `User`. Set `Reason for Request` to Test 2.1.11. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is received by `User 1`, `User 2` and `User 6`. |
+5 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+6 | Open the email sent to `User 1`, `User 2` or `User 6` at the end of step 4. Open the notification link in the email. | System shows the log in page. |
+7 | Log in using the username and password for `User 1`, `User 2` or `User 6`. | System shows the Pending user's page. The request made in step 4 is shown. |
+8 | At the bottom of the request made in step 4 are controls for activating the request. Set `Actual User Type` to `User`. Click `Activate`. | Success message is shown. An email is received at the addresses for `User 3`. |
+9 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+10 | Click the link in the notification email sent to `User 3`. | The log in page is shown. |
+11 | Log in using the credentials for `User 3`. | The home page for `Group 2` is shown. |
+12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 2` appears in the list of `Authorised Groups`. |
+13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.12 Add Group as Head of Delegation joining as a Head of Delegation
 This test ensures existing Head of Delegation users of the system can add an additional group to their account with a user type of Head of Delegation.
 
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.7 must be completed.
+
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in to the system using the credentials for the Head of Delegation user created in test 2.1.6. | The home page is shown. | 
-2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. The group created in test 2.1.8 step 1 should be listed. | 
-3 | Click the `Request Access` button next to the group created in test 2.1.8 step 1. | The Request Access screen is shown. | 
-4 | Set `User Type` to `Head of Delegation`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in test 2.1.8 step 2. | 
-5 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-6 | Open the email sent to the group manager account at the end of step 4. Open the notification link in the email. | System shows the log in page. |
-7 | Log in using the email and password for the group manager account created in test 2.1.8 step 1. | System shows the Pending users page. The request made in step 4 is shown. |
-8 | At the bottom of the request made in step 4 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
-9 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-10 | Log in to the system using the credentials for the user created in test 2.1.6. | The home page is shown. | 
-11 | In the nav bar click `My Groups`. | The added group is listed. | 
-12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+1 | Log in to the system using the credentials for `User 4`. | The home page is shown. |
+2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. `Group 2` should be listed. |
+3 | Click the `Request Access` button next to `Group 2`. | The Request Access screen is shown. |
+4 | Set `User Type` to `Head of Delegation`. Set `Reason for Request` to Test 2.1.12. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is received by `User 1`, `User 2` and `User 6`. |
+5 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+6 | Open the email sent to `User 1`, `User 2` or `User 6` at the end of step 4. Open the notification link in the email. | System shows the log in page. |
+7 | Log in using the username and password for `User 1`, `User 2` or `User 6`. | System shows the Pending user's page. The request made in step 4 is shown. |
+8 | At the bottom of the request made in step 4 are controls for activating the request. Set `Actual User Type` to `Head of Delegation`. Click `Activate`. | Success message is shown. An email is received at the addresses for `User 4`. |
+9 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+10 | Click the link in the notification email sent to `User 4`. | The log in page is shown. |
+11 | Log in using the credentials for `User 4`. | The home page for `Group 2` is shown. |
+12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 2` appears in the list of `Authorised Groups`. |
+13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.13 Add Group as User joining as a Head of Delegation
+This test ensures existing User of the system can add an additional group to their account with a user type of Head of Delegation.
+
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.8 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system using the credentials for `User 5`. | The home page is shown. |
+2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. `Group 3` should be listed. |
+3 | Click the `Request Access` button next to `Group 3`. | The Request Access screen is shown. |
+4 | Set `User Type` to `Head of Delegation`. Set `Reason for Request` to Test 2.1.13. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is received by `User 7`. |
+5 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+6 | Open the email sent to `User 7` at the end of step 4. Open the notification link in the email. | System shows the log in page. |
+7 | Log in using the username and password for `User 7`. | System shows the Pending user's page. The request made in step 4 is shown. |
+8 | At the bottom of the request made in step 4 are controls for activating the request. Set `Actual User Type` to `Head of Delegation`. Click `Activate`. | Success message is shown. An email is received at the addresses for `User 5`. |
+9 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+10 | Click the link in the notification email sent to `User 5`. | The log in page is shown. |
+11 | Log in using the credentials for `User 5`. | The home page for `Group 3` is shown. |
+12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 3` appears in the list of `Authorised Groups`. |
+13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.14 Add Group as Head of Delegation joining as a User
 This test ensures existing Head of Delegation users of the system can add an additional group to their account with a user type of User.
 
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-1 | Log in to the system using the credentials for the Head of Delegation user created in test 2.1.6. | The home page is shown. | 
-2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. The group created in test 2.1.9 step 1 should be listed. | 
-3 | Click the `Request Access` button next to the group created in test 2.1.9 step 1. | The Request Access screen is shown. | 
-4 | Set `User Type` to `User`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in test 2.1.9 step 2. | 
-5 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-6 | Open the email sent to the group manager account at the end of step 4. Open the notification link in the email. | System shows the log in page. |
-7 | Log in using the email and password for the group manager account created in test 2.1.9 step 1. | System shows the Pending users page. The request made in step 4 is shown. |
-8 | At the bottom of the request made in step 4 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
-9 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-10 | Log in to the system using the credentials for the user created in test 2.1.6. | The home page is shown. | 
-11 | In the nav bar click `My Groups`. | The added group is listed. | 
-12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-
-#### 2.1.15 Add Group as User joining as a Head of Delegation
-This test ensures existing User of the system can add an additional group to their account with a user type of Head of Delegation.
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.13 must be completed.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in to the system using the credentials for the User created in test 2.1.7. | The home page is shown. | 
-2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. The group created in test 2.1.8 step 1 should be listed. | 
-3 | Click the `Request Access` button next to the group created in test 2.1.8 step 1. | The Request Access screen is shown. | 
-4 | Set `User Type` to `Head of Delegation`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in test 2.1.9 step 2. | 
-5 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-6 | Open the email sent to the group manager account at the end of step 4. Open the notification link in the email. | System shows the log in page. |
-7 | Log in using the email and password for the group manager account created in test 2.1.8 step 1. | System shows the Pending users page. The request made in step 4 is shown. |
-8 | At the bottom of the request made in step 4 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
-9 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-10 | Log in to the system using the credentials for the user created in test 2.1.7. | The home page is shown. | 
-11 | In the nav bar click `My Groups`. | The added group is listed. | 
-12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+1 | Log in to the system using the credentials for `User 4`. | The home page is shown. |
+2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. `Group 3` should be listed. |
+3 | Click the `Request Access` button next to `Group 3`. | The Request Access screen is shown. |
+4 | Set `User Type` to `User`. Set `Reason for Request` to Test 2.1.14. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Head of Delegation Activation`. An email is received by `User 5`. |
+5 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+6 | Open the email sent to `User 5` at the end of step 4. Open the notification link in the email. | System shows the log in page. |
+7 | Log in using the username and password for `User 5`. | System shows the Pending user's page. The request made in step 4 is shown. |
+8 | At the bottom of the request made in step 4 are controls for approving the request. Set `Actual User Type` to `User`. Click `Approve`. | Success message is shown. An email is received at the addresses for `User 7`. |
+9 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+10 | Open the email sent to `User 7` at the end of step 8. Open the notification link in the email. | System shows the log in page. |
+11 | Log in using the username and password for `User 7`. | System shows the Pending user's page. The request approved in step 8 is shown. |
+12 | At the bottom of the request approved in step 8 are controls for activating the request. Click `Activate`. | Success message is shown. An email is received at the addresses for `User 4`. |
+13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+14 | Click the link in the notification email sent to `User 4`. | The log in page is shown. |
+15 | Log in using the credentials for `User 4`. | The home page for `Group 3` is shown. |
+16 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 3` appears in the list of `Authorised Groups`. |
+17 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.16 Add Group as User joining as a User
+#### 2.1.15 Add Group as User joining as a User
 This test ensures existing User of the system can add an additional group to their account with a user type of User.
 
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.14 must be completed.
+
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in to the system using the credentials for the User created in test 2.1.7. | The home page is shown. | 
-2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. The group created in test 2.1.9 step 1 should be listed. | 
-3 | Click the `Request Access` button next to the group created in test 2.1.9 step 1. | The Request Access screen is shown. | 
-4 | Set `User Type` to `User`. Set `Reason for Request` to any value. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Manager Activation`. An email is recieved by the group manager created in test 2.1.9 step 2. | 
-5 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-6 | Open the email sent to the group manager account at the end of step 4. Open the notification link in the email. | System shows the log in page. |
-7 | Log in using the email and password for the group manager account created in test 2.1.9 step 1. | System shows the Pending users page. The request made in step 4 is shown. |
-8 | At the bottom of the request made in step 4 are controls for activating the request. Click `Activate`. | Success message is shown. An email is recieved at the `Additional Email` address specified for the account. | 
-9 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
-10 | Log in to the system using the credentials for the user created in test 2.1.7. | The home page is shown. | 
-11 | In the nav bar click `My Groups`. | The added group is listed. | 
-12 | Log out of the system (see test 1.1.2). | Log in page is shown. | 
+1 | Log in to the system using the credentials for `User 5`. | The home page is shown. |
+2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. `Group 2` should be listed. |
+3 | Click the `Request Access` button next to `Group 2`. | The Request Access screen is shown. |
+4 | Set `User Type` to `User`. Set `Reason for Request` to Test 2.1.15. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Head of Delegation Activation`. An email is received by `User 4`. |
+5 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+6 | Open the email sent to `User 4` at the end of step 4. Open the notification link in the email. | System shows the log in page. |
+7 | Log in using the username and password for `User 4`. | System shows the Pending user's page. The request made in step 4 is shown. |
+8 | At the bottom of the request made in step 4 are controls for approving the request. Set `Actual User Type` to `User`. Click `Approve`. | Success message is shown. An email is received at the addresses for `User 1`, `User 2` and `User 6`. |
+9 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+10 | Open the email sent to `User 1`, `User 2` or `User 6` at the end of step 8. Open the notification link in the email. | System shows the log in page. |
+11 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request approved in step 8 is shown. |
+12 | At the bottom of the request approved in step 8 are controls for activating the request. Click `Activate`. | Success message is shown. An email is received at the addresses for `User 5`. |
+13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+14 | Click the link in the notification email sent to `User 5`. | The log in page is shown. |
+15 | Log in using the credentials for `User 5`. | The home page for `Group 2` is shown. |
+16 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 2` appears in the list of `Authorised Groups`. |
+17 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.17 Rejecting Request
+#### 2.1.16 Rejecting Request
 This test ensures that an access request can be rejected.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click the `Request Access` button. | The Request Access form should be displayed. |
-2 | Enter the following values:<br>- Working Entity: National<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Nation created in test 1.9.2)<br>- Organisation / Company: (Any value)<br>- Group: (Group created in test 1.12.2)<br>- User Type: User<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@rejecting.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been recieved. An email is recieved by the head of delegation created in test 2.1.6. | 
-3 | Click `Close`. | System redirects to the log in page. | 
+2 | Enter the following values:<br>- Working Entity: National<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Nation created in test 1.9.2)<br>- Organisation / Company: (Any value)<br>- Group: (Group created in test 1.12.2)<br>- User Type: User<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@rejecting.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been received. An email is received by the head of delegation created in test 2.1.6. |
+3 | Click `Close`. | System redirects to the log in page. |
 4 | Open the email sent to the head of delegation account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
-5 | Log in using the email and password for the head of delegation account created in test 2.1.3. | System shows the Pending users page. The request made in step 2 is shown. |
-6 | At the bottom of the request made in step 2 are controls for approving the request. Click `Reject`. | Reject page is shown. | 
-7 | Click `Reject`. | Error message is shown stating a reason is required. | 
-8 | Enter any value into the rejection reason field. Click `Reject`. | Pending page is displayed. A message is shown stating the account has been rejected. An email is recieved at the additional email address of the rejected account. |
+5 | Log in using the email and password for the head of delegation account created in test 2.1.3. | System shows the Pending user's page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for approving the request. Click `Reject`. | Reject page is shown. |
+7 | Click `Reject`. | Error message is shown stating a reason is required. |
+8 | Enter any value into the rejection reason field. Click `Reject`. | Pending page is displayed. A message is shown stating the account has been rejected. An email is received at the additional email address of the rejected account. |
 
 ## 3. Meeting Management Module
 
@@ -924,7 +1021,7 @@ Ensure a Group Manager can view the list of meetings that have been held, and ar
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a Group Manager, navigate to `My Group` and select a group. On the left hand side navigation bar, click `Manage Meetings`. | The `Meetings` page is displayed, showing the current and previous meetings to be/have been held. This list may be empty if there are no previous meetings for the group. |
-2 | On the `Meetings` page, observe that the table contains the following headings: `Number`, `Start Date`, `End Date`, `Host`, `Location` and `Meeting Status`. Also observe that each column in the table is sortable. | The stated table headings are present within the table and each column is sortable.| 
+2 | On the `Meetings` page, observe that the table contains the following headings: `Number`, `Start Date`, `End Date`, `Host`, `Location` and `Meeting Status`. Also observe that each column in the table is sortable. | The stated table headings are present within the table and each column is sortable.|
 3 | On the `Meetings` page, click the `New…` link. | The `New Meeting` page is shown, with a form for creating a new Meeting. |
 4 | On the `New Meeting` page, ensure that the following form elements are present: `Number`, `Start Date`, `End Date`, `Host`, `Location` and `Releasability`. | The form contains the stated elements with the stated elements being pre-populated with the correct values. |
 5 | Click on the `Start Date` field. | A datepicker is shown. |
@@ -932,7 +1029,7 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Click on the `Host` drop down list. | The list is pre-populated with all of the Nations configured within the CMS, sorted alphabetically. |
 8 | Click on the `Releasability` drop down list. | The list is pre-populated with all of the Releasabilities configured within the CMS. |
 
-<a id="NewMeetings"></a> 
+<a id="NewMeetings"></a>
 #### 3.1.2 Meetings - New
 
 Ensure a Group Manager can create a new meeting.
@@ -977,7 +1074,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Period End` field. | The value is two Friday dates from the `Start Date` value provided in test [3.1.3](#NewMeetings). |
 5 | Examine the `Document Voting Association End` field. | The value is two Friday dates from the `Period End` value. |
 6 | Change the `Document Voting Association End` to be before the `Period End` value. | An error message is shown stating that the value cannot be before the `Period End` value. |
-7 | Change the `Voting Period` to be before the `Period Start` field. | An error message is shown stating that the `Period End` cannot be before the `Period Start`. 
+7 | Change the `Voting Period` to be before the `Period Start` field. | An error message is shown stating that the `Period End` cannot be before the `Period Start`.
 8 | Select a valid `Period End` and `Document Voting Association End`, and click the `Create` button. | The `Meetings` page is shown, and the meeting that has been updated has a status of `Open`.
 
 
@@ -991,7 +1088,7 @@ The agenda can be modified via an interface accessible to Group Manager users.
 
 ### 3.2.1 Meeting Agenda - Manage Meeting
 
-Ensure that a Group Manager can view the `Manage Meeting` page. 
+Ensure that a Group Manager can view the `Manage Meeting` page.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1007,7 +1104,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.2.3 Meeting Agenda - Add Section
 
-Ensure that a Group Manager can add a Section to Agenda for a meeting. 
+Ensure that a Group Manager can add a Section to Agenda for a meeting.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1063,7 +1160,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Change the `Agenda Title` value, and click the `Update` button within the `Agenda Item` panel. | The values are hidden, and the name of the Agenda Item is shown within the drop down list, and in the preview screen on the right of the screen. |
 3 | Change the `Position in Agenda` value to be later or before another Agenda Item. Click the `Update` button. | The Agenda Item is moved to the order specified. |
 
-#### 3.2.6 Meeting Agenda - Delete Agenda Item 
+#### 3.2.6 Meeting Agenda - Delete Agenda Item
 
 Ensure that a Group Manager can delete an Agenda Item that has already been created.
 
@@ -1076,7 +1173,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.2.7 Meeting Agenda - Add Reference
 
-Ensure that a Group Manager can add a Reference to an Agenda. 
+Ensure that a Group Manager can add a Reference to an Agenda.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1094,7 +1191,7 @@ Ensure that a Group Manager can delete a Reference that has already been created
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda Item within a Section that contains references. | The `References` panel is shown. |
-2 | Click on the `Delete` button for one of the references shown. | A modal is shown asking for confirmation of the delete action. | 
+2 | Click on the `Delete` button for one of the references shown. | A modal is shown asking for confirmation of the delete action. |
 3 | Click on the `Cancel` button within the `Confirm Removal` modal. | The modal is hidden. |
 4 | Click on the `Delete` button for one of the references shown, and click the `Delete` button within the `Confirm Removal` modal. | The Reference is removed from the list below the `References` panel, and is also removed from the preview panel on the right of the page. |
 
@@ -1142,7 +1239,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a Group Manager, from the `Manage Agenda for Meeting` page, click on the `View Agenda` button. | A new window is opened, containing a plain text representation of the Agenda within the page. |
 2 | Return to the `Manage Meeting` page, and click on the `Meeting Agenda` button underneath the `View Meeting Reports` header. | The same page is shown as in step 2. |
- 
+
 #### 3.2.13 Meeting Agenda - Download Word Document
 
 Ensure that a Group Manager can download a copy of the Agenda in a Word document.
@@ -1157,7 +1254,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.2.14 Meeting Agenda - Agree Agenda
 
-Ensure that a Group Manager can agree the Agenda and use it as a template for the Record of Meeting. 
+Ensure that a Group Manager can agree the Agenda and use it as a template for the Record of Meeting.
 
 **Note: It is only possible to agree the Agenda if the meeting start-end date contains the current date. If this is not the case, modify the meeting start-end dates. |
 
@@ -1169,7 +1266,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 3.3 Record of Meeting Management
 
-A Record of Meeting is a processing of logging the interactions in a meeting, including comments on items raised in the Agenda, and raising Action Items. 
+A Record of Meeting is a processing of logging the interactions in a meeting, including comments on items raised in the Agenda, and raising Action Items.
 
 In order for a Record of Meeting to be underway, the Agenda for the meeting must be agreed by the Group Manager.
 
@@ -1221,7 +1318,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.3.5 Record of Meeting - Add Section
 
-Ensure that a Group Manager can add a Section to a Record of Meeting. 
+Ensure that a Group Manager can add a Section to a Record of Meeting.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1305,7 +1402,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.3.12 Record of Meeting - Edit Reference
 
-Ensure that a Group Manager can add a Reference to an Record of Meeting. 
+Ensure that a Group Manager can add a Reference to an Record of Meeting.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1344,7 +1441,7 @@ Step | Action | Expected Results | Success (Y/N)
 8 | Select a nation from the list of `Exempt Actionees`. Click on the arrow pointing to the left. | The Actionee is placed into the `Included Actionees` list box. |
 9 | Select the nation moved in step 8 from the `Included Actionees` field. Click on the arrow pointing to the right. | The Actionee is placed into the `Exempt Actionees` list box. |
 10 | Click on the `Toggle Lists` button. | The `Included Actionees` and `Exempt Actionees` values are swapped. |
-11 | Enter text into the `Action` field, such as `'Ammend additions to Document'`, and enter a deadline date. Select one Actionee and exampt one Actioneed. Click the `Save` button. | The Action Item is added to the list of Action Items at the bottom of the `Action Items` panel, and added to the preview panel on the right of the screen. Within the preview screen, the action item is ` |  
+11 | Enter text into the `Action` field, such as `'Ammend additions to Document'`, and enter a deadline date. Select one Actionee and exampt one Actioneed. Click the `Save` button. | The Action Item is added to the list of Action Items at the bottom of the `Action Items` panel, and added to the preview panel on the right of the screen. Within the preview screen, the action item is ` |
 12 | Create an additional Action Item for editing purposes in future tests. | Action Item is added successfully. |
 
 #### 3.3.15 Record of Meeting - Edit Action Item
@@ -1360,9 +1457,9 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 3.4 Action Item Status List
 
-When Action Items are raised at a meeting, this is reflected within the `Action Item Status List` for the current meeting. 
+When Action Items are raised at a meeting, this is reflected within the `Action Item Status List` for the current meeting.
 
-This page can be viewed by a user of any Role, as long as they are part of the group that the meeting is for. 
+This page can be viewed by a user of any Role, as long as they are part of the group that the meeting is for.
 
 However, only `Group Manager` users can respond to the Action Items.
 
@@ -1394,7 +1491,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | As a Group Manager, create an Action Item with a deadline in the future and including all nations as Actionees. | The Action Item is created successfully. |
 2 | View the `Action Item Status List` page. | The `Action Item Status List` page is shown. The Action Item created in step 1 is included within the list of Action Items. |
 3 | Examine the `Action` column for the Action Item created in step 1. | A button is shown labelled `Action`. |
-4 | Click the `Action` button. | The `Respond to Action Item` page is shown. | 
+4 | Click the `Action` button. | The `Respond to Action Item` page is shown. |
 5 | Examine the `Group` field within the `Filter Documents By` panel. | The drop down list is populated with the groups within the CMS. |
 6 | Examine the `Type` field within the `Filter Documents By` panel. | The different types of document are included within the drop down list. |
 7 | Examine the `Documents` field within the `Documents` panel. | Documents populated within the list belong to the `Group` and `Type` specified in the `Filter Documents By` panel. |
@@ -1404,12 +1501,12 @@ Step | Action | Expected Results | Success (Y/N)
 11 | Click on the `Exempt Self` button. | The button's text changes to `'Are you Sure?'`. |
 12 | Click on the `'Are you sure?'` button. | A message is shown stating that the user can not longer respond to the Action Item. The `Documents` and `Filter Documents By` panels are hidden. |
 13 | Return to the `Action Item Status List` page. | The user's Nation's abbreviation has been added to the `Exemptions` list. The `Responses Recieved` column has been updated with the response added in step 8. |
-14 | As a Group Manager, return to the `Record of Meeting` page. Click on the `Edit` button for the Action Item responded to in step 8. | The `Exempt Actionees` value has been updated with the exempt nation added in step 12. | 
+14 | As a Group Manager, return to the `Record of Meeting` page. Click on the `Edit` button for the Action Item responded to in step 8. | The `Exempt Actionees` value has been updated with the exempt nation added in step 12. |
 
 #### 3.4.3 Action Item Status List - Download As Word Document
 
 Ensure that a user can download the `Action Item Status` within a Word Document. This is accessible to a user of any Role. However, they must be a member of the group that has held the meeting. |
- 
+
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a user of the group the meeting is held for, navigate to the `Action Item Status List` page. | The `Action Item Status List` page is shown, with the Action Items raised at the meeting shown. |
@@ -1421,10 +1518,10 @@ Step | Action | Expected Results | Success (Y/N)
 Group Managers have the ability to close a Meeting, if the following conditions are met:
 1. A new Meeting has been created.
 2. All Actions must be discussed (Set to the `Closed` or `Revisit` state).
-3. All Change Proposals have a movement for the meeting. 
+3. All Change Proposals have a movement for the meeting.
 
 ** Note: ** This test module does not test the voting of movements for a document. In order to test this functionality, see the `Voting - Movements` module.
- 
+
 #### 3.5.1 Close Meeting - Close
 
 Ensure that a Group Manager can close a meeting.
@@ -1450,7 +1547,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.5.2 Close Meeting - View Agenda
 
-Ensure that an Agenda that has been carried on from a previous meeting contains the elements that were to be re-vesited. 
+Ensure that an Agenda that has been carried on from a previous meeting contains the elements that were to be re-vesited.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1462,11 +1559,11 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 3.6 Documents
 
-Documents can be uploaded, checked out and viewed via an interface within the CMS. 
+Documents can be uploaded, checked out and viewed via an interface within the CMS.
 
 The permissions for these operations is controlled via the `Permissions Matrix` interface, accessible to an Administrator user.
 
-To change the permissions for a user, see module `Permissions Matrix Management`. 
+To change the permissions for a user, see module `Permissions Matrix Management`.
 
 > Prerequisites: A meeting must already be open.
 
@@ -1487,13 +1584,13 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Leave the `Title`, `Classification` and `Releasability` fields blank, and click the `Create Working Paper` button. | An error is shown stating that the `Title`, `Classification` and `Releasability` field are required. |
 8 | Leave the `Template Type` blank. Click the `Create Working Paper` button. | An error is shown stating that the `Template Type` is required. |
 9 | Enter text into the `Title` field. | The `Document Number` is appended with the content of the `Title` field. |
-10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `'WP'` and incremental number of the Working Paper added to the meeting. For example - `'WP04'` would represent the 4th Working Paper submitted at the meeting. <br/> 5. Title of the document. 
+10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `'WP'` and incremental number of the Working Paper added to the meeting. For example - `'WP04'` would represent the 4th Working Paper submitted at the meeting. <br/> 5. Title of the document.
 11 | Enter a `Title`, select a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
 12 | Click the `Upload Document` button. | A message is shown stating that an electroncic copy of the draft revision does not exist. |
 
 #### 3.6.2 Create Document - Working Paper - Template (Document)
 
-Ensure that a user can create a Working Paper document from a `Document` template. 
+Ensure that a user can create a Working Paper document from a `Document` template.
 
 > Prerequisites: The user must have the `View Draft Details` permission, and the `Create/Edit Draft Documents` permission.
 
