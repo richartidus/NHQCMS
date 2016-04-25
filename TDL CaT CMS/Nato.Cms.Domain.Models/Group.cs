@@ -355,7 +355,7 @@ namespace Nato.Cms.Models.Domain
         private Meeting GetCurrentMeeting()
         {
             return Meetings
-                .Where(meeting => meeting.End >= DateTime.Now.Date && meeting.Status == MeetingStatus.Open)
+                .Where(meeting => meeting.Status == MeetingStatus.Open)
                 .OrderBy(meeting => meeting.End)
                 .FirstOrDefault();
         }
