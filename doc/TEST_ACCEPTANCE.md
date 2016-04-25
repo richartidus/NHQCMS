@@ -557,14 +557,14 @@ Use the following table to keep track of the users that are created while perfor
 
 &nbsp; | Username | Password | Working Entity | Group 1 Role | Group 2 Role | Group 3 Role |
 :--|:--|:--|:--|:--|:--|:--|:--
-Super User |  |  | N/A | N/A | N/A | N/A |
-User 1 |  |  | NHQC3S (NATO) | Group Manager | Group Manager | N/A |
-User 2 |  |  | NHQC3S (NATO) | User | Group Manager | User |
-User 3 |  |  | NATO | User | User | N/A |
-User 4 |  |  | National / Industry | Head of Delegation | Head of Delegation | User |
-User 5 |  |  | National / Industry | User | User | Head of Delegation |
-User 6 |  |  | NHQC3S (NATO) | N/A | Group Manager | User |
-User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager |
+Super User |  |  | N/A | N/A | N/A | N/A
+User 1 |  |  | NHQC3S (NATO) | Group Manager | Group Manager | N/A
+User 2 |  |  | NHQC3S (NATO) | User | Group Manager | User
+User 3 |  |  | NATO | User | User | N/A
+User 4 |  |  | National / Industry | Head of Delegation | Head of Delegation | User
+User 5 |  |  | National / Industry | User | User | Head of Delegation
+User 6 |  |  | NHQC3S (NATO) | N/A | Group Manager | User
+User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager
 
 #### 2.1.1 Request Access as a Support Staff Group Manager
 Ensure a new user can request access to the system as a Group Manager of a Support Staff.
