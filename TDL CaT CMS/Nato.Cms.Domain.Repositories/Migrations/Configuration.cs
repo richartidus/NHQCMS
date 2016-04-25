@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             context.Set<MilitaryService>().AddOrUpdate(
                 service => service.Id,
                 new MilitaryService("Air Force", "AR", 1),
-                new MilitaryService("Armed Forces", "AF", 2),
+                new MilitaryService("Army", "AF", 2),
                 new MilitaryService("Coast Guard", "CG", 3),
                 new MilitaryService("Marine", "MA", 4),
                 new MilitaryService("Navy", "NA", 5));
