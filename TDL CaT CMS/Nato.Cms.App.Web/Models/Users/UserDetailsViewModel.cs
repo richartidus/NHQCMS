@@ -7,7 +7,7 @@ using Nato.Cms.Models.Domain;
 namespace Nato.Cms.App.Web.Models.Users
 {
     /// <summary>
-    /// View model representing a user.
+    /// View model displaying details of a <see cref="User"/>.
     /// </summary>
     public class UserDetailsViewModel : CommonUserViewModelProperties
     {
