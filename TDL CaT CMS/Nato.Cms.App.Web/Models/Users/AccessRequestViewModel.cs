@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -83,6 +84,14 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the list of titles for the title drop-down.
         /// </summary>
         public SelectList Titles { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of nations for nationality drop-down.
+        /// </summary>
+        /// <remarks>
+        /// Not a SelectList because data attributes are used client-side.
+        /// </remarks>
+        public IEnumerable<DataSelectListItem> Nationalities { get; set; }
 
         /// <summary>
         /// Gets or sets the list of organisations for the organisation drop-down.
