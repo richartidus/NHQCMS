@@ -995,16 +995,18 @@ Step | Action | Expected Results | Success (Y/N)
 #### 2.1.16 Rejecting Request
 This test ensures that an access request can be rejected.
 
+> Prerequisites: User must be logged out of the system.
+
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click the `Request Access` button. | The Request Access form should be displayed. |
-2 | Enter the following values:<br>- Working Entity: National<br>- Mil / Civ: (Any value)<br>- Title or Rank: (Any value)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Nation created in test 1.9.2)<br>- Organisation / Company: (Any value)<br>- Group: (Group created in test 1.12.2)<br>- User Type: User<br>- Position / Job Title: (Any value)<br>- Reason for Request: (Any reason)<br>- Email: (A unique address for this test run, e.g. [surname].[date]@rejecting.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Make a note of the values entered on this form, as they will be required for later tests. Click `Send Request`. | A message is displayed stating the request has been received. An email is received by the head of delegation created in test 2.1.6. |
+2 | Enter the following values:<br>- Working Entity: (Any value which is not NATO)<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.16<br>- Email: (A unique address for this test run, e.g. [surname].[date]@rejecting.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 4`. |
 3 | Click `Close`. | System redirects to the log in page. |
 4 | Open the email sent to the head of delegation account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
-5 | Log in using the email and password for the head of delegation account created in test 2.1.3. | System shows the Pending user's page. The request made in step 2 is shown. |
+5 | Log in using the email and password for `User 4`. | System shows the Pending user's page. The request made in step 2 is shown. |
 6 | At the bottom of the request made in step 2 are controls for approving the request. Click `Reject`. | Reject page is shown. |
 7 | Click `Reject`. | Error message is shown stating a reason is required. |
-8 | Enter any value into the rejection reason field. Click `Reject`. | Pending page is displayed. A message is shown stating the account has been rejected. An email is received at the additional email address of the rejected account. |
+8 | Enter any value into the rejection reason field. Click `Reject`. | Pending page is displayed. A message is shown stating the account has been rejected. An email is received by the rejected account. |
 
 ## 3. Meeting Management Module
 
