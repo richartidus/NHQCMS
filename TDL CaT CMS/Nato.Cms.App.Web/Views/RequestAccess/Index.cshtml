@@ -91,7 +91,7 @@
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.UserType)
-                @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.UserType, Model.UserTypes, string.Empty, new { @class = "form-control", data_UserType_EndPoint = Url.Action("ValidUserTypes") })
                 @Html.ValidationMessageFor(model => model.UserType)
             </div>
 
