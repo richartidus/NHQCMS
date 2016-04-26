@@ -1557,7 +1557,9 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `References` panel. | The References from the previous meeting that were **not** marked as `Mark for Deletion` are shown. |
 5 | Examine the `Previous Meeting Action Items` panel. | The Action Items from the previous meeting there were marked as `Revisit` are shown here.
 
-### 3.6 Documents
+## 4 Documents Module
+
+These tests ensure that the Documents management modules of the CMS work correctly.
 
 Documents can be uploaded, checked out and viewed via an interface within the CMS.
 
@@ -1567,7 +1569,11 @@ To change the permissions for a user, see module `Permissions Matrix Management`
 
 > Prerequisites: A meeting must already be open.
 
-#### 3.6.1 Create Document - Working Paper - Upload Document
+### 4.1 Working Paper
+
+These tests ensure that the Document Management for the Working Paper type is correct.
+
+#### 4.1.1 Create Document - Working Paper - Upload Document
 
 Ensure that a user can create a Working Paper document from scratch, without using a template.
 
@@ -1588,7 +1594,7 @@ Step | Action | Expected Results | Success (Y/N)
 11 | Enter a `Title`, select a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
 12 | Click the `Upload Document` button. | A message is shown stating that an electroncic copy of the draft revision does not exist. |
 
-#### 3.6.2 Create Document - Working Paper - Template (Document)
+#### 4.1.2 Create Document - Working Paper - Template (Document)
 
 Ensure that a user can create a Working Paper document from a `Document` template.
 
@@ -1600,7 +1606,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Enter a `Title`, select a `Classification` and select a `Releasability` that contains the Nation of the current user. Make sure the `Template` field is selected to `Use Template`. Leave the `Template Type` blank. Click the `Create Working Paper` button. | An error message is shown stating that the `Template Type` is required. |
 3 | Select the `Document` Template type. Click the `Create Working Paper` button. | The `Document Details` page is shown. The `Draft Revision` panel shows that the document has been created, and is currently checked out to the current user. |
 
-#### 3.6.3 Create Document - Working Paper - Template (Spreadsheet)
+#### 4.1.3 Create Document - Working Paper - Template (Spreadsheet)
 
 Ensure that a user can create a Working Paper document from a `Spreadsheet` template.
 
@@ -1611,7 +1617,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Create Document` page. Select a group and the `Working Paper` Document Type. | The `Document Details` panel is shown. |
 2 | Enter a `Title`, and select a `Classification` and select a `Releasability` that contains the Nation of the current user. Make sure the `Template` field is selected to `Use Template`. Select the `Spreadsheet` Document Type. Click the `Create Working Paper` button. | The Document Details page is shown. The `Draft Revision` panel shows that the document has been created, and is currently checked out to the current user. |
 
-#### 3.6.4 Discard Document - Working Paper
+#### 4.1.4 Discard Document - Working Paper
 
 Ensure that a user can discard the check out, and the corresponding changes, of a Working Paper document.
 
@@ -1627,7 +1633,7 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
 7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3.Publish <br/> 4. Start Collaboration
 
-#### 3.6.5 Check In Document - Working Paper
+#### 4.1.5 Check In Document - Working Paper
 
 Ensure that a user can check in a Working Paper document.
 
@@ -1642,7 +1648,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Enter a check in message, and select a file to upload. Click the `Check In` button. | An email is sent to the other users of that nation in the group, stating that the document was checked in. The user is returned to the `Document Details` page. A message is displayed stating that the Draft has been checked in. |
 6 | Inspect the `Check Out Status` within the `Draft Revision` panel. | The status is set to `Checked In.` |
 
-#### 3.6.6 View Document - Working Paper
+#### 4.1.6 View Document - Working Paper
 
 Ensure that a user can view a Working Paper document that has been checked in.
 
@@ -1654,7 +1660,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click on the `View` button. | A document is downloaded. |
 3 | Examine the document that was downloaded in step 2. | The document is the same document that was checked in originally. |
 
-#### 3.6.7 Edit Document - Working Paper
+#### 4.1.7 Edit Document - Working Paper
 
 Ensure that a user can edit a Working Paper document. 
 
@@ -1670,7 +1676,7 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Examine the document. | The document contains the changes made in Step 3. |
 
 
-#### 3.6.8 Check Out Document - Working Paper
+#### 4.1.8 Check Out Document - Working Paper
 
 Ensure that a user can check out a Working Paper document.
 
@@ -1683,7 +1689,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
 4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
 
-#### 3.6.9 Request Publish to a Document - Working Paper
+#### 4.1.9 Request Publish to a Document - Working Paper
 
 Ensure that a user can request the publishing of a Working Paper.
 
@@ -1717,18 +1723,32 @@ Ensure that a user can approve a Working Paper document awaiting publishing.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page for a document that has been checked in and is awaiting publishing. Make sure that the user has the `Publish or Reject Documents` permission, or is a Head of Delegation for the nationality of the document. | The `Document Details` page is shown. The 
-`Publish` and `Reject` buttons are shown as well as the `View` button within the `Draft Revision` panel footer. |
+1 | Navigate to the `Document Details` page for a document that has been checked in and is awaiting publishing. Make sure that the user has the `Publish or Reject Documents` permission, or is a Head of Delegation for the nationality of the document. | The `Document Details` page is shown. The `Publish` and `Reject` buttons are shown as well as the `View` button within the `Draft Revision` panel footer. |
 2 | Click the `Publish` button. | The `Document Details` page is shown, showing the first published revision of the document. Also, an email is sent to all users who are within the group and contained within the Releasability of the document. |
 
 #### 3.6.8 Create Revision - Working Paper
-#### 3.6.9 Create Revision - Working Paper
-#### 3.6.10 Discard Revision - Working Paper
-#### 3.6.11 View Revision - Working Paper
-#### 3.6.12 Check Out Revision - Working Paper
-#### 3.6.13 Edit Revision - Working Paper
-#### 3.6.14 Check In Revision - Working Paper
-#### 3.6.15 Publish Revision - Working paper
+
+Ensure that user can create a new Revision of a Working Paper, and that the document number is updated accordingly.
+
+Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `'Revision 1'`. 
+
+This is represented by an `'R(Number)'` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+
+> Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for a document that has already been published. | The `Document Details` page is shown. |
+2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
+3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
+4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
+5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
+7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
+ 
 #### 3.6.16 Collaboration - Start
 #### 3.6.17 Collaboration - 
 
