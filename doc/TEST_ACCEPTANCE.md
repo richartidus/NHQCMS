@@ -1020,6 +1020,60 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click the username shown in the top-right corner of the screen. Click `My Account`. | User Details page is displayed. The information displayed matches the details of the logged in user. |
 
+#### 2.2.2 Update User Details
+This test ensures that a user can update their own details.
+
+> Prerequisites:
+> - User must be logged in to the system (using any account; see test 1.1.1).
+> - User has navigated to the `My Account` view (see test 2.2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Edit`. | Update page is displayed. |
+2 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+3 | Change some of the form fields to a different, valid value (e.g. change the address fields to a different address). Click `Save Changes`. | User Information is shown with updated details. A Changes Saved message is shown. |
+
+##### User Update Field Validation Table
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Working Entity | Required |
+Mil/Civ | Required if `Working Entity` is not set to `Industry` |
+Rank | Required if `Mil/Civ` is set to `Military` |
+Military Service | Required if `Mil/Civ` is set to `Military` |
+Title | Required if `Working Entity` is set to `Industry` or if `Mil/Civ` is set to `Civilian` |
+Last Name | Required |
+&nbsp; | Maximum length: 50 characters |
+First Name | Required |
+&nbsp; | Maximum length: 50 characters |
+Nationality | Disabled (cannot be changed) |
+Organisation / Company | Required if `Working Entity` is not set to `NATO` |
+&nbsp; | Maximum length: 50 characters |
+Position / Job Title | Required |
+&nbsp; | Maximum length: 50 characters |
+Email | Disabled (cannot be changed) |
+Additional Email | Optional |
+&nbsp; | Must be a valid email address |
+&nbsp; | Maximum length: 255 characters |
+NATO / National Communications Network | Optional |
+&nbsp; | Can only contain letters, numbers, hyphens and spaces |
+&nbsp; | Maximum length: 20 characters |
+Phone | Required |
+&nbsp; | Can only contain numbers |
+&nbsp; | Maximum length: 20 characters |
+Fax | Required |
+&nbsp; | Can only contain numbers |
+&nbsp; | Maximum length: 20 characters |
+Address Line 1<br>Address Line 2<br>Address Line 3 | At least one is required<br>(Only validates if the rest of form is valid and the `Send Request` button is clicked) |
+&nbsp; | Maximum length: 200 characters |
+City | Required |
+&nbsp; | Maximum length: 200 characters |
+State | Optional |
+&nbsp; | Maximum length: 200 characters |
+ZIP Code | Required |
+&nbsp; | Maximum length: 200 characters |
+Country | Required |
+
 ## 3. Meeting Management Module
 
 ### 3.1 Meeting Management
