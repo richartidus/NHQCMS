@@ -9,7 +9,7 @@ namespace Nato.Cms.App.Web.Models.Users
     /// <summary>
     /// View model representing a user.
     /// </summary>
-    public class UserViewModel
+    public class UserDetailsViewModel
     {
         /// <summary>
         /// Gets or sets the ID of the user within the CMS database.

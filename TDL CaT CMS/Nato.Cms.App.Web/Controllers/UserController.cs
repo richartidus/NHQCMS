@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for working with User actions and views.
     /// </summary>
-    public class UserController : StandardMvcControllerBase<UserViewModel, User>
+    public class UserController : StandardMvcControllerBase<UserDetailsViewModel, User>
     {
         /// <summary>
         /// The length of the creation token.
@@ -227,7 +227,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var user = GetRepository<User>().Get(id);
 
-                var viewModel = new UserViewModel
+                var viewModel = new UserDetailsViewModel
                 {
                     AddressLine1 = user.AddressLine1,
                     AdditionalEmail = user.AdditionalEmail,
@@ -614,7 +614,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to the users detail page with message if successful, update form with errors otherwise.</returns>
         [HttpPost]
         [RequireUserIsCurrent("id")]
-        public override ActionResult Update(UserViewModel model)
+        public override ActionResult Update(UserDetailsViewModel model)
         {
             var result = default(ActionResult);
 
@@ -665,7 +665,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">The view model to convert to a domain model.</param>
         /// <returns>Domain model of the passed UserViewModel.</returns>
-        protected override User ConvertToDomainModel(UserViewModel viewModel)
+        protected override User ConvertToDomainModel(UserDetailsViewModel viewModel)
         {
             throw new NotImplementedException();
         }
@@ -675,7 +675,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="entity">The user entity from the DB to convert.</param>
         /// <returns>View model of the User entity.</returns>
-        protected override UserViewModel ConvertToViewModel(User entity)
+        protected override UserDetailsViewModel ConvertToViewModel(User entity)
         {
             var rankId = default(int);
             var titleId = default(int);
@@ -689,7 +689,7 @@ namespace Nato.Cms.App.Web.Controllers
                 titleId = entity.NatoRankTitle.Id;
             }
 
-            var viewModel = new UserViewModel
+            var viewModel = new UserDetailsViewModel
             {
                 Id = entity.Id,
                 FirstName = entity.FirstName,
@@ -723,7 +723,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model that can be used in the redirect.</param>
         /// <returns>Redirect to route action.</returns>
         /// <remarks>Users cannot be deleted, this is not implemented.</remarks>
-        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(UserViewModel model)
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(UserDetailsViewModel model)
         {
             throw new NotImplementedException();
         }
@@ -734,7 +734,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">The model to use in the view.</param>
         /// <returns>The prepared view.</returns>
         /// <remarks>Users cannot be deleted, this is not implemented.</remarks>
-        protected override ActionResult PrepareDeleteView(UserViewModel model)
+        protected override ActionResult PrepareDeleteView(UserDetailsViewModel model)
         {
             throw new NotImplementedException();
         }
@@ -744,7 +744,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The model to use to generate any views.</param>
         /// <returns>Redirect to index.</returns>
-        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(UserViewModel model)
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(UserDetailsViewModel model)
         {
             return RedirectToAction("Login");
         }
@@ -754,7 +754,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The view model to populate the view with.</param>
         /// <returns>View of the New page.</returns>
-        protected override ActionResult PrepareNewView(UserViewModel model)
+        protected override ActionResult PrepareNewView(UserDetailsViewModel model)
         {
             model = GetModelWithPopulatedSelectLists(model);
             return View(model);
@@ -765,7 +765,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The model to use to generate any views.</param>
         /// <returns>Redirect to index.</returns>
-        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(UserViewModel model)
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(UserDetailsViewModel model)
         {
             return RedirectToAction("Index");
         }
@@ -775,7 +775,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The view model that should be used to generate the view.</param>
         /// <returns>View of the update page.</returns>
-        protected override ActionResult PrepareUpdateView(UserViewModel model)
+        protected override ActionResult PrepareUpdateView(UserDetailsViewModel model)
         {
             ActionResult result;
 
@@ -787,7 +787,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var viewModel = new UserViewModel
+                var viewModel = new UserDetailsViewModel
                 {
                     AddressLine1 = user.AddressLine1,
                     AdditionalEmail = user.AdditionalEmail,
@@ -919,7 +919,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The view model containing SelectLists to populate.</param>
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
-        private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
+        private UserDetailsViewModel GetModelWithPopulatedSelectLists(UserDetailsViewModel model)
         {
             model.Titles = new SelectList(
                 GetRepository<NatoRankTitle>().Get()
@@ -992,7 +992,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Request Access data to get the ID from.</param>
         /// <returns>The RankTitleId from the passed view model.</returns>
-        private int GetRankTitleId(UserViewModel model)
+        private int GetRankTitleId(UserDetailsViewModel model)
         {
             var rankTitleId = default(int);
 
@@ -1036,7 +1036,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="user">The User to update.</param>
         /// <param name="model">The view model containing the new data for the user.</param>
         /// <returns>Updated <see cref="User"/> model.</returns>
-        private User UpdateUser(User user, UserViewModel model)
+        private User UpdateUser(User user, UserDetailsViewModel model)
         {
             var rankTitleId = GetRankTitleId(model);
             var rankOrTitle = GetRepository<NatoRankTitle>().Get(rankTitleId);
