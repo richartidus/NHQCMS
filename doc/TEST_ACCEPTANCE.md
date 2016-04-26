@@ -1799,7 +1799,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Create Document` page. Select a group and the `Information Paper` Document Type. | The `Document Details` panel is shown. |
 2 | Enter a `Title`, and select a `Classification` and select a `Releasability` that contains the Nation of the current user. Make sure the `Template` field is selected to `Use Template`. Select the `Spreadsheet` Document Type. Click the `Create Information Paper` button. | The Document Details page is shown. The `Draft Revision` panel shows that the document has been created, and is currently checked out to the current user. |
 
-#### 4.2.4 Create Document - Discard Document - Information Paper
+#### 4.2.4 Discard Check Out - Information Paper
 
 Ensure that a user can discard the check out, and the corresponding changes, of an Information Paper document.
 
@@ -1823,7 +1823,7 @@ Ensure that a user can check in an Information Paper document.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page of a Information Paper document that has been checked out. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked Out`. The `Checked Out To` field is set to the user who checked out the document. |
+1 | Navigate to the `Document Details` page of an Information Paper document that has been checked out. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked Out`. The `Checked Out To` field is set to the user who checked out the document. |
 2 | Click on the `Check In` button. | The `Check In` page is shown. A panel containing the Document Number is also shown. |
 3 | Click on the `Cancel` button. | The `Document Details` page is shown. |
 4 | Click on the `Check In` button once more. Click the `Check In` button. | Error messages are shown stating that a check-in message is required and that a document file is to be selected. |
@@ -1873,7 +1873,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 4.2.9 Request Publish to a Document - Information Paper
 
-Ensure that a user can request the publishing of a Working Paper.
+Ensure that a user can request the publishing of a Information Paper.
 
 > Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions. <br> They must not have the `Publish or Reject Documents` permission. <br> The document must be checked in. |
 
@@ -1921,6 +1921,174 @@ This is represented by an `'R(Number)'` included within the Document Number. The
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `Document Details` page for an Information Paper document that has already been published. | The `Document Details` page is shown. |
+2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
+3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
+4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
+5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
+7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
+
+### 4.3 Presentation
+
+These tests ensure that the Document Management for the Presentation type is correct.
+
+#### 4.3.1 Create Document - Presentation - Upload Document
+
+Ensure that a user can create a Presentation document from scratch, without using a template.
+
+> Prerequisites: The user must have the `View Draft Details` permission and the `Create/Edit Draft Documents` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a user without the `Create/Edit Draft Documents` permission, navigate to the `Create Document` page for the group. | The `Create Document` page is shown. |
+2 | Examine the `Selected Group` panel. | The current group is selected within the panel. |
+3 | Click on  the `Presentation` document type within the `Select Document Type` panel. | An error is shown stating that the user does not have the relevant permissions. |
+4 | As a user **with** the `Creat/Edit Draft Documents`, follow steps `1-3`. | The `Document Details` panel is shown. |
+5 | Examine the `Classification` field. | All of the Classifications defined within the CMS are shown within the drop down list. |
+6 | Examine the `Releasability` field. | All of the Releasabilities defined within the CMS are shown within the drop down list. |
+7 | Leave the `Title`, `Classification` and `Releasability` fields blank, and click the `Createper` button. | An error is shown stating that the `Title`, `Classification` and `Releasability` field are required. |
+8 | Leave the `Template Type` blank. Click the `Create Presentation` button. | An error is shown stating that the `Template Type` is required. |
+9 | Enter text into the `Title` field. | The `Document Number` is appended with the content of the `Title` field. |
+10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `'PT'` and incremental number of the Information Paper added to the meeting. For example - `'PT04'` would represent the 4th Presentation submitted at the meeting. <br/> 5. Title of the document.
+11 | Enter a `Title`, select a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
+12 | Click the `Upload Document` button. | A message is shown stating that an electroncic copy of the draft revision does not exist. |
+
+#### 4.3.2 Create Document - Presentation - Template
+
+Ensure that a user can create a Presentation document from a `Document` template.
+
+> Prerequisites: The user must have the `View Draft Details` permission, and the `Create/Edit Draft Documents` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Create Document` page. Select a group and the `Information Paper` Document Type. | The `Document Details` panel is shown. |
+2 | Enter a `Title`, select a `Classification` and select a `Releasability` that contains the Nation of the current user. Make sure the `Template` field is selected to `Use Template`. Click the `Create Presentation` button. | The `Document Details` page is shown. The `Draft Revision` panel shows that the document has been created, and is currently checked out to the current user.|
+
+#### 4.3.3 Discard Check Out - Presentation
+
+Ensure that a user can discard the check out, and the corresponding changes, of a Presentation document.
+
+> Prerequisites: The user must have the `View Draft Documents` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a Presenation via a template. | The Presentation is created successfully, and the user is taking to the `Document Details` page. |
+2 | Examine the `Draft Revision` panel. | The `Check Out Status` field is set to `Checked Out`. |
+3 | Examine the `Checked Out To` field. | It is set to the user that created the document with a template |
+4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
+5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
+6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3.Publish <br/> 4. Start Collaboration
+
+#### 4.3.4 Check In Document - Presentation
+
+Ensure that a user can check in a Presentation document.
+
+> Prerequisites: The user must have the `View Draft Documents` and the `Check Out/In Draft` permissions. The document must be checked out.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page of a Presentation document that has been checked out. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked Out`. The `Checked Out To` field is set to the user who checked out the document. |
+2 | Click on the `Check In` button. | The `Check In` page is shown. A panel containing the Document Number is also shown. |
+3 | Click on the `Cancel` button. | The `Document Details` page is shown. |
+4 | Click on the `Check In` button once more. Click the `Check In` button. | Error messages are shown stating that a check-in message is required and that a document file is to be selected. |
+5 | Enter a check in message, and select a file to upload. Click the `Check In` button. | An email is sent to the other users of that nation in the group, stating that the document was checked in. The user is returned to the `Document Details` page. A message is displayed stating that the Draft has been checked in. |
+6 | Inspect the `Check Out Status` within the `Draft Revision` panel. | The status is set to `Checked In.` |
+
+#### 4.3.5 View Document - Presentation
+
+Ensure that a user can view a Presentation document that has been checked in.
+
+> Prerequisites: The user must have the `View Draft Documents` permission. Also, the user must have the same Participating Entity nationality as the user that created the document.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page of a Presentation document that has been checked in to the system. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked In`. |
+2 | Click on the `View` button. | A document is downloaded. |
+3 | Examine the document that was downloaded in step 2. | The document is the same document that was checked in originally. |
+4 | Create a document using the Presentation template. Check in the document, and view it. | The document uses the Presentation template. |
+
+#### 4.2.6 Edit Document - Presentation
+
+Ensure that a user can edit a Presentation document.
+
+> Prerequisites: The user must have the `View Draft Documents` and `Create/Edit Draft Documents` permissions. The document must be checked out. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for a Presentation document that has been checked out. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked Out`. The `Checked Out To` page is set to the user who checked out the document. |
+2 | Click on the `Edit` button within the `Draft Revision` panel. | A document is downloaded. |
+3 | Open the file downloaded in step 2. Make a change to the document, and save on your local disk drive. |
+4 | Check in the document, using the file saved in step 3. | Document is checked in successfully. An email is sent to the user stating that the check in was successfull. |
+5 | Click on the `View` button for the document checked in in step 4. | A document is downloaded. |
+6 | Examine the document. | The document contains the changes made in Step 3. |
+
+#### 4.2.7 Check Out Document - Presentation
+
+Ensure that a user can check out a Presentation document.
+
+> Prerequisites: The user must have the `View Draft Documents` and `Check Out/In Draft` permissions. The document must be checked in.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for a Presentation document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to to `Checked In`. |
+2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating tha the document was checked out. |
+3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
+4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
+
+#### 4.2.8 Request Publish to a Document - Presentation
+
+Ensure that a user can request the publishing of a Presentation.
+
+> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions. <br> They must not have the `Publish or Reject Documents` permission. <br> The document must be checked in. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for an Presentation document that has been checked in. | The `Document Details` page is shown. The `Request Publish` button is shown. |
+2 | Click on the `Request Publish` button. | A message is shown stating that the Draft has been submitted for approval. |
+3 | Examine the `Publish Status` field within the `Draft Revision` panel. | The value is set to `Awaiting Head of Delegation Approval`. If a Head of Delegation exists for the nationality in the group, an email is sent to the Head of Delegation(s) stating that document is awaiting approval/rejection. If a Head of Delegation does not exist, the email will be sent to users who possess the `Publish or Reject Documents` permission. |
+
+#### 4.2.9 Reject Publishing of a Document - Presentation
+
+Ensure that a user can reject an Presentation document awaiting publishing.
+
+> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for a Presentation document that has been checked in and is awaiting publishing. Make sure that the user has the `Publish or Reject Documents` permission, or is a Head of Delegation for the nationality of the document. | The `Document Details` page is shown. The `Publish` and `Reject` buttons are shown as well as the `View` button within the `Draft Revision` panel footer. |
+2 | Click on the `Reject` button. | A modal is shown requesting a `Reason for Rejection`. |
+3 | Click on the `Cancel` button. | The modal is hidden. The document remains in Draft. |
+4 | Click on the `Reject Draft` button, and the `Reject Draft` button within the modal. | A message is shown stating that the `Reason for Rejection` field is required. |
+5 | Provide a value for the `Reason for Rejection` field, and click the `Reject Draft` button. | An email is sent to the users of the same nation in the group, stating the reason of the rejection. Also, a message is shown within the modal stating that the draft was rejected successfully. |
+
+#### 4.2.10 Approve Publishing of a Document - Presentation
+
+Ensure that a user can approve an Presentation document awaiting publishing.
+
+> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for a Presentation document that has been checked in and is awaiting publishing. Make sure that the user has the `Publish or Reject Documents` permission, or is a Head of Delegation for the nationality of the document. | The `Document Details` page is shown. The `Publish` and `Reject` buttons are shown as well as the `View` button within the `Draft Revision` panel footer. |
+2 | Click the `Publish` button. | The `Document Details` page is shown, showing the first published revision of the document. Also, an email is sent to all users who are within the group and contained within the Releasability of the document. |
+
+#### 4.2.11 Create Revision - Presentation
+
+Ensure that user can create a new Revision of a Presentation, and that the document number is updated accordingly.
+
+Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `'Revision 1'`.
+
+This is represented by an `'R(Number)'` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+
+> Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for a Presentation document that has already been published. | The `Document Details` page is shown. |
 2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
 3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
 4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
