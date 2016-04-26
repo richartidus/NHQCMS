@@ -6,7 +6,7 @@ using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Users
 {
     /// <summary>
     /// View model used for users that are requesting access.

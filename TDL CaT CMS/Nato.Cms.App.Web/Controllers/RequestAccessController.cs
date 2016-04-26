@@ -6,6 +6,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;

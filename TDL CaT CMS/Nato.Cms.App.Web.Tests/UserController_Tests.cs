@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
+using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Tests
