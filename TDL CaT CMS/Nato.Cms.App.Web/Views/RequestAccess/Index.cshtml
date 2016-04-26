@@ -507,14 +507,8 @@
             /// <param name="element" type="Object">DOM object (not jQuery) of the element being checked.</param>
             /// <returns type="boolean">True if the passed elements value is not a NATO nation ID, false if it is a NATO nation ID.</returns>
 
-            var NATO_NATION_IDS = razorOutputWrapper(@Html.Raw(Json.Encode(Model.NatoNations.Select(nation => nation.Id))));
+            var NATO_NATION_IDS = razorHelpers.outputWrapper(@Html.Raw(Json.Encode(Model.NatoNations.Select(nation => nation.Id))));
             return !inputHelpers.intValueIsInArray($(element), NATO_NATION_IDS);
-        }
-
-        function razorOutputWrapper(value) {
-            /// <summary>Returns passed in value. When used with Razor output stops the editor showing Syntax Error.</summary>
-
-            return value;
         }
     </script>
 }
