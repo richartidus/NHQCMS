@@ -995,8 +995,7 @@ Step | Action | Expected Results | Success (Y/N)
 #### 2.1.16 Rejecting Request
 This test ensures that an access request can be rejected.
 
-> Prerequisites:
-> - User must be logged out of the system.
+> Prerequisites: User must be logged out of the system.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
