@@ -192,6 +192,7 @@
     <Compile Include="Controllers\MilitaryServiceController.cs" />
     <Compile Include="Controllers\OfficeSymbolController.cs" />
     <Compile Include="Controllers\ResetPasswordController.cs" />
+    <Compile Include="Extensions\HtmlHelperExtensions.cs" />
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalResolver.cs" />
     <Compile Include="Filters\RequireUserInCollaborationAttribute.cs" />
@@ -210,6 +211,7 @@
     <Compile Include="Models\Documents\McmDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\StandardImsDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />
+    <Compile Include="Models\Editors\DataSelectListItem.cs" />
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\Logs\LogsFilterViewModel.cs" />
