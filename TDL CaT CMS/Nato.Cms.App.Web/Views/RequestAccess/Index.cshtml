@@ -1,5 +1,5 @@
-﻿@using Nato.Cms.App.Web.Helpers
-@using Nato.Cms.Models.Domain.Enums
+﻿@using Nato.Cms.App.Web.Extensions
+@using Nato.Cms.App.Web.Helpers
 @using CmsUser = Nato.Cms.Models.Domain.User
 
 @model Nato.Cms.App.Web.Models.Users.AccessRequestViewModel
@@ -210,305 +210,32 @@
     @(Html.GetEnums<CmsUser.NatoOrganisations>())
 
     <script type="text/javascript">
-        /// <field name="requestAccessForm" type="Object">jQuery object of the Request Access form element.</field>
-        var requestAccessForm;
+        function getUserDetailInputs() {
+            /// <summary>Creates an object of inputs to be passed to a UserDetailsEditor.</summary>
+            /// <returns type="Object">Object containing jQuery objects for each input element.</returns>
+            /// <remarks>This object is created in the page so Razor can be used for the IDs.</remarks>
 
-        /// <field name="statusInput" type="Object">jQuery object of the Status input element.</field>
-        var statusInput;
+            return {
+                status: $("#@Html.IdFor(model => model.Status)"),
+                subStatus: $("#@Html.IdFor(model => model.SubStatus)"),
+                rank: $("#@Html.IdFor(model => model.RankId)"),
+                title: $("#@Html.IdFor(model => model.TitleId)"),
+                nationality: $("#@Html.IdFor(model => model.NationId)"),
+                natoOrganisation: $("#@Html.IdFor(model => model.OrganisationId)"),
+                associatedBody: $("#@Html.IdFor(model => model.AssociatedBodyId)"),
+                organisation: $("#@Html.IdFor(model => model.Organisation)"),
+                position: $("#@Html.IdFor(model => model.Position)"),
+                group: $("#@Html.IdFor(model => model.GroupId)"),
+                userType: $("#@Html.IdFor(model => model.UserType)"),
+                militaryService: $("#@Html.IdFor(model => model.MilitaryServiceId)")
+            };
+        }
 
-        /// <field name="subStatusInput" type="Object">jQuery object of the SubStatus input element.</field>
-        var subStatusInput;
+        $(document).ready(function () {
+            /// <summary>Initialises the editor for handling user detail inputs.</summary>
 
-        /// <field name="rankInput" type="Object">jQuery object of the Rank input element.</field>
-        var rankInput;
-
-        /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
-        var titleInput;
-
-        /// <field name="nationalityInput" type="Object">jQuery object of the Nationality input element.</field>
-        var nationalityInput;
-
-        /// <field name="natoOrganisationInput" type="Object">jQuery object of the NATO Organisation input element.</field>
-        var natoOrganisationInput;
-
-        /// <field name="associatedBodyInput" type="Object">jQuery object of the Associated Body input element.</field>
-        var associatedBodyInput;
-
-        /// <field name="organisationInput" type="Object">jQuery object of the Organisation / Company input element.</field>
-        var organisationInput;
-
-        /// <field name="positionInput" type="Object">jQuery object of the Position / Job Title input element.</field>
-        var positionInput;
-
-        /// <field name="groupInput" type="Object">jQuery object of the Group input element.</field>
-        var groupInput;
-
-        /// <field name="userTypeInput" type="Object">jQuery object of the User Type input element.</field>
-        var userTypeInput;
-
-        /// <field name="militaryServiceInput" type="Object">jQuery object of the Military Service input element.</field>
-        var militaryServiceInput;
-
-        /// <field name="initialNationalities" type="String">Original HTML of the Nationality input contents at page load.</field>
-        var initialNationalities;
-
-        // =======================================
-        // PAGE INITIALISATION
-        // =======================================
-        $(document).ready(function() {
-            /// <summary>Runs initialisation functions once the DOM is ready.</summary>
-
-            assignInputsToVars();
-            storeNationalityInitialState();
-            showInputsWithValues();
-            bindEventHandlers();
+            var userDetails = new UserDetailsEditor(getUserDetailInputs());
+            userDetails.initialiseEditor();
         });
-
-        function assignInputsToVars() {
-            /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
-
-            requestAccessForm = $("#request-access-form");
-            statusInput = $("#@Html.IdFor(model => model.Status)");
-            subStatusInput = $("#@Html.IdFor(model => model.SubStatus)");
-            rankInput = $("#@Html.IdFor(model => model.RankId)");
-            titleInput = $("#@Html.IdFor(model => model.TitleId)");
-            nationalityInput = $("#@Html.IdFor(model => model.NationId)");
-            natoOrganisationInput = $("#@Html.IdFor(model => model.OrganisationId)");
-            associatedBodyInput = $("#@Html.IdFor(model => model.AssociatedBodyId)");
-            organisationInput = $("#@Html.IdFor(model => model.Organisation)");
-            positionInput = $("#@Html.IdFor(model => model.Position)");
-            groupInput = $("#@Html.IdFor(model => model.GroupId)");
-            userTypeInput = $("#@Html.IdFor(model => model.UserType)");
-            militaryServiceInput = $("#@Html.IdFor(model => model.MilitaryServiceId)");
-        }
-
-        function storeNationalityInitialState() {
-            /// <summary>Stores the current HTML of the Nationality input into the intialNationalities variable.</summary>
-
-            initialNationalities = nationalityInput.html();
-        }
-
-        function showInputsWithValues() {
-            /// <summary>Shows hidden status inputs that have data in them. For use on page load (e.g. when server returns form with model errors).</summary>
-
-            var inputsToCheck = [
-                subStatusInput,
-                rankInput,
-                titleInput,
-                natoOrganisationInput,
-                associatedBodyInput,
-                organisationInput,
-                positionInput,
-                groupInput,
-                userTypeInput,
-                militaryServiceInput
-            ];
-
-            jQuery.each(inputsToCheck, function(index, input) {
-                if (input.val() !== "" || input.hasClass("input-validation-error")) {
-                    inputHelpers.showInput(input);
-                }
-            });
-        }
-
-        function bindEventHandlers() {
-            /// <summary>Attaches event handlers to DOM objects that need them.</summary>
-
-            statusInput.change(onStatusChange);
-            subStatusInput.change(onSubStatusChange);
-            natoOrganisationInput.change(onNatoOrganisationChange);
-            groupInput.change(onGroupNationalityChange);
-            nationalityInput.change(onGroupNationalityChange);
-            associatedBodyInput.change(onAssociatedBodyChange);
-            associatedBodyInput.on('hide', onAssociatedBodyHide);
-        }
-
-        // =======================================
-        // EVENT HANDLERS
-        // =======================================
-        function onStatusChange() {
-            /// <summary>Event handler for when the Status field is changed. Updates/hides/shows other inputs depending on selection.</summary>
-
-            var selectedStatus = inputHelpers.getValueAsInt(statusInput);
-
-            var inputsToHide = [rankInput, titleInput, subStatusInput, natoOrganisationInput, associatedBodyInput, groupInput, userTypeInput, militaryServiceInput];
-            if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
-                inputsToHide.push(organisationInput, positionInput);
-            }
-            inputHelpers.hideInputs(inputsToHide);
-
-            var inputsToRequire = [];
-            switch (selectedStatus) {
-            case Enum.Statuses.National:
-                inputsToRequire = [subStatusInput, organisationInput, groupInput, userTypeInput, positionInput];
-                break;
-            case Enum.Statuses.NATO:
-                inputsToRequire = [subStatusInput, natoOrganisationInput, positionInput];
-                break;
-            case Enum.Statuses.Industry:
-                inputsToRequire = [titleInput, groupInput, userTypeInput, organisationInput, positionInput];
-                break;
-            }
-
-            jQuery.each(inputsToRequire, function(index, input) {
-                inputHelpers.showAndRequireInput(input);
-            });
-
-            updateNationalityDropdown(selectedStatus);
-        }
-
-        function onSubStatusChange() {
-            /// <summary>Event handler for when the SubStatus field is changed. Updates/hides/shows other inputs depending on selection.</summary>
-
-            var inputsToHide = [rankInput, titleInput, militaryServiceInput];
-            inputHelpers.hideInputs(inputsToHide);
-
-            var selectedSubStatus = inputHelpers.getValueAsInt(subStatusInput);
-
-            switch (selectedSubStatus) {
-            case Enum.SubStatuses.Military:
-                inputHelpers.showAndRequireInput(rankInput);
-                inputHelpers.showAndRequireInput(militaryServiceInput);
-                break;
-            case Enum.SubStatuses.Civilian:
-                inputHelpers.showAndRequireInput(titleInput);
-                break;
-            }
-        }
-
-        function onNatoOrganisationChange() {
-            /// <summary>Event handler for when the NATO Organisation field is changed. Updates/hides/shows other inputs depending on selection.</summary>
-
-            var selectedOrganisation = inputHelpers.getValueAsInt(natoOrganisationInput);
-
-            var inputsToHide = [];
-            if (selectedOrganisation === Enum.NatoOrganisations.NHQC3S) {
-                inputsToHide = [groupInput, userTypeInput];
-                inputHelpers.showAndRequireInput(associatedBodyInput);
-                inputHelpers.showAndRequireInput(positionInput);
-            } else if (!isNaN(selectedOrganisation)) {
-                inputsToHide = [associatedBodyInput];
-                inputHelpers.showAndRequireInput(groupInput);
-                inputHelpers.showAndRequireInput(userTypeInput);
-            } else {
-                inputsToHide = [associatedBodyInput, groupInput, userTypeInput];
-            }
-
-            inputHelpers.hideInputs(inputsToHide);
-        }
-
-        function onGroupNationalityChange() {
-            /// <summary>Event handler for when the Group or Nationality fields are changed. Reloads User Types field from server.</summary>
-
-            var selectedGroup = inputHelpers.getValueAsInt(groupInput);
-            var selectedNationality = inputHelpers.getValueAsInt(nationalityInput);
-            userTypeInput.empty();
-
-            if (selectedGroup && selectedNationality) {
-                getValidUserTypes();
-            }
-            else {
-                inputHelpers.hideInput(userTypeInput);
-            }
-        }
-
-        function onAssociatedBodyChange() {
-            /// <summary>Event handler for when the Support Staff field is changed. Shows other inputs depending on selection.</summary>
-
-            var selectedSupportStaff = inputHelpers.getValueAsInt(associatedBodyInput);
-            userTypeInput.empty();
-            if (!isNaN(selectedSupportStaff)) {
-                getValidUserTypes();
-            }
-        }
-
-        function onAssociatedBodyHide() {
-            /// <summary>Event handler for when the Associated Body field is hidden.</summary>
-
-            inputHelpers.removeReadonlySelectList(userTypeInput);
-        }
-
-        // =======================================
-        // HELPER FUNCTIONS
-        // =======================================
-        function repopulateSelectList(selectList, values) {
-            /// <summary>Remove and replace all elements within an input select list.</summary>
-            /// <param name="selectList" type="Object">The jQuery select list object to refresh.</param>
-            /// <param name="values" type="Object">
-            /// The values to replace the select list with. All values must have a property named 'Value' and 'Text'.
-            /// </param>
-
-            selectList.append($("<option/>"));
-            $.each(values, function(key, value) {
-                appendSelectListItem(selectList, value.Value, value.Text);
-            });
-        }
-
-        function removeSelectListItem(selectList, value) {
-            /// <summary>Remove an option from an input select list.</summary>
-            /// <param name="selectList" type="Object">The jQuery select list object to remove item from.</param>
-            /// <param name="value" type="String">The value of the item to remove.</param>
-
-            selectList.find('option[value="' + value + '"]').remove();
-        }
-
-        function appendSelectListItem(selectList, value, itemName) {
-            /// <summary>Append a option to an input select list, if one does not exist already.</summary>
-            /// <param name="selectList" type="Object">The jQuery select list object to append item to.</param>
-            /// <param name="value" type="String">The value of the appended select list item.</param>
-            /// <param name="itemName" type="String">The text that will be shown for the appended item.</param>
-
-            var groupManagerValue = selectList.find('option[value="' + value + '"]').length > 0;
-
-            if (groupManagerValue === false) {
-                selectList.append($('<option>', {
-                    value: value,
-                    text: itemName
-                }));
-            }
-        }
-
-        function getValidUserTypes() {
-            /// <summary>Retrieve the valid user types for the request via AJAX.</summary>
-
-            $.ajax({
-                method: "POST",
-                url: "@Url.Action("ValidUserTypes")",
-                dataType: "json",
-                data: requestAccessForm.serialize()
-            }).done(function(json) {
-                if (json.Success) {
-                    repopulateSelectList(userTypeInput, json.Values);
-                    inputHelpers.showInput(userTypeInput);
-                } else {
-                    alert("An error has occured. Please refresh the page and try again.");
-                }
-            });
-        }
-
-        function updateNationalityDropdown(selectedStatus) {
-            /// <summary>Restores the initial state of the Nationality input and then removes nations depending on selected Status.</summary>
-            /// <param name="selectedStatus" type="Number">The Status enum value that is currently selected.</param>
-
-            nationalityInput.html(initialNationalities);
-
-            if (selectedStatus === Enum.Statuses.NATO) {
-                nationalityInput
-                    .children("option")
-                    .not("option[value='']") //To keep blank first option
-                    .filter(nonNatoNationsValueFilter)
-                    .remove();
-            }
-        }
-
-        function nonNatoNationsValueFilter(index, element) {
-            /// <summary>Filter method (for use with jQuery.filter()). Checks if the value of an element is the same as a NATO nation ID.</summary>
-            /// <param name="index" type="Number">The array offset of the current item being filtered.</param>
-            /// <param name="element" type="Object">DOM object (not jQuery) of the element being checked.</param>
-            /// <returns type="boolean">True if the passed elements value is not a NATO nation ID, false if it is a NATO nation ID.</returns>
-
-            var NATO_NATION_IDS = razorHelpers.outputWrapper(@Html.Raw(Json.Encode(Model.NatoNations.Select(nation => nation.Id))));
-            return !inputHelpers.intValueIsInArray($(element), NATO_NATION_IDS);
-        }
     </script>
 }
