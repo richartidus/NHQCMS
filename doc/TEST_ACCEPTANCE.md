@@ -1008,6 +1008,18 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Click `Reject`. | Error message is shown stating a reason is required. |
 8 | Enter any value into the rejection reason field. Click `Reject`. | Pending page is displayed. A message is shown stating the account has been rejected. An email is received by the rejected account. |
 
+### 2.2 Current User Management
+These tests ensure that a logged in user can manage their account.
+
+#### 2.2.1 My Account View
+This test ensures that a user can navigate to the view with their account details.
+
+> Prerequisites: User must be logged in to the system (using any account; see test 1.1.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the username shown in the top-right corner of the screen. Click `My Account`. | User Details page is displayed. The information displayed matches the details of the logged in user. |
+
 ## 3. Meeting Management Module
 
 ### 3.1 Meeting Management
