@@ -187,7 +187,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.CountryId)
-                @Html.DropDownListFor(model => model.CountryId, Model.Nations, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.CountryId, Model.Countries, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.CountryId)
             </div>
         </div>
