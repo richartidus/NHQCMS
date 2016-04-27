@@ -966,7 +966,6 @@ namespace Nato.Cms.App.Web.Controllers
                 ? GetRepository<MilitaryService>().Get(model.MilitaryServiceId.Value)
                 : null;
 
-            var nationality = GetRepository<Nation>().Get(model.NationId);
             var country = GetRepository<Nation>().Get(model.CountryId);
 
             user.Status = model.Status.Value;
@@ -976,7 +975,6 @@ namespace Nato.Cms.App.Web.Controllers
             user.MilitaryService = militaryService;
             user.LastName = model.LastName;
             user.FirstName = model.FirstName;
-            user.Nationality = nationality;
 
             if (user.Status == Cms.Models.Domain.User.Statuses.NATO)
             {
