@@ -60,9 +60,15 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.NationId)
-                @Html.DropDownListFor(model => model.NationId, Model.Nations, string.Empty, new { @class = "form-control", @disabled = "disabled", @title = "Nationality cannot be changed." })
-                @Html.ValidationMessageFor(model => model.NationId)
+                @Html.LabelFor(model => model.Nationality)
+                @Html.TextBoxFor(model => model.Nationality, new
+                {
+                    @class = "form-control",
+                    @readonly = true,
+                    data_toggle = "tooltip",
+                    data_placement = "top",
+                    title = "This field cannot be changed."
+                })
             </div>
 
             <div class="form-group">
@@ -82,8 +88,14 @@
             <h4>Contact</h4>
             <div class="form-group">
                 @Html.LabelFor(model => model.Email)
-                @Html.TextBoxFor(model => model.Email, new { @class = "form-control", @readonly = true })
-                @Html.ValidationMessageFor(model => model.Email)
+                @Html.TextBoxFor(model => model.Email, new
+                {
+                    @class = "form-control",
+                    @readonly = true,
+                    data_toggle = "tooltip",
+                    data_placement = "top",
+                    title = "This field cannot be changed."
+                })
             </div>
 
             <div class="form-group">
