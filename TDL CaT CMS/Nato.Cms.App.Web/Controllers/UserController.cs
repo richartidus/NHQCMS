@@ -227,36 +227,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var user = GetRepository<User>().Get(id);
 
-                var viewModel = new UserDetailsViewModel
-                {
-                    AddressLine1 = user.AddressLine1,
-                    AdditionalEmail = user.AdditionalEmail,
-                    City = user.City,
-                    CountryId = user.Country.Id,
-                    Email = user.Email,
-                    Fax = user.Fax,
-                    FirstName = user.FirstName,
-                    AddressLine2 = user.AddressLine2,
-                    Id = user.Id,
-                    LastName = user.LastName,
-                    NationId = user.Nationality.Id,
-                    NsnDsn = user.NsnDsn,
-                    Organisation = user.Organisation,
-                    Phone = user.Phone,
-                    Position = user.Position,
-                    RankId = user.NatoRankTitle.Id,
-                    RankTitleId = user.NatoRankTitle.Id,
-                    MilitaryServiceId = user.MilitaryService?.Id,
-                    MilitaryService = user.MilitaryService,
-                    State = user.State,
-                    Status = user.Status,
-                    AddressLine3 = user.AddressLine3,
-                    SubStatus = user.SubStatus,
-                    TitleId = user.NatoRankTitle.Id,
-                    ZipCode = user.ZipCode,
-                    RankTitle = user.NatoRankTitle.Name,
-                    Nationality = user.Nationality.Name
-                };
+                var viewModel = new UserDetailsViewModel(user);
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
 
                 var activeGroups = GetRepository<Account>().Get(
@@ -689,30 +660,7 @@ namespace Nato.Cms.App.Web.Controllers
                 titleId = entity.NatoRankTitle.Id;
             }
 
-            var viewModel = new UserDetailsViewModel
-            {
-                Id = entity.Id,
-                FirstName = entity.FirstName,
-                LastName = entity.LastName,
-                RankId = rankId,
-                MilitaryServiceId = entity.MilitaryService?.Id,
-                TitleId = titleId,
-                NationId = entity.Nationality.Id,
-                NsnDsn = entity.NsnDsn,
-                Organisation = entity.Organisation,
-                Position = entity.Position,
-                Email = entity.Email,
-                AdditionalEmail = entity.AdditionalEmail,
-                Phone = entity.Phone,
-                Fax = entity.Fax,
-                AddressLine1 = entity.AddressLine1,
-                AddressLine2 = entity.AddressLine2,
-                AddressLine3 = entity.AddressLine3,
-                City = entity.City,
-                State = entity.State,
-                ZipCode = entity.ZipCode,
-                CountryId = entity.Country.Id
-            };
+            var viewModel = new UserDetailsViewModel(entity);
 
             return viewModel;
         }
@@ -787,33 +735,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var viewModel = new UserDetailsViewModel
-                {
-                    AddressLine1 = user.AddressLine1,
-                    AdditionalEmail = user.AdditionalEmail,
-                    City = user.City,
-                    CountryId = user.Country.Id,
-                    Email = user.Email,
-                    Fax = user.Fax,
-                    FirstName = user.FirstName,
-                    AddressLine2 = user.AddressLine2,
-                    Id = user.Id,
-                    LastName = user.LastName,
-                    MilitaryServiceId = user.MilitaryService?.Id,
-                    NationId = user.Nationality.Id,
-                    NsnDsn = user.NsnDsn,
-                    Organisation = user.Organisation,
-                    Phone = user.Phone,
-                    Position = user.Position,
-                    RankId = user.NatoRankTitle.Id,
-                    RankTitleId = user.NatoRankTitle.Id,
-                    State = user.State,
-                    Status = user.Status,
-                    AddressLine3 = user.AddressLine3,
-                    SubStatus = user.SubStatus,
-                    TitleId = user.NatoRankTitle.Id,
-                    ZipCode = user.ZipCode
-                };
+                var viewModel = new UserDetailsViewModel(user);
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
                 result = View("Update", viewModel);
             }
