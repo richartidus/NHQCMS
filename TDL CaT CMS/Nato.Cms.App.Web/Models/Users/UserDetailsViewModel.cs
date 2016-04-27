@@ -148,10 +148,5 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         [Display(Name = "Military Service")]
         public int? MilitaryServiceId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of <see cref="MilitaryService"/> entities that the user can choose from.
-        /// </summary>
-        public SelectList MilitaryServices { get; set; }
     }
 }
