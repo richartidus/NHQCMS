@@ -32,6 +32,7 @@ namespace Nato.Cms.App.Web.Models.Users
             SubStatus = user.SubStatus;
             RankTitle = user.NatoRankTitle.Name;
             MilitaryServiceId = user.MilitaryService?.Id;
+            MilitaryService = user.MilitaryService?.Name;
             LastName = user.LastName;
             FirstName = user.FirstName;
             Nationality = user.Nationality.Name;
@@ -79,6 +80,15 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </remarks>
         [DisplayName("Rank / Title")]
         public string RankTitle { get; private set; }
+
+        /// <summary>
+        /// Gets the Military Service of the user.
+        /// </summary>
+        /// /// <remarks>
+        /// This field cannot be updated and is used for views only.
+        /// </remarks>
+        [DisplayName("Military Service")]
+        public string MilitaryService { get; private set; }
 
         /// <summary>
         /// Gets the nationality of the user.

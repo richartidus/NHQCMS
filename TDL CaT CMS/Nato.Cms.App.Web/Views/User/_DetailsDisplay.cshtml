@@ -11,13 +11,10 @@
                 <td>@Html.DisplayNameFor(model => model.RankTitle)</td>
                 <td>@Html.DisplayFor(model => model.RankTitle)</td>
             </tr>
-            @if(Model.MilitaryService != null)
-            {
-                <tr>
-                    <td>@Html.DisplayNameFor(model => model.MilitaryServiceId)</td>
-                    <td>@Html.DisplayFor(model => model.MilitaryService.Name)</td>
-                </tr>
-            }
+            <tr>
+                <td>@Html.DisplayNameFor(model => model.MilitaryService)</td>
+                <td>@Html.DisplayFor(model => model.MilitaryService)</td>
+            </tr>
             <tr>
                 <td>@Html.DisplayNameFor(model => model.LastName)</td>
                 <td>@Html.DisplayFor(model => model.LastName)</td>
