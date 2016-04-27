@@ -26,27 +26,30 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <remarks>Constructor does not populate SelectList properties.</remarks>
         public UserDetailsViewModel(User user)
         {
-            AddressLine1 = user.AddressLine1;
-            AdditionalEmail = user.AdditionalEmail;
-            City = user.City;
-            CountryId = user.Country.Id;
-            Email = user.Email;
-            Fax = user.Fax;
-            FirstName = user.FirstName;
-            AddressLine2 = user.AddressLine2;
             Id = user.Id;
-            LastName = user.LastName;
+
+            Status = user.Status;
+            SubStatus = user.SubStatus;
+            RankTitle = user.NatoRankTitle.Name;
             MilitaryServiceId = user.MilitaryService?.Id;
+            LastName = user.LastName;
+            FirstName = user.FirstName;
+            Nationality = user.Nationality.Name;
+            Position = user.Position;
+
+            Email = user.Email;
+            AdditionalEmail = user.AdditionalEmail;
             NsnDsn = user.NsnDsn;
             Phone = user.Phone;
-            Position = user.Position;
-            State = user.State;
-            Status = user.Status;
+            Fax = user.Fax;
+
+            AddressLine1 = user.AddressLine1;
+            AddressLine2 = user.AddressLine2;
             AddressLine3 = user.AddressLine3;
-            SubStatus = user.SubStatus;
+            City = user.City;
+            State = user.State;
             ZipCode = user.ZipCode;
-            RankTitle = user.NatoRankTitle.Name;
-            Nationality = user.Nationality.Name;
+            CountryId = user.Country.Id;
 
             if (user.Status != User.Statuses.NATO)
             {
