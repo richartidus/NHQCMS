@@ -66,6 +66,13 @@ namespace Nato.Cms.App.Web.Models.Users
         public int? MilitaryServiceId { get; set; }
 
         /// <summary>
+        /// Gets or sets the ID of the users nationality.
+        /// </summary>
+        [Required]
+        [DisplayName("Nationality")]
+        public int NationId { get; set; }
+
+        /// <summary>
         /// Gets or sets the list of groups for group drop-down.
         /// </summary>
         public SelectList Groups { get; set; }

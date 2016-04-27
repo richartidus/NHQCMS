@@ -54,13 +54,6 @@ namespace Nato.Cms.App.Web.Models.Users
         public string FirstName { get; set; }
 
         /// <summary>
-        /// Gets or sets the ID of the users nationality.
-        /// </summary>
-        [Required]
-        [DisplayName("Nationality")]
-        public int NationId { get; set; }
-
-        /// <summary>
         /// Gets or sets the organisation / company the user belongs to.
         /// </summary>
         [MaxLength(User.NAME_MAX_LENGTH)]
