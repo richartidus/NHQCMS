@@ -982,7 +982,6 @@ namespace Nato.Cms.App.Web.Controllers
             user.Position = model.Position;
 
             user.AdditionalEmail = model.AdditionalEmail;
-
             user.NsnDsn = model.NsnDsn;
             user.Phone = model.Phone;
             user.Fax = model.Fax;
