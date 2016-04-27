@@ -978,7 +978,15 @@ namespace Nato.Cms.App.Web.Controllers
             user.FirstName = model.FirstName;
             user.Nationality = nationality;
 
-            user.Organisation = model.Organisation;
+            if (user.Status == Cms.Models.Domain.User.Statuses.NATO)
+            {
+                user.Organisation = user.AssociatedBody.Name;
+            }
+            else
+            {
+                user.Organisation = model.Organisation;
+            }
+
             user.Position = model.Position;
 
             user.AdditionalEmail = model.AdditionalEmail;
