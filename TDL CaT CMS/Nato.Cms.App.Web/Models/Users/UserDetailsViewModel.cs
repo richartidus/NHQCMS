@@ -12,6 +12,60 @@ namespace Nato.Cms.App.Web.Models.Users
     public class UserDetailsViewModel : CommonUserViewModelProperties
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="UserDetailsViewModel"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for MVC binding.</remarks>
+        public UserDetailsViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UserDetailsViewModel"/> class.
+        /// </summary>
+        /// <param name="user">User to populate the model with.</param>
+        /// <remarks>Constructor does not populate SelectList properties.</remarks>
+        public UserDetailsViewModel(User user)
+        {
+            AddressLine1 = user.AddressLine1;
+            AdditionalEmail = user.AdditionalEmail;
+            City = user.City;
+            CountryId = user.Country.Id;
+            Email = user.Email;
+            Fax = user.Fax;
+            FirstName = user.FirstName;
+            AddressLine2 = user.AddressLine2;
+            Id = user.Id;
+            LastName = user.LastName;
+            MilitaryServiceId = user.MilitaryService?.Id;
+            NsnDsn = user.NsnDsn;
+            Phone = user.Phone;
+            Position = user.Position;
+            RankId = user.NatoRankTitle.Id;
+            State = user.State;
+            Status = user.Status;
+            AddressLine3 = user.AddressLine3;
+            SubStatus = user.SubStatus;
+            TitleId = user.NatoRankTitle.Id;
+            ZipCode = user.ZipCode;
+            RankTitle = user.NatoRankTitle.Name;
+            Nationality = user.Nationality.Name;
+
+            if (user.Status != User.Statuses.NATO)
+            {
+                Organisation = user.Organisation;
+            }
+
+            if (user.NatoRankTitle.RankOrTitle == NatoRankTitle.RankTitle.Rank)
+            {
+                RankId = user.NatoRankTitle.Id;
+            }
+            else
+            {
+                TitleId = user.NatoRankTitle.Id;
+            }
+        }
+
+        /// <summary>
         /// Gets or sets the ID of the user within the CMS database.
         /// </summary>
         public int Id { get; set; }
