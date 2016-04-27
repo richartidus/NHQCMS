@@ -26,9 +26,12 @@ namespace Nato.Cms.App.Web.Models.Users
         public string RankTitle { get; private set; }
 
         /// <summary>
-        /// Gets or sets the nationality of the user as a string. Used for views.
+        /// Gets the nationality of the user.
         /// </summary>
-        public string Nationality { get; set; }
+        /// <remarks>
+        /// This field cannot be updated and is used for views only.
+        /// </remarks>
+        public string Nationality { get; private set; }
 
         /// <summary>
         /// Gets the users email address.
