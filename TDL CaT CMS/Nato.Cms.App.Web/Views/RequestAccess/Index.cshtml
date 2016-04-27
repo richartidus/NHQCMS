@@ -10,7 +10,7 @@
 <h2>@ViewBag.Title</h2>
 
 <div class="row-fluid">
-    @using (Html.BeginForm(null, null, null, FormMethod.Post, new { id = "request-access-form", @class = "request-access-form" }))
+    @using (Html.BeginForm(null, null, null, FormMethod.Post, new { @class = "request-access-form" }))
     {
         @Html.AntiForgeryToken()
         @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
