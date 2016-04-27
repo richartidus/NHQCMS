@@ -17,16 +17,13 @@ namespace Nato.Cms.App.Web.Models.Users
         public int Id { get; set; }
 
         /// <summary>
-        /// Gets or sets the Id of the users rank or title.
+        /// Gets the rank / title of the user.
         /// </summary>
-        [Required]
-        public int RankTitleId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the rank/title of the user as a string. Used for views.
-        /// </summary>
+        /// /// <remarks>
+        /// This field cannot be updated and is used for views only.
+        /// </remarks>
         [DisplayName("Rank / Title")]
-        public string RankTitle { get; set; }
+        public string RankTitle { get; private set; }
 
         /// <summary>
         /// Gets or sets the nationality of the user as a string. Used for views.
