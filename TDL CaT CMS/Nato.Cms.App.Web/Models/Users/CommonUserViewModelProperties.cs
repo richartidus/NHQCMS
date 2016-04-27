@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Users
@@ -160,5 +161,10 @@ namespace Nato.Cms.App.Web.Models.Users
         [Required]
         [DisplayName("Country")]
         public int CountryId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of nations for country drop-down.
+        /// </summary>
+        public SelectList Countries { get; set; }
     }
 }
