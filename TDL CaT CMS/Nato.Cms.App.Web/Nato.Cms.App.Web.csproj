@@ -742,7 +742,7 @@
     <Content Include="Scripts\sprintf.js-1.0.3\src\sprintf.js" />
     <Content Include="Scripts\sprintf.js-1.0.3\test\test.js" />
     <Content Include="Scripts\npm.js" />
-    <Content Include="Scripts\Editors\UserDetailsEditor.js" />
+    <Content Include="Scripts\Editors\UserDetailEditors\CoreDetailsEditor.js" />
     <Content Include="Views\Shared\EditorTemplates\DataLinkViewModel.cshtml" />
     <Content Include="Private.AppSettings.config.sample" />
     <Content Include="Private.ConnectionStrings.config.sample" />
