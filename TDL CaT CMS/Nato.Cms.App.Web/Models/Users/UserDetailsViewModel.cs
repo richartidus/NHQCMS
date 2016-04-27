@@ -97,16 +97,6 @@ namespace Nato.Cms.App.Web.Models.Users
         public string Email { get; private set; }
 
         /// <summary>
-        /// Gets or sets the list of NATO ranks for the rank drop-down.
-        /// </summary>
-        public SelectList Ranks { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of titles for the title drop-down.
-        /// </summary>
-        public SelectList Titles { get; set; }
-
-        /// <summary>
         /// Gets or sets the list of active accounts that the user has.
         /// </summary>
         public List<Account> Accounts { get; set; }
