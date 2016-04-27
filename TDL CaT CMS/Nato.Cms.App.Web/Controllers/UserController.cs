@@ -959,9 +959,18 @@ namespace Nato.Cms.App.Web.Controllers
         private User UpdateUser(User user, UserDetailsViewModel model)
         {
             var rankOrTitle = GetRepository<NatoRankTitle>().Get(GetRankTitleId(model));
-            var militaryService = model.MilitaryServiceId != null
-                ? GetRepository<MilitaryService>().Get(model.MilitaryServiceId.Value)
-                : null;
+
+            if (model.SubStatus == Cms.Models.Domain.User.SubStatuses.Military)
+            {
+                var militaryService = model.MilitaryServiceId != null
+                    ? GetRepository<MilitaryService>().Get(model.MilitaryServiceId.Value)
+                    : null;
+                user.MilitaryService = militaryService;
+            }
+            else
+            {
+                user.MilitaryService = null;
+            }
 
             var country = GetRepository<Nation>().Get(model.CountryId);
 
@@ -969,7 +978,6 @@ namespace Nato.Cms.App.Web.Controllers
             user.SubStatus = model.SubStatus;
 
             user.NatoRankTitle = rankOrTitle;
-            user.MilitaryService = militaryService;
             user.LastName = model.LastName;
             user.FirstName = model.FirstName;
 
