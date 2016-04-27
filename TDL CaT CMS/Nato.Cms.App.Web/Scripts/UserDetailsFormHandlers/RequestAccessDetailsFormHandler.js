@@ -157,7 +157,7 @@ RequestAccessDetailsFormHandler.prototype.onGroupNationalityChange = function ()
     }
 }
 
-CoreUserDetailsFormHandler.prototype.onNatoOrganisationChange = function () {
+RequestAccessDetailsFormHandler.prototype.onNatoOrganisationChange = function () {
     /// <summary>Event handler for when the NATO Organisation field is changed. Updates/hides/shows other inputs depending on selection.</summary>
 
     var selectedOrganisation = inputHelpers.getValueAsInt(this.inputFields.natoOrganisation);
