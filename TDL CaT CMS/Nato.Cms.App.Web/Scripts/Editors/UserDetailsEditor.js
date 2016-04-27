@@ -1,6 +1,6 @@
 ﻿"use strict";
 
-function UserDetailsEditor(inputFields) {
+function UserDetailsEditor(inputFields, isAccessRequest) {
     /// <summary>Handler for client-side functionality of user details.</summary>
     /// <param name="inputFields">Object containing the inputs of the form.</param>
 
@@ -9,6 +9,9 @@ function UserDetailsEditor(inputFields) {
 
     /// <field name="_inputFields" type="Object">Object containing jQuery objects of the input fields.</field>
     var _inputFields = inputFields;
+
+    /// <field name="_isAccessRequest" type="Boolean">True if editor is for an access request; false for updating existing details.</field>
+    var _isAccessRequest = isAccessRequest;
 
     /// <field name="_initialNationalities" type="Text">Initial HTML in the Nationalities input.</field>
     var _initialNationalities;
@@ -33,15 +36,14 @@ function UserDetailsEditor(inputFields) {
             "subStatus",
             "rank",
             "title",
-            "nationality",
-            "natoOrganisation",
-            "associatedBody",
             "organisation",
             "position",
-            "group",
-            "userType",
             "militaryService"
         ];
+
+        if (_isAccessRequest) {
+            expectedInputs.push("nationality", "natoOrganisation", "associatedBody", "group", "userType");
+        }
 
         if (typeof _inputFields !== "object") {
             throw new Error("inputFields is not an object of inputs.");
@@ -57,7 +59,9 @@ function UserDetailsEditor(inputFields) {
     this.storeNationalityInitialState = function () {
         /// <summary>Stores the current HTML of the Nationality input into the intialNationalities variable.</summary>
 
-        _initialNationalities = _inputFields.nationality.html();
+        if (_isAccessRequest) {
+            _initialNationalities = _inputFields.nationality.html();
+        }
     }
 
     this.showInputsWithValues = function () {
@@ -67,14 +71,13 @@ function UserDetailsEditor(inputFields) {
             _inputFields.subStatus,
             _inputFields.rank,
             _inputFields.title,
-            _inputFields.natoOrganisation,
-            _inputFields.associatedBody,
             _inputFields.organisation,
             _inputFields.position,
-            _inputFields.group,
-            _inputFields.userType,
             _inputFields.militaryService
         ];
+        if (_isAccessRequest) {
+            inputsToCheck.push(_inputFields.natoOrganisation, _inputFields.associatedBody, _inputFields.group, _inputFields.userType);
+        }
 
         jQuery.each(inputsToCheck, function (index, input) {
             if (input.val() !== "" || input.hasClass("input-validation-error")) {
@@ -89,10 +92,13 @@ function UserDetailsEditor(inputFields) {
         _inputFields.status.change(_self.onStatusChange);
         _inputFields.subStatus.change(_self.onSubStatusChange);
         _inputFields.natoOrganisation.change(_self.onNatoOrganisationChange);
-        _inputFields.group.change(_self.onGroupNationalityChange);
-        _inputFields.nationality.change(_self.onGroupNationalityChange);
-        _inputFields.associatedBody.change(_self.onAssociatedBodyChange);
-        _inputFields.associatedBody.on('hide', _self.onAssociatedBodyHide);
+
+        if (_isAccessRequest) {
+            _inputFields.group.change(_self.onGroupNationalityChange);
+            _inputFields.nationality.change(_self.onGroupNationalityChange);
+            _inputFields.associatedBody.change(_self.onAssociatedBodyChange);
+            _inputFields.associatedBody.on('hide', _self.onAssociatedBodyHide);
+        }
     }
 
     // =======================================
@@ -107,11 +113,14 @@ function UserDetailsEditor(inputFields) {
             _inputFields.rank,
             _inputFields.title,
             _inputFields.subStatus,
-            _inputFields.natoOrganisation,
-            _inputFields.associatedBody,
-            _inputFields.group,
-            _inputFields.userType,
             _inputFields.militaryService];
+        if (_isAccessRequest) {
+            inputsToHide.push(
+                _inputFields.natoOrganisation,
+                _inputFields.associatedBody,
+                _inputFields.group,
+                _inputFields.userType);
+        }
         if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
             inputsToHide.push(_inputFields.organisation, _inputFields.position);
         }
@@ -123,26 +132,30 @@ function UserDetailsEditor(inputFields) {
                 inputsToRequire = [
                     _inputFields.subStatus,
                     _inputFields.organisation,
-                    _inputFields.group,
-                    _inputFields.userType,
                     _inputFields.position
                 ];
+                if (_isAccessRequest) {
+                    inputsToRequire.push(_inputFields.group, _inputFields.userType);
+                }
                 break;
             case Enum.Statuses.NATO:
                 inputsToRequire = [
                     _inputFields.subStatus,
-                    _inputFields.natoOrganisation,
                     _inputFields.position
                 ];
+                if (_isAccessRequest) {
+                    inputsToRequire.push(_inputFields.natoOrganisation);
+                }
                 break;
             case Enum.Statuses.Industry:
                 inputsToRequire = [
                     _inputFields.title,
-                    _inputFields.group,
-                    _inputFields.userType,
                     _inputFields.organisation,
                     _inputFields.position
                 ];
+                if (_isAccessRequest) {
+                    inputsToRequire.push(_inputFields.group, _inputFields.userType);
+                }
                 break;
         }
 
@@ -290,14 +303,16 @@ function UserDetailsEditor(inputFields) {
         /// <summary>Restores the initial state of the Nationality input and then removes nations depending on selected Status.</summary>
         /// <param name="selectedStatus" type="Number">The Status enum value that is currently selected.</param>
 
-        _inputFields.nationality.html(_initialNationalities);
+        if (_isAccessRequest) {
+            _inputFields.nationality.html(_initialNationalities);
 
-        if (selectedStatus === Enum.Statuses.NATO) {
-            _inputFields.nationality
-                .children("option")
-                .not("option[value='']") // To keep blank first option.
-                .not("option[data-natomember='True']") // To keep NATO nations only.
-                .remove();
+            if (selectedStatus === Enum.Statuses.NATO) {
+                _inputFields.nationality
+                    .children("option")
+                    .not("option[value='']") // To keep blank first option.
+                    .not("option[data-natomember='True']") // To keep NATO nations only.
+                    .remove();
+            }
         }
     }
 }
