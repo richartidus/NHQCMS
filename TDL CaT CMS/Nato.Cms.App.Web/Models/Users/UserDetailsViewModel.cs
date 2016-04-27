@@ -64,11 +64,6 @@ namespace Nato.Cms.App.Web.Models.Users
         public SelectList Titles { get; set; }
 
         /// <summary>
-        /// Gets or sets the list of nations for nationality drop-down.
-        /// </summary>
-        public SelectList Nations { get; set; }
-
-        /// <summary>
         /// Gets or sets the list of organisations for the organisation drop-down.
         /// </summary>
         public SelectList Organisations { get; set; }
