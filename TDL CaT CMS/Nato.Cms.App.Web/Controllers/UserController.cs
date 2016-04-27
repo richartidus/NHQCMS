@@ -596,9 +596,6 @@ namespace Nato.Cms.App.Web.Controllers
                     var userRepository = GetRepository<User>();
                     var user = userRepository.Get(model.Id);
 
-                    // Prevent user from changing their own nationality by resetting it to their current nationality.
-                    model.NationId = user.Nationality.Id;
-
                     user = UpdateUser(user, model);
                     userRepository.Save(user);
 
