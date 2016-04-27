@@ -139,11 +139,6 @@ namespace Nato.Cms.App.Web.Models.Users
         public bool IsCurrentUser { get; set; }
 
         /// <summary>
-        /// Gets or sets the military service the user is identified by.
-        /// </summary>
-        public MilitaryService MilitaryService { get; set; }
-
-        /// <summary>
         /// Gets or sets the selected military service that the user is identified by.
         /// </summary>
         [Display(Name = "Military Service")]
