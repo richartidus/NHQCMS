@@ -605,6 +605,7 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (Exception ex)
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
+                    model = GetModelWithPopulatedSelectLists(model);
                     result = View("Update", model);
                 }
             }
