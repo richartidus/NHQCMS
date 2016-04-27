@@ -15,12 +15,6 @@ namespace Nato.Cms.App.Web.Models.Users
     public class AccessRequestViewModel : CommonUserViewModelProperties, IAccessRequest
     {
         /// <summary>
-        /// Gets or sets all nations that are a part of NATO.
-        /// Used in JavaScript to filter Nationality select lists.
-        /// </summary>
-        public IEnumerable<Nation> NatoNations { get; set; }
-
-        /// <summary>
         /// Gets or sets the ID of the group the user is requesting an account in.
         /// </summary>
         [DisplayName("Group")]

@@ -267,8 +267,6 @@ namespace Nato.Cms.App.Web.Controllers
             model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
             model.SupportStaffs = GetSupportStaffSelectList();
 
-            model.NatoNations = GetRepository<Community>().GetNatoCommunity().Nations;
-
             model.MilitaryServices = new SelectList(
                 GetRepository<MilitaryService>().Get()
                 .OrderBy(service => service.Name),
