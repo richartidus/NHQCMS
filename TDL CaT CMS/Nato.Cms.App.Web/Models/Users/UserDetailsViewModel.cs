@@ -97,18 +97,6 @@ namespace Nato.Cms.App.Web.Models.Users
         public string Email { get; private set; }
 
         /// <summary>
-        /// Gets or sets the ID of the NATO organisation the user belongs to.
-        /// </summary>
-        [DisplayName("NATO Organisation")]
-        public int? OrganisationId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the ID of the associated body the user is associated with.
-        /// </summary>
-        [DisplayName("Associated Body")]
-        public int? AssociatedBodyId { get; set; }
-
-        /// <summary>
         /// Gets or sets the list of NATO ranks for the rank drop-down.
         /// </summary>
         public SelectList Ranks { get; set; }
@@ -117,16 +105,6 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the list of titles for the title drop-down.
         /// </summary>
         public SelectList Titles { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of organisations for the organisation drop-down.
-        /// </summary>
-        public SelectList Organisations { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of support staff for the support staff drop-down.
-        /// </summary>
-        public SelectList SupportStaffs { get; set; }
 
         /// <summary>
         /// Gets or sets the list of active accounts that the user has.
