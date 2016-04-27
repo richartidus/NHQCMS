@@ -189,184 +189,34 @@
 
     @(Html.GetEnums<CmsUser.Statuses>())
     @(Html.GetEnums<CmsUser.SubStatuses>())
+    @(Html.GetEnums<CmsUser.NatoOrganisations>())
 
-    <script>
-        /// <field name="statusInput" type="Object">jQuery object of the Status input element.</field>
-        var statusInput;
+    <script type="text/javascript">
+        function getUserDetailInputs() {
+            /// <summary>Creates an object of inputs to be passed to a UserDetailsEditor.</summary>
+            /// <returns type="Object">Object containing jQuery objects for each input element.</returns>
+            /// <remarks>This object is created in the page so Razor can be used for the IDs.</remarks>
 
-        /// <field name="subStatusInput" type="Object">jQuery object of the SubStatus input element.</field>
-        var subStatusInput;
+            return {
+                status: $("#@Html.IdFor(model => model.Status)"),
+                subStatus: $("#@Html.IdFor(model => model.SubStatus)"),
+                rank: $("#@Html.IdFor(model => model.RankId)"),
+                title: $("#@Html.IdFor(model => model.TitleId)"),
+                natoOrganisation: $("#@Html.IdFor(model => model.OrganisationId)"),
+                associatedBody: $("#@Html.IdFor(model => model.AssociatedBodyId)"),
+                organisation: $("#@Html.IdFor(model => model.Organisation)"),
+                position: $("#@Html.IdFor(model => model.Position)"),
+                militaryService: $("#@Html.IdFor(model => model.MilitaryServiceId)")
+            };
+        }
 
-        /// <field name="rankInput" type="Object">jQuery object of the Rank input element.</field>
-        var rankInput;
+        $(document).ready(function () {
+            /// <summary>Initialises the editor for handling user detail inputs.</summary>
 
-        /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
-        var titleInput;
+            $('[data-toggle="tooltip"]').tooltip();
 
-        /// <field name="nsnInput" type="Object">jQuery object of the NSN/DSN input element.</field>
-        var nsnInput;
-
-        /// <field name="militaryServiceInput" type="Object">jQuery object of the Military Service input element.</field>
-        var militaryServiceInput;
-
-        $(document).ready(function() {
-            /// <summary>Runs initialisation functions once the DOM is ready.</summary>
-
-            assignInputsToVars();
-            showInputsWithValues();
-            bindEventHandlers();
+            var userDetails = new UserDetailsEditor(getUserDetailInputs(), false);
+            userDetails.initialiseEditor();
         });
-
-        function assignInputsToVars() {
-            /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
-
-            statusInput = $("#@Html.IdFor(model => model.Status)");
-            subStatusInput = $("#@Html.IdFor(model => model.SubStatus)");
-            rankInput = $("#@Html.IdFor(model => model.RankId)");
-            titleInput = $("#@Html.IdFor(model => model.TitleId)");
-            nsnInput = $("#@Html.IdFor(model => model.NsnDsn)");
-            militaryServiceInput = $("#@Html.IdFor(model => model.MilitaryServiceId)");
-        }
-
-        function showInputsWithValues() {
-            /// <summary>Shows hidden status inputs that have data in them. For use on page load (e.g. when server returns form with model errors).</summary>
-
-            var inputsToCheck = [
-                subStatusInput,
-                rankInput,
-                titleInput,
-                nsnInput,
-                militaryServiceInput
-            ];
-
-            inputsToCheck.forEach(function(input) {
-                if (input.val() != "") {
-                    showAndRequireInput(input);
-                }
-            });
-        }
-
-        function bindEventHandlers() {
-            /// <summary>Attaches event handlers to DOM objects that need them.</summary>
-
-            statusInput.change(onStatusChange);
-            subStatusInput.change(onSubStatusChange);
-        }
-
-        function onStatusChange() {
-            /// <summary>Event handler for when the Status field is changed. Updates/hides/shows other inputs depending on selection.</summary>
-
-            resetStatusRelatedInputs(true, true);
-
-            var selectedStatus = getValueAsInt(statusInput);
-
-            switch (selectedStatus) {
-            case Enum.Statuses.Government:
-            case Enum.Statuses.NATO:
-                showAndRequireInput(subStatusInput);
-                showAndRequireInput(nsnInput);
-                break;
-            case Enum.Statuses.Military:
-                showAndRequireInput(rankInput);
-                showAndRequireInput(nsnInput);
-                break;
-            case Enum.Statuses.Industry:
-                showAndRequireInput(titleInput);
-                break;
-            }
-        }
-
-        function onSubStatusChange() {
-            /// <summary>Event handler for when the SubStatus field is changed. Updates/hides/shows other inputs depending on selection.</summary>
-
-            resetStatusRelatedInputs(false, false);
-
-            var selectedSubStatus = getValueAsInt(subStatusInput);
-
-            switch (selectedSubStatus) {
-            case Enum.SubStatuses.Military:
-                showAndRequireInput(rankInput);
-                showAndRequireInput(militaryServiceInput);
-                break;
-            case Enum.SubStatuses.Civilian:
-                showAndRequireInput(titleInput);
-                break;
-            }
-        }
-
-        function showAndRequireInput(input) {
-            /// <summary>Shows the passed input and makes it a required field.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field which is in the form group to show.</param>
-
-            changeFormGroupVisibility(input, true);
-            changeInputRequired(input, true);
-        }
-
-        function resetStatusRelatedInputs(includeSubStatus, includeNsn) {
-            /// <summary>Resets input fields related to the Status input field (excluding the Status input itself).</summary>
-            /// <param name="includeSubStatus" type="Boolean">True to also reset the SubStatus input, false to skip it.</param>
-            /// <param name="includeNsn" type="Boolean">True to also reset the NATO / National Communications Network input, false to skip it.</param>
-
-            var inputsToReset = [
-                rankInput,
-                titleInput,
-                militaryServiceInput
-            ];
-
-            if (includeSubStatus) {
-                inputsToReset.unshift(subStatusInput);
-            }
-
-            if (includeNsn) {
-                inputsToReset.push(nsnInput);
-            }
-
-            inputsToReset.forEach(function(input) {
-                changeFormGroupVisibility(input, false);
-                changeInputRequired(input, false);
-                clearInput(input);
-            });
-        }
-
-        function changeInputRequired(input, required) {
-            /// <summary>Sets whether the passed input is required or not.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field which needs to be required or not.</param>
-            /// <param name="required" type="Boolean">True to require the input, false otherwise.</param>
-
-            if (required) {
-                input.rules("add", "required");
-            } else {
-                input.rules("remove", "required");
-            }
-        }
-
-        function changeFormGroupVisibility(input, show) {
-            /// <summary>Hides or shows a form group by adding/removing the hide class to the passed inputs closest form-group classed element.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field which is in the form group to show or hide.</param>
-            /// <param name="show" type="Boolean">True to show the form group, false to hide it.</param>
-
-            var formGroup = input.closest(".form-group");
-
-            if (show) {
-                formGroup.removeClass("hide");
-            } else {
-                formGroup.addClass("hide");
-            }
-        }
-
-        function clearInput(input) {
-            /// <summary>Sets the value of the passed input to be empty.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field to clear.</param>
-
-            input.val("");
-        }
-
-        function getValueAsInt(field) {
-            /// <summary>Gets the value of the passed input as an integer.</summary>
-            /// <param name="field" type="Object">jQuery object of the input field containing the value.</param>
-            /// <returns type="Number">Value of the field as an integer.</returns>
-
-            return parseInt(field.val());
-        }
     </script>
 }
