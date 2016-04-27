@@ -184,12 +184,13 @@
 </div>
 
 @section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
-    @Scripts.Render("~/bundles/formatter")
-
     @(Html.GetEnums<CmsUser.Statuses>())
     @(Html.GetEnums<CmsUser.SubStatuses>())
     @(Html.GetEnums<CmsUser.NatoOrganisations>())
+
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/formatter")
+    @Scripts.Render("~/bundles/UserDetailsFormHandlers")
 
     <script type="text/javascript">
         function getUserDetailInputs() {
@@ -213,8 +214,8 @@
 
             $('[data-toggle="tooltip"]').tooltip();
 
-            var userDetails = new UserDetailsEditor(getUserDetailInputs(), false);
-            userDetails.initialiseEditor();
+            var formHandler = new CoreUserDetailsFormHandler(getUserDetailInputs());
+            formHandler.initialiseEditor();
         });
     </script>
 }
