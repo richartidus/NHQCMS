@@ -115,11 +115,5 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets a value indicating whether the user this object represents is the same as the logged in user.
         /// </summary>
         public bool IsCurrentUser { get; set; }
-
-        /// <summary>
-        /// Gets or sets the selected military service that the user is identified by.
-        /// </summary>
-        [Display(Name = "Military Service")]
-        public int? MilitaryServiceId { get; set; }
     }
 }

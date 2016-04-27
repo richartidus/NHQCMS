@@ -164,5 +164,11 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the list of <see cref="MilitaryService"/> entities for the Military Services drop-down.
         /// </summary>
         public SelectList MilitaryServices { get; set; }
+
+        /// <summary>
+        /// Gets or sets the selected military service that the user is identified by.
+        /// </summary>
+        [Display(Name = "Military Service")]
+        public int? MilitaryServiceId { get; set; }
     }
 }

@@ -60,12 +60,6 @@ namespace Nato.Cms.App.Web.Models.Users
         public string Reason { get; set; }
 
         /// <summary>
-        /// Gets or sets the military service the user has selected
-        /// </summary>
-        [DisplayName("Military Service")]
-        public int? MilitaryServiceId { get; set; }
-
-        /// <summary>
         /// Gets or sets the ID of the users nationality.
         /// </summary>
         [Required]
