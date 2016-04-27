@@ -960,8 +960,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Updated <see cref="User"/> model.</returns>
         private User UpdateUser(User user, UserDetailsViewModel model)
         {
-            var rankTitleId = GetRankTitleId(model);
-            var rankOrTitle = GetRepository<NatoRankTitle>().Get(rankTitleId);
+            var rankOrTitle = GetRepository<NatoRankTitle>().Get(GetRankTitleId(model));
             var militaryService = model.MilitaryServiceId != null
                 ? GetRepository<MilitaryService>().Get(model.MilitaryServiceId.Value)
                 : null;
