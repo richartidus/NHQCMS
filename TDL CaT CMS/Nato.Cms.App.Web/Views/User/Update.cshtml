@@ -93,7 +93,7 @@
             </div>
 
             <div class="form-group hide">
-                @Html.LabelFor(model => model.NsnDsn)
+                @Html.LabelFor(model => model.NsnDsn) <small class="optional-tag">Optional</small>
                 @Html.TextBoxFor(model => model.NsnDsn, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.NsnDsn)
             </div>
@@ -144,7 +144,7 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.State)
+                @Html.LabelFor(model => model.State) <small class="optional-tag">Optional</small>
                 @Html.TextBoxFor(model => model.State, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.State)
             </div>
