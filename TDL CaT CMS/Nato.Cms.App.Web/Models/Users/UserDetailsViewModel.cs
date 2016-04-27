@@ -40,12 +40,10 @@ namespace Nato.Cms.App.Web.Models.Users
             NsnDsn = user.NsnDsn;
             Phone = user.Phone;
             Position = user.Position;
-            RankId = user.NatoRankTitle.Id;
             State = user.State;
             Status = user.Status;
             AddressLine3 = user.AddressLine3;
             SubStatus = user.SubStatus;
-            TitleId = user.NatoRankTitle.Id;
             ZipCode = user.ZipCode;
             RankTitle = user.NatoRankTitle.Name;
             Nationality = user.Nationality.Name;
