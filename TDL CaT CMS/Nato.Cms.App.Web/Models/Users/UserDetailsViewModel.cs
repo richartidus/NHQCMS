@@ -34,12 +34,13 @@ namespace Nato.Cms.App.Web.Models.Users
         public string Nationality { get; set; }
 
         /// <summary>
-        /// Gets or sets the users email address.
+        /// Gets the users email address.
         /// </summary>
-        [Required]
-        [EmailAddress]
-        [MaxLength(255)]
-        public string Email { get; set; }
+        /// <remarks>
+        /// This field cannot be updated and is used for views only.
+        /// </remarks>
+        [DataType(DataType.EmailAddress)]
+        public string Email { get; private set; }
 
         /// <summary>
         /// Gets or sets the ID of the NATO organisation the user belongs to.
