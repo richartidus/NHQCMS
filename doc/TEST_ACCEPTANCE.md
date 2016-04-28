@@ -2616,7 +2616,7 @@ This test ensures that an IMSTAM document can be created.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
-2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. IMSTAM is an option. |
 3 | Within the `2) Select Document Type` panel click the `IMSTAM` document type. | Document Details section is populated. |
 4 | Enter the following values:<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create IMSTAM Document`. | IMSTAM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSTAM document. |
