@@ -2493,6 +2493,81 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Agenda<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 agenda document. |
 
+#### 6.1.3 Create Draft AC/322 Decision Sheet Document
+This test ensures that an AC/322 document with a document type of Decision Sheet can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
+3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Decision Sheet<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 decision sheet document. |
+
+#### 6.1.4 Create Draft AC/322 Document
+This test ensures that an AC/322 document with a document type of Document can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
+3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Document<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 document. |
+
+#### 6.1.5 Create Draft AC/322 Notice Document
+This test ensures that an AC/322 document with a document type of Notice can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
+3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Notice<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 notice document. |
+
+#### 6.1.6 Create Draft AC/322 Record Document
+This test ensures that an AC/322 document with a document type of Record can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
+3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Record<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 record document. |
+
+#### 6.1.7 Create Draft AC/322 Working Paper Document
+This test ensures that an AC/322 document with a document type of Working Paper can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
+3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Working Paper<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 working paper document. |
+
 ## Results
 ### Test Failures
 
