@@ -2441,9 +2441,9 @@ These tests ensure that AC/322 documents can be managed correctly.
 #### Documents Created
 Use the following table to keep track of the documents that are created while performing the AC/322 tests. The tests will inform you when to fill in this table.
 
-Test Number | Document Type | Generated Document Number
-:--|:--|:--
-6.1.2 | Agenda | AC/322A(\_\_\_\_\_\_\_\_)\_\_\_\_\_\_\_\_
+&nbsp; | Test Number | Document Type | Document Number
+:--|:--|:--|:--
+Document 1 | 6.1.2 | Agenda | AC/322A(\_\_\_\_\_\_\_\_)\_\_\_\_\_\_\_\_
 
 #### 6.1.1 AC/322 Document Details Form Validation
 This test ensures that validation of input fields on the AC/322 Document Details form behave correctly.
