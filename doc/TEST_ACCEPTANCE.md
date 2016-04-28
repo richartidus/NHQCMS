@@ -1075,6 +1075,22 @@ ZIP Code | Required |
 &nbsp; | Maximum length: 200 characters |
 Country | Required |
 
+#### 2.2.3 Change Password
+This test ensures that a user can change their own password.
+
+> Prerequisites: User must be logged in to the system (using any account; see test 1.1.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the username shown in the top-right corner of the screen. Click `Change Password`. | Change Password page is displayed. |
+2 | Click `Change Password`. | All fields show an error stating they are required. |
+3 | Enter an incorrect password in the `Current Password` field. Enter a valid password in the `New Password` field. Enter the same password in the `Confirm New Password` field. Click `Change Password`. | Error message is shown stating Unable to change password. |
+4 | Enter the correct password in the `Current Password` field. Enter a valid password in the `New Password` field. Enter a different valid password in the `Confirm New Password` field. Click `Change Password`. | Error message is shown stating the new and confirm passwords do not match. |
+5 | Enter the correct password in the `Current Password` field. Enter an invalid password in the `New Password` field (e.g. a single letter). Enter the same invalid password in the `Confirm New Password` field. Click `Change Password`. | Error message is shown stating the new password does not meet security requirements. |
+6 | Enter the correct password in the `Current Password` field. Enter a valid password in the `New Password` field. Enter the same password in the `Confirm New Password` field. Click `Change Password`. | Message shows stating the password has been successfully changed. Make a note of the new password for the account. |
+7 | Log out of the system (see test 1.1.2). Log in using the same username used in this test while using the old password (see test 1.1.1). | Message shows stating the user name or password is incorrect. |
+8 | Log in to the system using the new password (see test 1.1.1). | Home page is shown. |
+
 ## 3. Meeting Management Module
 
 ### 3.1 Meeting Management
