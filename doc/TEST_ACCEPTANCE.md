@@ -2730,6 +2730,60 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the following values:<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create IMSWM Document`. | IMSWM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSWM document. |
 
+### 6.5 IMSM Document Management
+These tests ensure that IMSM documents can be managed correctly.
+
+#### 6.5.1 IMSM Document Details Form Validation
+This test ensures that validation of input fields on the IMSM Document Details form behave correctly.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. IMSM is an option. |
+3 | Within the `2) Select Document Type` panel click the `IMSM` document type. | Document Details section is populated. |
+4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create IMSM Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+
+##### IMSM Document Details Field Validation Table
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Document Number | Required |
+Year | Required |
+Title | Required |
+Classification | Required |
+Releasability | Required |
+Action Sheet | Required |
+French | Required |
+Action | Required |
+End of Comment/Silence | Required if `Action` is not set to `None` |
+&nbsp; | Must be a date |
+&nbsp; | Cannot be in the past |
+Time (hh:mm) | Required if `Action` is not set to `None` |
+&nbsp; | Must be a valid 24 hour time |
+Action Officer | Required |
+SSDL or Addressee | Required |
+Remarks | Optional |
+Template | Required |
+
+#### 6.5.2 Create Draft IMSM Document
+This test ensures that an IMSM document can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. IMSM is an option. |
+3 | Within the `2) Select Document Type` panel click the `IMSM` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create IMSM Document`. | IMSM Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSM document. |
+
 ## Results
 ### Test Failures
 
