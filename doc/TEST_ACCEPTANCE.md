@@ -1031,7 +1031,8 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click `Edit`. | Update page is displayed. |
 2 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
-3 | Change some of the form fields to a different, valid value (e.g. change the address fields to a different address). Click `Save Changes`. | User Information is shown with updated details. A Changes Saved message is shown. |
+3 | Click `Cancel`. | My Account page is displayed. |
+4 | Navigate back to the Update page (see step 1). Change some of the form fields to a different, valid value (e.g. change the address fields to a different address). Click `Save Changes`. | User Information is shown with updated details. A Changes Saved message is shown. |
 
 ##### User Update Field Validation Table
 
