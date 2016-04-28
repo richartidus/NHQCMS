@@ -2621,6 +2621,61 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the following values:<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create IMSTAM Document`. | IMSTAM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSTAM document. |
 
+### 6.3 NHQC3S Document Management
+These tests ensure that NHQC3S documents can be managed correctly.
+
+#### 6.3.1 NHQC3S Document Details Form Validation
+This test ensures that validation of input fields on the NHQC3S Document Details form behave correctly.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. NHQC3S is an option. |
+3 | Within the `2) Select Document Type` panel click the `NHQC3S` document type. | Document Details section is populated. |
+4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create NHQC3S Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+
+##### NHQC3S Document Details Field Validation Table
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Year | Required |
+Branch | Required |
+Title | Required |
+Classification | Required |
+Releasability | Required |
+Action Sheet | Required |
+French | Required |
+Action | Required |
+End of Comment/Silence | Required if `Action` is not set to `None` |
+&nbsp; | Must be a date |
+&nbsp; | Cannot be in the past |
+Time (hh:mm) | Required if `Action` is not set to `None` |
+&nbsp; | Must be a valid 24 hour time |
+Action Officer | Required |
+SSDL or Addressee | Required |
+Remarks | Optional |
+Template | Required |
+Template Type | Required if `Template` is set to `Use Template` |
+
+#### 6.3.2 Create Draft NHQC3S Document
+This test ensures that an NHQC3S document can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. NHQC3S is an option. |
+3 | Within the `2) Select Document Type` panel click the `NHQC3S` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create NHQC3S Document`. | NHQC3S Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an NHQC3S document. |
+
 ## Results
 ### Test Failures
 
