@@ -701,10 +701,10 @@ Step | Action | Expected Results | Success (Y/N)
 Field | Expected Validation | Validates (Y/N)
 :--|:--|:-:
 Working Entity | Required |
-Mil/Civ | Required if `Working Entity` is not set to `Industry` |
-Rank | Required if `Mil/Civ` is set to `Military` |
-Military Service | Required if `Mil/Civ` is set to `Military` |
-Title | Required if `Working Entity` is set to `Industry` or if `Mil/Civ` is set to `Civilian` |
+Mil / Civ | Required if `Working Entity` is not set to `Industry` |
+Rank | Required if `Mil / Civ` is set to `Military` |
+Military Service | Required if `Mil / Civ` is set to `Military` |
+Title | Required if `Working Entity` is set to `Industry` or if `Mil / Civ` is set to `Civilian` |
 Last Name | Required |
 &nbsp; | Maximum length: 50 characters |
 First Name | Required |
@@ -1038,10 +1038,10 @@ Step | Action | Expected Results | Success (Y/N)
 Field | Expected Validation | Validates (Y/N)
 :--|:--|:-:
 Working Entity | Required |
-Mil/Civ | Required if `Working Entity` is not set to `Industry` |
-Rank | Required if `Mil/Civ` is set to `Military` |
-Military Service | Required if `Mil/Civ` is set to `Military` |
-Title | Required if `Working Entity` is set to `Industry` or if `Mil/Civ` is set to `Civilian` |
+Mil / Civ | Required if `Working Entity` is not set to `Industry` |
+Rank | Required if `Mil / Civ` is set to `Military` |
+Military Service | Required if `Mil / Civ` is set to `Military` |
+Title | Required if `Working Entity` is set to `Industry` or if `Mil / Civ` is set to `Civilian` |
 Last Name | Required |
 &nbsp; | Maximum length: 50 characters |
 First Name | Required |
