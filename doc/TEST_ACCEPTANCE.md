@@ -2499,6 +2499,18 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
 4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Agenda<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. Make a note of the `Document Number` in the space provided for test 6.1.2 in the `Documents Created` table. |
 
+#### 6.1.3 View Draft AC/322 Agenda Document Details
+This test ensures that a draft AC/322 document with a document type of Agenda can have its details viewed.
+
+> Prerequisites:
+> - Test 6.1.2 must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Draft Submissions`. | A list of draft submissions is shown. The document number for `Document 1` is in the list. |
+2 | Click the document number for `Document 1`. | AC/322 Document Details page is displayed. Information for the document is shown. |
+
 ## Results
 ### Test Failures
 
