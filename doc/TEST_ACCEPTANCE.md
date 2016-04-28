@@ -732,7 +732,7 @@ NATO / National Communications Network | Optional |
 Phone | Required |
 &nbsp; | Can only contain numbers |
 &nbsp; | Maximum length: 20 characters |
-Fax | Required |
+Fax | Optional |
 &nbsp; | Can only contain numbers |
 &nbsp; | Maximum length: 20 characters |
 Address Line 1<br>Address Line 2<br>Address Line 3 | At least one is required<br>(Only validates if the rest of form is valid and the `Send Request` button is clicked) |
@@ -1061,7 +1061,7 @@ NATO / National Communications Network | Optional |
 Phone | Required |
 &nbsp; | Can only contain numbers |
 &nbsp; | Maximum length: 20 characters |
-Fax | Required |
+Fax | Optional |
 &nbsp; | Can only contain numbers |
 &nbsp; | Maximum length: 20 characters |
 Address Line 1<br>Address Line 2<br>Address Line 3 | At least one is required<br>(Only validates if the rest of form is valid and the `Send Request` button is clicked) |
