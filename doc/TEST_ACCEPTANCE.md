@@ -2485,7 +2485,7 @@ Template | Required |
 Template Type | Required if `Template` is set to `Use Template` |
 Header Logo | Required if `Template Type` is set to `Document` |
 
-#### 6.1.2 Create AC/322 Agenda Document
+#### 6.1.2 Create Draft AC/322 Agenda Document
 This test ensures that an AC/322 document with a document type of Agenda can be created.
 
 > Prerequisites:
