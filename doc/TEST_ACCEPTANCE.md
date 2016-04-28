@@ -2438,13 +2438,6 @@ These tests ensure that the IMS document modules of the CMS work correctly.
 ### 6.1 AC/322 Document Management
 These tests ensure that AC/322 documents can be managed correctly.
 
-#### Documents Created
-Use the following table to keep track of the documents that are created while performing the AC/322 tests. The tests will inform you when to fill in this table.
-
-&nbsp; | Test Number | Document Type | Document Number
-:--|:--|:--|:--
-Document 1 | 6.1.2 | Agenda | AC/322A(\_\_\_\_\_\_\_\_)\_\_\_\_\_\_\_\_
-
 #### 6.1.1 AC/322 Document Details Form Validation
 This test ensures that validation of input fields on the AC/322 Document Details form behave correctly.
 
@@ -2497,60 +2490,8 @@ Step | Action | Expected Results | Success (Y/N)
 1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
 2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
 3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
-4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Agenda<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. Make a note of the `Document Number` in the space provided for test 6.1.2 in the `Documents Created` table. |
-
-#### 6.1.3 View Draft AC/322 Agenda Document Details
-This test ensures that a draft AC/322 document with a document type of Agenda can have its details viewed.
-
-> Prerequisites:
-> - Test 6.1.2 must be completed.
-> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
-
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-1 | In the nav bar click `My Documents` > `Draft Submissions`. | A list of draft submissions is shown. The document number for `Document 1` is in the list. |
-2 | Click the document number for `Document 1`. | AC/322 Document Details page is displayed. Information for the document is shown. |
-
-#### 6.1.4 Edit Draft AC/322 Agenda Document
-This test ensures that a draft AC/322 document can be edited.
-
-> Prerequisites:
-> - Test 6.1.2 must be completed.
-> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
-> - User has navigated to the AC/322 Document Details page for `Document 1` (see test 6.1.3).
-
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-1 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for the AC/322 agenda document. |
-2 | Edit the downloaded document from step 1 (i.e. add some text to the content of the document). Save the changes made to the document. On the `AC/322 Document Details` page click `Check In`. | Check In page is displayed. The `Document Number` for `Document 1` is displayed in the heading. |
-3 | Click `Check In`. | Both fields show an error stating they are required. |
-4 | Set `Document File` to any non-document file (e.g. a picture file). Enter any value in the `Check In Message` field. Click `Check In`. | Error message is shown stating the uploaded file is in an invalid format. |
-5 | Set `Document File` to the file that was edited in step 2. Set `Check In Message` to `Test 6.1.4`. Click `Check In`. | AC/322 Document Details page is shown. `Check Out Status` is set to `Checked In`. |
-
-#### 6.1.5 View Draft AC/322 Agenda Document
-This test ensures that a draft AC/322 document can be viewed.
-
-> Prerequisites:
-> - Test 6.1.4 must be completed.
-> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
-> - User has navigated to the AC/322 Document Details page for `Document 1` (see test 6.1.3).
-
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-1 | Click `View`. | The draft document downloads. Opening the downloaded document shows the AC/322 agenda document checked in during test 6.1.4. |
-
-#### 6.1.6 Check Out / Discard Check Out Draft AC/322 Agenda Document
-This test ensures that a draft AC/322 document can be checked out and that the check out can also be discarded.
-
-> Prerequisites:
-> - Test 6.1.4 must be completed.
-> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
-> - User has navigated to the AC/322 Document Details page for `Document 1` (see test 6.1.3).
-
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-1 | Click `Check Out`. | AC/322 Document Details page reloads. `Check Out Status` is set to `Checked Out`. |
-2 | Click `Discard Check Out`. | AC/322 Document Details page reloads. `Check Out Status` is set to `Checked In`. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Agenda<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 agenda document. |
 
 ## Results
 ### Test Failures
