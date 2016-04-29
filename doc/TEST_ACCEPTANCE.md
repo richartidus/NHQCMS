@@ -2933,6 +2933,20 @@ Step | Action | Expected Results | Success (Y/N)
 17 | Click `Review`. | Submit Review Decision dialog is shown. |
 18 | Set `Review Decision` to `Approved`. Click `Save`. | Current status for Director changes to Approved. iHub Publishing is highlighted as the current reviewer. |
 
+#### 6.7.6 Publish Document Review
+
+This test ensures that a Document Review can be published by iHub Publishing.
+
+> Prerequisites:
+> - Test 6.7.5 must be completed.
+> - User must be logged in to the system as `User 4` from the `Users Created` table (see section 2.1).
+> - User has navigated to the `Document Details` view for the document created in the prerequisites for test 6.7.2.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Manage Review`. | Document Review Workflow page is shown. iHub Publishing (`User 4`) is highlighted. |
+2 | Click `Review`. | Submit Review Decision dialog is shown. |
+3 | Set `Review Decision` to `Published`. Click `Save`. | Current status for iHub Publishing changes to Approved. Current State changes to Closed. |
 
 ## Results
 ### Test Failures
