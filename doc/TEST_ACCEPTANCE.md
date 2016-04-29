@@ -2887,6 +2887,22 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Enter some text in the comment box. Click `Add`. | Comment is added under the `Comment` column on the review table. |
 6 | Click the red cross button next to the comment. | Comment is deleted. |
 
+#### 6.7.4 Reject Document Review
+
+This test ensures that a Document Review step can be rejected.
+
+> Prerequisites:
+> - Test 6.7.2 must be completed.
+> - User must be logged in to the system as `User 2` from the `Users Created` table (see section 2.1).
+> - User has navigated to the `Document Details` view for the document created in the prerequisites for test 6.7.2.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Manage Review`. | Document Review Workflow page is shown. Deputy Director (`User 2`) is highlighted. |
+2 | Click `Review`. | Submit Review Decision dialog is shown. |
+3 | Click `Close`. | Submit Review Decision dialog closes. Review is not rejected. |
+4 | Repeat step 2. Set `Review Decision` to `Rejected`. Set `Select Review` to the Originator (`User 1`). Click `Save`. | Current status for Deputy Director changes to Rejected. Originator is highlighted as the current reviewer. |
+
 
 ## Results
 ### Test Failures
