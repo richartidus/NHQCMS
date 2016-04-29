@@ -2995,6 +2995,47 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click `Review`. | Submit Review Decision dialog is shown. |
 3 | Set `Review Decision` to `Published`. Click `Save`. | Current status for iHub Publishing changes to Approved. Current State changes to Closed. |
 
+### 6.8 Create AC/322 Extension
+
+These tests ensure that extensions can be created for AC/322 documents.
+
+#### 6.8.1 Create AC/322 Extension
+
+This test ensures that an extension can be created for an AC/322 document.
+
+> Prerequisites:
+> - Test 6.7.6 must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+> - User has navigated to the `Document Details` view for the document published in test 6.7.6.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Create Extension`. | Create AC/322 Extension page is shown. |
+2 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create AC/322 Extension Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+3 | Enter the following values:<br>- Document Type: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None (If shown)<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>Header Logo: (Any value)<br>- Template: Use Template<br>Click `Create AC/322 Extension Document`. | Document Details page for created extension document is shown. |
+
+##### Create AC/322 Extension Field Validation Table
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Document Type | Required |
+Title | Required |
+Classification | Required |
+Releasability | Required |
+Action Sheet | Required |
+French | Required |
+Action | Required if `Document Type` is not `Action Sheet` |
+End of Comment/Silence | Required if `Action` is not set to `None` |
+&nbsp; | Must be a date |
+&nbsp; | Cannot be in the past |
+Time (hh:mm) | Required if `Action` is not set to `None` |
+&nbsp; | Must be a valid 24 hour time |
+Action Officer | Required |
+SSDL or Addressee | Required |
+Remarks | Optional |
+Header Logo | Required |
+Template | Required |
+
 ## Results
 ### Test Failures
 
