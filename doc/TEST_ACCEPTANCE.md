@@ -538,12 +538,15 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Change the date range to valid values, and click the `Filter` button. | Entries are filtered by the date range provided. |
 
 ## 2. User Management
+
 These tests ensure that the user management modules of the CMS work correctly.
 
 ### 2.1 Request Access
+
 These tests ensure the request access functionality works correctly.
 
 #### Groups Created
+
 Use the following table to keep track of the groups that are created while performing the Request Access tests. The tests will inform you when to fill in this table.
 
 &nbsp; | Group Name | Support Staff
@@ -553,6 +556,7 @@ Group 2 |  |
 Group 3 |  |
 
 #### Users Created
+
 Use the following table to keep track of the users that are created while performing the Request Access tests. The tests will inform you when to fill in this table.
 
 &nbsp; | Username | Password | Working Entity | Group 1 Role | Group 2 Role | Group 3 Role |
@@ -567,6 +571,7 @@ User 6 |  |  | NHQC3S (NATO) | N/A | Group Manager | User
 User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager
 
 #### 2.1.1 Request Access as a Support Staff Group Manager
+
 Ensure a new user can request access to the system as a Group Manager of a Support Staff.
 
 > Prerequisites:
@@ -594,6 +599,7 @@ Step | Action | Expected Results | Success (Y/N)
 16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.2 Request Access as a Support Staff User
+
 Ensure a new user can request access to the system as a User of a Support Staff.
 
 > Prerequisites:
@@ -616,6 +622,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.3 Request Access as a NATO User (non-NHQC3S)
+
 Ensure a new user can request access to the system as a User who works for NATO.
 
 > Prerequisites:
@@ -638,6 +645,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.4 Request Access as a Head of Delegation
+
 Ensure a new user can request access to the system as a Head of Delegation.
 
 > Prerequisites:
@@ -660,6 +668,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.5 Request Access as a User
+
 Ensure a new user can request access to the system as a national / industry user.
 
 > Prerequisites:
@@ -686,6 +695,7 @@ Step | Action | Expected Results | Success (Y/N)
 16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.6 Request Access Form Validation
+
 This test ensures that validation of input fields on the Request Access form behave correctly.
 
 > Prerequisites: User is logged out of the CMS.
@@ -771,6 +781,7 @@ C-->|Other|F
 ```
 
 #### 2.1.7 Add Group as Support Staff Group Manager joining as Group Manager
+
 This test ensures existing support staff managers of the system can add an additional group to their account with a user type of group manager.
 
 > Prerequisites:
@@ -798,6 +809,7 @@ Step | Action | Expected Results | Success (Y/N)
 14 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.8 Add Group as Support Staff Group Manager joining as User
+
 This test ensures existing support staff managers of the system can add an additional group to their account with a user type of user.
 
 > Prerequisites:
@@ -824,6 +836,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.9 Add Group as Support Staff User joining as Group Manager
+
 This test ensures existing support staff users of the system can add an additional group to their account with a user type of group manager.
 
 > Prerequisites:
@@ -847,6 +860,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.10 Add Group as Support Staff User joining as User
+
 This test ensures existing support staff users of the system can add an additional group to their account with a user type of User.
 
 > Prerequisites:
@@ -870,6 +884,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.11 Add Group as a NATO (non-NHQC3S) User
+
 This test ensures existing NATO users of the system can add an additional group to their account.
 
 > Prerequisites:
@@ -893,6 +908,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.12 Add Group as Head of Delegation joining as a Head of Delegation
+
 This test ensures existing Head of Delegation users of the system can add an additional group to their account with a user type of Head of Delegation.
 
 > Prerequisites:
@@ -916,6 +932,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.13 Add Group as User joining as a Head of Delegation
+
 This test ensures existing User of the system can add an additional group to their account with a user type of Head of Delegation.
 
 > Prerequisites:
@@ -939,6 +956,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.14 Add Group as Head of Delegation joining as a User
+
 This test ensures existing Head of Delegation users of the system can add an additional group to their account with a user type of User.
 
 > Prerequisites:
@@ -966,6 +984,7 @@ Step | Action | Expected Results | Success (Y/N)
 17 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.15 Add Group as User joining as a User
+
 This test ensures existing User of the system can add an additional group to their account with a user type of User.
 
 > Prerequisites:
@@ -993,6 +1012,7 @@ Step | Action | Expected Results | Success (Y/N)
 17 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.16 Rejecting Request
+
 This test ensures that an access request can be rejected.
 
 > Prerequisites: User must be logged out of the system.
@@ -1009,9 +1029,11 @@ Step | Action | Expected Results | Success (Y/N)
 8 | Enter any value into the rejection reason field. Click `Reject`. | Pending page is displayed. A message is shown stating the account has been rejected. An email is received by the rejected account. |
 
 ### 2.2 Current User Management
+
 These tests ensure that a logged in user can manage their account.
 
 #### 2.2.1 My Account View
+
 This test ensures that a user can navigate to the view with their account details.
 
 > Prerequisites: User must be logged in to the system (using any account; see test 1.1.1).
@@ -1021,6 +1043,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Click the username shown in the top-right corner of the screen. Click `My Account`. | User Details page is displayed. The information displayed matches the details of the logged in user. |
 
 #### 2.2.2 Update User Details
+
 This test ensures that a user can update their own details.
 
 > Prerequisites:
@@ -2433,12 +2456,15 @@ MORE STUFF TO DO HERE.
 ## 5 Voting
 
 ## 6 IMS Document Management
+
 These tests ensure that the IMS document modules of the CMS work correctly.
 
 ### 6.1 AC/322 Document Management
+
 These tests ensure that AC/322 documents can be managed correctly.
 
 #### 6.1.1 AC/322 Document Details Form Validation
+
 This test ensures that validation of input fields on the AC/322 Document Details form behave correctly.
 
 > Prerequisites:
@@ -2479,6 +2505,7 @@ Template Type | Required if `Template` is set to `Use Template` |
 Header Logo | Required if `Template Type` is set to `Document` |
 
 #### 6.1.2 Create Draft AC/322 Agenda Document
+
 This test ensures that an AC/322 document with a document type of Agenda can be created.
 
 > Prerequisites:
@@ -2494,6 +2521,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 agenda document. |
 
 #### 6.1.3 Create Draft AC/322 Decision Sheet Document
+
 This test ensures that an AC/322 document with a document type of Decision Sheet can be created.
 
 > Prerequisites:
@@ -2509,6 +2537,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 decision sheet document. |
 
 #### 6.1.4 Create Draft AC/322 Document
+
 This test ensures that an AC/322 document with a document type of Document can be created.
 
 > Prerequisites:
@@ -2524,6 +2553,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 document. |
 
 #### 6.1.5 Create Draft AC/322 Notice Document
+
 This test ensures that an AC/322 document with a document type of Notice can be created.
 
 > Prerequisites:
@@ -2539,6 +2569,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 notice document. |
 
 #### 6.1.6 Create Draft AC/322 Record Document
+
 This test ensures that an AC/322 document with a document type of Record can be created.
 
 > Prerequisites:
@@ -2554,6 +2585,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 record document. |
 
 #### 6.1.7 Create Draft AC/322 Working Paper Document
+
 This test ensures that an AC/322 document with a document type of Working Paper can be created.
 
 > Prerequisites:
@@ -2569,9 +2601,11 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 working paper document. |
 
 ### 6.2 IMSTAM Document Management
+
 These tests ensure that IMSTAM documents can be managed correctly.
 
 #### 6.2.1 IMSTAM Document Details Form Validation
+
 This test ensures that validation of input fields on the IMSTAM Document Details form behave correctly.
 
 > Prerequisites:
@@ -2607,6 +2641,7 @@ Remarks | Optional |
 Template | Required |
 
 #### 6.2.2 Create Draft IMSTAM Document
+
 This test ensures that an IMSTAM document can be created.
 
 > Prerequisites:
@@ -2622,9 +2657,11 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSTAM document. |
 
 ### 6.3 NHQC3S Document Management
+
 These tests ensure that NHQC3S documents can be managed correctly.
 
 #### 6.3.1 NHQC3S Document Details Form Validation
+
 This test ensures that validation of input fields on the NHQC3S Document Details form behave correctly.
 
 > Prerequisites:
@@ -2662,6 +2699,7 @@ Template | Required |
 Template Type | Required if `Template` is set to `Use Template` |
 
 #### 6.3.2 Create Draft NHQC3S Document
+
 This test ensures that an NHQC3S document can be created.
 
 > Prerequisites:
@@ -2677,9 +2715,11 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an NHQC3S document. |
 
 ### 6.4 IMSWM Document Management
+
 These tests ensure that IMSWM documents can be managed correctly.
 
 #### 6.4.1 IMSWM Document Details Form Validation
+
 This test ensures that validation of input fields on the IMSWM Document Details form behave correctly.
 
 > Prerequisites:
@@ -2716,6 +2756,7 @@ Remarks | Optional |
 Template | Required |
 
 #### 6.4.2 Create Draft IMSWM Document
+
 This test ensures that an IMSWM document can be created.
 
 > Prerequisites:
@@ -2731,9 +2772,11 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSWM document. |
 
 ### 6.5 IMSM Document Management
+
 These tests ensure that IMSM documents can be managed correctly.
 
 #### 6.5.1 IMSM Document Details Form Validation
+
 This test ensures that validation of input fields on the IMSM Document Details form behave correctly.
 
 > Prerequisites:
@@ -2770,6 +2813,7 @@ Remarks | Optional |
 Template | Required |
 
 #### 6.5.2 Create Draft IMSM Document
+
 This test ensures that an IMSM document can be created.
 
 > Prerequisites:
@@ -2785,9 +2829,11 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSM document. |
 
 ### 6.6 MCM Document Management
+
 These tests ensure that MCM documents can be managed correctly.
 
 #### 6.6.1 MCM Document Details Form Validation
+
 This test ensures that validation of input fields on the MCM Document Details form behave correctly.
 
 > Prerequisites:
@@ -2819,6 +2865,7 @@ Remarks | Optional |
 Template | Required |
 
 #### 6.6.2 Create Draft MCM Document
+
 This test ensures that an MCM document can be created.
 
 > Prerequisites:
