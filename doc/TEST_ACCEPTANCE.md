@@ -2928,8 +2928,8 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Click `Review`. | Submit Review Decision dialog is shown. |
 13 | Set `Review Decision` to `Approved`. Click `Save`. | Current status for National Co Vice Chairman changes to Approved. Director is highlighted as the current reviewer. |
 14 | Log out of the system (see test 1.1.2). | Log in page is shown. |
-15 | Log in to the system as Director (`User 4`) (see test 1.1.1). | Home page is shown. |
-16 | Click the notification flag in the nav bar. Click the first notification in the list (Document _Document Number_ is ready for your approval). | Document Review Workflow page is shown. Director (`User 4`) is highlighted. |
+15 | Log in to the system as Director (`User 1`) (see test 1.1.1). | Home page is shown. |
+16 | Click the notification flag in the nav bar. Click the first notification in the list (Document _Document Number_ is ready for your approval). | Document Review Workflow page is shown. Director (`User 1`) is highlighted. |
 17 | Click `Review`. | Submit Review Decision dialog is shown. |
 18 | Set `Review Decision` to `Approved`. Click `Save`. | Current status for Director changes to Approved. iHub Publishing is highlighted as the current reviewer. |
 
