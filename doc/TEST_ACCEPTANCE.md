@@ -2691,7 +2691,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
 2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. IMSWM is an option. |
 3 | Within the `2) Select Document Type` panel click the `IMSWM` document type. | Document Details section is populated. |
-4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create IMSWM Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
 
 ##### IMSWM Document Details Field Validation Table
 
@@ -2745,7 +2745,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
 2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. IMSM is an option. |
 3 | Within the `2) Select Document Type` panel click the `IMSM` document type. | Document Details section is populated. |
-4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create IMSM Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
 
 ##### IMSM Document Details Field Validation Table
 
@@ -2799,7 +2799,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
 2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. MCM is an option. |
 3 | Within the `2) Select Document Type` panel click the `MCM` document type. | Document Details section is populated. |
-4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create MCM Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
 
 ##### MCM Document Details Field Validation Table
 
