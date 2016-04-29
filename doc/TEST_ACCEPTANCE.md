@@ -2673,7 +2673,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
 2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. NHQC3S is an option. |
 3 | Within the `2) Select Document Type` panel click the `NHQC3S` document type. | Document Details section is populated. |
-4 | Enter the following values:<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create NHQC3S Document`. | NHQC3S Document Details page is shown. The information entered on the Document Details form is shown. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Branch: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>Click `Create NHQC3S Document`. | NHQC3S Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an NHQC3S document. |
 
 ### 6.4 IMSWM Document Management
@@ -2727,7 +2727,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
 2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. IMSWM is an option. |
 3 | Within the `2) Select Document Type` panel click the `IMSWM` document type. | Document Details section is populated. |
-4 | Enter the following values:<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create IMSWM Document`. | IMSWM Document Details page is shown. The information entered on the Document Details form is shown. |
+4 | Enter the following values:<br>- Document Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | IMSWM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSWM document. |
 
 ### 6.5 IMSM Document Management
@@ -2781,7 +2781,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
 2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. IMSM is an option. |
 3 | Within the `2) Select Document Type` panel click the `IMSM` document type. | Document Details section is populated. |
-4 | Enter the following values:<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create IMSM Document`. | IMSM Document Details page is shown. The information entered on the Document Details form is shown. |
+4 | Enter the following values:<br>- Document Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | IMSM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSM document. |
 
 ### 6.6 MCM Document Management
@@ -2830,7 +2830,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
 2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. MCM is an option. |
 3 | Within the `2) Select Document Type` panel click the `MCM` document type. | Document Details section is populated. |
-4 | Enter the following values:<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create MCM Document`. | MCM Document Details page is shown. The information entered on the Document Details form is shown. |
+4 | Enter the following values:<br>- Sequence Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- French: (Any value)<br>- Action Officer: (Any value)<br>- TTE Number: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | MCM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an MCM document. |
 
 ## Results
