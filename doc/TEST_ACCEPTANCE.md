@@ -2851,6 +2851,23 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click `Cancel`. | Home page is shown. |
 3 | Repeat step 1. Using the users from the `Users Created` table set the fields to the following accounts:<br>- Director: `User 1`<br>- Deputy Director: `User 2`<br>- National Co Vice Chairman: `User 3`<br>- iHub Publishing: `User 4` (Click the `+` button after selecting this user)<br>Click `Save`. | Success message is shown. |
 
+#### 6.7.2 Start Document Review
+
+This test ensures that the Document Review process can be started on a document.
+
+> Prerequisites:
+> - Test 6.7.1 must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+> - Have created an AC/322 document to review (see test 6.1.4; make a note of the `Document Number` once the document has been created).
+> - Document created in the previous prerequisite is `Checked In` (click `Discard Check Out` if it is not).
+> - User has navigated to the `Document Details` view for the document created in the above prerequisite.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Start Review`. | Confirm Review Actions page is shown. |
+2 | Click `Add Contributor`. | An additional `Contributor` row appears. |
+3 | Click `Confirm`. | Document Review Workflow page is shown. An email is recieved by the Deputy Director (`User 2`). |
+
 ## Results
 ### Test Failures
 
