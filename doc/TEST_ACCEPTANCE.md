@@ -2903,6 +2903,36 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click `Close`. | Submit Review Decision dialog closes. Review is not rejected. |
 4 | Repeat step 2. Set `Review Decision` to `Rejected`. Set `Select Review` to the Originator (`User 1`). Click `Save`. | Current status for Deputy Director changes to Rejected. Originator is highlighted as the current reviewer. |
 
+#### 6.7.5 Approve Document Review
+
+This test ensures that a Document Review step can be approved.
+
+> Prerequisites:
+> - Test 6.7.4 must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+> - User has navigated to the `Document Details` view for the document created in the prerequisites for test 6.7.2.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Manage Review`. | Document Review Workflow page is shown. Originator (`User 1`) is highlighted. |
+2 | Click `Review`. | Submit Review Decision dialog is shown. |
+3 | Set `Review Decision` to `Approved`. Click `Save`. | Current status for Originator changes to Approved. Deputy Director is highlighted as the current reviewer. |
+4 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+5 | Log in to the system as Deputy Director (`User 2`) (see test 1.1.1). | Home page is shown. |
+6 | Click the notification flag in the nav bar. Click the first notification in the list (Document _Document Number_ is ready for your approval). | Document Review Workflow page is shown. Deputy Director (`User 2`) is highlighted. |
+7 | Click `Review`. | Submit Review Decision dialog is shown. |
+8 | Set `Review Decision` to `Approved`. Click `Save`. | Current status for Deputy Director changes to Approved. National Co Vice Chairman is highlighted as the current reviewer. |
+9 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+10 | Log in to the system as National Co Vice Chairman (`User 3`) (see test 1.1.1). | Home page is shown. |
+11 | Click the notification flag in the nav bar. Click the first notification in the list (Document _Document Number_ is ready for your approval). | Document Review Workflow page is shown. National Co Vice Chairman (`User 3`) is highlighted. |
+12 | Click `Review`. | Submit Review Decision dialog is shown. |
+13 | Set `Review Decision` to `Approved`. Click `Save`. | Current status for National Co Vice Chairman changes to Approved. Director is highlighted as the current reviewer. |
+14 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+15 | Log in to the system as Director (`User 4`) (see test 1.1.1). | Home page is shown. |
+16 | Click the notification flag in the nav bar. Click the first notification in the list (Document _Document Number_ is ready for your approval). | Document Review Workflow page is shown. Director (`User 4`) is highlighted. |
+17 | Click `Review`. | Submit Review Decision dialog is shown. |
+18 | Set `Review Decision` to `Approved`. Click `Save`. | Current status for Director changes to Approved. iHub Publishing is highlighted as the current reviewer. |
+
 
 ## Results
 ### Test Failures
