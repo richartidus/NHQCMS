@@ -2869,6 +2869,24 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click `Confirm`. | Document Review Workflow page is shown. An email is recieved by the Deputy Director (`User 2`). |
 4 | Click `Document Details`. | Document Details page is shown. |
 
+#### 6.7.3 Comment on Document Review
+
+This test ensures that a Document Review can be commented on.
+
+> Prerequisites:
+> - Test 6.7.2 must be completed.
+> - User must be logged in to the system as `User 2` from the `Users Created` table (see section 2.1).
+> - User has navigated to the `Document Details` view for the document created in the prerequisites for test 6.7.2.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Manage Review`. | Document Review Workflow page is shown. Deputy Director (`User 2`) is highlighted. |
+2 | Click `Add`. | Add Comment dialog is shown. |
+3 | Click `Close`. | Add Comment dialog is closed. Comment is not added. |
+4 | Repeat step 2. Click `Add`. | Error message is shown stating the comment is required. |
+5 | Enter some text in the comment box. Click `Add`. | Comment is added under the `Comment` column on the review table. |
+6 | Click the red cross button next to the comment. | Comment is deleted. |
+
 
 ## Results
 ### Test Failures
