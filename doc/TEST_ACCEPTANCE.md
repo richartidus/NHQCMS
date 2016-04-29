@@ -2867,6 +2867,8 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Click `Start Review`. | Confirm Review Actions page is shown. |
 2 | Click `Add Contributor`. | An additional `Contributor` row appears. |
 3 | Click `Confirm`. | Document Review Workflow page is shown. An email is recieved by the Deputy Director (`User 2`). |
+4 | Click `Document Details`. | Document Details page is shown. |
+
 
 ## Results
 ### Test Failures
