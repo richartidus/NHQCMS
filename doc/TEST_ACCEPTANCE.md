@@ -2833,6 +2833,24 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the following values:<br>- Sequence Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- French: (Any value)<br>- Action Officer: (Any value)<br>- TTE Number: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | MCM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an MCM document. |
 
+#### 6.7 Document Review Management
+
+These tests ensure that the document review process on AC/322 documents can be correctly managed.
+
+#### 6.7.1 Configure Global CMS Roles
+
+This test ensures that Global CMS Roles can be configured.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `Super User` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `Administration` > `Global CMS Roles`. | Global CMS Role Management page is shown. |
+2 | Click `Cancel`. | Home page is shown. |
+3 | Repeat step 1. Using the users from the `Users Created` table set the fields to the following accounts:<br>- Director: `User 1`<br>- Deputy Director: `User 2`<br>- National Co Vice Chairman: `User 3`<br>- iHub Publishing: `User 4` (Click the `+` button after selecting this user)<br>Click `Save`. | Success message is shown. |
+
 ## Results
 ### Test Failures
 
