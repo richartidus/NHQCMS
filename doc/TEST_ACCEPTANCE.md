@@ -3124,6 +3124,20 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the Notifications page (see test 8.1.3). | Notification page is shown. All notifications for the current user are listed. |
 2 | Click `Delete` next to a notification. | Notifications page reloads. The notification for the delete link is deleted. |
 
+#### 8.1.5 Read Notifications
+
+This test ensures that notifications are marked as read once they have been clicked.
+
+> Prerequisites:
+> - User must be logged in to the system (see test 1.1.1).
+> - User must have at least one notification (see test 8.1.1 or 8.1.2).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Notifications page (see test 8.1.3). | Notification page is shown. All notifications for the current user are listed. |
+2 | Click the text for one of the unread notifications (unread notifications have an asterisk `*` to the left of them). | Related page for the clicked notification is shown. |
+3 | Navigate back to the Notifications page (see test 8.1.3). | The notification that was clicked in step 2 no longer has an asterisk next to it. |
+
 ## Results
 ### Test Failures
 
