@@ -3099,6 +3099,18 @@ Step | Action | Expected Results | Success (Y/N)
 6 | In the nav bar click the information icon. | The notification sent in step 5 is shown. |
 7 | Click `View All Notifications`. | Notifications page is shown. The notification for the published document in step 5 is shown. The icon shown next to it is an information icon. |
 
+#### 8.1.3 View All Notifications
+
+This test ensures that all notifications can be viewed.
+
+> Prerequisites:
+> - User must be logged in to the system (see test 1.1.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the action or information notification icon in the nav bar. | List of unread notifications for selected category are shown. |
+2 | Click `View All Notifications`. | Notifications page is shown. All notifications for the user are shown (including read notifications). |
+
 ## Results
 ### Test Failures
 
