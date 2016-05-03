@@ -3111,6 +3111,19 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Click the action or information notification icon in the nav bar. | List of unread notifications for selected category are shown. |
 2 | Click `View All Notifications`. | Notifications page is shown. All notifications for the user are shown (including read notifications). |
 
+#### 8.1.4 Delete Notifications
+
+This test ensures that notifications can be deleted.
+
+> Prerequisites:
+> - User must be logged in to the system (see test 1.1.1).
+> - User must have at least one notification (see test 8.1.1 or 8.1.2).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Notifications page (see test 8.1.3). | Notification page is shown. All notifications for the current user are listed. |
+2 | Click `Delete` next to a notification. | Notifications page reloads. The notification for the delete link is deleted. |
+
 ## Results
 ### Test Failures
 
