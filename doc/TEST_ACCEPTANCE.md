@@ -3138,6 +3138,21 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click the text for one of the unread notifications (unread notifications have an asterisk `*` to the left of them). | Related page for the clicked notification is shown. |
 3 | Navigate back to the Notifications page (see test 8.1.3). | The notification that was clicked in step 2 no longer has an asterisk next to it. |
 
+#### 8.1.6 Change Email Notifications
+
+This test ensures that email notifications can be toggled off and on.
+
+> Prerequisites:
+> - User must be logged in to the system (see test 1.1.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the username in the nav bar. Click `My Account`. | User Details is shown. Authorised Groups are shown, along with the email notification status for the groups. |
+2 | Turn `Email Notifications` off for all groups. | All groups have `Email Notifications` set to Off. |
+3 | Create a notification (see test 8.1.1 or 8.1.2). | Notification is created and shown in the nav bar. Navigating to the `Notifications` page (see test 8.1.3) shows the notification. An email is not sent to the user for the notification. |
+4 | Repeat steps 1 and 2, setting the `Email Notifications` setting to On for each group. | All groups have `Email Notifications` set to On. |
+5 | Create a notification (see test 8.1.1 or 8.1.2). | Notification is created and shown in the nav bar. Navigating to the `Notifications` page (see test 8.1.3) shows the notification. An email is sent to the user for the notification. |
+
 ## Results
 ### Test Failures
 
