@@ -538,12 +538,15 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Change the date range to valid values, and click the `Filter` button. | Entries are filtered by the date range provided. |
 
 ## 2. User Management
+
 These tests ensure that the user management modules of the CMS work correctly.
 
 ### 2.1 Request Access
+
 These tests ensure the request access functionality works correctly.
 
 #### Groups Created
+
 Use the following table to keep track of the groups that are created while performing the Request Access tests. The tests will inform you when to fill in this table.
 
 &nbsp; | Group Name | Support Staff
@@ -553,6 +556,7 @@ Group 2 |  |
 Group 3 |  |
 
 #### Users Created
+
 Use the following table to keep track of the users that are created while performing the Request Access tests. The tests will inform you when to fill in this table.
 
 &nbsp; | Username | Password | Working Entity | Group 1 Role | Group 2 Role | Group 3 Role |
@@ -567,6 +571,7 @@ User 6 |  |  | NHQC3S (NATO) | N/A | Group Manager | User
 User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager
 
 #### 2.1.1 Request Access as a Support Staff Group Manager
+
 Ensure a new user can request access to the system as a Group Manager of a Support Staff.
 
 > Prerequisites:
@@ -594,6 +599,7 @@ Step | Action | Expected Results | Success (Y/N)
 16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.2 Request Access as a Support Staff User
+
 Ensure a new user can request access to the system as a User of a Support Staff.
 
 > Prerequisites:
@@ -616,6 +622,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.3 Request Access as a NATO User (non-NHQC3S)
+
 Ensure a new user can request access to the system as a User who works for NATO.
 
 > Prerequisites:
@@ -638,6 +645,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.4 Request Access as a Head of Delegation
+
 Ensure a new user can request access to the system as a Head of Delegation.
 
 > Prerequisites:
@@ -660,6 +668,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.5 Request Access as a User
+
 Ensure a new user can request access to the system as a national / industry user.
 
 > Prerequisites:
@@ -686,6 +695,7 @@ Step | Action | Expected Results | Success (Y/N)
 16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.6 Request Access Form Validation
+
 This test ensures that validation of input fields on the Request Access form behave correctly.
 
 > Prerequisites: User is logged out of the CMS.
@@ -701,10 +711,10 @@ Step | Action | Expected Results | Success (Y/N)
 Field | Expected Validation | Validates (Y/N)
 :--|:--|:-:
 Working Entity | Required |
-Mil/Civ | Required if `Working Entity` is not set to `Industry` |
-Rank | Required if `Mil/Civ` is set to `Military` |
-Military Service | Required if `Mil/Civ` is set to `Military` |
-Title | Required if `Working Entity` is set to `Industry` or if `Mil/Civ` is set to `Civilian` |
+Mil / Civ | Required if `Working Entity` is not set to `Industry` |
+Rank | Required if `Mil / Civ` is set to `Military` |
+Military Service | Required if `Mil / Civ` is set to `Military` |
+Title | Required if `Working Entity` is set to `Industry` or if `Mil / Civ` is set to `Civilian` |
 Last Name | Required |
 &nbsp; | Maximum length: 50 characters |
 First Name | Required |
@@ -732,7 +742,7 @@ NATO / National Communications Network | Optional |
 Phone | Required |
 &nbsp; | Can only contain numbers |
 &nbsp; | Maximum length: 20 characters |
-Fax | Required |
+Fax | Optional |
 &nbsp; | Can only contain numbers |
 &nbsp; | Maximum length: 20 characters |
 Address Line 1<br>Address Line 2<br>Address Line 3 | At least one is required<br>(Only validates if the rest of form is valid and the `Send Request` button is clicked) |
@@ -771,6 +781,7 @@ C-->|Other|F
 ```
 
 #### 2.1.7 Add Group as Support Staff Group Manager joining as Group Manager
+
 This test ensures existing support staff managers of the system can add an additional group to their account with a user type of group manager.
 
 > Prerequisites:
@@ -798,6 +809,7 @@ Step | Action | Expected Results | Success (Y/N)
 14 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.8 Add Group as Support Staff Group Manager joining as User
+
 This test ensures existing support staff managers of the system can add an additional group to their account with a user type of user.
 
 > Prerequisites:
@@ -824,6 +836,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.9 Add Group as Support Staff User joining as Group Manager
+
 This test ensures existing support staff users of the system can add an additional group to their account with a user type of group manager.
 
 > Prerequisites:
@@ -847,6 +860,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.10 Add Group as Support Staff User joining as User
+
 This test ensures existing support staff users of the system can add an additional group to their account with a user type of User.
 
 > Prerequisites:
@@ -870,6 +884,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.11 Add Group as a NATO (non-NHQC3S) User
+
 This test ensures existing NATO users of the system can add an additional group to their account.
 
 > Prerequisites:
@@ -893,6 +908,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.12 Add Group as Head of Delegation joining as a Head of Delegation
+
 This test ensures existing Head of Delegation users of the system can add an additional group to their account with a user type of Head of Delegation.
 
 > Prerequisites:
@@ -916,6 +932,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.13 Add Group as User joining as a Head of Delegation
+
 This test ensures existing User of the system can add an additional group to their account with a user type of Head of Delegation.
 
 > Prerequisites:
@@ -939,6 +956,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.14 Add Group as Head of Delegation joining as a User
+
 This test ensures existing Head of Delegation users of the system can add an additional group to their account with a user type of User.
 
 > Prerequisites:
@@ -966,6 +984,7 @@ Step | Action | Expected Results | Success (Y/N)
 17 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.15 Add Group as User joining as a User
+
 This test ensures existing User of the system can add an additional group to their account with a user type of User.
 
 > Prerequisites:
@@ -993,6 +1012,7 @@ Step | Action | Expected Results | Success (Y/N)
 17 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.16 Rejecting Request
+
 This test ensures that an access request can be rejected.
 
 > Prerequisites: User must be logged out of the system.
@@ -1007,6 +1027,92 @@ Step | Action | Expected Results | Success (Y/N)
 6 | At the bottom of the request made in step 2 are controls for approving the request. Click `Reject`. | Reject page is shown. |
 7 | Click `Reject`. | Error message is shown stating a reason is required. |
 8 | Enter any value into the rejection reason field. Click `Reject`. | Pending page is displayed. A message is shown stating the account has been rejected. An email is received by the rejected account. |
+
+### 2.2 Current User Management
+
+These tests ensure that a logged in user can manage their account.
+
+#### 2.2.1 My Account View
+
+This test ensures that a user can navigate to the view with their account details.
+
+> Prerequisites: User must be logged in to the system (using any account; see test 1.1.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the username shown in the top-right corner of the screen. Click `My Account`. | User Details page is displayed. The information displayed matches the details of the logged in user. |
+
+#### 2.2.2 Update User Details
+
+This test ensures that a user can update their own details.
+
+> Prerequisites:
+> - User must be logged in to the system (using any account; see test 1.1.1).
+> - User has navigated to the `My Account` view (see test 2.2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Edit`. | Update page is displayed. |
+2 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+3 | Click `Cancel`. | My Account page is displayed. |
+4 | Navigate back to the Update page (see step 1). Change some of the form fields to a different, valid value (e.g. change the address fields to a different address). Click `Save Changes`. | User Information is shown with updated details. A Changes Saved message is shown. |
+
+##### User Update Field Validation Table
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Working Entity | Required |
+Mil / Civ | Required if `Working Entity` is not set to `Industry` |
+Rank | Required if `Mil / Civ` is set to `Military` |
+Military Service | Required if `Mil / Civ` is set to `Military` |
+Title | Required if `Working Entity` is set to `Industry` or if `Mil / Civ` is set to `Civilian` |
+Last Name | Required |
+&nbsp; | Maximum length: 50 characters |
+First Name | Required |
+&nbsp; | Maximum length: 50 characters |
+Nationality | Disabled (cannot be changed) |
+Organisation / Company | Required if `Working Entity` is not set to `NATO` |
+&nbsp; | Maximum length: 50 characters |
+Position / Job Title | Required |
+&nbsp; | Maximum length: 50 characters |
+Email | Disabled (cannot be changed) |
+Additional Email | Optional |
+&nbsp; | Must be a valid email address |
+&nbsp; | Maximum length: 255 characters |
+NATO / National Communications Network | Optional |
+&nbsp; | Can only contain letters, numbers, hyphens and spaces |
+&nbsp; | Maximum length: 20 characters |
+Phone | Required |
+&nbsp; | Can only contain numbers |
+&nbsp; | Maximum length: 20 characters |
+Fax | Optional |
+&nbsp; | Can only contain numbers |
+&nbsp; | Maximum length: 20 characters |
+Address Line 1<br>Address Line 2<br>Address Line 3 | At least one is required<br>(Only validates if the rest of form is valid and the `Send Request` button is clicked) |
+&nbsp; | Maximum length: 200 characters |
+City | Required |
+&nbsp; | Maximum length: 200 characters |
+State | Optional |
+&nbsp; | Maximum length: 200 characters |
+ZIP Code | Required |
+&nbsp; | Maximum length: 200 characters |
+Country | Required |
+
+#### 2.2.3 Change Password
+This test ensures that a user can change their own password.
+
+> Prerequisites: User must be logged in to the system (using any account; see test 1.1.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the username shown in the top-right corner of the screen. Click `Change Password`. | Change Password page is displayed. |
+2 | Click `Change Password`. | All fields show an error stating they are required. |
+3 | Enter an incorrect password in the `Current Password` field. Enter a valid password in the `New Password` field. Enter the same password in the `Confirm New Password` field. Click `Change Password`. | Error message is shown stating Unable to change password. |
+4 | Enter the correct password in the `Current Password` field. Enter a valid password in the `New Password` field. Enter a different valid password in the `Confirm New Password` field. Click `Change Password`. | Error message is shown stating the new and confirm passwords do not match. |
+5 | Enter the correct password in the `Current Password` field. Enter an invalid password in the `New Password` field (e.g. a single letter). Enter the same invalid password in the `Confirm New Password` field. Click `Change Password`. | Error message is shown stating the new password does not meet security requirements. |
+6 | Enter the correct password in the `Current Password` field. Enter a valid password in the `New Password` field. Enter the same password in the `Confirm New Password` field. Click `Change Password`. | Message shows stating the password has been successfully changed. Make a note of the new password for the account. |
+7 | Log out of the system (see test 1.1.2). Log in using the same username used in this test while using the old password (see test 1.1.1). | Message shows stating the user name or password is incorrect. |
+8 | Log in to the system using the new password (see test 1.1.1). | Home page is shown. |
 
 ## 3. Meeting Management Module
 
@@ -2368,6 +2474,590 @@ MORE STUFF TO DO HERE.
 ### 4.6 My Submissions
 ### 4.7 Change Proposals
 ### Voting - Movements
+
+## 5 Voting
+
+## 6 IMS Document Management
+
+These tests ensure that the IMS document modules of the CMS work correctly.
+
+### 6.1 AC/322 Document Management
+
+These tests ensure that AC/322 documents can be managed correctly.
+
+#### 6.1.1 AC/322 Document Details Form Validation
+
+This test ensures that validation of input fields on the AC/322 Document Details form behave correctly.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
+3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
+4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create AC/322 Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+
+##### AC/322 Document Details Field Validation Table
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Year | Required |
+Document Type | Required |
+Caveat | Required |
+Panel | Required |
+Title | Required |
+Classification | Required |
+Releasability | Required |
+Action Sheet | Required |
+French | Required |
+Action | Required |
+End of Comment/Silence | Required if `Action` is not set to `None` |
+&nbsp; | Must be a date |
+&nbsp; | Cannot be in the past |
+Time (hh:mm) | Required if `Action` is not set to `None` |
+&nbsp; | Must be a valid 24 hour time |
+Action Officer | Required |
+SSDL or Addressee | Required |
+Remarks | Optional |
+Template | Required |
+Template Type | Required if `Template` is set to `Use Template` |
+Header Logo | Required if `Template Type` is set to `Document` |
+
+#### 6.1.2 Create Draft AC/322 Agenda Document
+
+This test ensures that an AC/322 document with a document type of Agenda can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
+3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Agenda<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 agenda document. |
+
+#### 6.1.3 Create Draft AC/322 Decision Sheet Document
+
+This test ensures that an AC/322 document with a document type of Decision Sheet can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
+3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Decision Sheet<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 decision sheet document. |
+
+#### 6.1.4 Create Draft AC/322 Document
+
+This test ensures that an AC/322 document with a document type of Document can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
+3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Document<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 document. |
+
+#### 6.1.5 Create Draft AC/322 Notice Document
+
+This test ensures that an AC/322 document with a document type of Notice can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
+3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Notice<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 notice document. |
+
+#### 6.1.6 Create Draft AC/322 Record Document
+
+This test ensures that an AC/322 document with a document type of Record can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
+3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Record<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 record document. |
+
+#### 6.1.7 Create Draft AC/322 Working Paper Document
+
+This test ensures that an AC/322 document with a document type of Working Paper can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. AC/322 is an option. |
+3 | Within the `2) Select Document Type` panel click the `AC/322` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Working Paper<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 working paper document. |
+
+### 6.2 IMSTAM Document Management
+
+These tests ensure that IMSTAM documents can be managed correctly.
+
+#### 6.2.1 IMSTAM Document Details Form Validation
+
+This test ensures that validation of input fields on the IMSTAM Document Details form behave correctly.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. IMSTAM is an option. |
+3 | Within the `2) Select Document Type` panel click the `IMSTAM` document type. | Document Details section is populated. |
+4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create IMSTAM Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+
+##### IMSTAM Document Details Field Validation Table
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Year | Required |
+Title | Required |
+Classification | Required |
+Releasability | Required |
+Action Sheet | Required |
+French | Required |
+Action | Required |
+End of Comment/Silence | Required if `Action` is not set to `None` |
+&nbsp; | Must be a date |
+&nbsp; | Cannot be in the past |
+Time (hh:mm) | Required if `Action` is not set to `None` |
+&nbsp; | Must be a valid 24 hour time |
+Action Officer | Required |
+SSDL or Addressee | Required |
+Remarks | Optional |
+Template | Required |
+
+#### 6.2.2 Create Draft IMSTAM Document
+
+This test ensures that an IMSTAM document can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. IMSTAM is an option. |
+3 | Within the `2) Select Document Type` panel click the `IMSTAM` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create IMSTAM Document`. | IMSTAM Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSTAM document. |
+
+### 6.3 NHQC3S Document Management
+
+These tests ensure that NHQC3S documents can be managed correctly.
+
+#### 6.3.1 NHQC3S Document Details Form Validation
+
+This test ensures that validation of input fields on the NHQC3S Document Details form behave correctly.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. NHQC3S is an option. |
+3 | Within the `2) Select Document Type` panel click the `NHQC3S` document type. | Document Details section is populated. |
+4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create NHQC3S Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+
+##### NHQC3S Document Details Field Validation Table
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Year | Required |
+Branch | Required |
+Title | Required |
+Classification | Required |
+Releasability | Required |
+Action Sheet | Required |
+French | Required |
+Action | Required |
+End of Comment/Silence | Required if `Action` is not set to `None` |
+&nbsp; | Must be a date |
+&nbsp; | Cannot be in the past |
+Time (hh:mm) | Required if `Action` is not set to `None` |
+&nbsp; | Must be a valid 24 hour time |
+Action Officer | Required |
+SSDL or Addressee | Required |
+Remarks | Optional |
+Template | Required |
+Template Type | Required if `Template` is set to `Use Template` |
+
+#### 6.3.2 Create Draft NHQC3S Document
+
+This test ensures that an NHQC3S document can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. NHQC3S is an option. |
+3 | Within the `2) Select Document Type` panel click the `NHQC3S` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Year: (Any value)<br>- Branch: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>Click `Create NHQC3S Document`. | NHQC3S Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an NHQC3S document. |
+
+### 6.4 IMSWM Document Management
+
+These tests ensure that IMSWM documents can be managed correctly.
+
+#### 6.4.1 IMSWM Document Details Form Validation
+
+This test ensures that validation of input fields on the IMSWM Document Details form behave correctly.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. IMSWM is an option. |
+3 | Within the `2) Select Document Type` panel click the `IMSWM` document type. | Document Details section is populated. |
+4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+
+##### IMSWM Document Details Field Validation Table
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Document Number | Required |
+Year | Required |
+Title | Required |
+Classification | Required |
+Releasability | Required |
+Action Sheet | Required |
+French | Required |
+Action | Required |
+End of Comment/Silence | Required if `Action` is not set to `None` |
+&nbsp; | Must be a date |
+&nbsp; | Cannot be in the past |
+Time (hh:mm) | Required if `Action` is not set to `None` |
+&nbsp; | Must be a valid 24 hour time |
+Action Officer | Required |
+SSDL or Addressee | Required |
+Remarks | Optional |
+Template | Required |
+
+#### 6.4.2 Create Draft IMSWM Document
+
+This test ensures that an IMSWM document can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. IMSWM is an option. |
+3 | Within the `2) Select Document Type` panel click the `IMSWM` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Document Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | IMSWM Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSWM document. |
+
+### 6.5 IMSM Document Management
+
+These tests ensure that IMSM documents can be managed correctly.
+
+#### 6.5.1 IMSM Document Details Form Validation
+
+This test ensures that validation of input fields on the IMSM Document Details form behave correctly.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. IMSM is an option. |
+3 | Within the `2) Select Document Type` panel click the `IMSM` document type. | Document Details section is populated. |
+4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+
+##### IMSM Document Details Field Validation Table
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Document Number | Required |
+Year | Required |
+Title | Required |
+Classification | Required |
+Releasability | Required |
+Action Sheet | Required |
+French | Required |
+Action | Required |
+End of Comment/Silence | Required if `Action` is not set to `None` |
+&nbsp; | Must be a date |
+&nbsp; | Cannot be in the past |
+Time (hh:mm) | Required if `Action` is not set to `None` |
+&nbsp; | Must be a valid 24 hour time |
+Action Officer | Required |
+SSDL or Addressee | Required |
+Remarks | Optional |
+Template | Required |
+
+#### 6.5.2 Create Draft IMSM Document
+
+This test ensures that an IMSM document can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. IMSM is an option. |
+3 | Within the `2) Select Document Type` panel click the `IMSM` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Document Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | IMSM Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSM document. |
+
+### 6.6 MCM Document Management
+
+These tests ensure that MCM documents can be managed correctly.
+
+#### 6.6.1 MCM Document Details Form Validation
+
+This test ensures that validation of input fields on the MCM Document Details form behave correctly.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. MCM is an option. |
+3 | Within the `2) Select Document Type` panel click the `MCM` document type. | Document Details section is populated. |
+4 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+
+##### MCM Document Details Field Validation Table
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Sequence Number | Required |
+&nbsp; | Must be a number between 1 and 9999 inclusive |
+Year | Required |
+Title | Required |
+Classification | Required |
+Releasability | Required |
+French | Required |
+Action Officer | Required |
+TTE Number | Optional |
+&nbsp; | Must be a number |
+Remarks | Optional |
+Template | Required |
+
+#### 6.6.2 Create Draft MCM Document
+
+This test ensures that an MCM document can be created.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `My Documents` > `Create Document`. | Create Document page is shown. |
+2 | Within the `1) Select Group` panel click the name of any group. | Select Document Type section is populated. MCM is an option. |
+3 | Within the `2) Select Document Type` panel click the `MCM` document type. | Document Details section is populated. |
+4 | Enter the following values:<br>- Sequence Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- French: (Any value)<br>- Action Officer: (Any value)<br>- TTE Number: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | MCM Document Details page is shown. The information entered on the Document Details form is shown. |
+5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an MCM document. |
+
+#### 6.7 Document Review Management
+
+These tests ensure that the document review process on AC/322 documents can be correctly managed.
+
+#### 6.7.1 Configure Global CMS Roles
+
+This test ensures that Global CMS Roles can be configured.
+
+> Prerequisites:
+> - Section 2.1 (Request Access) must be completed.
+> - User must be logged in to the system as `Super User` from the `Users Created` table (see section 2.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `Administration` > `Global CMS Roles`. | Global CMS Role Management page is shown. |
+2 | Click `Cancel`. | Home page is shown. |
+3 | Repeat step 1. Using the users from the `Users Created` table set the fields to the following accounts:<br>- Director: `User 1`<br>- Deputy Director: `User 2`<br>- National Co Vice Chairman: `User 3`<br>- iHub Publishing: `User 4` (Click the `+` button after selecting this user)<br>Click `Save`. | Success message is shown. |
+
+#### 6.7.2 Start Document Review
+
+This test ensures that the Document Review process can be started on a document.
+
+> Prerequisites:
+> - Test 6.7.1 must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+> - Have created an AC/322 document to review (see test 6.1.4; make a note of the `Document Number` once the document has been created).
+> - Document created in the previous prerequisite is `Checked In` (click `Discard Check Out` if it is not).
+> - User has navigated to the `Document Details` view for the document created in the above prerequisite.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Start Review`. | Confirm Review Actions page is shown. |
+2 | Click `Add Contributor`. | An additional `Contributor` row appears. |
+3 | Click `Confirm`. | Document Review Workflow page is shown. An email is recieved by the Deputy Director (`User 2`). |
+4 | Click `Document Details`. | Document Details page is shown. |
+
+#### 6.7.3 Comment on Document Review
+
+This test ensures that a Document Review can be commented on.
+
+> Prerequisites:
+> - Test 6.7.2 must be completed.
+> - User must be logged in to the system as `User 2` from the `Users Created` table (see section 2.1).
+> - User has navigated to the `Document Details` view for the document created in the prerequisites for test 6.7.2.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Manage Review`. | Document Review Workflow page is shown. Deputy Director (`User 2`) is highlighted. |
+2 | Click `Add`. | Add Comment dialog is shown. |
+3 | Click `Close`. | Add Comment dialog is closed. Comment is not added. |
+4 | Repeat step 2. Click `Add`. | Error message is shown stating the comment is required. |
+5 | Enter some text in the comment box. Click `Add`. | Comment is added under the `Comment` column on the review table. |
+6 | Click the red cross button next to the comment. | Comment is deleted. |
+
+#### 6.7.4 Reject Document Review
+
+This test ensures that a Document Review step can be rejected.
+
+> Prerequisites:
+> - Test 6.7.2 must be completed.
+> - User must be logged in to the system as `User 2` from the `Users Created` table (see section 2.1).
+> - User has navigated to the `Document Details` view for the document created in the prerequisites for test 6.7.2.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Manage Review`. | Document Review Workflow page is shown. Deputy Director (`User 2`) is highlighted. |
+2 | Click `Review`. | Submit Review Decision dialog is shown. |
+3 | Click `Close`. | Submit Review Decision dialog closes. Review is not rejected. |
+4 | Repeat step 2. Set `Review Decision` to `Rejected`. Set `Select Review` to the Originator (`User 1`). Click `Save`. | Current status for Deputy Director changes to Rejected. Originator is highlighted as the current reviewer. |
+
+#### 6.7.5 Approve Document Review
+
+This test ensures that a Document Review step can be approved.
+
+> Prerequisites:
+> - Test 6.7.4 must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+> - User has navigated to the `Document Details` view for the document created in the prerequisites for test 6.7.2.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Manage Review`. | Document Review Workflow page is shown. Originator (`User 1`) is highlighted. |
+2 | Click `Review`. | Submit Review Decision dialog is shown. |
+3 | Set `Review Decision` to `Approved`. Click `Save`. | Current status for Originator changes to Approved. Deputy Director is highlighted as the current reviewer. |
+4 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+5 | Log in to the system as Deputy Director (`User 2`) (see test 1.1.1). | Home page is shown. |
+6 | Click the notification flag in the nav bar. Click the first notification in the list (Document _Document Number_ is ready for your approval). | Document Review Workflow page is shown. Deputy Director (`User 2`) is highlighted. |
+7 | Click `Review`. | Submit Review Decision dialog is shown. |
+8 | Set `Review Decision` to `Approved`. Click `Save`. | Current status for Deputy Director changes to Approved. National Co Vice Chairman is highlighted as the current reviewer. |
+9 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+10 | Log in to the system as National Co Vice Chairman (`User 3`) (see test 1.1.1). | Home page is shown. |
+11 | Click the notification flag in the nav bar. Click the first notification in the list (Document _Document Number_ is ready for your approval). | Document Review Workflow page is shown. National Co Vice Chairman (`User 3`) is highlighted. |
+12 | Click `Review`. | Submit Review Decision dialog is shown. |
+13 | Set `Review Decision` to `Approved`. Click `Save`. | Current status for National Co Vice Chairman changes to Approved. Director is highlighted as the current reviewer. |
+14 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+15 | Log in to the system as Director (`User 1`) (see test 1.1.1). | Home page is shown. |
+16 | Click the notification flag in the nav bar. Click the first notification in the list (Document _Document Number_ is ready for your approval). | Document Review Workflow page is shown. Director (`User 1`) is highlighted. |
+17 | Click `Review`. | Submit Review Decision dialog is shown. |
+18 | Set `Review Decision` to `Approved`. Click `Save`. | Current status for Director changes to Approved. iHub Publishing is highlighted as the current reviewer. |
+
+#### 6.7.6 Publish Document Review
+
+This test ensures that a Document Review can be published by iHub Publishing.
+
+> Prerequisites:
+> - Test 6.7.5 must be completed.
+> - User must be logged in to the system as `User 4` from the `Users Created` table (see section 2.1).
+> - User has navigated to the `Document Details` view for the document created in the prerequisites for test 6.7.2.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Manage Review`. | Document Review Workflow page is shown. iHub Publishing (`User 4`) is highlighted. |
+2 | Click `Review`. | Submit Review Decision dialog is shown. |
+3 | Set `Review Decision` to `Published`. Click `Save`. | Current status for iHub Publishing changes to Approved. Current State changes to Closed. |
+
+### 6.8 Create AC/322 Extension
+
+These tests ensure that extensions can be created for AC/322 documents.
+
+#### 6.8.1 Create AC/322 Extension
+
+This test ensures that an extension can be created for an AC/322 document.
+
+> Prerequisites:
+> - Test 6.7.6 must be completed.
+> - User must be logged in to the system as `User 1` from the `Users Created` table (see section 2.1).
+> - User has navigated to the `Document Details` view for the document published in test 6.7.6.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click `Create Extension`. | Create AC/322 Extension page is shown. |
+2 | A table containing a list of fields (and their requirements) is located after this test. For each field in the table, attempt to fail the expected validation by entering invalid data and clicking the `Create AC/322 Extension Document` button. Mark each field requirement in the table with the result of the validation. | All field requirements successfully perform validation. |
+3 | Enter the following values:<br>- Document Type: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None (If shown)<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>Header Logo: (Any value)<br>- Template: Use Template<br>Click `Create AC/322 Extension Document`. | Document Details page for created extension document is shown. |
+
+##### Create AC/322 Extension Field Validation Table
+
+Field | Expected Validation | Validates (Y/N)
+:--|:--|:-:
+Document Type | Required |
+Title | Required |
+Classification | Required |
+Releasability | Required |
+Action Sheet | Required |
+French | Required |
+Action | Required if `Document Type` is not `Action Sheet` |
+End of Comment/Silence | Required if `Action` is not set to `None` |
+&nbsp; | Must be a date |
+&nbsp; | Cannot be in the past |
+Time (hh:mm) | Required if `Action` is not set to `None` |
+&nbsp; | Must be a valid 24 hour time |
+Action Officer | Required |
+SSDL or Addressee | Required |
+Remarks | Optional |
+Header Logo | Required |
+Template | Required |
+
 ## Results
 ### Test Failures
 
