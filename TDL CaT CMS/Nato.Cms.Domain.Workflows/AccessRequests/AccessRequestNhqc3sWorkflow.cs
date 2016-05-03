@@ -145,7 +145,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             CheckInvokerCanPerformAction(invoker);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
 
-            User.AssociatedBody = Account.Group.SupportStaff;
             if (actualRole.HasValue)
             {
                 Account.Role = actualRole.Value;
