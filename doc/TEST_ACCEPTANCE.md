@@ -3062,6 +3062,26 @@ Template | Required |
 
 ## 8 Notifications Module
 
+These tests ensure that the notification modules of the CMS work correctly.
+
+### 8.1 Manage Notifications
+
+These tests ensure that notifications can be managed correctly.
+
+#### 8.1.1 Create Action Notification
+
+This test ensures that action notfications can be created.
+
+> Prerequisites:
+> - User must be logged in to the system as a non-NATO user (`User 5` from the `Users Created` table (see section 2.1)).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a new non-AC/322 document such as a Working Paper (see test 4.1.2). Discard any check outs on the created document (see test 4.1.4). | A new document is created and is ready for publishing. |
+2 | Request publish for the document created in step 1 (see test 4.1.9). | An email notification is recieved by the Head of Delegation users for the documents entity (`User 4`). |
+3 | Log out of the system and log in as the user that recieved the notification (`User 4`). Click the flag in the nav bar. | The notification for the publish request in step 2 is shown. |
+4 | Click `View All Notifications`. | Notifications page is shown. The notification for the publish request in step 2 is shown. The icon shown next to it is a flag. |
+
 ## Results
 ### Test Failures
 
