@@ -2902,7 +2902,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the following values:<br>- Sequence Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- French: (Any value)<br>- Action Officer: (Any value)<br>- TTE Number: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | MCM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an MCM document. |
 
-#### 6.7 Document Review Management
+### 6.7 Document Review Management
 
 These tests ensure that the document review process on AC/322 documents can be correctly managed.
 
