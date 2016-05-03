@@ -2339,7 +2339,29 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Examine the `Companion Change Proposals` field within the `Summary` panel. | The Change Proposals that are also part of the Multi Document Group are shown. |
 7 | Examine the most recent Revision within the `Revisions` panel. | The `Document Number` contains the `SD` document type, as it was the original revision. |
 8 | Create a new revision, using the `New Revision` button. Investigate the `Document Number` of the new revision. | The new revision contains the `MD(Number)` convention. |
-### 4.4.16 Comment Sheets - Change Proposals
+
+### 4.5 Comment Sheets - Change Proposals
+
+These tests ensure that the Document Management for Comment Sheets is correct.
+
+Comment Sheets can be created and raised against published Change Proposal documents.
+
+#### 4.5.1 Comment Sheets - Create - Single Document Change Proposal
+
+Ensures that a user can create a Comment Sheet against a Single Document Change Proposal.
+
+> Prerequisites: The user must have the `Change Proposal Comments Sheets - Generate New Comment Sheets` and the `View Published Change Proposals` permissions. The document must be a published Change Proposal.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create and publish a Single Document Change Proposal. | The Change Proposal is created successfully. |
+2 | Navigate to the `Change Proposal Details` page for the Change Proposal created in step 1. | The `Change Proposal Details` page is shown. The newly created revision is shown within the `Revisions` panel. |
+3 | Examine the `Comment Sheets` panel. | The `New Comment` button is present. |
+4 | Click the `New Comment` button. | The `New Comment` screen is shown. |
+5 | Examine the `Classification` field. | All the Classifications registered within the CMS are shown within the dropdown list. |
+
+#### 4.5.1 Comment Sheets - Create - Multi Document Change Proposal
+
 #### 4.5 Collaborations
 
 MORE STUFF TO DO HERE.
