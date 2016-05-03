@@ -419,7 +419,6 @@
     <Compile Include="Models\ActionItemStatusViewModel.cs" />
     <Compile Include="Models\AgendaItemResponseViewModel.cs" />
     <Compile Include="Models\HomeGroupViewModel.cs" />
-    <Compile Include="Helpers\HtmlHelperExtensions.cs" />
     <Compile Include="Controllers\VotingController.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter.cs" />
     <Compile Include="Controllers\NatoBodyController.cs" />
