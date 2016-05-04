@@ -2586,6 +2586,9 @@ These tests ensure that Collaboration Management for documents works as intended
 
 > Prerequisites: In order for a Collaboration to be started, the document must be checked in and not published. <br/> The collaboration can be started by any user of the group that the document is in draft for.
 
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+
 ### 4.6 My Submissions
 ### 4.7 Change Proposals
 ### Voting - Movements
