@@ -24,8 +24,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Returns a view containing list of meetings from which users can select to view document submissions
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
+        /// <param name="id">Database ID of the group to get meetings for.</param>
+        /// <returns>View containing a list of meetings for the group.</returns>
         [GroupSideBar("id")]
         [RequireUserInGroup("id")]
         public ActionResult MeetingList(int id)
