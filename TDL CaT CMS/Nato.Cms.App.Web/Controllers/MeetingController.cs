@@ -248,9 +248,6 @@ namespace Nato.Cms.App.Web.Controllers
                         GetCurrentUser().Nationality)
             };
 
-            var originatorsChoice =
-                GetRepository<AgendaReleasability>().Get(a => a.Meeting.Id == model.Id).FirstOrDefault();
-
             model.OriginatorsChoice = originatorsChoiceViewModelModal;
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
