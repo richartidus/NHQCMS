@@ -64,7 +64,6 @@ namespace Nato.Cms.App.Web.Models.Meetings
         /// <summary>
         /// Location of the meeting
         /// </summary>
-        [DisplayName("Location")]
         [Required]
         public string Location { get; set; }
 
