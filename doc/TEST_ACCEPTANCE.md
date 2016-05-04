@@ -3014,7 +3014,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the following values:<br>- Sequence Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- French: (Any value)<br>- Action Officer: (Any value)<br>- TTE Number: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | MCM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an MCM document. |
 
-#### 6.7 Document Review Management
+### 6.7 Document Review Management
 
 These tests ensure that the document review process on AC/322 documents can be correctly managed.
 
@@ -3047,7 +3047,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click `Start Review`. | Confirm Review Actions page is shown. |
 2 | Click `Add Contributor`. | An additional `Contributor` row appears. |
-3 | Click `Confirm`. | Document Review Workflow page is shown. An email is recieved by the Deputy Director (`User 2`). |
+3 | Click `Confirm`. | Document Review Workflow page is shown. An email is received by the Deputy Director (`User 2`). |
 4 | Click `Document Details`. | Document Details page is shown. |
 
 #### 6.7.3 Comment on Document Review
@@ -3173,6 +3173,97 @@ Template | Required |
 ## 7 NTDLIP Module
 
 ## 8 Notifications Module
+
+These tests ensure that the notification modules of the CMS work correctly.
+
+### 8.1 Manage Notifications
+
+These tests ensure that notifications can be managed correctly.
+
+#### 8.1.1 Create Action Notification
+
+This test ensures that action notifications can be created.
+
+> Prerequisites:
+> - User must be logged in to the system as a non-NATO user (`User 5` from the `Users Created` table (see section 2.1)).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a new non-AC/322 document such as a Working Paper (see test 4.1.2). Discard any check outs on the created document (see test 4.1.4). | A new document is created and is ready for publishing. |
+2 | Request publish for the document created in step 1 (see test 4.1.9). | An email notification is received by the Head of Delegation users for the documents entity (`User 4`). |
+3 | Log out of the system and log in as the user that received the notification (`User 4`). Click the flag in the nav bar. | The notification for the publish request in step 2 is shown. |
+4 | Click `View All Notifications`. | Notifications page is shown. The notification for the publish request in step 2 is shown. The icon shown next to it is a flag. |
+
+#### 8.1.2 Create Information Notification
+
+This test ensures that information notifications can be created.
+
+> Prerequisites:
+> - User must be logged in to the system as a non-NATO user (`User 5` from the `Users Created` table (see section 2.1)).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a new non-AC/322 document such as a Working Paper (see test 4.1.2). Discard any check outs on the created document (see test 4.1.4). | A new document is created and is ready for publishing. |
+2 | Request publish for the document created in step 1 (see test 4.1.9). | An email notification is received by the Head of Delegation users for the documents entity (`User 4`). |
+3 | Log out of the system and log in as the user that received the notification (`User 4`). Click the flag in the nav bar. | The notification for the publish request in step 2 is shown. |
+4 | Click the notification for the publish request in step 2. | The document details page opens. |
+5 | Publish the document (see test 4.1.11). | A notification is received by all group users stating the document has been published. |
+6 | In the nav bar click the information icon. | The notification sent in step 5 is shown. |
+7 | Click `View All Notifications`. | Notifications page is shown. The notification for the published document in step 5 is shown. The icon shown next to it is an information icon. |
+
+#### 8.1.3 View All Notifications
+
+This test ensures that all notifications can be viewed.
+
+> Prerequisites:
+> - User must be logged in to the system (see test 1.1.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the action or information notification icon in the nav bar. | List of unread notifications for selected category are shown. |
+2 | Click `View All Notifications`. | Notifications page is shown. All notifications for the user are shown (including read notifications). |
+
+#### 8.1.4 Delete Notifications
+
+This test ensures that notifications can be deleted.
+
+> Prerequisites:
+> - User must be logged in to the system (see test 1.1.1).
+> - User must have at least one notification (see test 8.1.1 or 8.1.2).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Notifications page (see test 8.1.3). | Notification page is shown. All notifications for the current user are listed. |
+2 | Click `Delete` next to a notification. | Notifications page reloads. The notification for the delete link is deleted. |
+
+#### 8.1.5 Read Notifications
+
+This test ensures that notifications are marked as read once they have been clicked.
+
+> Prerequisites:
+> - User must be logged in to the system (see test 1.1.1).
+> - User must have at least one notification (see test 8.1.1 or 8.1.2).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Notifications page (see test 8.1.3). | Notification page is shown. All notifications for the current user are listed. |
+2 | Click the text for one of the unread notifications (unread notifications have an asterisk `*` to the left of them). | Related page for the clicked notification is shown. |
+3 | Navigate back to the Notifications page (see test 8.1.3). | The notification that was clicked in step 2 no longer has an asterisk next to it. |
+
+#### 8.1.6 Change Email Notifications
+
+This test ensures that email notifications can be toggled off and on.
+
+> Prerequisites:
+> - User must be logged in to the system (see test 1.1.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the username in the nav bar. Click `My Account`. | User Details is shown. Authorised Groups are shown, along with the email notification status for the groups. |
+2 | Turn `Email Notifications` off for all groups. | All groups have `Email Notifications` set to Off. |
+3 | Create a notification (see test 8.1.1 or 8.1.2). | Notification is created and shown in the nav bar. Navigating to the `Notifications` page (see test 8.1.3) shows the notification. An email is not sent to the user for the notification. |
+4 | Repeat steps 1 and 2, setting the `Email Notifications` setting to On for each group. | All groups have `Email Notifications` set to On. |
+5 | Create a notification (see test 8.1.1 or 8.1.2). | Notification is created and shown in the nav bar. Navigating to the `Notifications` page (see test 8.1.3) shows the notification. An email is sent to the user for the notification. |
 
 ## Results
 ### Test Failures
