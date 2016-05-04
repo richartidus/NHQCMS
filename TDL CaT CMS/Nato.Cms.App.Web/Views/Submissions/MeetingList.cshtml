@@ -7,35 +7,30 @@
 
 <div class="row-fluid">
 
-    <table class="table table-condensed">
+    <table class="table table-hover table-middle sortable-table">
         <thead>
-        <tr>
-            <th>
-                Meeting
-            </th>
-            <th>
-                Start Date
-            </th>
-            <th>
-                End Date
-            </th>
-        </tr>
-        </thead>
-        <tbody>
-        @foreach (var meeting in Model.Meetings)
-        {
             <tr>
-                <td>
-                    @Html.DisplayFor(m => meeting.Number)
-                </td>
-                <td>
-                    @Html.DisplayFor(m => meeting.Start)
-                </td>
-                <td>
-                    @Html.DisplayFor(m => meeting.End)
-                </td>
+                <th>@Html.DisplayNameFor(model => model.Meetings.First().Number)</th>
+                <th>@Html.DisplayNameFor(model => model.Meetings.First().Start)</th>
+                <th>@Html.DisplayNameFor(model => model.Meetings.First().End)</th>
+                <th>@Html.DisplayNameFor(model => model.Meetings.First().HostName)</th>
+                <th>@Html.DisplayNameFor(model => model.Meetings.First().Location)</th>
+                <th>Meeting Status</th>
             </tr>
-        }
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model.Meetings.OrderByDescending(m => m.Start))
+            {
+                <tr>
+                    <td>@item.Number</td>
+                    <td>@Html.DisplayFor(modelItem => item.Start)</td>
+                    <td>@Html.DisplayFor(modelItem => item.End)</td>
+                    <td>@Html.DisplayFor(modelItem => item.HostName)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Location)</td>
+                    <td>@item.MeetingState</td>
+                </tr>
+            }
         </tbody>
     </table>
 
