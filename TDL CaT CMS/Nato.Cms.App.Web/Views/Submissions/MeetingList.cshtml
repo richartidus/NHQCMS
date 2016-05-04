@@ -35,3 +35,18 @@
     </table>
 
 </div>
+
+@section Styles{
+    @Styles.Render("~/Content/DataTables")
+}
+
+@section Scripts{
+    @Scripts.Render("~/bundles/DataTables-Generic")
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // Default sort table by the 2nd column.
+            $(".sortable-table").DataTable().order([2, "desc"]).draw();
+        });
+    </script>
+}
