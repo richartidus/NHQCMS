@@ -2580,9 +2580,12 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Enter a `Reason for Rejection` and click the `Reject Draft` button. | An email is sent to the user requesting the publish of the Comment Sheet, stating that the Comment Sheet was rejecting, and stating the reason. The `Comment Sheet Details` page is shown. |
 8 | Examine the `Publish Status` within the `Draft Revision` panel. | The status is set to `Not Published`. |
 
-#### 4.5 Collaborations
+#### 4.6 Collaborations
 
-MORE STUFF TO DO HERE.
+These tests ensure that Collaboration Management for documents works as intended.
+
+> Prerequisites: In order for a Collaboration to be started, the document must be checked in and not published. <br/> The collaboration can be started by any user of the group that the document is in draft for.
+
 ### 4.6 My Submissions
 ### 4.7 Change Proposals
 ### Voting - Movements
