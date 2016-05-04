@@ -73,17 +73,10 @@ namespace Nato.Cms.App.Web.Models.Meetings
         /// </summary>
         public SelectList AvailableHosts { get; set; }
 
-        public string GroupName { get; set; }
-
         /// <summary>
         /// Look here for the set meeting state.
         /// </summary>
         public MeetingStatus MeetingState { get; set; }
-
-        /// <summary>
-        /// Is populated when a meeting has a Record of Meeting or Agenda Item.
-        /// </summary>
-        public bool HasExistingReports { get; set; }
 
         /// <summary>
         /// Drop down list of Releasabilities.
@@ -107,16 +100,6 @@ namespace Nato.Cms.App.Web.Models.Meetings
         [Required]
         [DisplayName("Releasability")]
         public int? ReleasabilityId { get; set; }
-
-        /// <summary>
-        /// If true, then the option to open the meeting should be given.
-        /// </summary>
-        public bool OpenMeeting { get; set; }
-
-        /// <summary>
-        /// Status of the Meeting, i.e. Open, Planned, Closed.
-        /// </summary>
-        public MeetingStatus MeetingStatus { get; set; }
 
         /// <summary>
         /// True if the Meeting has a Record of Meeting.

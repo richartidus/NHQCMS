@@ -255,10 +255,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
 
-            var meeting = GetRepository<Meeting>().Get(model.Id);
-
-            model.MeetingStatus = meeting.Status;
-
             var view = View("Update", model);
             return view;
         }
