@@ -30,13 +30,13 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id")]
         public ActionResult MeetingList(int id)
         {
-            var model = new SubmissionMeetingListViewModel();
+            var model = new MeetingIndexViewModel();
             var view = default(ActionResult);
 
             try
             {
                 var group = GetRepository<Group>().Get(id);
-                model.Group = group.Name;
+                model.GroupName = group.Name;
                 var meetings =
                     GetRepository<Meeting>()
                         .Get(m => m.Group.Id == id && m.End > new DateTime(1993, 07, 01))
