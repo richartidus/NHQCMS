@@ -2456,7 +2456,7 @@ Comment Sheets can be created and raised against published Change Proposal docum
 
 Ensures that a user can create a Comment Sheet against a Single Document Change Proposal.
 
-> Prerequisites: The user must have the `Change Proposal Comments Sheets - Generate New Comment Sheets` and the `View Published Change Proposals` permissions. The document must be a published Change Proposal.
+> Prerequisites: The user must have the `Change Proposal Comments Sheets - Generate New Comment Sheets`, `View Published Change Proposals` and `Change Proposal Comment Sheets: View Drafts` permissions. The document must be a published Change Proposal.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2465,8 +2465,120 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Comment Sheets` panel. | The `New Comment` button is present. |
 4 | Click the `New Comment` button. | The `New Comment` screen is shown. |
 5 | Examine the `Classification` field. | All the Classifications registered within the CMS are shown within the dropdown list. |
+6 | Examine the `Releasabiilty` field. | All the Releasabilities registered within the CMS are shown within the dropdown list. |
+7 | Select a `Classification` and `Releasability`, and click the `Create` button. | The user is taken to the `Comment Sheet Details` page. |
+8 | Examine the `Associated Change Proposal(s)` field within the `Summary` panel. | The number of the Change Proposal created in step 1 is shown. |
+9 | Examine the `Revisions` panel. | No revisions are shown within the `Revisions` panel. |
+10 | Examine the `Comment Sheet Number` field within the `Summary` panel. | The number is structed in the following way: `{Group Abbreviation}-{SD(Number)}-{Nation Abbreviation}-C-{Meeting Number}`. |
 
-#### 4.5.1 Comment Sheets - Create - Multi Document Change Proposal
+#### 4.5.2 Comment Sheets - Create - Multi Document Change Proposal
+
+Ensures that a user can create a Comment Sheet against a Multi Document Change Proposal.
+
+> Prerequisites: The user must have the `Change Proposal Comment Sheets - Generate New Comment Sheets` and the `View Published Change Proposals` permissions. The document must be a published Change Proposal.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create and publish a Multi Document Change Proposal. | The Change Proposal is created successfully. |
+2 | Navigate to the `Change Proposal Details` page for the Change Proposal created in step 1. | The `Change Proposal Details` page is shown. The newly created revision is shown within the `Revisions` panel. |
+3 | Examine the `Comments Sheets` panel. | The `New MD Comment` button is shown underneath the `Comment Sheets for Entire Multi Document Group` header. |
+4 | Click on the `New MD Comment` button. | The `New Comment` screen is shown. |
+5 | Select a `Classification` and `Releasability`, and click the `Create` button. | The user is taken to the `Comment Sheet Details` page. |
+6 | Examine the `Associated Change Proposal(s)` field within the `Summary` panel. | The number of the Change Proposal created in step 1 is shown. |
+7 | Examine the `Revisions` panel. | No revisions are shown within the `Revisions` panel. |
+8 | Examine the `Comment Sheet Number` field within the `Summary` panel. | The number is structed in the following way: `{Group Abbreviation}-{SD(Number)}-{Nation Abbreviation}-C-{Meeting Number}`. |
+9 | Return to the `Change Proposal Details` page for the Change Proposal created in step 1. | The `Change Proposal Details` page is shown. |
+10 | Examine the table underneath the `Comment Sheets for Entire Multi Document Group` header. | The table contains the Comment Sheet created in step 5. |
+
+#### 4.5.3 Comment Sheets - Edit
+
+Ensure that a user can edit a Comment Sheet that has been submitted to a Change Proposal.
+
+> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts` and the `Change Proposal Comment Sheets: Generate New Comment Sheets` permissions. The Comment Sheet must be in the `Draft` state. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a Comment Sheet for a Change Proposal. | The Comment Sheet is created successfully. |
+2 | Navigate to the `Change Proposal Details` page for the Change Proposal that the Comment Sheet was created for. | The `Change Proposal Details` page is shown. The newly created Comment Sheet is shown within the `Comment Sheets` panel. |
+3 | Click on the `Details` button within the `Status` column for the Comment Sheet created in step 1. | The `Comment Sheet Details` page is shown. |
+4 | Click on the `Edit` button within the `Draft Revision` panel. | A Word Document is downloaded. |
+5 | Examine the Word Document downloaded in step 4. | The document is constructed using the `Comment Sheet` template. |
+
+#### 4.5.4 Comment Sheets - Check In
+
+Ensure that a user can check in a Comment Sheet that has been submitted to a Change Proposal.
+
+> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts`, `Change Proposal Comment Sheets: Generate New Comment Sheets` and the `Change Proposal Comment Sheets: Check Out/In Draft` permissions. The Comment Sheet must be checked out to the user. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a Comment Sheet for a Change Proposal. | The Comment Sheet is created successfully. |
+2 | Navigate to the `Change Proposal Details` page for the Change Proposal that the Comment Sheet was created for. | The `Change Proposal Details` page is shown. The newly created Comment Sheet is shown within the `Comment Sheets` panel. |
+3 | Click on the `Details` button within the `Status` column for the Comment Sheet created in step 1. | The `Comment Sheet Details` page is shown. |
+4 | Make sure that the document is checked out to the current user, and click the `Check In` button. | The `Check In` page is shown. |
+5 | Select a document via the `Document Field` upload button. Enter a `Check In Message` value, and click the `Check In` button. | An email is sent to all users of the Releasability nation for the document within the group, stating that a document was checked in. The `Comment Sheet Details` page is shown. |
+6 | Examine the `Check Out Status` within the `Draft Revision` panel. | The status is set to `Checked In.` |
+
+#### 4.5.5 Comment Sheets - Discard Check Out
+
+Ensure that a user can discard the check out for a document that has been submitted to a Change Proposal.
+
+> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts`, `Change Proposal Comment Sheets: Generate New Comment Sheets` and the `Change Proposal Comment Sheets: Check Out/In Draft` permiossions. The Comment Sheet must be checked out to the user. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a Comment Sheet for a Change Proposal | The Comment Sheet is created successfully. |
+2 | Navigate to the `Change Proposal Details` page for the Change Proposal that the Comment Sheet was created for. | The `Change Proposal Details` page is shown. The newly created Comment Sheet is shown within the `Comment Sheets` panel. |
+3 | Click on the `Details` button within the `Status` column for the Comment Sheet created in step 1. | The `Comment Sheet Details` page is shown. |
+4 | Make sure that the document is checked out to the current user, and click the `Discard Check Out` button. |  An email is sent to all users of the Releasability nation for the document within the group, stating that a document was checked in. The `Comment Sheet Details` page is shown. |
+5 | Examine the `Check Out Status` field within the `Draft Revision` panel. | The status is set to `Checked In`. |
+6 | Examine the `Publish Status` field within the `Draft Revision` panel. |  The status is set to `Not Published. |
+
+#### 4.5.6 Comment Sheets - Request Publish
+
+Ensure that a user can publish a Comment Sheet for a document that has been submitted to a Change Proposal.
+
+> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts`, `Change Proposal Comment Sheets: Generate new Comment Sheets`, `Change Proposal Comment Sheets: Check Out/In Draft` and the `Change Proposal Comment Sheet: Request Publish` permissions. The Comment Sheet must be checked in.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a Comment Sheet for a Change Proposal. | The Comment Sheet is created successfully. |
+2 | Navigate to the `Change Proposal Details` page for the Change Proposal that the Comment Sheet was created for. | The `Change Proposal Details` page is shown. The newly created Comment Sheet is shown within the `Comment Sheets` panel. |
+3 | Click on the `Details` button within the `Status` column for the Comment Sheet created in step 1. | The `Comment Sheet Details` page is shown. |
+4 | Click on the `Request Publish` button. | An email is sent to the users with the `Head of Delegation` role. |
+5 | Examine the `Publish Status` field within the `Draft Revision` panel. | The status is set to `Awaiting Head of Delegation Approval`. |
+
+#### 4.5.7 Comment Sheets - Approve Publish
+
+Ensure that a user can approve a request for publishing for a Comment Sheet that has been submitted to a Change Proposal.
+
+> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts`, `Change Proposal Comment Sheets: Generate new Comment Sheets`, `Change Proposal Comment Sheets: Check Out/In Draft` and the `Change Proposal Comment Sheet: Publish or Reject Change Proposal Comment Sheets` permissions. The Comment Sheet must be checked in.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a Comment Sheet for a Change Proposal. | The Comment Sheet is created successfully. |
+2 | Navigate to the `Change Proposal Details` page for a Change Proposal that has had a Comment Sheet checked in to it. A user must have requested publishing for the Comment Sheet previously. The `Change Proposal Details` page is shown. |
+3 | Click on the `Details` button within the `Status` column for the Comment Sheet created in step 1. | The `Comment Sheet Details` page is shown. |
+4 | Examine the `Publish Status` field within the `Draft Revision` panel. | The status is set to `Awaiting Head of Delegation Approval`. |
+5 | Click on the `Publish` button. | An email is sent to all users of the Releasability nation for the document within the group, stating that document was checked in. The `Comment Sheet Details` page is shown. |
+6 | Examine the `Revisions` panel. | The revision published in step 5. |
+
+#### 4.5.8 Comment Sheets - Reject Publish
+
+Ensure that a user can reject a request for publishing for a Comment Sheet that as been submitted to a Change Proposal.
+
+> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts`, `Change Proposal Comment Sheets: Generate new Comment Sheets`, `Change Proposal Comment Sheets: Check Out/In Draft` and the `Change Proposal Comment Sheet: Publish or Reject Change Proposal Comment Sheets` permissions. The Comment Sheet must be checked in.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a Comment Sheet for a Change Proposal. | The Comment Sheet is created successfully. |
+2 | Navigate to the `Change Proposal Details` page for a Change Proposal that has had a Comment Sheet checked in to it. A user must have requested publishing for the Comment Sheet previously. The `Change Proposal Details` page is shown. |
+3 | Click on the `Details` button within the `Status` column for the Comment Sheet created in step 1. | The `Comment Sheet Details` page is shown. |
+4 | Examine the `Publish Status` field within the `Draft Revision` panel. | The status is set to `Awaiting Head of Delegation Approval`. |
+5 | Click on the `Reject` button. | A modal is shown requesting a reason for rejection. |
+6 | Click the `Reject Draft` button without entering a `Reason for Rejection`. | A validation message is shown stating that the Reason for Rejection field is required. |
+7 | Enter a `Reason for Rejection` and click the `Reject Draft` button. | An email is sent to the user requesting the publish of the Comment Sheet, stating that the Comment Sheet was rejecting, and stating the reason. The `Comment Sheet Details` page is shown. |
+8 | Examine the `Publish Status` within the `Draft Revision` panel. | The status is set to `Not Published`. |
 
 #### 4.5 Collaborations
 
