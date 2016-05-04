@@ -9,20 +9,19 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Helpers;
-using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.SharePoint;
-using Nato.Cms.Domain.Services.RequestAccessService;
-using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
+using Nato.Cms.Logging;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.SharePoint;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -47,9 +46,9 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IUrlService _urlService;
 
         /// <summary>
-        /// Service for working with access requests.
+        /// Service for working with <see cref="SupportStaff"/> entities.
         /// </summary>
-        private readonly RequestAccessService _requestAccessService;
+        private readonly SupportStaffService _supportStaffService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="GroupController"/> class.
@@ -70,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
             _urlService = urlService;
             _mailHandler = mailHandler;
             _notificationService = notificationService;
-            _requestAccessService = new RequestAccessService(unitOfWork);
+            _supportStaffService = new SupportStaffService(unitOfWork);
         }
 
         /// <summary>
@@ -244,7 +243,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing updated values</param>
         private void UpdateGroupWithNewProperties(Group group, GroupViewModel model)
         {
-            group.GroupType = model.GroupType;
+            group.GroupType = (GroupType)model.GroupType;
             group.DocumentPrefix = model.DocumentPrefix ?? string.Empty;
             group.Name = model.Name;
             if (model.ParentId != null)
@@ -298,14 +297,14 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 if (model.GroupType == GroupType.CATLevel)
                 {
-                    AddErrorToModelState<GroupViewModel, GroupType>(
+                    AddErrorToModelState<GroupViewModel, GroupType?>(
                         m => m.GroupType,
                         "System does not support conversion to Capability Team");
                 }
 
                 if (currentModelType == GroupType.CATLevel)
                 {
-                    AddErrorToModelState<GroupViewModel, GroupType>(
+                    AddErrorToModelState<GroupViewModel, GroupType?>(
                         m => m.GroupType,
                         "System does not support conversion from Capability Team to another type");
                 }
@@ -373,7 +372,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 group = new CapabilityTeam(viewModel.Name, viewModel.Id)
                 {
-                    GroupType = viewModel.GroupType,
+                    GroupType = (GroupType)viewModel.GroupType,
                     DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
                 };
             }
@@ -381,7 +380,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 group = new NhqGroup(viewModel.Name, viewModel.Id)
                 {
-                    GroupType = viewModel.GroupType,
+                    GroupType = (GroupType)viewModel.GroupType,
                     DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
                 };
             }

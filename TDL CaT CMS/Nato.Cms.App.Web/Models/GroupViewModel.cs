@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Group Type")]
         [Required]
-        public GroupType GroupType { get; set; }
+        public GroupType? GroupType { get; set; }
 
         /// <summary>
         /// Holds the existing name of the Group (used for renaming SharePoint sites)
