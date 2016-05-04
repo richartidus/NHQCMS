@@ -1,5 +1,7 @@
-﻿using System.ComponentModel;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
@@ -74,5 +76,15 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Support Staff Group")]
         public string SupportStaffName { get; set; }
+
+        /// <summary>
+        /// Gets or sets a list of available parent groups for the group being edited.
+        /// </summary>
+        public IEnumerable<SelectListItem> AvailableParentGroups { get; set; }
+
+        /// <summary>
+        /// Gets or sets a list of available support staff teams for the group being edited.
+        /// </summary>
+        public IEnumerable<SelectListItem> AvailableSupportStaffs { get; set; }
     }
 }

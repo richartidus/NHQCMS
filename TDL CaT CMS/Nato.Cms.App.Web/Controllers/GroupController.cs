@@ -92,29 +92,13 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult New()
         {
-            AddAvailableParentsToViewBag();
-            AddSupportGroupsToViewBag();
-            return View("New", new GroupViewModel());
-        }
+            var viewModel = new GroupViewModel
+            {
+                AvailableParentGroups = GetAvailableParentsSelectList(),
+                AvailableSupportStaffs = GetAvailableSupportStaffSelectList(null)
+            };
 
-        /// <summary>
-        /// Adds parents available for selection to the view bag
-        /// </summary>
-        private void AddAvailableParentsToViewBag()
-        {
-            var availableParents = GetRepository<Group>().Get().Select(ConvertToViewModel);
-            ViewBag.ParentSelection = availableParents;
-        }
-
-        /// <summary>
-        /// Adds support groups to the view bag for use in select lists.
-        /// Only shows support staff that have groups assigned.
-        /// </summary>
-        private void AddSupportGroupsToViewBag()
-        {
-            var supportGroupService = new SupportStaffService(UnitOfWork);
-            ViewBag.SupportStaffSelection = supportGroupService.GetSupportStaffWithoutGroups()
-                .Select(m => new { Id = m.Id, Name = m.Name });
+            return View("New", viewModel);
         }
 
         /// <summary>
@@ -129,11 +113,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult returnResult = View(model);
             ValidateAlgorithmAndPrefixChoice(model);
+            var group = ConvertToDomainModel(model);
+            model.AvailableParentGroups = GetAvailableParentsSelectList();
+            model.AvailableSupportStaffs = GetAvailableSupportStaffSelectList(group.SupportStaff);
 
             if (ModelState.IsValid)
             {
-                var group = ConvertToDomainModel(model);
-
                 using (var transaction = GetRepository<Group>().BeginTransaction())
                 {
                     try
@@ -160,16 +145,8 @@ namespace Nato.Cms.App.Web.Controllers
                             string.Empty,
                             "An unknown error occurred. If problems persist contact system support. Error reference: "
                             + errorReference);
-
-                        AddAvailableParentsToViewBag();
-                        AddSupportGroupsToViewBag();
                     }
                 }
-            }
-            else
-            {
-                AddAvailableParentsToViewBag();
-                AddSupportGroupsToViewBag();
             }
 
             return returnResult;
@@ -190,8 +167,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = GetRepository<Group>().Get(id);
                 var viewModel = ConvertToViewModel(group);
-                AddAvailableParentsToViewBag();
-                AddSupportGroupsToViewBag();
                 view = View("Update", viewModel);
             }
             catch (Exception)
@@ -217,15 +192,16 @@ namespace Nato.Cms.App.Web.Controllers
             ValidateAlgorithmAndPrefixChoice(model);
             ValidateGroupChoiceSelection(model);
 
+            var group = GetRepository<Group>().Get(model.Id);
+            model.AvailableParentGroups = GetAvailableParentsSelectList();
+            model.AvailableSupportStaffs = GetAvailableSupportStaffSelectList(group.SupportStaff);
+
             if (ModelState.IsValid)
             {
                 using (var transaction = GetRepository<Group>().BeginTransaction())
                 {
                     try
                     {
-                        var groupRepository = GetRepository<Group>();
-                        var group = groupRepository.Get(model.Id);
-
                         UpdateGroupWithNewProperties(group, model);
 
                         if (model.ExistingName != group.Name)
@@ -238,7 +214,7 @@ namespace Nato.Cms.App.Web.Controllers
                                     group.Name));
                         }
 
-                        groupRepository.Save(group);
+                        GetRepository<Group>().Save(group);
                         transaction.Commit();
 
                         view = RedirectToAction("Manage");
@@ -254,16 +230,8 @@ namespace Nato.Cms.App.Web.Controllers
                             string.Empty,
                             "An unknown error occurred. If problems persist contact system support. Error reference: "
                             + errorReference);
-
-                        AddAvailableParentsToViewBag();
-                        AddSupportGroupsToViewBag();
                     }
                 }
-            }
-            else
-            {
-                AddAvailableParentsToViewBag();
-                AddSupportGroupsToViewBag();
             }
 
             return view;
@@ -349,7 +317,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="group">Group to change</param>
         /// <returns></returns>
-        private static GroupViewModel ConvertToViewModel(Group group)
+        private GroupViewModel ConvertToViewModel(Group group)
         {
             var viewGroup = new GroupViewModel
             {
@@ -362,7 +330,9 @@ namespace Nato.Cms.App.Web.Controllers
                 ExistingName = group.Name,
                 SupportStaffName = group.SupportStaff.Name,
                 SupportStaffId = group.SupportStaff.Id,
-                FullName = group.FullName ?? string.Empty
+                FullName = group.FullName ?? string.Empty,
+                AvailableParentGroups = GetAvailableParentsSelectList(),
+                AvailableSupportStaffs = GetAvailableSupportStaffSelectList(group.SupportStaff)
             };
 
             return viewGroup;
@@ -738,18 +708,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Helper function that will log an exception and add a message to the model error for user to see
-        /// </summary>
-        /// <param name="exception"></param>
-        /// <param name="userMessage"></param>
-        private void HandleRemoveParticipantExceptionHelper(Exception exception, string userMessage)
-        {
-            var errorId = Logger.LogUnhandledException(exception);
-            var modelErrorMessage = string.Format("{0} {1}", userMessage, errorId);
-            ModelState.AddModelError(string.Empty, modelErrorMessage);
-        }
-
-        /// <summary>
         /// Shows a list of groups that the user can request to join.
         /// </summary>
         /// <returns>View containing all groups the user can join.</returns>
@@ -881,69 +839,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks to see if the current user has an account within the passed group.
-        /// </summary>
-        /// <param name="group">The group to check if the user has an account in.</param>
-        /// <returns>True if the user has an account in the passed group, false otherwise.</returns>
-        private bool CurrentUserHasGroupAccount(Group group)
-        {
-            var currentUser = GetCurrentUser();
-
-            return group.Accounts.Any(account => account.User.Equals(currentUser));
-        }
-
-        /// <summary>
-        /// Fills in the properties on the JoinGroupRequestViewModel.
-        /// </summary>
-        /// <param name="model">The model to be populated.</param>
-        /// <returns>Populated view model.</returns>
-        private RequestAccountViewModel PopulateJoinGroupRequestViewModel(RequestAccountViewModel model)
-        {
-            var group = GetRepository<Group>().Get(model.GroupId);
-
-            model.GroupName = group.Name;
-            model.UserTypes = GetUserTypesForRequest(group);
-
-            return model;
-        }
-
-        /// <summary>
-        /// Gets a view result containing an error with the passed details.
-        /// </summary>
-        /// <param name="title">The title to display on the error view.</param>
-        /// <param name="message">The message to display on the error view.</param>
-        /// <param name="description">The description to display on the error view.</param>
-        /// <returns>ViewResult containing the error page.</returns>
-        private ViewResult GetErrorAlertView(string title, string message, string description)
-        {
-            var error = new ErrorAlertView
-            {
-                Title = title,
-                Message = message,
-                Description = description
-            };
-
-            return error.ErrorViewResult;
-        }
-
-        /// <summary>
-        /// Gets the users account status.
-        /// </summary>
-        /// <param name="account">The account to get the status from.</param>
-        /// <returns>Account status if the user has an account, null otherwise.</returns>
-        private Account.AccountStatus? GetAccountStatus(Account account)
-        {
-            Account.AccountStatus? status = null;
-
-            if (account != null)
-            {
-                status = account.Status;
-            }
-
-            return status;
-        }
-
-        /// <summary>
         /// Shows a view to confirm that the user wants to be removed from the passed group.
         /// </summary>
         /// <returns>View containing confirmation message.</returns>
@@ -1019,6 +914,35 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Helper function that will log an exception and add a message to the model error for user to see
+        /// </summary>
+        /// <param name="exception"></param>
+        /// <param name="userMessage"></param>
+        private void HandleRemoveParticipantExceptionHelper(Exception exception, string userMessage)
+        {
+            var errorId = Logger.LogUnhandledException(exception);
+            var modelErrorMessage = string.Format("{0} {1}", userMessage, errorId);
+            ModelState.AddModelError(string.Empty, modelErrorMessage);
+        }
+
+        /// <summary>
+        /// Gets the users account status.
+        /// </summary>
+        /// <param name="account">The account to get the status from.</param>
+        /// <returns>Account status if the user has an account, null otherwise.</returns>
+        private Account.AccountStatus? GetAccountStatus(Account account)
+        {
+            Account.AccountStatus? status = null;
+
+            if (account != null)
+            {
+                status = account.Status;
+            }
+
+            return status;
+        }
+
+        /// <summary>
         /// Converts a Group to a RemoveGroupViewModel.
         /// </summary>
         /// <param name="group">The group to convert to the remove view model.</param>
@@ -1070,6 +994,99 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 throw new InvalidRoleException($"Role {requestedRole} is not valid.");
             }
+        }
+
+        /// <summary>
+        /// Adds parents available for selection to the view bag
+        /// </summary>
+        /// <returns><see cref="SelectList"/> of available parent groups.</returns>
+        private IEnumerable<SelectListItem> GetAvailableParentsSelectList()
+        {
+            var parentListItems = GetRepository<Group>()
+                .Get()
+                .Select(supportStaff => new SelectListItem
+                {
+                    Value = supportStaff.Id.ToString(),
+                    Text = supportStaff.Name
+                });
+
+            return parentListItems;
+        }
+
+        /// <summary>
+        /// Adds support groups to the view bag for use in select lists.
+        /// Only shows support staff that have groups assigned.
+        /// </summary>
+        /// <param name="currentSupportStaff">Support Staff to add and select by default.</param>
+        /// <returns><see cref="SelectList"/> of <see cref="SupportStaff"/>.</returns>
+        private IEnumerable<SelectListItem> GetAvailableSupportStaffSelectList(SupportStaff currentSupportStaff)
+        {
+            var supportStaffListItems = _supportStaffService
+                .GetSupportStaffWithoutGroups()
+                .Select(supportStaff => new SelectListItem
+                {
+                    Value = supportStaff.Id.ToString(),
+                    Text = supportStaff.Name
+                })
+                .ToList();
+
+            if (currentSupportStaff != null)
+            {
+                supportStaffListItems.Add(new SelectListItem
+                {
+                    Value = currentSupportStaff.Id.ToString(),
+                    Text = currentSupportStaff.Name,
+                    Selected = true
+                });
+            }
+
+            return supportStaffListItems;
+        }
+
+        /// <summary>
+        /// Checks to see if the current user has an account within the passed group.
+        /// </summary>
+        /// <param name="group">The group to check if the user has an account in.</param>
+        /// <returns>True if the user has an account in the passed group, false otherwise.</returns>
+        private bool CurrentUserHasGroupAccount(Group group)
+        {
+            var currentUser = GetCurrentUser();
+
+            return group.Accounts.Any(account => account.User.Equals(currentUser));
+        }
+
+        /// <summary>
+        /// Fills in the properties on the JoinGroupRequestViewModel.
+        /// </summary>
+        /// <param name="model">The model to be populated.</param>
+        /// <returns>Populated view model.</returns>
+        private RequestAccountViewModel PopulateJoinGroupRequestViewModel(RequestAccountViewModel model)
+        {
+            var group = GetRepository<Group>().Get(model.GroupId);
+
+            model.GroupName = group.Name;
+            model.UserTypes = GetUserTypesForRequest(group);
+
+            return model;
+        }
+
+        /// <summary>
+        /// Gets a view result containing an error with the passed details.
+        /// </summary>
+        /// <param name="title">The title to display on the error view.</param>
+        /// <param name="message">The message to display on the error view.</param>
+        /// <param name="description">The description to display on the error view.</param>
+        /// <returns>ViewResult containing the error page.</returns>
+        private ViewResult GetErrorAlertView(string title, string message, string description)
+        {
+            var error = new ErrorAlertView
+            {
+                Title = title,
+                Message = message,
+                Description = description
+            };
+
+            return error.ErrorViewResult;
         }
     }
 }
