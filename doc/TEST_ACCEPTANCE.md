@@ -2358,7 +2358,6 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Document Details` page for a Change Proposal document that has been checked in and is awaiting publishing. Make sure that the user has the `Publish or Reject Documents` permission, or is a Head of Delegation for the nationality of the document. | The `Document Details` page is shown. The `Publish` and `Reject` buttons are shown as well as the `View` button within the `Draft Revision` panel footer. |
 2 | Click the `Publish` button. | The `Document Details` page is shown, showing the first published revision of the document. Also, an email is sent to all users who are within the group and contained within the Releasability of the document. |
 
-
 #### 4.4.11 Create Revision - Change Proposal
 
 Ensure that user can create a new Revision of a Change Proposal, and that the document number is updated accordingly.
@@ -2580,16 +2579,90 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Enter a `Reason for Rejection` and click the `Reject Draft` button. | An email is sent to the user requesting the publish of the Comment Sheet, stating that the Comment Sheet was rejecting, and stating the reason. The `Comment Sheet Details` page is shown. |
 8 | Examine the `Publish Status` within the `Draft Revision` panel. | The status is set to `Not Published`. |
 
-#### 4.6 Collaborations
+### 4.6 Collaborations
 
 These tests ensure that Collaboration Management for documents works as intended.
 
 > Prerequisites: In order for a Collaboration to be started, the document must be checked in and not published. <br/> The collaboration can be started by any user of the group that the document is in draft for.
 
+#### 4.6.1 Start Collaboration
+
+Ensures that a user can start a Collaboration, adding users as collaborators.
+
+> Prerequisites: In order for a user to be a collaborator, they must not be able to edit the document already. For example, all users within the group that the document has been created in will not be able to be added as collaborators, as they can already edit the document. Also, the user starting the collaboration must also
+
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
+1 | Create a document and discard/check in the checkout. | The document is created and checked in successfully. |
+2 | Navigate to the `Document Details` page for the document created in step 1. | The `Document Details` page is shown. The `Start Collaboration` button is shown within the `Draft Revision` panel footer. |
+3 | Click on the `Start Collaboration` button. | The `New Collaboration Details` modal is shown. |
+4 | Without adding a collaborator, click on the `Start` button. | An error message is shown stating that the collaboration cannot start without collaborators. |
+5 | Remove the `End Date` field. Click the `Start` button. | An error message is shown stating that the `End Date` field is required. |
+6 | Set the `End Date` to be before the current date. Click the `Start` button. | An error message is shown stating that the `End Date` cannot be before the current date and time. |
+7 | Within the `Collaborators` field, enter the name of a user that is already within the group the document is for. | The name of the user is not shown, as they are already editors of the document. |
+8 | Within the `Collaborators` field, enter the name of a user that is not a member of the group. For example, if the user's name is `Johnathon`, enter the characters `Jo`. | A dropdown list of users is shown, matching the characters entered. |
+9 | Select a user within the drop down list provided. | The user's name is populated inside the `Collaborator` field. |
+10 | Click the `+` button. | The Collaborator is added to the list of collaborators. |
+11 | Click on the `-` button next to the name of the collaborator added in step 10. | The collaborator is removed from the list of collaborators. |
+12 | Re-add the collaborator, and enter a collaboration message. Enter an `End Date` that is in the future, and click the `Start` button. | An email is sent to the collaborators, and the user that started the collaboration. The email indicates that the collaboration was started. The `Document Details` page is shown once more. |
+13 | Examine the `Publish Status` field within the `Draft Revision` panel. | The `Publish Status` is set to `Under Collaboration`. |
+14 | Examine the `Collaborators` field. | The Collaborators selected for the collaboration are shown. |
+15 | Examine the `Collaboration Messages` panel. | The message entered in step 12 is shown as the first collaboration message. |
+
+#### 4.6.2 Collaboration Access Rights
+
+Ensures that a user with the `Read Only` or `Read / Write` Access Rights within a collaboration can only view or edit the document. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a collaboration on a draft document, and add a collaborator with the `Read Only` access rights. | The Collaboration is created successfully. |
+2 | Log in as the collaborator specified in step 1. | The `Documents you have been invited to collaborate on` panel shows the collaboration created in step 1. |
+3 | Click on the `File Name` link for the collaboration created in step 1. | The `Document Details` page is shown. |
+4 | Examine the `Draft Revision` panel. | The `View` button is present, as the user has `Read Only` access rights. |
+5 | Click on the `View` button. | A document is downloaded. |
+6 | Examine the document downloaded in step 5. | The document is the document that is in draft. |
+7 | Create another collaboration, and add a collaborator with the `Read/Write` access rights. | The Collaboration is created successfully. |
+8 | Log in as the collaborator specified in step 7. Navigate to the `Document Details` page for the collaboration. |
+9 | Examine the `Publish Status` field within the `Draft Revision` panel. | The `Publish Status` is set to `Under Collaboration`. |
+10 | Examine the `Draft Revision` panel. | The panel contains the `View` and `Check Out` buttons. |
+11 | Click the `View` button within the `Draft Revision` panel. | A document is downloaded.
+12 | Examine the document downloaded in step 11. | The document is the draft document that is being collaborated on. |
+13 | Click the `Check Out` button within the `Draft Revision` panel. | The document is checked out to the user, and the `Draft Revision` panel is updated with an `Edit` and `Check In` button. |
+
+#### 4.6.2 Add Collaboration Message
+
+Ensures that a user that is part of the collaboration can add a collaboration message.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for a document that the user is part of a collaboration for. | The `Document Details` page is shown. |
+2 | Within the `Collaboration Messages` panel, click the `Add Message` button. | A modal is shown for adding a message to the collaboration. |
+3 | Click the `Save` button, without adding any content to the `Message` field. | An error message is shown stating that the `Message` field is required. |
+4 | Enter content into the `Message` field and click the `Save` button. | An email is sent to the members of the collaboration that a message has been added. |
+5 | Examine the `Collaboration Messages` panel. | The message saved in step 4 is shown within the panel. The content, user and time is shown within the message body. |
+
+#### 4.5.3 End Collaboration
+
+Ensures that a user that started the collaboration can end the collaboration.
+
+> Prerequisites: The user must be the user that started the collaboration.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the creator of a collaboration. | The home screen is shown.|
+2 | Examine the `Documents you have opened for collaboration` panel. | All of the collaborations that the user has started are shown. |
+3 | Click on the `File Name` for a collaboration that has already been started. |
+4 | Navigate to the `Document Details` page for a document that the user started the collaboration for. | The `Document Details` page is shown. |
+5 | Within the `Draft Revision` panel, click the `Stop Collaboration` button. | A modal is shown confirming the stopage of the collaboration. |
+6 | Click the `Stop Collaboration` button. | An email is sent to all collaborators stating that the collaboration has been ended. |
+7 | Create a new collaboration, and log in as one of the collaborators. Check out the document. Log back in as the user who started the collaboration. Navigate to the `Change Proposal Details` page for the document. | The `Document Details` page is shown. |
+8 | Click on the `Stop Collaboration` button. | The `Stop Collaboration` modal is shown. A warning is shown stating that the revision is currently checked out. |
+9 | Click on the `Notify Collaborator` button. | An email is sent to the collaborator that has the document checked out, stating that the originator wishes to close the collaboration. The user is returned to the `Document Details` page. |
+10 | Click on the `Stop Collaboration` button. Within the modal, click the `Discard` button. | An email is sent to all collaborators that the collaboration has ended. The user is returned to the `Document Details` page. |
+11 | Examine the `Draft Revision` panel. | The `Publish Status` is set to `Not Published`, and the `Start Collaboration` button is present, as the collaboration has finished. |
 
 ### 4.6 My Submissions
+
 ### 4.7 Change Proposals
 ### Voting - Movements
 
