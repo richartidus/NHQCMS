@@ -5,12 +5,12 @@ namespace Nato.Cms.App.Web.Models.Meetings
     /// <summary>
     /// View model for list views of meetings.
     /// </summary>
-    public class MeetingIndexViewModel
+    public class MeetingListViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="MeetingIndexViewModel"/> class.
+        /// Initializes a new instance of the <see cref="MeetingListViewModel"/> class.
         /// </summary>
-        public MeetingIndexViewModel()
+        public MeetingListViewModel()
         {
             Meetings = new List<MeetingViewModel>();
         }

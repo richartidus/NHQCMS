@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = GetRepository<Group>().Get(id);
                 var currentMeeting = GetGroupCurrentMeetingIfExists(group);
-                var viewModel = new MeetingIndexViewModel { GroupId = @group.Id, GroupName = @group.Name };
+                var viewModel = new MeetingListViewModel { GroupId = @group.Id, GroupName = @group.Name };
                 view = View("Index", viewModel);
                 var meetingsForGroup = GetRepository<Meeting>().Get(group);
                 viewModel.Meetings = meetingsForGroup.Select(ConvertToViewModel);

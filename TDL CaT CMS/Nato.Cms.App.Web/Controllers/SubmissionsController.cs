@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireUserInGroup("id")]
         public ActionResult MeetingList(int id)
         {
-            var model = new MeetingIndexViewModel();
+            var model = new MeetingListViewModel();
             var view = default(ActionResult);
 
             try
