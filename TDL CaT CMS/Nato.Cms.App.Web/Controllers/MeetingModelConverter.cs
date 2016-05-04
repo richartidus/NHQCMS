@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Meetings;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers

@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Nato.Cms.App.Web.Models.Meetings;
 
 namespace Nato.Cms.App.Web.Models
 {

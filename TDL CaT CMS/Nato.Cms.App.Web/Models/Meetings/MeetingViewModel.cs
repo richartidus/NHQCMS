@@ -6,7 +6,7 @@ using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Meetings
 {
     /// <summary>
     /// View model for the meeting class

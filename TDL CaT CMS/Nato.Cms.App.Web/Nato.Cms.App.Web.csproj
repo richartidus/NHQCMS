@@ -526,8 +526,8 @@
     <Compile Include="Models\DocumentsViewModel.cs" />
     <Compile Include="Models\GroupViewModel.cs" />
     <Compile Include="Models\LinkedCheckableListTableViewModel.cs" />
-    <Compile Include="Models\MeetingIndexViewModel.cs" />
-    <Compile Include="Models\MeetingViewModel.cs" />
+    <Compile Include="Models\Meetings\MeetingIndexViewModel.cs" />
+    <Compile Include="Models\Meetings\MeetingViewModel.cs" />
     <Compile Include="Models\MovementHistoryViewModel.cs" />
     <Compile Include="Models\MultiLinkDocumentsViewModel.cs" />
     <Compile Include="Models\NationViewModel.cs" />

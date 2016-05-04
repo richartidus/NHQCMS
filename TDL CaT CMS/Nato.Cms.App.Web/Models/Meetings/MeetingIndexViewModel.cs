@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Meetings
 {
     /// <summary>
     /// View Model for the index page of meetings
