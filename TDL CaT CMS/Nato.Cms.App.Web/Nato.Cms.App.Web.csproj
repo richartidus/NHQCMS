@@ -458,7 +458,6 @@
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
     <Compile Include="Models\SubHeadingViewModel.cs" />
     <Compile Include="Models\RemoveGroupViewModel.cs" />
-    <Compile Include="Models\SubmissionMeetingListViewModel.cs" />
     <Compile Include="Models\ZipFileErrorLogViewModel.cs" />
     <Compile Include="Ninject\NotificationServiceDependancyResolver.cs" />
     <Compile Include="Ninject\UrlServiceDependencyResolver.cs" />
