@@ -915,8 +915,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Helper function that will log an exception and add a message to the model error for user to see
         /// </summary>
-        /// <param name="exception"></param>
-        /// <param name="userMessage"></param>
+        /// <param name="exception">Exception to handle.</param>
+        /// <param name="userMessage">Message to include within model errors.</param>
         private void HandleRemoveParticipantExceptionHelper(Exception exception, string userMessage)
         {
             var errorId = Logger.LogUnhandledException(exception);
