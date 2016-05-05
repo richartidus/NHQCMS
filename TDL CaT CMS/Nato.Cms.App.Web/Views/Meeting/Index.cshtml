@@ -1,7 +1,7 @@
-﻿@model Nato.Cms.App.Web.Models.MeetingIndexViewModel
+﻿@model Nato.Cms.App.Web.Models.Meetings.MeetingListViewModel
 
 @{
-    ViewBag.Title = string.Format("Meetings for {0}", Model.GroupName);
+    ViewBag.Title = $"{Model.GroupName} Meeting Management";
 }
 
 @section styles{
@@ -22,7 +22,7 @@
     @Scripts.Render("~/bundles/DataTables-Generic")
     <script type="text/javascript">
         $(document).ready(function() {
-            //Default sort table by the 2nd column.
+            // Default sort table by the 2nd column.
             $(".sortable-table").DataTable().order([2, "desc"]).draw();
         });
     </script>

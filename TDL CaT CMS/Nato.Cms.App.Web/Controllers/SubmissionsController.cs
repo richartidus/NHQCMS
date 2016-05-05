@@ -4,9 +4,9 @@ using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Logging;
+using Nato.Cms.App.Web.Models.Meetings;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Logging;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -23,19 +23,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Returns a view containing list of meetings from which users can select to view document submissions
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
+        /// <param name="id">Database ID of the group to get meetings for.</param>
+        /// <returns>View containing a list of meetings for the group.</returns>
         [GroupSideBar("id")]
         [RequireUserInGroup("id")]
         public ActionResult MeetingList(int id)
         {
-            var model = new SubmissionMeetingListViewModel();
+            var model = new MeetingListViewModel();
             var view = default(ActionResult);
 
             try
             {
                 var group = GetRepository<Group>().Get(id);
-                model.Group = group.Name;
+                model.GroupName = group.Name;
                 var meetings =
                     GetRepository<Meeting>()
                         .Get(m => m.Group.Id == id && m.End > new DateTime(1993, 07, 01))

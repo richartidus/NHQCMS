@@ -1,32 +1,32 @@
 ﻿using System.Collections.Generic;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Meetings
 {
     /// <summary>
-    /// View Model for the index page of meetings
+    /// View model for list views of meetings.
     /// </summary>
-    public class MeetingIndexViewModel
+    public class MeetingListViewModel
     {
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="MeetingListViewModel"/> class.
         /// </summary>
-        public MeetingIndexViewModel()
+        public MeetingListViewModel()
         {
             Meetings = new List<MeetingViewModel>();
         }
 
         /// <summary>
-        /// Id of the group the meetings are for
+        /// Gets or sets the database ID of the group the meetings are for.
         /// </summary>
         public int GroupId { get; set; }
 
         /// <summary>
-        /// Name of the group
+        /// Gets or sets the name of the group.
         /// </summary>
         public string GroupName { get; set; }
 
         /// <summary>
-        /// Meetings for the group
+        /// Gets or sets the meetings for the group.
         /// </summary>
         public IEnumerable<MeetingViewModel> Meetings { get; set; }
     }
