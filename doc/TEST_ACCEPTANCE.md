@@ -2663,6 +2663,35 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 4.6 My Submissions
 
+These tests ensure that the `My Submissions` page is updated with the submissions for a group.
+
+> Prerequisites: The user must have the relevant permissions to upload, request publish and approve a document.
+
+#### 4.6.1 Change Proposals - Draft
+
+Ensures that a Change Proposal that is placed into the Draft status is shown within the `Change Proposals` section in the `My Submissions` page.
+
+> Prerequisites: The user must have the permissions to create a change proposal.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a new Change Proposal. | The Change Proposal is created successfully. |
+2 | Navigate to the `My Submissions` page, found within the navigation bar for the group on the left side of the screen. | The `My Submissions` page is shown. |
+3 | Examine the `Change Proposals` section. | The Change Proposal created in step 1 is included within the list of change proposals. |
+
+#### 4.6.2 Change Proposals - Approval Pending
+
+Ensures that a Change Proposal that is placed into the Approval Pending status is shown within the `Change Proposals` section in the `My Submissions` page.
+
+> Prerequisites: The user must have the permissions to create a change proposal.
+#### 4.6.3 Change Proposals - Approved
+#### 4.6.4 Comment Sheets - Draft
+#### 4.6.5 Comment Sheets - Approval Pending
+#### 4.6.6 Comment Sheets - Approved
+#### 4.6.7 Documents - Draft
+#### 4.6.8 Documents - Approval Pending
+#### 4.6.9 Documents - Approved
+
 ### 4.7 Change Proposals
 ### Voting - Movements
 
