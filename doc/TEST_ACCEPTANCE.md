@@ -2865,6 +2865,54 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Selected Document Type` field. | The `Document Type` is set to `Change Proposal`. |
 
 ### 4.8 Documents Search
+
+These tests ensure that the Document Search functionality is functioning as intended.
+
+A `Document` is classified as a document that is *not* an AC322 Document submission, or a Change Proposal submission.
+
+The `Document` search page can be found within the group section of the navigation bar on the left side of the screen.
+
+> Preqrequisites: In order for the documents to be shown within the `Documents` page, the document must be published.
+
+#### 4.8.1 Search - Title
+
+Ensures that a Document can be searched for via its `Title` field.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document` search page. | The `Document` search page is shown. |
+2 | Enter a partial value into the `Title` field. For example `Platform`. Click the `Search` button. | All documents with the value entered within the title are shown. |
+
+#### 4.8.2 Search - Meeting
+
+Ensures that a Document can be searched for via its `Meeting` field.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document` search page. | The `Document` search page is shown. |
+2 | Click on the `Meeting` dropdown list. | The drop down list is populated with all Meetings that have been held within the CMS. |
+3 | Select a `Meeting` value. Click the `Search` button. | All documents that have been submitted to the Meeting selected are shown. |
+
+#### 4.8.3 Search - Originator
+
+Ensures that a Document can be searched for via its `Originator` field.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document` search page. | The `Document` search page is shown. |
+2 | Click on the `Originator` dropdown list. | The dropdown list is populated with all Originators that are configured within the CMS. |
+3 | Select an `Originator` value. Click the `Search` button. | All documents that have been submitted by the Originator selected are shown.
+
+#### 4.8.4 Search - Types
+
+Ensures that a Document can be searched for via its `types` field.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document` search page. | The `Document` search page is shown. |
+2 | Click on the `Types` dropdown list. | The dropdown list is populated with all document types, excluding AC322 and Change Proposals. |
+3 | Select a `Type` value. Click the `Search` button. | All documents that have been submitted with the type selected are shown. |
+
 ### Voting - Movements
 
 ## 5 Voting
@@ -2879,7 +2927,7 @@ These tests ensure that AC/322 documents can be managed correctly.
 
 #### 6.1.1 AC/322 Document Details Form Validation
 
-This test ensures that validation of input fields on the AC/322 Document Details form behave correctly.
+This test ensures that validation of input fields on the AC/322 Document Details form function correctly.
 
 > Prerequisites:
 > - Section 2.1 (Request Access) must be completed.
