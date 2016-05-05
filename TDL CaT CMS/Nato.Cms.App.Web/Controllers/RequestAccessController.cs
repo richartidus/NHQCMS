@@ -6,6 +6,8 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Editors;
+using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
@@ -260,18 +262,28 @@ namespace Nato.Cms.App.Web.Controllers
                 "Id",
                 "Name");
 
-            model.Nations = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
+            model.Countries = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
             model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
             model.SupportStaffs = GetSupportStaffSelectList();
-
-            model.NatoNations = GetRepository<Community>().GetNatoCommunity().Nations;
 
             model.MilitaryServices = new SelectList(
                 GetRepository<MilitaryService>().Get()
                 .OrderBy(service => service.Name),
                 "Id",
                 "Name");
+
+            var natoCommunity = GetRepository<Community>().GetNatoCommunity();
+            model.Nationalities =
+                GetRepository<Nation>()
+                .Get()
+                .Select(nation => new DataSelectListItem
+                    {
+                        Value = nation.Id.ToString(),
+                        Text = nation.Name,
+                        DataAttributes = new Dictionary<string, string> { { "NatoMember", natoCommunity.Nations.Contains(nation).ToString() } }
+                    })
+                .OrderBy(nation => nation.Text);
 
             return model;
         }

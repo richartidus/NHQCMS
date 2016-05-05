@@ -1,0 +1,120 @@
+﻿using System.Collections.Generic;
+using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
+using Nato.Cms.Models.Domain;
+
+namespace Nato.Cms.App.Web.Models.Users
+{
+    /// <summary>
+    /// View model displaying details of a <see cref="User"/>.
+    /// </summary>
+    public class UserDetailsViewModel : CommonUserViewModelProperties
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UserDetailsViewModel"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for MVC binding.</remarks>
+        public UserDetailsViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UserDetailsViewModel"/> class.
+        /// </summary>
+        /// <param name="user">User to populate the model with.</param>
+        /// <remarks>Constructor does not populate SelectList properties.</remarks>
+        public UserDetailsViewModel(User user)
+        {
+            Id = user.Id;
+
+            Status = user.Status;
+            SubStatus = user.SubStatus;
+            RankTitle = user.NatoRankTitle.Name;
+            MilitaryServiceId = user.MilitaryService?.Id;
+            MilitaryService = user.MilitaryService?.Name;
+            LastName = user.LastName;
+            FirstName = user.FirstName;
+            Nationality = user.Nationality.Name;
+            Position = user.Position;
+
+            Email = user.Email;
+            AdditionalEmail = user.AdditionalEmail;
+            NsnDsn = user.NsnDsn;
+            Phone = user.Phone;
+            Fax = user.Fax;
+
+            AddressLine1 = user.AddressLine1;
+            AddressLine2 = user.AddressLine2;
+            AddressLine3 = user.AddressLine3;
+            City = user.City;
+            State = user.State;
+            ZipCode = user.ZipCode;
+            CountryId = user.Country.Id;
+
+            if (user.Status != User.Statuses.NATO)
+            {
+                Organisation = user.Organisation;
+            }
+
+            if (user.NatoRankTitle.RankOrTitle == NatoRankTitle.RankTitle.Rank)
+            {
+                RankId = user.NatoRankTitle.Id;
+            }
+            else
+            {
+                TitleId = user.NatoRankTitle.Id;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the ID of the user within the CMS database.
+        /// </summary>
+        public int Id { get; set; }
+
+        /// <summary>
+        /// Gets the rank / title of the user.
+        /// </summary>
+        /// /// <remarks>
+        /// This field cannot be updated and is used for views only.
+        /// </remarks>
+        [DisplayName("Rank / Title")]
+        public string RankTitle { get; private set; }
+
+        /// <summary>
+        /// Gets the Military Service of the user.
+        /// </summary>
+        /// /// <remarks>
+        /// This field cannot be updated and is used for views only.
+        /// </remarks>
+        [DisplayName("Military Service")]
+        public string MilitaryService { get; private set; }
+
+        /// <summary>
+        /// Gets the nationality of the user.
+        /// </summary>
+        /// <remarks>
+        /// This field cannot be updated and is used for views only.
+        /// </remarks>
+        public string Nationality { get; private set; }
+
+        /// <summary>
+        /// Gets the users email address.
+        /// </summary>
+        /// <remarks>
+        /// This field cannot be updated and is used for views only.
+        /// </remarks>
+        [DataType(DataType.EmailAddress)]
+        public string Email { get; private set; }
+
+        /// <summary>
+        /// Gets or sets the list of active accounts that the user has.
+        /// </summary>
+        public List<Account> Accounts { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the user this object represents is the same as the logged in user.
+        /// </summary>
+        public bool IsCurrentUser { get; set; }
+    }
+}
