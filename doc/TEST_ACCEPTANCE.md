@@ -2913,9 +2913,9 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click on the `Types` dropdown list. | The dropdown list is populated with all document types, excluding AC322 and Change Proposals. |
 3 | Select a `Type` value. Click the `Search` button. | All documents that have been submitted with the type selected are shown. |
 
-### Voting - Movements
-
 ## 5 Voting
+
+### Voting - Movements
 
 ## 6 IMS Document Management
 
