@@ -2665,34 +2665,121 @@ Step | Action | Expected Results | Success (Y/N)
 
 These tests ensure that the `My Submissions` page is updated with the submissions for a group.
 
-> Prerequisites: The user must have the relevant permissions to upload, request publish and approve a document.
+> Prerequisites: The user must have the relevant permissions to upload, request publish and approve a document. <br/> A meeting must be open to view the submissions at the meeting. <br/> Review previous tests for more information on how to create, request publishing, and publish a document.
 
 #### 4.6.1 Change Proposals - Draft
 
 Ensures that a Change Proposal that is placed into the Draft status is shown within the `Change Proposals` section in the `My Submissions` page.
 
-> Prerequisites: The user must have the permissions to create a change proposal.
+> Prerequisites: The user must have the permissions to create a Change Proposal.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Create a new Change Proposal. | The Change Proposal is created successfully. |
 2 | Navigate to the `My Submissions` page, found within the navigation bar for the group on the left side of the screen. | The `My Submissions` page is shown. |
-3 | Examine the `Change Proposals` section. | The Change Proposal created in step 1 is included within the list of change proposals. |
+3 | Examine the `Draft - Change Proposals` section. | The Change Proposal created in step 1 is included within the list of Change Proposals. |
 
 #### 4.6.2 Change Proposals - Approval Pending
 
 Ensures that a Change Proposal that is placed into the Approval Pending status is shown within the `Change Proposals` section in the `My Submissions` page.
 
-> Prerequisites: The user must have the permissions to create a change proposal.
+> Prerequisites: The user must have the permissions to create a Change Proposal and to request publishment of a Change Proposal.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a Change Proposal, and request publish for the document. |  The document is created successfully, and an email is sent to the Head of Delegation for the group. |
+2 | Navigate to the `My Submissions` page. | The `My Submissions` page is shown. |
+3 | Examine the `Approval Pending - Change Proposals` section. | The Change Proposal that was requested publishment in step 1 is included within the list of Change Proposals. |
+4 | Reject the Change Proposal created in step 1. Navigate back to the `My Submissions` page. | The Change Proposal has been removed from the `Approval Pending` section, and placed into the `Draft` section. |
+
 #### 4.6.3 Change Proposals - Approved
+
+Ensures that a Change Proposal that is published is shown within the `Change Proposals` section in the `My Submissions` page.
+
+> Prerequisites: The user must have the permissions to create a Change Proposal, to request publishment of a Change Proposal, and to publish a Change Proposal.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create and publish a Change Proposal. | The Change Proposal is created successfully. |
+2 | Navigate to the `My Submissions` page. | The `My Submissions` page is shown. |
+3 | Examine the `Approved` section. | The Change Proposal that was approved is included within the list of Change Proposals. |
+
 #### 4.6.4 Comment Sheets - Draft
+
+Ensures that a Comment Sheet that is placed into the Draft status is shown within the `Comment Sheets` section in the `My Submissions` page.
+
+> Prerequisites: The user must have the permissions to create a Comment Sheet.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create and publish a Change Proposal. Raise a draft Comment Sheet against the Change Proposal. | The Change Proposal and corresponding Comment Sheet is created successfully. |
+2 | Navigate to the `My Submissions` page, found within the navigation bar for the group on the left side of the screen. | The `My Submissions` page is shown. |
+3 | Examine the `Draft - Comment Sheets` section. | The Comment Sheet created in step 1 is included within the list of Change Proposals. |
+
 #### 4.6.5 Comment Sheets - Approval Pending
+
+Ensures that a Comment Sheet that is placed into the Approval Pending status is shown within the `Comment Sheets` section in the `My Submissions` page.
+
+> Prerequisites: The user must have the permissions to create a Comment Sheet and to request publishment of a Comment Sheet.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create and publish a Change Proposal. Raise a draft Comment Sheet against the Change Proposal and request publish for the Comment Sheet. |  The document is created successfully, and an email is sent to the Head of Delegation for the group. |
+2 | Navigate to the `My Submissions` page. | The `My Submissions` page is shown. |
+3 | Examine the `Approval Pending - Comment Sheets` section. | The Comment Sheet that was requested publishment in step 1 is included within the list of Comment Sheets. |
+4 | Reject the Comment Sheet created in step 1. Navigate back to the `My Submissions` page. | The Comment Sheet has been removed from the `Approval Pending` section, and placed into the `Draft` section. |
+
 #### 4.6.6 Comment Sheets - Approved
+
+Ensures that a Comment Sheet that is published is shown within the `Comment Sheet` section in the `My Submissions` page.
+
+> Prerequisites: The user must have the permissions to create a Comment Sheet, to request publishment of a Comment Sheet and to publish a Comment Sheet
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create and publish a Change Proposal. Raise and publish a Comment Sheet against the Change Proposal. | The Change Proposal and Comment Sheet are created successfully. |
+2 | Navigate to the `My Submissions` page. | The `My Submissions` page is shown. |
+3 | Examine the `Approved` section. | The Comment Sheet that was approved is included within the list of Comment Sheets. |
+
 #### 4.6.7 Documents - Draft
+
+Ensures that a document that is placed into the Draft status is shown within the `Documents` section in the `My Submissions` page. A `Document` is classed as any document that is *Not* a Change Proposal or Comment Sheet.
+
+> Prerequisites: The user must have the permissions to create a standard Document.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create a document (For example, a Working Paper), and leave it in the `Draft` status. | The document is created successfully. |
+2 | Navigate to the `My Submissions` page, found within the navigation bar for the group on the left side of the screen. | The `My Submissions` page is shown. |
+3 | Examine the `Documents` section. | The document created in step 1 is included within the list of documents. |
+
 #### 4.6.8 Documents - Approval Pending
+
+Ensures that a document that is placed into the Approval Pending status is shown within the `Documents` section in the `My Submissions` page. A `Document` is classed as any document that is *Not* a Change Proposal or Comment Sheet.
+
+> Prerequisites: The user must have the permissions to create a standard Document and to request publishment of a Document.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create and publish a Document. | The document is created successfully, and an email is sent to the Head of Delegation for the group. |
+2 | Navigate to the `My Submissions` page. | The `My Submissions` page is shown. |
+3 | Examine the `Approval Pending - Documents` section. | The document that was requested publishment in step 1 is included within the list of document. |
+4 | Reject the document created in step 1. Navigate back to the `My Submissions` page. | The Comment Sheet has been removed from the `Approval Pending` section, and placed into the `Draft` section. |
+
 #### 4.6.9 Documents - Approved
 
-### 4.7 Change Proposals
+Ensures that a document that is published is shown within the `Documents` section in the `My Submissions` page.
+
+> Prerequisites: The user must have the permissions to create a document, to request publishment of a document and to publish a document.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create and publish a Document. | The document is created successfully. |
+2 | Navigate to the `My Submissions` page. | The `My Submissions` page is shown. |
+3 | Examine the `Added Since Last Meeting` section. | The document that was approved is included within the list of Dcoument |
+
+### 4.7 Change Proposals Search
+### 4.8 Documents Search
 ### Voting - Movements
 
 ## 5 Voting
