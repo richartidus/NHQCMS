@@ -243,7 +243,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing updated values</param>
         private void UpdateGroupWithNewProperties(Group group, GroupViewModel model)
         {
-            group.GroupType = (GroupType)model.GroupType;
+            group.GroupType = model.GroupType.HasValue ? model.GroupType.Value : GroupType.None;
             group.DocumentPrefix = model.DocumentPrefix ?? string.Empty;
             group.Name = model.Name;
             if (model.ParentId != null)
@@ -372,7 +372,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 group = new CapabilityTeam(viewModel.Name, viewModel.Id)
                 {
-                    GroupType = (GroupType)viewModel.GroupType,
+                    GroupType = viewModel.GroupType.HasValue ? viewModel.GroupType.Value : GroupType.None,
                     DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
                 };
             }
@@ -380,7 +380,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 group = new NhqGroup(viewModel.Name, viewModel.Id)
                 {
-                    GroupType = (GroupType)viewModel.GroupType,
+                    GroupType = viewModel.GroupType.HasValue ? viewModel.GroupType.Value : GroupType.None,
                     DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
                 };
             }
