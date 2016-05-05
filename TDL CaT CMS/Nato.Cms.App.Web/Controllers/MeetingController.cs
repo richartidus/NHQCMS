@@ -6,11 +6,12 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Meetings;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Common;
-using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Logging;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
@@ -47,7 +48,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = GetRepository<Group>().Get(id);
                 var currentMeeting = GetGroupCurrentMeetingIfExists(group);
-                var viewModel = new MeetingIndexViewModel { GroupId = @group.Id, GroupName = @group.Name };
+                var viewModel = new MeetingListViewModel { GroupId = @group.Id, GroupName = @group.Name };
                 view = View("Index", viewModel);
                 var meetingsForGroup = GetRepository<Meeting>().Get(group);
                 viewModel.Meetings = meetingsForGroup.Select(ConvertToViewModel);
@@ -247,16 +248,9 @@ namespace Nato.Cms.App.Web.Controllers
                         GetCurrentUser().Nationality)
             };
 
-            var originatorsChoice =
-                GetRepository<AgendaReleasability>().Get(a => a.Meeting.Id == model.Id).FirstOrDefault();
-
             model.OriginatorsChoice = originatorsChoiceViewModelModal;
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
-
-            var meeting = GetRepository<Meeting>().Get(model.Id);
-
-            model.MeetingStatus = meeting.Status;
 
             var view = View("Update", model);
             return view;
