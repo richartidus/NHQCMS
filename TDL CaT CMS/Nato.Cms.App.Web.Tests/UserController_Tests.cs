@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
+using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Tests
@@ -43,7 +44,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdatePostAction_ModelStateError_Test()
         {
-            var model = new UserViewModel(); // We need something to pass to the Update method.
+            var model = new UserDetailsViewModel(); // We need something to pass to the Update method.
 
             var controller = GetControllerWithMockRepos();
             controller.ModelState.AddModelError("TestError", "TestError");
@@ -59,7 +60,7 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void UpdatePostAction_InvalidModel_Test()
         {
-            var model = new UserViewModel();
+            var model = new UserDetailsViewModel();
 
             var controller = GetControllerWithMockRepos();
 

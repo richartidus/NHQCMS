@@ -1,9 +1,9 @@
-﻿@using Nato.Cms.App.Web.Helpers
+﻿@using Nato.Cms.App.Web.Extensions
 @using CmsUser = Nato.Cms.Models.Domain.User
 
-@model Nato.Cms.App.Web.Models.UserViewModel
+@model Nato.Cms.App.Web.Models.Users.UserDetailsViewModel
 @{
-    ViewBag.Title = "Update";
+    ViewBag.Title = "Update My Account";
 }
 
 <h2>@ViewBag.Title</h2>
@@ -60,18 +60,24 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.NationId)
-                @Html.DropDownListFor(model => model.NationId, Model.Nations, string.Empty, new { @class = "form-control", @disabled = "disabled", @title = "Nationality cannot be changed." })
-                @Html.ValidationMessageFor(model => model.NationId)
+                @Html.LabelFor(model => model.Nationality)
+                @Html.TextBoxFor(model => model.Nationality, new
+                {
+                    @class = "form-control",
+                    @readonly = true,
+                    data_toggle = "tooltip",
+                    data_placement = "top",
+                    title = "This field cannot be changed."
+                })
             </div>
 
-            <div class="form-group">
+            <div class="form-group hide">
                 @Html.LabelFor(model => model.Organisation)
                 @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Organisation)
             </div>
 
-            <div class="form-group">
+            <div class="form-group hide">
                 @Html.LabelFor(model => model.Position)
                 @Html.TextBoxFor(model => model.Position, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Position)
@@ -82,8 +88,14 @@
             <h4>Contact</h4>
             <div class="form-group">
                 @Html.LabelFor(model => model.Email)
-                @Html.TextBoxFor(model => model.Email, new { @class = "form-control", @readonly = true })
-                @Html.ValidationMessageFor(model => model.Email)
+                @Html.TextBoxFor(model => model.Email, new
+                {
+                    @class = "form-control",
+                    @readonly = true,
+                    data_toggle = "tooltip",
+                    data_placement = "top",
+                    title = "This field cannot be changed."
+                })
             </div>
 
             <div class="form-group">
@@ -92,8 +104,8 @@
                 @Html.ValidationMessageFor(model => model.AdditionalEmail)
             </div>
 
-            <div class="form-group hide">
-                @Html.LabelFor(model => model.NsnDsn)
+            <div class="form-group">
+                @Html.LabelFor(model => model.NsnDsn) <small class="optional-tag">Optional</small>
                 @Html.TextBoxFor(model => model.NsnDsn, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.NsnDsn)
             </div>
@@ -144,7 +156,7 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.State)
+                @Html.LabelFor(model => model.State) <small class="optional-tag">Optional</small>
                 @Html.TextBoxFor(model => model.State, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.State)
             </div>
@@ -157,202 +169,53 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.CountryId)
-                @Html.DropDownListFor(model => model.CountryId, Model.Nations, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.CountryId, Model.Countries, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.CountryId)
             </div>
         </div>
 
         <div class="col-md-12">
             <hr/>
-            <button class="btn btn-primary pull-right" type="submit">Save Changes <span class="glyphicon glyphicon-save" style="padding-left: 5px;"></span></button>
+
+            @Html.ActionLink("Cancel", "Details", new { controller = "User", Model.Id }, new { @class = "btn btn-default" })
+            <button class="btn btn-primary pull-right" type="submit">Save Changes</button>
         </div>
     }
 </div>
 
 @section Scripts {
-    @Scripts.Render("~/bundles/jqueryval")
-    @Scripts.Render("~/bundles/formatter")
-
     @(Html.GetEnums<CmsUser.Statuses>())
     @(Html.GetEnums<CmsUser.SubStatuses>())
+    @(Html.GetEnums<CmsUser.NatoOrganisations>())
 
-    <script>
-        /// <field name="statusInput" type="Object">jQuery object of the Status input element.</field>
-        var statusInput;
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/formatter")
+    @Scripts.Render("~/bundles/UserDetailsFormHandlers")
 
-        /// <field name="subStatusInput" type="Object">jQuery object of the SubStatus input element.</field>
-        var subStatusInput;
+    <script type="text/javascript">
+        function getUserDetailInputs() {
+            /// <summary>Creates an object of inputs to be passed to a UserDetailsEditor.</summary>
+            /// <returns type="Object">Object containing jQuery objects for each input element.</returns>
+            /// <remarks>This object is created in the page so Razor can be used for the IDs.</remarks>
 
-        /// <field name="rankInput" type="Object">jQuery object of the Rank input element.</field>
-        var rankInput;
+            return {
+                status: $("#@Html.IdFor(model => model.Status)"),
+                subStatus: $("#@Html.IdFor(model => model.SubStatus)"),
+                rank: $("#@Html.IdFor(model => model.RankId)"),
+                title: $("#@Html.IdFor(model => model.TitleId)"),
+                organisation: $("#@Html.IdFor(model => model.Organisation)"),
+                position: $("#@Html.IdFor(model => model.Position)"),
+                militaryService: $("#@Html.IdFor(model => model.MilitaryServiceId)")
+            };
+        }
 
-        /// <field name="titleInput" type="Object">jQuery object of the Title input element.</field>
-        var titleInput;
+        $(document).ready(function () {
+            /// <summary>Initialises the editor for handling user detail inputs.</summary>
 
-        /// <field name="nsnInput" type="Object">jQuery object of the NSN/DSN input element.</field>
-        var nsnInput;
+            $('[data-toggle="tooltip"]').tooltip();
 
-        /// <field name="militaryServiceInput" type="Object">jQuery object of the Military Service input element.</field>
-        var militaryServiceInput;
-
-        $(document).ready(function() {
-            /// <summary>Runs initialisation functions once the DOM is ready.</summary>
-
-            assignInputsToVars();
-            showInputsWithValues();
-            bindEventHandlers();
+            var formHandler = new CoreUserDetailsFormHandler(getUserDetailInputs());
+            formHandler.initialiseEditor();
         });
-
-        function assignInputsToVars() {
-            /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
-
-            statusInput = $("#@Html.IdFor(model => model.Status)");
-            subStatusInput = $("#@Html.IdFor(model => model.SubStatus)");
-            rankInput = $("#@Html.IdFor(model => model.RankId)");
-            titleInput = $("#@Html.IdFor(model => model.TitleId)");
-            nsnInput = $("#@Html.IdFor(model => model.NsnDsn)");
-            militaryServiceInput = $("#@Html.IdFor(model => model.MilitaryServiceId)");
-        }
-
-        function showInputsWithValues() {
-            /// <summary>Shows hidden status inputs that have data in them. For use on page load (e.g. when server returns form with model errors).</summary>
-
-            var inputsToCheck = [
-                subStatusInput,
-                rankInput,
-                titleInput,
-                nsnInput,
-                militaryServiceInput
-            ];
-
-            inputsToCheck.forEach(function(input) {
-                if (input.val() != "") {
-                    showAndRequireInput(input);
-                }
-            });
-        }
-
-        function bindEventHandlers() {
-            /// <summary>Attaches event handlers to DOM objects that need them.</summary>
-
-            statusInput.change(onStatusChange);
-            subStatusInput.change(onSubStatusChange);
-        }
-
-        function onStatusChange() {
-            /// <summary>Event handler for when the Status field is changed. Updates/hides/shows other inputs depending on selection.</summary>
-
-            resetStatusRelatedInputs(true, true);
-
-            var selectedStatus = getValueAsInt(statusInput);
-
-            switch (selectedStatus) {
-            case Enum.Statuses.Government:
-            case Enum.Statuses.NATO:
-                showAndRequireInput(subStatusInput);
-                showAndRequireInput(nsnInput);
-                break;
-            case Enum.Statuses.Military:
-                showAndRequireInput(rankInput);
-                showAndRequireInput(nsnInput);
-                break;
-            case Enum.Statuses.Industry:
-                showAndRequireInput(titleInput);
-                break;
-            }
-        }
-
-        function onSubStatusChange() {
-            /// <summary>Event handler for when the SubStatus field is changed. Updates/hides/shows other inputs depending on selection.</summary>
-
-            resetStatusRelatedInputs(false, false);
-
-            var selectedSubStatus = getValueAsInt(subStatusInput);
-
-            switch (selectedSubStatus) {
-            case Enum.SubStatuses.Military:
-                showAndRequireInput(rankInput);
-                showAndRequireInput(militaryServiceInput);
-                break;
-            case Enum.SubStatuses.Civilian:
-                showAndRequireInput(titleInput);
-                break;
-            }
-        }
-
-        function showAndRequireInput(input) {
-            /// <summary>Shows the passed input and makes it a required field.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field which is in the form group to show.</param>
-
-            changeFormGroupVisibility(input, true);
-            changeInputRequired(input, true);
-        }
-
-        function resetStatusRelatedInputs(includeSubStatus, includeNsn) {
-            /// <summary>Resets input fields related to the Status input field (excluding the Status input itself).</summary>
-            /// <param name="includeSubStatus" type="Boolean">True to also reset the SubStatus input, false to skip it.</param>
-            /// <param name="includeNsn" type="Boolean">True to also reset the NATO / National Communications Network input, false to skip it.</param>
-
-            var inputsToReset = [
-                rankInput,
-                titleInput,
-                militaryServiceInput
-            ];
-
-            if (includeSubStatus) {
-                inputsToReset.unshift(subStatusInput);
-            }
-
-            if (includeNsn) {
-                inputsToReset.push(nsnInput);
-            }
-
-            inputsToReset.forEach(function(input) {
-                changeFormGroupVisibility(input, false);
-                changeInputRequired(input, false);
-                clearInput(input);
-            });
-        }
-
-        function changeInputRequired(input, required) {
-            /// <summary>Sets whether the passed input is required or not.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field which needs to be required or not.</param>
-            /// <param name="required" type="Boolean">True to require the input, false otherwise.</param>
-
-            if (required) {
-                input.rules("add", "required");
-            } else {
-                input.rules("remove", "required");
-            }
-        }
-
-        function changeFormGroupVisibility(input, show) {
-            /// <summary>Hides or shows a form group by adding/removing the hide class to the passed inputs closest form-group classed element.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field which is in the form group to show or hide.</param>
-            /// <param name="show" type="Boolean">True to show the form group, false to hide it.</param>
-
-            var formGroup = input.closest(".form-group");
-
-            if (show) {
-                formGroup.removeClass("hide");
-            } else {
-                formGroup.addClass("hide");
-            }
-        }
-
-        function clearInput(input) {
-            /// <summary>Sets the value of the passed input to be empty.</summary>
-            /// <param name="input" type="Object">jQuery object of the input field to clear.</param>
-
-            input.val("");
-        }
-
-        function getValueAsInt(field) {
-            /// <summary>Gets the value of the passed input as an integer.</summary>
-            /// <param name="field" type="Object">jQuery object of the input field containing the value.</param>
-            /// <returns type="Number">Value of the field as an integer.</returns>
-
-            return parseInt(field.val());
-        }
     </script>
 }

@@ -129,6 +129,15 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new ScriptBundle("~/bundles/sprintf.js")
                 .Include("~/Scripts/sprintf.js-1.0.3/src/sprintf.js"));
+
+            bundles.Add(
+                new ScriptBundle("~/bundles/UserDetailsFormHandlers")
+                .Include("~/Scripts/UserDetailsFormHandlers/*.js"));
+
+            bundles.Add(
+                new ScriptBundle("~/bundles/es5-shim")
+                .Include("~/Scripts/es5-shim-4.5.8/es5-shim.js")
+                .Include("~/Scripts/es5-shim-4.5.8/es5-sham.js"));
         }
     }
 }

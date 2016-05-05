@@ -11,6 +11,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
@@ -31,7 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// <summary>
     /// Controller for working with User actions and views.
     /// </summary>
-    public class UserController : StandardMvcControllerBase<UserViewModel, User>
+    public class UserController : StandardMvcControllerBase<UserDetailsViewModel, User>
     {
         /// <summary>
         /// The length of the creation token.
@@ -226,36 +227,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var user = GetRepository<User>().Get(id);
 
-                var viewModel = new UserViewModel
-                {
-                    AddressLine1 = user.AddressLine1,
-                    AdditionalEmail = user.AdditionalEmail,
-                    City = user.City,
-                    CountryId = user.Country.Id,
-                    Email = user.Email,
-                    Fax = user.Fax,
-                    FirstName = user.FirstName,
-                    AddressLine2 = user.AddressLine2,
-                    Id = user.Id,
-                    LastName = user.LastName,
-                    NationId = user.Nationality.Id,
-                    NsnDsn = user.NsnDsn,
-                    Organisation = user.Organisation,
-                    Phone = user.Phone,
-                    Position = user.Position,
-                    RankId = user.NatoRankTitle.Id,
-                    RankTitleId = user.NatoRankTitle.Id,
-                    MilitaryServiceId = user.MilitaryService?.Id,
-                    MilitaryService = user.MilitaryService,
-                    State = user.State,
-                    Status = user.Status,
-                    AddressLine3 = user.AddressLine3,
-                    SubStatus = user.SubStatus,
-                    TitleId = user.NatoRankTitle.Id,
-                    ZipCode = user.ZipCode,
-                    RankTitle = user.NatoRankTitle.Name,
-                    Nationality = user.Nationality.Name
-                };
+                var viewModel = new UserDetailsViewModel(user);
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
 
                 var activeGroups = GetRepository<Account>().Get(
@@ -613,7 +585,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to the users detail page with message if successful, update form with errors otherwise.</returns>
         [HttpPost]
         [RequireUserIsCurrent("id")]
-        public override ActionResult Update(UserViewModel model)
+        public override ActionResult Update(UserDetailsViewModel model)
         {
             var result = default(ActionResult);
 
@@ -624,9 +596,6 @@ namespace Nato.Cms.App.Web.Controllers
                     var userRepository = GetRepository<User>();
                     var user = userRepository.Get(model.Id);
 
-                    // Prevent user from changing their own nationality by resetting it to their current nationality.
-                    model.NationId = user.Nationality.Id;
-
                     user = UpdateUser(user, model);
                     userRepository.Save(user);
 
@@ -636,6 +605,7 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (Exception ex)
                 {
                     ModelState.AddModelError(string.Empty, ex.Message);
+                    model = GetModelWithPopulatedSelectLists(model);
                     result = View("Update", model);
                 }
             }
@@ -664,7 +634,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">The view model to convert to a domain model.</param>
         /// <returns>Domain model of the passed UserViewModel.</returns>
-        protected override User ConvertToDomainModel(UserViewModel viewModel)
+        protected override User ConvertToDomainModel(UserDetailsViewModel viewModel)
         {
             throw new NotImplementedException();
         }
@@ -674,46 +644,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="entity">The user entity from the DB to convert.</param>
         /// <returns>View model of the User entity.</returns>
-        protected override UserViewModel ConvertToViewModel(User entity)
+        protected override UserDetailsViewModel ConvertToViewModel(User entity)
         {
-            var rankId = default(int);
-            var titleId = default(int);
-
-            if (entity.NatoRankTitle.RankOrTitle == NatoRankTitle.RankTitle.Rank)
-            {
-                rankId = entity.NatoRankTitle.Id;
-            }
-            else
-            {
-                titleId = entity.NatoRankTitle.Id;
-            }
-
-            var viewModel = new UserViewModel
-            {
-                Id = entity.Id,
-                FirstName = entity.FirstName,
-                LastName = entity.LastName,
-                RankId = rankId,
-                MilitaryServiceId = entity.MilitaryService?.Id,
-                TitleId = titleId,
-                NationId = entity.Nationality.Id,
-                NsnDsn = entity.NsnDsn,
-                Organisation = entity.Organisation,
-                Position = entity.Position,
-                Email = entity.Email,
-                AdditionalEmail = entity.AdditionalEmail,
-                Phone = entity.Phone,
-                Fax = entity.Fax,
-                AddressLine1 = entity.AddressLine1,
-                AddressLine2 = entity.AddressLine2,
-                AddressLine3 = entity.AddressLine3,
-                City = entity.City,
-                State = entity.State,
-                ZipCode = entity.ZipCode,
-                CountryId = entity.Country.Id
-            };
-
-            return viewModel;
+            return new UserDetailsViewModel(entity);
         }
 
         /// <summary>
@@ -722,7 +655,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model that can be used in the redirect.</param>
         /// <returns>Redirect to route action.</returns>
         /// <remarks>Users cannot be deleted, this is not implemented.</remarks>
-        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(UserViewModel model)
+        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(UserDetailsViewModel model)
         {
             throw new NotImplementedException();
         }
@@ -733,7 +666,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">The model to use in the view.</param>
         /// <returns>The prepared view.</returns>
         /// <remarks>Users cannot be deleted, this is not implemented.</remarks>
-        protected override ActionResult PrepareDeleteView(UserViewModel model)
+        protected override ActionResult PrepareDeleteView(UserDetailsViewModel model)
         {
             throw new NotImplementedException();
         }
@@ -743,7 +676,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The model to use to generate any views.</param>
         /// <returns>Redirect to index.</returns>
-        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(UserViewModel model)
+        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(UserDetailsViewModel model)
         {
             return RedirectToAction("Login");
         }
@@ -753,7 +686,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The view model to populate the view with.</param>
         /// <returns>View of the New page.</returns>
-        protected override ActionResult PrepareNewView(UserViewModel model)
+        protected override ActionResult PrepareNewView(UserDetailsViewModel model)
         {
             model = GetModelWithPopulatedSelectLists(model);
             return View(model);
@@ -764,7 +697,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The model to use to generate any views.</param>
         /// <returns>Redirect to index.</returns>
-        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(UserViewModel model)
+        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(UserDetailsViewModel model)
         {
             return RedirectToAction("Index");
         }
@@ -774,7 +707,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The view model that should be used to generate the view.</param>
         /// <returns>View of the update page.</returns>
-        protected override ActionResult PrepareUpdateView(UserViewModel model)
+        protected override ActionResult PrepareUpdateView(UserDetailsViewModel model)
         {
             ActionResult result;
 
@@ -786,33 +719,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var viewModel = new UserViewModel
-                {
-                    AddressLine1 = user.AddressLine1,
-                    AdditionalEmail = user.AdditionalEmail,
-                    City = user.City,
-                    CountryId = user.Country.Id,
-                    Email = user.Email,
-                    Fax = user.Fax,
-                    FirstName = user.FirstName,
-                    AddressLine2 = user.AddressLine2,
-                    Id = user.Id,
-                    LastName = user.LastName,
-                    MilitaryServiceId = user.MilitaryService?.Id,
-                    NationId = user.Nationality.Id,
-                    NsnDsn = user.NsnDsn,
-                    Organisation = user.Organisation,
-                    Phone = user.Phone,
-                    Position = user.Position,
-                    RankId = user.NatoRankTitle.Id,
-                    RankTitleId = user.NatoRankTitle.Id,
-                    State = user.State,
-                    Status = user.Status,
-                    AddressLine3 = user.AddressLine3,
-                    SubStatus = user.SubStatus,
-                    TitleId = user.NatoRankTitle.Id,
-                    ZipCode = user.ZipCode
-                };
+                var viewModel = new UserDetailsViewModel(user);
                 viewModel = GetModelWithPopulatedSelectLists(viewModel);
                 result = View("Update", viewModel);
             }
@@ -918,7 +825,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">The view model containing SelectLists to populate.</param>
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
-        private UserViewModel GetModelWithPopulatedSelectLists(UserViewModel model)
+        private UserDetailsViewModel GetModelWithPopulatedSelectLists(UserDetailsViewModel model)
         {
             model.Titles = new SelectList(
                 GetRepository<NatoRankTitle>().Get()
@@ -933,7 +840,7 @@ namespace Nato.Cms.App.Web.Controllers
                 "Id",
                 "Name");
 
-            model.Nations = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
+            model.Countries = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
             model.MilitaryServices = new SelectList(GetRepository<MilitaryService>().Get().OrderBy(service => service.Name), "Id", "Name");
 
@@ -991,7 +898,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Request Access data to get the ID from.</param>
         /// <returns>The RankTitleId from the passed view model.</returns>
-        private int GetRankTitleId(UserViewModel model)
+        private int GetRankTitleId(UserDetailsViewModel model)
         {
             var rankTitleId = default(int);
 
@@ -1035,31 +942,43 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="user">The User to update.</param>
         /// <param name="model">The view model containing the new data for the user.</param>
         /// <returns>Updated <see cref="User"/> model.</returns>
-        private User UpdateUser(User user, UserViewModel model)
+        private User UpdateUser(User user, UserDetailsViewModel model)
         {
-            var rankTitleId = GetRankTitleId(model);
-            var rankOrTitle = GetRepository<NatoRankTitle>().Get(rankTitleId);
-            var militaryService = model.MilitaryServiceId != null
-                ? GetRepository<MilitaryService>().Get(model.MilitaryServiceId.Value)
-                : null;
+            var rankOrTitle = GetRepository<NatoRankTitle>().Get(GetRankTitleId(model));
 
-            var nationality = GetRepository<Nation>().Get(model.NationId);
+            if (model.SubStatus == Cms.Models.Domain.User.SubStatuses.Military)
+            {
+                var militaryService = model.MilitaryServiceId != null
+                    ? GetRepository<MilitaryService>().Get(model.MilitaryServiceId.Value)
+                    : null;
+                user.MilitaryService = militaryService;
+            }
+            else
+            {
+                user.MilitaryService = null;
+            }
+
             var country = GetRepository<Nation>().Get(model.CountryId);
 
             user.Status = model.Status.Value;
             user.SubStatus = model.SubStatus;
 
-            user.MilitaryService = militaryService;
             user.NatoRankTitle = rankOrTitle;
             user.LastName = model.LastName;
             user.FirstName = model.FirstName;
-            user.Nationality = nationality;
 
-            user.Organisation = model.Organisation;
+            if (user.Status == Cms.Models.Domain.User.Statuses.NATO)
+            {
+                user.Organisation = user.AssociatedBody.Name;
+            }
+            else
+            {
+                user.Organisation = model.Organisation;
+            }
+
             user.Position = model.Position;
 
             user.AdditionalEmail = model.AdditionalEmail;
-
             user.NsnDsn = model.NsnDsn;
             user.Phone = model.Phone;
             user.Fax = model.Fax;

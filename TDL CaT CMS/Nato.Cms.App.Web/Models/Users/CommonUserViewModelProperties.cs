@@ -1,30 +1,26 @@
-﻿using System.Collections.Generic;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Users
 {
     /// <summary>
-    /// View model representing a user.
+    /// Properties used by all <see cref="User"/> view models.
     /// </summary>
-    public class UserViewModel
+    public abstract class CommonUserViewModelProperties
     {
-        /// <summary>
-        /// Gets or sets the ID of the user within the CMS database.
-        /// </summary>
-        public int Id { get; set; }
-
         /// <summary>
         /// Gets or sets the status the user belongs to.
         /// </summary>
         [Required]
+        [DisplayName("Working Entity")]
         public User.Statuses? Status { get; set; }
 
         /// <summary>
         /// Gets or sets the users sub-status within their status (e.g. Military, Civilian).
         /// </summary>
+        [DisplayName("Mil / Civ")]
         public User.SubStatuses? SubStatus { get; set; }
 
         /// <summary>
@@ -40,23 +36,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Title")]
         public int? TitleId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Id of the users rank or title.
-        /// </summary>
-        [Required]
-        public int RankTitleId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the rank/title of the user as a string. Used for views.
-        /// </summary>
-        [DisplayName("Rank / Title")]
-        public string RankTitle { get; set; }
-
-        /// <summary>
-        /// Gets or sets the nationality of the user as a string. Used for views.
-        /// </summary>
-        public string Nationality { get; set; }
 
         /// <summary>
         /// Gets or sets the last name of the user.
@@ -75,13 +54,6 @@ namespace Nato.Cms.App.Web.Models
         public string FirstName { get; set; }
 
         /// <summary>
-        /// Gets or sets the ID of the users nationality.
-        /// </summary>
-        [Required]
-        [DisplayName("Nationality")]
-        public int NationId { get; set; }
-
-        /// <summary>
         /// Gets or sets the organisation / company the user belongs to.
         /// </summary>
         [MaxLength(User.NAME_MAX_LENGTH)]
@@ -97,14 +69,6 @@ namespace Nato.Cms.App.Web.Models
         public string Position { get; set; }
 
         /// <summary>
-        /// Gets or sets the users email address.
-        /// </summary>
-        [Required]
-        [EmailAddress]
-        [MaxLength(255)]
-        public string Email { get; set; }
-
-        /// <summary>
         /// Gets or sets an additional email address for the user.
         /// </summary>
         [EmailAddress]
@@ -113,7 +77,7 @@ namespace Nato.Cms.App.Web.Models
         public string AdditionalEmail { get; set; }
 
         /// <summary>
-        /// Gets or sets the users NSN or DSN number.
+        /// Gets or sets the users NATO / National Communications Network number.
         /// </summary>
         [MaxLength(User.PHONE_MAX_LENGTH)]
         [RegularExpression(
@@ -129,7 +93,7 @@ namespace Nato.Cms.App.Web.Models
         [MaxLength(User.PHONE_MAX_LENGTH)]
         [RegularExpression(
             CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION,
-            ErrorMessage = "Phone numbers should be in an international format, excluding the + symbol.")]
+            ErrorMessage = "Phone number is only allowed in international format omitting (+). Format is: (country code)(area code)(number) without spaces.")]
         public string Phone { get; set; }
 
         /// <summary>
@@ -138,7 +102,7 @@ namespace Nato.Cms.App.Web.Models
         [MaxLength(User.PHONE_MAX_LENGTH)]
         [RegularExpression(
             CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION,
-            ErrorMessage = "Fax numbers should be in an international format, excluding the + symbol.")]
+            ErrorMessage = "Fax number is only allowed in international format omitting (+). Format is: (country code)(area code)(number) without spaces.")]
         public string Fax { get; set; }
 
         /// <summary>
@@ -192,16 +156,20 @@ namespace Nato.Cms.App.Web.Models
         public int CountryId { get; set; }
 
         /// <summary>
-        /// Gets or sets the ID of the NATO organisation the user belongs to.
+        /// Gets or sets the list of nations for country drop-down.
         /// </summary>
-        [DisplayName("NATO Organisation")]
-        public int? OrganisationId { get; set; }
+        public SelectList Countries { get; set; }
 
         /// <summary>
-        /// Gets or sets the ID of the associated body the user is associated with.
+        /// Gets or sets the list of <see cref="MilitaryService"/> entities for the Military Services drop-down.
         /// </summary>
-        [DisplayName("Associated Body")]
-        public int? AssociatedBodyId { get; set; }
+        public SelectList MilitaryServices { get; set; }
+
+        /// <summary>
+        /// Gets or sets the selected military service that the user is identified by.
+        /// </summary>
+        [DisplayName("Military Service")]
+        public int? MilitaryServiceId { get; set; }
 
         /// <summary>
         /// Gets or sets the list of NATO ranks for the rank drop-down.
@@ -212,46 +180,5 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the list of titles for the title drop-down.
         /// </summary>
         public SelectList Titles { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of nations for nationality drop-down.
-        /// </summary>
-        public SelectList Nations { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of organisations for the organisation drop-down.
-        /// </summary>
-        public SelectList Organisations { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of support staff for the support staff drop-down.
-        /// </summary>
-        public SelectList SupportStaffs { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of active accounts that the user has.
-        /// </summary>
-        public List<Account> Accounts { get; set; }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether the user this object represents is the same as the logged in user.
-        /// </summary>
-        public bool IsCurrentUser { get; set; }
-
-        /// <summary>
-        /// Gets or sets the military service the user is identified by.
-        /// </summary>
-        public MilitaryService MilitaryService { get; set; }
-
-        /// <summary>
-        /// Gets or sets the selected military service that the user is identified by.
-        /// </summary>
-        [Display(Name = "Military Service")]
-        public int? MilitaryServiceId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the list of <see cref="MilitaryService"/> entities that the user can choose from.
-        /// </summary>
-        public SelectList MilitaryServices { get; set; }
     }
 }
