@@ -2779,6 +2779,91 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Added Since Last Meeting` section. | The document that was approved is included within the list of Dcoument |
 
 ### 4.7 Change Proposals Search
+
+These tests ensure that the `Change Proposals` search functionality functions as intended. The `Change Proposal` search page can be found within the group section in the left sidebar.
+
+The page allows users of a group to search for all Change Proposals that were published, and provide search criteria to filter down the results.
+
+> Prerequisites: To access the `Change Proposal Search` page, the user must be logged in as a member to which the Change Proposals were
+
+#### 4.7.1 Search - Change Proposal Number
+
+Ensures that a Change Proposal can be searched for via its `Change Proposal Number` field.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
+2 | Enter a partial `Change Proposal Number` value, for example `141`. Click the `Search` button. | All Change Proposal documents with that partial change proposal number are shown. |
+
+#### 4.7.2 Search - Meeting
+
+Ensures that a Change Proposal can be searched for via its `Meeting` field.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
+2 | Clear all other query options, and click on the `Meeting` search field. | A dropdown list is shown of all meetings that have been held within the CMS for the group.|
+3 | Select a Meeting, and click the `Search` button. | All Change Proposal documents that were submitted at the meeting selected are shown. |
+
+#### 4.7.3 Search - Title
+
+Ensures that a Change Proposal can be searched for via its `Title` field.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
+2 | Clear all other query options, and enter a partial `Title` value, for example `Aircraft`. Click the `Search` button. | All Change Proposal documents that contains the `Title` value entered are shown. |
+
+#### 4.7.4 Search - Configuration Item
+
+Ensures that a Change Proposal can be searched for via its `Configuration Item` field.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
+2 | Clear all other query options, and click on the `Configuration Item` search field. | A dropdown list is shown of all Configuration Items that have been created within the CMS for the group. |
+3 | Select a Configuration Item, and click the `Search` button. | All Change Proposal documents that were submitted against the Configuration Item selected are shown. |
+
+#### 4.7.5 Search - Incorporated In
+
+Ensures that a Change Proposal can be searched for via its `Incoroporated In` field. The `Incorporated in` field is defined as the `Edition` of the `Configuration Item` selected.
+
+ Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
+2 | Clear all other query options, and select a `Configuration Item` that contains Editions. Click on the `Incorporated In` query field. | The dropdown list is populated with the Editions for the Configuration Item. |
+3 | Select an `Incorporated In` value. Click the `Search` button. | All Change Proposal documents that were submitted against the Edition selected are shown. |
+
+#### 4.7.6 Search - Originator
+
+Ensures that a Change Proposal can be searched for via its `Originator` field.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
+2 | Clear all other query options, and click on the `Originator` search field. | A dropdown list is shown of all Originator nations that have been created within the CMS for the group. |
+3 | Select an Originator, and click the `Search` button. | All Change Proposal documents that were submitted against the Orignator selected are shown. |
+
+#### 4.7.7 Search - Section
+
+Ensures that a Change Proposal can be searched for via its `Section` field. The `Section` is the voting status of the document, assigned by the Group Manager.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
+2 | Clear all other query options, and click on the `Sections` search field. | A list of Sections are shown within the drop down list, in the following order: <br/> 1. B <br/> 2. C <br/> 3. D <br/> 4. E <br/> 5. H <br/> 6. F <br/> 7. I <br/> 8. G <br/> 9. W. |
+
+#### 4.7.8 Search - Create Change Proposal
+
+Ensures that clicking the `Create Change Proposal` button navigates the user to the `Create Document` page.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
+2 | Click on the `Create Change Proposal` button. | User is taken to the `Create Document` page. |
+3 | Examine the `Selected Group` field. | The group is set to the current group. |
+4 | Examine the `Selected Document Type` field. | The `Document Type` is set to `Change Proposal`. |
+
 ### 4.8 Documents Search
 ### Voting - Movements
 
