@@ -3500,6 +3500,191 @@ Template | Required |
 
 ## 7 NTDLIP Module
 
+These tests ensure that the NTDLIP functionality is working as intended.
+
+The NTDLIP module is responsible for the creation, modification and viewing of `Data Link Implementations`, which are `Platforms` that implement `Data Links`.
+
+> Prerequisites: In order to access the NTDLIP functionality, the user must be a member of the `TDL CAT` group. The NTDLIP module is specific to the `TDL CAT` group.
+
+### 7.1 NTDLIP Search
+
+These tests ensure that the user can search for a particular Data Link Implmentation.
+
+#### 7.1.1 Search - Nation
+
+Ensures that the user can search for `Data Link Implementations`, using the `Nation` field within the `Query` section.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` permission associated to them.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `NTDLIP` page, found in the `TDL CAT` section within the navigation bar on the left side of the screen. | The `NTDLIP` page is shown. |
+2 | Examine the table in the center of the page. | The table contains all of the Data Link Implementations for the NTDLIP module. |
+3 | Click on the `Nation` field within the `Query` section. | A dropdown list is shown. The values within the dropdown list represent the Nations within the CMS. |
+4 | Select a `Nation` value, and click the `Search` button within the `Query` section. | The table showing the Data Link Implementations is updated. |
+5 | Examine the results table. | The Data Link Implementations all belong to the Nation selected in step 4. |
+
+#### 7.1.2 Search - Data Link
+
+Ensures that the user can search for `Data Link Implementations`, using the `Data Link` field within the `Query` section.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` permission associated to them.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Click on the `Data Link` field. | A dropdown list is shown. The values within the dropdown list represents the Data Links that Implementations are made of. |
+2 | Select a `Data Link` value, and click the `Search` button within the `Query` section. | The table showing the Data Link Implementations is updated. |
+3 | Within the results table, click on the `Details` button for an entry. | A modal is shown, showing the details of the Data Link Implementation. |
+4 | Examine the `Data Links` list. | The Data Link selected in step 2 is shown within the list of Data Links. |
+5 | Repeat steps `3 - 4` for the remaining entries in the table. | All entries within the results table include the Data Link selected in step 2. |
+
+#### 7.1.3 Search - Source Release - From
+
+Ensures that a user can search for `Data Link Implementations`, using the `Source Release - From` field within the `Query` section.
+
+The `Source Release` value is the `Source Release Date` of the Platform.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` permission associated to them.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Click on the `From` field, underneath the `Source Release` header. | A datepicker control is shown. |
+2 | Select a date value, and click the `Search` button within the `Query` section. | The table showing the Data Link Implementations is updated. |
+3 | Within the results table, click on the `Details` button for an entry. | A modal is shown, showing the details of the Data Link Implementation. |
+4 | Examine the `Source Release Date` value. | The value is greater than the date specified in step 2. |
+5 | Repeat steps `3 - 4` for the remaining entries in the table. | All entries within the results table have a greater `Source Release Date` than the value specified in step 2. |
+
+#### 7.1.4 Search - Source Release - To
+
+Ensures that a user can search for `Data Link Implementations`, using the `Source Release - To` field within the `Query` section.
+
+The `Source Release` value is for the `Source Release Date` of the Platform.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` permission associated to them.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Click on the `To` field, underneath the `Source Release` header. | A datepicker control is shown. |
+2 | Select a date value within the `To` field. Select a value that is greater within the `From` field. Click the `Search` button. | A message is shown stating that the Source Release `To` value cannot be lesser than the `From` value. |
+3 | Clear the `Source Release - From` value, and enter a `Source Release - To` value. Click the `Search` button. | The table showing the Data Link Implementations is updated. |
+4 | Within the results table, click on the `Details` button for an entry. | A modal is shown, showing the details of the Data Link Implementation. |
+5 | Examine the `Source Release Date` value. | The value is lesser than the date specified in step 3. |
+6 | Repeat steps `4 - 5` for the remaining entries in the table. | All entries within the results table have a greater `Source Release Date` than the value specified in step 3. |
+7 | Enter a value into the `Source Release - From` value, and click the `Search` button within the `Query` section.  | The table showing the Data Link Implementations is updated. |
+8 | Within the results table, click on the `Details` button for an entry. | A modal is shown, showing the details of the Data Link Implementation. |
+9 | Examine the `Source Release Date` value. | The value is lesser than the `Source Release - To` value specified in step 3, and greater than the `Source Release - From` value specified in step 7. |
+
+#### 7.1.5 Search - Text Search
+
+Ensures that a user can search for `Data Link Implementations`, using the `Text Search` field within the `Query` section.
+
+The `Text Search` field can be used to search for an Implementation's `Platform`, `Role`, `Version`, or `Comments`.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` permission associated to them.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Enter a value into the `Text Search` field which would represent a `Platform` name (Example - `Apache`). Click the `Search` button. | The table showing the Data Link Implementations is updated. |
+2 | Within the results table, click on the `Details` button for an entry. | A modal is shown, showing the details of the Data Link Implementation. |
+3 | Examine the `Platform`, `Role`, `Version` and `Comment` fields. | One of the fields contains the text specified in step 2. |
+4 | Repeat steps `2 - 3` for the remaining entries in the table. | All entries within the results table have a `Platform`, `Role`, `Version` or `Comment` field containing the text entered in step 2. |
+
+#### 7.1.6 Search - Data Link In Service - From
+
+Ensures that a user can search for `Data Link Implementations`, using the `Data Link In Service - From` field within the `Query` section.
+
+The `Data Link In Service` value represents the `Start Year` and `End Year` values for the Data Link Implementation.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` permission associated to them.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Enter an alphabetical value into the `Data Link In Service - From` (Example - `'Ninety Ninety Four'`). Click the `Search` button. | An error is shown stating that the value has to be a numerical value. |
+2 | Enter a negative value into the `Data Link In Service - From` field (Example - `'-1994'`). Click the `Search` button. | An error is shown stating that the value must be a positive value. |
+3 | Enter a valid year value (Example `'2004'`). Click the `Search` button. | The table showing the Data Link Implementations is updated. |
+4 | Within the results table, click on the `Details` button for an entry. | A modal is shown, showing the details of the Data Link Implementation. |
+5 | Examine the `Start Year` and `End Year` values. | The `Data Link In Service - From` value entered in step 3 is between these two values. |
+6 | Repeat steps `4 - 5` for the remaining entries in the table. | All entries within the results table have a `Start Year` and `End Year` that encloses the value entered in step 3. |
+
+#### 7.1.7 Search - Data Link In Service - To
+
+Ensures that a user can search for `Data Link Implementations`, using the `Data Link In Service - To` field within the `Query` section.
+
+The `Data Link In Service` value represents the `Start Year` and `End Year` values for the Data Link Implementation.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` permission associated to them.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Enter an alphabetical value into the `Data Link In Service - To` (Example - `'Ninety Ninety Four'`). Click the `Search` button. | An error is shown stating that the value has to be a numerical value. |
+2 | Enter a negative value into the `Data Link In Service - To` field (Example - `'-1994'`). Click the `Search` button. | An error is shown stating that the value must be a positive value. |
+3 | Enter a valid year value (Example `'2004'`). Click the `Search` button. | The table showing the Data Link Implementations is updated. |
+4 | Within the results table, click on the `Details` button for an entry. | A modal is shown, showing the details of the Data Link Implementation. |
+5 | Examine the `Start Year` and `End year` values. | The `Data Link In service - To` value entered in step 3 is between these two values. |
+
+#### 7.1.8 Search - Export
+
+Ensures that a user can produce a .CSV export of the search results within the `NTDLIP` module.
+
+The contents of the export shows the Data Link Implementations for each platform.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, create a search query within the `Query` section. Click the `Search` button. | The table showing the Data Link Implementations is updated. |
+2 | With entries within the results table, click on the `Export` button within the `Query` section. | A .CSV file is downloaded. |
+3 | Examine the .CSV file. | The CSV file contains all of the Data Link Implementations shown within the results table. |
+
+### 7.2 Data Link Management
+
+These tests ensure that the Data Link Management functionality within the NTDLIP module functions correctly.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group.
+
+#### 7.2.1 Add Data Link
+
+Ensures that a user can add a new Data Link to be used by the NTDLIP module.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, click on the `Manage Data Links` button. | The `Manage Data Links` page is shown. All of the Data Links registered within the CMS are shown in the list of Data Links. |
+2 | Click on the `New` button at the top of the screen. | The `New Data Link` page is shown. |
+3 | Click the `Save` button, without entering a `Name` value. | An error message is shown stating that a `Name` is required. |
+4 | Click on the `Categories` field. | A dropdown list is shown, with all of the Categories registered within the CMS shown. |
+5 | Enter a value into the `Name` field. Click the `Save` button. | The `Mange Data Links` page is shown. The Data Link created in step 4 is shown within the list of Data Links. |
+
+#### 7.2.2 Edit Data Link
+
+Ensures that a user can edit a Data Link that has been created.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, click on the `Manage Data Links` button. | The `Manage Data Links` page is shown. All of the Data Links registered within the CMS are shown in the list of Data Links. |
+2 | Click on the `Manage` link for a Data Link that has been created previously. | The `Edit Data Link` page is shown. The details of the Data Link are shown. |
+3 | Remove the text from the `Name` field and click the `Save` button. | An error message is shown stating that the `Name` field is required. |
+4 | Change the `Name` and `Category` field. Click the `Save` button. | The `Manage Data Links` page is shown. The Data Link's properties have been updated and are shown within the results table. |
+
+#### 7.2.3 Delete Data Link
+Ensures that a user can delete a Data Link that has been created.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, click on the `Manage Data Links` button. | The `Manage Data Links` page is shown. All of the Data Links registered within the CMS are shown in the list of Data Links. |
+2 | Click on the `Manage` link for a Data Link that has been created previously. | The `Edit Data Link` page is shown for the Data Link. The details of the Data Link are shown. |
+3 | Click on the `Delete` button. | The `Delete Data Link` page is shown, requesting confirmation of the delete operation. |
+4 | Click on the `Cancel` button. | The user is returned to the `Edit Data Link` page. |
+5 | Click on the `Delete` button, and the `Delete` button for the confirmation screen. | The user is returned to the `Manage Data Links` page. The Data Link deleted is no longer included within the list of Data Links on the screen. |
+
+### 7.3 Platform Management
+#### 7.3.1 Add Platform
+#### 7.3.2 View Platform Details
+#### 7.3.3 Edit Platform Details
+
 ## 8 Notifications Module
 
 These tests ensure that the notification modules of the CMS work correctly.
