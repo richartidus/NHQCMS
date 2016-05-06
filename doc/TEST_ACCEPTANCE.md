@@ -3681,9 +3681,79 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Click on the `Delete` button, and the `Delete` button for the confirmation screen. | The user is returned to the `Manage Data Links` page. The Data Link deleted is no longer included within the list of Data Links on the screen. |
 
 ### 7.3 Platform Management
+
+These tests ensure that the management of Platforms functions as intended.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group.
+
 #### 7.3.1 Add Platform
+
+Ensures that a user can add a new Platform to the NTDLIP module.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, click on the `New Platform` button. | The `Add New Platform` page is shown. |
+2 | Leave all fields blank, and click the `Save Platform` button. | Error messages are shown stating that the `Name` field is required, and that the `Retirement Year` and `Source Release Date` fields must be between `'1900'` and `'9999'`.
+3 | Click on the `Service` field. | A dropdown list is shown. The dropdown list contains all of the Services for use within the NTDLIP. |
+4 | Click on the `Role Name` field. | A dropdown list is shown. The dropdown list contains all of the Roles for use within the NTDLIP. |
+5 | Within the `Link Details` section, click on the `Data Link` field. | A dropdown list is shown, containing all of the Data Links that are registered within the CMS. |
+6 | Click on the `Priority` field. | A dropdown list is shown, containing all of the Priorities that can be associated to a Data Link. |
+7 | Complete the `Platform Details` section, providing a `Name`, and a valid `Retirement Year` and `Source Release Date`. Within the `Link Details` section, select a `Data Link` and `Priority`, and click the `Add` button. | An error message is shown stating that the `Start Year` and `End Year` must be between `'1900'` and `'9999'`. |
+8 | Change the `Start Year` and `End Year` to be between the values of `'1900'` and `'9999'`. Click the `Add` button. | The Data Link is added to the `Data Links` list box on the left of the section. |
+9 | Click on the Data Link created in step 8. Click on the `Remove` button. | The Data Link highlighted is removed from the list of Data Links. |
+10 | Re-add the Data Link, and click the `Save Platform` button. | The `NTDLIP` is shown. The Platform created is shown within the table of Data Link Implementations. |
+
 #### 7.3.2 View Platform Details
+
+Ensures that a user can view the details of a Platform that has already been created within the CMS.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, click on the `Details` button for a Platform that is of the Nation that the current user is logged in as. For example, if the `Nation` of the Platform is `NATO`, make sure that the user is a member of a Support Staff. | The `View Platform` modal is shown. |
+2 | Examine the `View Platform` modal. | All of the fields are active and can be modified. |
+3 | Return to the `NTDLIP` page, and click on the `Details` button for a Platform that is not of the Nation that the current user is logged in as. | The `View Platform` modal is shown. |
+4 | Examine the `View Platform` modal. | All of the fields are inactive, except for the `Data Links` select list. |
+5 | If applicable, select a Data Link within the `Data Links` select list. | The details of the Data Link are shown within the readonly `Data Link`, `Priority`, `Start Year` and `End Year`. |
+
 #### 7.3.3 Edit Platform Details
+
+Ensures that a user can edit the details of a Platform that has already been created within the CMS.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group. The user must also be of the same Nation as the Platform's Nation. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, click on the `Details` button for a Platform that is of the Nation that the current user is logged in as. For example, if the `Nation` of the Platform is `NATO`, make sure that the user is a member of a Support Staff. | The `View Platform` modal is shown. |
+2 | Remove the value within the `Name` field. Click the `Save Platform` button. | An error message is shown stating that the `Name` field is required. |
+3 | Remove the `Retirement Year` and `Source Release Date` values. Click the `Save Platform` button. | An error message is shown stating that the `Retirement Year` and `Source Release Date` fields are required. |
+4 | Re-enter the `Retirement Year` and `Source Release Date` values. Insert a `Name` value, and click the `Save Platform` button. | A message is shown stating that the Platform and Data Link Implementation was updated successfully. |
+5 | Return to the `NTDLIP` page, and refresh the page. | The Data Link has been updated with the `Name` value specified in step 4. |
+6 | Click on the `Details` button for a Data Link Implementation. | The `View Platform` modal is shown. |
+7 | If applicable, click on the name of one of the Data Links within the `Data Links` select list. | The `Data Link`, `Priority`, `Start Year` and `End Year` values are updated with details of the Data Link selected. The `Remove Link` and `Save Link` buttons are shown. |
+8 | With a Data Link selected, click the `Remove Link` button. | The Data Link is removed from the list of Data Links. A message is shown asking for the user to Save the platform to confirm the deletion. |
+9 | Provide new `Data Link`, `Priority`, `Start Year` and `End Year` values, and click the `Add Link` button. | The Data Link is added to the `Data Links` select list. A message is shown asking the user to Save the platform to confirm. |
+10 | Click on the `Save Platform` button. A message is shown stating that the `Platform` and corresponding `Data Link Implementations` have been saved successfully. |
+11 | Return to the `NTDLIP` page and refresh the screen. | The Data Link saved in step 10 is shown to be updated within the results table. |
+12 | Click on the `Details` button for the Data Link updated in step 10. | The details for the Data Link are shown. |
+13 | Examine the Data Link details. | The details are as were saved in step 10. |
+
+#### 7.3.4 Delete Platform Details
+
+Ensures that a user can delete a Platform.
+
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group. The user must also be of the same Nation as the Platform's Nation. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `NTDLIP` page, click on the `Details` button for a Platform that is of the Nation that the current user is logged in as. For example, if the `Nation` of the Platform is `NATO`, make sure that the user is a member of a Support Staff. | The `View Platform` modal is shown. |
+2 | Click on the `Delete Platform` button. | A confirmation modal is shown requesting confirmation of deletion. |
+3 | Click the `No` button. | The `View Platform` modal is shown again. |
+4 | Click the `Delete Platform` button, and the `Yes` button within the confirmation modal. | The user is returned to the `NTDLIP` page. A message is shown stating that the Platform was deleted successfully. |
+5 | Examine the results table. | The platform that was deleted in step 4 is not present within the results table. |
 
 ## 8 Notifications Module
 
