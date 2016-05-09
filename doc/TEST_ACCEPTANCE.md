@@ -3884,6 +3884,18 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Check random permissions in the permission matrix. Click `Save`. | Changes are saved and screen reloads. The permissions that were checked remain checked. |
 4 | Un-check the permissions that were checked in step 3. Click `Save`. | Changes are saved and screen reloads. None of the permissions are checked. |
 
+### 9.2 Denied Global Permissions
+
+This section ensures that permissions denied via the Permissions Matrix work correctly. Each test in this section must be repeated using different user accounts with the following roles:
+
+* Group Manager
+* Head of Delegation
+* User
+* Limited Head of Delegation
+* Limited User
+
+> Prerequisite: A new user account has been created for each of the following roles: Group Manager, Head of Delegation, User, Limited Head of Delegation, Limited User, Industry (see section 2.1).
+
 ## Results
 ### Test Failures
 
