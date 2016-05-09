@@ -3896,6 +3896,61 @@ This section ensures that permissions denied via the Permissions Matrix work cor
 
 > Prerequisite: A new user account has been created for each of the following roles: Group Manager, Head of Delegation, User, Limited Head of Delegation, Limited User, Industry (see section 2.1).
 
+#### 9.2.1 Change Proposal Comment Sheets: Check Out/In Draft
+
+This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.5.4](#454-comment-sheets-check-in). | A comment sheet is created and checked out to the current user. | | | | |
+2 | Log in to the system as a super user. Ensure the `Change Proposal Comment Sheets: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the comment sheet created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. | | | | |
+4 | Log in to the system as a super user. Ensure the `Change Proposal Comment Sheets: Check Out/In Draft` permission in the `Permission Matrix` is checked for the role currently being tested. Click `Save`. | Permission is enabled for the current role being tested. | | | | |
+5 | Log in to the system using the same user used in step 1. Navigate to the document details for the comment sheet created in step 1. Click `Discard Check Out`. | Document details are shown. The status is Checked In. | | | | |
+6 | Log in to the system as a super user. Ensure the `Change Proposal Comment Sheets: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. Click `Save`. | Permission is disabled for the current role being tested. | | | | |
+7 | Log in to the system using the same user used in step 1. Navigate to the document details for the comment sheet created in step 1. | Document details are shown. `Check Out` button does not exist. | | | | |
+
+#### 9.2.2 Change Proposal Comment Sheets: Generate New Comment Sheets
+
+This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform steps 1 - 3 of [test 4.5.1](#451-comment-sheets-create-single-document-change-proposal). | A change proposal is created and published. The details for the published proposal are shown. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Generate New Comment Sheets` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. Click `New Comment`. | Permission Denied screen is shown. | | | | |
+
+#### 9.2.3 Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets
+
+This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform steps 1 - 4 of [test 4.5.7](#457-comment-sheets-approve-publish). | A change proposal is created and published. The details for the published proposal are shown. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. | | | | |
+
+#### 9.2.4 Change Proposal Comment Sheets: Raise New Revision
+
+This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.5.7](#457-comment-sheets-approve-publish). | A change proposal and associated comment sheet are created and published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Raise New Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet published in step 1. | Document details are shown. `New Revision` button is shown. | | | | |
+4 | Click `New Revision`. | Permission Denied screen is shown. | | | | |
+
+#### 9.2.5 Change Proposal Comment Sheets: Request Publish
+
+This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform steps 1 - 3 of [test 4.5.6](#456-comment-sheets-request-publish). | A change proposal is created and published. A comment sheet is created and ready to be published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Request Publish` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet created in step 1. | Document details are shown. There is no `Request Publish` button. | | | | |
+
 ## Results
 ### Test Failures
 
