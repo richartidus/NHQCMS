@@ -3868,6 +3868,22 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | In the nav bar click `Administration` > `Permissions Matrix`. | The Permissions Matrix Management screen is shown. Enabled permissions are shown with a green table cell and a checked checkbox. |
 
+#### 9.1.2 Update Permission Matrix
+
+This test ensures that the permissions matrix can be updated correctly.
+
+> Prerequisites:
+> - User must be logged in to the system (see test 1.1.1).
+> - User must have the Super User role.
+> - User has navigated to the `Permission Matrix Management` view (see test 9.1.1).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Check all permissions in the permission matrix. Click `Save`. | Changes are saved and screen reloads. All of the permissions are checked. |
+2 | Un-check all permissions in the permission matrix. Click `Save`. | Changes are saved and screen reloads. None of the permissions are checked. |
+3 | Check random permissions in the permission matrix. Click `Save`. | Changes are saved and screen reloads. The permissions that were checked remain checked. |
+4 | Un-check the permissions that were checked in step 3. Click `Save`. | Changes are saved and screen reloads. None of the permissions are checked. |
+
 ## Results
 ### Test Failures
 
