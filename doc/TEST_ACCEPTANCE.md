@@ -3848,6 +3848,26 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Repeat steps 1 and 2, setting the `Email Notifications` setting to On for each group. | All groups have `Email Notifications` set to On. |
 5 | Create a notification (see test 8.1.1 or 8.1.2). | Notification is created and shown in the nav bar. Navigating to the `Notifications` page (see test 8.1.3) shows the notification. An email is sent to the user for the notification. |
 
+## 9 Permissions Module
+
+These tests ensure that the permission modules of the CMS work correctly.
+
+### 9.1 Permissions Matrix Management
+
+These tests ensure that the Permissions Matrix can be managed correctly.
+
+#### 9.1.1 View Permission Matrix
+
+This test ensures that the user can navigate to the permissions matrix view.
+
+> Prerequisites:
+> - User must be logged in to the system (see test 1.1.1).
+> - User must have the Super User role.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `Administration` > `Permissions Matrix`. | The Permissions Matrix Management screen is shown. Enabled permissions are shown with a green table cell and a checked checkbox. |
+
 ## Results
 ### Test Failures
 
