@@ -3991,6 +3991,18 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.10 Change Proposals: Check Out/In Draft
 
+This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.4.4](#444-check-in-document-change-proposal). | A change proposal is created and checked out to the current user. | | | | |
+2 | Log in to the system as a super user. Ensure the `Change Proposals: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. | | | | |
+4 | Log in to the system as a super user. Ensure the `Change Proposals: Check Out/In Draft` permission in the `Permission Matrix` is checked for the role currently being tested. Click `Save`. | Permission is enabled for the current role being tested. | | | | |
+5 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. Click `Discard Check Out`. | Document details are shown. The status is Checked In. | | | | |
+6 | Log in to the system as a super user. Ensure the `Change Proposals: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. Click `Save`. | Permission is disabled for the current role being tested. | | | | |
+7 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. | Document details are shown. `Check Out` button does not exist. | | | | |
+
 #### 9.2.11 Change Proposals: Create Change Proposal
 
 #### 9.2.12 Change Proposals: Manage Configuration Items
