@@ -2204,6 +2204,15 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
+### 4.4A Configuration Items
+
+#### 4.4A.1 Add Configuration Item
+#### 4.4A.2 Edit Configuration Item
+#### 4.4A.3 Delete Configuration Item
+#### 4.4A.4 Add Configuration Item Edition
+#### 4.4A.5 Delete Configuration Item Edition
+#### 4.4A.6 Edit Configuration Item Edition
+
 ### 4.4 Change Proposals
 
 These tests ensure that the Document Management for the Presentation type is correct.
