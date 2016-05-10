@@ -4041,6 +4041,110 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.46 Voting: Vote on Change Proposals
 
+### 9.3 Granted Global Permissions
+
+This section ensures that permissions granted via the Permissions Matrix work correctly. Each test in this section must be repeated using different user accounts with the following roles:
+
+* Group Manager
+* Head of Delegation
+* User
+* Limited Head of Delegation
+* Limited User
+
+> Prerequisite: A new user account has been created for each of the following roles: Group Manager, Head of Delegation, User, Limited Head of Delegation, Limited User, Industry (see section 2.1).
+
+#### 9.3.1 Change Proposal Comment Sheets: Check Out/In Draft
+
+#### 9.3.2 Change Proposal Comment Sheets: Generate New Comment Sheets
+
+#### 9.3.3 Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets
+
+#### 9.3.4 Change Proposal Comment Sheets: Raise New Revision
+
+#### 9.3.5 Change Proposal Comment Sheets: Request Publish
+
+#### 9.3.6 Change Proposal Comment Sheets: View Drafts
+
+#### 9.3.7 Change Proposal Comment Sheets: View Metadata
+
+#### 9.3.8 Change Proposal Comment Sheets: View Published Revisions
+
+#### 9.3.9 Change Proposals: Change Proposal Search
+
+#### 9.3.10 Change Proposals: Check Out/In Draft
+
+#### 9.3.11 Change Proposals: Create Change Proposal
+
+#### 9.3.12 Change Proposals: Manage Configuration Items
+
+#### 9.3.13 Change Proposals: Manage Movements
+
+#### 9.3.14 Change Proposals: New Revision
+
+#### 9.3.15 Change Proposals: Publish or Reject Change Proposals
+
+#### 9.3.16 Change Proposals: Request Publish
+
+#### 9.3.17 Change Proposals: View Draft Change Proposals
+
+#### 9.3.18 Change Proposals: View Metadata
+
+#### 9.3.19 Change Proposals: View Published Change Proposals
+
+#### 9.3.20 DGWM: Check out/in draft DGWM document
+
+#### 9.3.21 DGWM: Create Document
+
+#### 9.3.22 DGWM: New DGWM Document Revision
+
+#### 9.3.23 DGWM: View Draft DGWM Document
+
+#### 9.3.24 DGWM: View Published DGWM Document Metadata
+
+#### 9.3.25 DGWM: View Published DGWM Document Revision
+
+#### 9.3.26 Documents: Check Out/In Draft
+
+#### 9.3.27 Documents: Create/Edit Draft Documents
+
+#### 9.3.28 Documents: Document Search
+
+#### 9.3.29 Documents: Publish or Reject Documents
+
+#### 9.3.30 Documents: Raise New Revision
+
+#### 9.3.31 Documents: Request Publish
+
+#### 9.3.32 Documents: View Action Item Status List
+
+#### 9.3.33 Documents: View Agenda
+
+#### 9.3.34 Documents: View Change Proposal Movement Record
+
+#### 9.3.35 Documents: View Draft Documents
+
+#### 9.3.36 Documents: View Metadata
+
+#### 9.3.37 Documents: View Published Documents
+
+#### 9.3.38 Groups: Manage Group
+
+#### 9.3.39 Meetings: Meeting Management
+
+#### 9.3.40 Meetings: Respond to Action Items
+
+#### 9.3.41 NTDLIP: List Management
+
+#### 9.3.42 NTDLIP: View/export NTDLIP
+
+#### 9.3.43 Submissions: View Submission Log
+
+#### 9.3.44 Voting: Manage Voting Periods
+
+#### 9.3.45 Voting: View Voting Results
+
+#### 9.3.46 Voting: Vote on Change Proposals
+
 ## Results
 ### Test Failures
 
