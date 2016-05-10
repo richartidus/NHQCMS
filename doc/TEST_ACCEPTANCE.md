@@ -3983,6 +3983,12 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.9 Change Proposals: Change Proposal Search
 
+This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.7.1](#471-search-change-proposal-number). | Permission Denied screen is shown. | | | | |
+
 #### 9.2.10 Change Proposals: Check Out/In Draft
 
 #### 9.2.11 Change Proposals: Create Change Proposal
