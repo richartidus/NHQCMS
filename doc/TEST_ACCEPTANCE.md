@@ -2204,6 +2204,15 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
+### 4.4A Configuration Items
+
+#### 4.4A.1 Add Configuration Item
+#### 4.4A.2 Edit Configuration Item
+#### 4.4A.3 Delete Configuration Item
+#### 4.4A.4 Add Configuration Item Edition
+#### 4.4A.5 Delete Configuration Item Edition
+#### 4.4A.6 Edit Configuration Item Edition
+
 ### 4.4 Change Proposals
 
 These tests ensure that the Document Management for the Presentation type is correct.
@@ -2559,7 +2568,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Navigate to the `Change Proposal Details` page for a Change Proposal that has had a Comment Sheet checked in to it. A user must have requested publishing for the Comment Sheet previously. The `Change Proposal Details` page is shown. |
 3 | Click on the `Details` button within the `Status` column for the Comment Sheet created in step 1. | The `Comment Sheet Details` page is shown. |
 4 | Examine the `Publish Status` field within the `Draft Revision` panel. | The status is set to `Awaiting Head of Delegation Approval`. |
-5 | Click on the `Publish` button. | An email is sent to all users of the Releasability nation for the document within the group, stating that document was checked in. The `Comment Sheet Details` page is shown. |
+5 | Click on the `Publish` button. | An email is sent to all users of the Releasability nation for the document within the group, stating that document was checked in. | The `Comment Sheet Details` page is shown. |
 6 | Examine the `Revisions` panel. | The revision published in step 5. |
 
 #### 4.5.8 Comment Sheets - Reject Publish
@@ -4286,97 +4295,121 @@ This section ensures that permissions granted via the Permissions Matrix work co
 
 > Prerequisite: A new user account has been created for each of the following roles: Group Manager, Head of Delegation, User, Limited Head of Delegation, Limited User, Industry (see section 2.1).
 
-#### 9.3.1 Change Proposal Comment Sheets: Check Out/In Draft
+#### 9.3.1 Change Proposal Comment Sheets: Check Out/In Draft - Granted
 
-#### 9.3.2 Change Proposal Comment Sheets: Generate New Comment Sheets
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.3.3 Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: Check Out/In Draft` permission in the `Permission Matrix` is checked for the role currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.1.5](#415-check-in-document-working-paper). | Document is checked in successfully.   | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.1.8](#418-check-out-document-working-paper). | Document is checked out successfully. | | | | |
 
-#### 9.3.4 Change Proposal Comment Sheets: Raise New Revision
+#### 9.3.2 Change Proposal Comment Sheets: Generate New Comment Sheets - Granted
 
-#### 9.3.5 Change Proposal Comment Sheets: Request Publish
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.3.6 Change Proposal Comment Sheets: View Drafts
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: Generate New Comment Sheets` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.5.1](#451-comment-sheets-create-single-document-change-proposal). | Comments sheet is created successfully. | | | | |
 
-#### 9.3.7 Change Proposal Comment Sheets: View Metadata
+#### 9.3.3 Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets - Granted
 
-#### 9.3.8 Change Proposal Comment Sheets: View Published Revisions
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.3.9 Change Proposals: Change Proposal Search
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in the `Permission Matrix` is checked for the roel that is currently being teste. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.5.7](#457-comment-sheets-approve-publish). | Comment Sheet is published successfully. | | | | |
 
-#### 9.3.10 Change Proposals: Check Out/In Draft
+#### 9.3.2 Change Proposal Comment Sheets: Generate New Comment Sheets - Granted
 
-#### 9.3.11 Change Proposals: Create Change Proposal
+#### 9.3.4 Change Proposal Comment Sheets: Raise New Revision - Granted
 
-#### 9.3.12 Change Proposals: Manage Configuration Items
+#### 9.3.5 Change Proposal Comment Sheets: Request Publish - Granted
 
-#### 9.3.13 Change Proposals: Manage Movements
+#### 9.3.6 Change Proposal Comment Sheets: View Drafts - Granted
 
-#### 9.3.14 Change Proposals: New Revision
+#### 9.3.7 Change Proposal Comment Sheets: View Metadata - Granted
 
-#### 9.3.15 Change Proposals: Publish or Reject Change Proposals
+#### 9.3.8 Change Proposal Comment Sheets: View Published Revision - Granteds
 
-#### 9.3.16 Change Proposals: Request Publish
+#### 9.3.9 Change Proposals: Change Proposal Search - Granted
 
-#### 9.3.17 Change Proposals: View Draft Change Proposals
+#### 9.3.10 Change Proposals: Check Out/In Draft - Granted
 
-#### 9.3.18 Change Proposals: View Metadata
+#### 9.3.11 Change Proposals: Create Change Proposal - Granted
 
-#### 9.3.19 Change Proposals: View Published Change Proposals
+#### 9.3.12 Change Proposals: Manage Configuration Items - Granted
 
-#### 9.3.20 DGWM: Check out/in draft DGWM document
+#### 9.3.13 Change Proposals: Manage Movements - Granted
 
-#### 9.3.21 DGWM: Create Document
+#### 9.3.14 Change Proposals: New Revision - Granted
 
-#### 9.3.22 DGWM: New DGWM Document Revision
+#### 9.3.15 Change Proposals: Publish or Reject Change Proposals - Granted
 
-#### 9.3.23 DGWM: View Draft DGWM Document
+#### 9.3.16 Change Proposals: Request Publish - Granted
 
-#### 9.3.24 DGWM: View Published DGWM Document Metadata
+#### 9.3.17 Change Proposals: View Draft Change Proposals - Granted
 
-#### 9.3.25 DGWM: View Published DGWM Document Revision
+#### 9.3.18 Change Proposals: View Metadata - Granted
 
-#### 9.3.26 Documents: Check Out/In Draft
+#### 9.3.19 Change Proposals: View Published Change Proposals - Granted
 
-#### 9.3.27 Documents: Create/Edit Draft Documents
+#### 9.3.20 DGWM: Check out/in draft DGWM document - Granted
 
-#### 9.3.28 Documents: Document Search
+#### 9.3.21 DGWM: Create Document - Granted
 
-#### 9.3.29 Documents: Publish or Reject Documents
+#### 9.3.22 DGWM: New DGWM Document Revision - Granted
 
-#### 9.3.30 Documents: Raise New Revision
+#### 9.3.23 DGWM: View Draft DGWM Document - Granted
 
-#### 9.3.31 Documents: Request Publish
+#### 9.3.24 DGWM: View Published DGWM Document Metadata - Granted
 
-#### 9.3.32 Documents: View Action Item Status List
+#### 9.3.25 DGWM: View Published DGWM Document Revision - Granted
 
-#### 9.3.33 Documents: View Agenda
+#### 9.3.26 Documents: Check Out/In Draft - Granted
 
-#### 9.3.34 Documents: View Change Proposal Movement Record
+#### 9.3.27 Documents: Create/Edit Draft Documents - Granted
 
-#### 9.3.35 Documents: View Draft Documents
+#### 9.3.28 Documents: Document Search - Granted
 
-#### 9.3.36 Documents: View Metadata
+#### 9.3.29 Documents: Publish or Reject Documents - Granted
 
-#### 9.3.37 Documents: View Published Documents
+#### 9.3.30 Documents: Raise New Revision - Granted
 
-#### 9.3.38 Groups: Manage Group
+#### 9.3.31 Documents: Request Publish - Granted
 
-#### 9.3.39 Meetings: Meeting Management
+#### 9.3.32 Documents: View Action Item Status List - Granted
 
-#### 9.3.40 Meetings: Respond to Action Items
+#### 9.3.33 Documents: View Agenda - Granted
 
-#### 9.3.41 NTDLIP: List Management
+#### 9.3.34 Documents: View Change Proposal Movement Record - Granted
 
-#### 9.3.42 NTDLIP: View/export NTDLIP
+#### 9.3.35 Documents: View Draft Documents - Granted
 
-#### 9.3.43 Submissions: View Submission Log
+#### 9.3.36 Documents: View Metadata - Granted
 
-#### 9.3.44 Voting: Manage Voting Periods
+#### 9.3.37 Documents: View Published Documents - Granted
 
-#### 9.3.45 Voting: View Voting Results
+#### 9.3.38 Groups: Manage Group - Granted
 
-#### 9.3.46 Voting: Vote on Change Proposals
+#### 9.3.39 Meetings: Meeting Management - Granted
+
+#### 9.3.40 Meetings: Respond to Action Items - Granted
+
+#### 9.3.41 NTDLIP: List Management - Granted
+
+#### 9.3.42 NTDLIP: View/export NTDLIP - Granted
+
+#### 9.3.43 Submissions: View Submission Log - Granted
+
+#### 9.3.44 Voting: Manage Voting Periods - Granted
+
+#### 9.3.45 Voting: View Voting Results - Granted
+
+#### 9.3.46 Voting: Vote on Change Proposals - Granted
 
 ## Results
 ### Test Failures
