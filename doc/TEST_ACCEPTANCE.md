@@ -4269,11 +4269,47 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.20 DGWM: Check out/in draft DGWM document - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform steps 1 - 4 of [test 6.1.2](#612-create-draft-ac322-agenda-document). | A document is created and checked out to the current user. | | | | |
+2 | Log in to the system as a super user. Ensure the `DGWM: Check out/in draft DGWM document` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. | | | | |
+4 | Log in to the system as a super user. Ensure the `DGWM: Check out/in draft DGWM document` permission in the `Permission Matrix` is checked for the role currently being tested. Click `Save`. | Permission is enabled for the current role being tested. | | | | |
+5 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. Click `Discard Check Out`. | Document details are shown. The status is Checked In. | | | | |
+6 | Log in to the system as a super user. Ensure the `DGWM: Check out/in draft DGWM document` permission in the `Permission Matrix` is unchecked for the role currently being tested. Click `Save`. | Permission is disabled for the current role being tested. | | | | |
+7 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. | Document details are shown. `Check Out` button does not exist. | | | | |
+
 #### 9.2.21 DGWM: Create Document - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `DGWM: Create Document` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform steps 1 - 3 of [test 6.1.2](#612-create-draft-ac322-agenda-document). | Permission Denied message is shown. | | | | |
 
 #### 9.2.22 DGWM: New DGWM Document Revision - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 - 4 of [test 6.1.4](#614-create-draft-ac322-document). | Document is created. | | | | |
+2 | Publish the document by following [test 6.7.6](#676-publish-document-review)
+2 | Log in to the system as a super user. Ensure the `DGWM: New DGWM Document Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. Click `New Revision`. | Permission Denied message is shown. | | | | |
+
 #### 9.2.23 DGWM: View Draft DGWM Document - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 - 4 of [test 6.1.4](#614-create-draft-ac322-document). | Document is created and has a checked in draft. | | | | |
+2 | Log in to the system as a super user. Ensure that the `DGWM: View Draft DGWM Document` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. There is no `View` button. | | | | |
 
 #### 9.2.24 DGWM: View Published DGWM Document Metadata - Denied
 
