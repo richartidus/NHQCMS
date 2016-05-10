@@ -4313,7 +4313,23 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.24 DGWM: View Published DGWM Document Metadata - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 - 4 of [test 6.1.4](#614-create-draft-ac322-document). | A change proposal is created and its details are shown. | | | | |
+2 | Log in to the system as a super user. Ensure that the `DGWM: View Published DGWM Document Metadata` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the document created in step 1. | Permission Denied screen is shown. | | | | |
+
 #### 9.2.25 DGWM: View Published DGWM Document Revision - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 6.7.6](#676-publish-document-review). | A document is created and published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `DGWM: View Published DGWM Document Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document published in step 1. Attempt to view the published document. | Permission Denied screen is shown. | | | | |
 
 #### 9.2.26 Documents: Check Out/In Draft - Denied
 
