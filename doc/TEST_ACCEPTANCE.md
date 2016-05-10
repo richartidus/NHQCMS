@@ -4072,9 +4072,9 @@ This section ensures that permissions denied via the Permissions Matrix work cor
 
 > Prerequisite: A new user account has been created for each of the following roles: Group Manager, Head of Delegation, User, Limited Head of Delegation, Limited User, Industry (see section 2.1).
 
-#### 9.2.1 Change Proposal Comment Sheets: Check Out/In Draft
+#### 9.2.1 Change Proposal Comment Sheets: Check Out/In Draft - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
