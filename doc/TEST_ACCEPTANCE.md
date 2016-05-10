@@ -4005,6 +4005,13 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.11 Change Proposals: Create Change Proposal
 
+This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: Create Change Proposal` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform steps 1 - 3 of [test 4.4.1](#441-create-document-change-proposal-upload-document). | Permission Denied message is shown. | | | | |
+
 #### 9.2.12 Change Proposals: Manage Configuration Items
 
 #### 9.2.13 Change Proposals: Manage Movements
