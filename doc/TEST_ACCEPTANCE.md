@@ -4086,9 +4086,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 6 | Log in to the system as a super user. Ensure the `Change Proposal Comment Sheets: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. Click `Save`. | Permission is disabled for the current role being tested. | | | | |
 7 | Log in to the system using the same user used in step 1. Navigate to the document details for the comment sheet created in step 1. | Document details are shown. `Check Out` button does not exist. | | | | |
 
-#### 9.2.2 Change Proposal Comment Sheets: Generate New Comment Sheets
+#### 9.2.2 Change Proposal Comment Sheets: Generate New Comment Sheets - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4096,9 +4096,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Generate New Comment Sheets` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. Click `New Comment`. | Permission Denied screen is shown. | | | | |
 
-#### 9.2.3 Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets
+#### 9.2.3 Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4106,9 +4106,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. | | | | |
 
-#### 9.2.4 Change Proposal Comment Sheets: Raise New Revision
+#### 9.2.4 Change Proposal Comment Sheets: Raise New Revision - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4117,9 +4117,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet published in step 1. | Document details are shown. `New Revision` button is shown. | | | | |
 4 | Click `New Revision`. | Permission Denied screen is shown. | | | | |
 
-#### 9.2.5 Change Proposal Comment Sheets: Request Publish
+#### 9.2.5 Change Proposal Comment Sheets: Request Publish - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4127,9 +4127,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Request Publish` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet created in step 1. | Document details are shown. There is no `Request Publish` button. | | | | |
 
-#### 9.2.6 Change Proposal Comment Sheets: View Drafts
+#### 9.2.6 Change Proposal Comment Sheets: View Drafts - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4137,9 +4137,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: View Drafts` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet created in step 1. | Document details are shown. There is no `View` button. | | | | |
 
-#### 9.2.7 Change Proposal Comment Sheets: View Metadata
+#### 9.2.7 Change Proposal Comment Sheets: View Metadata - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4147,9 +4147,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: View Metadata` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the comment sheet created in step 1. | Permission Denied screen is shown. | | | | |
 
-#### 9.2.8 Change Proposal Comment Sheets: View Published Revisions
+#### 9.2.8 Change Proposal Comment Sheets: View Published Revisions - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4157,17 +4157,17 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: View Published Revisions` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet published in step 1. Attempt to view the published document. | Permission Denied screen is shown. | | | | |
 
-#### 9.2.9 Change Proposals: Change Proposal Search
+#### 9.2.9 Change Proposals: Change Proposal Search - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in as a user with the role being tested. Perform step 1 of [test 4.7.1](#471-search-change-proposal-number). | Permission Denied screen is shown. | | | | |
 
-#### 9.2.10 Change Proposals: Check Out/In Draft
+#### 9.2.10 Change Proposals: Check Out/In Draft - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4179,84 +4179,84 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 6 | Log in to the system as a super user. Ensure the `Change Proposals: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. Click `Save`. | Permission is disabled for the current role being tested. | | | | |
 7 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. | Document details are shown. `Check Out` button does not exist. | | | | |
 
-#### 9.2.11 Change Proposals: Create Change Proposal
+#### 9.2.11 Change Proposals: Create Change Proposal - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals: Create Change Proposal` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform steps 1 - 3 of [test 4.4.1](#441-create-document-change-proposal-upload-document). | Permission Denied message is shown. | | | | |
 
-#### 9.2.12 Change Proposals: Manage Configuration Items
+#### 9.2.12 Change Proposals: Manage Configuration Items - Denied
 
-#### 9.2.13 Change Proposals: Manage Movements
+#### 9.2.13 Change Proposals: Manage Movements - Denied
 
-#### 9.2.14 Change Proposals: New Revision
+#### 9.2.14 Change Proposals: New Revision - Denied
 
-#### 9.2.15 Change Proposals: Publish or Reject Change Proposals
+#### 9.2.15 Change Proposals: Publish or Reject Change Proposals - Denied
 
-#### 9.2.16 Change Proposals: Request Publish
+#### 9.2.16 Change Proposals: Request Publish - Denied
 
-#### 9.2.17 Change Proposals: View Draft Change Proposals
+#### 9.2.17 Change Proposals: View Draft Change Proposals - Denied
 
-#### 9.2.18 Change Proposals: View Metadata
+#### 9.2.18 Change Proposals: View Metadata - Denied
 
-#### 9.2.19 Change Proposals: View Published Change Proposals
+#### 9.2.19 Change Proposals: View Published Change Proposals - Denied
 
-#### 9.2.20 DGWM: Check out/in draft DGWM document
+#### 9.2.20 DGWM: Check out/in draft DGWM document - Denied
 
-#### 9.2.21 DGWM: Create Document
+#### 9.2.21 DGWM: Create Document - Denied
 
-#### 9.2.22 DGWM: New DGWM Document Revision
+#### 9.2.22 DGWM: New DGWM Document Revision - Denied
 
-#### 9.2.23 DGWM: View Draft DGWM Document
+#### 9.2.23 DGWM: View Draft DGWM Document - Denied
 
-#### 9.2.24 DGWM: View Published DGWM Document Metadata
+#### 9.2.24 DGWM: View Published DGWM Document Metadata - Denied
 
-#### 9.2.25 DGWM: View Published DGWM Document Revision
+#### 9.2.25 DGWM: View Published DGWM Document Revision - Denied
 
-#### 9.2.26 Documents: Check Out/In Draft
+#### 9.2.26 Documents: Check Out/In Draft - Denied
 
-#### 9.2.27 Documents: Create/Edit Draft Documents
+#### 9.2.27 Documents: Create/Edit Draft Documents - Denied
 
-#### 9.2.28 Documents: Document Search
+#### 9.2.28 Documents: Document Search - Denied
 
-#### 9.2.29 Documents: Publish or Reject Documents
+#### 9.2.29 Documents: Publish or Reject Documents - Denied
 
-#### 9.2.30 Documents: Raise New Revision
+#### 9.2.30 Documents: Raise New Revision - Denied
 
-#### 9.2.31 Documents: Request Publish
+#### 9.2.31 Documents: Request Publish - Denied
 
-#### 9.2.32 Documents: View Action Item Status List
+#### 9.2.32 Documents: View Action Item Status List - Denied
 
-#### 9.2.33 Documents: View Agenda
+#### 9.2.33 Documents: View Agenda - Denied
 
-#### 9.2.34 Documents: View Change Proposal Movement Record
+#### 9.2.34 Documents: View Change Proposal Movement Record - Denied
 
-#### 9.2.35 Documents: View Draft Documents
+#### 9.2.35 Documents: View Draft Documents - Denied
 
-#### 9.2.36 Documents: View Metadata
+#### 9.2.36 Documents: View Metadata - Denied
 
-#### 9.2.37 Documents: View Published Documents
+#### 9.2.37 Documents: View Published Documents - Denied
 
-#### 9.2.38 Groups: Manage Group
+#### 9.2.38 Groups: Manage Group - Denied
 
-#### 9.2.39 Meetings: Meeting Management
+#### 9.2.39 Meetings: Meeting Management - Denied
 
-#### 9.2.40 Meetings: Respond to Action Items
+#### 9.2.40 Meetings: Respond to Action Items - Denied
 
-#### 9.2.41 NTDLIP: List Management
+#### 9.2.41 NTDLIP: List Management - Denied
 
-#### 9.2.42 NTDLIP: View/export NTDLIP
+#### 9.2.42 NTDLIP: View/export NTDLIP - Denied
 
-#### 9.2.43 Submissions: View Submission Log
+#### 9.2.43 Submissions: View Submission Log - Denied
 
-#### 9.2.44 Voting: Manage Voting Periods
+#### 9.2.44 Voting: Manage Voting Periods - Denied
 
-#### 9.2.45 Voting: View Voting Results
+#### 9.2.45 Voting: View Voting Results - Denied
 
-#### 9.2.46 Voting: Vote on Change Proposals
+#### 9.2.46 Voting: Vote on Change Proposals - Denied
 
 ### 9.3 Granted Global Permissions
 
