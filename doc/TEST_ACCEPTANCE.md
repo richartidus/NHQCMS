@@ -3961,6 +3961,86 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: View Drafts` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet created in step 1. | Document details are shown. There is no `View` button. | | | | |
 
+#### 9.2.7 Change Proposal Comment Sheets: View Metadata
+
+#### 9.2.8 Change Proposal Comment Sheets: View Published Revisions
+
+#### 9.2.9 Change Proposals: Change Proposal Search
+
+#### 9.2.10 Change Proposals: Check Out/In Draft
+
+#### 9.2.11 Change Proposals: Create Change Proposal
+
+#### 9.2.12 Change Proposals: Manage Configuration Items
+
+#### 9.2.13 Change Proposals: Manage Movements
+
+#### 9.2.14 Change Proposals: New Revision
+
+#### 9.2.15 Change Proposals: Publish or Reject Change Proposals
+
+#### 9.2.16 Change Proposals: Request Publish
+
+#### 9.2.17 Change Proposals: View Draft Change Proposals
+
+#### 9.2.18 Change Proposals: View Metadata
+
+#### 9.2.19 Change Proposals: View Published Change Proposals
+
+#### 9.2.20 DGWM: Check out/in draft DGWM document
+
+#### 9.2.21 DGWM: Create Document
+
+#### 9.2.22 DGWM: New DGWM Document Revision
+
+#### 9.2.23 DGWM: View Draft DGWM Document
+
+#### 9.2.24 DGWM: View Published DGWM Document Metadata
+
+#### 9.2.25 DGWM: View Published DGWM Document Revision
+
+#### 9.2.26 Documents: Check Out/In Draft
+
+#### 9.2.27 Documents: Create/Edit Draft Documents
+
+#### 9.2.28 Documents: Document Search
+
+#### 9.2.29 Documents: Publish or Reject Documents
+
+#### 9.2.30 Documents: Raise New Revision
+
+#### 9.2.31 Documents: Request Publish
+
+#### 9.2.32 Documents: View Action Item Status List
+
+#### 9.2.33 Documents: View Agenda
+
+#### 9.2.34 Documents: View Change Proposal Movement Record
+
+#### 9.2.35 Documents: View Draft Documents
+
+#### 9.2.36 Documents: View Metadata
+
+#### 9.2.37 Documents: View Published Documents
+
+#### 9.2.38 Groups: Manage Group
+
+#### 9.2.39 Meetings: Meeting Management
+
+#### 9.2.40 Meetings: Respond to Action Items
+
+#### 9.2.41 NTDLIP: List Management
+
+#### 9.2.42 NTDLIP: View/export NTDLIP
+
+#### 9.2.43 Submissions: View Submission Log
+
+#### 9.2.44 Voting: Manage Voting Periods
+
+#### 9.2.45 Voting: View Voting Results
+
+#### 9.2.46 Voting: Vote on Change Proposals
+
 ## Results
 ### Test Failures
 
