@@ -2206,12 +2206,88 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 4.4A Configuration Items
 
+These tests ensure that Configuration Item Management functions as intended.
+
+Configuration Items are standards of implementation, to which Change Proposal documents are raised against.
+
 #### 4.4A.1 Add Configuration Item
+
+Ensures that the user can add a Configuration Item to the CMS.
+
+> Prerequisites: The user must have the `Change Proposals: Manage Configuration Items` permission associated to them.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Configuration Items` page, found via the `Configuration Items` link within the side navigation bar. | The `Configuration Items` page is shown. A list of existing Configuration Items is shown. |
+2 | Click on the `New` link at the top of the page. | The `New Configuration Item` page is shown. |
+3 | Click on the `Create` button without entering any values into the `Name` and `Abbreviation` fields. | An error message is shown stating that a Name and Abbreviation is required. |
+4 | Enter a `Name` and `Abbreviation` value, select a `Custodian`, and click the `Create` button. | The `Configuration Items` page is shown. The newly created Configuration Item is shown within the list of existing Configuration Items. |
+
 #### 4.4A.2 Edit Configuration Item
+
+Ensures that the user can edit a Configuration Item that has already been created.
+
+> Prerequisites: The user must have the `Change Proposals: Manage Configuration Items` permission associated to them.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Configuration Items` page. | The `Configuration Items` page is shown. A list of existing Configuration Items is shown. |
+2 | Click on the `Name` link for a Configuration Item. | The `Update Configuration Item` page is shown, with the existing details of the Configuration Item. |
+3 | Remove the `Name` and `Abbreviation` values, and click the `Update` button. | An error message is shown stating that a Name and Abbreviation is required. |
+4 | Modify the `Name`, `Abbreviation` and `Custodian` values. Click the `Update` button. | The `Configuration Items` page is shown. The updated Configuration Item is shown within the list of existing Configuration Items.|
+
 #### 4.4A.3 Delete Configuration Item
+
+Ensures that the user can delete a Configuration Item that has already been created.
+
+> Prerequisites: The user must have the `Change Proposals: Manage Configuration Items` permission associated to them.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Configuration Items` page. | The `Configuration Items` page is shown. A list of existing Configuration Items is shown. |
+2 | Click on the `Delete` button for a Configuration Item. | A confirmation screen is shown, confirming the deletion of the Configuration Item. |
+3 | Click on the `Delete` button. | The `Configuration Items` page is shown. The Configuration Item deleted is no longer shown in the list of Configuration Items. |
+
 #### 4.4A.4 Add Configuration Item Edition
+
+Ensures that the user can add a Configuration Item Edition.
+
+> Prerequisites: The user must have the `Change Proposals: Manage Configuration Items` permission associated to them.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Configuration Items` page. | The `Configuration Items` page is shown. A list of existing Configuration Items is shown. |
+2 | Click on the `Editions` link for a Configuration Item. | The `Editions` page is shown, showing a list of Editions that are associated with the Configuration Item. |
+3 | Click on the `New` link. | The `New Configuration Item Edition` page is shown. |
+4 | Click on the `Create` button, without providing a `Name` value. | An error message is shown, stating that the `Name` field is required. |
+5 | Provide a `Name` value, and click the `Create` button. | The user is returned to the `Editions` page. The newly created Configuration Item Edition is shown within the list of Configuration Item Editions. |
+
 #### 4.4A.5 Delete Configuration Item Edition
+
+Ensures that the user can delete a Configuration Item Edition.
+
+> Prerequisites: The user must have the `Change Proposals: Manage Configuration Items` permission associated to them.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Configuration Items` page. | The `Configuration Items` page is shown. A list of existing Configuration Items is shown. |
+2 | Click on the `Editions` link for a Configuration Item that contains Editions. | The `Editions` page is shown, showing a list of Editions that are associated with the Configuration Item. |
+3 | Click on the `Delete` button for a Configuration Item. | A confirmation page is shown for deleting the Configuration Item. |
+4 | Click on the `Delete` button. | The `Editions` page is shown. The Configuration Item Edition deleted is no longer shown in the list of Configuration Item Editions. |
+
 #### 4.4A.6 Edit Configuration Item Edition
+
+Ensures that the user can edit a Configuration Item Edition.
+
+> Prerequisites: The user must have the `Change Proposals: Manage Configuration Items` permission associated to them.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Configuration Items` page. The `Configuration Items` page is shown. A list of existing Configuration Items is shown. |
+2 | Click on the `Editions` link for a Configuration Item that contains Editions. | The `Editions` page is shown, showing a list of Editiosn that are associated with the Configuration Item. |
+3 | Click on the `Name` link for a Configuration Item Edition. | The `Update Configuration Item Edition` page is shown. |
+4 | Remove the `Name` field value, and click the `Update` button. | An error message is shown stating that the `Name` field is required. |
+5 | Provide a `Name` field value, and click the `Update` button. | The `Editions` page is shown. The Edition edited is shown to be updated. |
 
 ### 4.4 Change Proposals
 
