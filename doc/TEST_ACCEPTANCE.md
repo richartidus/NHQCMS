@@ -3973,6 +3973,14 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.8 Change Proposal Comment Sheets: View Published Revisions
 
+This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.5.7](#457-comment-sheets-approve-publish). | A change proposal is created and published. A comment sheet is created and published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: View Published Revisions` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet published in step 1. Attempt to view the published document. | Permission Denied screen is shown. | | | | |
+
 #### 9.2.9 Change Proposals: Change Proposal Search
 
 #### 9.2.10 Change Proposals: Check Out/In Draft
