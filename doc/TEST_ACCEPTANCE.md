@@ -2913,9 +2913,185 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click on the `Types` dropdown list. | The dropdown list is populated with all document types, excluding AC322 and Change Proposals. |
 3 | Select a `Type` value. Click the `Search` button. | All documents that have been submitted with the type selected are shown. |
 
-## 5 Voting
+## 5 Voting Management
 
-### Voting - Movements
+These tests ensure that the Voting Management module functions as intended throughout the NATO CMS.
+
+Voting can only occur on Change Proposal Documents. The ability to manage the Voting Period, view Voting Information and to cast votes, is controlled by the Permissions Matrix. By default, the permissions are as follows:
+
+Role | Manage Voting Period | Cast Vote | View Voting Information | Manage Movements |
+:----|:-------|:-----------------|:------------:
+Administrator | No | No | Yes | No
+Group Manager | Yes | Yes | Yes | Yes |
+Head of Delegation | No | Yes | Yes | No |
+User | No | No | Yes | No |
+Limited Head of Delegation | No | No | Yes | No |
+Limted User | No | No | Yes | No |
+Industry | No | No | Yes | No |
+
+Voting is only available to Nations that are part of the NATO Organisation. Data Link Support Staff users cannot vote on documents.
+
+### 5.1 Voting Periods
+
+Ensures that a user can manage the Voting Period that the documents are submitted to.
+
+#### 5.1.1 Edit Document Association End
+
+Ensures that a user with the `Voting : Manage Voting Periods` permission can edit the `Document Association End Date` of a meeting.
+
+The `Document Association End Date` value indicates whether a Document submitted within the date period is automatically submitted for Voting.
+
+If the document is not submitted within the `Document Association End Date` value, then it must be manually added to the Voting Period for Voting.
+
+> Prerequisites: A meeting must be open for the `Document Assocation End` value to be changed for the meeting. The user must have the `Voting : Manage Voting Periods` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a user with the `Voting : Manage Voting Periods` permission, navigate to the `Voting Management` page. The page can be found in the left navigation bar, under the `(Group Name) Manager` section. | The `Voting Management` page is shown. |
+2 | Examine the `Details` table. | The table contains the details of the current Voting Period, and the `Document Voting Association End` date. |
+3 | Examine the `Documents` table. | The table contains the Documents that are currently available for Voting. |
+4 | Within the `Details` table, click on the `Edit Voting Period` link. | The `Edit Voting Period` page is shown. |
+5 | Change the `Document Voting Association End` value to be before the current date. Click the `Save Changes` button. | The `Voting Management` page is shown. |
+6 | Create and publish a Change Proposal document. Make a note of the document number. Return to the `Voting Management` page. | The Change Proposal is created successfully, but it is not added to the `Documents` table. This is because the document was not submitted within the `Document Association End` period. |
+7 | Return to the `Voting Management` page. Click on the `Edit Voting Period` link. | The `Edit Voting Period` page is shown. |
+8 | Change the `Document Voting Association End` value to be after the current date. Click the `Save Changes` button. | The `Voting Management` page is shown. |
+9 | Create and publish a Change Proposal document. Make a note of the document number. Return to the `Voting Management` page. | The Change Proposal is created successsfuly. The Change Proposal can be found within the `Documents` table, as it was submitted during the `Document Association End Date`. |
+
+#### 5.1.2 Edit Voting Period End
+
+Ensures that a user with the `Voting : Manage Voting Periods` permission can edit the `Voting Period` of a meeting.
+
+The `Voting Period` `Start` and `End` date values denote whether a Vote can be cast on the document.
+
+> Prerequisites: A meeting must be open for the `Voting Period Start` and `Voting Period End` values to be changed for the meeting. The user must have the `Voting : Manage Voting Periods` permission. A second user must have the `Voting : Vote on Change Proposals` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a user with the `Voting : Manage Voting periods` permission, navigate to the `Voting Management` page. The page can be found in the left navigation bar, under the `(Group Name) Manager` section. | The `Voting Management` page is shown. |
+2 | Within the `Details` table, click on the `Edit Voting Period` link. | The `Edit Voting Period` page is shown. |
+3 | Change the `Period End` value to be before the current date. Click the `Save Changes` button. | The `Voting Management` page is shown. The `Period End` field within the `Details` table is updated with the value provided. |
+4 | Make sure that Change Proposals are present within the `Documents` table. This can be achieved through automatic association `(See Previous Test)` or manual association `(See test 5.1.3)`. Log in as a user with the `Voting: Vote on Change Proposals` permission, and has a Nationality of a Nation that is of the NATO organisation. Click on the `Cast Votes` link, found within the left side navigation bar. | The `Cast Votes` page is shown. |
+5 | Examine the table shown within the page. | No documents are shown, as the Voting Period for the meeting has passed. |
+6 | Return to the `Voting Management` page, and modify the `Period End` value to be later than the current date. As a user with the required permissions, log in and navigate to the `Cast Votes` page. | The `Cast Votes` page is shown. |
+7 | Examine the table shown within the page. | The documents that were selected for Voting are now shown, as the current date is before the `Voting Period End` value. |
+
+#### 5.1.3 Add Document To Voting Period
+
+Ensures that a user with the `Voting : Manage Voting Periods` permission can manually associate a Change Proposal to a Voting Period.
+
+When a document cannot be associated to the Meeting, due to the `Document Voting Association` being earlier than the current date, the document can be manually assigned to the Meeting.
+
+The `Period End` for the meeting must still be later than the current date, in order to vote on the manually added Change Proposal.
+
+> Prerequisites: A meeting must be open for the `Voting Period Start` and `Voting Period End` values to be changed for the meeting. The user must have the `Voting : Manage Voting Periods` permission. A second user must have the `Voting : Vote on Change Proposals` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | As a user with the `Voting : Manage Voting periods` permission, navigate to the `Voting Management` page. The page can be found in the left navigation bar, under the `(Group Name) Manager` section. | The `Voting Management` page is shown. |
+2 | Within the `Details` table, click on the `Edit Voting Period` link. | The `Edit Voting Period` page is shown. |
+3 | Change the `Document Voting Association` value to before the current date. Click the `Save Changes` button. | The `Voting Management` page is shown. The `Document Voting Association End` field within the `Details` table is updated with the value provided. |
+4 | Create and publish a Change Proposal document. Return back to the `Voting Management` page. | The `Voting Management` page is shown. |
+5 | Examine the `Documents` table. | The Change Proposal created in step 4 is not included within the list of Documents, as it is not automatically associated. |
+6 | Click on the `Add Document to Voting Period` button. | A list of documents that are published, but not up for voting, are shown. |
+7 | Find the Change Proposal created in step 4. Click on the `Add To Votes` check box. Click on the `Submit Documents For Voting` button. | The `Voting Management` page is shown. |
+8 | Examine the `Documents` table. | The Change Proposal added to `Votes` in step 7 is shown within the `Documents` table. |
+9 | Log in as a user with the `Voting: Vote on Change Proposals` permission. Navigate to the `Cast Votes` page. | The `Cast Votes` page is shown, with a list of Change Proposals to vote on. |
+10 | Examine the list of Change Proposals displayed. | The Change Proposal manually added to the meeting in step 7 is shown. |
+
+### 5.2 Casting Votes
+
+These tests ensure that Casting Votes module functions as intended.
+
+Votes can be cast by users of any Nation that is part of the NATO organisation. The user must have the `Voting: Vote on Change Proposals` permission.
+
+#### 5.2.1 Cast Vote - Non NATO Nation
+
+Ensures that a user that is not of a NATO associated Nation cannot vote on NATO Change Proposals.
+
+> Prerequisites: The user must not be of a NATO associated Nation (For example, `Ireland`). The user must have the `Voting: Vote on Change Proposals` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `Voting Management` module, make sure that multiple Change Proposals are added to the Voting Period. | Multiple Change Proposals are added to the Voting Period. |
+2 | Log in as a user that is not of a NATO associated Nation, and has the `Voting: Vote on Change Proposals` permission. Navigate to the `Cast Votes` page. | The `Cast Votes` page is shown. |
+3 | Examine the `Cast Votes` page. A message is shown stating that there are no Documents awaiting votes. |
+
+#### 5.2.2 Cast Vote - NATO Nation
+
+Ensures that a user that is of a NATO associated Nation can vote on NATO Change Proposals.
+
+> Prerequisites: The user must be of a NATO associated Nation (For example, `United Kingdom`). The user must have the `Voting: Vote on Change Proposals` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Within the `Voting Management` module, make sure that multiple Change Proposals are added to the Voting Period. | Multiple Change Proposals are added to the Voting Period. |
+2 | Log in as a user that is of a NATO associated Nation, and has the `Voting: Vote on Change Proposals` permission. Navigate to the `Cast Votes` page. | The `Cast votes` page is shown. |
+3 | Examine the table shown under the `Documents Awaiting Votes` header. | A list of Change Proposals that are active within the Voting Period are shown. |
+4 | Click on the `Cast Votes` button, without selecting a Vote. | An error message is shown stating that at least 1 vote must be selected to proceed. \
+5 | Select a Vote for a Change Proposal, for example `C`. Make a note of the Change Proposal that the vote is being made for. Click the `Cast Votes` button. | A confirmation page is shown stating the vote that has been made. |
+6 | Do not select a Vote, and click the `Confirm Vote(s)` button. A confirmation modal is shown, stating how many votes are confirmed. Click the `Yes` button. | A message is shown stating that no votes have been confirmed. |
+7 | Confirm the vote, by clicking on the `Confirmed` checkbox for the Change Proposal. Click the `Yes` button within the confirmation modal. | The `Cast Votes` page is shown. |
+8 | Examine the vote section for the Change Proposal voted on in step 7. | The table cell containing the vote has been coloured green. Previous options (For example, '`B'` for a `'C'` vote), are coloured grey. |
+9 | Examine the `Current Vote` column value for the Change Proposal voted on in step 7. | The value is changed to the vote confirmed in step 7. |
+
+### 5.2 Voting Information
+
+These tests ensure that the Voting Information module functions as intended within the CMS.
+
+Voting Information can be viewed by any user with the `Voting: View Voting Results` permission.
+
+#### 5.2.1 View Voting Information
+
+Ensures that the user can view Voting Information for the current Group.
+
+> Prerequisites: A meeting has been opened. The user must have the `Voting: View Voting Results` permission and the `Cast Votes` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create and publish a Change Proposal, and cast a vote for the Change Proposal. Make a note of the Change Proposal, the user's Nation, and the exact vote cast. Click on the `Voting Information` link within the Group Navigation bar, on the left side of the screen. | The `Voting Information` page is shown. |
+2 | Examine the table used to display Voting Information. | The Change Proposal created and voted on in step 1 is shown within the table. The current `Section` is shown for the Change Proposal, as well as the vote that was made in step 1. |
+3 | Change the `Voting Period` field to be a previous Voting Period. | The `Voting Information` table is updated, to show the votes for the selected Voting Period. |
+
+### 5.3 Movements
+
+These tests ensure that the Movements module functions as intended within the CMS.
+
+Movements are assigned to a Change Proposal, typically at the end of a Meeting, to show what `Section` the document is in. This is often decided by the votes of each Nation within the group.
+
+#### 5.3.1 Adding a Movement
+
+Ensures that the user can view and add Movement information.
+
+> Prerequisites: A meeting has been opened. The user must have the `Change Proposals: Manage Movements` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create and publish a Change Proposal document. Navigate to the `Change Proposal Details` page for the document. Examine the `Movements` section. | A single Movement is present, with the `Section` `B` assigned to it. This is the first `Section` that a Change Proposal is assigned by default. |
+2 | Click on the `New Movement` button. | The `New Movement` modal is shown. |
+3 | Click the `Add` button, without changing any field values. | An error message is shown stating that the user must select a Movement and a Meeting. |
+4 | Click on the `Movement` drop down list. | The possible Movement values are shown, in the following order: `B`, `C`, `D`, `E`, `F`, `G`, `H`, `I`, `W`. |
+5 | Click on the `Meeting` drop down list. | The Meetings that have been held for the group within the CMS are shown. |
+6 | Select the current `Meeting`, and select the `C` Movement. Click on the `Add` button. | The modal is hidden, and the user is returned to the `Change Proposal Details` page. |
+7 | Examine the `Movements` section. | The Movement added in step 6 is shown within the table. |
+8 | Navigate to the `Change Proposal Search` page, found via the `Change Proposals` link via the navigation bar on the left side of the screen. | The `Change Proposals` search page is shown. |
+9 | Search for the Change Proposal that the Movement was created against in step 6. | The Change Proposal's details are shown within the `Results` table. |
+10 | Examine the `Section` value for the Change Proposal. | It is set to the value of the Movement assigned in step 6. |
+
+#### 5.3.2 Deleting a Movement
+
+Ensures that the user can delete Movement information.
+
+> Prerequisites: A meeting has been opened. The Change Proposal that the deletion of a Movement will occur for must have a Movement assigned to it. The user must have the `Change Proposals: Manage Movements` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create and publish a Change Proposal document. Add a Movement to the Change Proposal of Section `C`. | The Change Proposal and associated Movement are created successfully. |
+2 | Return to the `Change Proposal Details` page for the Change Proposal created in step 1. Within the `Movements` section, click on the `Delete` button for the `Movement` associated in step 1, containing the `Section` value of `C`. | A confirmation page is shown, confirming the deletion of the Movement. |
+3 | Click on the `Delete` button. | The user is returned to the `Change Proposal Details` page. |
+4 | Examine the `Movements` section. | The Movement deleted in step 3 is not shown within the list of Movements. |
+5 | Navigate to the `Change Proposal Search` page, found via the `Change Proposals` link via the navigation bar on the left side of the screen. | The `Change Proposals` search page is shown. |
+6 | Search for the Change Proposal that the Movement was deleted for in step 3. | The Change Proposal's details are shown within the `Results` table. |
+7 | Examine the `Section` value for the Change Proposal. | It is set to the Movement before the Movement that was deleted. In this case - `B`. |
 
 ## 6 IMS Document Management
 
