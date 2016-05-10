@@ -4221,13 +4221,51 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.15 Change Proposals: Publish or Reject Change Proposals - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.4.9](#449-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposals: Publish or Reject Change Proposals` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. | | | | |
+
 #### 9.2.16 Change Proposals: Request Publish - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.4.9](#449-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposals: Request Publish` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Request Publish` button is not shown on the page. | | | | |
 
 #### 9.2.17 Change Proposals: View Draft Change Proposals - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.4.3](#443-discard-check-out-change-proposal). | A change proposal is created and has a checked in draft. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposals: View Draft Change Proposals` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. There is no `View` button. | | | | |
+
 #### 9.2.18 Change Proposals: View Metadata - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.4.1](#441-create-document-change-proposal-upload-document). | A change proposal is created and its details are shown. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposals: View Metadata` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the document created in step 1. | Permission Denied screen is shown. | | | | |
+
 #### 9.2.19 Change Proposals: View Published Change Proposals - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.4.10](#4410-approve-publishing-of-a-document-change-proposal). | A change proposal is created and published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposals: View Published Change Proposals` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document published in step 1. Attempt to view the published document. | Permission Denied screen is shown. | | | | |
 
 #### 9.2.20 DGWM: Check out/in draft DGWM document - Denied
 
