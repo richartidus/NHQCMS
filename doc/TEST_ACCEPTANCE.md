@@ -57,7 +57,7 @@ Whilst performing the acceptance tests, the tester might discover an area of the
 
 ## 1. List Management
 
-### 1. Logging In/Out
+### 1.1 Logging In/Out
 > Prerequisite: Clean installation with seed data. Please ensure the following scripts have been run on the database, in the order specified:
 1. InstallationAndMigrationScript.sql
 2. NTDLIPMigrationScript.sql
