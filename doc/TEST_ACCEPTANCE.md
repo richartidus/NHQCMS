@@ -1200,7 +1200,7 @@ The agenda can be modified via an interface accessible to users with the `Meetin
 
 > Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
-### 3.2.1 Meeting Agenda - Manage Meeting
+#### 3.2.1 Meeting Agenda - Manage Meeting
 
 Ensure that a user can view the `Manage Meeting` page.
 
@@ -1210,7 +1210,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `Meetings` page for the group that was used in Module `3.2`. Click on the `View Meeting Reports` link for the meeting that was created. | The `Manage Meeting` view is shown. |
 
-### 3.2.2 Meeting Agenda - Manage Agenda
+#### 3.2.2 Meeting Agenda - Manage Agenda
 
 Ensure that a user can view the `Manage Agenda` page.
 
@@ -4442,6 +4442,13 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.12 Change Proposals: Manage Configuration Items - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: Manage Configuration Items` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform step 1 of [test 4.4A.1](#44a1-add-configuration-item). | `New` link is not shown. | | | | |
+
 #### 9.2.13 Change Proposals: Manage Movements - Denied
 
 This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
@@ -4658,29 +4665,124 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.34 Documents: View Change Proposal Movement Record - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: View Change Proposal Movement Record` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Navigate to a group's home page. Click `Change Proposal Status Record`. | Permission Denied screen is shown. | | | | |
+
 #### 9.2.35 Documents: View Draft Documents - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.1.5](#415-check-in-document-working-paper). | Document is created and has a checked in draft. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Documents: View Draft Documents` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. There is no `View` button. | | | | |
 
 #### 9.2.36 Documents: View Metadata - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.1.2](#412-create-document-working-paper-template-document). | A document is created and its details are shown. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Documents: View Metadata` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the document created in step 1. | Permission Denied screen is shown. | | | | |
+
 #### 9.2.37 Documents: View Published Documents - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | A document is created and published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Documents: View Published Documents` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document published in step 1. Attempt to view the published document. | Permission Denied screen is shown. | | | | |
 
 #### 9.2.38 Groups: Manage Group - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Groups: Manage Group` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Navigate to the `Web Content Management` view for a group. | Permission Denied screen is shown. | | | | |
+
 #### 9.2.39 Meetings: Meeting Management - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Meetings: Meeting Management` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform step 1 of [test 3.1.1](#311-meetings-view). | Permission Denied screen is shown. | | | | |
 
 #### 9.2.40 Meetings: Respond to Action Items - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Meetings: Respond to Action Items` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform steps 1 - 2 of [test 3.4.2](#342-action-item-status-list-respond). | Action Item Status List is shown. There are no `Action` buttons shown. | | | | |
+
 #### 9.2.41 NTDLIP: List Management - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `NTDLIP: List Management` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform step 1 of [test 7.1.1](#711-search-nation). | NTDLIP screen is shown. `New Platform` and `Manage Data Links` buttons are not shown. | | | | |
 
 #### 9.2.42 NTDLIP: View/export NTDLIP - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `NTDLIP: View/export NTDLIP` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform step 1 of [test 7.1.1](#711-search-nation). | NTDLIP screen is shown. | | | | |
+3 | Click `Export`. | Permission Denied screen is shown. | | | | |
+
 #### 9.2.43 Submissions: View Submission Log - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Submissions: View Submission Log` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Navigate to the `Meeting Submission Log` view for a group. | Permission Denied screen is shown. | | | | |
 
 #### 9.2.44 Voting: Manage Voting Periods - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Voting: Manage Voting Periods` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform step 1 of [test 5.1.1](#511-edit-document-association-end). | Permission Denied screen is shown. | | | | |
+
 #### 9.2.45 Voting: View Voting Results - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Voting: View Voting Results` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform step 1 of [test 5.2.1](#521-view-voting-information). | Permission Denied screen is shown. | | | | |
+
 #### 9.2.46 Voting: Vote on Change Proposals - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Voting: Vote on Change Proposals` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform steps 1 - 2 of [test 5.2.2](#522-cast-vote-nato-nation). | Permission Denied screen is shown. | | | | |
 
 ### 9.3 Granted Global Permissions
 
