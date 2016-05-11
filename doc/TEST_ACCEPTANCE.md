@@ -4595,6 +4595,13 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.38 Groups: Manage Group - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Groups: Manage Group` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Navigate to the `Web Content Management` view for a group. | Permission Denied screen is shown. | | | | |
+
 #### 9.2.39 Meetings: Meeting Management - Denied
 
 #### 9.2.40 Meetings: Respond to Action Items - Denied
