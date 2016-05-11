@@ -4604,7 +4604,21 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.39 Meetings: Meeting Management - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Meetings: Meeting Management` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform step 1 of [test 3.1.1](#311-meetings-view). | Permission Denied screen is shown. | | | | |
+
 #### 9.2.40 Meetings: Respond to Action Items - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Meetings: Respond to Action Items` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform steps 1 - 2 of [test 3.4.2](#342-action-item-status-list-respond). | Action Item Status List is shown. There are no `Action` buttons shown. | | | | |
 
 #### 9.2.41 NTDLIP: List Management - Denied
 
