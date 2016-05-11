@@ -1194,7 +1194,7 @@ The agenda can be modified via an interface accessible to Group Manager users.
 
 > Prerequisite: User must have the Group Manager role.
 
-### 3.2.1 Meeting Agenda - Manage Meeting
+#### 3.2.1 Meeting Agenda - Manage Meeting
 
 Ensure that a Group Manager can view the `Manage Meeting` page.
 
@@ -1202,7 +1202,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a Group Manager, navigate to the `Meetings` page for the group that was used in Module `3.2`. Click on the `View Meeting Reports` link for the meeting that was created. | The `Manage Meeting` view is shown. |
 
-### 3.2.2 Meeting Agenda - Manage Agenda
+#### 3.2.2 Meeting Agenda - Manage Agenda
 
 Ensure that a Group Manager can view the `Manage Agenda` page.
 
