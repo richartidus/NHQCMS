@@ -1120,15 +1120,17 @@ Step | Action | Expected Results | Success (Y/N)
 
 Meetings can be created and managed for a group, acessible via an interface to a user with the `Group Manager role.
 
->Prerequisite: User must have the Group Manager role.
+> Prerequisite: the user must have the `Meetings: Meeting Management` permission.
 
 #### 3.1.1 Meetings - View
 
-Ensure a Group Manager can view the list of meetings that have been held, and are planned.
+Ensure a user with the `Meetings: Meeting Management` permission can view the list of meetings that have been held, and are planned.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, navigate to `My Group` and select a group. On the left hand side navigation bar, click `Manage Meetings`. | The `Meetings` page is displayed, showing the current and previous meetings to be/have been held. This list may be empty if there are no previous meetings for the group. |
+1 | Navigate to `My Group` and select a group. On the left hand side navigation bar, click `Manage Meetings`. | The `Meetings` page is displayed, showing the current and previous meetings to be/have been held. This list may be empty if there are no previous meetings for the group. |
 2 | On the `Meetings` page, observe that the table contains the following headings: `Number`, `Start Date`, `End Date`, `Host`, `Location` and `Meeting Status`. Also observe that each column in the table is sortable. | The stated table headings are present within the table and each column is sortable.|
 3 | On the `Meetings` page, click the `New…` link. | The `New Meeting` page is shown, with a form for creating a new Meeting. |
 4 | On the `New Meeting` page, ensure that the following form elements are present: `Number`, `Start Date`, `End Date`, `Host`, `Location` and `Releasability`. | The form contains the stated elements with the stated elements being pre-populated with the correct values. |
@@ -1137,25 +1139,27 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Click on the `Host` drop down list. | The list is pre-populated with all of the Nations configured within the CMS, sorted alphabetically. |
 8 | Click on the `Releasability` drop down list. | The list is pre-populated with all of the Releasabilities configured within the CMS. |
 
-<a id="NewMeetings"></a>
 #### 3.1.2 Meetings - New
 
-Ensure a Group Manager can create a new meeting.
+Ensure a user with the `Meetings: Meeting Management` permission can create a new meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, navigate to the `New Meeting` page. Remove data from all fields, and click the `Create` button. | Error message shown stating that the `Location`, `Host`, `Releasability`, `Number`, `Start Date` and `End Date` fields are required. |
+1 | Navigate to the `New Meeting` page. Remove data from all fields, and click the `Create` button. | Error message shown stating that the `Location`, `Host`, `Releasability`, `Number`, `Start Date` and `End Date` fields are required. |
 2 | Select a `Start Date` to be later than the `End Date`. Also fill out the `Meeting Number`, `Host`, `Nation` and `Location` fields. | An error message is shown stating that the meeting cannot be started before it is ended. |
 3 | Refresh the page. Enter the `Start Date` value to be the current date, and the `End Date` value to be a week from the current date. Select a `Host`, enter a `Location` and select a `Releasability`. Click the `Create` button. | The `Meetings` page is shown, with the newly created meeting being present within the list shown. The `Status` of the meeting should be set to `Planned` if a previous meeting existed, or `Open` if the new meeting was the first meeting for a Group. |
 
-<a id="EditMeetings"></a>
 #### 3.1.3 Meetings - Edit
 
-Ensure a Group Manager can edit the details of a meeting.
+Ensure a user with the `Meetings: Meeting Management` permission can edit the details of a meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, navigate to the `Meetings` page. Click on the `Number` link for the meeting created in test [3.1.2](#NewMeetings). | The Update Meeting form is shown. |
+1 | Navigate to the `Meetings` page. Click on the `Number` link for the meeting created in test [3.1.2](#NewMeetings). | The Update Meeting form is shown. |
 2 | Change the `Start Date` field to be greater than the `End Date` field. Click the `Update` button. | An error message is shown stating that the `Start Date` cannot be set to after the `End Date`. |
 3 | Remove the value from the `Number` field and click the `Update` button. | An error message is shown stating that the `Number` field is required. |
 4 | Remove the value from the `Location` field and click the `Update` button. | An error message is shown stating that the `Number` field is required. |
@@ -1170,7 +1174,9 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.1.4 Meetings - Start
 
-Ensure a Group manager can start a meeting that is planned.
+Ensure a user with the `Meetings: Meeting Management` permission  can start a meeting that is planned.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 **Note: If a meeting is currently taking place, then a new meeting cannot be started.**
 
@@ -1188,35 +1194,41 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 3.2 Meeting Agenda Management
 
-Once a meeting has been created and is under way, a Group Manager for the meeting may edit the items to be discussed within the agenda for the meeting.
+Once a meeting has been created and is under way, a userfor the meeting may edit the items to be discussed within the agenda for the meeting.
 
-The agenda can be modified via an interface accessible to Group Manager users.
+The agenda can be modified via an interface accessible to users with the `Meetings: Meeting Management` permission.
 
-> Prerequisite: User must have the Group Manager role.
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 ### 3.2.1 Meeting Agenda - Manage Meeting
 
-Ensure that a Group Manager can view the `Manage Meeting` page.
+Ensure that a user can view the `Manage Meeting` page.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, navigate to the `Meetings` page for the group that was used in Module `3.2`. Click on the `View Meeting Reports` link for the meeting that was created. | The `Manage Meeting` view is shown. |
+1 | Navigate to the `Meetings` page for the group that was used in Module `3.2`. Click on the `View Meeting Reports` link for the meeting that was created. | The `Manage Meeting` view is shown. |
 
 ### 3.2.2 Meeting Agenda - Manage Agenda
 
-Ensure that a Group Manager can view the `Manage Agenda` page.
+Ensure that a user can view the `Manage Agenda` page.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Meeting` page, click on the `Meeting Agenda` button. | The `Manage Agenda` page is shown. |
+1 | From the `Manage Meeting` page, click on the `Meeting Agenda` button. | The `Manage Agenda` page is shown. |
 
 #### 3.2.3 Meeting Agenda - Add Section
 
-Ensure that a Group Manager can add a Section to Agenda for a meeting.
+Ensure that a user can add a Section to Agenda for a meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Meeting` page, click on the `Add` button within the `Sections` panel. | The `Section Title` and `Position In Agenda` fields are shown within the panel. |
+1 | From the `Manage Meeting` page, click on the `Add` button within the `Sections` panel. | The `Section Title` and `Position In Agenda` fields are shown within the panel. |
 2 | Click the red cross in the corner of the panel. | The fields are removed from the panel. |
 3 | Click on the 'Add' button within the 'Sections' panel. click the `Save` button. | An error message is shown stating that the `Section Title` field cannot be blank. |
 4 | Add a `Section Title` value, such as `'Introduction'`, and click the `Save` button. | The panel is hidden, and the header is displayed in the right hand of the screen, with the number `'1.'` associated with it. |
@@ -1225,22 +1237,26 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.2.2 Meeting Agenda - Edit Section
 
-Ensure that a Group manager can edit a Section that has already been added to the Agenda.
+Ensure that a user can edit a Section that has already been added to the Agenda.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, select an added Section via the drop down list within the `Sections` panel. Click the `Edit` button. | The values for the Section are shown, with the header `Edit (Section Name)` shown. |
+1 | Select an added Section via the drop down list within the `Sections` panel. Click the `Edit` button. | The values for the Section are shown, with the header `Edit (Section Name)` shown. |
 2 | Change the `Position in Agenda` value to be a different value. Click the `Update` button. | The Section will be inserted in the order provided in the `Position in Agenda` field. The other section(s) will be moved below. |
 3 | Remove the `Section Title` field value. Click the `Update` button. | An error message is shown stating that the `Section Title` cannot be blank. |
 4 | Change the `Section Title` to be a valid value, and click the `Update` button. | The Section shown within the right panel is updated. |
 
 #### 3.2.3 Meeting Agenda - Delete Section
 
-Ensure that a Group Manager can delete a Section that has been added to the Agenda.
+Ensure that a user can delete a Section that has been added to the Agenda.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, select an added Section via the drop down list within the `Sections` panel. Click on the `Edit` button. | The values for the Section are shown underneath the `Edit Introduction` header. |
+1 | Select an added Section via the drop down list within the `Sections` panel. Click on the `Edit` button. | The values for the Section are shown underneath the `Edit Introduction` header. |
 2 | Click the `Delete` button. | A modal is shown confirming whether to delete the Section. |
 3 | Click the `Cancel` button. | The modal is hidden. |
 4 | Click the `Delete` button once more, and click the `Delete` button within the confirmation modal. | The Section is removed from the right hand panel. |
@@ -1248,11 +1264,13 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.2.4 Meeting Agenda - Add Agenda Item
 
-Ensure that a Group Manager can add an Agenda Item to an Agenda.
+Ensure that a user can add an Agenda Item to an Agenda.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select a section within the `Sections` panel. Click the `Add` button within the `Agenda Item` panel. | Fields for adding a new Agenda Item are shown, under the header `Add New Agenda Item`. |
+1 | From the `Manage Agenda for Meeting` page, select a section within the `Sections` panel. Click the `Add` button within the `Agenda Item` panel. | Fields for adding a new Agenda Item are shown, under the header `Add New Agenda Item`. |
 2 | Click the red cross in the corner of the `Add New Agenda Item` panel. | New Agenda Item fields are removed from the panel. |
 3 | Click the `Add` button within the `Agenda Item` panel. Click the `Save` button. | An error message is shown stating that the `Agenda Title` field cannot be blank. |
 4 | Enter the `Agenda Title` value of `'Apologies on Behalf'`. Click the `Save` button. | The Agenda Item is add to the preview panel on the right of the screen. |
@@ -1260,32 +1278,38 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.2.5 Meeting Agenda - Edit Agenda Item
 
-Ensure that a Group Manager can edit an Agenda Item that has already been created.
+Ensure that a user can edit an Agenda Item that has already been created.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. Click the `Edit` button. | The values for the Agenda Item are shown within the panel. |
+1 | From the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. Click the `Edit` button. | The values for the Agenda Item are shown within the panel. |
 2 | Change the `Agenda Title` value, and click the `Update` button within the `Agenda Item` panel. | The values are hidden, and the name of the Agenda Item is shown within the drop down list, and in the preview screen on the right of the screen. |
 3 | Change the `Position in Agenda` value to be later or before another Agenda Item. Click the `Update` button. | The Agenda Item is moved to the order specified. |
 
 #### 3.2.6 Meeting Agenda - Delete Agenda Item
 
-Ensure that a Group Manager can delete an Agenda Item that has already been created.
+Ensure that a user can delete an Agenda Item that has already been created.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. Click the `Edit` button. | The values for the Agenda Item are shown within the panel. |
+1 | From the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. Click the `Edit` button. | The values for the Agenda Item are shown within the panel. |
 2 | Click the `Delete` button within the panel. | A confirmation modal is shown asking to confirm the deletion operation. |
 3 | Click the `Cancel` button within the modal. | The mdodal is hidden from the page. |
 4 | Click the `Delete` button within the panel, and the `Delete` button within the confirmation modal. | The Agenda Item is removed from the drop-down list within the `Agenda Item` panel, and from the preview area on the right of the screen. |
 
 #### 3.2.7 Meeting Agenda - Add Reference
 
-Ensure that a Group Manager can add a Reference to an Agenda.
+Ensure that a user can add a Reference to an Agenda.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. | The `References` panel is shown. |
+1 | From the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. | The `References` panel is shown. |
 2 | Examine the `Filter By Group` field. | The drop down list is populated with all groups within the CMS. |
 3 | Examine the `Filter By Type` field. | The different types of documents are displayed within the drop down list. |
 4 | Examine the `Document` field. | The documents within the `Group` and `Type` selected are displayed within the drop down list. |
@@ -1294,33 +1318,39 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.2.8 Meeting Agenda - Delete Reference
 
-Ensure that a Group Manager can delete a Reference that has already been created.
+Ensure that a user can delete a Reference that has already been created.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda Item within a Section that contains references. | The `References` panel is shown. |
+1 | From the `Manage Agenda for Meeting` page, select an Agenda Item within a Section that contains references. | The `References` panel is shown. |
 2 | Click on the `Delete` button for one of the references shown. | A modal is shown asking for confirmation of the delete action. |
 3 | Click on the `Cancel` button within the `Confirm Removal` modal. | The modal is hidden. |
 4 | Click on the `Delete` button for one of the references shown, and click the `Delete` button within the `Confirm Removal` modal. | The Reference is removed from the list below the `References` panel, and is also removed from the preview panel on the right of the page. |
 
 #### 3.2.9 Meeting Agenda - Add Action
 
-Ensure that a Group Manager can add an Action to an Agenda.
+Ensure that a user can add an Action to an Agenda.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. | The `Actions` panel is shown. |
+1 | From the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. | The `Actions` panel is shown. |
 2 | Click the `Add` button within the `Actions` panel. An error message is shown stating that the `Title` field cannot be blank. |
 3 | Enter a `Title` value, and click the `Add` button. | The Action is added to the list of actions within the `Actions` panel, and is also added to the preview area to the right of the page. |
 4 | Create another Action, with a Position of `'1'`. | The Action is created, but is placed above the Action created in step 3. |
 
 #### 3.2.10 Meeting Agenda - Edit Action
 
-Ensure that a Group Manager can edit an Action already created for an Agenda.
+Ensure that a user can edit an Action already created for an Agenda.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda Item within a Section, that contains Actions. | The `Actions` panel is shown. |
+1 | From the `Manage Agenda for Meeting` page, select an Agenda Item within a Section, that contains Actions. | The `Actions` panel is shown. |
 2 | For one of the Actions, click the `Edit`. | A modal is shown containing the values for the Action. |
 3 | Change the value of the `Description` field, and click the `Close` button. | The modal is hidden, and the Action has not been modified. |
 4 | Click the `Edit` button, and remove the `Description` field value. Click the `Update` button. | An error message is shown within the modal stating that the `Description` field cannot be blank. |
@@ -1330,31 +1360,37 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.2.11 Meeting Agenda - Delete Action
 
-Ensure that a Group Manager can delete an Action already created for an Agenda.
+Ensure that a user can delete an Action already created for an Agenda.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Agenda for Meeting` page, select an Agenda item within a Section, that contains Actions. | The `Actions` panel is shown. |
+1 | From the `Manage Agenda for Meeting` page, select an Agenda item within a Section, that contains Actions. | The `Actions` panel is shown. |
 2 | Click on the `Delete` button for one of the Actions. | A modal is shown asking for confirmation of the delete action. |
 3 | Click on the `Cancel` button within the `Confirm Removal` modal. | The modal is hidden. |
 4 | Click on the `Delete` button for one of the references shown, and click the `Delete` button within the `Confirm Removal` modal. | the Action is removed from the list below the `Actions` panel, and is also removed from the preview panel on the right of the page. |
 
 #### 3.2.12 Meeting Agenda - View Agenda
 
-Ensure that a Group Manager can view an Agenda, containing all of the elements that have been added to it.
+Ensure that a user can view an Agenda, containing all of the elements that have been added to it.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Agenda for Meeting` page, click on the `View Agenda` button. | A new window is opened, containing a plain text representation of the Agenda within the page. |
+1 | From the `Manage Agenda for Meeting` page, click on the `View Agenda` button. | A new window is opened, containing a plain text representation of the Agenda within the page. |
 2 | Return to the `Manage Meeting` page, and click on the `Meeting Agenda` button underneath the `View Meeting Reports` header. | The same page is shown as in step 2. |
 
 #### 3.2.13 Meeting Agenda - Download Word Document
 
-Ensure that a Group Manager can download a copy of the Agenda in a Word document.
+Ensure that a user can download a copy of the Agenda in a Word document.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Agenda for Meeting` page, click on the `Download Agenda Document` button. | A word document is downloaded. |
+1 | From the `Manage Agenda for Meeting` page, click on the `Download Agenda Document` button. | A word document is downloaded. |
 2 | Examine the Word document downloaded in step 1. | The Word Document contains the same headers as defined in the Agenda configuration. |
 3 | Navigate to the `View Agenda` page, by clicking on the `View Agenda` button within the `Manage Agenda For Meeting` page. | The Agenda is shown in plain text. |
 4 | Click on the `Download As Word Document` button. | A word document is downloaded. |
@@ -1362,13 +1398,15 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.2.14 Meeting Agenda - Agree Agenda
 
-Ensure that a Group Manager can agree the Agenda and use it as a template for the Record of Meeting.
+Ensure that a user can agree the Agenda and use it as a template for the Record of Meeting.
 
 **Note: It is only possible to agree the Agenda if the meeting start-end date contains the current date. If this is not the case, modify the meeting start-end dates. |
 
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
+
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Manage Agenda for Meeting` page, click on the `Agree Agenda` button. | A modal is shown confirming whether the agenda should be agreed. |
+1 | From the `Manage Agenda for Meeting` page, click on the `Agree Agenda` button. | A modal is shown confirming whether the agenda should be agreed. |
 2 | Click the `Close` button. | The modal is hidden, and the agenda is not agreed. |
 3 | Click the `Agree Agenda` button, and the `Confirm` button within the modal. | The `Record of Meeting` page is shown, and the agenda is agreed. |
 
@@ -1376,61 +1414,71 @@ Step | Action | Expected Results | Success (Y/N)
 
 A Record of Meeting is a processing of logging the interactions in a meeting, including comments on items raised in the Agenda, and raising Action Items.
 
-In order for a Record of Meeting to be underway, the Agenda for the meeting must be agreed by the Group Manager.
+In order for a Record of Meeting to be underway, the Agenda for the meeting must be agreed by users with the `Meetings: Meeting Management` permission.
 
-The Record of Meeting can be modified via an interface accessible to Group Manager users.
+The Record of Meeting can be modified via an interface accessible to users with the `Meetings: Meeting Management` permission.
 
-> Prerequisite: User must have the Group Manager role. User must be member of the group that the meeting is being held for.
+> Prerequisite: User must have the `Meetings: Meeting Management` permission. User must be member of the group that the meeting is being held for.
 
 #### 3.3.1 Record of Meeting - View
 
-Ensure that a Group Manager can view the Record of Meeting page.
+Ensure that a user can view the Record of Meeting page.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, navigate to the `Manage Meetings` page. | If the Agenda has been agreed, a button will be shown labelled `Record of Meeting`. |
+1 | Navigate to the `Manage Meetings` page. | If the Agenda has been agreed, a button will be shown labelled `Record of Meeting`. |
 2 | Click on the `Record of Meeting` button. | The `Record of Meeting` page is shown, which details the Agenda that has been agreed. |
 
 #### 3.3.2 Record of Meeting - Add Section Comments
 
-Ensure a Group manager can add Section comments.
+Ensure a user can add Section comments.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, navigate to the `Record of Meeting ` page. Under the `Sections` panel, click on the `Insert Meeting Comments` button. | A modal is shown for inserting comments into the Section. |
+1 | Navigate to the `Record of Meeting` page. Under the `Sections` panel, click on the `Insert Meeting Comments` button. | A modal is shown for inserting comments into the Section. |
 2 | Enter text into the field, and click the `Close` button. | The modal is hidden, and no comment is added to the Section. |
 3 | Click the `Insert Meeting Comments` button, and enter text into the field. Click the `Save` button. | The modal is hidden, and the comment is added underneath the relevant Section within the preview panel on the right of the screen. |
 4 | Add another comment, placing it on a new line within the comment field. | The comment is added to the relevant Section within the preview window, with a number indicating which comment is which. |
 
 #### 3.3.3 Record of Meeting - Add Agenda Item Comments
 
-Ensure a Group Manager can add Agenda Item comments.
+Ensure a user can add Agenda Item comments.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, navigate to the `Record of Meeting ` page. Under the `Agenda Items` panel, click on the `Insert Meeting Comments` button. | A modal is shown for inserting comments into the Agenda Item. |
+1 | Navigate to the `Record of Meeting` page. Under the `Agenda Items` panel, click on the `Insert Meeting Comments` button. | A modal is shown for inserting comments into the Agenda Item. |
 2 | Enter text into the field, and click the `Close` button. | The modal is hidden, and no comment is added to the Agenda Item. |
 3 | Click the `Insert Meeting Comments` button, and enter text into the field. Click the `Save` button. | The modal is hidden, and the comment is added underneath the relevant Agenda Item within the preview panel on the right of the screen. |
 4 | Add another comment, placing it on a new line within the comment field. | The comment is added to the relevant Agenda Item within the preview window, with a number indicating which comment is which. |
 
 #### 3.3.4 Record of Meeting - Add Action Comments
 
-Ensure a Group Manager can add Action comments.
+Ensure a user can add Action comments.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, navigate to the `Record of Meeting ` page. Under the `Actions` panel, click on the `Insert Meeting Comments` button. | A modal is shown for inserting comments into the Action. |
+1 | Navigate to the `Record of Meeting` page. Under the `Actions` panel, click on the `Insert Meeting Comments` button. | A modal is shown for inserting comments into the Action. |
 2 | Enter text into the field, and click the `Close` button. | The modal is hidden, and no comment is added to the Action. |
 3 | Click the `Insert Meeting Comments` button, and enter text into the field. Click the `Save` button. | The modal is hidden, and the comment is added underneath the relevant Action within the preview panel on the right of the screen. |
 4 | Add another comment, placing it on a new line within the comment field. | The comment is added to the relevant Action within the preview window, with a number indicating which comment is which. |
 
 #### 3.3.5 Record of Meeting - Add Section
 
-Ensure that a Group Manager can add a Section to a Record of Meeting.
+Ensure that a user can add a Section to a Record of Meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Record of Meeting` page, click on the `Add` button within the `Sections` panel. | The `Section Title` and `Position In Report` fields are shown within the panel. |
+1 | From the `Record of Meeting` page, click on the `Add` button within the `Sections` panel. | The `Section Title` and `Position In Report` fields are shown within the panel. |
 2 | Click the red cross in the corner of the panel. | The fields are removed from the panel. |
 3 | Click on the 'Add' button within the 'Sections' panel. click the `Save` button. | An error message is shown stating that the `Section Title` field cannot be blank. |
 4 | Add a `Section Title` value, such as `'Introduction'`, and click the `Save` button. | The panel is hidden, and the header is displayed in the right hand of the screen, with the number `'1.'` associated with it. |
@@ -1439,22 +1487,26 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.3.6 Record of Meeting - Edit Section
 
-Ensure that a Group manager can edit a Section that has already been added to the Record of Meeting.
+Ensure that a user can edit a Section that has already been added to the Record of Meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, select an added Section via the drop down list within the `Sections` panel. Click the `Edit` button. | The values for the Section are shown, with the header `Edit (Section Name)` shown. |
+1 | Select an added Section via the drop down list within the `Sections` panel. Click the `Edit` button. | The values for the Section are shown, with the header `Edit (Section Name)` shown. |
 2 | Change the `Position in Report` value to be a different value. Click the `Update` button. | The Section will be inserted in the order provided in the `Position in Report` field. The other section(s) will be moved below. |
 3 | Remove the `Section Title` field value. Click the `Update` button. | An error message is shown stating that the `Section Title` cannot be blank. |
 4 | Change the `Section Title` to be a valid value, and click the `Update` button. | The Section shown within the right panel is updated. |
 
 #### 3.3.7 Record of Meeting - Add Agenda Item
 
-Ensure that a Group Manager can add an Agenda Item to a Record of Meeting.
+Ensure that a user can add an Agenda Item to a Record of Meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Record of Meeting` page, select a section within the `Sections` panel. Click the `Add` button within the `Agenda Item` panel. | Fields for adding a new Agenda Item are shown, under the header `Add New Agenda Item`. |
+1 | From the `Record of Meeting` page, select a section within the `Sections` panel. Click the `Add` button within the `Agenda Item` panel. | Fields for adding a new Agenda Item are shown, under the header `Add New Agenda Item`. |
 2 | Click the red cross in the corner of the `Add New Agenda Item` panel. | New Agenda Item fields are removed from the panel. |
 3 | Click the `Add` button within the `Agenda Item` panel. Click the `Save` button. | An error message is shown stating that the `Agenda Item` field cannot be blank. |
 4 | Enter the `Agenda Item` value of `'Discussion on Item'`. Click the `Save` button. | The Agenda Item is add to the preview panel on the right of the screen. |
@@ -1462,46 +1514,53 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.3.8 Record of Meeting - Edit Agenda Item
 
-Ensure that a Group Manager can edit an Agenda Item that has already been created for a Record of Meeting.
+Ensure that a user can edit an Agenda Item that has already been created for a Record of Meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Record of Meeting` page, select an Agenda Item within a Section. Click the `Edit` button. | The values for the Agenda Item are shown within the panel. |
+1 | From the `Record of Meeting` page, select an Agenda Item within a Section. Click the `Edit` button. | The values for the Agenda Item are shown within the panel. |
 2 | Change the `Agenda Title` value, and click the `Update` button within the `Agenda Item` panel. | The values are hidden, and the name of the Agenda Item is shown within the drop down list, and in the preview screen on the right of the screen. |
 3 | Change the `Position within Section` value to be later or before another Agenda Item. Click the `Update` button. | The Agenda Item is moved to the order specified. |
 
 #### 3.3.9 Record of Meeting - Add Action
 
-Ensure that a Group Manager can add an Action to Record of Meeting.
+Ensure that a user can add an Action to Record of Meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Record of Meeting` page, select an Agenda Item within a Section. | The `Actions` panel is shown. |
+1 | From the `Record of Meeting` page, select an Agenda Item within a Section. | The `Actions` panel is shown. |
 2 | Click the `Add` button within the `Actions` panel. An error message is shown stating that the `Title` field cannot be blank. |
 3 | Enter a `Title` value, and click the `Add` button. | The Action is added to the list of actions within the `Actions` panel, and is also added to the preview area to the right of the page. |
 4 | Create another Action, with a Position of `'1'`. | The Action is created, but is placed above the Action created in step 3. |
 
 #### 3.3.10 Record of Meeting - Edit Action
 
-Ensure that a Group Manager can edit an Action already created for a Record of Meeting.
+Ensure that a user can edit an Action already created for a Record of Meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Record of Meeting` page, select an Agenda Item within a Section, that contains Actions. | The `Actions` panel is shown. |
+1 | From the `Record of Meeting` page, select an Agenda Item within a Section, that contains Actions. | The `Actions` panel is shown. |
 2 | For one of the Actions, click the `Edit`. | A modal is shown containing the values for the Action. |
 3 | Change the value of the `Description` field, and click the `Close` button. | The modal is hidden, and the Action has not been modified. |
 4 | Click the `Edit` button, and remove the `Description` field value. Click the `Update` button. | An error message is shown within the modal stating that the `Description` field cannot be blank. |
 5 | Change the `Position` button to be less or more than an Action that already exists for the Agenda Item. Click the `Update` button. | The Action is re-ordered within the list in the `Actions` panel. Also, the Action is reordered in the preview panel on the right of the page. |
 6 | Clikc the `Edit` button, and change the `Title` value for the Action. Click the `Update` button. | The Action's `Title` is updated within the list in the `Actions` panel. Also, the Action's `Title` within the preview panel on the right of the page is also updated. |
 
-
 #### 3.3.11 Record of Meeting - Add Reference
 
-Ensure that a Group Manager can add a Reference to a Record of Meeting.
+Ensure that a user can add a Reference to a Record of Meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Record of Meeting` page, select an Agenda Item within a Section. | The `References` panel is shown. |
+1 | From the `Record of Meeting` page, select an Agenda Item within a Section. | The `References` panel is shown. |
 2 | Examine the `Filter By Group` field. | The drop down list is populated with all groups within the CMS. |
 3 | Examine the `Filter By Type` field. | The different types of documents are displayed within the drop down list. |
 4 | Examine the `Document` field. | The documents within the `Group` and `Type` selected are displayed within the drop down list. |
@@ -1510,11 +1569,13 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.3.12 Record of Meeting - Edit Reference
 
-Ensure that a Group Manager can add a Reference to an Record of Meeting.
+Ensure that a user can add a Reference to an Record of Meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Record of Meeting` page, select an Agenda Item within a Section. | The `References` panel is shown. |
+1 | From the `Record of Meeting` page, select an Agenda Item within a Section. | The `References` panel is shown. |
 2 | Examine the `Filter By Group` field. | The drop down list is populated with all groups within the CMS. |
 3 | Examine the `Filter By Type` field. | The different types of documents are displayed within the drop down list. |
 4 | Examine the `Document` field. | The documents within the `Group` and `Type` selected are displayed within the drop down list. |
@@ -1523,11 +1584,13 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.3.13 Record of Meeting - Add Reference Comments
 
-Ensure that a Group Manager can add Comments to a Reference that has been added to a Record of Meeting.
+Ensure that a user can add Comments to a Reference that has been added to a Record of Meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Record of Meeting` page, select an Agenda Item within a Section that has References. | A list of References is shown within the `References` panel. |
+1 | From the `Record of Meeting` page, select an Agenda Item within a Section that has References. | A list of References is shown within the `References` panel. |
 2 | Click on the `Insert Meeting Comments` button. | A modal is shown, providing a text box for inserting comments. |
 3 | Enter text into the field, and click the `Close` button. | The modal is hidden, and no comment is added to the Action. |
 4 | Click the `Insert Meeting Comments` button, and enter text into the field. Click the `Save` button. | The modal is hidden, and the comment is added underneath the relevant Reference within the preview panel on the right of the screen. |
@@ -1535,11 +1598,13 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.3.14 Record of Meeting - Add Action Item
 
-Ensure that a Group Manager can add Action Items to a Record of Meeting.
+Ensure that a user can add Action Items to a Record of Meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Record of Meeting` page, click on the `Add` button within the `Action Items` panel. | A modal is shown for adding a new Action Item. |
+1 | From the `Record of Meeting` page, click on the `Add` button within the `Action Items` panel. | A modal is shown for adding a new Action Item. |
 2 | Click the `Save` button. | Error message are shown stating that the `Action` and `Deadline` fields must have a value. |
 3 | Examine the `Select From Actionees` field. | The values inside it are the abbreviations of all the countries. |
 4 | Click on the `All nations and SC's` checkbox. | The `Included Actionees` field is hidden, as all nations are now selected. |
@@ -1554,11 +1619,13 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.3.15 Record of Meeting - Edit Action Item
 
-Ensure that a Group Manager can edit an Action Item that has been added to a Record of Meeting.
+Ensure that a user can edit an Action Item that has been added to a Record of Meeting.
+
+> Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, from the `Record of Meeting` page, click on the `Edit` button for an existing Action Item. | The values for the Action Item are shown. |
+1 | From the `Record of Meeting` page, click on the `Edit` button for an existing Action Item. | The values for the Action Item are shown. |
 2 | Remove the `Action` field value and click `Save`. | An error message is shown stating that the Action needs to be filled in. |
 3 | Remove the `Deadline` field value and click `Save`. | An error message is shown stating that the Deadline needs to be filled in. |
 4 | Add new `Deadline` and `Action` values and click the `Save` button. | The modal is hidden, and the Action Item is updated with the values. |
@@ -1569,7 +1636,7 @@ When Action Items are raised at a meeting, this is reflected within the `Action 
 
 This page can be viewed by a user of any Role, as long as they are part of the group that the meeting is for.
 
-However, only `Group Manager` users can respond to the Action Items.
+However, only users with the `Meetings: Respond to Action Items` permission can respond to the Action Items.
 
 Ensure that the Action Items raised at a Record of Meeting are indicated within the `Action Item Status List` page.
 
@@ -1577,26 +1644,26 @@ Ensure that the Action Items raised at a Record of Meeting are indicated within 
 
 Ensure that users can view the Action Items raised at a Record of Meeting.
 
-> Prerequisites:  Users must be a member of the group the Record of Meeting was raised for.
+> Prerequisites: User must be a member of the group the Record of Meeting was raised for
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, add an Action Item to a Record of Meeting. Add all of the nations as Actionees. Make sure the `Deadline` value is in the future. See test `3.3.14` for more information on adding Action Items. | The Action Item is created successfully. |
-2 | As a user with the `User` role, navigate to the `Action Item Status List` page. | The `Action Item Status List` page is shown, stating the Action Items that have been raised at the meeting. No button is shown to respond to the Action Item. |
+1 | As a user with the `Meeting: Meeting Management` permission, add an Action Item to a Record of Meeting. Add all of the nations as Actionees. Make sure the `Deadline` value is in the future. See test `3.3.14` for more information on adding Action Items. | The Action Item is created successfully.
+2 | Navigate to the `Action Item Status List` page. | The `Action Item Status List` page is shown, stating the Action Items that have been raised at the meeting. No button is shown to respond to the Action Item. |
 3 | Examine the `Actionees` column on the Action Item created in step 1. | The abbreviations of the Actionees are shown, the abbreviation for the user's Nationality is highlighted. |
 
 #### 3.4.2 Action Item Status List - Respond
 
-Ensure that a Group Manager can respond to the Action Item raised at a Record of Meeting.
+Ensure that a user can respond to the Action Item raised at a Record of Meeting.
 
 ** Note: ** Action Items can only be responded to if:
-1. The user is a Group Manager.
+1. The user has the `Meetings: Respond to Action Items` permission.
 2. The user is not associated with a Support Staff.
 3. The nationality of the user is included within the list of Actionees.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, create an Action Item with a deadline in the future and including all nations as Actionees. | The Action Item is created successfully. |
+1 | As a user with the `Meeting: Meeting Management` permission, create an Action Item with a deadline in the future and including all nations as Actionees. | The Action Item is created successfully. |
 2 | View the `Action Item Status List` page. | The `Action Item Status List` page is shown. The Action Item created in step 1 is included within the list of Action Items. |
 3 | Examine the `Action` column for the Action Item created in step 1. | A button is shown labelled `Action`. |
 4 | Click the `Action` button. | The `Respond to Action Item` page is shown. |
@@ -1632,15 +1699,15 @@ Group Managers have the ability to close a Meeting, if the following conditions 
 
 #### 3.5.1 Close Meeting - Close
 
-Ensure that a Group Manager can close a meeting.
+Ensure that a user can close a meeting.
 
-> Prerequisite: The meeting must have Actions associated to it.
+> Prerequisite: The meeting must have Actions associated to it. The user must have the `Meetings: Meeting Management` permission.
 
 **Note:** Make a note of the elements within the Record of Meeting that are marked for deletion or not added to the next Agenda.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, navigate to the `Record of Meeting` page. Select an Action, and change the `Status` column within the table to `Open.` | The Action Item within the preview window is not appended with the `strikethrough` style. |
+1 | Navigate to the `Record of Meeting` page. Select an Action, and change the `Status` column within the table to `Open.` | The Action Item within the preview window is not appended with the `strikethrough` style. |
 2 | Return to the `Manage Meeting` screen. Click the `Close Meeting` button. | A message is shown stating that the Actions have not been discussed. |
 3 | Return to the `Record of Meeting` page, and change the status of the Action selected in Step 1 to be `Closed`. | Within the preview window, the action has had the `'strikethrough'` style appended to it. |
 4 | Return to the `Close Meeting` page. | The message stating that Actions had not been discussed is changed to all Actions have been completed. |
@@ -1659,7 +1726,7 @@ Ensure that an Agenda that has been carried on from a previous meeting contains 
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a Group Manager, view the Agenda that has proceeded from the meeting closed within the previous test. | The Agenda for the meeting is shown. |
+1 | View the Agenda that has proceeded from the meeting closed within the previous test. | The Agenda for the meeting is shown. |
 2 | Examine the `Sections` panel. | The sections from the previous meeting that were marked as `Add to Next Agenda` are shown. |
 3 | Examine the `Actions` panel. | The Actions from the previous meeting that were marked as `Add to Next Agenda` are shown. |
 4 | Examine the `References` panel. | The References from the previous meeting that were **not** marked as `Mark for Deletion` are shown. |
@@ -4928,18 +4995,62 @@ This test ensures that the permission above works correctly when granted. The wh
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in to the system as a super user. Ensure that the `Documents: View Agenda` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Navigate to the `| The user can view the Agenda that has been created for the Meeting. | | | | |
+1 | Log in to the system as a super user. Ensure that the `Documents: View Change Proposal Movement Record` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 5.3.6](#536-change-proposal-status-record-view). | The user can view the Change Proposal Movement Record page. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 5.3.7](#537-change-proposal-status-record-download-as-word-document). | The user can download the Word Document successfully. | | | | |
 
 #### 9.3.35 Documents: View Draft Documents - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: View Draft Documents` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.2.6](#426-view-document-information-paper). | The user can view the draft Information Paper. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.1.6](#416-view-document-working-paper). | The user can view the draft Working Paper. | | | | |
+4 | Log in as a user with the role being tested. Perform [test 4.3.5](#435-view-document-presentation). | The user can view the draft Presentation. | | | | |
+
 #### 9.3.36 Documents: View Metadata - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: View Metadata` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Navigate to the `Document Details` page of a Working Paper. | The user can view the details of the Working Paper. | | | | |
+3 | Log in as a user with the role being tested. Navigate to the `Document Details` page of an Information Paper. | The user can view the details of the Information Paper. | | | | |
+4 | Log in as a user with the role being tested. Navigate to the `Document Details` page of a Presentation. | The user can view the details of the Presentation. | | | | |
 
 #### 9.3.37 Documents: View Published Documents - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: View Published Documents` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Attempt to view a published Information Paper. | The user can view the published Information Paper. | | | | |
+3 | Log in as a user with the role being tested. Attempt to view a published Working Paper. | The user can view the published Working Paper. | | | | |
+4 | Log in as a user with the role being tested. Attempt to view a published Presentation. | The user can view the published Presentation. | | | | |
+
 #### 9.3.38 Groups: Manage Group - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Groups: Manage Group` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 1.12.2](#1122-group-management-new). | The user can create a new Group. | | | | |
+
 #### 9.3.39 Meetings: Meeting Management - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Meeting: Meeting Management` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 3.1.2](#312-meetings-new). | The user can create a new Meeting.| | | | |
+3 | Log in as a user with the role being tested. Perform [test
+
 
 #### 9.3.40 Meetings: Respond to Action Items - Granted
 
