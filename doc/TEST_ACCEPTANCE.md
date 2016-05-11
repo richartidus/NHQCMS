@@ -5484,6 +5484,10 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.3.46 Voting: Vote on Change Proposals - Granted
 
+### 9.4 Denied Account Permissions
+
+### 9.5 Granted Account Permissions
+
 ## Results
 ### Test Failures
 
