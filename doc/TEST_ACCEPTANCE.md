@@ -4622,7 +4622,22 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.41 NTDLIP: List Management - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `NTDLIP: List Management` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform step 1 of [test 7.1.1](#711-search-nation). | NTDLIP screen is shown. `New Platform` and `Manage Data Links` buttons are not shown. | | | | |
+
 #### 9.2.42 NTDLIP: View/export NTDLIP - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `NTDLIP: View/export NTDLIP` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform step 1 of [test 7.1.1](#711-search-nation). | NTDLIP screen is shown. | | | | |
+3 | Click `Export`. | Permission Denied screen is shown. | | | | |
 
 #### 9.2.43 Submissions: View Submission Log - Denied
 
