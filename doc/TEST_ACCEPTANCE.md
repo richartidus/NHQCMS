@@ -4641,6 +4641,13 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.43 Submissions: View Submission Log - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Submissions: View Submission Log` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Navigate to the `Meeting Submission Log` view for a group. | Permission Denied screen is shown. | | | | |
+
 #### 9.2.44 Voting: Manage Voting Periods - Denied
 
 #### 9.2.45 Voting: View Voting Results - Denied
