@@ -4347,6 +4347,13 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.12 Change Proposals: Manage Configuration Items - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: Manage Configuration Items` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform step 1 of [test 4.4A.1](#44a1-add-configuration-item). | `New` link is not shown. | | | | |
+
 #### 9.2.13 Change Proposals: Manage Movements - Denied
 
 This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
@@ -4562,6 +4569,13 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Navigate to a group's home page. Click `Meeting Agenda`. | Permission Denied screen is shown. | | | | |
 
 #### 9.2.34 Documents: View Change Proposal Movement Record - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: View Change Proposal Movement Record` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Navigate to a group's home page. Click `Change Proposal Status Record`. | Permission Denied screen is shown. | | | | |
 
 #### 9.2.35 Documents: View Draft Documents - Denied
 
