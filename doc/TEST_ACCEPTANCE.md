@@ -4552,72 +4552,284 @@ This test ensures that the permission above works correctly when granted. The wh
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in the `Permission Matrix` is checked for the roel that is currently being teste. | Permission is enabled for the current role being tested. | | | | |
+1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform [test 4.5.7](#457-comment-sheets-approve-publish). | Comment Sheet is published successfully. | | | | |
-
-#### 9.3.2 Change Proposal Comment Sheets: Generate New Comment Sheets - Granted
+3 | Log in as a user with the role being tested. Perform [test 4.5.8](#458-comment-sheets-reject-publish). | Comment Sheet is rejected successfully. | | | | |
 
 #### 9.3.4 Change Proposal Comment Sheets: Raise New Revision - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: Raise New Revisions` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.5.2](#452-comment-sheets-create-multi-document-change-proposal). | Comment Sheet is created successfully. | | | | |
+3 | Log in as a user with the role being testsed. Perform [test 4.5.8](#458-comment-sheets-approve-publish). | Comment Sheet is published successfully. | | | | |
+4 | From the `Comment Sheet Details` page, click on the `New Revision` button. | The `New Revision` page is shown. | | | | |
+5 | Click on the `Create` button. | The Revision is created successfully. | | | | |
+
 #### 9.3.5 Change Proposal Comment Sheets: Request Publish - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: Request Publish` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | As the system user, ensure that the `Change Proposals Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in the `Permissions Matrix` is unchecked for the role that is currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.5.6](#456-comment-sheets-request-publish). | The request for publish is sent to the relevant users via email. | | | | |
 
 #### 9.3.6 Change Proposal Comment Sheets: View Drafts - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: View Drafts` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.5.3](#453-comment-sheets-edit). | The Comment Sheet is downloaded, allowing the user to view the contents of the file. | | | | |
+
 #### 9.3.7 Change Proposal Comment Sheets: View Metadata - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: View Metadata` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Create a draft Comment Sheet. Navigate to the `Change Proposal Details` page for the Change Proposal that the Comment Sheet was created for. | The Comment Sheet created is shown within the list of Comment Sheets. | | | | |
+3 | Click on the `Details` button within the `Status` column. | The metadata of the Comment Sheet is shown. | | | | |
 
 #### 9.3.8 Change Proposal Comment Sheets: View Published Revision - Granteds
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: View Published Revision` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.5.1](#451-comment-sheets-create-single-document-change-proposal). | Comment sheet is created successfully. | | | | |
+3 | Publish the Comment Sheet. Navigate to the `Change Proposal Details` page for the Change Proposal. Click on the `Electronic Copy` link in the `Comment Sheets` section. | The Comment Sheet is downloaded.  |
+
 #### 9.3.9 Change Proposals: Change Proposal Search - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: Change Proposal Search` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.7.1](#47-change-proposals-search). | Change Proposals can be searched for using the `Search Change Proposal` page. | | | | |
 
 #### 9.3.10 Change Proposals: Check Out/In Draft - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: Check Out/In Draft` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.4.7](#447-check-out-document-change-proposal). | The Change Proposal Draft is checked out successfully. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.4.4](#444-check-in-document-change-proposal). | The Change Proposal Draft is checked in successfully. | | | | |
+
 #### 9.3.11 Change Proposals: Create Change Proposal - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: Change Change Proposal` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.4.2](#442-create-document-change-proposal-template). | Change Proposal is created successfully. | | | | |
 
 #### 9.3.12 Change Proposals: Manage Configuration Items - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals Manage Configuration Items` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.4A.1](#44A-add-configuration-item). | Configuration Item is added successfully. | | | | |
+
 #### 9.3.13 Change Proposals: Manage Movements - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: Manage Movements` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 5.3.1](#531-adding-a-movement). | Movement is added successfully. | | | | |
 
 #### 9.3.14 Change Proposals: New Revision - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: New Revision` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.4.11](#4411-create-revision-change-proposal). | Change Proposal revision is created successfully. | | | | |
+
 #### 9.3.15 Change Proposals: Publish or Reject Change Proposals - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: New Revision` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.4.11](#4411-create-revision-change-proposal). | Change Proposal revision is created successfully. | | | | |
 
 #### 9.3.16 Change Proposals: Request Publish - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: Request Publish` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.4.8](#448-request-publish-to-a-document-change-proposal). | The request for publishment of the Change Proposal is sent to the Head of Delegation, or users with the `Change Proposals: Publish or Reject Documents` permission.| | | | |
+
 #### 9.3.17 Change Proposals: View Draft Change Proposals - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: View Draft Change Proposals` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.4.5](#445-view-document-change-proposal). | The user can view the Draft Change Proposal successfully. | | | | |
 
 #### 9.3.18 Change Proposals: View Metadata - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: View Metadata` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Attempt to view the `Document Details` page for the Change Proposal. | The user can view the details of the Change Proposal successfully. | | | | |
+
 #### 9.3.19 Change Proposals: View Published Change Proposals - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: View Published Change Proposals` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Attempt to view the `Document Details` page for a Change Proposal that has been published. | The user can view the details of the Change Proposal successfully. | | | | |
 
 #### 9.3.20 DGWM: Check out/in draft DGWM document - Granted
 
+TO DO.
+
 #### 9.3.21 DGWM: Create Document - Granted
+
+TO DO.
 
 #### 9.3.22 DGWM: New DGWM Document Revision - Granted
 
+TO DO.
+
 #### 9.3.23 DGWM: View Draft DGWM Document - Granted
+
+TO DO.
 
 #### 9.3.24 DGWM: View Published DGWM Document Metadata - Granted
 
+TO DO.
+
 #### 9.3.25 DGWM: View Published DGWM Document Revision - Granted
+
+TO DO.
 
 #### 9.3.26 Documents: Check Out/In Draft - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: Check Out/In Draft` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.2.8](#428-check-out-document-information-paper). | The user can check out the draft Information Paper. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.2.5](#425-check-in-document-information-paper). | The user can check in the draft Information Paper. | | | | |
+4 | Log in as a user with the role being tested. Perform [test 4.1.8](#418-check-out-document-working-paper). | The user can check out the draft Working Paper. | | | | |
+5 | Log in as a user with the role being tested. Perform [test 4.1.5](#415-check-in-document-working-paper). | The user can check in the draft Working Paper. | | | | |
+6 | Log in as a user with the role being tested. Perform [test 4.3.7](#437-check-out-document-presentation). | The user can check out the draft Presentation. | | | | |
+7 | Log in as a user with the role being tested. Perform [test 4.3.4](#434-check-in-document-presentation). | The user can check in the draft Presentation. | | | | |
+
 #### 9.3.27 Documents: Create/Edit Draft Documents - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: Create/Edit Draft Documents` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.1.2](#412-create-document-working-paper-template-document). | The user can create the draft Working Paper. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.1.7](#417-edit-document-working-paper). | The user can edit the draft Working Paper. | | | | |
+4 | Log in as a user with the role being tested. Perform [test 4.2.2](#422-create-document-information-paper-template-document). | The user can create the draft Information Paper. | | | | |
+5 | Log in as a user with the role being tested. Perform [test 4.2.7](#427-edit-document-information-paper). | The user can edit the draft Information Paper. | | | | |
+6 | Log in as a user with the role being tested. Perform [test 4.3.2](#432-create-document-presentation-template). | The user can create the draft Presentation. | | | | |
+7 | Log in as a user with the role being tested. Perform [test 4.3.6](#436-edit-document-presentation). | The user can edit the draft Presentation. | | | | |
 
 #### 9.3.28 Documents: Document Search - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: Document Search` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.8.1](#428-check-out-document-information-paper). | The user can search for Documents. | | | | |
+
 #### 9.3.29 Documents: Publish or Reject Documents - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: Publish or Reject Documents` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.1.10](#4110-reject-publishing-of-a-document-working-paper). | The user can reject the publishment of a Working Paper. | | | | |
+3 | Log in as a user with the role bieng tested. Perform [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | The user can publish a Working Paper. | | | | |
+4 | Log in as a user with the role being tested. Perform [test 4.2.10](#4210-reject-publishing-of-a-document-information-paper). | The user can reject the publishment of an Information Paper. | | | | |
+5 | Log in as a user with the role being tested. Perform [test 4.2.11](#4211-approve-publishing-of-a-document-information-paper). | The user can publish an Information Paper. | | | | |
+6 | Log in as a user with the role being tested. Perform [test 4.3.9](#439-reject-publishing-of-a-document-presentation). | The user can reject the publishment of a Presentation. | | | | |
+7 | Log in as a user with the role being tested. Perform [test 4.3.10](#4310-approve-publishing-of-a-document-presentation). | The user can approve the publishment of a Presentation. | | | |
 
 #### 9.3.30 Documents: Raise New Revision - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: Raise New Revision` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.1.12](#4112-create-revision-working-paper). | The user can create a new revision for the Working Paper. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.2.12](#4212-create-revision-information-paper). | The user can create a new revision for the Information Paper. | | | | |
+4 | Log in as a user with the role being tested. Perform [test 4.3.11](#4311-create-revision-presentation). | The user can create a new revision for the Presentation. | | | | |
+
 #### 9.3.31 Documents: Request Publish - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: Request Publish` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.1.9](#419-request-publish-to-a-document-working-paper). | The user can request publishment of the Working Paper. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.2.9](#429-request-publish-to-a-document-information-paper). | The user can request publishment of the Information Paper. | | | | |
+4 | Log in as a user with the role being tested. Perform [test 4.2.8](#438-request-publish-to-a-document-presentation). | The user can request publishment of the Presentation. | | | | |
 
 #### 9.3.32 Documents: View Action Item Status List - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: View Action Item Status List` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 3.4.1](#341-action-item-status-list-view). | The user can view the `Action Item Status List` page. | | | | |
+
 #### 9.3.33 Documents: View Agenda - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: View Agenda` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 3.2.12](#3212-meeting-agenda-view-agenda). | The user can view the Agenda that has been created for the Meeting. | | | | |
+
 #### 9.3.34 Documents: View Change Proposal Movement Record - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: View Agenda` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Navigate to the `| The user can view the Agenda that has been created for the Meeting. | | | | |
 
 #### 9.3.35 Documents: View Draft Documents - Granted
 
