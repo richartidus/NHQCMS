@@ -4411,19 +4411,83 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.2.26 Documents: Check Out/In Draft - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.1.2](#412-create-document-working-paper-template-document). | A document is created and checked out to the current user. | | | | |
+2 | Log in to the system as a super user. Ensure the `Documents: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. | | | | |
+4 | Log in to the system as a super user. Ensure the `Documents: Check Out/In Draft` permission in the `Permission Matrix` is checked for the role currently being tested. Click `Save`. | Permission is enabled for the current role being tested. | | | | |
+5 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. Click `Discard Check Out`. | Document details are shown. The status is Checked In. | | | | |
+6 | Log in to the system as a super user. Ensure the `Documents: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. Click `Save`. | Permission is disabled for the current role being tested. | | | | |
+7 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. | Document details are shown. `Check Out` button does not exist. | | | | |
+
 #### 9.2.27 Documents: Create/Edit Draft Documents - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: Create/Edit Draft Documents` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.1.2](#412-create-document-working-paper-template-document). | Permission Denied message is shown. | | | | |
 
 #### 9.2.28 Documents: Document Search - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.8.1](#471-search-change-proposal-number). | Permission Denied screen is shown. | | | | |
+
 #### 9.2.29 Documents: Publish or Reject Documents - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | A document is created and in a state where it can be published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Documents: Publish or Reject Documents` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. | | | | |
 
 #### 9.2.30 Documents: Raise New Revision - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | Document is created and published. | | | | |
+2 | Log in to the system as a super user. Ensure the `Documents: Raise New Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. Click `New Revision`. | Permission Denied message is shown. | | | | |
+
 #### 9.2.31 Documents: Request Publish - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | A document is created and in a state where it can be published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Documents: Request Publish` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Request Publish` button is not shown on the page. | | | | |
 
 #### 9.2.32 Documents: View Action Item Status List - Denied
 
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 3.4.1](#341-action-item-status-list-view). | A document is created and in a state where it can be published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Documents: View Action Item Status List` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the `Action Item Status List` view. | Permission Denied screen is shown. | | | | |
+
 #### 9.2.33 Documents: View Agenda - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: View Agenda` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Navigate to a group's home page. Click `Meeting Agenda`. | Permission Denied screen is shown. | | | | |
 
 #### 9.2.34 Documents: View Change Proposal Movement Record - Denied
 
