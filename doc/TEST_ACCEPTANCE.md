@@ -2582,6 +2582,7 @@ Step | Action | Expected Results | Success (Y/N)
 10 | Create a new revision, using the `New Revision` button. Investigate the `Document Number` of the new revision. | The new revision contains the `MD(Number)` convention. |
 
 #### 4.4.15 Convert to Existing Multi Link Document - Change Proposal
+
 Ensure that a user can convert a Single Document Change Proposal into an existing Multi Document Group document.
 
 > Prerequisites: The user must have the `View Draft Details` permission and the `Create/Edit Draft Documents` permissions. In order to convert the document to a Multi Document, the user must be a Group Manager. |
@@ -3186,24 +3187,6 @@ Step | Action | Expected Results | Success (Y/N)
 8 | Examine the vote section for the Change Proposal voted on in step 7. | The table cell containing the vote has been coloured green. Previous options (For example, '`B'` for a `'C'` vote), are coloured grey. |
 9 | Examine the `Current Vote` column value for the Change Proposal voted on in step 7. | The value is changed to the vote confirmed in step 7. |
 
-### 5.2 Voting Information
-
-These tests ensure that the Voting Information module functions as intended within the CMS.
-
-Voting Information can be viewed by any user with the `Voting: View Voting Results` permission.
-
-#### 5.2.1 View Voting Information
-
-Ensures that the user can view Voting Information for the current Group.
-
-> Prerequisites: A meeting has been opened. The user must have the `Voting: View Voting Results` permission and the `Cast Votes` permission.
-
-Step | Action | Expected Results | Success (Y/N)
-:----|:-------|:-----------------|:------------:
-1 | Create and publish a Change Proposal, and cast a vote for the Change Proposal. Make a note of the Change Proposal, the user's Nation, and the exact vote cast. Click on the `Voting Information` link within the Group Navigation bar, on the left side of the screen. | The `Voting Information` page is shown. |
-2 | Examine the table used to display Voting Information. | The Change Proposal created and voted on in step 1 is shown within the table. The current `Section` is shown for the Change Proposal, as well as the vote that was made in step 1. |
-3 | Change the `Voting Period` field to be a previous Voting Period. | The `Voting Information` table is updated, to show the votes for the selected Voting Period. |
-
 ### 5.3 Movements
 
 These tests ensure that the Movements module functions as intended within the CMS.
@@ -3272,6 +3255,24 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Change Proposal Movement Record` page, found via the `Change Proposal Status Record` link within the left navigation bar. | The `Change Proposal Movement Record` page is shown. |
 2 | Click on the `Download As Word Document` button. | A Word Document is downloaded. |
 3 | Examine the Word Document downloaded in step 2. | The Word Document contains the Change Proposals shown within the `Change Proposal Status Record` page. |
+
+### 5.4 Voting Information
+
+These tests ensure that the Voting Information module functions as intended within the CMS.
+
+Voting Information can be viewed by any user with the `Voting: View Voting Results` permission.
+
+#### 5.4.1 View Voting Information
+
+Ensures that the user can view Voting Information for the current Group.
+
+> Prerequisites: A meeting has been opened. The user must have the `Voting: View Voting Results` permission and the `Cast Votes` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create and publish a Change Proposal, and cast a vote for the Change Proposal. Make a note of the Change Proposal, the user's Nation, and the exact vote cast. Click on the `Voting Information` link within the Group Navigation bar, on the left side of the screen. | The `Voting Information` page is shown. |
+2 | Examine the table used to display Voting Information. | The Change Proposal created and voted on in step 1 is shown within the table. The current `Section` is shown for the Change Proposal, as well as the vote that was made in step 1. |
+3 | Change the `Voting Period` field to be a previous Voting Period. | The `Voting Information` table is updated, to show the votes for the selected Voting Period. |
 
 ## 6 IMS Document Management
 
@@ -5465,24 +5466,74 @@ This test ensures that the permission above works correctly when granted. The wh
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in to the system as a super user. Ensure that the `Meeting: Meeting Management` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 3.1.2](#312-meetings-new). | The user can create a new Meeting.| | | | |
-3 | Log in as a user with the role being tested. Perform [test
-
+1 | Log in to the system as a super user. Ensure that the `Meetings: Meeting Management` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform all tests within [module 3.1](#31-meeting-management). | The user can perform Meeting Management tasks. |
 
 #### 9.3.40 Meetings: Respond to Action Items - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Meetings: Respond to Action Items` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 3.4.2](#342-action-item-status-list-respond). | The user can respond to Action Items.| | | | |
+
 #### 9.3.41 NTDLIP: List Management - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `NTDLIP: List Management` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform all tests within [module 7.2](#72-data-link-management). | The user can manage Data Links within the NTDLIP. | | | | |
+3 | Log in as a user with the role being tested. Perform all tests within [module 7.3](#73-platform-management). | The user can manage Platforms within the NTDLIP. | | | | |
 
 #### 9.3.42 NTDLIP: View/export NTDLIP - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `NTDLIP: View/Export NTDLIP` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 7.1.2](#712-search-data-link). | The user can view the NTDLIP page, and search for Data Links. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 7.1.8](#718-search-export). | The user can export the results of an NTDLIP search. | | | | |
+
 #### 9.3.43 Submissions: View Submission Log - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Submissions: View Submission Log` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Navigate to the `Submissions Log` page. | The `Submissions Log` page is successfully shown. | | | | |
 
 #### 9.3.44 Voting: Manage Voting Periods - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Voting: Manage Voting Periods` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform all tests within [module 5.1](#51-voting-periods). | The user can manage the Voting Periods for a Meeting. | | | | |
+
 #### 9.3.45 Voting: View Voting Results - Granted
 
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Voting: View Voting Results` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 5.4.1](#541-view-voting-information). | The user can view the Voting Results for a Voting Period. | | | | |
+
 #### 9.3.46 Voting: Vote on Change Proposals - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Voting: Manage Voting Periods` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 5.2.2](#522-cast-vote-nato-nation). | The user can view the Voting Results for a Voting Period. | | | | |
+
 
 ### 9.4 Denied Account Permissions
 
