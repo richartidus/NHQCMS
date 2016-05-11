@@ -3178,6 +3178,34 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Search for the Change Proposal that the Movement was deleted for in step 3. | The Change Proposal's details are shown within the `Results` table. |
 7 | Examine the `Section` value for the Change Proposal. | It is set to the Movement before the Movement that was deleted. In this case - `B`. |
 
+#### 5.3.6 Change Proposal Status Record - View
+
+Ensures that the user can view the `Change Proposal Movement Record` page.
+
+The Change Proposal Status Record page indicates the Change Proposals that are associated to the Meeting, and the current Movements that are associated to it.
+
+> Prerequisites: A meeting has been opened, and Change Proposals are associated to it. The user must have the `Documents: View Change Proposal Movement Record` permission associated to them. |
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Change Proposal Movement Record` page, found via the `Change Proposal Status Record` link within the left navigation bar. | The `Change Proposal Movement Record` page is shown. |
+2 | Examine the `Single Document Change Proposals` section. | The section is completed with Change Proposals that are raised against an individual Configuration Item. |
+3 | Examine the `Section At Last Meeting` column for a Change Proposal. | The column contains the `Movement` associated to the Change Proposal at the last meeting. |
+4 | Examine the `Online Voting Status` column for a Change Proposal. | The `Status` is the lowest vote made against the Change Proposal. For example, if Nation 1 were to vote `'C'`, and Nation 2 were to vote `'B'`, the `Status` would be set to `B`. |
+5 | Examine the `Last Movement in Meeting Period` column for a Change Proposal. | The previous Movement made is shown within the column. |
+
+#### 5.3.7 Change Proposal Status Record - Download Word Document
+
+Ensures that the user can download a Word Document copy of the `Change Proposal Movement Record` page.
+
+> Prerequisites: A meeting has been opened, and Change Proposals are associated to it. The user must have the `Documents: View Change Proposal Movement Record` permission associated to the meeting.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Change Proposal Movement Record` page, found via the `Change Proposal Status Record` link within the left navigation bar. | The `Change Proposal Movement Record` page is shown. |
+2 | Click on the `Download As Word Document` button. | A Word Document is downloaded. |
+3 | Examine the Word Document downloaded in step 2. | The Word Document contains the Change Proposals shown within the `Change Proposal Status Record` page. |
+
 ## 6 IMS Document Management
 
 These tests ensure that the IMS document modules of the CMS work correctly.
