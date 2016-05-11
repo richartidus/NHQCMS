@@ -57,7 +57,7 @@ Whilst performing the acceptance tests, the tester might discover an area of the
 
 ## 1. List Management
 
-### 1. Logging In/Out
+### 1.1 Logging In/Out
 > Prerequisite: Clean installation with seed data. Please ensure the following scripts have been run on the database, in the order specified:
 1. InstallationAndMigrationScript.sql
 2. NTDLIPMigrationScript.sql
@@ -3351,6 +3351,18 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Working Paper<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 working paper document. |
 
+#### 6.1.8 Discard Draft AC/322 Document
+
+#### 6.1.9 Check In Draft AC/322 Document
+
+#### 6.1.10 View Draft AC/322 Document
+
+#### 6.1.11 Edit Draft AC/322 Document
+
+#### 6.1.12 Check Out Draft AC/322 Document
+
+#### 6.1.13 Create Revision of Draft AC/322 Document
+
 ### 6.2 IMSTAM Document Management
 
 These tests ensure that IMSTAM documents can be managed correctly.
@@ -3406,6 +3418,18 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Within the `2) Select Document Type` panel click the `IMSTAM` document type. | Document Details section is populated. |
 4 | Enter the following values:<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create IMSTAM Document`. | IMSTAM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSTAM document. |
+
+#### 6.2.3 Discard Draft IMSTAM Document
+
+#### 6.2.4 Check In Draft IMSTAM Document
+
+#### 6.2.5 View Draft IMSTAM Document
+
+#### 6.2.6 Edit Draft IMSTAM Document
+
+#### 6.2.7 Check Out Draft IMSTAM Document
+
+#### 6.2.8 Create Revision of Draft IMSTAM Document
 
 ### 6.3 NHQC3S Document Management
 
@@ -3465,6 +3489,18 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the following values:<br>- Year: (Any value)<br>- Branch: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>Click `Create NHQC3S Document`. | NHQC3S Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an NHQC3S document. |
 
+#### 6.3.3 Discard Draft NHQC3S Document
+
+#### 6.3.4 Check In Draft NHQC3S Document
+
+#### 6.3.5 View Draft NHQC3S Document
+
+#### 6.3.6 Edit Draft NHQC3S Document
+
+#### 6.3.7 Check Out Draft NHQC3S Document
+
+#### 6.3.8 Create Revision of Draft NHQC3S Document
+
 ### 6.4 IMSWM Document Management
 
 These tests ensure that IMSWM documents can be managed correctly.
@@ -3521,6 +3557,18 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Within the `2) Select Document Type` panel click the `IMSWM` document type. | Document Details section is populated. |
 4 | Enter the following values:<br>- Document Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | IMSWM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSWM document. |
+
+#### 6.4.3 Discard Draft IMSWM Document
+
+#### 6.4.4 Check In Draft IMSWM Document
+
+#### 6.4.5 View Draft IMSWM Document
+
+#### 6.4.6 Edit Draft IMSWM Document
+
+#### 6.4.7 Check Out Draft IMSWM Document
+
+#### 6.4.8 Create Revision of Draft IMSWM Document
 
 ### 6.5 IMSM Document Management
 
@@ -3579,6 +3627,18 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the following values:<br>- Document Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | IMSM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSM document. |
 
+#### 6.5.3 Discard Draft IMSM Document
+
+#### 6.5.4 Check In Draft IMSM Document
+
+#### 6.5.5 View Draft IMSM Document
+
+#### 6.5.6 Edit Draft IMSM Document
+
+#### 6.5.7 Check Out Draft IMSM Document
+
+#### 6.5.8 Create Revision of Draft IMSM Document
+
 ### 6.6 MCM Document Management
 
 These tests ensure that MCM documents can be managed correctly.
@@ -3630,6 +3690,18 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Within the `2) Select Document Type` panel click the `MCM` document type. | Document Details section is populated. |
 4 | Enter the following values:<br>- Sequence Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- French: (Any value)<br>- Action Officer: (Any value)<br>- TTE Number: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | MCM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an MCM document. |
+
+#### 6.6.3 Discard Draft MCM Document
+
+#### 6.6.4 Check In Draft MCM Document
+
+#### 6.6.5 View Draft MCM Document
+
+#### 6.6.6 Edit Draft MCM Document
+
+#### 6.6.7 Check Out Draft MCM Document
+
+#### 6.6.8 Create Revision of Draft MCM Document
 
 ### 6.7 Document Review Management
 
@@ -4199,9 +4271,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 6 | Log in to the system as a super user. Ensure the `Change Proposal Comment Sheets: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. Click `Save`. | Permission is disabled for the current role being tested. | | | | |
 7 | Log in to the system using the same user used in step 1. Navigate to the document details for the comment sheet created in step 1. | Document details are shown. `Check Out` button does not exist. | | | | |
 
-#### 9.2.2 Change Proposal Comment Sheets: Generate New Comment Sheets
+#### 9.2.2 Change Proposal Comment Sheets: Generate New Comment Sheets - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4209,9 +4281,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Generate New Comment Sheets` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. Click `New Comment`. | Permission Denied screen is shown. | | | | |
 
-#### 9.2.3 Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets
+#### 9.2.3 Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4219,9 +4291,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. | | | | |
 
-#### 9.2.4 Change Proposal Comment Sheets: Raise New Revision
+#### 9.2.4 Change Proposal Comment Sheets: Raise New Revision - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4230,9 +4302,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet published in step 1. | Document details are shown. `New Revision` button is shown. | | | | |
 4 | Click `New Revision`. | Permission Denied screen is shown. | | | | |
 
-#### 9.2.5 Change Proposal Comment Sheets: Request Publish
+#### 9.2.5 Change Proposal Comment Sheets: Request Publish - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4240,9 +4312,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Request Publish` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet created in step 1. | Document details are shown. There is no `Request Publish` button. | | | | |
 
-#### 9.2.6 Change Proposal Comment Sheets: View Drafts
+#### 9.2.6 Change Proposal Comment Sheets: View Drafts - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4250,9 +4322,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: View Drafts` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet created in step 1. | Document details are shown. There is no `View` button. | | | | |
 
-#### 9.2.7 Change Proposal Comment Sheets: View Metadata
+#### 9.2.7 Change Proposal Comment Sheets: View Metadata - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4260,9 +4332,9 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: View Metadata` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the comment sheet created in step 1. | Permission Denied screen is shown. | | | | |
 
-#### 9.2.8 Change Proposal Comment Sheets: View Published Revisions
+#### 9.2.8 Change Proposal Comment Sheets: View Published Revisions - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4270,17 +4342,17 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: View Published Revisions` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet published in step 1. Attempt to view the published document. | Permission Denied screen is shown. | | | | |
 
-#### 9.2.9 Change Proposals: Change Proposal Search
+#### 9.2.9 Change Proposals: Change Proposal Search - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in as a user with the role being tested. Perform step 1 of [test 4.7.1](#471-search-change-proposal-number). | Permission Denied screen is shown. | | | | |
 
-#### 9.2.10 Change Proposals: Check Out/In Draft
+#### 9.2.10 Change Proposals: Check Out/In Draft - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
@@ -4292,84 +4364,256 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 6 | Log in to the system as a super user. Ensure the `Change Proposals: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. Click `Save`. | Permission is disabled for the current role being tested. | | | | |
 7 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. | Document details are shown. `Check Out` button does not exist. | | | | |
 
-#### 9.2.11 Change Proposals: Create Change Proposal
+#### 9.2.11 Change Proposals: Create Change Proposal - Denied
 
-This test ensures that the permission above works correctly. The whole test must be repeated for each of the roles listed in the table.
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals: Create Change Proposal` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform steps 1 - 3 of [test 4.4.1](#441-create-document-change-proposal-upload-document). | Permission Denied message is shown. | | | | |
 
-#### 9.2.12 Change Proposals: Manage Configuration Items
+#### 9.2.12 Change Proposals: Manage Configuration Items - Denied
 
-#### 9.2.13 Change Proposals: Manage Movements
+#### 9.2.13 Change Proposals: Manage Movements - Denied
 
-#### 9.2.14 Change Proposals: New Revision
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.2.15 Change Proposals: Publish or Reject Change Proposals
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 5.3.1](#531-adding-a-movement). | A change proposal is created. | | | | |
+2 | Log in to the system as a super user. Ensure the `Change Proposals: Manage Movements` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. Click `New Movement`. | Permission Denied message is shown. | | | | |
 
-#### 9.2.16 Change Proposals: Request Publish
+#### 9.2.14 Change Proposals: New Revision - Denied
 
-#### 9.2.17 Change Proposals: View Draft Change Proposals
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.2.18 Change Proposals: View Metadata
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 - 2 of [test 4.4.11](#4411-create-revision-change-proposal). | Change proposal is created and published. | | | | |
+2 | Log in to the system as a super user. Ensure the `Change Proposals: New Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. Click `New Revision`. | Permission Denied message is shown. | | | | |
 
-#### 9.2.19 Change Proposals: View Published Change Proposals
+#### 9.2.15 Change Proposals: Publish or Reject Change Proposals - Denied
 
-#### 9.2.20 DGWM: Check out/in draft DGWM document
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.2.21 DGWM: Create Document
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.4.9](#449-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposals: Publish or Reject Change Proposals` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. | | | | |
 
-#### 9.2.22 DGWM: New DGWM Document Revision
+#### 9.2.16 Change Proposals: Request Publish - Denied
 
-#### 9.2.23 DGWM: View Draft DGWM Document
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.2.24 DGWM: View Published DGWM Document Metadata
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.4.9](#449-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposals: Request Publish` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Request Publish` button is not shown on the page. | | | | |
 
-#### 9.2.25 DGWM: View Published DGWM Document Revision
+#### 9.2.17 Change Proposals: View Draft Change Proposals - Denied
 
-#### 9.2.26 Documents: Check Out/In Draft
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.2.27 Documents: Create/Edit Draft Documents
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.4.3](#443-discard-check-out-change-proposal). | A change proposal is created and has a checked in draft. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposals: View Draft Change Proposals` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. There is no `View` button. | | | | |
 
-#### 9.2.28 Documents: Document Search
+#### 9.2.18 Change Proposals: View Metadata - Denied
 
-#### 9.2.29 Documents: Publish or Reject Documents
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.2.30 Documents: Raise New Revision
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.4.1](#441-create-document-change-proposal-upload-document). | A change proposal is created and its details are shown. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposals: View Metadata` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the document created in step 1. | Permission Denied screen is shown. | | | | |
 
-#### 9.2.31 Documents: Request Publish
+#### 9.2.19 Change Proposals: View Published Change Proposals - Denied
 
-#### 9.2.32 Documents: View Action Item Status List
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.2.33 Documents: View Agenda
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.4.10](#4410-approve-publishing-of-a-document-change-proposal). | A change proposal is created and published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Change Proposals: View Published Change Proposals` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document published in step 1. Attempt to view the published document. | Permission Denied screen is shown. | | | | |
 
-#### 9.2.34 Documents: View Change Proposal Movement Record
+#### 9.2.20 DGWM: Check out/in draft DGWM document - Denied
 
-#### 9.2.35 Documents: View Draft Documents
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.2.36 Documents: View Metadata
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform steps 1 - 4 of [test 6.1.2](#612-create-draft-ac322-agenda-document). | A document is created and checked out to the current user. | | | | |
+2 | Log in to the system as a super user. Ensure the `DGWM: Check out/in draft DGWM document` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. | | | | |
+4 | Log in to the system as a super user. Ensure the `DGWM: Check out/in draft DGWM document` permission in the `Permission Matrix` is checked for the role currently being tested. Click `Save`. | Permission is enabled for the current role being tested. | | | | |
+5 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. Click `Discard Check Out`. | Document details are shown. The status is Checked In. | | | | |
+6 | Log in to the system as a super user. Ensure the `DGWM: Check out/in draft DGWM document` permission in the `Permission Matrix` is unchecked for the role currently being tested. Click `Save`. | Permission is disabled for the current role being tested. | | | | |
+7 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. | Document details are shown. `Check Out` button does not exist. | | | | |
 
-#### 9.2.37 Documents: View Published Documents
+#### 9.2.21 DGWM: Create Document - Denied
 
-#### 9.2.38 Groups: Manage Group
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.2.39 Meetings: Meeting Management
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `DGWM: Create Document` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform steps 1 - 3 of [test 6.1.2](#612-create-draft-ac322-agenda-document). | Permission Denied message is shown. | | | | |
 
-#### 9.2.40 Meetings: Respond to Action Items
+#### 9.2.22 DGWM: New DGWM Document Revision - Denied
 
-#### 9.2.41 NTDLIP: List Management
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.2.42 NTDLIP: View/export NTDLIP
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 - 4 of [test 6.1.4](#614-create-draft-ac322-document). | Document is created. | | | | |
+2 | Publish the document by following [test 6.7.6](#676-publish-document-review)
+2 | Log in to the system as a super user. Ensure the `DGWM: New DGWM Document Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. Click `New Revision`. | Permission Denied message is shown. | | | | |
 
-#### 9.2.43 Submissions: View Submission Log
+#### 9.2.23 DGWM: View Draft DGWM Document - Denied
 
-#### 9.2.44 Voting: Manage Voting Periods
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
 
-#### 9.2.45 Voting: View Voting Results
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 - 4 of [test 6.1.4](#614-create-draft-ac322-document). | Document is created and has a checked in draft. | | | | |
+2 | Log in to the system as a super user. Ensure that the `DGWM: View Draft DGWM Document` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. There is no `View` button. | | | | |
 
-#### 9.2.46 Voting: Vote on Change Proposals
+#### 9.2.24 DGWM: View Published DGWM Document Metadata - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 - 4 of [test 6.1.4](#614-create-draft-ac322-document). | A change proposal is created and its details are shown. | | | | |
+2 | Log in to the system as a super user. Ensure that the `DGWM: View Published DGWM Document Metadata` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the document created in step 1. | Permission Denied screen is shown. | | | | |
+
+#### 9.2.25 DGWM: View Published DGWM Document Revision - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 6.7.6](#676-publish-document-review). | A document is created and published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `DGWM: View Published DGWM Document Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document published in step 1. Attempt to view the published document. | Permission Denied screen is shown. | | | | |
+
+#### 9.2.26 Documents: Check Out/In Draft - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.1.2](#412-create-document-working-paper-template-document). | A document is created and checked out to the current user. | | | | |
+2 | Log in to the system as a super user. Ensure the `Documents: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. | | | | |
+4 | Log in to the system as a super user. Ensure the `Documents: Check Out/In Draft` permission in the `Permission Matrix` is checked for the role currently being tested. Click `Save`. | Permission is enabled for the current role being tested. | | | | |
+5 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. Click `Discard Check Out`. | Document details are shown. The status is Checked In. | | | | |
+6 | Log in to the system as a super user. Ensure the `Documents: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. Click `Save`. | Permission is disabled for the current role being tested. | | | | |
+7 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. | Document details are shown. `Check Out` button does not exist. | | | | |
+
+#### 9.2.27 Documents: Create/Edit Draft Documents - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: Create/Edit Draft Documents` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.1.2](#412-create-document-working-paper-template-document). | Permission Denied message is shown. | | | | |
+
+#### 9.2.28 Documents: Document Search - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.8.1](#471-search-change-proposal-number). | Permission Denied screen is shown. | | | | |
+
+#### 9.2.29 Documents: Publish or Reject Documents - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | A document is created and in a state where it can be published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Documents: Publish or Reject Documents` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. | | | | |
+
+#### 9.2.30 Documents: Raise New Revision - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | Document is created and published. | | | | |
+2 | Log in to the system as a super user. Ensure the `Documents: Raise New Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. Click `New Revision`. | Permission Denied message is shown. | | | | |
+
+#### 9.2.31 Documents: Request Publish - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | A document is created and in a state where it can be published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Documents: Request Publish` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Request Publish` button is not shown on the page. | | | | |
+
+#### 9.2.32 Documents: View Action Item Status List - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in as a user with the role being tested. Perform step 1 of [test 3.4.1](#341-action-item-status-list-view). | A document is created and in a state where it can be published. | | | | |
+2 | Log in to the system as a super user. Ensure that the `Documents: View Action Item Status List` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+3 | Log in to the system using the same user used in step 1. Navigate to the `Action Item Status List` view. | Permission Denied screen is shown. | | | | |
+
+#### 9.2.33 Documents: View Agenda - Denied
+
+This test ensures that the permission above works correctly when denied. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `Documents: View Agenda` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
+2 | Navigate to a group's home page. Click `Meeting Agenda`. | Permission Denied screen is shown. | | | | |
+
+#### 9.2.34 Documents: View Change Proposal Movement Record - Denied
+
+#### 9.2.35 Documents: View Draft Documents - Denied
+
+#### 9.2.36 Documents: View Metadata - Denied
+
+#### 9.2.37 Documents: View Published Documents - Denied
+
+#### 9.2.38 Groups: Manage Group - Denied
+
+#### 9.2.39 Meetings: Meeting Management - Denied
+
+#### 9.2.40 Meetings: Respond to Action Items - Denied
+
+#### 9.2.41 NTDLIP: List Management - Denied
+
+#### 9.2.42 NTDLIP: View/export NTDLIP - Denied
+
+#### 9.2.43 Submissions: View Submission Log - Denied
+
+#### 9.2.44 Voting: Manage Voting Periods - Denied
+
+#### 9.2.45 Voting: View Voting Results - Denied
+
+#### 9.2.46 Voting: Vote on Change Proposals - Denied
 
 ### 9.3 Granted Global Permissions
 
