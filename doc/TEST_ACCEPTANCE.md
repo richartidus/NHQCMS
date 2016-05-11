@@ -5486,6 +5486,10 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 ### 9.4 Denied Account Permissions
 
+This section ensures that permissions denied via the Account Permission Matrix work correctly.
+
+> Prerequisite: A new user account has been created for this section.
+
 ### 9.5 Granted Account Permissions
 
 ## Results
