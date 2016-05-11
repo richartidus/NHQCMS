@@ -3323,6 +3323,18 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the following values:<br>- Year: (Any value)<br>- Document Type: Working Paper<br>- Caveat: (Any value)<br>- Panel (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>- Header Logo: (Any value)<br>Click `Create AC/322 Document`. | AC/322 Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an AC/322 working paper document. |
 
+#### 6.1.8 Discard Draft AC/322 Document
+
+#### 6.1.9 Check In Draft AC/322 Document
+
+#### 6.1.10 View Draft AC/322 Document
+
+#### 6.1.11 Edit Draft AC/322 Document
+
+#### 6.1.12 Check Out Draft AC/322 Document
+
+#### 6.1.13 Create Revision of Draft AC/322 Document
+
 ### 6.2 IMSTAM Document Management
 
 These tests ensure that IMSTAM documents can be managed correctly.
@@ -3378,6 +3390,18 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Within the `2) Select Document Type` panel click the `IMSTAM` document type. | Document Details section is populated. |
 4 | Enter the following values:<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create IMSTAM Document`. | IMSTAM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSTAM document. |
+
+#### 6.2.3 Discard Draft IMSTAM Document
+
+#### 6.2.4 Check In Draft IMSTAM Document
+
+#### 6.2.5 View Draft IMSTAM Document
+
+#### 6.2.6 Edit Draft IMSTAM Document
+
+#### 6.2.7 Check Out Draft IMSTAM Document
+
+#### 6.2.8 Create Revision of Draft IMSTAM Document
 
 ### 6.3 NHQC3S Document Management
 
@@ -3437,6 +3461,18 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the following values:<br>- Year: (Any value)<br>- Branch: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>- Template Type: Document<br>Click `Create NHQC3S Document`. | NHQC3S Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an NHQC3S document. |
 
+#### 6.3.3 Discard Draft NHQC3S Document
+
+#### 6.3.4 Check In Draft NHQC3S Document
+
+#### 6.3.5 View Draft NHQC3S Document
+
+#### 6.3.6 Edit Draft NHQC3S Document
+
+#### 6.3.7 Check Out Draft NHQC3S Document
+
+#### 6.3.8 Create Revision of Draft NHQC3S Document
+
 ### 6.4 IMSWM Document Management
 
 These tests ensure that IMSWM documents can be managed correctly.
@@ -3493,6 +3529,18 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Within the `2) Select Document Type` panel click the `IMSWM` document type. | Document Details section is populated. |
 4 | Enter the following values:<br>- Document Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | IMSWM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSWM document. |
+
+#### 6.4.3 Discard Draft IMSWM Document
+
+#### 6.4.4 Check In Draft IMSWM Document
+
+#### 6.4.5 View Draft IMSWM Document
+
+#### 6.4.6 Edit Draft IMSWM Document
+
+#### 6.4.7 Check Out Draft IMSWM Document
+
+#### 6.4.8 Create Revision of Draft IMSWM Document
 
 ### 6.5 IMSM Document Management
 
@@ -3551,6 +3599,18 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the following values:<br>- Document Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- Action Sheet: (Any value)<br>- French: (Any value)<br>- Action: None<br>- Action Officer: (Any value)<br>- SSDL or Addressee: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | IMSM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an IMSM document. |
 
+#### 6.5.3 Discard Draft IMSM Document
+
+#### 6.5.4 Check In Draft IMSM Document
+
+#### 6.5.5 View Draft IMSM Document
+
+#### 6.5.6 Edit Draft IMSM Document
+
+#### 6.5.7 Check Out Draft IMSM Document
+
+#### 6.5.8 Create Revision of Draft IMSM Document
+
 ### 6.6 MCM Document Management
 
 These tests ensure that MCM documents can be managed correctly.
@@ -3602,6 +3662,18 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Within the `2) Select Document Type` panel click the `MCM` document type. | Document Details section is populated. |
 4 | Enter the following values:<br>- Sequence Number: (Any value)<br>- Year: (Any value)<br>- Title: (Any value)<br>- Classification (Any value)<br>- Releasability (Any value)<br>- French: (Any value)<br>- Action Officer: (Any value)<br>- TTE Number: (Any value)<br>- Remarks: (Any value)<br>- Template: Use Template<br>Click `Create Document`. | MCM Document Details page is shown. The information entered on the Document Details form is shown. |
 5 | Click `Edit`. | The draft document downloads. Opening the downloaded document shows the generated template for an MCM document. |
+
+#### 6.6.3 Discard Draft MCM Document
+
+#### 6.6.4 Check In Draft MCM Document
+
+#### 6.6.5 View Draft MCM Document
+
+#### 6.6.6 Edit Draft MCM Document
+
+#### 6.6.7 Check Out Draft MCM Document
+
+#### 6.6.8 Create Revision of Draft MCM Document
 
 ### 6.7 Document Review Management
 
