@@ -259,7 +259,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             // Required to see if user is still valid to respond.
             DetermineUser(
-                GetRepository<ActionItem>().Get(ai => ai.Id == id).Select(ai => ai.MeetingId).FirstOrDefault());
+                GetRepository<MeetingActionItem>().Get(ai => ai.Id == id).Select(ai => ai.MeetingId).FirstOrDefault());
             var actionItem =
                 CreateActionItemResponseViewModel(GetRepository<MeetingActionItem>().Get(mai => mai.Id == id))
                     .FirstOrDefault();
