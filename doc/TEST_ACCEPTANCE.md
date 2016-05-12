@@ -5308,6 +5308,11 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 7 | Log in as a user with the role being tested. Perform [test 6.3.4](#634-check-in-draft-nhqc3s-document). | The user can check in the NHQC3S document successfully. | | | | |
 8 | Log in as a user with the role being tested. Perform [test 6.4.7](#647-check-out-draft-imswm-document). | The user can check out the IMSWM document successfully. | | | | |
 9 | Log in as a user with the role being tested. Perform [test 6.4.4](#644-check-in-draft-imswm-document). | The user can check in the IMSWM document successfully. | | | | |
+10 | Log in as a user with the role being tested. Perform [test 6.5.7](#657-check-out-draft-imsm-document). | The user can check out the IMSM document successfully. | | | | |
+11 | Log in as a user with the role being tested. Perform [test 6.5.1](#654-check-in-draft-imsm-document). | The user can check in the IMSM document successfully. | | | | |
+12 | Log in as a user with the role being tested. Perform [test 6.6.7](#667-check-out-draft-mcm-document). | The user can check out the MCM document successfully. | | | | |
+13 | Log in as a user with the role being tested. Perform [test 6.6.4](#664-check-in-draft-mcm-document). | The user can check in the MCM document successfully. | | | | |
+
 #### 9.3.21 DGWM: Create Document - Granted
 
 TO DO.
