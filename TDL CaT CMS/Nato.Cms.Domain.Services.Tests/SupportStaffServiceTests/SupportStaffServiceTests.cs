@@ -62,6 +62,53 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
         }
 
         /// <summary>
+        /// Ensure that <see cref="SupportStaffService.SupportStaffIsAssignedToGroup"/> returns true if a
+        /// group has the same support staff provided.
+        /// </summary>
+        [TestMethod]
+        public void SupportStaffIsAssignedToGroup_Assigned_True()
+        {
+            var supportStaffService = new SupportStaffService(null);
+            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var group = new CapabilityTeam("Test Group", 1)
+            {
+                SupportStaff = supportStaff
+            };
+
+            Assert.IsTrue(supportStaffService.SupportStaffIsAssignedToGroup(group, supportStaff));
+        }
+
+        /// <summary>
+        /// Ensure that <see cref="SupportStaffService.SupportStaffIsAssignedToGroup"/> returns false if a
+        /// group has a different support staff provided.
+        /// </summary>
+        [TestMethod]
+        public void SupportStaffIsAssignedToGroup_NotAssigned_False()
+        {
+            var supportStaffService = new SupportStaffService(null);
+            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var group = new CapabilityTeam("Test Group", 1)
+            {
+                SupportStaff = new SupportStaff("Different Support Staff", 2)
+            };
+
+            Assert.IsFalse(supportStaffService.SupportStaffIsAssignedToGroup(group, supportStaff));
+        }
+
+        /// <summary>
+        /// Ensure that <see cref="SupportStaffService.SupportStaffIsAssignedToGroup"/> returns false if a
+        /// null group is provided.
+        /// </summary>
+        [TestMethod]
+        public void SupportStaffIsAssignedToGroup_NullGroup_False()
+        {
+            var supportStaffService = new SupportStaffService(null);
+            var supportStaff = new SupportStaff("Test Support Staff");
+
+            Assert.IsFalse(supportStaffService.SupportStaffIsAssignedToGroup(null, supportStaff));
+        }
+
+        /// <summary>
         /// Get a list of <see cref="Group"/> entities that have <see cref="SupportStaff"/> association.
         /// </summary>
         /// <param name="supportStaff">Support Staff to use as associated entity for the groups.</param>

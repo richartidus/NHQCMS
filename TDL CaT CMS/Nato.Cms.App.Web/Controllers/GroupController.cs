@@ -278,7 +278,10 @@ namespace Nato.Cms.App.Web.Controllers
                     "Only groups with no group type can have no document prefix.");
             }
 
-            if (!supportGroupHelper.GetSupportStaffWithoutGroups().Any(supportStaff => supportStaff.Id == model.SupportStaffId))
+            var targetGroup = GetRepository<Group>().Get().SingleOrDefault(group => group.Id == model.Id);
+            var targetSupportStaff = GetRepository<SupportStaff>().Get(model.SupportStaffId);
+            if (!supportGroupHelper.SupportStaffIsAssignedToGroup(targetGroup, targetSupportStaff)
+                && !supportGroupHelper.GetSupportStaffWithoutGroups().Any(supportStaff => supportStaff.Id == model.SupportStaffId))
             {
                 ModelState.AddModelError(
                     nameof(model.SupportStaffId),
