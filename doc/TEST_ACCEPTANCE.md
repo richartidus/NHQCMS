@@ -5368,7 +5368,7 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals: Check Out/In Draft` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform [test 4.4.7](#447-check-out-document-change-proposal). | The Change Proposal Draft is checked out successfully. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.4.4](#444-check-in-document-change-proposal). | The Change Proposal Draft is checked in successfully. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.4.4](#444-check-in-document-change-proposal). | The Change Proposal Draft is checked in successfully. | | | | |
 
 #### 9.3.11 Change Proposals: Create Change Proposal - Granted
 
@@ -5567,7 +5567,7 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 4 | Log in as a user with the role being tested. Perform [test 4.2.10](#4210-reject-publishing-of-a-document-information-paper). | The user can reject the publishing of an Information Paper. | | | | |
 5 | Log in as a user with the role being tested. Perform [test 4.2.11](#4211-approve-publishing-of-a-document-information-paper). | The user can publish an Information Paper. | | | | |
 6 | Log in as a user with the role being tested. Perform [test 4.3.9](#439-reject-publishing-of-a-document-presentation). | The user can reject the publishing of a Presentation. | | | | |
-7 | Log in as a user with the role being tested. Perform [test 4.3.10](#4310-approve-publishing-of-a-document-presentation). | The user can approve the publishing of a Presentation. | | | |
+7 | Log in as a user with the role being tested. Perform [test 4.3.10](#4310-approve-publishing-of-a-document-presentation). | The user can approve the publishing of a Presentation. | | | | |
 
 #### 9.3.30 Documents: Raise New Revision - Granted
 
@@ -5732,7 +5732,7 @@ This test ensures that the permission above works correctly when granted. The wh
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in to the system as a super user. Ensure that the `Voting: Manage Voting Periods` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+1 | Log in to the system as a super user. Ensure that the `Voting: Vote on Change Proposals` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform [test 5.2.2](#522-cast-vote-nato-nation). | The user can view the Voting Results for a Voting Period. | | | | |
 
 
@@ -6204,7 +6204,491 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 9.5 Granted Account Permissions
 
-## Results
+This section ensurse that permissions granted via the Account Permission Matrix works correctly. The `Account Permission` screen can be found by navigating to the home page for a group, selecting `Authorised Users` and then clicking the `Permissions` icon to the right of the user being used for these tests.
+
+> Prerequisite: A new user account has been created for this section.
+
+#### 9.5.1 Change Proposal Comment Sheets: Check Out/In Draft - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Comment Sheets: Check Out/In Draft` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.1.5](#415-check-in-document-working-paper). | Document is checked in successfully. |
+3 | Log in as the user being used for the permission tests. Perform [test 4.1.8](#418-check-out-document-working-paper). | Document is checked out successfully.  |
+
+#### 9.5.2 Change Proposal Comment Sheets: Generate New Comment Sheets - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Comment Sheets: Generate New Comment Sheets` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.5.1](#451-comment-sheets-create-single-document-change-proposal). | Comments sheet is created successfully. |
+
+#### 9.5.3 Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.5.7](#457-comment-sheets-approve-publish). | Comment Sheet is published successfully. |
+3 | Log in as the user being used for the permission tests. Perform [test 4.5.8](#458-comment-sheets-reject-publish). | Comment Sheet is rejected successfully. |
+
+#### 9.5.4 Change Proposal Comment Sheets: Raise New Revision - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Comment Sheets: Raise New Revisions` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.5.2](#452-comment-sheets-create-multi-document-change-proposal). | Comment Sheet is created successfully. |
+3 | Log in as the user being used for the permission tests. Perform [test 4.5.8](#458-comment-sheets-approve-publish). | Comment Sheet is published successfully. |
+4 | From the `Comment Sheet Details` page, click on the `New Revision` button. | The `New Revision` page is shown. |
+5 | Click on the `Create` button. | The Revision is created successfully. |
+
+#### 9.5.5 Change Proposal Comment Sheets: Request Publish - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Comment Sheets: Request Publish` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it. Also, make sure that the the `Change Proposals Comment Sheets: Publish or Reject Change Proposal Comment Sheets` is unchecked for the user. Click the `Save` button. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.5.6](#456-comment-sheets-request-publish). | the request for publish is sent to the relevant users via email.  |
+
+#### 9.5.6 Change Proposal Comment Sheets: View Drafts - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Comment Sheets: View Drafts` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.5.3](#453-comment-sheets-edit). | The Comment Sheet is downloaded, allowing the user to view the contents of the file. |
+
+#### 9.5.7 Change Proposal Comment Sheets: View Metadata - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Comment Sheets: View Metadata` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as a user with the role being tested. Create a draft Comment Sheet. Navigate to the `Change Proposal Details` page for the Change Proposal that the Comment Sheet was created for. | The Comment Sheet created is shown within the list of Comment Sheets. |
+3 | Click on the `Details` button within the `Status` column. | The metadata of the Comment Sheet is shown. |
+
+#### 9.5.8 Change Proposal Comment Sheets: View Published Revision - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Change Proposal Search` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.7.1](#47-change-proposals-search). | Change Proposals can be searched for using the `Search Change Proposal` page. |
+
+#### 9.5.9 Change Proposals: Change Proposal Search - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Change Proposal Search` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.7.1](#47-change-proposals-search).| The Change Proposal Draft is checked out successfully. |
+
+#### 9.5.10 Change Proposals: Check Out/In Draft  - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Check Out/In Draft` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.4.7](#447-check-out-document-change-proposal).| The Change Proposal Draft is checked out successfully. |
+3 | Log in as the user being used for the permission tests. Perform [test 4.4.4](#444-check-in-document-change-proposal). | The Change Proposal Draft is checked in successfully. |
+
+#### 9.5.11 Change Proposals: Create Change Proposal - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Change Proposal` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.4.2](#442-create-document-change-proposal-template). | Change Proposal is created successfully.  |
+
+#### 9.5.12 Change Proposals: Manage Configuration Items - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Manage Configuration Items` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.4A.1](#44A-add-configuration-item). | Configuration Item is added successfully.  |
+
+#### 9.5.13 Change Proposals: Manage Movements - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Manage Movements` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 5.3.1](#531-adding-a-movement). | Movement is added successfully. |
+
+#### 9.5.14 Change Proposals: New Revision - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: New Revision` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.4.11](#4411-create-revision-change-proposal). | Change Proposal revision is created successfully.  |
+
+#### 9.5.15 Change Proposals: Publish or Reject Change Proposals - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: New Revision` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.4.11](#4411-create-revision-change-proposal). | Change Proposal revision is created successfully.  |
+
+#### 9.5.16 Change Proposals: Request Publish - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Request Publish` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.4.8](#448-request-publish-to-a-document-change-proposal). | The request for publishing of the Change Proposal is sent to the Head of Delegation, or users with the `Change Proposals: Publish or Reject Documents` permission.   |
+
+#### 9.5.17 Change Proposals: View Draft Change Proposals - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: View Draft Change Proposals` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.4.5](#445-view-document-change-proposal). | The user can view the Draft Change Proposal successfully. |
+
+#### 9.5.18 Change Proposals: View Metadata - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: View Metadata` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Attempt to view the `Document Details` page for the Change Proposal. | The user can view the details of the Change Proposal successfully. |
+
+#### 9.5.19 Change Proposals: View Published Change Proposals - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: View Published Change Proposals` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Attempt to view the `Document Details` page for a Change Proposal that has been published. | The user can view the details of the Change Proposal successfully. |
+
+#### 9.5.20 DGWM: Check out/in draft DGWM document - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `DGWM: Check Out/In Draft DGWM Document` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 6.1.12](#6112-check-out-draft-ac322-document). | The user can check out the AC322 document successfully. |
+3 | Log in as the user being used for the permission tests. Perform [test 6.1.9](#619-check-in-draft-ac322-document). | The user can check in the AC322 document successfully. |
+4 | Log in as the user being used for the permission tests. Perform [test 6.2.7](#627-check-out-draft-imstam-document). | The user can check out the IMSTAM document successfully. |
+5 | Log in as the user being used for the permission tests. Perform [test 6.2.4](#624-check-in-draft-imstam-document). | The user can check in the IMSTAM document successfully. |
+6 | Log in as the user being used for the permission tests. Perform [test 6.3.7](#637-check-out-draft-nhqc3s-document). | The user can check out the NHQC3S document successfully. |
+7 | Log in as the user being used for the permission tests. Perform [test 6.3.4](#634-check-in-draft-nhqc3s-document). | The user can check in the NHQC3S document successfully. |
+8 | Log in as the user being used for the permission tests. Perform [test 6.4.7](#647-check-out-draft-imswm-document). | The user can check out the IMSWM document successfully. |
+9 | Log in as the user being used for the permission tests. Perform [test 6.4.4](#644-check-in-draft-imswm-document). | The user can check in the IMSWM document successfully. |
+10 | Log in as the user being used for the permission tests. Perform [test 6.5.7](#657-check-out-draft-imsm-document). | The user can check out the IMSM document successfully. |
+11 | Log in as the user being used for the permission tests. Perform [test 6.5.1](#654-check-in-draft-imsm-document). | The user can check in the IMSM document successfully. |
+12 | Log in as the user being used for the permission tests. Perform [test 6.6.7](#667-check-out-draft-mcm-document). | The user can check out the MCM document successfully. |
+13 | Log in as the user being used for the permission tests. Perform [test 6.6.4](#664-check-in-draft-mcm-document). | The user can check in the MCM document successfully. |
+
+#### 9.5.21 DGWM: Create Document - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `DGWM: Create Document` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 6.1.2](#612-create-draft-ac322-agenda-document). | The user can create an AC322 Agenda Document successfully. |
+3 | Log in as the user being used for the permission tests. Perform [test 6.1.3](#613-create-draft-ac322-decision-sheet-document). | The user can create an AC322 Decision Sheet Document successfully. |
+4 | Log in as the user being used for the permission tests. Perform [test 6.1.4](#614-create-draft-ac322-document). | The user can create an AC322 Document successfully. |
+5 | Log in as the user being used for the permission tests.Perform [test 6.1.5](#615-create-draft-ac322-notice-document). | The user can create an AC322 Notice Document successfully. | (#616-create-draft-ac322-record-document). | The user can create an AC322 Record Document successfully. |
+7 | Log in as the user being used for the permission tests. Perform [test 6.1.7](#617-create-draft-ac322-working-paper-document). | The user can create an AC322 Working Paper Document successfully. |
+8 | Log in as the user being used for the permission tests. Perform [test 6.2.2](#622-create-draft-imstam-document). | The user can create an a IMSTAM Document successfully. |
+9 | Log in as the user being used for the permission tests. Perform [test 6.3.2](#632-create-draft-nhqc3s-document). | The user can create a NHQC3S Document successfully. |
+10 | Log in as the user being used for the permission tests. Perform [test 6.4.2](#642-create-draft-imswm-document). | The user can create an IMSWM Document successfully. |
+11 | Log in as the user being used for the permission tests. Perform [test 6.5.2](#652-create-draft-imsm-document). | The user can create an IMSM Document successfully. |
+12 | Log in as the user being used for the permission tests. Perform [test 6.6.2](#662-create-draft-mcm-document). | The user can create an MCM Document successfully. |
+
+#### 9.5.22 DGWM: New DGWM Document Revision - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `DGWM: Create Document` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 6.1.13](#6113-create-revision-of-draft-ac322-document). | The user can create a new revision of an AC322 Document. |
+3 | Log in as the user being used for the permission tests. Perform [test 6.2.8](#628-create-revision-of-draft-imstam-document). | The user can create a new revision of an IMSTAM Document.|
+4 | Log in as the user being used for the permission tests. Perform [test 6.3.8](#638-create-revision-of-draft-nhqc3s-document). | The user can create a new revision of an NHQC3S Document.|
+5 | Log in as the user being used for the permission tests. Perform [test 6.3.8](#648-create-revision-of-draft-imswm-document). | The user can create a new revision of an IMSWM Document. |
+6 | Log in as the user being used for the permission tests. Perform [test 6.4.8](#648-create-revision-of-draft-imswm-document). | The user can create a new revision of an IMSWM Document. |
+7 | Log in as the user being used for the permission tests. Perform [test 6.5.8](#648-create-revision-of-draft-imswm-document). | The user can create a new revision of an IMSWM Document. |
+8 | Log in as the user being used for the permission tests. Perform [test 6.6.8](#648-create-revision-of-draft-imswm-document). | The user can created a new revision of an MCM Document. |
+
+#### 9.5.23 DGWM: View Draft DGWM Document - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `DGWM: Create Document` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests.Perform [test 6.1.10](#6110-view-draft-ac322-document). | The user can view the draft AC322 Document. |
+3 | Log in as the user being used for the permission tests. Perform [test 6.2.5](#625-view-draft-imstam-document). | The user can view the draft IMSTAM Document. |
+4 | Log in as the user being used for the permission tests. Perform [test 6.3.5](#635-view-draft-nhqc3s-document). | The user can view the draft NHQC3S Document. |
+5 | Log in as the user being used for the permission tests. Perform [test 6.4.5](#645-view-draft-imswm-document). | The user can view the draft IMSWM Document. |
+6 | Log in as the user being used for the permission tests. Perform [test 6.5.5](#655-view-draft-imsm-document). | The user can view the draft IMSM Document. |
+7 | Log in as the user being used for the permission tests. Perform [test 6.6.6](#666-edit-draft-mcm-document). | The user can view the draft MCM Document. |
+
+#### 9.5.24 DGWM: View Published DGWM Document Metadata - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `DGWM: Create Document` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 6.7.6](#676-publish-document-review). View the details of the published document.  | The user can view the Draft Change Proposal successfully. |
+
+#### 9.5.25 DGWM: View Published DGWM Document Revision - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `DGWM: Create Document` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 6.7.6](#676-publish-document-review). View the details of the published document.  | The user can view the Draft Change Proposal successfully. |
+3 | Click on the `View` button for the document. | The document is downloaded successfully. |
+
+#### 9.5.26 Documents: Check Out/In Draft - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: Check Out/In Draft` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.2.8](#428-check-out-document-information-paper). |  The user can check out the draft Information Paper. |
+3 | Log in as the user being used for the permission tests. Perform [test 4.2.5](#425-check-in-document-information-paper). | The user can check in the draft Information Paper. |
+4 | Log in as the user being used for the permission tests. Perform [test 4.1.8](#418-check-out-document-working-paper). | The user can check out the draft Working Paper. |
+5 | Log in as the user being used for the permission tests. Perform [test 4.1.5](#415-check-in-document-working-paper). | The user can check in the draft Working Paper. |
+6 | Log in as the user being used for the permission tests. Perform [test 4.3.7](#437-check-out-document-presentation). | The user can check out the draft Presentation. |
+7 | Log in as the user being used for the permission tests. Perform [test 4.3.4](#434-check-in-document-presentation). | The user can check in the draft Presentation. |
+
+#### 9.5.27 Documents: Create/Edit Draft Documents - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: Create/Edit Draft Documents` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.1.2](#412-create-document-working-paper-template-document). | The user can create the draft Working Paper. |
+3 | Log in as the user being used for the permission tests. Perform [test 4.1.7](#417-edit-document-working-paper). | The user can edit the draft Working Paper. |
+4 | Log in as the user being used for the permission tests. Perform [test 4.2.2](#422-create-document-information-paper-template-document). | The user can create the draft Information Paper. |
+5 | Log in as the user being used for the permission tests. Perform [test 4.2.7](#427-edit-document-information-paper). | The user can edit the draft Information Paper. |
+6 | Log in as the user being used for the permission tests. Perform [test 4.3.2](#432-create-document-presentation-template). | The user can create the draft Presentation. |
+7 | Log in as the user being used for the permission tests. Perform [test 4.3.6](#436-edit-document-presentation). | The user can edit the draft Presentation. |
+
+#### 9.5.28 Documents: Document Search - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: Document Search` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.8.1](#428-check-out-document-information-paper). | The user can search for Documents. |
+
+#### 9.5.29 Documents: Publish or Reject Documents - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: Publish or Reject Documents` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.1.10](#4110-reject-publishing-of-a-document-working-paper). | The user can reject the publishing of a Working Paper. |
+3 | Log in as the user being used for the permission tests. Perform [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | The user can publish a Working Paper. |
+4 | Log in as the user being used for the permission tests. Perform [test 4.2.10](#4210-reject-publishing-of-a-document-information-paper). | The user can reject the publishing of an Information Paper. |
+5 | Log in as the user being used for the permission tests. Perform [test 4.2.11](#4211-approve-publishing-of-a-document-information-paper). | The user can publish an Information Paper. |
+6 | Log in as the user being used for the permission tests. Perform [test 4.3.9](#439-reject-publishing-of-a-document-presentation). | The user can reject the publishing of a Presentation. |
+7 | Log in as the user being used for the permission tests. Perform [test 4.3.10](#4310-approve-publishing-of-a-document-presentation). | The user can approve the publishing of a Presentation. |
+
+#### 9.5.30 Documents: Raise New Revision - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: Raise New Revision` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.1.12](#4112-create-revision-working-paper). | The user can create a new revision for the Working Paper. |
+3 | Log in as the user being used for the permission tests. Perform [test 4.2.12](#4212-create-revision-information-paper). | The user can create a new revision for the Information Paper. |
+4 | Log in as the user being used for the permission tests. Perform [test 4.3.11](#4311-create-revision-presentation). | The user can create a new revision for the Presentation. |
+
+#### 9.5.31 Documents: Request Publish - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: Request Publish` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.1.9](#419-request-publish-to-a-document-working-paper). | The user can request publishing of the Working Paper. |
+3 | Log in as the user being used for the permission tests. Perform [test 4.2.9](#429-request-publish-to-a-document-information-paper). | The user can request publishing of the Information Paper. |
+4 | Log in as the user being used for the permission tests. Perform [test 4.2.8](#438-request-publish-to-a-document-presentation). | The user can request publishing of the Presentation. |
+
+#### 9.5.32 Documents: View Action Item Status List - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Action Item Status List` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 3.4.1](#341-action-item-status-list-view). | The user can view the `Action Item Status List` page. |
+
+#### 9.5.33 Documents: View Agenda - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Agenda` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 3.2.12](#3212-meeting-agenda-view-agenda). | The user can view the Agenda that has been created for the Meeting. |
+
+#### 9.5.34 Documents: View Change Proposal Movement Record - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Change Proposal Movement Record` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 5.3.6](#536-change-proposal-status-record-view). | The user can view the Change Proposal Movement Record page. |
+3 | Log in as the user being used for the permission tests. Perform [test 5.3.7](#537-change-proposal-status-record-download-as-word-document). | The user can download the Word Document successfully. |
+
+#### 9.5.35 Documents: View Draft Documents - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Draft Documents` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.2.6](#426-view-document-information-paper). | The user can view the draft Information Paper. |
+3 | Log in as the user being used for the permission tests. Perform [test 4.1.6](#416-view-document-working-paper). | The user can view the draft Working Paper. |
+4 | Log in as the user being used for the permission tests. Perform [test 4.3.5](#435-view-document-presentation). | The user can view the draft Presentation. |
+
+#### 9.5.36 Documents: View Metadata - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Metadata` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Navigate to the `Document Details` page of a Working Paper. | The user can view the details of the Working Paper. |
+3 | Log in as the user being used for the permission tests. Navigate to the `Document Details` page of an Information Paper. | The user can view the details of the Information Paper. |
+4 | Log in as the user being used for the permission tests. Navigate to the `Document Details` page of a Presentation. | The user can view the details of the Presentation. |
+
+#### 9.5.37 Documents: View Published Documents - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Published Documents` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Attempt to view a published Information Paper. | The user can view the published Information Paper. |
+3 | Log in as the user being used for the permission tests. Attempt to view a published Working Paper. | The user can view the published Working Paper. |
+4 | Log in as the user being used for the permission tests. Attempt to view a published Presentation. | The user can view the published Presentation. |
+
+#### 9.5.38 Groups: Manage Group - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Groups: Manage Group` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 1.12.2](#1122-group-management-new). | The user can create a new Group. |
+
+#### 9.5.39 Meetings: Meeting Management - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Meetings: Meeting Management` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform all tests within [module 3.1](#31-meeting-management). | The user can perform Meeting Management tasks. |
+
+#### 9.5.40 Meetings: Respond to Action Items - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Meetings: Respond to Action Items` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 3.4.2](#342-action-item-status-list-respond). | The user can respond to Action Items. |
+
+#### 9.5.41 NTDLIP: List Management - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `NTDLIP: List Management` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform all tests within [module 7.2](#72-data-link-management). | The user can manage Data Links within the NTDLIP. |
+3 | Log in as the user being used for the permission tests. Perform all tests within [module 7.3](#73-platform-management). | The user can manage Platforms within the NTDLIP. |
+
+#### 9.5.42 NTDLIP: View/export NTDLIP - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `NTDLIP: View/Export NTDLIP` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform [test 7.1.2](#712-search-data-link). | The user can view the NTDLIP page, and search for Data Links. |
+3 | Log in as the user being used for the permission tests. Perform [test 7.1.8](#718-search-export). | The user can export the results of an NTDLIP search. |
+
+#### 9.5.43 Submissions: View Submission Log - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Submissions: View Submission Log` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Navigate to the `Submissions Log` page. | The `Submissions Log` page is successfully shown. |
+
+#### 9.5.44 Voting: Manage Voting Periods - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Voting: Manage Voting Periods` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform all tests within [module 5.1](#51-voting-periods). | The user can manage the Voting Periods for a Meeting. |
+
+#### 9.5.45 Voting: View Voting Results - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Voting: View Voting Results` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as a user with the role being tested. Perform [test 5.4.1](#541-view-voting-information). | The user can view the Voting Results for a Voting Period. |
+
+#### 9.5.46 Voting: Vote on Change Proposals - Granted
+
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Voting: Vote on Change Proposals` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
+2 | Log in as a user with the role being tested. Perform [test 5.2.2](#522-cast-vote-nato-nation). | The user can view the Voting Results for a Voting Period. |
+
 ### Test Failures
 
 Step | Comment | Action
