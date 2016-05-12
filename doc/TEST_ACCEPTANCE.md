@@ -5711,9 +5711,469 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 ### 9.4 Denied Account Permissions
 
-This section ensures that permissions denied via the Account Permission Matrix work correctly.
+This section ensures that permissions denied via the Account Permission Matrix work correctly. The `Account Permissions` screen can be found by navigating to the home page for a group, selecting `Authorised Users` and then clicking the `Permissions` icon to the right of the user being used for these tests.
 
 > Prerequisite: A new user account has been created for this section.
+
+#### 9.4.1 Change Proposal Comment Sheets: Check Out/In Draft - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.5.4](#454-comment-sheets-check-in). | A comment sheet is created and checked out to the current user. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Change Proposal Comment Sheets: Check Out/In Draft` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the comment sheet created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. |
+4 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Change Proposal Comment Sheets: Check Out/In Draft` permission in `Account Permissions` is checked for the user being used for the tests. Click `Save`. | Permission is enabled for the permission test user. |
+5 | Log in to the system using the same user used in step 1. Navigate to the document details for the comment sheet created in step 1. Click `Discard Check Out`. | Document details are shown. The status is Checked In. |
+6 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Change Proposal Comment Sheets: Check Out/In Draft` permission in `Account Permissions` is unchecked for the user being used for the tests. Click `Save`. | Permission is disabled for the permission test user. |
+7 | Log in to the system using the same user used in step 1. Navigate to the document details for the comment sheet created in step 1. | Document details are shown. `Check Out` button does not exist. |
+
+#### 9.4.2 Change Proposal Comment Sheets: Generate New Comment Sheets - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform steps 1 - 3 of [test 4.5.1](#451-comment-sheets-create-single-document-change-proposal). | A change proposal is created and published. The details for the published proposal are shown. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: Generate New Comment Sheets` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. Click `New Comment`. | Permission Denied screen is shown. |
+
+#### 9.4.3 Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform steps 1 - 4 of [test 4.5.7](#457-comment-sheets-approve-publish). | A change proposal is created and published. The details for the published proposal are shown. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. |
+
+#### 9.4.4 Change Proposal Comment Sheets: Raise New Revision - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.5.7](#457-comment-sheets-approve-publish). | A change proposal and associated comment sheet are created and published. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: Raise New Revision` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet published in step 1. | Document details are shown. `New Revision` button is shown. |
+4 | Click `New Revision`. | Permission Denied screen is shown. |
+
+#### 9.4.5 Change Proposal Comment Sheets: Request Publish - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform steps 1 - 3 of [test 4.5.6](#456-comment-sheets-request-publish). | A change proposal is created and published. A comment sheet is created and ready to be published. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: Request Publish` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet created in step 1. | Document details are shown. There is no `Request Publish` button. |
+
+#### 9.4.6 Change Proposal Comment Sheets: View Drafts - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.5.5](#455-comment-sheets-discard-check-out). | A change proposal is created and published. A comment sheet is created and is checked in. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: View Drafts` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet created in step 1. | Document details are shown. There is no `View` button. |
+
+#### 9.4.7 Change Proposal Comment Sheets: View Metadata - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform steps 1 - 7 of [test 4.5.1](#451-comment-sheets-create-single-document-change-proposal). | A change proposal is created and published. A comment sheet is created and its details are shown. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: View Metadata` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the comment sheet created in step 1. | Permission Denied screen is shown. |
+
+#### 9.4.8 Change Proposal Comment Sheets: View Published Revisions - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.5.7](#457-comment-sheets-approve-publish). | A change proposal is created and published. A comment sheet is created and published. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: View Published Revisions` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet published in step 1. Attempt to view the published document. | Permission Denied screen is shown. |
+
+#### 9.4.9 Change Proposals: Change Proposal Search - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.7.1](#471-search-change-proposal-number). | Permission Denied screen is shown. |
+
+#### 9.4.10 Change Proposals: Check Out/In Draft - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.4.4](#444-check-in-document-change-proposal). | A change proposal is created and checked out to the current user. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Change Proposals: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. |
+4 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Change Proposals: Check Out/In Draft` permission in `Account Permissions` is checked for the user being used for the tests. Click `Save`. | Permission is enabled for the permission test user. |
+5 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. Click `Discard Check Out`. | Document details are shown. The status is Checked In. |
+6 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Change Proposals: Check Out/In Draft` permission in `Account Permissions` is unchecked for the user being used for the tests. Click `Save`. | Permission is disabled for the permission test user. |
+7 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. | Document details are shown. `Check Out` button does not exist. |
+
+#### 9.4.11 Change Proposals: Create Change Proposal - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Create Change Proposal` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform steps 1 - 3 of [test 4.4.1](#441-create-document-change-proposal-upload-document). | Permission Denied message is shown. |
+
+#### 9.4.12 Change Proposals: Manage Configuration Items - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Manage Configuration Items` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.4A.1](#44a1-add-configuration-item). | `New` link is not shown. |
+
+#### 9.4.13 Change Proposals: Manage Movements - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 5.3.1](#531-adding-a-movement). | A change proposal is created. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Change Proposals: Manage Movements` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. Click `New Movement`. | Permission Denied message is shown. |
+
+#### 9.4.14 Change Proposals: New Revision - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 - 2 of [test 4.4.11](#4411-create-revision-change-proposal). | Change proposal is created and published. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Change Proposals: New Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. Click `New Revision`. | Permission Denied message is shown. |
+
+#### 9.4.15 Change Proposals: Publish or Reject Change Proposals - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.4.9](#449-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Publish or Reject Change Proposals` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. |
+
+#### 9.4.16 Change Proposals: Request Publish - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.4.9](#449-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Request Publish` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Request Publish` button is not shown on the page. |
+
+#### 9.4.17 Change Proposals: View Draft Change Proposals - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.4.3](#443-discard-check-out-change-proposal). | A change proposal is created and has a checked in draft. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: View Draft Change Proposals` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. There is no `View` button. |
+
+#### 9.4.18 Change Proposals: View Metadata - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.4.1](#441-create-document-change-proposal-upload-document). | A change proposal is created and its details are shown. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: View Metadata` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the document created in step 1. | Permission Denied screen is shown. |
+
+#### 9.4.19 Change Proposals: View Published Change Proposals - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.4.10](#4410-approve-publishing-of-a-document-change-proposal). | A change proposal is created and published. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: View Published Change Proposals` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document published in step 1. Attempt to view the published document. | Permission Denied screen is shown. |
+
+#### 9.4.20 DGWM: Check out/in draft DGWM document - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform steps 1 - 4 of [test 6.1.2](#612-create-draft-ac322-agenda-document). | A document is created and checked out to the current user. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `DGWM: Check out/in draft DGWM document` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. |
+4 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `DGWM: Check out/in draft DGWM document` permission in `Account Permissions` is checked for the user being used for the tests. Click `Save`. | Permission is enabled for the permission test user. |
+5 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. Click `Discard Check Out`. | Document details are shown. The status is Checked In. |
+6 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `DGWM: Check out/in draft DGWM document` permission in `Account Permissions` is unchecked for the user being used for the tests. Click `Save`. | Permission is disabled for the permission test user. |
+7 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. | Document details are shown. `Check Out` button does not exist. |
+
+#### 9.4.21 DGWM: Create Document - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `DGWM: Create Document` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform steps 1 - 3 of [test 6.1.2](#612-create-draft-ac322-agenda-document). | Permission Denied message is shown. |
+
+#### 9.4.22 DGWM: New DGWM Document Revision - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 - 4 of [test 6.1.4](#614-create-draft-ac322-document). | Document is created. |
+2 | Publish the document by following [test 6.7.6](#676-publish-document-review)
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `DGWM: New DGWM Document Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. Click `New Revision`. | Permission Denied message is shown. |
+
+#### 9.4.23 DGWM: View Draft DGWM Document - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 - 4 of [test 6.1.4](#614-create-draft-ac322-document). | Document is created and has a checked in draft. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `DGWM: View Draft DGWM Document` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. There is no `View` button. |
+
+#### 9.4.24 DGWM: View Published DGWM Document Metadata - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 - 4 of [test 6.1.4](#614-create-draft-ac322-document). | A change proposal is created and its details are shown. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `DGWM: View Published DGWM Document Metadata` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the document created in step 1. | Permission Denied screen is shown. |
+
+#### 9.4.25 DGWM: View Published DGWM Document Revision - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 6.7.6](#676-publish-document-review). | A document is created and published. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `DGWM: View Published DGWM Document Revision` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document published in step 1. Attempt to view the published document. | Permission Denied screen is shown. |
+
+#### 9.4.26 Documents: Check Out/In Draft - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.1.2](#412-create-document-working-paper-template-document). | A document is created and checked out to the current user. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Documents: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. |
+4 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Documents: Check Out/In Draft` permission in `Account Permissions` is checked for the user being used for the tests. Click `Save`. | Permission is enabled for the permission test user. |
+5 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. Click `Discard Check Out`. | Document details are shown. The status is Checked In. |
+6 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Documents: Check Out/In Draft` permission in `Account Permissions` is unchecked for the user being used for the tests. Click `Save`. | Permission is disabled for the permission test user. |
+7 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. | Document details are shown. `Check Out` button does not exist. |
+
+#### 9.4.27 Documents: Create/Edit Draft Documents - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: Create/Edit Draft Documents` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.1.2](#412-create-document-working-paper-template-document). | Permission Denied message is shown. |
+
+#### 9.4.28 Documents: Document Search - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.8.1](#471-search-change-proposal-number). | Permission Denied screen is shown. |
+
+#### 9.4.29 Documents: Publish or Reject Documents - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | A document is created and in a state where it can be published. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: Publish or Reject Documents` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. |
+
+#### 9.4.30 Documents: Raise New Revision - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | Document is created and published. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Documents: Raise New Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, uncheck it and click `Save`. | Permission is disabled for the current role being tested. |
+3 | Log in to the system using the same user used in step 1. Navigate to the document details for the document created in step 1. Click `New Revision`. | Permission Denied message is shown. |
+
+#### 9.4.31 Documents: Request Publish - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | A document is created and in a state where it can be published. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: Request Publish` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Request Publish` button is not shown on the page. |
+
+#### 9.4.32 Documents: View Action Item Status List - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 3.4.1](#341-action-item-status-list-view). | A document is created and in a state where it can be published. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Action Item Status List` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the `Action Item Status List` view. | Permission Denied screen is shown. |
+
+#### 9.4.33 Documents: View Agenda - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Agenda` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Navigate to a group's home page. Click `Meeting Agenda`. | Permission Denied screen is shown. |
+
+#### 9.4.34 Documents: View Change Proposal Movement Record - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Change Proposal Movement Record` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Navigate to a group's home page. Click `Change Proposal Status Record`. | Permission Denied screen is shown. |
+
+#### 9.4.35 Documents: View Draft Documents - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.1.5](#415-check-in-document-working-paper). | Document is created and has a checked in draft. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Draft Documents` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. There is no `View` button. |
+
+#### 9.4.36 Documents: View Metadata - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.1.2](#412-create-document-working-paper-template-document). | A document is created and its details are shown. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Metadata` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the document created in step 1. | Permission Denied screen is shown. |
+
+#### 9.4.37 Documents: View Published Documents - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | A document is created and published. |
+2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Published Documents` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+3 | Log in to the system using the same user used in step 1. Navigate to the details for the document published in step 1. Attempt to view the published document. | Permission Denied screen is shown. |
+
+#### 9.4.38 Groups: Manage Group - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Groups: Manage Group` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Navigate to the `Web Content Management` view for a group. | Permission Denied screen is shown. |
+
+#### 9.4.39 Meetings: Meeting Management - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Meetings: Meeting Management` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform step 1 of [test 3.1.1](#311-meetings-view). | Permission Denied screen is shown. |
+
+#### 9.4.40 Meetings: Respond to Action Items - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Meetings: Respond to Action Items` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform steps 1 - 2 of [test 3.4.2](#342-action-item-status-list-respond). | Action Item Status List is shown. There are no `Action` buttons shown. |
+
+#### 9.4.41 NTDLIP: List Management - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `NTDLIP: List Management` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform step 1 of [test 7.1.1](#711-search-nation). | NTDLIP screen is shown. `New Platform` and `Manage Data Links` buttons are not shown. |
+
+#### 9.4.42 NTDLIP: View/export NTDLIP - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `NTDLIP: View/export NTDLIP` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform step 1 of [test 7.1.1](#711-search-nation). | NTDLIP screen is shown. |
+3 | Click `Export`. | Permission Denied screen is shown. |
+
+#### 9.4.43 Submissions: View Submission Log - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Submissions: View Submission Log` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Navigate to the `Meeting Submission Log` view for a group. | Permission Denied screen is shown. |
+
+#### 9.4.44 Voting: Manage Voting Periods - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Voting: Manage Voting Periods` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform step 1 of [test 5.1.1](#511-edit-document-association-end). | Permission Denied screen is shown. |
+
+#### 9.4.45 Voting: View Voting Results - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Voting: View Voting Results` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform step 1 of [test 5.2.1](#521-view-voting-information). | Permission Denied screen is shown. |
+
+#### 9.4.46 Voting: Vote on Change Proposals - Denied
+
+This test ensures that the permission above works correctly when denied.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Voting: Vote on Change Proposals` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, uncheck it and click `Save`. | Permission is disabled for the permission test user. |
+2 | Log in as the user being used for the permission tests. Perform steps 1 - 2 of [test 5.2.2](#522-cast-vote-nato-nation). | Permission Denied screen is shown. |
 
 ### 9.5 Granted Account Permissions
 
