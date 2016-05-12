@@ -125,7 +125,7 @@ BEGIN
     (108,N'Allied Command Transformation',N'ACT',0),
     (300, N'C3S Support Staff', N'C3S',0),
     (301, N'MC3 Support Staff', N'MCS',0),
-    (302, N'NIMA Support  Staff', N'NIS',0),
+    (302, N'NIMA Support Staff', N'NIS',0),
     (303, N'Arcitecture CaT', N'ARS',0),
     (304, N'Interop Profiles CaT', N'IPS',0),
     (306, N'NPMA-NPAG Support Staff', N'NPS',0),
