@@ -5473,23 +5473,50 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.3.21 DGWM: Create Document - Granted
 
-TO DO.
+1 | Log in to the system as a super user. Ensure that the `DGWM: Create Document` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 6.1.2](#612-create-draft-ac322-agenda-document). | The user can create an AC322 Agenda Document successfully. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 6.1.3](#613-create-draft-ac322-decision-sheet-document). | The user can create an AC322 Decision Sheet Document successfully. | | | | |
+4 | Log in as a user with the role being tested. Perform [test 6.1.4](#614-create-draft-ac322-document). | The user can create an AC322 Document successfully. | | | | |
+5 | Log in as a user with the role being tested. Perform [test 6.1.5](#615-create-draft-ac322-notice-document). | The user can create an AC322 Notice Document successfully. | | | | |
+6 | Log in as a user with the role being tested. Perform [test 6.1.6](#616-create-draft-ac322-record-document). | The user can create an AC322 Record Document successfully. | | | | |
+7 | Log in as a user with the role being tested. Perform [test 6.1.7](#617-create-draft-ac322-working-paper-document). | The user can create an AC322 Working Paper Document successfully. | | | | |
+8 | Log in as a user with the role being tested. Perform [test 6.2.2](#622-create-draft-imstam-document). | The user can create an a IMSTAM Document successfully. | | | | |
+9 | Log in as a user with the role being tested. Perform [test 6.3.2](#632-create-draft-nhqc3s-document). | The user can create a NHQC3S Document successfully. | | | | |
+10 | Log in as a user with the role being tested. Perform [test 6.4.2](#642-create-draft-imswm-document). | The user can create an IMSWM Document successfully. | | | | |
+11 | Log in as a user with the role being tested. Perform [test 6.5.2](#652-create-draft-imsm-document). | The user can create an IMSM Document successfully. | | | | |
+12 | Log in as a user with the role being tested. Perform [test 6.6.2](#662-create-draft-mcm-document). | The user can create an MCM Document successfully. | | | | |
 
 #### 9.3.22 DGWM: New DGWM Document Revision - Granted
 
-TO DO.
+1 | Log in to the system as a super user. Ensure that the `DGWM: Create Document` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 6.1.13](#6113-create-revision-of-draft-ac322-document). | The user can create a new revision of an AC322 Document. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 6.2.8](#628-create-revision-of-draft-imstam-document). | The user can create a new revision of an IMSTAM Document. | | | | |
+4 | Log in as a user with the role being tested. Perform [test 6.3.8](#638-create-revision-of-draft-nhqc3s-document). | The user can create a new revision of an NHQC3S Document. | | | | |
+5 | Log in as a user with the role being tested. Perform [test 6.3.8](#648-create-revision-of-draft-imswm-document). | The user can create a new revision of an IMSWM Document. | | | | |
+6 | Log in as a user with the role being tested. Perform [test 6.4.8](#648-create-revision-of-draft-imswm-document). | The user can create a new revision of an IMSWM Document. | | | | |
+7 | Log in as a user with the role being tested. Perform [test 6.5.8](#648-create-revision-of-draft-imswm-document). | The user can create a new revision of an IMSWM Document. | | | | |
+8 | Log in as a user with the role being tested. Perform [test 6.6.8](#648-create-revision-of-draft-imswm-document). | The user can created a new revision of an MCM Document. | | | | |
 
 #### 9.3.23 DGWM: View Draft DGWM Document - Granted
 
-TO DO.
+1 | Log in to the system as a super user. Ensure that the `DGWM: Create Document` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 6.1.10](#6110-view-draft-ac322-document). | The user can view the draft AC322 Document. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 6.2.5](#625-view-draft-imstam-document). | The user can view the draft IMSTAM Document. | | | | |
+4 | Log in as a user with the role being tested. Perform [test 6.3.5](#635-view-draft-nhqc3s-document). | The user can view the draft NHQC3S Document. | | | | |
+5 | Log in as a user with the role being tested. Perform [test 6.4.5](#645-view-draft-imswm-document). | The user can view the draft IMSWM Document. | | | | |
+6 | Log in as a user with the role being tested. Perform [test 6.5.5](#655-view-draft-imsm-document). | The user can view the draft IMSM Document. | | | | |
+7 | Log in as a user with the role being tested. Perform [test 6.6.6](#666-edit-draft-mcm-document). | The user can view the draft MCM Document. | | | | |
 
 #### 9.3.24 DGWM: View Published DGWM Document Metadata - Granted
 
-TO DO.
+1 | Log in to the system as a super user. Ensure that the `DGWM: Create Document` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 6.7.6](#676-publish-document-review). View the details of the published document. | The user can view the published DGWM Document Metadata. | | | | |
 
 #### 9.3.25 DGWM: View Published DGWM Document Revision - Granted
 
-TO DO.
+1 | Log in to the system as a super user. Ensure that the `DGWM: Create Document` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 6.7.6](#676-publish-document-review). View the details of the published document. | The user can view the published DGWM Document Metadata. | | | | |
+3 | Click on the `View` button for the document. | The document is downloaded successfully. | | | | |
 
 #### 9.3.26 Documents: Check Out/In Draft - Granted
 
