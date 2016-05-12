@@ -5546,6 +5546,14 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in as a user with the role being tested. Perform [test 5.2.2](#522-cast-vote-nato-nation). | The user can view the Voting Results for a Voting Period. | | | | |
 
 
+### 9.4 Denied Account Permissions
+
+This section ensures that permissions denied via the Account Permission Matrix work correctly.
+
+> Prerequisite: A new user account has been created for this section.
+
+### 9.5 Granted Account Permissions
+
 ## Results
 ### Test Failures
 
