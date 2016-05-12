@@ -269,8 +269,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
         private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
         {
-            var supportGroupHelper = new SupportStaffService(UnitOfWork);
-
             if (model.GroupType != GroupType.None && string.IsNullOrEmpty(model.DocumentPrefix))
             {
                 AddErrorToModelState<GroupViewModel>(
@@ -280,8 +278,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             var targetGroup = GetRepository<Group>().Get().SingleOrDefault(group => group.Id == model.Id);
             var targetSupportStaff = GetRepository<SupportStaff>().Get(model.SupportStaffId);
-            if (!supportGroupHelper.SupportStaffIsAssignedToGroup(targetGroup, targetSupportStaff)
-                && !supportGroupHelper.GetSupportStaffWithoutGroups().Any(supportStaff => supportStaff.Id == model.SupportStaffId))
+            if (!_supportStaffService.SupportStaffIsAssignedToGroup(targetGroup, targetSupportStaff)
+                && !_supportStaffService.GetSupportStaffWithoutGroups().Any(supportStaff => supportStaff.Id == model.SupportStaffId))
             {
                 ModelState.AddModelError(
                     nameof(model.SupportStaffId),
