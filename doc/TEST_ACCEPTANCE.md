@@ -5453,7 +5453,23 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.3.20 DGWM: Check out/in draft DGWM document - Granted
 
-TO DO.
+This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
+
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
+1 | Log in to the system as a super user. Ensure that the `DGWM: Check Out/In Draft DGWM Document` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 6.1.12](#6112-check-out-draft-ac322-document). | The user can check out the AC322 document successfully. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 6.1.9](#619-check-in-draft-ac322-document). | The user can check in the AC322 document successfully. | | | | |
+4 | Log in as a user with the role being tested. Perform [test 6.2.7](#627-check-out-draft-imstam-document). | The user can check out the IMSTAM document successfully. | | | | |
+5 | Log in as a user with the role being tested. Perform [test 6.2.4](#624-check-in-draft-imstam-document). | The user can check in the IMSTAM document successfully. | | | | |
+6 | Log in as a user with the role being tested. Perform [test 6.3.7](#637-check-out-draft-nhqc3s-document). | The user can check out the NHQC3S document successfully. | | | | |
+7 | Log in as a user with the role being tested. Perform [test 6.3.4](#634-check-in-draft-nhqc3s-document). | The user can check in the NHQC3S document successfully. | | | | |
+8 | Log in as a user with the role being tested. Perform [test 6.4.7](#647-check-out-draft-imswm-document). | The user can check out the IMSWM document successfully. | | | | |
+9 | Log in as a user with the role being tested. Perform [test 6.4.4](#644-check-in-draft-imswm-document). | The user can check in the IMSWM document successfully. | | | | |
+10 | Log in as a user with the role being tested. Perform [test 6.5.7](#657-check-out-draft-imsm-document). | The user can check out the IMSM document successfully. | | | | |
+11 | Log in as a user with the role being tested. Perform [test 6.5.1](#654-check-in-draft-imsm-document). | The user can check in the IMSM document successfully. | | | | |
+12 | Log in as a user with the role being tested. Perform [test 6.6.7](#667-check-out-draft-mcm-document). | The user can check out the MCM document successfully. | | | | |
+13 | Log in as a user with the role being tested. Perform [test 6.6.4](#664-check-in-draft-mcm-document). | The user can check in the MCM document successfully. | | | | |
 
 #### 9.3.21 DGWM: Create Document - Granted
 
