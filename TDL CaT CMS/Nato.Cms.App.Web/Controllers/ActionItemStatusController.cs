@@ -257,9 +257,14 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id", GroupIdSource.MeetingActionItemId)]
         public ActionResult Respond(int id)
         {
+            var meetingId = GetRepository<MeetingActionItem>()
+                .Get(ai => ai.Id == id)
+                .Select(ai => ai.MeetingId)
+                .FirstOrDefault();
+
             // Required to see if user is still valid to respond.
-            DetermineUser(
-                GetRepository<MeetingActionItem>().Get(ai => ai.Id == id).Select(ai => ai.MeetingId).FirstOrDefault());
+            DetermineUser(meetingId);
+
             var actionItem =
                 CreateActionItemResponseViewModel(GetRepository<MeetingActionItem>().Get(mai => mai.Id == id))
                     .FirstOrDefault();
@@ -273,6 +278,7 @@ namespace Nato.Cms.App.Web.Controllers
                 CurrentGroup =
                     GetRepository<MeetingActionItem>().Get(mai => mai.Id == id).FirstOrDefault().Meeting.GroupId,
             };
+
             return View("Respond", viewModel);
         }
 
