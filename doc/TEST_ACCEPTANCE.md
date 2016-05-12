@@ -4013,15 +4013,94 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 6.5.3 Discard Draft IMSM Document
 
+Ensure that a user can discard the check out, and the corresponding changes, of an IMSM document.
+
+> Prerequisites: The user must have the `DGWM: View Draft DGWM Document` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create an IMSM document (see test 6.1.4). | The document is created successfully, and the user is taken to the `Document Details` page. |
+2 | Examine the `Draft Revision` panel. | The `Check Out Status` field is set to `Checked Out`. |
+3 | Examine the `Checked Out To` field. | It is set to the user that created the document with a template. |
+4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
+5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
+6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
+
 #### 6.5.4 Check In Draft IMSM Document
+
+Ensure that a user can check in an IMSM document.
+
+> Prerequisites: The user must have the `DGWM: View Draft DGWM Document` and the `DGWM: Check out/in draft DGWM document` permissions. The document must be checked out.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page of an IMSM document that has been checked out. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked Out`. The `Checked Out To` field is set to the user who checked out the document. |
+2 | Click on the `Check In` button. | The `Check In` page is shown. A panel containing the Document Number is also shown. |
+3 | Click on the `Cancel` button. | The `Document Details` page is shown. |
+4 | Click on the `Check In` button once more. Click the `Check In` button. | Error messages are shown stating that a check-in message is required and that a document file is to be selected. |
+5 | Enter a check in message, and select a file to upload. Click the `Check In` button. | An email is sent to the other users of that nation in the group, stating that the document was checked in. The user is returned to the `Document Details` page. A message is displayed stating that the Draft has been checked in. |
+6 | Inspect the `Check Out Status` within the `Draft Revision` panel. | The status is set to `Checked In.` |
 
 #### 6.5.5 View Draft IMSM Document
 
+Ensure that a user can view an IMSM document that has been checked in.
+
+> Prerequisites: The user must have the `DGWM: View Draft DGWM Document` permission. Also, the user must have the same Participating Entity nationality as the user that created the document.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page of a Working Paper document that has been checked in to the system. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked In`. |
+2 | Click on the `View` button. | A document is downloaded. |
+3 | Examine the document that was downloaded in step 2. | The document is the same document that was checked in originally. |
+4 | Create a document using the Working Paper template. Check in the document, and view it. | The document uses the Working Paper template. |
+
 #### 6.5.6 Edit Draft IMSM Document
+
+Ensure that a user can edit an IMSM document.
+
+> Prerequisites: The user must have the `DGWM: View Draft DGWM Document` and the `DGWM: Check out/in draft DGWM document` permissions. The document must be checked out.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for an IMSM document that has been checked out. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked Out`. The `Checked Out To` page is set to the user who checked out the document. |
+2 | Click on the `Edit` button within the `Draft Revision` panel. | A document is downloaded. |
+3 | Open the file downloaded in step 2. Make a change to the document, and save on your local disk drive. |
+4 | Check in the document, using the file saved in step 3. | Document is checked in successfully. An email is sent to the user stating that the check in was successful. |
+5 | Click on the `View` button for the document checked in in step 4. | A document is downloaded. |
+6 | Examine the document. | The document contains the changes made in Step 3. |
 
 #### 6.5.7 Check Out Draft IMSM Document
 
+Ensure that a user can check out an IMSM document.
+
+> Prerequisites: The user must have the `DGWM: View Draft DGWM Document` and the `DGWM: Check out/in draft DGWM document` permissions. The document must be checked in.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for an IMSM document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to to `Checked In.` |
+2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating tha the document was checked out. |
+3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
+4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
+
 #### 6.5.8 Create Revision of Draft IMSM Document
+
+Ensure that user can create a new Revision of an IMSM document, and that the document number is updated accordingly.
+
+> Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `DGWM: New DGWM Document Revision` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for an IMSM document that has already been published. | The `Document Details` page is shown. |
+2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
+3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
+4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
+5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
+7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
 ### 6.6 MCM Document Management
 
@@ -4077,15 +4156,94 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 6.6.3 Discard Draft MCM Document
 
+Ensure that a user can discard the check out, and the corresponding changes, of an MCM document.
+
+> Prerequisites: The user must have the `DGWM: View Draft DGWM Document` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Create an MCM document (see test 6.1.4). | The document is created successfully, and the user is taken to the `Document Details` page. |
+2 | Examine the `Draft Revision` panel. | The `Check Out Status` field is set to `Checked Out`. |
+3 | Examine the `Checked Out To` field. | It is set to the user that created the document with a template. |
+4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
+5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
+6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
+
 #### 6.6.4 Check In Draft MCM Document
+
+Ensure that a user can check in an MCM document.
+
+> Prerequisites: The user must have the `DGWM: View Draft DGWM Document` and the `DGWM: Check out/in draft DGWM document` permissions. The document must be checked out.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page of an MCM document that has been checked out. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked Out`. The `Checked Out To` field is set to the user who checked out the document. |
+2 | Click on the `Check In` button. | The `Check In` page is shown. A panel containing the Document Number is also shown. |
+3 | Click on the `Cancel` button. | The `Document Details` page is shown. |
+4 | Click on the `Check In` button once more. Click the `Check In` button. | Error messages are shown stating that a check-in message is required and that a document file is to be selected. |
+5 | Enter a check in message, and select a file to upload. Click the `Check In` button. | An email is sent to the other users of that nation in the group, stating that the document was checked in. The user is returned to the `Document Details` page. A message is displayed stating that the Draft has been checked in. |
+6 | Inspect the `Check Out Status` within the `Draft Revision` panel. | The status is set to `Checked In.` |
 
 #### 6.6.5 View Draft MCM Document
 
+Ensure that a user can view an MCM document that has been checked in.
+
+> Prerequisites: The user must have the `DGWM: View Draft DGWM Document` permission. Also, the user must have the same Participating Entity nationality as the user that created the document.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page of a Working Paper document that has been checked in to the system. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked In`. |
+2 | Click on the `View` button. | A document is downloaded. |
+3 | Examine the document that was downloaded in step 2. | The document is the same document that was checked in originally. |
+4 | Create a document using the Working Paper template. Check in the document, and view it. | The document uses the Working Paper template. |
+
 #### 6.6.6 Edit Draft MCM Document
+
+Ensure that a user can edit an MCM document.
+
+> Prerequisites: The user must have the `DGWM: View Draft DGWM Document` and the `DGWM: Check out/in draft DGWM document` permissions. The document must be checked out.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for an MCM document that has been checked out. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked Out`. The `Checked Out To` page is set to the user who checked out the document. |
+2 | Click on the `Edit` button within the `Draft Revision` panel. | A document is downloaded. |
+3 | Open the file downloaded in step 2. Make a change to the document, and save on your local disk drive. |
+4 | Check in the document, using the file saved in step 3. | Document is checked in successfully. An email is sent to the user stating that the check in was successful. |
+5 | Click on the `View` button for the document checked in in step 4. | A document is downloaded. |
+6 | Examine the document. | The document contains the changes made in Step 3. |
 
 #### 6.6.7 Check Out Draft MCM Document
 
+Ensure that a user can check out an MCM document.
+
+> Prerequisites: The user must have the `DGWM: View Draft DGWM Document` and the `DGWM: Check out/in draft DGWM document` permissions. The document must be checked in.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for an MCM document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to to `Checked In.` |
+2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating tha the document was checked out. |
+3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
+4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
+
 #### 6.6.8 Create Revision of Draft MCM Document
+
+Ensure that user can create a new Revision of an MCM document, and that the document number is updated accordingly.
+
+> Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `DGWM: New DGWM Document Revision` permission.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Document Details` page for an MCM document that has already been published. | The `Document Details` page is shown. |
+2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
+3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
+4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
+5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
+7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
 ### 6.7 Document Review Management
 
