@@ -97,7 +97,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 1.2. Users
 
-Super Users can view all of the Users that are registerd on the CMS, via an interface.
+Super Users can view all of the Users that are registered on the CMS, via an interface.
 
 > Prerequisite: User must have the Super User role.
 
@@ -155,7 +155,7 @@ The Landing Page for the CMS can be managed via an interface accessible to Super
 
 #### 1.4.1 Web Content Management - View
 
-Ensure an Super User user can view the Web Content Management page, and that the default values are shown.
+Ensure a Super User can view the Web Content Management page, and that the default values are shown.
 
 > Make a note of the values included on the NHQC3S landing page, when first logging in.
 
@@ -167,14 +167,14 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 1.4.2 Web Content Management - Edit
 
-Ensure an Super User user can edit the landing page for the CMS, using the Home Content Management page.
+Ensure a Super User can edit the landing page for the CMS, using the Home Content Management page.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Clear the `Message Header` value, and click the `Save` button. | The landing page is shown, with the placeholder `'Header'` shown for the `Welcome` panel header. |
 2 | Return to the Web Content Management page, clear the `Message Body` value, and click the `Save` button. | The landing page is shown, with no content shown within the `Welcome` panel body. |
 3 | Return to the Web Content Management page, and enter values for both the `Message Header` and `Message Body` fields. Click the `Save` Button. | The landing page is shown, with the values shown for the `Welcome` panel body and header. |
-4 | Return to the Web Content Management page, and enter a value into the `Link Text` and `URL` fields. Example: `'Google Search'` and `'http://google.com'`. Click the `Save` Link button. | Values are added as seperate text fields above the form entry. |
+4 | Return to the Web Content Management page, and enter a value into the `Link Text` and `URL` fields. Example: `'Google Search'` and `'http://google.com'`. Click the `Save` Link button. | Values are added as separate text fields above the form entry. |
 5 | Click the `Save` button. | The landing page is shown, with the new link added in the `Quick Links` panel. |
 6 | Click on the link within the `Quick Links` panel. | User is taken to the URL specified in step 5. |
 7 | Return to the Web Content Management page, change the `Link Text` for the value added and click the `Save` button. | The landing page is shown, with the updated link text shown within the `Quick Links` panel. |
@@ -234,32 +234,32 @@ NATO Body entities can be managed via an interface accessible to Super User user
 
 #### 1.6.1 NATO Body Management - View
 
-Ensure that an Super User user can access the `NATO Body Management` screen, and that the existing NATO Bodies are listed.
+Ensure that a Super User can access the `NATO Body Management` screen, and that the existing NATO Bodies are listed.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Click on the `NATO Bodies` link within the `Administration` navigation menu. | The existing Nato Body entities are shown. |
+1 | Click on the `NATO Bodies` link within the `Administration` navigation menu. | The existing NATO Body entities are shown. |
 
 #### 1.6.2 NATO Body Management - New
 
-Ensure that an Super User user can create a new NATO Body entity.
+Ensure that a Super User can create a new NATO Body entity.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Click on the `New` link. | A form is shown for creating a new NATO body entity.|
-2 | Click on the `Create` button. | Error messages are shown stating that the `Name` and `Abbreviation` fields are required.|
+1 | Click on the `New` link. | A form is shown for creating a new NATO body entity. |
+2 | Click on the `Create` button. | Error messages are shown stating that the `Name` and `Abbreviation` fields are required. |
 3 | Enter a value into the `Name` field and the value `2AA` into the `Abbreviation` field. Click the `Create` button. | An error message is shown stating that the `Abbreviation` field can only contain upper characters. |
 4 | Enter valid values into the `Name` and `Abbreviation` fields. Example: `'Test NATO Body'` and `'TNB'`. Click the `Create` button. | The `NATO Body Management` screen is shown, with the newly created NATO Body included within the list. |
 
 #### 1.6.3 NATO Body Management - Edit
 
-Ensure that an Super User user can edit an existing NATO Body entity.
+Ensure that a Super User can edit an existing NATO Body entity.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click on the `Name` of an existing NATO Body. | The details of the NATO Body are shown. |
-2 | Change the `Name` of the NATO Body and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated.|
-3 | Change the `Abbreviation` of the NATO Body used in Step 2 and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated.|
+2 | Change the `Name` of the NATO Body and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated. |
+3 | Change the `Abbreviation` of the NATO Body used in Step 2 and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated. |
 
 ### 1.7. NATO Agencies
 
@@ -269,42 +269,42 @@ NATO Agency entities can be managed via an interface accessible to Super User us
 
 #### 1.7.1 NATO Agency Management - View
 
-Ensure that an Super User user can view the existing NATO Agency entities.
+Ensure that a Super User can view the existing NATO Agency entities.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Click on the `NATO Agencies` link within the `Administration` navigation menu. | The `NATO Agency Management` page is shown, with a list of the existing NATO Agencies.|
+1 | Click on the `NATO Agencies` link within the `Administration` navigation menu. | The `NATO Agency Management` page is shown, with a list of the existing NATO Agencies. |
 
 #### 1.7.2 NATO Agency Management - New
 
-Ensure that an Super User user can add a new NATO Agency entity.
+Ensure that a Super User can add a new NATO Agency entity.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Click on the `New` link. | The `New NATO Agency` page is shown for the enttry of new NATO Agency entities. |
+1 | Click on the `New` link. | The `New NATO Agency` page is shown for the entry of new NATO Agency entities. |
 2 | Click the `Create` button. | An error message is shown stating that the `Name` and `Senior Body` fields are required. |
 3 | Click on the `Senior Body` drop down list. | The NATO Body created in `Module 6` is included within the list. |
-4 | Enter a `Name` and select the  `Senior Body` to be the same as the NATO Body created in `Module 6`. Click the `Create` button. | The `NATO Agency Management` page is shown. The created NATO Agency is shown within the list.|
+4 | Enter a `Name` and select the `Senior Body` to be the same as the NATO Body created in `Module 6`. Click the `Create` button. | The `NATO Agency Management` page is shown. The created NATO Agency is shown within the list. |
 
 #### 1.7.3 NATO Agency Management - Edit
 
-Ensure that an Super User user can edit and existing NATO Agency entity.
+Ensure that a Super User can edit an existing NATO Agency entity.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click on the `Name` of an existing NATO Agency entity. | The details of the NATO Agency are shown. |
 2 | Change the `Name` of the NATO Agency, and click the `Update` button. | The `NATO Agency Management` page is shown. The NATO Agency's `Name` value has changed. |
-3 | Select the NATO Agency used in step 2. Change the `Senior Body` to be another value. Click the `Update` button. | The `NATO Agency Management` page is shown. The NATO Agency's `Senior Nato Body` value has changed. |
+3 | Select the NATO Agency used in step 2. Change the `Senior Body` to be another value. Click the `Update` button. | The `NATO Agency Management` page is shown. The NATO Agency's `Senior NATO Body` value has changed. |
 
 #### 1.7.4 NATO Agency Management - Archive
 
-Ensure that an Super User user can archive an existing NATO Agency entity.
+Ensure that a Super User can archive an existing NATO Agency entity.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click on the `Archive` button next to an existing entity on the `NATO Agency Management` page. | An archive confirmation page is shown. |
 2 | Click `Cancel`. | The `NATO Agency Management` page is shown. The NATO Agency has not been archived. |
-3 | Attempt to archive the NATO Agency again, and click the `Archive` button on the confirmation page. | The `NATO Agency Management` page is shown, with the NATO Agency removed from the list.|
+3 | Attempt to archive the NATO Agency again, and click the `Archive` button on the confirmation page. | The `NATO Agency Management` page is shown, with the NATO Agency removed from the list. |
 
 ### 1.8. Communities
 This section tests the functionality for managing Communities.
@@ -426,7 +426,7 @@ Ensure a super user can update an existing Releasability.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the Releasability screen. | List of Releasabilities already stored will be displayed. |
-2 | Click on the name of the releasability created in test 10.2. | Application should navigate to the Update Releasability details page. |
+2 | Click on the name of the Releasability created in test 10.2. | Application should navigate to the Update Releasability details page. |
 3 | Add an additional s to the end of the Name and click Back to List. | Application will navigate back to the Releasability screen.  The s appended to the name of the community should not have been saved. |
 4 | The following is valid input: - Name can contain letters and spaces. - Name is required. - Numbers are allowed. - Names must be unique. (i.e. EAPC and Australia can only appear once in the database). - Any number of Communities or Nations can be selected. Attempt to save invalid data and update the Releasability. | The application should prevent the saving of the updated Releasability. |
 5 | Navigate back to the Test Releasability update screen and change the nations to also include another nation. Click `Save`. | Application should navigate back to the Releasability screen. |
@@ -437,10 +437,10 @@ Ensure a super user can delete a Releasability from the application.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the Releasability Management screen. | List of releasabilities already stored will be displayed. |
+1 | Navigate to the Releasability Management screen. | List of Releasabilities already stored will be displayed. |
 2 | Click the `Delete` button to the right of the Test Releasability. | The Delete Releasability view is shown with details of the Nation to be deleted. |
 3 | Click the `Cancel` button. | The user is taken back to the 'Releasability Management' screen. |
-4 | Repeat step 2. Click `Delete`. | The user is returned to the 'Releasability Management' screen. The Releasability deleted is removed from the list of releasabilities. |
+4 | Repeat step 2. Click `Delete`. | The user is returned to the 'Releasability Management' screen. The Releasability deleted is removed from the list of Releasabilities. |
 
 ### 1.11. Support Staff
 
@@ -450,7 +450,7 @@ Support Staff entities can be managed via an interface accessible to Super User 
 
 #### 1.11.1 Support Staff Management - View
 
-Ensure that an Super User user can access the Support Staff Management screen, and that the existing Support Staff entities are shown.
+Ensure that a Super User can access the Support Staff Management screen, and that the existing Support Staff entities are shown.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -458,20 +458,20 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 1.11.2 Support Staff Management - New
 
-Ensure that an Super User user can create new Support Staff entities.
+Ensure that a Super User can create new Support Staff entities.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click on the `New` link. | The `New Support Staff` page is shown for the entry of new Support Staff entities. |
 2 | Click the `Create` button. | Error messages are shown stating that the `Name` and `Abbreviation` fields are required. |
-3 | Enter the abbreviation `'aab'` | An error message is shown stating that `'Abbreviation can only contain upper case characters and numbers'`.|
-4 | Enter a correct value in to the `Name` and `Abbreviation` text fields. Example: `'Test Support Staff'` and `'TEST'`. Click the `Save` button. | Support Staff Management page is shown, new entry is shown within the list. |
+3 | Enter the abbreviation `'aab'`. | An error message is shown stating that `'Abbreviation can only contain upper case characters and numbers'`. |
+4 | Enter a correct value in to the `Name` and `Abbreviation` text fields. Example: `'Test Support Staff'` and `'TEST'`. Click the `Save` button. | Support Staff Management page is shown; new entry is shown within the list. |
 5 | Attempt to create a new Support Staff entity with the same `Abbreviation` value as the Support Staff created in step 4. | Error message is shown stating that the value is already in use. |
 6 | Attempt to create a new Support Staff entity with the same `Name` value as the Support Staff created in step 4. | Error message is shown stating that the value is already in use. |
 
 #### 1.11.3 Support Staff Management - Edit
 
-Ensure that an Super User user can edit existing Support Staff entities.
+Ensure that a Super User can edit existing Support Staff entities.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -499,13 +499,13 @@ Ensure that a Super User can create a new group.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1| Click on the `New` link. | The `New Group` page is shown, with a form for creating new groups.|
+1| Click on the `New` link. | The `New Group` page is shown, with a form for creating new groups. |
 2| Click on the `Create` button. | Error messages are shown stating that the `Name` and `Support Staff Group` fields are required. |
 ### 1.13. Log Management
 
 Log viewing is supported in the CMS, via a panel accessible to Super User users.
 
-These tests will ensure that an Super User user can view the logs and filter the results.
+These tests will ensure that a Super User can view the logs and filter the results.
 
 > Prerequisites: User must have the Super User role.
 
@@ -514,7 +514,7 @@ These tests will ensure that an Super User user can view the logs and filter the
 2. To produce an optimal amount of logs, complete the previous tests to add `Information` and `Trace` log data.
 
 #### 1.13.1 Viewing Logs
-Ensures that an Super User user can access the Log Management screen, and that data is loaded.
+Ensures that a Super User can access the Log Management screen, and that data is loaded.
 
 
 Step | Action | Expected Results | Success (Y/N)
@@ -526,11 +526,11 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Examine the `Error Reference` text box. | The text box is empty. |
 
 #### 1.13.2 Filtering Logs
-Ensures that an Super User user can filter logs based on a query or via a direct Error Reference.
+Ensures that a Super User can filter logs based on a query or via a direct Error Reference.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Deselect all `Error Type` checkboxes, and select the `Trace` error type. Click the `Filter` button for the `Log Filter` panel. | Results are displayed within the `Log Entries` table.|
+1 | Deselect all `Error Type` checkboxes, and select the `Trace` error type. Click the `Filter` button for the `Log Filter` panel. | Results are displayed within the `Log Entries` table. |
 2 | Examine the entries within the `Log Entries` table. | All entries are of the `Trace` Level type. |
 3 | Click on the `Time` header within the `Log Entries` table. | The entries are ordered by time ascending. |
 4 | Click on the `Message` header within the `Log Entries` table. | The entries are ordered by alphabetical ascending. |
@@ -765,7 +765,7 @@ C{NATO Organisation}
 D[Allowed User Types:<br>- Head of Delegation<br>- User]
 E[Allowed User Types:<br>- Group Manager<br>- User]
 F[Allowed User Types:<br>- User]
-G{Does selected Support Staff<br/>have an existing Manager?}
+G{Does selected Support Staff<br>have an existing Manager?}
 I[Allowed User Types:<br>- Group Manager]
 J[Allowed User Types:<br>- Head of Delegation]
 
@@ -1118,7 +1118,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 3.1 Meeting Management
 
-Meetings can be created and managed for a group, acessible via an interface to a user with the `Group Manager role.
+Meetings can be created and managed for a group, accessible via an interface to a user with the `Group Manager` role.
 
 > Prerequisite: the user must have the `Meetings: Meeting Management` permission.
 
@@ -1131,11 +1131,11 @@ Ensure a user with the `Meetings: Meeting Management` permission can view the li
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to `My Group` and select a group. On the left hand side navigation bar, click `Manage Meetings`. | The `Meetings` page is displayed, showing the current and previous meetings to be/have been held. This list may be empty if there are no previous meetings for the group. |
-2 | On the `Meetings` page, observe that the table contains the following headings: `Number`, `Start Date`, `End Date`, `Host`, `Location` and `Meeting Status`. Also observe that each column in the table is sortable. | The stated table headings are present within the table and each column is sortable.|
+2 | On the `Meetings` page, observe that the table contains the following headings: `Number`, `Start Date`, `End Date`, `Host`, `Location` and `Meeting Status`. Also observe that each column in the table is sortable. | The stated table headings are present within the table and each column is sortable. |
 3 | On the `Meetings` page, click the `New…` link. | The `New Meeting` page is shown, with a form for creating a new Meeting. |
 4 | On the `New Meeting` page, ensure that the following form elements are present: `Number`, `Start Date`, `End Date`, `Host`, `Location` and `Releasability`. | The form contains the stated elements with the stated elements being pre-populated with the correct values. |
-5 | Click on the `Start Date` field. | A datepicker is shown. |
-6 | Click on the `End Date` field. | A datepicker is shown. |
+5 | Click on the `Start Date` field. | A date picker is shown. |
+6 | Click on the `End Date` field. | A date picker is shown. |
 7 | Click on the `Host` drop down list. | The list is pre-populated with all of the Nations configured within the CMS, sorted alphabetically. |
 8 | Click on the `Releasability` drop down list. | The list is pre-populated with all of the Releasabilities configured within the CMS. |
 
@@ -1170,11 +1170,11 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Change the `Location` value to a different value and click the `Update` button. | The `Meetings` page is shown. The `Location` value has been updated for the meeting. |
 10 | Change the `Releasability` value to a different value and click the `Update` button. | The `Meetings` page is shown. The `Releasability` value has been updated for the meeting. |
 11 | Change the `Start Date` value to be two days before the current date. Click the `Update` button. | The `Meetings` page is shown. The `Start Date` value has been updated for the meeting. |
-12 | Change the `End Date` value to be two weeks after the current date. Click the `Update` button. | The `Meetings` page is shown. The `End Date` value has been udpated for the meeting. |
+12 | Change the `End Date` value to be two weeks after the current date. Click the `Update` button. | The `Meetings` page is shown. The `End Date` value has been updated for the meeting. |
 
 #### 3.1.4 Meetings - Start
 
-Ensure a user with the `Meetings: Meeting Management` permission  can start a meeting that is planned.
+Ensure a user with the `Meetings: Meeting Management` permission can start a meeting that is planned.
 
 > Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
@@ -1194,7 +1194,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 ### 3.2 Meeting Agenda Management
 
-Once a meeting has been created and is under way, a userfor the meeting may edit the items to be discussed within the agenda for the meeting.
+Once a meeting has been created and is under way, a user for the meeting may edit the items to be discussed within the agenda for the meeting.
 
 The agenda can be modified via an interface accessible to users with the `Meetings: Meeting Management` permission.
 
@@ -1273,7 +1273,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | From the `Manage Agenda for Meeting` page, select a section within the `Sections` panel. Click the `Add` button within the `Agenda Item` panel. | Fields for adding a new Agenda Item are shown, under the header `Add New Agenda Item`. |
 2 | Click the red cross in the corner of the `Add New Agenda Item` panel. | New Agenda Item fields are removed from the panel. |
 3 | Click the `Add` button within the `Agenda Item` panel. Click the `Save` button. | An error message is shown stating that the `Agenda Title` field cannot be blank. |
-4 | Enter the `Agenda Title` value of `'Apologies on Behalf'`. Click the `Save` button. | The Agenda Item is add to the preview panel on the right of the screen. |
+4 | Enter the `Agenda Title` value of `'Apologies on Behalf'`. Click the `Save` button. | The Agenda Item is added to the preview panel on the right of the screen. |
 5 | Create an additional Agenda Item with the `Position in Agenda` value of `'1'`. | The Agenda Item is placed above the Agenda Item created in step 4. |
 
 #### 3.2.5 Meeting Agenda - Edit Agenda Item
@@ -1298,7 +1298,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | From the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. Click the `Edit` button. | The values for the Agenda Item are shown within the panel. |
 2 | Click the `Delete` button within the panel. | A confirmation modal is shown asking to confirm the deletion operation. |
-3 | Click the `Cancel` button within the modal. | The mdodal is hidden from the page. |
+3 | Click the `Cancel` button within the modal. | The modal is hidden from the page. |
 4 | Click the `Delete` button within the panel, and the `Delete` button within the confirmation modal. | The Agenda Item is removed from the drop-down list within the `Agenda Item` panel, and from the preview area on the right of the screen. |
 
 #### 3.2.7 Meeting Agenda - Add Reference
@@ -1313,7 +1313,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Filter By Group` field. | The drop down list is populated with all groups within the CMS. |
 3 | Examine the `Filter By Type` field. | The different types of documents are displayed within the drop down list. |
 4 | Examine the `Document` field. | The documents within the `Group` and `Type` selected are displayed within the drop down list. |
-5 | Select a `Group` that has documents associated to it (The `'TDL CAT'` group is an example of this.). Select a type of document, such as the `'Working Paper'` type. Select a `Document`, provide an `Order` of `'1'`, and click the `Add` button. |  The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
+5 | Select a `Group` that has documents associated to it (The `'TDL CAT'` group is an example of this.). Select a type of document, such as the `'Working Paper'` type. Select a `Document`, provide an `Order` of `'1'`, and click the `Add` button. | The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
 6 | Create a new Reference, providing an Order of `'1'`. | The new Reference is added, placed above the Reference created in step 5. |
 
 #### 3.2.8 Meeting Agenda - Delete Reference
@@ -1355,7 +1355,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Change the value of the `Description` field, and click the `Close` button. | The modal is hidden, and the Action has not been modified. |
 4 | Click the `Edit` button, and remove the `Description` field value. Click the `Update` button. | An error message is shown within the modal stating that the `Description` field cannot be blank. |
 5 | Change the `Position` button to be less or more than an Action that already exists for the Agenda Item. Click the `Update` button. | The Action is re-ordered within the list in the `Actions` panel. Also, the Action is reordered in the preview panel on the right of the page. |
-6 | Clikc the `Edit` button, and change the `Title` value for the Action. Click the `Update` button. | The Action's `Title` is updated within the list in the `Actions` panel. Also, the Action's `Title` within the preview panel on the right of the page is also updated. |
+6 | Click the `Edit` button, and change the `Title` value for the Action. Click the `Update` button. | The Action's `Title` is updated within the list in the `Actions` panel. Also, the Action's `Title` within the preview panel on the right of the page is also updated. |
 
 
 #### 3.2.11 Meeting Agenda - Delete Action
@@ -1509,7 +1509,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | From the `Record of Meeting` page, select a section within the `Sections` panel. Click the `Add` button within the `Agenda Item` panel. | Fields for adding a new Agenda Item are shown, under the header `Add New Agenda Item`. |
 2 | Click the red cross in the corner of the `Add New Agenda Item` panel. | New Agenda Item fields are removed from the panel. |
 3 | Click the `Add` button within the `Agenda Item` panel. Click the `Save` button. | An error message is shown stating that the `Agenda Item` field cannot be blank. |
-4 | Enter the `Agenda Item` value of `'Discussion on Item'`. Click the `Save` button. | The Agenda Item is add to the preview panel on the right of the screen. |
+4 | Enter the `Agenda Item` value of `'Discussion on Item'`. Click the `Save` button. | The Agenda Item is added to the preview panel on the right of the screen. |
 5 | Create an additional Agenda Item with the `Position in Agenda` value of `'1'`. | The Agenda Item is placed above the Agenda Item created in step 4. |
 
 #### 3.3.8 Record of Meeting - Edit Agenda Item
@@ -1550,7 +1550,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Change the value of the `Description` field, and click the `Close` button. | The modal is hidden, and the Action has not been modified. |
 4 | Click the `Edit` button, and remove the `Description` field value. Click the `Update` button. | An error message is shown within the modal stating that the `Description` field cannot be blank. |
 5 | Change the `Position` button to be less or more than an Action that already exists for the Agenda Item. Click the `Update` button. | The Action is re-ordered within the list in the `Actions` panel. Also, the Action is reordered in the preview panel on the right of the page. |
-6 | Clikc the `Edit` button, and change the `Title` value for the Action. Click the `Update` button. | The Action's `Title` is updated within the list in the `Actions` panel. Also, the Action's `Title` within the preview panel on the right of the page is also updated. |
+6 | Click the `Edit` button, and change the `Title` value for the Action. Click the `Update` button. | The Action's `Title` is updated within the list in the `Actions` panel. Also, the Action's `Title` within the preview panel on the right of the page is also updated. |
 
 #### 3.3.11 Record of Meeting - Add Reference
 
@@ -1564,12 +1564,12 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Filter By Group` field. | The drop down list is populated with all groups within the CMS. |
 3 | Examine the `Filter By Type` field. | The different types of documents are displayed within the drop down list. |
 4 | Examine the `Document` field. | The documents within the `Group` and `Type` selected are displayed within the drop down list. |
-5 | Select a `Group` that has documents associated to it (The `'TDL CAT'` group is an example of this.). Select a type of document, such as the `'Working Paper'` type. Select a `Document`, provide an `Order` of `'1'`, and click the `Add` button. |  The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
+5 | Select a `Group` that has documents associated to it (The `'TDL CAT'` group is an example of this.). Select a type of document, such as the `'Working Paper'` type. Select a `Document`, provide an `Order` of `'1'`, and click the `Add` button. | The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
 6 | Create a new Reference, providing an Order of `'1'`. | The new Reference is added, placed above the Reference created in step 5. |
 
 #### 3.3.12 Record of Meeting - Edit Reference
 
-Ensure that a user can add a Reference to an Record of Meeting.
+Ensure that a user can add a Reference to a Record of Meeting.
 
 > Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
@@ -1579,7 +1579,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Filter By Group` field. | The drop down list is populated with all groups within the CMS. |
 3 | Examine the `Filter By Type` field. | The different types of documents are displayed within the drop down list. |
 4 | Examine the `Document` field. | The documents within the `Group` and `Type` selected are displayed within the drop down list. |
-5 | Select a `Group` that has documents associated to it (The `'TDL CAT'` group is an example of this.). Select a type of document, such as the `'Working Paper'` type. Select a `Document`, provide an `Order` of `'1'`, and click the `Add` button. |  The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
+5 | Select a `Group` that has documents associated to it (The `'TDL CAT'` group is an example of this.). Select a type of document, such as the `'Working Paper'` type. Select a `Document`, provide an `Order` of `'1'`, and click the `Add` button. | The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
 6 | Create a new Reference, providing an Order of `'1'`. | The new Reference is added, placed above the Reference created in step 5. |
 
 #### 3.3.13 Record of Meeting - Add Reference Comments
@@ -1614,7 +1614,7 @@ Step | Action | Expected Results | Success (Y/N)
 8 | Select a nation from the list of `Exempt Actionees`. Click on the arrow pointing to the left. | The Actionee is placed into the `Included Actionees` list box. |
 9 | Select the nation moved in step 8 from the `Included Actionees` field. Click on the arrow pointing to the right. | The Actionee is placed into the `Exempt Actionees` list box. |
 10 | Click on the `Toggle Lists` button. | The `Included Actionees` and `Exempt Actionees` values are swapped. |
-11 | Enter text into the `Action` field, such as `'Ammend additions to Document'`, and enter a deadline date. Select one Actionee and exampt one Actioneed. Click the `Save` button. | The Action Item is added to the list of Action Items at the bottom of the `Action Items` panel, and added to the preview panel on the right of the screen. Within the preview screen, the action item is ` |
+11 | Enter text into the `Action` field, such as `'Amend additions to Document'`, and enter a deadline date. Select one Actionee and exempt one Actionee. Click the `Save` button. | The Action Item is added to the list of Action Items at the bottom of the `Action Items` panel, and added to the preview panel on the right of the screen. Within the preview screen, the action item is ` |
 12 | Create an additional Action Item for editing purposes in future tests. | Action Item is added successfully. |
 
 #### 3.3.15 Record of Meeting - Edit Action Item
@@ -1674,8 +1674,8 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Click the `Add Response` button again. | An error message is shown stating that the Document already exists as a response. |
 10 | Select a `Group` and `Type` that does not contain any documents. | The `Documents` panel displays a message that no documents exist. |
 11 | Click on the `Exempt Self` button. | The button's text changes to `'Are you Sure?'`. |
-12 | Click on the `'Are you sure?'` button. | A message is shown stating that the user can not longer respond to the Action Item. The `Documents` and `Filter Documents By` panels are hidden. |
-13 | Return to the `Action Item Status List` page. | The user's Nation's abbreviation has been added to the `Exemptions` list. The `Responses Recieved` column has been updated with the response added in step 8. |
+12 | Click on the `'Are you sure?'` button. | A message is shown stating that the user cannot longer respond to the Action Item. The `Documents` and `Filter Documents By` panels are hidden. |
+13 | Return to the `Action Item Status List` page. | The user's Nation's abbreviation has been added to the `Exemptions` list. The `Responses Received` column has been updated with the response added in step 8. |
 14 | As a Group Manager, return to the `Record of Meeting` page. Click on the `Edit` button for the Action Item responded to in step 8. | The `Exempt Actionees` value has been updated with the exempt nation added in step 12. |
 
 #### 3.4.3 Action Item Status List - Download As Word Document
@@ -1707,7 +1707,7 @@ Ensure that a user can close a meeting.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Record of Meeting` page. Select an Action, and change the `Status` column within the table to `Open.` | The Action Item within the preview window is not appended with the `strikethrough` style. |
+1 | Navigate to the `Record of Meeting` page. Select an Action, and change the `Status` column within the table to `Open`. | The Action Item within the preview window is not appended with the `strikethrough` style. |
 2 | Return to the `Manage Meeting` screen. Click the `Close Meeting` button. | A message is shown stating that the Actions have not been discussed. |
 3 | Return to the `Record of Meeting` page, and change the status of the Action selected in Step 1 to be `Closed`. | Within the preview window, the action has had the `'strikethrough'` style appended to it. |
 4 | Return to the `Close Meeting` page. | The message stating that Actions had not been discussed is changed to all Actions have been completed. |
@@ -1716,13 +1716,13 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Return to the `Record of Meeting` page. Add a new Agenda Item, however do not select the `Add to Next Agenda` field. This will refrain from adding the Agenda Item to the next Agenda. | The Agenda Item is created successfully. |
 8 | Create a new Section, but do not select the `Add to Next Agenda` field. This will refrain from adding the Section to the next Agenda. | The section is created successfully. |
 9 | Create a new Action, but do not select the `Add to Next Agenda` field. This will refrain from adding the Action to the next Agenda. | The Action is created successfully. |
-10 | Create a new Reference, but select the `Mark for Deletion` checkbox. This will refrain from adding the Reference to the next Agenda. | The Reference is created sucessfully. |
+10 | Create a new Reference, but select the `Mark for Deletion` checkbox. This will refrain from adding the Reference to the next Agenda. | The Reference is created successfully. |
 11 | Navigate to the `Close Meeting` page. Make sure that all of the Change Proposal documents associated with the meeting have movements associated with them (see the `Voting` module). | No error messages are shown, and the `Confirm voting End Dates` are shown. |
 12 | Select a `Voting End Period` and a `Document Association Period End` value, and click the `Close Meeting` button. | A message is shown stating that the next meeting's Agenda has been created. |
 
 #### 3.5.2 Close Meeting - View Agenda
 
-Ensure that an Agenda that has been carried on from a previous meeting contains the elements that were to be re-vesited.
+Ensure that an Agenda that has been carried on from a previous meeting contains the elements that were to be re-visited.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1758,8 +1758,8 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a user without the `Create/Edit Draft Documents` permission, navigate to the `Create Document` page for the group. | The `Create Document` page is shown. |
 2 | Examine the `Selected Group` panel. | The current group is selected within the panel. |
-3 | Click on  the `Working Paper` document type within the `Select Document Type` panel. | An error is shown stating that the user does not have the relevant permissions. |
-4 | As a user **with** the `Creat/Edit Draft Documents`, follow steps `1-3`. | The `Document Details` panel is shown. |
+3 | Click on the `Working Paper` document type within the `Select Document Type` panel. | An error is shown stating that the user does not have the relevant permissions. |
+4 | As a user **with** the `Create/Edit Draft Documents`, follow steps `1-3`. | The `Document Details` panel is shown. |
 5 | Examine the `Classification` field. | All of the Classifications defined within the CMS are shown within the drop down list. |
 6 | Examine the `Releasability` field. | All of the Releasabilities defined within the CMS are shown within the drop down list. |
 7 | Leave the `Title`, `Classification` and `Releasability` fields blank, and click the `Create Working Paper` button. | An error is shown stating that the `Title`, `Classification` and `Releasability` field are required. |
@@ -1767,7 +1767,7 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Enter text into the `Title` field. | The `Document Number` is appended with the content of the `Title` field. |
 10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `'WP'` and incremental number of the Working Paper added to the meeting. For example - `'WP04'` would represent the 4th Working Paper submitted at the meeting. <br/> 5. Title of the document.
 11 | Enter a `Title`, select a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
-12 | Click the `Create Working Paper` button. | A message is shown stating that an electroncic copy of the draft revision does not exist. |
+12 | Click the `Create Working Paper` button. | A message is shown stating that an electronic copy of the draft revision does not exist. |
 
 #### 4.1.2 Create Document - Working Paper - Template (Document)
 
@@ -1805,8 +1805,8 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Checked Out To` field. | It is set to the user that created the document with a template |
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
-6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3.Publish <br/> 4. Start Collaboration
+6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3. Publish <br/> 4. Start Collaboration
 
 #### 4.1.5 Check In Document - Working Paper
 
@@ -1847,7 +1847,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Document Details` page for a Working Paper document that has been checked out. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked Out`. The `Checked Out To` page is set to the user who checked out the document. |
 2 | Click on the `Edit` button within the `Draft Revision` panel. | A document is downloaded. |
 3 | Open the file downloaded in step 2. Make a change to the document, and save on your local disk drive. |
-4 | Check in the document, using the file saved in step 3. | Document is checked in successfully. An email is sent to the user stating that the check in was successfull. |
+4 | Check in the document, using the file saved in step 3. | Document is checked in successfully. An email is sent to the user stating that the check in was successful. |
 5 | Click on the `View` button for the document checked in in step 4. | A document is downloaded. |
 6 | Examine the document. | The document contains the changes made in Step 3. |
 
@@ -1859,9 +1859,9 @@ Ensure that a user can check out a Working Paper document.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page for a Working Paper document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to to `Checked In.` |
-2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating tha the document was checked out. |
-3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
+1 | Navigate to the `Document Details` page for a Working Paper document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked In.` |
+2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating that the document was checked out. |
+3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`. |
 4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
 
 #### 4.1.9 Request Publish to a Document - Working Paper
@@ -1917,11 +1917,11 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
 3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
 4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
-5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+5 | Examine the `Releasability` field. | It contains all of the registered Releasabilities within the CMS. |
 6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
 7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
-8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
-9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group. |
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions. |
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
 ### 4.2 Information Paper
@@ -1938,8 +1938,8 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a user without the `Create/Edit Draft Documents` permission, navigate to the `Create Document` page for the group. | The `Create Document` page is shown. |
 2 | Examine the `Selected Group` panel. | The current group is selected within the panel. |
-3 | Click on  the `Information Paper` document type within the `Select Document Type` panel. | An error is shown stating that the user does not have the relevant permissions. |
-4 | As a user **with** the `Creat/Edit Draft Documents`, follow steps `1-3`. | The `Document Details` panel is shown. |
+3 | Click on the `Information Paper` document type within the `Select Document Type` panel. | An error is shown stating that the user does not have the relevant permissions. |
+4 | As a user **with** the `Create/Edit Draft Documents`, follow steps `1-3`. | The `Document Details` panel is shown. |
 5 | Examine the `Classification` field. | All of the Classifications defined within the CMS are shown within the drop down list. |
 6 | Examine the `Releasability` field. | All of the Releasabilities defined within the CMS are shown within the drop down list. |
 7 | Leave the `Title`, `Classification` and `Releasability` fields blank, and click the `Create Information Paper` button. | An error is shown stating that the `Title`, `Classification` and `Releasability` field are required. |
@@ -1947,11 +1947,11 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Enter text into the `Title` field. | The `Document Number` is appended with the content of the `Title` field. |
 10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `'IP'` and incremental number of the Information Paper added to the meeting. For example - `'WP04'` would represent the 4th Information Paper submitted at the meeting. <br/> 5. Title of the document.
 11 | Enter a `Title`, select a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
-12 | Click the `Create Information Paper` button. | A message is shown stating that an electroncic copy of the draft revision does not exist. |
+12 | Click the `Create Information Paper` button. | A message is shown stating that an electronic copy of the draft revision does not exist. |
 
 #### 4.2.2 Create Document - Information Paper - Template (Document)
 
-Ensure that a user can create a Information Paper document from a `Document` template.
+Ensure that a user can create an Information Paper document from a `Document` template.
 
 > Prerequisites: The user must have the `View Draft Details` permission, and the `Create/Edit Draft Documents` permission.
 
@@ -1963,7 +1963,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 4.2.3 Create Document - Information Paper - Template (Spreadsheet)
 
-Ensure that a user can create a Information Paper document from a `Spreadsheet` template.
+Ensure that a user can create an Information Paper document from a `Spreadsheet` template.
 
 > Prerequisites: The user must have the `View Draft Details` permission, and the `Create/Edit Draft Documents` permission.
 
@@ -1985,8 +1985,8 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Checked Out To` field. | It is set to the user that created the document with a template |
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
-6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3.Publish <br/> 4. Start Collaboration
+6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3. Publish <br/> 4. Start Collaboration
 
 #### 4.2.5 Check In Document - Information Paper
 
@@ -2027,26 +2027,26 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Document Details` page for an Information Paper document that has been checked out. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked Out`. The `Checked Out To` page is set to the user who checked out the document. |
 2 | Click on the `Edit` button within the `Draft Revision` panel. | A document is downloaded. |
 3 | Open the file downloaded in step 2. Make a change to the document, and save on your local disk drive. |
-4 | Check in the document, using the file saved in step 3. | Document is checked in successfully. An email is sent to the user stating that the check in was successfull. |
+4 | Check in the document, using the file saved in step 3. | Document is checked in successfully. An email is sent to the user stating that the check in was successful. |
 5 | Click on the `View` button for the document checked in in step 4. | A document is downloaded. |
 6 | Examine the document. | The document contains the changes made in Step 3. |
 
 #### 4.2.8 Check Out Document - Information Paper
 
-Ensure that a user can check out a Information Paper document.
+Ensure that a user can check out an Information Paper document.
 
 > Prerequisites: The user must have the `View Draft Documents` and `Check Out/In Draft` permissions. The document must be checked in.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page for an Information Paper document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to to `Checked In`. |
-2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating tha the document was checked out. |
-3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
+1 | Navigate to the `Document Details` page for an Information Paper document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked In`. |
+2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating that the document was checked out. |
+3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`. |
 4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
 
 #### 4.2.9 Request Publish to a Document - Information Paper
 
-Ensure that a user can request the publishing of a Information Paper.
+Ensure that a user can request the publishing of an Information Paper.
 
 > Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions. <br> They must not have the `Publish or Reject Documents` permission. <br> The document must be checked in. |
 
@@ -2083,7 +2083,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 4.2.12 Create Revision - Information Paper
 
-Ensure that user can create a new Revision of a Information Paper, and that the document number is updated accordingly.
+Ensure that user can create a new Revision of an Information Paper, and that the document number is updated accordingly.
 
 Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `'Revision 1'`.
 
@@ -2097,11 +2097,11 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
 3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
 4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
-5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+5 | Examine the `Releasability` field. | It contains all of the registered Releasabilities within the CMS. |
 6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
 7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
-8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
-9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group. |
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions. |
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
 ### 4.3 Presentations
@@ -2118,8 +2118,8 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a user without the `Create/Edit Draft Documents` permission, navigate to the `Create Document` page for the group. | The `Create Document` page is shown. |
 2 | Examine the `Selected Group` panel. | The current group is selected within the panel. |
-3 | Click on  the `Presentation` document type within the `Select Document Type` panel. | An error is shown stating that the user does not have the relevant permissions. |
-4 | As a user **with** the `Creat/Edit Draft Documents`, follow steps `1-3`. | The `Document Details` panel is shown. |
+3 | Click on the `Presentation` document type within the `Select Document Type` panel. | An error is shown stating that the user does not have the relevant permissions. |
+4 | As a user **with** the `Create/Edit Draft Documents`, follow steps `1-3`. | The `Document Details` panel is shown. |
 5 | Examine the `Classification` field. | All of the Classifications defined within the CMS are shown within the drop down list. |
 6 | Examine the `Releasability` field. | All of the Releasabilities defined within the CMS are shown within the drop down list. |
 7 | Leave the `Title`, `Classification` and `Releasability` fields blank, and click the `Create Presentation` button. | An error is shown stating that the `Title`, `Classification` and `Releasability` field are required. |
@@ -2127,7 +2127,7 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Enter text into the `Title` field. | The `Document Number` is appended with the content of the `Title` field. |
 10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `'PT'` and incremental number of the Information Paper added to the meeting. For example - `'PT04'` would represent the 4th Presentation submitted at the meeting. <br/> 5. Title of the document.
 11 | Enter a `Title`, select a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
-12 | Click the `Upload Document` button. | A message is shown stating that an electroncic copy of the draft revision does not exist. |
+12 | Click the `Upload Document` button. | A message is shown stating that an electronic copy of the draft revision does not exist. |
 
 #### 4.3.2 Create Document - Presentation - Template
 
@@ -2138,7 +2138,7 @@ Ensure that a user can create a Presentation document from a `Document` template
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `Create Document` page. Select a group and the `Information Paper` Document Type. | The `Document Details` panel is shown. |
-2 | Enter a `Title`, select a `Classification` and select a `Releasability` that contains the Nation of the current user. Make sure the `Template` field is selected to `Use Template`. Click the `Create Presentation` button. | The `Document Details` page is shown. The `Draft Revision` panel shows that the document has been created, and is currently checked out to the current user.|
+2 | Enter a `Title`, select a `Classification` and select a `Releasability` that contains the Nation of the current user. Make sure the `Template` field is selected to `Use Template`. Click the `Create Presentation` button. | The `Document Details` page is shown. The `Draft Revision` panel shows that the document has been created, and is currently checked out to the current user. |
 
 #### 4.3.3 Discard Check Out - Presentation
 
@@ -2148,13 +2148,13 @@ Ensure that a user can discard the check out, and the corresponding changes, of 
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Create a Presenation via a template. | The Presentation is created successfully, and the user is taken  to the `Document Details` page. |
+1 | Create a Presentation via a template. | The Presentation is created successfully, and the user is taken to the `Document Details` page. |
 2 | Examine the `Draft Revision` panel. | The `Check Out Status` field is set to `Checked Out`. |
 3 | Examine the `Checked Out To` field. | It is set to the user that created the document with a template |
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
-6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3.Publish <br/> 4. Start Collaboration
+6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3. Publish <br/> 4. Start Collaboration
 
 #### 4.3.4 Check In Document - Presentation
 
@@ -2194,7 +2194,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Document Details` page for a Presentation document that has been checked out. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked Out`. The `Checked Out To` page is set to the user who checked out the document. |
 2 | Click on the `Edit` button within the `Draft Revision` panel. | A document is downloaded. |
 3 | Open the file downloaded in step 2. Make a change to the document, and save on your local disk drive. |
-4 | Check in the document, using the file saved in step 3. | Document is checked in successfully. An email is sent to the user stating that the check in was successfull. |
+4 | Check in the document, using the file saved in step 3. | Document is checked in successfully. An email is sent to the user stating that the check in was successful. |
 5 | Click on the `View` button for the document checked in in step 4. | A document is downloaded. |
 6 | Examine the document. | The document contains the changes made in Step 3. |
 
@@ -2206,9 +2206,9 @@ Ensure that a user can check out a Presentation document.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page for a Presentation document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to to `Checked In`. |
-2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating tha the document was checked out. |
-3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
+1 | Navigate to the `Document Details` page for a Presentation document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked In`. |
+2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating that the document was checked out. |
+3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`. |
 4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
 
 #### 4.3.8 Request Publish to a Document - Presentation
@@ -2219,13 +2219,13 @@ Ensure that a user can request the publishing of a Presentation.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page for an Presentation document that has been checked in. | The `Document Details` page is shown. The `Request Publish` button is shown. |
+1 | Navigate to the `Document Details` page for a Presentation document that has been checked in. | The `Document Details` page is shown. The `Request Publish` button is shown. |
 2 | Click on the `Request Publish` button. | A message is shown stating that the Draft has been submitted for approval. |
 3 | Examine the `Publish Status` field within the `Draft Revision` panel. | The value is set to `Awaiting Head of Delegation Approval`. If a Head of Delegation exists for the nationality in the group, an email is sent to the Head of Delegation(s) stating that document is awaiting approval/rejection. If a Head of Delegation does not exist, the email will be sent to users who possess the `Publish or Reject Documents` permission. |
 
 #### 4.3.9 Reject Publishing of a Document - Presentation
 
-Ensure that a user can reject an Presentation document awaiting publishing.
+Ensure that a user can reject a Presentation document awaiting publishing.
 
 > Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
 
@@ -2239,7 +2239,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 4.3.10 Approve Publishing of a Document - Presentation
 
-Ensure that a user can approve an Presentation document awaiting publishing.
+Ensure that a user can approve a Presentation document awaiting publishing.
 
 > Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
 
@@ -2264,11 +2264,11 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
 3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
 4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
-5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+5 | Examine the `Releasability` field. | It contains all of the registered Releasabilities within the CMS. |
 6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
 7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
-8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
-9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group. |
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions. |
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
 ### 4.4A Configuration Items
@@ -2301,7 +2301,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Configuration Items` page. | The `Configuration Items` page is shown. A list of existing Configuration Items is shown. |
 2 | Click on the `Name` link for a Configuration Item. | The `Update Configuration Item` page is shown, with the existing details of the Configuration Item. |
 3 | Remove the `Name` and `Abbreviation` values, and click the `Update` button. | An error message is shown stating that a Name and Abbreviation is required. |
-4 | Modify the `Name`, `Abbreviation` and `Custodian` values. Click the `Update` button. | The `Configuration Items` page is shown. The updated Configuration Item is shown within the list of existing Configuration Items.|
+4 | Modify the `Name`, `Abbreviation` and `Custodian` values. Click the `Update` button. | The `Configuration Items` page is shown. The updated Configuration Item is shown within the list of existing Configuration Items. |
 
 #### 4.4A.3 Delete Configuration Item
 
@@ -2351,7 +2351,7 @@ Ensures that the user can edit a Configuration Item Edition.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `Configuration Items` page. The `Configuration Items` page is shown. A list of existing Configuration Items is shown. |
-2 | Click on the `Editions` link for a Configuration Item that contains Editions. | The `Editions` page is shown, showing a list of Editiosn that are associated with the Configuration Item. |
+2 | Click on the `Editions` link for a Configuration Item that contains Editions. | The `Editions` page is shown, showing a list of Editions that are associated with the Configuration Item. |
 3 | Click on the `Name` link for a Configuration Item Edition. | The `Update Configuration Item Edition` page is shown. |
 4 | Remove the `Name` field value, and click the `Update` button. | An error message is shown stating that the `Name` field is required. |
 5 | Provide a `Name` field value, and click the `Update` button. | The `Editions` page is shown. The Edition edited is shown to be updated. |
@@ -2374,8 +2374,8 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a user without the `Create Change Proposal` permission, navigate to the `Create Document` page for the group. | The `Create Document` page is shown. |
 2 | Examine the `Selected Group` panel. | The current group is selected within the panel. |
-3 | Click on  the `Change Proposal` document type within the `Select Document Type` panel. | An error is shown stating that the user does not have the relevant permissions. |
-4 | As a user **with** the `Creat/Edit Draft Documents`, follow steps `1-3`. | The `Document Details` panel is shown. |
+3 | Click on the `Change Proposal` document type within the `Select Document Type` panel. | An error is shown stating that the user does not have the relevant permissions. |
+4 | As a user **with** the `Create/Edit Draft Documents`, follow steps `1-3`. | The `Document Details` panel is shown. |
 5 | Examine the `Type` field. | The two types `Single Document` and `Multi Document` are present within the drop down list. |
 6 | Change the `Type` field to being `Multi Document`. | The `New / Existing Multi Document` field is shown. |
 7 | Change the `New / Existing Multi Document` value to `Existing`. | The `Existing Multi Document Number` field is shown. |
@@ -2399,7 +2399,7 @@ Ensure that a user can create a Change Proposal document from a `Document` templ
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `Create Document` page. Select a group and the `Change Proposal` Document Type. | The `Document Details` panel is shown. |
-2 | Select the `Single Document` type, enter a `Title`, select a `Configuration Item`, `Classification` and select a `Releasability` that contains the Nation of the current user. Make sure the `Template` field is selected to `Use Template`. Click the `Create Change Proposal` button. | The `Document Details` page is shown. The `Draft Revision` panel shows that the document has been created, and is currently checked out to the current user.|
+2 | Select the `Single Document` type, enter a `Title`, select a `Configuration Item`, `Classification` and select a `Releasability` that contains the Nation of the current user. Make sure the `Template` field is selected to `Use Template`. Click the `Create Change Proposal` button. | The `Document Details` page is shown. The `Draft Revision` panel shows that the document has been created, and is currently checked out to the current user. |
 
 #### 4.4.3 Discard Check Out - Change Proposal
 
@@ -2414,8 +2414,8 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Checked Out To` field. | It is set to the user that created the document with a template. |
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
-6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3.Publish <br/> 4. Start Collaboration
+6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3. Publish <br/> 4. Start Collaboration
 
 #### 4.4.4 Check In Document - Change Proposal
 
@@ -2456,7 +2456,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Document Details` page for a Change Proposal document that has been checked out. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked Out`. The `Checked Out To` page is set to the user who checked out the document. |
 2 | Click on the `Edit` button within the `Draft Revision` panel. | A document is downloaded. |
 3 | Open the file downloaded in step 2. Make a change to the document, and save on your local disk drive. |
-4 | Check in the document, using the file saved in step 3. | Document is checked in successfully. An email is sent to the user stating that the check in was successfull. |
+4 | Check in the document, using the file saved in step 3. | Document is checked in successfully. An email is sent to the user stating that the check in was successful. |
 5 | Click on the `View` button for the document checked in in step 4. | A document is downloaded. |
 6 | Examine the document. | The document contains the changes made in Step 3. |
 
@@ -2468,9 +2468,9 @@ Ensure that a user can check out a Change Proposal document.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page for a Change Proposal document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to to `Checked In`. |
-2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating tha the document was checked out. |
-3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
+1 | Navigate to the `Document Details` page for a Change Proposal document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked In`. |
+2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating that the document was checked out. |
+3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`. |
 4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
 
 #### 4.4.8 Request Publish to a Document - Change Proposal
@@ -2481,13 +2481,13 @@ Ensure that a user can request the publishing of a Change Proposal.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page for an Change Proposal document that has been checked in. | The `Document Details` page is shown. The `Request Publish` button is shown. |
+1 | Navigate to the `Document Details` page for a Change Proposal document that has been checked in. | The `Document Details` page is shown. The `Request Publish` button is shown. |
 2 | Click on the `Request Publish` button. | A message is shown stating that the Draft has been submitted for approval. |
 3 | Examine the `Publish Status` field within the `Draft Revision` panel. | The value is set to `Awaiting Head of Delegation Approval`. If a Head of Delegation exists for the nationality in the group, an email is sent to the Head of Delegation(s) stating that document is awaiting approval/rejection. If a Head of Delegation does not exist, the email will be sent to users who possess the `Publish or Reject Documents` permission. |
 
 #### 4.4.9 Reject Publishing of a Document - Change Proposal
 
-Ensure that a user can reject an Change Proposal document awaiting publishing.
+Ensure that a user can reject a Change Proposal document awaiting publishing.
 
 > Prerequisites: The user must have the `Publish or Reject Change Proposals` and `View Draft Change Proposals` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
 
@@ -2501,7 +2501,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 4.4.10 Approve Publishing of a Document - Change Proposal
 
-Ensure that a user can approve an Change Proposal document awaiting publishing.
+Ensure that a user can approve a Change Proposal document awaiting publishing.
 
 > Prerequisites: The user must have the `Publish or Reject Change Proposals` and `View Change Proposals` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
 
@@ -2526,11 +2526,11 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
 3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
 4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
-5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+5 | Examine the `Releasability` field. | It contains all of the registered Releasabilities within the CMS. |
 6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
 7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
-8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
-9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group. |
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions. |
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
 #### 4.4.12 Create New Multi Link Document - Change Proposal
@@ -2547,7 +2547,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Click the `Create Change Proposal` button. | The Change Proposal is created successfully, the `Change Proposal Details` screen is shown. |
 5 | Examine the `Summary` panel. | The field `Companion Change Proposals` is present, and contains no entries, as it is the first Change Proposal within the Multi Link group. |
 
-#### 4.4.13 Create Multi Link Document With Existing Multi Link Group - Change Proposal
+#### 4.4.13 Create Multi Link Document with Existing Multi Link Group - Change Proposal
 
 Ensure that a user can create a new Multi Link Change Proposal that is part of a Multi Link group.
 
@@ -2617,11 +2617,11 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Comment Sheets` panel. | The `New Comment` button is present. |
 4 | Click the `New Comment` button. | The `New Comment` screen is shown. |
 5 | Examine the `Classification` field. | All the Classifications registered within the CMS are shown within the dropdown list. |
-6 | Examine the `Releasabiilty` field. | All the Releasabilities registered within the CMS are shown within the dropdown list. |
+6 | Examine the `Releasabilty` field. | All the Releasabilities registered within the CMS are shown within the dropdown list. |
 7 | Select a `Classification` and `Releasability`, and click the `Create` button. | The user is taken to the `Comment Sheet Details` page. |
 8 | Examine the `Associated Change Proposal(s)` field within the `Summary` panel. | The number of the Change Proposal created in step 1 is shown. |
 9 | Examine the `Revisions` panel. | No revisions are shown within the `Revisions` panel. |
-10 | Examine the `Comment Sheet Number` field within the `Summary` panel. | The number is structed in the following way: `{Group Abbreviation}-{SD(Number)}-{Nation Abbreviation}-C-{Meeting Number}`. |
+10 | Examine the `Comment Sheet Number` field within the `Summary` panel. | The number is structured in the following way: `{Group Abbreviation}-{SD(Number)}-{Nation Abbreviation}-C-{Meeting Number}`. |
 
 #### 4.5.2 Comment Sheets - Create - Multi Document Change Proposal
 
@@ -2638,7 +2638,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Select a `Classification` and `Releasability`, and click the `Create` button. | The user is taken to the `Comment Sheet Details` page. |
 6 | Examine the `Associated Change Proposal(s)` field within the `Summary` panel. | The number of the Change Proposal created in step 1 is shown. |
 7 | Examine the `Revisions` panel. | No revisions are shown within the `Revisions` panel. |
-8 | Examine the `Comment Sheet Number` field within the `Summary` panel. | The number is structed in the following way: `{Group Abbreviation}-{SD(Number)}-{Nation Abbreviation}-C-{Meeting Number}`. |
+8 | Examine the `Comment Sheet Number` field within the `Summary` panel. | The number is structured in the following way: `{Group Abbreviation}-{SD(Number)}-{Nation Abbreviation}-C-{Meeting Number}`. |
 9 | Return to the `Change Proposal Details` page for the Change Proposal created in step 1. | The `Change Proposal Details` page is shown. |
 10 | Examine the table underneath the `Comment Sheets for Entire Multi Document Group` header. | The table contains the Comment Sheet created in step 5. |
 
@@ -2654,7 +2654,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Navigate to the `Change Proposal Details` page for the Change Proposal that the Comment Sheet was created for. | The `Change Proposal Details` page is shown. The newly created Comment Sheet is shown within the `Comment Sheets` panel. |
 3 | Click on the `Details` button within the `Status` column for the Comment Sheet created in step 1. | The `Comment Sheet Details` page is shown. |
 4 | Click on the `Edit` button within the `Draft Revision` panel. | A Word Document is downloaded. |
-5 | Examine the Word Document downloaded in step 4. | The document is constructed using the `Comment Sheet` template. |
+5 | Examine the Word Document downloaded in step 4. | The document is constructured using the `Comment Sheet` template. |
 
 #### 4.5.4 Comment Sheets - Check In
 
@@ -2675,16 +2675,16 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can discard the check out for a document that has been submitted to a Change Proposal.
 
-> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts`, `Change Proposal Comment Sheets: Generate New Comment Sheets` and the `Change Proposal Comment Sheets: Check Out/In Draft` permiossions. The Comment Sheet must be checked out to the user. |
+> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts`, `Change Proposal Comment Sheets: Generate New Comment Sheets` and the `Change Proposal Comment Sheets: Check Out/In Draft` permissions. The Comment Sheet must be checked out to the user. |
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Create a Comment Sheet for a Change Proposal | The Comment Sheet is created successfully. |
 2 | Navigate to the `Change Proposal Details` page for the Change Proposal that the Comment Sheet was created for. | The `Change Proposal Details` page is shown. The newly created Comment Sheet is shown within the `Comment Sheets` panel. |
 3 | Click on the `Details` button within the `Status` column for the Comment Sheet created in step 1. | The `Comment Sheet Details` page is shown. |
-4 | Make sure that the document is checked out to the current user, and click the `Discard Check Out` button. |  An email is sent to all users of the Releasability nation for the document within the group, stating that a document was checked in. The `Comment Sheet Details` page is shown. |
+4 | Make sure that the document is checked out to the current user, and click the `Discard Check Out` button. | An email is sent to all users of the Releasability nation for the document within the group, stating that a document was checked in. The `Comment Sheet Details` page is shown. |
 5 | Examine the `Check Out Status` field within the `Draft Revision` panel. | The status is set to `Checked In`. |
-6 | Examine the `Publish Status` field within the `Draft Revision` panel. |  The status is set to `Not Published. |
+6 | Examine the `Publish Status` field within the `Draft Revision` panel. | The status is set to `Not Published. |
 
 #### 4.5.6 Comment Sheets - Request Publish
 
@@ -2717,7 +2717,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 4.5.8 Comment Sheets - Reject Publish
 
-Ensure that a user can reject a request for publishing for a Comment Sheet that as been submitted to a Change Proposal.
+Ensure that a user can reject a request for publishing for a Comment Sheet that has been submitted to a Change Proposal.
 
 > Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts`, `Change Proposal Comment Sheets: Generate new Comment Sheets`, `Change Proposal Comment Sheets: Check Out/In Draft` and the `Change Proposal Comment Sheet: Publish or Reject Change Proposal Comment Sheets` permissions. The Comment Sheet must be checked in.
 
@@ -2802,11 +2802,11 @@ Ensures that a user that started the collaboration can end the collaboration.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the creator of a collaboration. | The home screen is shown.|
+1 | Log in as the creator of a collaboration. | The home screen is shown. |
 2 | Examine the `Documents you have opened for collaboration` panel. | All of the collaborations that the user has started are shown. |
 3 | Click on the `File Name` for a collaboration that has already been started. |
 4 | Navigate to the `Document Details` page for a document that the user started the collaboration for. | The `Document Details` page is shown. |
-5 | Within the `Draft Revision` panel, click the `Stop Collaboration` button. | A modal is shown confirming the stopage of the collaboration. |
+5 | Within the `Draft Revision` panel, click the `Stop Collaboration` button. | A modal is shown confirming the stoppage of the collaboration. |
 6 | Click the `Stop Collaboration` button. | An email is sent to all collaborators stating that the collaboration has been ended. |
 7 | Create a new collaboration, and log in as one of the collaborators. Check out the document. Log back in as the user who started the collaboration. Navigate to the `Change Proposal Details` page for the document. | The `Document Details` page is shown. |
 8 | Click on the `Stop Collaboration` button. | The `Stop Collaboration` modal is shown. A warning is shown stating that the revision is currently checked out. |
@@ -2836,20 +2836,20 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensures that a Change Proposal that is placed into the Approval Pending status is shown within the `Change Proposals` section in the `My Submissions` page.
 
-> Prerequisites: The user must have the permissions to create a Change Proposal and to request publishment of a Change Proposal.
+> Prerequisites: The user must have the permissions to create a Change Proposal and to request publishing of a Change Proposal.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Create a Change Proposal, and request publish for the document. |  The document is created successfully, and an email is sent to the Head of Delegation for the group. |
+1 | Create a Change Proposal, and request publish for the document. | The document is created successfully, and an email is sent to the Head of Delegation for the group. |
 2 | Navigate to the `My Submissions` page. | The `My Submissions` page is shown. |
-3 | Examine the `Approval Pending - Change Proposals` section. | The Change Proposal that was requested publishment in step 1 is included within the list of Change Proposals. |
+3 | Examine the `Approval Pending - Change Proposals` section. | The Change Proposal that was requested publishing in step 1 is included within the list of Change Proposals. |
 4 | Reject the Change Proposal created in step 1. Navigate back to the `My Submissions` page. | The Change Proposal has been removed from the `Approval Pending` section, and placed into the `Draft` section. |
 
 #### 4.6.3 Change Proposals - Approved
 
 Ensures that a Change Proposal that is published is shown within the `Change Proposals` section in the `My Submissions` page.
 
-> Prerequisites: The user must have the permissions to create a Change Proposal, to request publishment of a Change Proposal, and to publish a Change Proposal.
+> Prerequisites: The user must have the permissions to create a Change Proposal, to request publishing of a Change Proposal, and to publish a Change Proposal.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2873,20 +2873,20 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensures that a Comment Sheet that is placed into the Approval Pending status is shown within the `Comment Sheets` section in the `My Submissions` page.
 
-> Prerequisites: The user must have the permissions to create a Comment Sheet and to request publishment of a Comment Sheet.
+> Prerequisites: The user must have the permissions to create a Comment Sheet and to request publishing of a Comment Sheet.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Create and publish a Change Proposal. Raise a draft Comment Sheet against the Change Proposal and request publish for the Comment Sheet. |  The document is created successfully, and an email is sent to the Head of Delegation for the group. |
+1 | Create and publish a Change Proposal. Raise a draft Comment Sheet against the Change Proposal and request publish for the Comment Sheet. | The document is created successfully, and an email is sent to the Head of Delegation for the group. |
 2 | Navigate to the `My Submissions` page. | The `My Submissions` page is shown. |
-3 | Examine the `Approval Pending - Comment Sheets` section. | The Comment Sheet that was requested publishment in step 1 is included within the list of Comment Sheets. |
+3 | Examine the `Approval Pending - Comment Sheets` section. | The Comment Sheet that was requested publishing in step 1 is included within the list of Comment Sheets. |
 4 | Reject the Comment Sheet created in step 1. Navigate back to the `My Submissions` page. | The Comment Sheet has been removed from the `Approval Pending` section, and placed into the `Draft` section. |
 
 #### 4.6.6 Comment Sheets - Approved
 
 Ensures that a Comment Sheet that is published is shown within the `Comment Sheet` section in the `My Submissions` page.
 
-> Prerequisites: The user must have the permissions to create a Comment Sheet, to request publishment of a Comment Sheet and to publish a Comment Sheet
+> Prerequisites: The user must have the permissions to create a Comment Sheet, to request publishing of a Comment Sheet and to publish a Comment Sheet
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2910,26 +2910,26 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensures that a document that is placed into the Approval Pending status is shown within the `Documents` section in the `My Submissions` page. A `Document` is classed as any document that is *Not* a Change Proposal or Comment Sheet.
 
-> Prerequisites: The user must have the permissions to create a standard Document and to request publishment of a Document.
+> Prerequisites: The user must have the permissions to create a standard Document and to request publishing of a Document.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Create and publish a Document. | The document is created successfully, and an email is sent to the Head of Delegation for the group. |
 2 | Navigate to the `My Submissions` page. | The `My Submissions` page is shown. |
-3 | Examine the `Approval Pending - Documents` section. | The document that was requested publishment in step 1 is included within the list of document. |
+3 | Examine the `Approval Pending - Documents` section. | The document that was requested publishing in step 1 is included within the list of document. |
 4 | Reject the document created in step 1. Navigate back to the `My Submissions` page. | The Comment Sheet has been removed from the `Approval Pending` section, and placed into the `Draft` section. |
 
 #### 4.6.9 Documents - Approved
 
 Ensures that a document that is published is shown within the `Documents` section in the `My Submissions` page.
 
-> Prerequisites: The user must have the permissions to create a document, to request publishment of a document and to publish a document.
+> Prerequisites: The user must have the permissions to create a document, to request publishing of a document and to publish a document.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Create and publish a Document. | The document is created successfully. |
 2 | Navigate to the `My Submissions` page. | The `My Submissions` page is shown. |
-3 | Examine the `Added Since Last Meeting` section. | The document that was approved is included within the list of Dcoument |
+3 | Examine the `Added Since Last Meeting` section. | The document that was approved is included within the list of Documents. |
 
 ### 4.7 Change Proposals Search
 
@@ -2946,7 +2946,7 @@ Ensures that a Change Proposal can be searched for via its `Change Proposal Numb
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
-2 | Enter a partial `Change Proposal Number` value, for example `141`. Click the `Search` button. | All Change Proposal documents with that partial change proposal number are shown. |
+2 | Enter a partial `Change Proposal Number` value, for example, `141`. Click the `Search` button. | All Change Proposal documents with that partial change proposal number are shown. |
 
 #### 4.7.2 Search - Meeting
 
@@ -2955,7 +2955,7 @@ Ensures that a Change Proposal can be searched for via its `Meeting` field.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
-2 | Clear all other query options, and click on the `Meeting` search field. | A dropdown list is shown of all meetings that have been held within the CMS for the group.|
+2 | Clear all other query options, and click on the `Meeting` search field. | A dropdown list is shown of all meetings that have been held within the CMS for the group. |
 3 | Select a Meeting, and click the `Search` button. | All Change Proposal documents that were submitted at the meeting selected are shown. |
 
 #### 4.7.3 Search - Title
@@ -2965,7 +2965,7 @@ Ensures that a Change Proposal can be searched for via its `Title` field.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
-2 | Clear all other query options, and enter a partial `Title` value, for example `Aircraft`. Click the `Search` button. | All Change Proposal documents that contains the `Title` value entered are shown. |
+2 | Clear all other query options, and enter a partial `Title` value, for example, `Aircraft`. Click the `Search` button. | All Change Proposal documents that contains the `Title` value entered are shown. |
 
 #### 4.7.4 Search - Configuration Item
 
@@ -2979,7 +2979,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 4.7.5 Search - Incorporated In
 
-Ensures that a Change Proposal can be searched for via its `Incoroporated In` field. The `Incorporated in` field is defined as the `Edition` of the `Configuration Item` selected.
+Ensures that a Change Proposal can be searched for via its `Incorporated In` field. The `Incorporated in` field is defined as the `Edition` of the `Configuration Item` selected.
 
  Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2995,7 +2995,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
 2 | Clear all other query options, and click on the `Originator` search field. | A dropdown list is shown of all Originator nations that have been created within the CMS for the group. |
-3 | Select an Originator, and click the `Search` button. | All Change Proposal documents that were submitted against the Orignator selected are shown. |
+3 | Select an Originator, and click the `Search` button. | All Change Proposal documents that were submitted against the Originator selected are shown. |
 
 #### 4.7.7 Search - Section
 
@@ -3025,7 +3025,7 @@ A `Document` is classified as a document that is *not* an AC322 Document submiss
 
 The `Document` search page can be found within the group section of the navigation bar on the left side of the screen.
 
-> Preqrequisites: In order for the documents to be shown within the `Documents` page, the document must be published.
+> Prerequisites: In order for the documents to be shown within the `Documents` page, the document must be published.
 
 #### 4.8.1 Search - Title
 
@@ -3034,7 +3034,7 @@ Ensures that a Document can be searched for via its `Title` field.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `Document` search page. | The `Document` search page is shown. |
-2 | Enter a partial value into the `Title` field. For example `Platform`. Click the `Search` button. | All documents with the value entered within the title are shown. |
+2 | Enter a partial value into the `Title` field. For example, `Platform`. Click the `Search` button. | All documents with the value entered within the title are shown. |
 
 #### 4.8.2 Search - Meeting
 
@@ -3079,7 +3079,7 @@ Group Manager | Yes | Yes | Yes | Yes |
 Head of Delegation | No | Yes | Yes | No |
 User | No | No | Yes | No |
 Limited Head of Delegation | No | No | Yes | No |
-Limted User | No | No | Yes | No |
+Limited User | No | No | Yes | No |
 Industry | No | No | Yes | No |
 
 Voting is only available to Nations that are part of the NATO Organisation. Data Link Support Staff users cannot vote on documents.
@@ -3090,17 +3090,17 @@ Ensures that a user can manage the Voting Period that the documents are submitte
 
 #### 5.1.1 Edit Document Association End
 
-Ensures that a user with the `Voting : Manage Voting Periods` permission can edit the `Document Association End Date` of a meeting.
+Ensures that a user with the `Voting: Manage Voting Periods` permission can edit the `Document Association End Date` of a meeting.
 
 The `Document Association End Date` value indicates whether a Document submitted within the date period is automatically submitted for Voting.
 
 If the document is not submitted within the `Document Association End Date` value, then it must be manually added to the Voting Period for Voting.
 
-> Prerequisites: A meeting must be open for the `Document Assocation End` value to be changed for the meeting. The user must have the `Voting : Manage Voting Periods` permission.
+> Prerequisites: A meeting must be open for the `Document Association End` value to be changed for the meeting. The user must have the `Voting: Manage Voting Periods` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a user with the `Voting : Manage Voting Periods` permission, navigate to the `Voting Management` page. The page can be found in the left navigation bar, under the `(Group Name) Manager` section. | The `Voting Management` page is shown. |
+1 | As a user with the `Voting: Manage Voting Periods` permission, navigate to the `Voting Management` page. The page can be found in the left navigation bar, under the `(Group Name) Manager` section. | The `Voting Management` page is shown. |
 2 | Examine the `Details` table. | The table contains the details of the current Voting Period, and the `Document Voting Association End` date. |
 3 | Examine the `Documents` table. | The table contains the Documents that are currently available for Voting. |
 4 | Within the `Details` table, click on the `Edit Voting Period` link. | The `Edit Voting Period` page is shown. |
@@ -3108,19 +3108,19 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Create and publish a Change Proposal document. Make a note of the document number. Return to the `Voting Management` page. | The Change Proposal is created successfully, but it is not added to the `Documents` table. This is because the document was not submitted within the `Document Association End` period. |
 7 | Return to the `Voting Management` page. Click on the `Edit Voting Period` link. | The `Edit Voting Period` page is shown. |
 8 | Change the `Document Voting Association End` value to be after the current date. Click the `Save Changes` button. | The `Voting Management` page is shown. |
-9 | Create and publish a Change Proposal document. Make a note of the document number. Return to the `Voting Management` page. | The Change Proposal is created successsfuly. The Change Proposal can be found within the `Documents` table, as it was submitted during the `Document Association End Date`. |
+9 | Create and publish a Change Proposal document. Make a note of the document number. Return to the `Voting Management` page. | The Change Proposal is created successfully. The Change Proposal can be found within the `Documents` table, as it was submitted during the `Document Association End Date`. |
 
 #### 5.1.2 Edit Voting Period End
 
-Ensures that a user with the `Voting : Manage Voting Periods` permission can edit the `Voting Period` of a meeting.
+Ensures that a user with the `Voting: Manage Voting Periods` permission can edit the `Voting Period` of a meeting.
 
 The `Voting Period` `Start` and `End` date values denote whether a Vote can be cast on the document.
 
-> Prerequisites: A meeting must be open for the `Voting Period Start` and `Voting Period End` values to be changed for the meeting. The user must have the `Voting : Manage Voting Periods` permission. A second user must have the `Voting : Vote on Change Proposals` permission.
+> Prerequisites: A meeting must be open for the `Voting Period Start` and `Voting Period End` values to be changed for the meeting. The user must have the `Voting: Manage Voting Periods` permission. A second user must have the `Voting: Vote on Change Proposals` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a user with the `Voting : Manage Voting periods` permission, navigate to the `Voting Management` page. The page can be found in the left navigation bar, under the `(Group Name) Manager` section. | The `Voting Management` page is shown. |
+1 | As a user with the `Voting: Manage Voting periods` permission, navigate to the `Voting Management` page. The page can be found in the left navigation bar, under the `(Group Name) Manager` section. | The `Voting Management` page is shown. |
 2 | Within the `Details` table, click on the `Edit Voting Period` link. | The `Edit Voting Period` page is shown. |
 3 | Change the `Period End` value to be before the current date. Click the `Save Changes` button. | The `Voting Management` page is shown. The `Period End` field within the `Details` table is updated with the value provided. |
 4 | Make sure that Change Proposals are present within the `Documents` table. This can be achieved through automatic association `(See Previous Test)` or manual association `(See test 5.1.3)`. Log in as a user with the `Voting: Vote on Change Proposals` permission, and has a Nationality of a Nation that is of the NATO organisation. Click on the `Cast Votes` link, found within the left side navigation bar. | The `Cast Votes` page is shown. |
@@ -3130,17 +3130,17 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 5.1.3 Add Document To Voting Period
 
-Ensures that a user with the `Voting : Manage Voting Periods` permission can manually associate a Change Proposal to a Voting Period.
+Ensures that a user with the `Voting: Manage Voting Periods` permission can manually associate a Change Proposal to a Voting Period.
 
 When a document cannot be associated to the Meeting, due to the `Document Voting Association` being earlier than the current date, the document can be manually assigned to the Meeting.
 
 The `Period End` for the meeting must still be later than the current date, in order to vote on the manually added Change Proposal.
 
-> Prerequisites: A meeting must be open for the `Voting Period Start` and `Voting Period End` values to be changed for the meeting. The user must have the `Voting : Manage Voting Periods` permission. A second user must have the `Voting : Vote on Change Proposals` permission.
+> Prerequisites: A meeting must be open for the `Voting Period Start` and `Voting Period End` values to be changed for the meeting. The user must have the `Voting: Manage Voting Periods` permission. A second user must have the `Voting: Vote on Change Proposals` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | As a user with the `Voting : Manage Voting periods` permission, navigate to the `Voting Management` page. The page can be found in the left navigation bar, under the `(Group Name) Manager` section. | The `Voting Management` page is shown. |
+1 | As a user with the `Voting: Manage Voting periods` permission, navigate to the `Voting Management` page. The page can be found in the left navigation bar, under the `(Group Name) Manager` section. | The `Voting Management` page is shown. |
 2 | Within the `Details` table, click on the `Edit Voting Period` link. | The `Edit Voting Period` page is shown. |
 3 | Change the `Document Voting Association` value to before the current date. Click the `Save Changes` button. | The `Voting Management` page is shown. The `Document Voting Association End` field within the `Details` table is updated with the value provided. |
 4 | Create and publish a Change Proposal document. Return back to the `Voting Management` page. | The `Voting Management` page is shown. |
@@ -3181,7 +3181,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Log in as a user that is of a NATO associated Nation, and has the `Voting: Vote on Change Proposals` permission. Navigate to the `Cast Votes` page. | The `Cast votes` page is shown. |
 3 | Examine the table shown under the `Documents Awaiting Votes` header. | A list of Change Proposals that are active within the Voting Period are shown. |
 4 | Click on the `Cast Votes` button, without selecting a Vote. | An error message is shown stating that at least 1 vote must be selected to proceed. \
-5 | Select a Vote for a Change Proposal, for example `C`. Make a note of the Change Proposal that the vote is being made for. Click the `Cast Votes` button. | A confirmation page is shown stating the vote that has been made. |
+5 | Select a Vote for a Change Proposal, for example, `C`. Make a note of the Change Proposal that the vote is being made for. Click the `Cast Votes` button. | A confirmation page is shown stating the vote that has been made. |
 6 | Do not select a Vote, and click the `Confirm Vote(s)` button. A confirmation modal is shown, stating how many votes are confirmed. Click the `Yes` button. | A message is shown stating that no votes have been confirmed. |
 7 | Confirm the vote, by clicking on the `Confirmed` checkbox for the Change Proposal. Click the `Yes` button within the confirmation modal. | The `Cast Votes` page is shown. |
 8 | Examine the vote section for the Change Proposal voted on in step 7. | The table cell containing the vote has been coloured green. Previous options (For example, '`B'` for a `'C'` vote), are coloured grey. |
@@ -3315,7 +3315,7 @@ End of Comment/Silence | Required if `Action` is not set to `None` |
 &nbsp; | Must be a date |
 &nbsp; | Cannot be in the past |
 Time (hh:mm) | Required if `Action` is not set to `None` |
-&nbsp; | Must be a valid 24 hour time |
+&nbsp; | Must be a valid 24-hour time |
 Action Officer | Required |
 SSDL or Addressee | Required |
 Remarks | Optional |
@@ -3432,7 +3432,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Checked Out To` field. | It is set to the user that created the document with a template. |
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
-6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
+6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
 7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
 
 #### 6.1.9 Check In Draft AC/322 Document
@@ -3486,9 +3486,9 @@ Ensure that a user can check out an AC/322 document.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page for an AC/322 document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to to `Checked In.` |
-2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating tha the document was checked out. |
-3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
+1 | Navigate to the `Document Details` page for an AC/322 document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked In.` |
+2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating that the document was checked out. |
+3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`. |
 4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
 
 #### 6.1.13 Create Revision of Draft AC/322 Document
@@ -3503,11 +3503,11 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
 3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
 4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
-5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+5 | Examine the `Releasability` field. | It contains all of the registered Releasabilities within the CMS. |
 6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
 7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
-8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
-9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group. |
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions. |
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
 ### 6.2 IMSTAM Document Management
@@ -3544,7 +3544,7 @@ End of Comment/Silence | Required if `Action` is not set to `None` |
 &nbsp; | Must be a date |
 &nbsp; | Cannot be in the past |
 Time (hh:mm) | Required if `Action` is not set to `None` |
-&nbsp; | Must be a valid 24 hour time |
+&nbsp; | Must be a valid 24-hour time |
 Action Officer | Required |
 SSDL or Addressee | Required |
 Remarks | Optional |
@@ -3579,7 +3579,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Checked Out To` field. | It is set to the user that created the document with a template. |
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
-6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
+6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
 7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
 
 #### 6.2.4 Check In Draft IMSTAM Document
@@ -3633,9 +3633,9 @@ Ensure that a user can check out an IMSTAM document.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page for an IMSTAM document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to to `Checked In.` |
-2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating tha the document was checked out. |
-3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
+1 | Navigate to the `Document Details` page for an IMSTAM document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked In.` |
+2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating that the document was checked out. |
+3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`. |
 4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
 
 #### 6.2.8 Create Revision of Draft IMSTAM Document
@@ -3650,11 +3650,11 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
 3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
 4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
-5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+5 | Examine the `Releasability` field. | It contains all of the registered Releasabilities within the CMS. |
 6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
 7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
-8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
-9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group. |
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions. |
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
 ### 6.3 NHQC3S Document Management
@@ -3692,7 +3692,7 @@ End of Comment/Silence | Required if `Action` is not set to `None` |
 &nbsp; | Must be a date |
 &nbsp; | Cannot be in the past |
 Time (hh:mm) | Required if `Action` is not set to `None` |
-&nbsp; | Must be a valid 24 hour time |
+&nbsp; | Must be a valid 24-hour time |
 Action Officer | Required |
 SSDL or Addressee | Required |
 Remarks | Optional |
@@ -3728,7 +3728,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Checked Out To` field. | It is set to the user that created the document with a template. |
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
-6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
+6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
 7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
 
 #### 6.3.4 Check In Draft NHQC3S Document
@@ -3782,9 +3782,9 @@ Ensure that a user can check out an NHQC3S document.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page for an NHQC3S document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to to `Checked In.` |
-2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating tha the document was checked out. |
-3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
+1 | Navigate to the `Document Details` page for an NHQC3S document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked In.` |
+2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating that the document was checked out. |
+3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`. |
 4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
 
 #### 6.3.8 Create Revision of Draft NHQC3S Document
@@ -3799,11 +3799,11 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
 3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
 4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
-5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+5 | Examine the `Releasability` field. | It contains all of the registered Releasabilities within the CMS. |
 6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
 7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
-8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
-9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group. |
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions. |
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
 ### 6.4 IMSWM Document Management
@@ -3841,7 +3841,7 @@ End of Comment/Silence | Required if `Action` is not set to `None` |
 &nbsp; | Must be a date |
 &nbsp; | Cannot be in the past |
 Time (hh:mm) | Required if `Action` is not set to `None` |
-&nbsp; | Must be a valid 24 hour time |
+&nbsp; | Must be a valid 24-hour time |
 Action Officer | Required |
 SSDL or Addressee | Required |
 Remarks | Optional |
@@ -3876,7 +3876,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Checked Out To` field. | It is set to the user that created the document with a template. |
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
-6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
+6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
 7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
 
 #### 6.4.4 Check In Draft IMSWM Document
@@ -3930,9 +3930,9 @@ Ensure that a user can check out an IMSWM document.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page for an IMSWM document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to to `Checked In.` |
-2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating tha the document was checked out. |
-3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
+1 | Navigate to the `Document Details` page for an IMSWM document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked In.` |
+2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating that the document was checked out. |
+3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`. |
 4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
 
 #### 6.4.8 Create Revision of Draft IMSWM Document
@@ -3947,11 +3947,11 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
 3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
 4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
-5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+5 | Examine the `Releasability` field. | It contains all of the registered Releasabilities within the CMS. |
 6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
 7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
-8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
-9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group. |
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions. |
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
 ### 6.5 IMSM Document Management
@@ -3989,7 +3989,7 @@ End of Comment/Silence | Required if `Action` is not set to `None` |
 &nbsp; | Must be a date |
 &nbsp; | Cannot be in the past |
 Time (hh:mm) | Required if `Action` is not set to `None` |
-&nbsp; | Must be a valid 24 hour time |
+&nbsp; | Must be a valid 24-hour time |
 Action Officer | Required |
 SSDL or Addressee | Required |
 Remarks | Optional |
@@ -4024,7 +4024,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Checked Out To` field. | It is set to the user that created the document with a template. |
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
-6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
+6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
 7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
 
 #### 6.5.4 Check In Draft IMSM Document
@@ -4078,9 +4078,9 @@ Ensure that a user can check out an IMSM document.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page for an IMSM document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to to `Checked In.` |
-2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating tha the document was checked out. |
-3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
+1 | Navigate to the `Document Details` page for an IMSM document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked In.` |
+2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating that the document was checked out. |
+3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`. |
 4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
 
 #### 6.5.8 Create Revision of Draft IMSM Document
@@ -4095,11 +4095,11 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
 3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
 4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
-5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+5 | Examine the `Releasability` field. | It contains all of the registered Releasabilities within the CMS. |
 6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
 7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
-8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
-9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group. |
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions. |
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
 ### 6.6 MCM Document Management
@@ -4167,7 +4167,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Checked Out To` field. | It is set to the user that created the document with a template. |
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
-6 | Exmaine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
+6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
 7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
 
 #### 6.6.4 Check In Draft MCM Document
@@ -4221,9 +4221,9 @@ Ensure that a user can check out an MCM document.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Document Details` page for an MCM document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to to `Checked In.` |
-2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating tha the document was checked out. |
-3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`.|
+1 | Navigate to the `Document Details` page for an MCM document that has been checked in. | The `Document Details` page is shown. The `Check Out Status` is set to `Checked In.` |
+2 | Click on the `Check Out` button. | A message is shown stating that the draft has been checked out to the user. An email is sent to the users of the same nation in the group, stating that the document was checked out. |
+3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`. |
 4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
 
 #### 6.6.8 Create Revision of Draft MCM Document
@@ -4238,11 +4238,11 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Revisions` panel. | A list of revisions for the current document are shown. The list contains at list one item, as the document has been published. |
 3 | Make a note of the `Document Number` of the document, and click the `New Revision` button. | The `New Revision` page is shown. |
 4 | Examine the `Classification` field. | It contains all of the registered Classifications within the CMS. |
-5 | Exmaine the `Releasability` field. | It contains all of the registred Releasabilities within the CMS. |
+5 | Examine the `Releasability` field. | It contains all of the registered Releasabilities within the CMS. |
 6 | Select a Classification and a Releasability. Click the `Create` button. | The user is returned to the `Document Details` page. The panel `Draft Revision` is shown. |
 7 | Click on the `New Revision` button within the `Revisions` panel. | An error message is shown stating that the document already has a document in the draft/pending process. |
-8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group.|
-9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions.|
+8 | Publish the current revision. | The revision is published successfully. An email is sent to all users within the group who are within the Nations defined in the Releasability. The `Draft Revision` panel is hidden, and a message is shown stating that the Revision has been published to the group. |
+9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions. |
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
 ### 6.7 Document Review Management
@@ -4394,7 +4394,7 @@ End of Comment/Silence | Required if `Action` is not set to `None` |
 &nbsp; | Must be a date |
 &nbsp; | Cannot be in the past |
 Time (hh:mm) | Required if `Action` is not set to `None` |
-&nbsp; | Must be a valid 24 hour time |
+&nbsp; | Must be a valid 24-hour time |
 Action Officer | Required |
 SSDL or Addressee | Required |
 Remarks | Optional |
@@ -4411,7 +4411,7 @@ The NTDLIP module is responsible for the creation, modification and viewing of `
 
 ### 7.1 NTDLIP Search
 
-These tests ensure that the user can search for a particular Data Link Implmentation.
+These tests ensure that the user can search for a particular Data Link Implementation.
 
 #### 7.1.1 Search - Nation
 
@@ -4422,7 +4422,7 @@ Ensures that the user can search for `Data Link Implementations`, using the `Nat
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `NTDLIP` page, found in the `TDL CAT` section within the navigation bar on the left side of the screen. | The `NTDLIP` page is shown. |
-2 | Examine the table in the center of the page. | The table contains all of the Data Link Implementations for the NTDLIP module. |
+2 | Examine the table in the centre of the page. | The table contains all of the Data Link Implementations for the NTDLIP module. |
 3 | Click on the `Nation` field within the `Query` section. | A dropdown list is shown. The values within the dropdown list represent the Nations within the CMS. |
 4 | Select a `Nation` value, and click the `Search` button within the `Query` section. | The table showing the Data Link Implementations is updated. |
 5 | Examine the results table. | The Data Link Implementations all belong to the Nation selected in step 4. |
@@ -4451,7 +4451,7 @@ The `Source Release` value is the `Source Release Date` of the Platform.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Click on the `From` field, underneath the `Source Release` header. | A datepicker control is shown. |
+1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Click on the `From` field, underneath the `Source Release` header. | A date picker control is shown. |
 2 | Select a date value, and click the `Search` button within the `Query` section. | The table showing the Data Link Implementations is updated. |
 3 | Within the results table, click on the `Details` button for an entry. | A modal is shown, showing the details of the Data Link Implementation. |
 4 | Examine the `Source Release Date` value. | The value is greater than the date specified in step 2. |
@@ -4467,7 +4467,7 @@ The `Source Release` value is for the `Source Release Date` of the Platform.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Click on the `To` field, underneath the `Source Release` header. | A datepicker control is shown. |
+1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Click on the `To` field, underneath the `Source Release` header. | A date picker control is shown. |
 2 | Select a date value within the `To` field. Select a value that is greater within the `From` field. Click the `Search` button. | A message is shown stating that the Source Release `To` value cannot be lesser than the `From` value. |
 3 | Clear the `Source Release - From` value, and enter a `Source Release - To` value. Click the `Search` button. | The table showing the Data Link Implementations is updated. |
 4 | Within the results table, click on the `Details` button for an entry. | A modal is shown, showing the details of the Data Link Implementation. |
@@ -4620,7 +4620,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `View Platform` modal. | All of the fields are active and can be modified. |
 3 | Return to the `NTDLIP` page, and click on the `Details` button for a Platform that is not of the Nation that the current user is logged in as. | The `View Platform` modal is shown. |
 4 | Examine the `View Platform` modal. | All of the fields are inactive, except for the `Data Links` select list. |
-5 | If applicable, select a Data Link within the `Data Links` select list. | The details of the Data Link are shown within the readonly `Data Link`, `Priority`, `Start Year` and `End Year`. |
+5 | If applicable, select a Data Link within the `Data Links` select list. | The details of the Data Link are shown within the read-only `Data Link`, `Priority`, `Start Year` and `End Year`. |
 
 #### 7.3.3 Edit Platform Details
 
@@ -5308,7 +5308,7 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: Raise New Revisions` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform [test 4.5.2](#452-comment-sheets-create-multi-document-change-proposal). | Comment Sheet is created successfully. | | | | |
-3 | Log in as a user with the role being testsed. Perform [test 4.5.8](#458-comment-sheets-approve-publish). | Comment Sheet is published successfully. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.5.8](#458-comment-sheets-approve-publish). | Comment Sheet is published successfully. | | | | |
 4 | From the `Comment Sheet Details` page, click on the `New Revision` button. | The `New Revision` page is shown. | | | | |
 5 | Click on the `Create` button. | The Revision is created successfully. | | | | |
 
@@ -5341,7 +5341,7 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 2 | Log in as a user with the role being tested. Create a draft Comment Sheet. Navigate to the `Change Proposal Details` page for the Change Proposal that the Comment Sheet was created for. | The Comment Sheet created is shown within the list of Comment Sheets. | | | | |
 3 | Click on the `Details` button within the `Status` column. | The metadata of the Comment Sheet is shown. | | | | |
 
-#### 9.3.8 Change Proposal Comment Sheets: View Published Revision - Granteds
+#### 9.3.8 Change Proposal Comment Sheets: View Published Revision - Granted
 
 This test ensures that the permission above works correctly when granted. The whole test must be repeated for each of the roles listed in the table.
 
@@ -5376,7 +5376,7 @@ This test ensures that the permission above works correctly when granted. The wh
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in to the system as a super user. Ensure that the `Change Proposals: Change Change Proposal` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
+1 | Log in to the system as a super user. Ensure that the `Change Proposals: Change Proposal` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform [test 4.4.2](#442-create-document-change-proposal-template). | Change Proposal is created successfully. | | | | |
 
 #### 9.3.12 Change Proposals: Manage Configuration Items - Granted
@@ -5422,7 +5422,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals: Request Publish` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.4.8](#448-request-publish-to-a-document-change-proposal). | The request for publishment of the Change Proposal is sent to the Head of Delegation, or users with the `Change Proposals: Publish or Reject Documents` permission.| | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.4.8](#448-request-publish-to-a-document-change-proposal). | The request for publishing of the Change Proposal is sent to the Head of Delegation, or users with the `Change Proposals: Publish or Reject Documents` permission. | | | | |
 
 #### 9.3.17 Change Proposals: View Draft Change Proposals - Granted
 
@@ -5535,12 +5535,12 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Documents: Publish or Reject Documents` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.1.10](#4110-reject-publishing-of-a-document-working-paper). | The user can reject the publishment of a Working Paper. | | | | |
-3 | Log in as a user with the role bieng tested. Perform [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | The user can publish a Working Paper. | | | | |
-4 | Log in as a user with the role being tested. Perform [test 4.2.10](#4210-reject-publishing-of-a-document-information-paper). | The user can reject the publishment of an Information Paper. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.1.10](#4110-reject-publishing-of-a-document-working-paper). | The user can reject the publishing of a Working Paper. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.1.11](#4111-approve-publishing-of-a-document-working-paper). | The user can publish a Working Paper. | | | | |
+4 | Log in as a user with the role being tested. Perform [test 4.2.10](#4210-reject-publishing-of-a-document-information-paper). | The user can reject the publishing of an Information Paper. | | | | |
 5 | Log in as a user with the role being tested. Perform [test 4.2.11](#4211-approve-publishing-of-a-document-information-paper). | The user can publish an Information Paper. | | | | |
-6 | Log in as a user with the role being tested. Perform [test 4.3.9](#439-reject-publishing-of-a-document-presentation). | The user can reject the publishment of a Presentation. | | | | |
-7 | Log in as a user with the role being tested. Perform [test 4.3.10](#4310-approve-publishing-of-a-document-presentation). | The user can approve the publishment of a Presentation. | | | |
+6 | Log in as a user with the role being tested. Perform [test 4.3.9](#439-reject-publishing-of-a-document-presentation). | The user can reject the publishing of a Presentation. | | | | |
+7 | Log in as a user with the role being tested. Perform [test 4.3.10](#4310-approve-publishing-of-a-document-presentation). | The user can approve the publishing of a Presentation. | | | |
 
 #### 9.3.30 Documents: Raise New Revision - Granted
 
@@ -5560,9 +5560,9 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Documents: Request Publish` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.1.9](#419-request-publish-to-a-document-working-paper). | The user can request publishment of the Working Paper. | | | | |
-3 | Log in as a user with the role being tested. Perform [test 4.2.9](#429-request-publish-to-a-document-information-paper). | The user can request publishment of the Information Paper. | | | | |
-4 | Log in as a user with the role being tested. Perform [test 4.2.8](#438-request-publish-to-a-document-presentation). | The user can request publishment of the Presentation. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.1.9](#419-request-publish-to-a-document-working-paper). | The user can request publishing of the Working Paper. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.2.9](#429-request-publish-to-a-document-information-paper). | The user can request publishing of the Information Paper. | | | | |
+4 | Log in as a user with the role being tested. Perform [test 4.2.8](#438-request-publish-to-a-document-presentation). | The user can request publishing of the Presentation. | | | | |
 
 #### 9.3.32 Documents: View Action Item Status List - Granted
 
@@ -5650,7 +5650,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Meetings: Respond to Action Items` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 3.4.2](#342-action-item-status-list-respond). | The user can respond to Action Items.| | | | |
+2 | Log in as a user with the role being tested. Perform [test 3.4.2](#342-action-item-status-list-respond). | The user can respond to Action Items. | | | | |
 
 #### 9.3.41 NTDLIP: List Management - Granted
 
