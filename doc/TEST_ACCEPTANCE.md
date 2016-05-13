@@ -63,11 +63,14 @@ Whilst performing the acceptance tests, the tester might discover an area of the
 
 ### 1.1 Logging In/Out
 
-> Prerequisite: Clean installation with seed data. Please ensure the following scripts have been run on the database, in the order specified:
+> Prerequisite: Clean installation with seed data.
+
+**Note:** Please ensure the following scripts have been run on the database, in the order specified:
+
 1. InstallationAndMigrationScript.sql
-2. NTDLIPMigrationScript.sql
-3. DGWMUpdatedScript.sql
-4. StagingUsers.sql
+1. NTDLIPMigrationScript.sql
+1. DGWMUpdatedScript.sql
+1. StagingUsers.sql
 
 #### 1.1.1 Login
 
@@ -538,14 +541,14 @@ These tests will ensure that a Super User can view the logs and filter the resul
 
 > Prerequisites: User must have the Super User role.
 
-> **Notes:**
+**Notes:**
+
 1. The amount of logs returned from a query may be too large. If this is the case, reduce the date range of the query.
-2. To produce an optimal amount of logs, complete the previous tests to add `Information` and `Trace` log data.
+1. To produce an optimal amount of logs, complete the previous tests to add `Information` and `Trace` log data.
 
 #### 1.13.1 Viewing Logs
 
 Ensures that a Super User can access the Log Management screen, and that data is loaded.
-
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -776,7 +779,7 @@ Phone | Required |
 Fax | Optional |
 &nbsp; | Can only contain numbers |
 &nbsp; | Maximum length: 20 characters |
-Address Line 1<br>Address Line 2<br>Address Line 3 | At least one is required<br>(Only validates if the rest of form is valid and the `Send Request` button is clicked) |
+Address Line 1<br>Address Line 2<br>Address Line 3 | At least one is required (Only validates if the rest of form is valid and the `Send Request` button is clicked) |
 &nbsp; | Maximum length: 200 characters |
 City | Required |
 &nbsp; | Maximum length: 200 characters |
@@ -1119,7 +1122,7 @@ Phone | Required |
 Fax | Optional |
 &nbsp; | Can only contain numbers |
 &nbsp; | Maximum length: 20 characters |
-Address Line 1<br>Address Line 2<br>Address Line 3 | At least one is required<br>(Only validates if the rest of form is valid and the `Send Request` button is clicked) |
+Address Line 1<br>Address Line 2<br>Address Line 3 | At least one is required (Only validates if the rest of form is valid and the `Send Request` button is clicked) |
 &nbsp; | Maximum length: 200 characters |
 City | Required |
 &nbsp; | Maximum length: 200 characters |
@@ -1210,7 +1213,7 @@ Ensure a user with the `Meetings: Meeting Management` permission can start a mee
 
 > Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
-**Note: If a meeting is currently taking place, then a new meeting cannot be started.**
+**Note:** If a meeting is currently taking place, then a new meeting cannot be started.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1222,7 +1225,6 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Change the `Document Voting Association End` to be before the `Period End` value. | An error message is shown stating that the value cannot be before the `Period End` value. |
 7 | Change the `Voting Period` to be before the `Period Start` field. | An error message is shown stating that the `Period End` cannot be before the `Period Start`.
 8 | Select a valid `Period End` and `Document Voting Association End`, and click the `Create` button. | The `Meetings` page is shown, and the meeting that has been updated has a status of `Open`.
-
 
 ### 3.2 Meeting Agenda Management
 
@@ -1388,7 +1390,6 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Click the `Edit` button, and remove the `Description` field value. Click the `Update` button. | An error message is shown within the modal stating that the `Description` field cannot be blank. |
 5 | Change the `Position` button to be less or more than an Action that already exists for the Agenda Item. Click the `Update` button. | The Action is re-ordered within the list in the `Actions` panel. Also, the Action is reordered in the preview panel on the right of the page. |
 6 | Click the `Edit` button, and change the `Title` value for the Action. Click the `Update` button. | The Action's `Title` is updated within the list in the `Actions` panel. Also, the Action's `Title` within the preview panel on the right of the page is also updated. |
-
 
 #### 3.2.13 Meeting Agenda - Delete Action
 
@@ -1688,10 +1689,11 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can respond to the Action Item raised at a Record of Meeting.
 
-** Note: ** Action Items can only be responded to if:
+**Note:** Action Items can only be responded to if:
+
 1. The user has the `Meetings: Respond to Action Items` permission.
-2. The user is not associated with a Support Staff.
-3. The nationality of the user is included within the list of Actionees.
+1. The user is not associated with a Support Staff.
+1. The nationality of the user is included within the list of Actionees.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1723,11 +1725,12 @@ Step | Action | Expected Results | Success (Y/N)
 ### 3.5 Close Meeting
 
 Group Managers have the ability to close a Meeting, if the following conditions are met:
-1. A new Meeting has been created.
-2. All Actions must be discussed (Set to the `Closed` or `Revisit` state).
-3. All Change Proposals have a movement for the meeting.
 
-** Note: ** This test module does not test the voting of movements for a document. In order to test this functionality, see the `Voting - Movements` module.
+1. A new Meeting has been created.
+1. All Actions must be discussed (Set to the `Closed` or `Revisit` state).
+1. All Change Proposals have a movement for the meeting.
+
+**Note:** This test module does not test the voting of movements for a document. In order to test this functionality, see the `Voting - Movements` module.
 
 #### 3.5.1 Close Meeting - Close
 
@@ -1900,7 +1903,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can request the publishing of a Working Paper.
 
-> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions.<br>They must not have the `Publish or Reject Documents` permission.<br>The document must be checked in.
+> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions. They must not have the `Publish or Reject Documents` permission. The document must be checked in.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1939,7 +1942,7 @@ Ensure that user can create a new Revision of a Working Paper, and that the docu
 
 Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `Revision 1`.
 
-This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such:<br>`{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such: `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
 > Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission.
 
@@ -2080,7 +2083,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can request the publishing of an Information Paper.
 
-> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions.<br>They must not have the `Publish or Reject Documents` permission.<br>The document must be checked in.
+> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions. They must not have the `Publish or Reject Documents` permission. The document must be checked in.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2119,7 +2122,7 @@ Ensure that user can create a new Revision of an Information Paper, and that the
 
 Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `Revision 1`.
 
-This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such:<br>`{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such: `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
 > Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission.
 
@@ -2247,7 +2250,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can request the publishing of a Presentation.
 
-> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions.<br>They must not have the `Publish or Reject Documents` permission.<br>The document must be checked in.
+> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions. They must not have the `Publish or Reject Documents` permission. The document must be checked in.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2286,7 +2289,7 @@ Ensure that user can create a new Revision of a Presentation, and that the docum
 
 Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `Revision 1`.
 
-This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such:<br>`{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such: `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
 > Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission.
 
@@ -2509,7 +2512,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can request the publishing of a Change Proposal.
 
-> Prerequisites: The user must have the `View Draft Change Proposals` and `Change Proposals: Request Publish` permissions.<br>They must not have the `Change Proposals: Publish or Reject Documents` permission.<br>The document must be checked in.
+> Prerequisites: The user must have the `View Draft Change Proposals` and `Change Proposals: Request Publish` permissions. They must not have the `Change Proposals: Publish or Reject Documents` permission. The document must be checked in.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2548,7 +2551,7 @@ Ensure that user can create a new Revision of a Change Proposal, and that the do
 
 Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `Revision 1`.
 
-This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such:<br>`{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such: `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
 > Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Change Proposals: Raise New Revision` permission.
 
@@ -2768,7 +2771,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 These tests ensure that Collaboration Management for documents works as intended.
 
-> Prerequisites: In order for a Collaboration to be started, the document must be checked in and not published.<br>The collaboration can be started by any user of the group that the document is in draft for.
+> Prerequisites: In order for a Collaboration to be started, the document must be checked in and not published. The collaboration can be started by any user of the group that the document is in draft for.
 
 #### 4.7.1 Start Collaboration
 
@@ -2850,7 +2853,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 These tests ensure that the `My Submissions` page is updated with the submissions for a group.
 
-> Prerequisites: The user must have the relevant permissions to upload, request publish and approve a document.<br>A meeting must be open to view the submissions at the meeting.<br>Review previous tests for more information on how to create, request publishing, and publish a document.
+> Prerequisites: The user must have the relevant permissions to upload, request publish and approve a document. A meeting must be open to view the submissions at the meeting. Review previous tests for more information on how to create, request publishing, and publish a document.
 
 #### 4.8.1 Change Proposals - Draft
 
