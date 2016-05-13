@@ -34,7 +34,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.ParentId, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.DropDownListFor(model => model.ParentId, new SelectList(ViewBag.ParentSelection, "Id", "Name"), string.Empty, new { @class = "form-control" })
+                    @Html.DropDownListFor(model => model.ParentId, Model.AvailableParentGroups, string.Empty, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.ParentId)
                 </div>
             </div>
@@ -60,7 +60,7 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.SupportStaffId, new { @class = "control-label col-md-2" })
                 <div class="col-md-10">
-                    @Html.DropDownListFor(model => model.SupportStaffId, new SelectList(ViewBag.SupportStaffSelection, "Id", "Name"), string.Empty, new { @class = "form-control" })
+                    @Html.DropDownListFor(model => model.SupportStaffId, Model.AvailableSupportStaffs, string.Empty, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.SupportStaffId)
                 </div>
             </div>
