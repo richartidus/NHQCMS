@@ -6721,6 +6721,8 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Voting: Vote on Change Proposals` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
 2 | Log in as a user with the role being tested. Perform [test 5.2.2](#522-cast-vote-nato-nation). | The user can view the Voting Results for a Voting Period. |
 
+## Results
+
 ### Test Failures
 
 Step | Comment | Action
