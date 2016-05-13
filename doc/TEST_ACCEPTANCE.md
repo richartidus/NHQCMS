@@ -59,7 +59,7 @@ When a test step `Action` fails to meet the `Expected Results`, mark the `Succes
 
 Whilst performing the acceptance tests, the tester might discover an area of the system that could benefit from a user interface change, additional feature, etc... These observations should be recorded in the [Observations](#Observations) table in the [Results](Results) section.
 
-## 1. List Management
+## 1 List Management
 
 ### 1.1 Logging In/Out
 
@@ -100,7 +100,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | While logged out navigate to the Notifications URL (URL provided at start of test/Notification). | The system should redirect to the login page. |
 2 | Enter the username and password provided at the start of the test and click Log In. | The system should redirect the user to the Notifications page. |
 
-### 1.2. Users
+### 1.2 Users
 
 Super Users can view all of the Users that are registered on the CMS, via an interface.
 
@@ -114,7 +114,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | As a super user, navigate to the User Management screen, by clicking on `Administration` > `Users` in the menu bar. | The `User Management` screen is shown with all of the users that are registered on the CMS. |
 
-### 1.3. IMS Header Logos
+### 1.3 IMS Header Logos
 
 IMS Document Header Logos can be managed via an interface accessible by Super Users.
 
@@ -155,7 +155,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click `Cancel`. | The confirmation dialog closes, and the `Test IMS Header` logo remains in the list. |
 4 | Repeat step 2. Click `Delete`. | The IMS Header Logo Management page reloads, and the `Test IMS Header` logo no longer appears in the list. |
 
-### 1.4. Web Content Management
+### 1.4 Web Content Management
 
 The Landing Page for the CMS can be managed via an interface accessible to Super User users.
 
@@ -189,7 +189,7 @@ Step | Action | Expected Results | Success (Y/N)
 8 | Return to the Web Content Management page, and click the `Delete` button next to the link previously added. | Link is removed from the list of added links. |
 9 | Click the `Save` button. | Link is no longer shown within the `Quick Links` panel. The text `There are no links to display` is shown in its place. |
 
-### 1.5. Classifications
+### 1.5 Classifications
 
 These tests ensure Classifications can be managed by a super user.
 
@@ -239,7 +239,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click `Cancel`. | The application redirects to the Classification Management page, and the `Test Classification` classification remains in the list. |
 4 | Repeat step 2. Click `Delete`. | The Classification Management page reloads, and the `Test Classification` classification no longer appears in the list. |
 
-### 1.6. NATO Bodies
+### 1.6 NATO Bodies
 
 NATO Body entities can be managed via an interface accessible to Super User users.
 
@@ -274,7 +274,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Change the `Name` of the NATO Body and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated. |
 3 | Change the `Abbreviation` of the NATO Body used in Step 2 and click the `Update` button. | `NATO Body Management` page is shown, with the NATO Body's `Name` updated. |
 
-### 1.7. NATO Agencies
+### 1.7 NATO Agencies
 
 NATO Agency entities can be managed via an interface accessible to Super User users.
 
@@ -319,7 +319,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click `Cancel`. | The `NATO Agency Management` page is shown. The NATO Agency has not been archived. |
 3 | Attempt to archive the NATO Agency again, and click the `Archive` button on the confirmation page. | The `NATO Agency Management` page is shown, with the NATO Agency removed from the list. |
 
-### 1.8. Communities
+### 1.8 Communities
 
 This section tests the functionality for managing Communities.
 
@@ -372,7 +372,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click on the `Cancel` button within the confirmation page. | The user is taken back to the Community Management page. |
 4 | Repeat step 2. Click the `Delete` button on the confirmation page. | The user is returned to the Community Management page. The community deleted no longer appears in the list of communities provided. |
 
-### 1.9. Nations
+### 1.9 Nations
 
 This section tests the functionality for managing Nations.
 
@@ -421,7 +421,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click the `Cancel` button. | The user is taken back to the 'Nation Management' screen. |
 4 | Repeat step 2. Click `Delete`. | The user is returned to the 'Nation Management' screen. The Nation deleted is removed from the list of nations. |
 
-### 1.10. Releasability
+### 1.10 Releasability
 
 These tests ensure Releasabilities can be managed by a super user.
 
@@ -470,7 +470,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click the `Cancel` button. | The user is taken back to the 'Releasability Management' screen. |
 4 | Repeat step 2. Click `Delete`. | The user is returned to the 'Releasability Management' screen. The Releasability deleted is removed from the list of Releasabilities. |
 
-### 1.11. Support Staff
+### 1.11 Support Staff
 
 Support Staff entities can be managed via an interface accessible to Super User users.
 
@@ -507,7 +507,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Change the `Name` value of the Support Staff. Click the `Save` button. | The Support Staff Management page is shown. The Support Staff has been updated with the `Name` value provided. |
 3 | Change the `Abbreviation` value of the Support Staff used in step 2. Click the `Save` button. | The Support Staff Management page is shown. The Support Staff has been updated with the `Abbreviation` value provided. |
 
-### 1.12. Groups
+### 1.12 Groups
 
 Group entities can be managed via an interface accessible to Super User users.
 
@@ -530,7 +530,7 @@ Step | Action | Expected Results | Success (Y/N)
 1| Click on the `New` link. | The `New Group` page is shown, with a form for creating new groups. |
 2| Click on the `Create` button. | Error messages are shown stating that the `Name` and `Support Staff Group` fields are required. |
 
-### 1.13. Log Management
+### 1.13 Log Management
 
 Log viewing is supported in the CMS, via a panel accessible to Super User users.
 
@@ -568,7 +568,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Change the `Date From` value to be larger than the `Date To` value. Click the `Filter` button. | An error message is shown stating that the `Date From` value cannot be equal or greater than the `Date To` value.
 6 | Change the date range to valid values, and click the `Filter` button. | Entries are filtered by the date range provided. |
 
-## 2. User Management
+## 2 User Management
 
 These tests ensure that the user management modules of the CMS work correctly.
 
@@ -1146,7 +1146,7 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Log out of the system (see test 1.1.2). Log in using the same username used in this test while using the old password (see test 1.1.1). | Message shows stating the user name or password is incorrect. |
 8 | Log in to the system using the new password (see test 1.1.1). | Home page is shown. |
 
-## 3. Meeting Management Module
+## 3 Meeting Management Module
 
 ### 3.1 Meeting Management
 
@@ -5767,7 +5767,6 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Voting: Vote on Change Proposals` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform [test 5.2.2](#522-cast-vote-nato-nation). | The user can view the Voting Results for a Voting Period. | | | | |
-
 
 ### 9.4 Denied Account Permissions
 
