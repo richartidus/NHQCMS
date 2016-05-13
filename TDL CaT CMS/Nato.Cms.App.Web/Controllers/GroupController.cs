@@ -1032,7 +1032,8 @@ namespace Nato.Cms.App.Web.Controllers
                 })
                 .ToList();
 
-            if (currentSupportStaff != null)
+            if (currentSupportStaff != null
+                && supportStaffListItems.All(supportStaff => supportStaff.Value != currentSupportStaff.Id.ToString()))
             {
                 supportStaffListItems.Add(new SelectListItem
                 {
