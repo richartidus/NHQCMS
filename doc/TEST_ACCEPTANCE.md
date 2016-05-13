@@ -3104,15 +3104,15 @@ These tests ensure that the Voting Management module functions as intended throu
 
 Voting can only occur on Change Proposal Documents. The ability to manage the Voting Period, view Voting Information and to cast votes, is controlled by the Permissions Matrix. By default, the permissions are as follows:
 
-Role | Manage Voting Period | Cast Vote | View Voting Information | Manage Movements |
-:----|:-------|:-----------------|:------------:
+Role | Manage Voting Period | Cast Vote | View Voting Information | Manage Movements
+:--|:-:|:-:|:-:|:-:
 Administrator | No | No | Yes | No
-Group Manager | Yes | Yes | Yes | Yes |
-Head of Delegation | No | Yes | Yes | No |
-User | No | No | Yes | No |
-Limited Head of Delegation | No | No | Yes | No |
-Limited User | No | No | Yes | No |
-Industry | No | No | Yes | No |
+Group Manager | Yes | Yes | Yes | Yes
+Head of Delegation | No | Yes | Yes | No
+User | No | No | Yes | No
+Limited Head of Delegation | No | No | Yes | No
+Limited User | No | No | Yes | No
+Industry | No | No | Yes | No
 
 Voting is only available to Nations that are part of the NATO Organisation. Data Link Support Staff users cannot vote on documents.
 
