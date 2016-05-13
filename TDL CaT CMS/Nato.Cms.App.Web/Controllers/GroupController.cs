@@ -110,11 +110,13 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude = "Id")] GroupViewModel model)
         {
-            ActionResult returnResult = View(model);
             ValidateAlgorithmAndPrefixChoice(model);
+
             var group = ConvertToDomainModel(model);
             model.AvailableParentGroups = GetAvailableParentsSelectList();
             model.AvailableSupportStaffs = GetAvailableSupportStaffSelectList(group.SupportStaff);
+
+            ActionResult returnResult = View(model);
 
             if (ModelState.IsValid)
             {
@@ -186,14 +188,14 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireSuperUser]
         public ActionResult Update(GroupViewModel model)
         {
-            ActionResult view = View(model);
-
             ValidateAlgorithmAndPrefixChoice(model);
             ValidateGroupChoiceSelection(model);
 
             var group = GetRepository<Group>().Get(model.Id);
             model.AvailableParentGroups = GetAvailableParentsSelectList();
             model.AvailableSupportStaffs = GetAvailableSupportStaffSelectList(group.SupportStaff);
+
+            ActionResult view = View(model);
 
             if (ModelState.IsValid)
             {
