@@ -1,12 +1,12 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Models.Domain;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using System.Linq;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.SupportStaffServices;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
 {
@@ -59,6 +59,53 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
 
             Assert.IsFalse(supportStaffsWithGroups.Contains(supportStaffs.First()));
             Assert.IsTrue(supportStaffsWithGroups.Contains(supportStaffWithGroup));
+        }
+
+        /// <summary>
+        /// Ensure that <see cref="SupportStaffService.SupportStaffIsAssignedToGroup"/> returns true if a
+        /// group has the same support staff provided.
+        /// </summary>
+        [TestMethod]
+        public void SupportStaffIsAssignedToGroup_Assigned_True()
+        {
+            var supportStaffService = new SupportStaffService(null);
+            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var group = new CapabilityTeam("Test Group", 1)
+            {
+                SupportStaff = supportStaff
+            };
+
+            Assert.IsTrue(supportStaffService.SupportStaffIsAssignedToGroup(group, supportStaff));
+        }
+
+        /// <summary>
+        /// Ensure that <see cref="SupportStaffService.SupportStaffIsAssignedToGroup"/> returns false if a
+        /// group has a different support staff provided.
+        /// </summary>
+        [TestMethod]
+        public void SupportStaffIsAssignedToGroup_NotAssigned_False()
+        {
+            var supportStaffService = new SupportStaffService(null);
+            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var group = new CapabilityTeam("Test Group", 1)
+            {
+                SupportStaff = new SupportStaff("Different Support Staff", 2)
+            };
+
+            Assert.IsFalse(supportStaffService.SupportStaffIsAssignedToGroup(group, supportStaff));
+        }
+
+        /// <summary>
+        /// Ensure that <see cref="SupportStaffService.SupportStaffIsAssignedToGroup"/> returns false if a
+        /// null group is provided.
+        /// </summary>
+        [TestMethod]
+        public void SupportStaffIsAssignedToGroup_NullGroup_False()
+        {
+            var supportStaffService = new SupportStaffService(null);
+            var supportStaff = new SupportStaff("Test Support Staff");
+
+            Assert.IsFalse(supportStaffService.SupportStaffIsAssignedToGroup(null, supportStaff));
         }
 
         /// <summary>

@@ -1,7 +1,7 @@
-﻿using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.Domain.Services.SupportStaffServices
 {
@@ -51,6 +51,20 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
                 .Select(group => new SupportStaff(group.SupportStaff.Name, group.SupportStaff.Id));
 
             return supportStaffWithGroups;
+        }
+
+        /// <summary>
+        /// Checks if a support staff is assigned to the provided group.
+        /// </summary>
+        /// <param name="group">Group to check the support staff against.</param>
+        /// <param name="supportStaff">Support staff to check against the group.</param>
+        /// <returns>True if the passed support staff is assigned to the passed group, false otherwise.</returns>
+        /// <remarks>
+        /// If passed a null group, returns false (support staff is not assignable to a null group).
+        /// </remarks>
+        public bool SupportStaffIsAssignedToGroup(Group group, SupportStaff supportStaff)
+        {
+            return group != null && group.SupportStaff.Id == supportStaff.Id;
         }
     }
 }
