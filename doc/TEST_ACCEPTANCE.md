@@ -1432,7 +1432,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can agree the Agenda and use it as a template for the Record of Meeting.
 
-**Note: It is only possible to agree the Agenda if the meeting start-end date contains the current date. If this is not the case, modify the meeting start-end dates. |
+**Note: It is only possible to agree the Agenda if the meeting start-end date contains the current date. If this is not the case, modify the meeting start-end dates.
 
 > Prerequisites: The user must have the `Meetings: Meeting Management` permission.
 
@@ -1712,7 +1712,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 3.4.3 Action Item Status List - Download As Word Document
 
-Ensure that a user can download the `Action Item Status` within a Word Document. This is accessible to a user of any Role. However, they must be a member of the group that has held the meeting. |
+Ensure that a user can download the `Action Item Status` within a Word Document. This is accessible to a user of any Role. However, they must be a member of the group that has held the meeting.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1872,7 +1872,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can edit a Working Paper document.
 
-> Prerequisites: The user must have the `View Draft Documents` and `Create/Edit Draft Documents` permissions. The document must be checked out. |
+> Prerequisites: The user must have the `View Draft Documents` and `Create/Edit Draft Documents` permissions. The document must be checked out.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1900,7 +1900,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can request the publishing of a Working Paper.
 
-> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions.<br>They must not have the `Publish or Reject Documents` permission.<br>The document must be checked in. |
+> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions.<br>They must not have the `Publish or Reject Documents` permission.<br>The document must be checked in.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1912,7 +1912,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can reject a Working Paper document awaiting publishing.
 
-> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
+> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1926,7 +1926,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can approve a Working Paper document awaiting publishing.
 
-> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
+> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1941,7 +1941,7 @@ Revision numbers are calculated incrementally from the first published revision.
 
 This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such:<br>`{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
-> Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission. |
+> Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2052,7 +2052,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can edit an Information Paper document.
 
-> Prerequisites: The user must have the `View Draft Documents` and `Create/Edit Draft Documents` permissions. The document must be checked out. |
+> Prerequisites: The user must have the `View Draft Documents` and `Create/Edit Draft Documents` permissions. The document must be checked out.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2080,7 +2080,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can request the publishing of an Information Paper.
 
-> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions.<br>They must not have the `Publish or Reject Documents` permission.<br>The document must be checked in. |
+> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions.<br>They must not have the `Publish or Reject Documents` permission.<br>The document must be checked in.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2092,7 +2092,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can reject an Information Paper document awaiting publishing.
 
-> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
+> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2106,7 +2106,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can approve an Information Paper document awaiting publishing.
 
-> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
+> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2121,7 +2121,7 @@ Revision numbers are calculated incrementally from the first published revision.
 
 This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such:<br>`{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
-> Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission. |
+> Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2219,7 +2219,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can edit a Presentation document.
 
-> Prerequisites: The user must have the `View Draft Documents` and `Create/Edit Draft Documents` permissions. The document must be checked out. |
+> Prerequisites: The user must have the `View Draft Documents` and `Create/Edit Draft Documents` permissions. The document must be checked out.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2247,7 +2247,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can request the publishing of a Presentation.
 
-> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions.<br>They must not have the `Publish or Reject Documents` permission.<br>The document must be checked in. |
+> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions.<br>They must not have the `Publish or Reject Documents` permission.<br>The document must be checked in.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2259,7 +2259,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can reject a Presentation document awaiting publishing.
 
-> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
+> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2273,7 +2273,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can approve a Presentation document awaiting publishing.
 
-> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
+> Prerequisites: The user must have the `Publish or Reject Documents` and `View Draft Documents` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2288,7 +2288,7 @@ Revision numbers are calculated incrementally from the first published revision.
 
 This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such:<br>`{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
-> Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission. |
+> Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2481,7 +2481,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can edit a Change Proposal document.
 
-> Prerequisites: The user must have the `View Draft Change Proposals` and `Create Change Proposal` permissions. The document must be checked out. |
+> Prerequisites: The user must have the `View Draft Change Proposals` and `Create Change Proposal` permissions. The document must be checked out.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2509,7 +2509,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can request the publishing of a Change Proposal.
 
-> Prerequisites: The user must have the `View Draft Change Proposals` and `Change Proposals: Request Publish` permissions.<br>They must not have the `Change Proposals: Publish or Reject Documents` permission.<br>The document must be checked in. |
+> Prerequisites: The user must have the `View Draft Change Proposals` and `Change Proposals: Request Publish` permissions.<br>They must not have the `Change Proposals: Publish or Reject Documents` permission.<br>The document must be checked in.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2521,7 +2521,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can reject a Change Proposal document awaiting publishing.
 
-> Prerequisites: The user must have the `Publish or Reject Change Proposals` and `View Draft Change Proposals` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
+> Prerequisites: The user must have the `Publish or Reject Change Proposals` and `View Draft Change Proposals` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2535,7 +2535,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can approve a Change Proposal document awaiting publishing.
 
-> Prerequisites: The user must have the `Publish or Reject Change Proposals` and `View Change Proposals` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation. |
+> Prerequisites: The user must have the `Publish or Reject Change Proposals` and `View Change Proposals` permissions. The publishing user must also be of the same nationality as the user that uploaded the document, and a Head of Delegation.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2550,7 +2550,7 @@ Revision numbers are calculated incrementally from the first published revision.
 
 This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such:<br>`{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
-> Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Change Proposals: Raise New Revision` permission. |
+> Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Change Proposals: Raise New Revision` permission.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2598,7 +2598,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can convert a Single Document Change Proposal into a new Multi Document Group document.
 
-> Prerequisites: The user must have the `View Draft Details` permission and the `Create/Edit Draft Documents` permissions. In order to convert the document to a Multi Document, the user must be a Group Manager. |
+> Prerequisites: The user must have the `View Draft Details` permission and the `Create/Edit Draft Documents` permissions. In order to convert the document to a Multi Document, the user must be a Group Manager.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2617,7 +2617,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can convert a Single Document Change Proposal into an existing Multi Document Group document.
 
-> Prerequisites: The user must have the `View Draft Details` permission and the `Create/Edit Draft Documents` permissions. In order to convert the document to a Multi Document, the user must be a Group Manager. |
+> Prerequisites: The user must have the `View Draft Details` permission and the `Create/Edit Draft Documents` permissions. In order to convert the document to a Multi Document, the user must be a Group Manager.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2678,7 +2678,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can edit a Comment Sheet that has been submitted to a Change Proposal.
 
-> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts` and the `Change Proposal Comment Sheets: Generate New Comment Sheets` permissions. The Comment Sheet must be in the `Draft` state. |
+> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts` and the `Change Proposal Comment Sheets: Generate New Comment Sheets` permissions. The Comment Sheet must be in the `Draft` state.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2692,7 +2692,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can check in a Comment Sheet that has been submitted to a Change Proposal.
 
-> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts`, `Change Proposal Comment Sheets: Generate New Comment Sheets` and the `Change Proposal Comment Sheets: Check Out/In Draft` permissions. The Comment Sheet must be checked out to the user. |
+> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts`, `Change Proposal Comment Sheets: Generate New Comment Sheets` and the `Change Proposal Comment Sheets: Check Out/In Draft` permissions. The Comment Sheet must be checked out to the user.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2707,7 +2707,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can discard the check out for a document that has been submitted to a Change Proposal.
 
-> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts`, `Change Proposal Comment Sheets: Generate New Comment Sheets` and the `Change Proposal Comment Sheets: Check Out/In Draft` permissions. The Comment Sheet must be checked out to the user. |
+> Prerequisites: The user must have the `Change Proposal Comment Sheets: View Drafts`, `Change Proposal Comment Sheets: Generate New Comment Sheets` and the `Change Proposal Comment Sheets: Check Out/In Draft` permissions. The Comment Sheet must be checked out to the user.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2796,7 +2796,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 #### 4.7.2 Collaboration Access Rights
 
-Ensures that a user with the `Read Only` or `Read / Write` Access Rights within a collaboration can only view or edit the document. |
+Ensures that a user with the `Read Only` or `Read / Write` Access Rights within a collaboration can only view or edit the document.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -3266,7 +3266,7 @@ Ensures that the user can view the `Change Proposal Movement Record` page.
 
 The Change Proposal Status Record page indicates the Change Proposals that are associated to the Meeting, and the current Movements that are associated to it.
 
-> Prerequisites: A meeting has been opened, and Change Proposals are associated to it. The user must have the `Documents: View Change Proposal Movement Record` permission associated to them. |
+> Prerequisites: A meeting has been opened, and Change Proposals are associated to it. The user must have the `Documents: View Change Proposal Movement Record` permission associated to them.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -4659,7 +4659,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensures that a user can edit the details of a Platform that has already been created within the CMS.
 
-> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group. The user must also be of the same Nation as the Platform's Nation. |
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group. The user must also be of the same Nation as the Platform's Nation.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -4681,7 +4681,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensures that a user can delete a Platform.
 
-> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group. The user must also be of the same Nation as the Platform's Nation. |
+> Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group. The user must also be of the same Nation as the Platform's Nation.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
