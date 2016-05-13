@@ -5506,6 +5506,8 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.3.21 DGWM: Create Document - Granted
 
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `DGWM: Create Document` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform [test 6.1.2](#612-create-draft-ac322-agenda-document). | The user can create an AC322 Agenda Document successfully. | | | | |
 3 | Log in as a user with the role being tested. Perform [test 6.1.3](#613-create-draft-ac322-decision-sheet-document). | The user can create an AC322 Decision Sheet Document successfully. | | | | |
@@ -5521,6 +5523,8 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.3.22 DGWM: New DGWM Document Revision - Granted
 
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `DGWM: Create Document` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform [test 6.1.13](#6113-create-revision-of-draft-ac322-document). | The user can create a new revision of an AC322 Document. | | | | |
 3 | Log in as a user with the role being tested. Perform [test 6.2.8](#628-create-revision-of-draft-imstam-document). | The user can create a new revision of an IMSTAM Document. | | | | |
@@ -5532,6 +5536,8 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.3.23 DGWM: View Draft DGWM Document - Granted
 
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `DGWM: Create Document` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform [test 6.1.10](#6110-view-draft-ac322-document). | The user can view the draft AC322 Document. | | | | |
 3 | Log in as a user with the role being tested. Perform [test 6.2.5](#625-view-draft-imstam-document). | The user can view the draft IMSTAM Document. | | | | |
@@ -5542,11 +5548,15 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 
 #### 9.3.24 DGWM: View Published DGWM Document Metadata - Granted
 
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `DGWM: Create Document` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform [test 6.7.6](#676-publish-document-review). View the details of the published document. | The user can view the published DGWM Document Metadata. | | | | |
 
 #### 9.3.25 DGWM: View Published DGWM Document Revision - Granted
 
+Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
+:--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `DGWM: Create Document` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform [test 6.7.6](#676-publish-document-review). View the details of the published document. | The user can view the published DGWM Document Metadata. | | | | |
 3 | Click on the `View` button for the document. | The document is downloaded successfully. | | | | |
