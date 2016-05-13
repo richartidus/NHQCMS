@@ -171,15 +171,15 @@ Ensure a Super User can edit the landing page for the CMS, using the Home Conten
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Clear the `Message Header` value, and click the `Save` button. | The landing page is shown, with the place-holder `'Header'` shown for the `Welcome` panel header. |
+1 | Clear the `Message Header` value, and click the `Save` button. | The landing page is shown, with the place-holder `Header` shown for the `Welcome` panel header. |
 2 | Return to the Web Content Management page, clear the `Message Body` value, and click the `Save` button. | The landing page is shown, with no content shown within the `Welcome` panel body. |
 3 | Return to the Web Content Management page, and enter values for both the `Message Header` and `Message Body` fields. Click the `Save` Button. | The landing page is shown, with the values shown for the `Welcome` panel body and header. |
-4 | Return to the Web Content Management page, and enter a value into the `Link Text` and `URL` fields. Example: `'Google Search'` and `'http://google.com'`. Click the `Save` Link button. | Values are added as separate text fields above the form entry. |
+4 | Return to the Web Content Management page, and enter a value into the `Link Text` and `URL` fields. Example: `Google Search` and `http://google.com`. Click the `Save` Link button. | Values are added as separate text fields above the form entry. |
 5 | Click the `Save` button. | The landing page is shown, with the new link added in the `Quick Links` panel. |
 6 | Click on the link within the `Quick Links` panel. | User is taken to the URL specified in step 5. |
 7 | Return to the Web Content Management page, change the `Link Text` for the value added and click the `Save` button. | The landing page is shown, with the updated link text shown within the `Quick Links` panel. |
 8 | Return to the Web Content Management page, and click the `Delete` button next to the link previously added. | Link is removed from the list of added links. |
-9 | Click the `Save` button. | Link is no longer shown within the `Quick Links` panel. The text `'There are no links to display'` is shown in its place. |
+9 | Click the `Save` button. | Link is no longer shown within the `Quick Links` panel. The text `There are no links to display` is shown in its place. |
 
 ### 1.5. Classifications
 These tests ensure Classifications can be managed by a super user.
@@ -249,7 +249,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Click on the `New` link. | A form is shown for creating a new NATO body entity. |
 2 | Click on the `Create` button. | Error messages are shown stating that the `Name` and `Abbreviation` fields are required. |
 3 | Enter a value into the `Name` field and the value `2AA` into the `Abbreviation` field. Click the `Create` button. | An error message is shown stating that the `Abbreviation` field can only contain upper characters. |
-4 | Enter valid values into the `Name` and `Abbreviation` fields. Example: `'Test NATO Body'` and `'TNB'`. Click the `Create` button. | The `NATO Body Management` screen is shown, with the newly created NATO Body included within the list. |
+4 | Enter valid values into the `Name` and `Abbreviation` fields. Example: `Test NATO Body` and `TNB`. Click the `Create` button. | The `NATO Body Management` screen is shown, with the newly created NATO Body included within the list. |
 
 #### 1.6.3 NATO Body Management - Edit
 
@@ -464,8 +464,8 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click on the `New` link. | The `New Support Staff` page is shown for the entry of new Support Staff entities. |
 2 | Click the `Create` button. | Error messages are shown stating that the `Name` and `Abbreviation` fields are required. |
-3 | Enter the abbreviation `'aab'`. | An error message is shown stating that `'Abbreviation can only contain upper case characters and numbers'`. |
-4 | Enter a correct value in to the `Name` and `Abbreviation` text fields. Example: `'Test Support Staff'` and `'TEST'`. Click the `Save` button. | Support Staff Management page is shown; new entry is shown within the list. |
+3 | Enter the abbreviation `aab`. | An error message is shown stating that `Abbreviation can only contain upper case characters and numbers`. |
+4 | Enter a correct value in to the `Name` and `Abbreviation` text fields. Example: `Test Support Staff` and `TEST`. Click the `Save` button. | Support Staff Management page is shown; new entry is shown within the list. |
 5 | Attempt to create a new Support Staff entity with the same `Abbreviation` value as the Support Staff created in step 4. | Error message is shown stating that the value is already in use. |
 6 | Attempt to create a new Support Staff entity with the same `Name` value as the Support Staff created in step 4. | Error message is shown stating that the value is already in use. |
 
@@ -1231,9 +1231,9 @@ Step | Action | Expected Results | Success (Y/N)
 1 | From the `Manage Meeting` page, click on the `Add` button within the `Sections` panel. | The `Section Title` and `Position In Agenda` fields are shown within the panel. |
 2 | Click the red cross in the corner of the panel. | The fields are removed from the panel. |
 3 | Click on the 'Add' button within the 'Sections' panel. click the `Save` button. | An error message is shown stating that the `Section Title` field cannot be blank. |
-4 | Add a `Section Title` value, such as `'Introduction'`, and click the `Save` button. | The panel is hidden, and the header is displayed in the right hand of the screen, with the number `'1.'` associated with it. |
+4 | Add a `Section Title` value, such as `Introduction`, and click the `Save` button. | The panel is hidden, and the header is displayed in the right hand of the screen, with the number `1.` associated with it. |
 5 | Examine the drop down list included within the `Sections` panel. | The `Section Title` entered in step 4 is shown within the drop down list. |
-6 | Create another Section, changing the `Position In Agenda` value to be `'1'`. | The new Section is positioned above the previously created Section. |
+6 | Create another Section, changing the `Position In Agenda` value to be `1`. | The new Section is positioned above the previously created Section. |
 
 #### 3.2.2 Meeting Agenda - Edit Section
 
@@ -1273,8 +1273,8 @@ Step | Action | Expected Results | Success (Y/N)
 1 | From the `Manage Agenda for Meeting` page, select a section within the `Sections` panel. Click the `Add` button within the `Agenda Item` panel. | Fields for adding a new Agenda Item are shown, under the header `Add New Agenda Item`. |
 2 | Click the red cross in the corner of the `Add New Agenda Item` panel. | New Agenda Item fields are removed from the panel. |
 3 | Click the `Add` button within the `Agenda Item` panel. Click the `Save` button. | An error message is shown stating that the `Agenda Title` field cannot be blank. |
-4 | Enter the `Agenda Title` value of `'Apologies on Behalf'`. Click the `Save` button. | The Agenda Item is added to the preview panel on the right of the screen. |
-5 | Create an additional Agenda Item with the `Position in Agenda` value of `'1'`. | The Agenda Item is placed above the Agenda Item created in step 4. |
+4 | Enter the `Agenda Title` value of `Apologies on Behalf`. Click the `Save` button. | The Agenda Item is added to the preview panel on the right of the screen. |
+5 | Create an additional Agenda Item with the `Position in Agenda` value of `1`. | The Agenda Item is placed above the Agenda Item created in step 4. |
 
 #### 3.2.5 Meeting Agenda - Edit Agenda Item
 
@@ -1313,8 +1313,8 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Filter By Group` field. | The drop down list is populated with all groups within the CMS. |
 3 | Examine the `Filter By Type` field. | The different types of documents are displayed within the drop down list. |
 4 | Examine the `Document` field. | The documents within the `Group` and `Type` selected are displayed within the drop down list. |
-5 | Select a `Group` that has documents associated to it (The `'TDL CAT'` group is an example of this.). Select a type of document, such as the `'Working Paper'` type. Select a `Document`, provide an `Order` of `'1'`, and click the `Add` button. | The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
-6 | Create a new Reference, providing an Order of `'1'`. | The new Reference is added, placed above the Reference created in step 5. |
+5 | Select a `Group` that has documents associated to it (The `TDL CAT` group is an example of this.). Select a type of document, such as the `Working Paper` type. Select a `Document`, provide an `Order` of `1`, and click the `Add` button. | The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
+6 | Create a new Reference, providing an Order of `1`. | The new Reference is added, placed above the Reference created in step 5. |
 
 #### 3.2.8 Meeting Agenda - Delete Reference
 
@@ -1340,7 +1340,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | From the `Manage Agenda for Meeting` page, select an Agenda Item within a Section. | The `Actions` panel is shown. |
 2 | Click the `Add` button within the `Actions` panel. An error message is shown stating that the `Title` field cannot be blank. |
 3 | Enter a `Title` value, and click the `Add` button. | The Action is added to the list of actions within the `Actions` panel, and is also added to the preview area to the right of the page. |
-4 | Create another Action, with a Position of `'1'`. | The Action is created, but is placed above the Action created in step 3. |
+4 | Create another Action, with a Position of `1`. | The Action is created, but is placed above the Action created in step 3. |
 
 #### 3.2.10 Meeting Agenda - Edit Action
 
@@ -1481,9 +1481,9 @@ Step | Action | Expected Results | Success (Y/N)
 1 | From the `Record of Meeting` page, click on the `Add` button within the `Sections` panel. | The `Section Title` and `Position In Report` fields are shown within the panel. |
 2 | Click the red cross in the corner of the panel. | The fields are removed from the panel. |
 3 | Click on the 'Add' button within the 'Sections' panel. click the `Save` button. | An error message is shown stating that the `Section Title` field cannot be blank. |
-4 | Add a `Section Title` value, such as `'Introduction'`, and click the `Save` button. | The panel is hidden, and the header is displayed in the right hand of the screen, with the number `'1.'` associated with it. |
+4 | Add a `Section Title` value, such as `Introduction`, and click the `Save` button. | The panel is hidden, and the header is displayed in the right hand of the screen, with the number `1.` associated with it. |
 5 | Examine the drop down list included within the `Sections` panel. | The `Section Title` entered in step 4 is shown within the drop down list. |
-6 | Create another Section, changing the `Position In Report` value to be `'1'`. | The new Section is positioned above the previously created Section. |
+6 | Create another Section, changing the `Position In Report` value to be `1`. | The new Section is positioned above the previously created Section. |
 
 #### 3.3.6 Record of Meeting - Edit Section
 
@@ -1509,8 +1509,8 @@ Step | Action | Expected Results | Success (Y/N)
 1 | From the `Record of Meeting` page, select a section within the `Sections` panel. Click the `Add` button within the `Agenda Item` panel. | Fields for adding a new Agenda Item are shown, under the header `Add New Agenda Item`. |
 2 | Click the red cross in the corner of the `Add New Agenda Item` panel. | New Agenda Item fields are removed from the panel. |
 3 | Click the `Add` button within the `Agenda Item` panel. Click the `Save` button. | An error message is shown stating that the `Agenda Item` field cannot be blank. |
-4 | Enter the `Agenda Item` value of `'Discussion on Item'`. Click the `Save` button. | The Agenda Item is added to the preview panel on the right of the screen. |
-5 | Create an additional Agenda Item with the `Position in Agenda` value of `'1'`. | The Agenda Item is placed above the Agenda Item created in step 4. |
+4 | Enter the `Agenda Item` value of `Discussion on Item`. Click the `Save` button. | The Agenda Item is added to the preview panel on the right of the screen. |
+5 | Create an additional Agenda Item with the `Position in Agenda` value of `1`. | The Agenda Item is placed above the Agenda Item created in step 4. |
 
 #### 3.3.8 Record of Meeting - Edit Agenda Item
 
@@ -1535,7 +1535,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | From the `Record of Meeting` page, select an Agenda Item within a Section. | The `Actions` panel is shown. |
 2 | Click the `Add` button within the `Actions` panel. An error message is shown stating that the `Title` field cannot be blank. |
 3 | Enter a `Title` value, and click the `Add` button. | The Action is added to the list of actions within the `Actions` panel, and is also added to the preview area to the right of the page. |
-4 | Create another Action, with a Position of `'1'`. | The Action is created, but is placed above the Action created in step 3. |
+4 | Create another Action, with a Position of `1`. | The Action is created, but is placed above the Action created in step 3. |
 
 #### 3.3.10 Record of Meeting - Edit Action
 
@@ -1564,8 +1564,8 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Filter By Group` field. | The drop down list is populated with all groups within the CMS. |
 3 | Examine the `Filter By Type` field. | The different types of documents are displayed within the drop down list. |
 4 | Examine the `Document` field. | The documents within the `Group` and `Type` selected are displayed within the drop down list. |
-5 | Select a `Group` that has documents associated to it (The `'TDL CAT'` group is an example of this.). Select a type of document, such as the `'Working Paper'` type. Select a `Document`, provide an `Order` of `'1'`, and click the `Add` button. | The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
-6 | Create a new Reference, providing an Order of `'1'`. | The new Reference is added, placed above the Reference created in step 5. |
+5 | Select a `Group` that has documents associated to it (The `TDL CAT` group is an example of this.). Select a type of document, such as the `Working Paper` type. Select a `Document`, provide an `Order` of `1`, and click the `Add` button. | The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
+6 | Create a new Reference, providing an Order of `1`. | The new Reference is added, placed above the Reference created in step 5. |
 
 #### 3.3.12 Record of Meeting - Edit Reference
 
@@ -1579,8 +1579,8 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Examine the `Filter By Group` field. | The drop down list is populated with all groups within the CMS. |
 3 | Examine the `Filter By Type` field. | The different types of documents are displayed within the drop down list. |
 4 | Examine the `Document` field. | The documents within the `Group` and `Type` selected are displayed within the drop down list. |
-5 | Select a `Group` that has documents associated to it (The `'TDL CAT'` group is an example of this.). Select a type of document, such as the `'Working Paper'` type. Select a `Document`, provide an `Order` of `'1'`, and click the `Add` button. | The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
-6 | Create a new Reference, providing an Order of `'1'`. | The new Reference is added, placed above the Reference created in step 5. |
+5 | Select a `Group` that has documents associated to it (The `TDL CAT` group is an example of this.). Select a type of document, such as the `Working Paper` type. Select a `Document`, provide an `Order` of `1`, and click the `Add` button. | The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
+6 | Create a new Reference, providing an Order of `1`. | The new Reference is added, placed above the Reference created in step 5. |
 
 #### 3.3.13 Record of Meeting - Add Reference Comments
 
@@ -1614,7 +1614,7 @@ Step | Action | Expected Results | Success (Y/N)
 8 | Select a nation from the list of `Exempt Actionees`. Click on the arrow pointing to the left. | The Actionee is placed into the `Included Actionees` list box. |
 9 | Select the nation moved in step 8 from the `Included Actionees` field. Click on the arrow pointing to the right. | The Actionee is placed into the `Exempt Actionees` list box. |
 10 | Click on the `Toggle Lists` button. | The `Included Actionees` and `Exempt Actionees` values are swapped. |
-11 | Enter text into the `Action` field, such as `'Amend additions to Document'`, and enter a deadline date. Select one Actionee and exempt one Actionee. Click the `Save` button. | The Action Item is added to the list of Action Items at the bottom of the `Action Items` panel, and added to the preview panel on the right of the screen. Within the preview screen, the action item is ` |
+11 | Enter text into the `Action` field, such as `Amend additions to Document`, and enter a deadline date. Select one Actionee and exempt one Actionee. Click the `Save` button. | The Action Item is added to the list of Action Items at the bottom of the `Action Items` panel, and added to the preview panel on the right of the screen. Within the preview screen, the action item is ` |
 12 | Create an additional Action Item for editing purposes in future tests. | Action Item is added successfully. |
 
 #### 3.3.15 Record of Meeting - Edit Action Item
@@ -1673,8 +1673,8 @@ Step | Action | Expected Results | Success (Y/N)
 8 | Select a Document, and click the `Add Response` button. | The name of the document is added to the `Responses Received` column. |
 9 | Click the `Add Response` button again. | An error message is shown stating that the Document already exists as a response. |
 10 | Select a `Group` and `Type` that does not contain any documents. | The `Documents` panel displays a message that no documents exist. |
-11 | Click on the `Exempt Self` button. | The button's text changes to `'Are you Sure?'`. |
-12 | Click on the `'Are you sure?'` button. | A message is shown stating that the user cannot longer respond to the Action Item. The `Documents` and `Filter Documents By` panels are hidden. |
+11 | Click on the `Exempt Self` button. | The button's text changes to `Are you Sure?`. |
+12 | Click on the `Are you sure?` button. | A message is shown stating that the user cannot longer respond to the Action Item. The `Documents` and `Filter Documents By` panels are hidden. |
 13 | Return to the `Action Item Status List` page. | The user's Nation's abbreviation has been added to the `Exemptions` list. The `Responses Received` column has been updated with the response added in step 8. |
 14 | As a Group Manager, return to the `Record of Meeting` page. Click on the `Edit` button for the Action Item responded to in step 8. | The `Exempt Actionees` value has been updated with the exempt nation added in step 12. |
 
@@ -1709,7 +1709,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `Record of Meeting` page. Select an Action, and change the `Status` column within the table to `Open`. | The Action Item within the preview window is not appended with the `strike-through` style. |
 2 | Return to the `Manage Meeting` screen. Click the `Close Meeting` button. | A message is shown stating that the Actions have not been discussed. |
-3 | Return to the `Record of Meeting` page, and change the status of the Action selected in Step 1 to be `Closed`. | Within the preview window, the action has had the `'strike-through'` style appended to it. |
+3 | Return to the `Record of Meeting` page, and change the status of the Action selected in Step 1 to be `Closed`. | Within the preview window, the action has had the `strike-through` style appended to it. |
 4 | Return to the `Close Meeting` page. | The message stating that Actions had not been discussed is changed to all Actions have been completed. |
 5 | Examine the message below the `Actions` message. | If a meeting has been planned to start after the current meeting, the message will state that the next meeting has opened. Otherwise, an error message will be shown stating that the next meeting must be opened. |
 6 | (**Situational**) If no meeting has been created to follow the current meeting, create a meeting to start after the current meeting. Return to the `Close Meeting` page. | The Meeting message states that the next meeting has been opened. |
@@ -1765,7 +1765,7 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Leave the `Title`, `Classification` and `Releasability` fields blank, and click the `Create Working Paper` button. | An error is shown stating that the `Title`, `Classification` and `Releasability` field are required. |
 8 | Leave the `Template Type` blank. Click the `Create Working Paper` button. | An error is shown stating that the `Template Type` is required. |
 9 | Enter text into the `Title` field. | The `Document Number` is appended with the content of the `Title` field. |
-10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `'WP'` and incremental number of the Working Paper added to the meeting. For example - `'WP04'` would represent the 4th Working Paper submitted at the meeting. <br/> 5. Title of the document.
+10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `WP` and incremental number of the Working Paper added to the meeting. For example - `WP04` would represent the 4th Working Paper submitted at the meeting. <br/> 5. Title of the document.
 11 | Enter a `Title`, select a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
 12 | Click the `Create Working Paper` button. | A message is shown stating that an electronic copy of the draft revision does not exist. |
 
@@ -1905,9 +1905,9 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that user can create a new Revision of a Working Paper, and that the document number is updated accordingly.
 
-Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `'Revision 1'`.
+Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `Revision 1`.
 
-This is represented by an `'R(Number)'` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
 > Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission. |
 
@@ -1945,7 +1945,7 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Leave the `Title`, `Classification` and `Releasability` fields blank, and click the `Create Information Paper` button. | An error is shown stating that the `Title`, `Classification` and `Releasability` field are required. |
 8 | Leave the `Template Type` blank. Click the `Create Information Paper` button. | An error is shown stating that the `Template Type` is required. |
 9 | Enter text into the `Title` field. | The `Document Number` is appended with the content of the `Title` field. |
-10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `'IP'` and incremental number of the Information Paper added to the meeting. For example - `'WP04'` would represent the 4th Information Paper submitted at the meeting. <br/> 5. Title of the document.
+10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `IP` and incremental number of the Information Paper added to the meeting. For example - `WP04` would represent the 4th Information Paper submitted at the meeting. <br/> 5. Title of the document.
 11 | Enter a `Title`, select a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
 12 | Click the `Create Information Paper` button. | A message is shown stating that an electronic copy of the draft revision does not exist. |
 
@@ -2085,9 +2085,9 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that user can create a new Revision of an Information Paper, and that the document number is updated accordingly.
 
-Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `'Revision 1'`.
+Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `Revision 1`.
 
-This is represented by an `'R(Number)'` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
 > Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission. |
 
@@ -2125,7 +2125,7 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Leave the `Title`, `Classification` and `Releasability` fields blank, and click the `Create Presentation` button. | An error is shown stating that the `Title`, `Classification` and `Releasability` field are required. |
 8 | Leave the `Template Type` blank. Click the `Create Presentation` button. | An error is shown stating that the `Template Type` is required. |
 9 | Enter text into the `Title` field. | The `Document Number` is appended with the content of the `Title` field. |
-10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `'PT'` and incremental number of the Information Paper added to the meeting. For example - `'PT04'` would represent the 4th Presentation submitted at the meeting. <br/> 5. Title of the document.
+10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `PT` and incremental number of the Information Paper added to the meeting. For example - `PT04` would represent the 4th Presentation submitted at the meeting. <br/> 5. Title of the document.
 11 | Enter a `Title`, select a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
 12 | Click the `Upload Document` button. | A message is shown stating that an electronic copy of the draft revision does not exist. |
 
@@ -2252,9 +2252,9 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that user can create a new Revision of a Presentation, and that the document number is updated accordingly.
 
-Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `'Revision 1'`.
+Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `Revision 1`.
 
-This is represented by an `'R(Number)'` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
 > Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission. |
 
@@ -2386,7 +2386,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Leave the `Type`, `Title`, `Configuration Item`, `Classification` and `Releasability` fields blank, and click the `Create Change Proposal` button. | An error is shown stating that the `Type`, `Title`, `Configuration Item`, `Classification` and `Releasability` field are required. |
 13 | Leave the `Template Type` blank. Click the `Create Presentation` button. | An error is shown stating that the `Template Type` is required. |
 14 | Select the `Type` to be `Single Document`, and enter text into the `Title` field. Select a Configuration Item. | The `Document Number` is shown. |
-15 | Examine the `Document Number` field. | The `Document Number` field is structured with the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Type of Change Proposal` (SD or MD) <br/> 3. `Sequential number of the Change Proposal submitted against the Configuration Item` <br/> 4. `Configuration Item Abbreviation` </br> 5. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 4. `Meeting Number` <br/> 5. `'R0'`, representing the first Revision of the Change Proposal.
+15 | Examine the `Document Number` field. | The `Document Number` field is structured with the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Type of Change Proposal` (SD or MD) <br/> 3. `Sequential number of the Change Proposal submitted against the Configuration Item` <br/> 4. `Configuration Item Abbreviation` </br> 5. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 4. `Meeting Number` <br/> 5. `R0`, representing the first Revision of the Change Proposal.
 16 | Select the `Single Document` type, enter a `Title`, select a `Configuration Item`, a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
 17 | Click the `Create Change Proposal` button. | The user taken to the `Change Proposal Details` page. |
 
@@ -2514,9 +2514,9 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that user can create a new Revision of a Change Proposal, and that the document number is updated accordingly.
 
-Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `'Revision 1'`.
+Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `Revision 1`.
 
-This is represented by an `'R(Number)'` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
 > Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Change Proposals: Raise New Revision` permission. |
 
@@ -2543,7 +2543,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `Create Document` page for the group. | The `Create Document` page is shown. |
 2 | Change the `Type` field to `Multi Document`. | The `New / Existing Multi Document` field is shown. |
-3 | Change the `New / Existing Multi Document` to be `New`. Complete the rest of the Change Proposal Details. | The `Document Number` contains the `'MD{Number}'` structure, indicating that it is a multi-linked document. |
+3 | Change the `New / Existing Multi Document` to be `New`. Complete the rest of the Change Proposal Details. | The `Document Number` contains the `MD{Number}` structure, indicating that it is a multi-linked document. |
 4 | Click the `Create Change Proposal` button. | The Change Proposal is created successfully, the `Change Proposal Details` screen is shown. |
 5 | Examine the `Summary` panel. | The field `Companion Change Proposals` is present, and contains no entries, as it is the first Change Proposal within the Multi Link group. |
 
@@ -2684,7 +2684,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click on the `Details` button within the `Status` column for the Comment Sheet created in step 1. | The `Comment Sheet Details` page is shown. |
 4 | Make sure that the document is checked out to the current user, and click the `Discard Check Out` button. | An email is sent to all users of the Releasability nation for the document within the group, stating that a document was checked in. The `Comment Sheet Details` page is shown. |
 5 | Examine the `Check Out Status` field within the `Draft Revision` panel. | The status is set to `Checked In`. |
-6 | Examine the `Publish Status` field within the `Draft Revision` panel. | The status is set to `Not Published. |
+6 | Examine the `Publish Status` field within the `Draft Revision` panel. | The status is set to `Not Published`. |
 
 #### 4.5.6 Comment Sheets - Request Publish
 
@@ -3184,7 +3184,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Select a Vote for a Change Proposal, for example, `C`. Make a note of the Change Proposal that the vote is being made for. Click the `Cast Votes` button. | A confirmation page is shown stating the vote that has been made. |
 6 | Do not select a Vote, and click the `Confirm Vote(s)` button. A confirmation modal is shown, stating how many votes are confirmed. Click the `Yes` button. | A message is shown stating that no votes have been confirmed. |
 7 | Confirm the vote, by clicking on the `Confirmed` check-box for the Change Proposal. Click the `Yes` button within the confirmation modal. | The `Cast Votes` page is shown. |
-8 | Examine the vote section for the Change Proposal voted on in step 7. | The table cell containing the vote has been coloured green. Previous options (For example, '`B'` for a `'C'` vote), are coloured grey. |
+8 | Examine the vote section for the Change Proposal voted on in step 7. | The table cell containing the vote has been coloured green. Previous options (For example, `B` for a `C` vote), are coloured grey. |
 9 | Examine the `Current Vote` column value for the Change Proposal voted on in step 7. | The value is changed to the vote confirmed in step 7. |
 
 ### 5.3 Movements
@@ -3241,7 +3241,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Change Proposal Movement Record` page, found via the `Change Proposal Status Record` link within the left navigation bar. | The `Change Proposal Movement Record` page is shown. |
 2 | Examine the `Single Document Change Proposals` section. | The section is completed with Change Proposals that are raised against an individual Configuration Item. |
 3 | Examine the `Section At Last Meeting` column for a Change Proposal. | The column contains the `Movement` associated to the Change Proposal at the last meeting. |
-4 | Examine the `Online Voting Status` column for a Change Proposal. | The `Status` is the lowest vote made against the Change Proposal. For example, if Nation 1 were to vote `'C'`, and Nation 2 were to vote `'B'`, the `Status` would be set to `B`. |
+4 | Examine the `Online Voting Status` column for a Change Proposal. | The `Status` is the lowest vote made against the Change Proposal. For example, if Nation 1 were to vote `C`, and Nation 2 were to vote `B`, the `Status` would be set to `B`. |
 5 | Examine the `Last Movement in Meeting Period` column for a Change Proposal. | The previous Movement made is shown within the column. |
 
 #### 5.3.7 Change Proposal Status Record - Download Word Document
@@ -4502,9 +4502,9 @@ The `Data Link In Service` value represents the `Start Year` and `End Year` valu
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Enter an alphabetical value into the `Data Link In Service - From` (Example - `'Ninety Ninety Four'`). Click the `Search` button. | An error is shown stating that the value has to be a numerical value. |
-2 | Enter a negative value into the `Data Link In Service - From` field (Example - `'-1994'`). Click the `Search` button. | An error is shown stating that the value must be a positive value. |
-3 | Enter a valid year value (Example `'2004'`). Click the `Search` button. | The table showing the Data Link Implementations is updated. |
+1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Enter an alphabetical value into the `Data Link In Service - From` (Example - `Ninety Ninety Four`). Click the `Search` button. | An error is shown stating that the value has to be a numerical value. |
+2 | Enter a negative value into the `Data Link In Service - From` field (Example - `-1994`). Click the `Search` button. | An error is shown stating that the value must be a positive value. |
+3 | Enter a valid year value (Example `2004`). Click the `Search` button. | The table showing the Data Link Implementations is updated. |
 4 | Within the results table, click on the `Details` button for an entry. | A modal is shown, showing the details of the Data Link Implementation. |
 5 | Examine the `Start Year` and `End Year` values. | The `Data Link In Service - From` value entered in step 3 is between these two values. |
 6 | Repeat steps `4 - 5` for the remaining entries in the table. | All entries within the results table have a `Start Year` and `End Year` that encloses the value entered in step 3. |
@@ -4519,9 +4519,9 @@ The `Data Link In Service` value represents the `Start Year` and `End Year` valu
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Enter an alphabetical value into the `Data Link In Service - To` (Example - `'Ninety Ninety Four'`). Click the `Search` button. | An error is shown stating that the value has to be a numerical value. |
-2 | Enter a negative value into the `Data Link In Service - To` field (Example - `'-1994'`). Click the `Search` button. | An error is shown stating that the value must be a positive value. |
-3 | Enter a valid year value (Example `'2004'`). Click the `Search` button. | The table showing the Data Link Implementations is updated. |
+1 | Within the `NTDLIP` page, clear the other search fields within the `Query` section. Enter an alphabetical value into the `Data Link In Service - To` (Example - `Ninety Ninety Four`). Click the `Search` button. | An error is shown stating that the value has to be a numerical value. |
+2 | Enter a negative value into the `Data Link In Service - To` field (Example - `-1994`). Click the `Search` button. | An error is shown stating that the value must be a positive value. |
+3 | Enter a valid year value (Example `2004`). Click the `Search` button. | The table showing the Data Link Implementations is updated. |
 4 | Within the results table, click on the `Details` button for an entry. | A modal is shown, showing the details of the Data Link Implementation. |
 5 | Examine the `Start Year` and `End year` values. | The `Data Link In service - To` value entered in step 3 is between these two values. |
 
@@ -4598,13 +4598,13 @@ Ensures that a user can add a new Platform to the NTDLIP module.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Within the `NTDLIP` page, click on the `New Platform` button. | The `Add New Platform` page is shown. |
-2 | Leave all fields blank, and click the `Save Platform` button. | Error messages are shown stating that the `Name` field is required, and that the `Retirement Year` and `Source Release Date` fields must be between `'1900'` and `'9999'`.
+2 | Leave all fields blank, and click the `Save Platform` button. | Error messages are shown stating that the `Name` field is required, and that the `Retirement Year` and `Source Release Date` fields must be between `1900` and `9999`.
 3 | Click on the `Service` field. | A drop-down list is shown. The drop-down list contains all of the Services for use within the NTDLIP. |
 4 | Click on the `Role Name` field. | A drop-down list is shown. The drop-down list contains all of the Roles for use within the NTDLIP. |
 5 | Within the `Link Details` section, click on the `Data Link` field. | A drop-down list is shown, containing all of the Data Links that are registered within the CMS. |
 6 | Click on the `Priority` field. | A drop-down list is shown, containing all of the Priorities that can be associated to a Data Link. |
-7 | Complete the `Platform Details` section, providing a `Name`, and a valid `Retirement Year` and `Source Release Date`. Within the `Link Details` section, select a `Data Link` and `Priority`, and click the `Add` button. | An error message is shown stating that the `Start Year` and `End Year` must be between `'1900'` and `'9999'`. |
-8 | Change the `Start Year` and `End Year` to be between the values of `'1900'` and `'9999'`. Click the `Add` button. | The Data Link is added to the `Data Links` list box on the left of the section. |
+7 | Complete the `Platform Details` section, providing a `Name`, and a valid `Retirement Year` and `Source Release Date`. Within the `Link Details` section, select a `Data Link` and `Priority`, and click the `Add` button. | An error message is shown stating that the `Start Year` and `End Year` must be between `1900` and `9999`. |
+8 | Change the `Start Year` and `End Year` to be between the values of `1900` and `9999`. Click the `Add` button. | The Data Link is added to the `Data Links` list box on the left of the section. |
 9 | Click on the Data Link created in step 8. Click on the `Remove` button. | The Data Link highlighted is removed from the list of Data Links. |
 10 | Re-add the Data Link, and click the `Save Platform` button. | The `NTDLIP` is shown. The Platform created is shown within the table of Data Link Implementations. |
 
