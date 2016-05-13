@@ -1267,7 +1267,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Examine the drop down list included within the `Sections` panel. | The `Section Title` entered in step 4 is shown within the drop down list. |
 6 | Create another Section, changing the `Position In Agenda` value to be `1`. | The new Section is positioned above the previously created Section. |
 
-#### 3.2.2 Meeting Agenda - Edit Section
+#### 3.2.4 Meeting Agenda - Edit Section
 
 Ensure that a user can edit a Section that has already been added to the Agenda.
 
@@ -1280,7 +1280,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Remove the `Section Title` field value. Click the `Update` button. | An error message is shown stating that the `Section Title` cannot be blank. |
 4 | Change the `Section Title` to be a valid value, and click the `Update` button. | The Section shown within the right panel is updated. |
 
-#### 3.2.3 Meeting Agenda - Delete Section
+#### 3.2.5 Meeting Agenda - Delete Section
 
 Ensure that a user can delete a Section that has been added to the Agenda.
 
@@ -1294,7 +1294,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Click the `Delete` button once more, and click the `Delete` button within the confirmation modal. | The Section is removed from the right hand panel. |
 5 | Examine the drop-down list within the `Sections` panel. | The value deleted in step 4 is not included within the drop-down list. |
 
-#### 3.2.4 Meeting Agenda - Add Agenda Item
+#### 3.2.6 Meeting Agenda - Add Agenda Item
 
 Ensure that a user can add an Agenda Item to an Agenda.
 
@@ -1308,7 +1308,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter the `Agenda Title` value of `Apologies on Behalf`. Click the `Save` button. | The Agenda Item is added to the preview panel on the right of the screen. |
 5 | Create an additional Agenda Item with the `Position in Agenda` value of `1`. | The Agenda Item is placed above the Agenda Item created in step 4. |
 
-#### 3.2.5 Meeting Agenda - Edit Agenda Item
+#### 3.2.7 Meeting Agenda - Edit Agenda Item
 
 Ensure that a user can edit an Agenda Item that has already been created.
 
@@ -1320,7 +1320,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Change the `Agenda Title` value, and click the `Update` button within the `Agenda Item` panel. | The values are hidden, and the name of the Agenda Item is shown within the drop down list, and in the preview screen on the right of the screen. |
 3 | Change the `Position in Agenda` value to be later or before another Agenda Item. Click the `Update` button. | The Agenda Item is moved to the order specified. |
 
-#### 3.2.6 Meeting Agenda - Delete Agenda Item
+#### 3.2.8 Meeting Agenda - Delete Agenda Item
 
 Ensure that a user can delete an Agenda Item that has already been created.
 
@@ -1333,7 +1333,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click the `Cancel` button within the modal. | The modal is hidden from the page. |
 4 | Click the `Delete` button within the panel, and the `Delete` button within the confirmation modal. | The Agenda Item is removed from the drop-down list within the `Agenda Item` panel, and from the preview area on the right of the screen. |
 
-#### 3.2.7 Meeting Agenda - Add Reference
+#### 3.2.9 Meeting Agenda - Add Reference
 
 Ensure that a user can add a Reference to an Agenda.
 
@@ -1348,7 +1348,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Select a `Group` that has documents associated to it (The `TDL CAT` group is an example of this.). Select a type of document, such as the `Working Paper` type. Select a `Document`, provide an `Order` of `1`, and click the `Add` button. | The Reference is added to a list of References below the panel, and also to the panel on the right side of the screen. |
 6 | Create a new Reference, providing an Order of `1`. | The new Reference is added, placed above the Reference created in step 5. |
 
-#### 3.2.8 Meeting Agenda - Delete Reference
+#### 3.2.10 Meeting Agenda - Delete Reference
 
 Ensure that a user can delete a Reference that has already been created.
 
@@ -1361,7 +1361,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click on the `Cancel` button within the `Confirm Removal` modal. | The modal is hidden. |
 4 | Click on the `Delete` button for one of the references shown, and click the `Delete` button within the `Confirm Removal` modal. | The Reference is removed from the list below the `References` panel, and is also removed from the preview panel on the right of the page. |
 
-#### 3.2.9 Meeting Agenda - Add Action
+#### 3.2.11 Meeting Agenda - Add Action
 
 Ensure that a user can add an Action to an Agenda.
 
@@ -1374,7 +1374,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Enter a `Title` value, and click the `Add` button. | The Action is added to the list of actions within the `Actions` panel, and is also added to the preview area to the right of the page. |
 4 | Create another Action, with a Position of `1`. | The Action is created, but is placed above the Action created in step 3. |
 
-#### 3.2.10 Meeting Agenda - Edit Action
+#### 3.2.12 Meeting Agenda - Edit Action
 
 Ensure that a user can edit an Action already created for an Agenda.
 
@@ -1390,7 +1390,7 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Click the `Edit` button, and change the `Title` value for the Action. Click the `Update` button. | The Action's `Title` is updated within the list in the `Actions` panel. Also, the Action's `Title` within the preview panel on the right of the page is also updated. |
 
 
-#### 3.2.11 Meeting Agenda - Delete Action
+#### 3.2.13 Meeting Agenda - Delete Action
 
 Ensure that a user can delete an Action already created for an Agenda.
 
@@ -1403,7 +1403,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click on the `Cancel` button within the `Confirm Removal` modal. | The modal is hidden. |
 4 | Click on the `Delete` button for one of the references shown, and click the `Delete` button within the `Confirm Removal` modal. | the Action is removed from the list below the `Actions` panel, and is also removed from the preview panel on the right of the page. |
 
-#### 3.2.12 Meeting Agenda - View Agenda
+#### 3.2.14 Meeting Agenda - View Agenda
 
 Ensure that a user can view an Agenda, containing all of the elements that have been added to it.
 
@@ -1414,7 +1414,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | From the `Manage Agenda for Meeting` page, click on the `View Agenda` button. | A new window is opened, containing a plain text representation of the Agenda within the page. |
 2 | Return to the `Manage Meeting` page, and click on the `Meeting Agenda` button underneath the `View Meeting Reports` header. | The same page is shown as in step 2. |
 
-#### 3.2.13 Meeting Agenda - Download Word Document
+#### 3.2.15 Meeting Agenda - Download Word Document
 
 Ensure that a user can download a copy of the Agenda in a Word document.
 
@@ -1428,7 +1428,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Click on the `Download As Word Document` button. | A word document is downloaded. |
 5 | Examine the Word document downloaded in step 4. | The Word document contains the same headers as defined in the `View Agenda` page. |
 
-#### 3.2.14 Meeting Agenda - Agree Agenda
+#### 3.2.16 Meeting Agenda - Agree Agenda
 
 Ensure that a user can agree the Agenda and use it as a template for the Record of Meeting.
 
@@ -2814,7 +2814,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Examine the document downloaded in step 11. | The document is the draft document that is being collaborated on. |
 13 | Click the `Check Out` button within the `Draft Revision` panel. | The document is checked out to the user, and the `Draft Revision` panel is updated with an `Edit` and `Check In` button. |
 
-#### 4.6.2 Add Collaboration Message
+#### 4.6.3 Add Collaboration Message
 
 Ensures that a user that is part of the collaboration can add a collaboration message.
 
@@ -2826,7 +2826,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter content into the `Message` field and click the `Save` button. | An email is sent to the members of the collaboration that a message has been added. |
 5 | Examine the `Collaboration Messages` panel. | The message saved in step 4 is shown within the panel. The content, user and time is shown within the message body. |
 
-#### 4.5.3 End Collaboration
+#### 4.6.4 End Collaboration
 
 Ensures that a user that started the collaboration can end the collaboration.
 
@@ -3260,7 +3260,7 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Search for the Change Proposal that the Movement was deleted for in step 3. | The Change Proposal's details are shown within the `Results` table. |
 7 | Examine the `Section` value for the Change Proposal. | It is set to the Movement before the Movement that was deleted. In this case - `B`. |
 
-#### 5.3.6 Change Proposal Status Record - View
+#### 5.3.3 Change Proposal Status Record - View
 
 Ensures that the user can view the `Change Proposal Movement Record` page.
 
@@ -3276,7 +3276,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Online Voting Status` column for a Change Proposal. | The `Status` is the lowest vote made against the Change Proposal. For example, if Nation 1 were to vote `C`, and Nation 2 were to vote `B`, the `Status` would be set to `B`. |
 5 | Examine the `Last Movement in Meeting Period` column for a Change Proposal. | The previous Movement made is shown within the column. |
 
-#### 5.3.7 Change Proposal Status Record - Download Word Document
+#### 5.3.4 Change Proposal Status Record - Download Word Document
 
 Ensures that the user can download a Word Document copy of the `Change Proposal Movement Record` page.
 
@@ -5640,7 +5640,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Documents: View Agenda` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 3.2.12](#3212-meeting-agenda-view-agenda). | The user can view the Agenda that has been created for the Meeting. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 3.2.14](#3214-meeting-agenda-view-agenda). | The user can view the Agenda that has been created for the Meeting. | | | | |
 
 #### 9.3.34 Documents: View Change Proposal Movement Record - Granted
 
@@ -5649,8 +5649,8 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Documents: View Change Proposal Movement Record` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 5.3.6](#536-change-proposal-status-record-view). | The user can view the Change Proposal Movement Record page. | | | | |
-3 | Log in as a user with the role being tested. Perform [test 5.3.7](#537-change-proposal-status-record-download-as-word-document). | The user can download the Word Document successfully. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 5.3.3](#533-change-proposal-status-record-view). | The user can view the Change Proposal Movement Record page. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 5.3.4](#534-change-proposal-status-record-download-as-word-document). | The user can download the Word Document successfully. | | | | |
 
 #### 9.3.35 Documents: View Draft Documents - Granted
 
@@ -6593,7 +6593,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Agenda` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 3.2.12](#3212-meeting-agenda-view-agenda). | The user can view the Agenda that has been created for the Meeting. |
+2 | Log in as the user being used for the permission tests. Perform [test 3.2.14](#3214-meeting-agenda-view-agenda). | The user can view the Agenda that has been created for the Meeting. |
 
 #### 9.5.34 Documents: View Change Proposal Movement Record - Granted
 
@@ -6602,8 +6602,8 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Change Proposal Movement Record` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 5.3.6](#536-change-proposal-status-record-view). | The user can view the Change Proposal Movement Record page. |
-3 | Log in as the user being used for the permission tests. Perform [test 5.3.7](#537-change-proposal-status-record-download-as-word-document). | The user can download the Word Document successfully. |
+2 | Log in as the user being used for the permission tests. Perform [test 5.3.3](#533-change-proposal-status-record-view). | The user can view the Change Proposal Movement Record page. |
+3 | Log in as the user being used for the permission tests. Perform [test 5.3.4](#534-change-proposal-status-record-download-as-word-document). | The user can download the Word Document successfully. |
 
 #### 9.5.35 Documents: View Draft Documents - Granted
 
