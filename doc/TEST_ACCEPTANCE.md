@@ -1765,7 +1765,7 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Leave the `Title`, `Classification` and `Releasability` fields blank, and click the `Create Working Paper` button. | An error is shown stating that the `Title`, `Classification` and `Releasability` field are required. |
 8 | Leave the `Template Type` blank. Click the `Create Working Paper` button. | An error is shown stating that the `Template Type` is required. |
 9 | Enter text into the `Title` field. | The `Document Number` is appended with the content of the `Title` field. |
-10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `WP` and incremental number of the Working Paper added to the meeting. For example - `WP04` would represent the 4th Working Paper submitted at the meeting. <br/> 5. Title of the document.
+10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following:<br>1. `Abbreviation of Group`<br>2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff)<br>3. `Meeting Number`<br>4. `WP` and incremental number of the Working Paper added to the meeting. For example - `WP04` would represent the 4th Working Paper submitted at the meeting.<br>5. Title of the document.
 11 | Enter a `Title`, select a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
 12 | Click the `Create Working Paper` button. | A message is shown stating that an electronic copy of the draft revision does not exist. |
 
@@ -1806,7 +1806,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
 6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3. Publish <br/> 4. Start Collaboration
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br>1. View<br>2. Check Out<br>3. Publish<br>4. Start Collaboration
 
 #### 4.1.5 Check In Document - Working Paper
 
@@ -1868,7 +1868,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can request the publishing of a Working Paper.
 
-> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions. <br> They must not have the `Publish or Reject Documents` permission. <br> The document must be checked in. |
+> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions.<br>They must not have the `Publish or Reject Documents` permission.<br>The document must be checked in. |
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -1907,7 +1907,7 @@ Ensure that user can create a new Revision of a Working Paper, and that the docu
 
 Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `Revision 1`.
 
-This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such:<br>`{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
 > Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission. |
 
@@ -1945,7 +1945,7 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Leave the `Title`, `Classification` and `Releasability` fields blank, and click the `Create Information Paper` button. | An error is shown stating that the `Title`, `Classification` and `Releasability` field are required. |
 8 | Leave the `Template Type` blank. Click the `Create Information Paper` button. | An error is shown stating that the `Template Type` is required. |
 9 | Enter text into the `Title` field. | The `Document Number` is appended with the content of the `Title` field. |
-10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `IP` and incremental number of the Information Paper added to the meeting. For example - `WP04` would represent the 4th Information Paper submitted at the meeting. <br/> 5. Title of the document.
+10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following:<br>1. `Abbreviation of Group`<br>2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff)<br>3. `Meeting Number`<br>4. `IP` and incremental number of the Information Paper added to the meeting. For example - `WP04` would represent the 4th Information Paper submitted at the meeting.<br>5. Title of the document.
 11 | Enter a `Title`, select a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
 12 | Click the `Create Information Paper` button. | A message is shown stating that an electronic copy of the draft revision does not exist. |
 
@@ -1986,7 +1986,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
 6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3. Publish <br/> 4. Start Collaboration
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br>1. View<br>2. Check Out<br>3. Publish<br>4. Start Collaboration
 
 #### 4.2.5 Check In Document - Information Paper
 
@@ -2048,7 +2048,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can request the publishing of an Information Paper.
 
-> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions. <br> They must not have the `Publish or Reject Documents` permission. <br> The document must be checked in. |
+> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions.<br>They must not have the `Publish or Reject Documents` permission.<br>The document must be checked in. |
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2087,7 +2087,7 @@ Ensure that user can create a new Revision of an Information Paper, and that the
 
 Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `Revision 1`.
 
-This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such:<br>`{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
 > Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission. |
 
@@ -2125,7 +2125,7 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Leave the `Title`, `Classification` and `Releasability` fields blank, and click the `Create Presentation` button. | An error is shown stating that the `Title`, `Classification` and `Releasability` field are required. |
 8 | Leave the `Template Type` blank. Click the `Create Presentation` button. | An error is shown stating that the `Template Type` is required. |
 9 | Enter text into the `Title` field. | The `Document Number` is appended with the content of the `Title` field. |
-10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 3. `Meeting Number` <br/> 4. `PT` and incremental number of the Information Paper added to the meeting. For example - `PT04` would represent the 4th Presentation submitted at the meeting. <br/> 5. Title of the document.
+10 | Examine the `Document Number` field. | The `Document Number` field is structured in the following:<br>1. `Abbreviation of Group`<br>2. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff)<br>3. `Meeting Number`<br>4. `PT` and incremental number of the Information Paper added to the meeting. For example - `PT04` would represent the 4th Presentation submitted at the meeting.<br>5. Title of the document.
 11 | Enter a `Title`, select a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
 12 | Click the `Upload Document` button. | A message is shown stating that an electronic copy of the draft revision does not exist. |
 
@@ -2154,7 +2154,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
 6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3. Publish <br/> 4. Start Collaboration
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br>1. View<br>2. Check Out<br>3. Publish<br>4. Start Collaboration
 
 #### 4.3.4 Check In Document - Presentation
 
@@ -2215,7 +2215,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can request the publishing of a Presentation.
 
-> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions. <br> They must not have the `Publish or Reject Documents` permission. <br> The document must be checked in. |
+> Prerequisites: The user must have the `View Draft Documents` and `Request Publish` permissions.<br>They must not have the `Publish or Reject Documents` permission.<br>The document must be checked in. |
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2254,7 +2254,7 @@ Ensure that user can create a new Revision of a Presentation, and that the docum
 
 Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `Revision 1`.
 
-This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such:<br>`{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
 > Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Documents: Raise New Revision` permission. |
 
@@ -2386,7 +2386,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Leave the `Type`, `Title`, `Configuration Item`, `Classification` and `Releasability` fields blank, and click the `Create Change Proposal` button. | An error is shown stating that the `Type`, `Title`, `Configuration Item`, `Classification` and `Releasability` field are required. |
 13 | Leave the `Template Type` blank. Click the `Create Presentation` button. | An error is shown stating that the `Template Type` is required. |
 14 | Select the `Type` to be `Single Document`, and enter text into the `Title` field. Select a Configuration Item. | The `Document Number` is shown. |
-15 | Examine the `Document Number` field. | The `Document Number` field is structured with the following: <br/> 1. `Abbreviation of Group` <br/> 2. `Type of Change Proposal` (SD or MD) <br/> 3. `Sequential number of the Change Proposal submitted against the Configuration Item` <br/> 4. `Configuration Item Abbreviation` </br> 5. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff) <br/> 4. `Meeting Number` <br/> 5. `R0`, representing the first Revision of the Change Proposal.
+15 | Examine the `Document Number` field. | The `Document Number` field is structured with the following:<br>1. `Abbreviation of Group`<br>2. `Type of Change Proposal` (SD or MD)<br>3. `Sequential number of the Change Proposal submitted against the Configuration Item`<br>4. `Configuration Item Abbreviation` </br> 5. `Abbreviation of the Participating Entity` (Nationality of user or of the Support Staff)<br>4. `Meeting Number`<br>5. `R0`, representing the first Revision of the Change Proposal.
 16 | Select the `Single Document` type, enter a `Title`, select a `Configuration Item`, a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
 17 | Click the `Create Change Proposal` button. | The user taken to the `Change Proposal Details` page. |
 
@@ -2415,7 +2415,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
 6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are: <br/> 1. View <br/> 2. Check Out <br/> 3. Publish <br/> 4. Start Collaboration
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br>1. View<br>2. Check Out<br>3. Publish<br>4. Start Collaboration
 
 #### 4.4.4 Check In Document - Change Proposal
 
@@ -2477,7 +2477,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a user can request the publishing of a Change Proposal.
 
-> Prerequisites: The user must have the `View Draft Change Proposals` and `Change Proposals: Request Publish` permissions. <br> They must not have the `Change Proposals: Publish or Reject Documents` permission. <br> The document must be checked in. |
+> Prerequisites: The user must have the `View Draft Change Proposals` and `Change Proposals: Request Publish` permissions.<br>They must not have the `Change Proposals: Publish or Reject Documents` permission.<br>The document must be checked in. |
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
@@ -2516,7 +2516,7 @@ Ensure that user can create a new Revision of a Change Proposal, and that the do
 
 Revision numbers are calculated incrementally from the first published revision. For example, the first revision made after the original document would be `Revision 1`.
 
-This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such: <br/> `{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
+This is represented by an `R(Number)` included within the Document Number. The pattern for the document number is then represented as such:<br>`{Group}`-`{Nation}`-`{Meeting}`-`{Document Type / Number}`-`{Revision Number}`-`{Title}`
 
 > Prerequisites: The document must already be published, and have no draft revisions currently assigned to it. Also, the user raising the revision must have the `Change Proposals: Raise New Revision` permission. |
 
@@ -2736,7 +2736,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 These tests ensure that Collaboration Management for documents works as intended.
 
-> Prerequisites: In order for a Collaboration to be started, the document must be checked in and not published. <br/> The collaboration can be started by any user of the group that the document is in draft for.
+> Prerequisites: In order for a Collaboration to be started, the document must be checked in and not published.<br>The collaboration can be started by any user of the group that the document is in draft for.
 
 #### 4.6.1 Start Collaboration
 
@@ -2818,7 +2818,7 @@ Step | Action | Expected Results | Success (Y/N)
 
 These tests ensure that the `My Submissions` page is updated with the submissions for a group.
 
-> Prerequisites: The user must have the relevant permissions to upload, request publish and approve a document. <br/> A meeting must be open to view the submissions at the meeting. <br/> Review previous tests for more information on how to create, request publishing, and publish a document.
+> Prerequisites: The user must have the relevant permissions to upload, request publish and approve a document.<br>A meeting must be open to view the submissions at the meeting.<br>Review previous tests for more information on how to create, request publishing, and publish a document.
 
 #### 4.6.1 Change Proposals - Draft
 
@@ -3004,7 +3004,7 @@ Ensures that a Change Proposal can be searched for via its `Section` field. The 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
-2 | Clear all other query options, and click on the `Sections` search field. | A list of Sections are shown within the drop down list, in the following order: <br/> 1. B <br/> 2. C <br/> 3. D <br/> 4. E <br/> 5. H <br/> 6. F <br/> 7. I <br/> 8. G <br/> 9. W. |
+2 | Clear all other query options, and click on the `Sections` search field. | A list of Sections are shown within the drop down list, in the following order:<br>1. B<br>2. C<br>3. D<br>4. E<br>5. H<br>6. F<br>7. I<br>8. G<br>9. W. |
 
 #### 4.7.8 Search - Create Change Proposal
 
@@ -3433,7 +3433,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
 6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br>1. View<br>2. Check Out<br>3. Publish<br>4. Start Collaboration
 
 #### 6.1.9 Check In Draft AC/322 Document
 
@@ -3580,7 +3580,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
 6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br>1. View<br>2. Check Out<br>3. Publish<br>4. Start Collaboration
 
 #### 6.2.4 Check In Draft IMSTAM Document
 
@@ -3729,7 +3729,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
 6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br>1. View<br>2. Check Out<br>3. Publish<br>4. Start Collaboration
 
 #### 6.3.4 Check In Draft NHQC3S Document
 
@@ -3877,7 +3877,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
 6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br>1. View<br>2. Check Out<br>3. Publish<br>4. Start Collaboration
 
 #### 6.4.4 Check In Draft IMSWM Document
 
@@ -4025,7 +4025,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
 6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br>1. View<br>2. Check Out<br>3. Publish<br>4. Start Collaboration
 
 #### 6.5.4 Check In Draft IMSM Document
 
@@ -4168,7 +4168,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Examine the `Publish Status` field. | It is set to `Not Published`. |
 5 | Click the `Discard Check Out` button within the `Draft Revision` panel. | An email is sent to the other users of that nation in the group, stating that the document has been discarded. |
 6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
-7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br/>1. View<br/>2. Check Out<br/>3. Publish<br/>4. Start Collaboration
+7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br>1. View<br>2. Check Out<br>3. Publish<br>4. Start Collaboration
 
 #### 6.6.4 Check In Draft MCM Document
 
