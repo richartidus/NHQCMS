@@ -1,7 +1,9 @@
 # NATO - CMS: Acceptance Tests
+
 [TOC]
 
 ## Introduction
+
 This document contains the instructions required to perform formal testing of the overall system with respect to user needs, requirements, and business processes. These acceptance tests form part of the overall User Acceptance Test (UAT) and are used to perform:
 
 * Factory Acceptance Test (FAT) using borwell's staging infrastructure.
@@ -10,6 +12,7 @@ This document contains the instructions required to perform formal testing of th
 The results of these tests will determine whether a system satisfies the acceptance criteria and will enable the customer to determine whether or not to accept the system at sign off.
 
 ## Test Information
+
 ### System Details
 
 Detail | Value
@@ -47,6 +50,7 @@ Started Date | **~~DD/MM/YYYY~~**
 Finished Date | **~~DD/MM/YYYY~~**
 
 ## Acceptance Tests
+
 Below are the acceptance tests that the tester should carry out during the FAT/SAT.
 
 When a test step `Action` meets the `Expected Results`, mark the `Success` column with **`Y`**.
@@ -58,6 +62,7 @@ Whilst performing the acceptance tests, the tester might discover an area of the
 ## 1. List Management
 
 ### 1.1 Logging In/Out
+
 > Prerequisite: Clean installation with seed data. Please ensure the following scripts have been run on the database, in the order specified:
 1. InstallationAndMigrationScript.sql
 2. NTDLIPMigrationScript.sql
@@ -116,6 +121,7 @@ IMS Document Header Logos can be managed via an interface accessible by Super Us
 > Prerequisite: User must have the Super User role.
 
 #### 1.3.1 IMS Header Logo Management View
+
 Ensure a super user can navigate to the IMS Header Logo Management screen.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -123,6 +129,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | As a super user, navigate to the IMS Header Logo Management page, by clicking on `Administration` > `IMS Header Logos` in the menu bar. | The IMS Header Logo Management page should load. The view will contain a list of IMS Header Logos already populated in the system. |
 
 #### 1.3.2 New IMS Header Logo
+
 Ensure a super user can add a IMS header logo to the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -138,6 +145,7 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Repeat step 1. Click `Back to List`. | Application should return to the IMS Header Logo Management page without adding a new logo. |
 
 #### 1.3.3 Delete IMS Header Logo
+
 Ensure a super user can delete a IMS header logo from the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -182,11 +190,13 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Click the `Save` button. | Link is no longer shown within the `Quick Links` panel. The text `There are no links to display` is shown in its place. |
 
 ### 1.5. Classifications
+
 These tests ensure Classifications can be managed by a super user.
 
 > Prerequisite: User must have the Super User role.
 
 #### 1.5.1 Manage Classifications View
+
 Ensure a super user can navigate to the Classifications management screen.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -194,6 +204,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the Classification Management page. | The Classification Management page will load. The view contains a list of Classifications already in the system. |
 
 #### 1.5.2 New Classification
+
 Ensure a super user can add a Classification to the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -205,6 +216,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Repeat step 1. Click `Back to List`. | Application should return to the Classification Management page without adding a new Classification. |
 
 #### 1.5.3 Update Classification
+
 Ensure a super user can update an existing Classification.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -217,6 +229,7 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Navigate back to the Test Classifications update screen and revert the changes made in step 5. Click `Update`. | Application should navigate back to the Classification Management screen. The details should have changed back. |
 
 #### 1.5.4 Delete Classification
+
 Ensure a super user can delete a Classification from the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -307,9 +320,11 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Attempt to archive the NATO Agency again, and click the `Archive` button on the confirmation page. | The `NATO Agency Management` page is shown, with the NATO Agency removed from the list. |
 
 ### 1.8. Communities
+
 This section tests the functionality for managing Communities.
 
 #### 1.8.1 Manage Communities View
+
 Ensure a super user can navigate to the Community Management screen.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -317,6 +332,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | As a super user, navigate to the Communities management page, by clicking on the `Administration` > `Communities` in the menu bar. | The Community Management page should load. The view will contain a list of Communities already populated in the system. |
 
 #### 1.8.2 New Community
+
 Ensure a super user can add a Community to the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -330,6 +346,7 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Repeat step 1. Click on `Back to List`. | Application should return to the Communities page without adding a new Community. |
 
 #### 1.8.3 Update Community
+
 Ensure a super user can update an existing Community.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -345,6 +362,7 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Navigate back to the update screen and revert the changes made in step 8. Click `Save`. | Application should navigate back to the Community Management screen. The details should have changed again. |
 
 #### 1.8.4 Delete Community
+
 Ensure a super user can delete a Community from the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -355,9 +373,11 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Repeat step 2. Click the `Delete` button on the confirmation page. | The user is returned to the Community Management page. The community deleted no longer appears in the list of communities provided. |
 
 ### 1.9. Nations
+
 This section tests the functionality for managing Nations.
 
 #### 1.9.1 Nation Management View
+
 Ensure a super user can navigate to the Nation Management screen.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -365,6 +385,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | As a super user, navigate to the Nation Management page. This can be achieved by clicking on `Administration` > `Nations` within the main menu. | The Nation Management page will load. The view will contain a list of Nations already populated in the system. |
 
 #### 1.9.2 Add Nation
+
 Ensure a Nation can be added to the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -377,6 +398,7 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Attempt to create a nation with the name "Test Nation". Use TES and TE as the abbreviations and Contact Countries as the Community. | Application should accept the input and redirect to the Nation Management Screen. On the Nation Management screen, the new Nation should be visible. |
 
 #### 1.9.3 Update Nation
+
 Ensure a super user can edit a Nation.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -389,6 +411,7 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Navigate back to the Test Nation update screen and revert the changes made in step 5. Click `Update`. | Application should navigate back to the Nation Management screen. The details should have changed again. |
 
 #### 1.9.4 Delete Nation
+
 Ensure a super user can delete a Nation from the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -399,9 +422,11 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Repeat step 2. Click `Delete`. | The user is returned to the 'Nation Management' screen. The Nation deleted is removed from the list of nations. |
 
 ### 1.10. Releasability
+
 These tests ensure Releasabilities can be managed by a super user.
 
 #### 1.10.1 Releasability Management View
+
 Ensure a super user can navigate to the Releasability Management screen.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -409,6 +434,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the Releasability Management page. | The Releasability management page should load. The view will contain a list of Releasabilities already in the system. |
 
 #### 1.10.2 Add Releasability
+
 Ensure a super user can add a Releasability to the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -421,6 +447,7 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Repeat step 1. Click on Back to List. | Application should return to the Releasability page without adding a new Releasability. |
 
 #### 1.10.3 Update Releasability
+
 Ensure a super user can update an existing Releasability.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -433,6 +460,7 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Navigate back to the Test Releasability update screen and revert the changes made in step 5. Click `Save`. | Application should navigate back to the Releasability screen. The details should have changed again. |
 
 #### 1.10.4 Delete Releasability
+
 Ensure a super user can delete a Releasability from the application.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -501,6 +529,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1| Click on the `New` link. | The `New Group` page is shown, with a form for creating new groups. |
 2| Click on the `Create` button. | Error messages are shown stating that the `Name` and `Support Staff Group` fields are required. |
+
 ### 1.13. Log Management
 
 Log viewing is supported in the CMS, via a panel accessible to Super User users.
@@ -514,6 +543,7 @@ These tests will ensure that a Super User can view the logs and filter the resul
 2. To produce an optimal amount of logs, complete the previous tests to add `Information` and `Trace` log data.
 
 #### 1.13.1 Viewing Logs
+
 Ensures that a Super User can access the Log Management screen, and that data is loaded.
 
 
@@ -526,6 +556,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Examine the `Error Reference` text box. | The text box is empty. |
 
 #### 1.13.2 Filtering Logs
+
 Ensures that a Super User can filter logs based on a query or via a direct Error Reference.
 
 Step | Action | Expected Results | Success (Y/N)
@@ -1099,6 +1130,7 @@ ZIP Code | Required |
 Country | Required |
 
 #### 2.2.3 Change Password
+
 This test ensures that a user can change their own password.
 
 > Prerequisites: User must be logged in to the system (using any account; see test 1.1.1).
@@ -4571,6 +4603,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Change the `Name` and `Category` field. Click the `Save` button. | The `Manage Data Links` page is shown. The Data Link's properties have been updated and are shown within the results table. |
 
 #### 7.2.3 Delete Data Link
+
 Ensures that a user can delete a Data Link that has been created.
 
 > Prerequisites: The user must be of the `TDL CAT` group, and have the `NTDLIP: View/Export NTDLIP` and the `NTDLIP: List Management` permissions. By default, this is the Group Manager of the group.
