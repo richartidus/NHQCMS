@@ -55,9 +55,9 @@ Below are the acceptance tests that the tester should carry out during the FAT/S
 
 When a test step `Action` meets the `Expected Results`, mark the `Success` column with **`Y`**.
 
-When a test step `Action` fails to meet the `Expected Results`, mark the `Success` column with **`N`** and record the details on the failure in the [Test Failures](#TestFailures) table in the [Results](Results) section.
+When a test step `Action` fails to meet the `Expected Results`, mark the `Success` column with **`N`** and record the details on the failure in the [Test Failures](#test-failures) table in the [Results](#results) section.
 
-Whilst performing the acceptance tests, the tester might discover an area of the system that could benefit from a user interface change, additional feature, etc... These observations should be recorded in the [Observations](#Observations) table in the [Results](Results) section.
+Whilst performing the acceptance tests, the tester might discover an area of the system that could benefit from a user interface change, additional feature, etc... These observations should be recorded in the [Observations](#observations) table in the [Results](#results) section.
 
 ## 1 List Management
 
@@ -1194,7 +1194,7 @@ Ensure a user with the `Meetings: Meeting Management` permission can edit the de
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Navigate to the `Meetings` page. Click on the `Number` link for the meeting created in test [3.1.2](#NewMeetings). | The Update Meeting form is shown. |
+1 | Navigate to the `Meetings` page. Click on the `Number` link for the meeting created in [test 3.1.2](#312-meetings-new). | The Update Meeting form is shown. |
 2 | Change the `Start Date` field to be greater than the `End Date` field. Click the `Update` button. | An error message is shown stating that the `Start Date` cannot be set to after the `End Date`. |
 3 | Remove the value from the `Number` field and click the `Update` button. | An error message is shown stating that the `Number` field is required. |
 4 | Remove the value from the `Location` field and click the `Update` button. | An error message is shown stating that the `Number` field is required. |
@@ -1217,10 +1217,10 @@ Ensure a user with the `Meetings: Meeting Management` permission can start a mee
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | On the `Meetings` page, click on the `Number` of the meeting created in test [3.1.3](#NewMeetings). | The details of the meeting are shown within the `Update Meeting` page. |
+1 | On the `Meetings` page, click on the `Number` of the meeting created in test [test 3.1.2](#312-meetings-new). | The details of the meeting are shown within the `Update Meeting` page. |
 2 | Click on the `Open Meeting` button to open a meeting. | The fields for starting a Voting Period are shown. |
 3 | Examine the `Period Start` field. | The value is the same as the current date, as that is when the Voting Period starts. |
-4 | Examine the `Period End` field. | The value is two Friday dates from the `Start Date` value provided in test [3.1.3](#NewMeetings). |
+4 | Examine the `Period End` field. | The value is two Friday dates from the `Start Date` value provided in test [test 3.1.2](#312-meetings-new). |
 5 | Examine the `Document Voting Association End` field. | The value is two Friday dates from the `Period End` value. |
 6 | Change the `Document Voting Association End` to be before the `Period End` value. | An error message is shown stating that the value cannot be before the `Period End` value. |
 7 | Change the `Voting Period` to be before the `Period Start` field. | An error message is shown stating that the `Period End` cannot be before the `Period Start`.
@@ -5026,7 +5026,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform all steps of [test 4.5.10](#4410-approve-publishing-of-a-document-change-proposal). | A change proposal is created and published. | | | | |
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.5.10](#4510-approve-publishing-of-a-document-change-proposal). | A change proposal is created and published. | | | | |
 2 | Log in to the system as a super user. Ensure that the `Change Proposals: View Published Change Proposals` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document published in step 1. Attempt to view the published document. | Permission Denied screen is shown. | | | | |
 
@@ -5123,7 +5123,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform step 1 of [test 4.10.1](#4101-search-change-proposal-number). | Permission Denied screen is shown. | | | | |
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.9.1](#491-search-change-proposal-number). | Permission Denied screen is shown. | | | | |
 
 #### 9.2.29 Documents: Publish or Reject Documents - Denied
 
@@ -5284,7 +5284,7 @@ This test ensures that the permission above works correctly when denied. The who
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Voting: View Voting Results` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform step 1 of [test 5.2.1](#521-view-voting-information). | Permission Denied screen is shown. | | | | |
+2 | Log in as a user with the role being tested. Perform step 1 of [test 5.4.1](#541-view-voting-information). | Permission Denied screen is shown. | | | | |
 
 #### 9.2.46 Voting: Vote on Change Proposals - Denied
 
@@ -5599,7 +5599,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Documents: Document Search` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.10.1](#4101-search-change-proposal-number). | The user can search for Documents. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.9.1](#491-search-change-proposal-number). | The user can search for Documents. | | | | |
 
 #### 9.3.29 Documents: Publish or Reject Documents - Granted
 
@@ -5663,7 +5663,7 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Documents: View Change Proposal Movement Record` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
 2 | Log in as a user with the role being tested. Perform [test 5.3.3](#533-change-proposal-status-record-view). | The user can view the Change Proposal Movement Record page. | | | | |
-3 | Log in as a user with the role being tested. Perform [test 5.3.4](#534-change-proposal-status-record-download-as-word-document). | The user can download the Word Document successfully. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 5.3.4](#534-change-proposal-status-record-download-word-document). | The user can download the Word Document successfully. | | | | |
 
 #### 9.3.35 Documents: View Draft Documents - Granted
 
@@ -5978,7 +5978,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.5.10](#4410-approve-publishing-of-a-document-change-proposal). | A change proposal is created and published. |
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.5.10](#4510-approve-publishing-of-a-document-change-proposal). | A change proposal is created and published. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: View Published Change Proposals` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document published in step 1. Attempt to view the published document. | Permission Denied screen is shown. |
 
@@ -6075,7 +6075,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.10.1](#4101-search-change-proposal-number). | Permission Denied screen is shown. |
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.9.1](#491-search-change-proposal-number). | Permission Denied screen is shown. |
 
 #### 9.4.29 Documents: Publish or Reject Documents - Denied
 
@@ -6236,7 +6236,7 @@ This test ensures that the permission above works correctly when denied.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Voting: View Voting Results` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform step 1 of [test 5.2.1](#521-view-voting-information). | Permission Denied screen is shown. |
+2 | Log in as the user being used for the permission tests. Perform step 1 of [test 5.4.1](#541-view-voting-information). | Permission Denied screen is shown. |
 
 #### 9.4.46 Voting: Vote on Change Proposals - Denied
 
@@ -6552,7 +6552,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: Document Search` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.10.1](#4101-search-change-proposal-number). | The user can search for Documents. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.9.1](#491-search-change-proposal-number). | The user can search for Documents. |
 
 #### 9.5.29 Documents: Publish or Reject Documents - Granted
 
@@ -6616,7 +6616,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: View Change Proposal Movement Record` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
 2 | Log in as the user being used for the permission tests. Perform [test 5.3.3](#533-change-proposal-status-record-view). | The user can view the Change Proposal Movement Record page. |
-3 | Log in as the user being used for the permission tests. Perform [test 5.3.4](#534-change-proposal-status-record-download-as-word-document). | The user can download the Word Document successfully. |
+3 | Log in as the user being used for the permission tests. Perform [test 5.3.4](#534-change-proposal-status-record-download-word-document). | The user can download the Word Document successfully. |
 
 #### 9.5.35 Documents: View Draft Documents - Granted
 
