@@ -2303,13 +2303,13 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions. |
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
-### 4.4A Configuration Items
+### 4.4 Configuration Items
 
 These tests ensure that Configuration Item Management functions as intended.
 
 Configuration Items are standards of implementation, to which Change Proposal documents are raised against.
 
-#### 4.4A.1 Add Configuration Item
+#### 4.4.1 Add Configuration Item
 
 Ensures that the user can add a Configuration Item to the CMS.
 
@@ -2322,7 +2322,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click on the `Create` button without entering any values into the `Name` and `Abbreviation` fields. | An error message is shown stating that a Name and Abbreviation is required. |
 4 | Enter a `Name` and `Abbreviation` value, select a `Custodian`, and click the `Create` button. | The `Configuration Items` page is shown. The newly created Configuration Item is shown within the list of existing Configuration Items. |
 
-#### 4.4A.2 Edit Configuration Item
+#### 4.4.2 Edit Configuration Item
 
 Ensures that the user can edit a Configuration Item that has already been created.
 
@@ -2335,7 +2335,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Remove the `Name` and `Abbreviation` values, and click the `Update` button. | An error message is shown stating that a Name and Abbreviation is required. |
 4 | Modify the `Name`, `Abbreviation` and `Custodian` values. Click the `Update` button. | The `Configuration Items` page is shown. The updated Configuration Item is shown within the list of existing Configuration Items. |
 
-#### 4.4A.3 Delete Configuration Item
+#### 4.4.3 Delete Configuration Item
 
 Ensures that the user can delete a Configuration Item that has already been created.
 
@@ -2347,7 +2347,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click on the `Delete` button for a Configuration Item. | A confirmation screen is shown, confirming the deletion of the Configuration Item. |
 3 | Click on the `Delete` button. | The `Configuration Items` page is shown. The Configuration Item deleted is no longer shown in the list of Configuration Items. |
 
-#### 4.4A.4 Add Configuration Item Edition
+#### 4.4.4 Add Configuration Item Edition
 
 Ensures that the user can add a Configuration Item Edition.
 
@@ -2361,7 +2361,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Click on the `Create` button, without providing a `Name` value. | An error message is shown, stating that the `Name` field is required. |
 5 | Provide a `Name` value, and click the `Create` button. | The user is returned to the `Editions` page. The newly created Configuration Item Edition is shown within the list of Configuration Item Editions. |
 
-#### 4.4A.5 Delete Configuration Item Edition
+#### 4.4.5 Delete Configuration Item Edition
 
 Ensures that the user can delete a Configuration Item Edition.
 
@@ -2374,7 +2374,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Click on the `Delete` button for a Configuration Item. | A confirmation page is shown for deleting the Configuration Item. |
 4 | Click on the `Delete` button. | The `Editions` page is shown. The Configuration Item Edition deleted is no longer shown in the list of Configuration Item Editions. |
 
-#### 4.4A.6 Edit Configuration Item Edition
+#### 4.4.6 Edit Configuration Item Edition
 
 Ensures that the user can edit a Configuration Item Edition.
 
@@ -2388,11 +2388,11 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Remove the `Name` field value, and click the `Update` button. | An error message is shown stating that the `Name` field is required. |
 5 | Provide a `Name` field value, and click the `Update` button. | The `Editions` page is shown. The Edition edited is shown to be updated. |
 
-### 4.4 Change Proposals
+### 4.5 Change Proposals
 
 These tests ensure that the Document Management for the Presentation type is correct.
 
-#### 4.4.1 Create Document - Change Proposal - Upload Document
+#### 4.5.1 Create Document - Change Proposal - Upload Document
 
 Ensures that a user can create a Change Proposal document from scratch, without using a template.
 
@@ -2422,7 +2422,7 @@ Step | Action | Expected Results | Success (Y/N)
 16 | Select the `Single Document` type, enter a `Title`, select a `Configuration Item`, a `Classification`, a `Releasability` that contains the Nation of the current user, and click the `Upload Document` radio button. | The `Template Type` field is removed. |
 17 | Click the `Create Change Proposal` button. | The user taken to the `Change Proposal Details` page. |
 
-#### 4.4.2 Create Document - Change Proposal - Template
+#### 4.5.2 Create Document - Change Proposal - Template
 
 Ensure that a user can create a Change Proposal document from a `Document` template.
 
@@ -2433,7 +2433,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Create Document` page. Select a group and the `Change Proposal` Document Type. | The `Document Details` panel is shown. |
 2 | Select the `Single Document` type, enter a `Title`, select a `Configuration Item`, `Classification` and select a `Releasability` that contains the Nation of the current user. Make sure the `Template` field is selected to `Use Template`. Click the `Create Change Proposal` button. | The `Document Details` page is shown. The `Draft Revision` panel shows that the document has been created, and is currently checked out to the current user. |
 
-#### 4.4.3 Discard Check Out - Change Proposal
+#### 4.5.3 Discard Check Out - Change Proposal
 
 Ensure that a user can discard the check out, and the corresponding changes, of a Change Proposal document.
 
@@ -2449,7 +2449,7 @@ Step | Action | Expected Results | Success (Y/N)
 6 | Examine the `Check Out Status` within the `Draft Revision` panel. | It is set to `Checked In`. |
 7 | Examine the buttons within the footer of the `Draft Revision` panel. | The buttons available are:<br>1. View<br>2. Check Out<br>3. Publish<br>4. Start Collaboration
 
-#### 4.4.4 Check In Document - Change Proposal
+#### 4.5.4 Check In Document - Change Proposal
 
 Ensure that a user can check in a Change Proposal document.
 
@@ -2464,7 +2464,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Enter a check in message, and select a file to upload. Click the `Check In` button. | An email is sent to the other users of that nation in the group, stating that the document was checked in. The user is returned to the `Document Details` page. A message is displayed stating that the Draft has been checked in. |
 6 | Inspect the `Check Out Status` within the `Draft Revision` panel. | The status is set to `Checked In.` |
 
-#### 4.4.5 View Document - Change Proposal
+#### 4.5.5 View Document - Change Proposal
 
 Ensure that a user can view a Change Proposal document that has been checked in.
 
@@ -2477,7 +2477,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the document that was downloaded in step 2. | The document is the same document that was checked in originally. |
 4 | Create a document using the Change Proposal template. Check in the document, and view it. | The document uses the Information Paper template. |
 
-#### 4.4.6 Edit Document - Change Proposal
+#### 4.5.6 Edit Document - Change Proposal
 
 Ensure that a user can edit a Change Proposal document.
 
@@ -2492,7 +2492,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Click on the `View` button for the document checked in in step 4. | A document is downloaded. |
 6 | Examine the document. | The document contains the changes made in Step 3. |
 
-#### 4.4.7 Check Out Document - Change Proposal
+#### 4.5.7 Check Out Document - Change Proposal
 
 Ensure that a user can check out a Change Proposal document.
 
@@ -2505,7 +2505,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Check Out Status` field for the `Draft Revision` panel. | The status is set to `Checked Out`. |
 4 | Examine the `Checked Out To` field. | The field is set to the user who checked out the document. |
 
-#### 4.4.8 Request Publish to a Document - Change Proposal
+#### 4.5.8 Request Publish to a Document - Change Proposal
 
 Ensure that a user can request the publishing of a Change Proposal.
 
@@ -2517,7 +2517,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click on the `Request Publish` button. | A message is shown stating that the Draft has been submitted for approval. |
 3 | Examine the `Publish Status` field within the `Draft Revision` panel. | The value is set to `Awaiting Head of Delegation Approval`. If a Head of Delegation exists for the nationality in the group, an email is sent to the Head of Delegation(s) stating that document is awaiting approval/rejection. If a Head of Delegation does not exist, the email will be sent to users who possess the `Publish or Reject Documents` permission. |
 
-#### 4.4.9 Reject Publishing of a Document - Change Proposal
+#### 4.5.9 Reject Publishing of a Document - Change Proposal
 
 Ensure that a user can reject a Change Proposal document awaiting publishing.
 
@@ -2531,7 +2531,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Click on the `Reject Draft` button, and the `Reject Draft` button within the modal. | A message is shown stating that the `Reason for Rejection` field is required. |
 5 | Provide a value for the `Reason for Rejection` field, and click the `Reject Draft` button. | An email is sent to the users of the same nation in the group, stating the reason of the rejection. Also, a message is shown within the modal stating that the draft was rejected successfully. |
 
-#### 4.4.10 Approve Publishing of a Document - Change Proposal
+#### 4.5.10 Approve Publishing of a Document - Change Proposal
 
 Ensure that a user can approve a Change Proposal document awaiting publishing.
 
@@ -2542,7 +2542,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Document Details` page for a Change Proposal document that has been checked in and is awaiting publishing. Make sure that the user has the `Publish or Reject Documents` permission, or is a Head of Delegation for the nationality of the document. | The `Document Details` page is shown. The `Publish` and `Reject` buttons are shown as well as the `View` button within the `Draft Revision` panel footer. |
 2 | Click the `Publish` button. | The `Document Details` page is shown, showing the first published revision of the document. Also, an email is sent to all users who are within the group and contained within the Releasability of the document. |
 
-#### 4.4.11 Create Revision - Change Proposal
+#### 4.5.11 Create Revision - Change Proposal
 
 Ensure that user can create a new Revision of a Change Proposal, and that the document number is updated accordingly.
 
@@ -2565,7 +2565,7 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Examine the `Revisions` panel. | The revision published in step 8 has been added to the list of revisions. |
 10 | Examine the revision in the list of revisions that was created in step 8. | The `Document Number` associated with the revision has an incremental revision number included within it. |
 
-#### 4.4.12 Create New Multi Link Document - Change Proposal
+#### 4.5.12 Create New Multi Link Document - Change Proposal
 
 Ensure that a user can create a new Multi Link Change Proposal, not being part of any existing Multi Link groups.
 
@@ -2579,7 +2579,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Click the `Create Change Proposal` button. | The Change Proposal is created successfully, the `Change Proposal Details` screen is shown. |
 5 | Examine the `Summary` panel. | The field `Companion Change Proposals` is present, and contains no entries, as it is the first Change Proposal within the Multi Link group. |
 
-#### 4.4.13 Create Multi Link Document with Existing Multi Link Group - Change Proposal
+#### 4.5.13 Create Multi Link Document with Existing Multi Link Group - Change Proposal
 
 Ensure that a user can create a new Multi Link Change Proposal that is part of a Multi Link group.
 
@@ -2594,7 +2594,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Examine the `Companion Change Proposals` field within the `Summary` panel. | The Change Proposals that are also in the Multi Link Group are also shown as links. |
 6 | Click on the link of a `Companion Change Proposal` within the `Company Change Proposals` field. | The `Change Proposal Details` page for the Change Proposal is shown. |
 
-#### 4.4.14 Convert to New Multi Link Document - Change Proposal
+#### 4.5.14 Convert to New Multi Link Document - Change Proposal
 
 Ensure that a user can convert a Single Document Change Proposal into a new Multi Document Group document.
 
@@ -2613,7 +2613,7 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Examine the most recent Revision within the `Revisions` panel. | The `Document Number` contains the `SD` document type, as it was the original revision. |
 10 | Create a new revision, using the `New Revision` button. Investigate the `Document Number` of the new revision. | The new revision contains the `MD(Number)` convention. |
 
-#### 4.4.15 Convert to Existing Multi Link Document - Change Proposal
+#### 4.5.15 Convert to Existing Multi Link Document - Change Proposal
 
 Ensure that a user can convert a Single Document Change Proposal into an existing Multi Document Group document.
 
@@ -2630,13 +2630,13 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Examine the most recent Revision within the `Revisions` panel. | The `Document Number` contains the `SD` document type, as it was the original revision. |
 8 | Create a new revision, using the `New Revision` button. Investigate the `Document Number` of the new revision. | The new revision contains the `MD(Number)` convention. |
 
-### 4.5 Comment Sheets - Change Proposals
+### 4.6 Comment Sheets - Change Proposals
 
 These tests ensure that the Document Management for Comment Sheets is correct.
 
 Comment Sheets can be created and raised against published Change Proposal documents.
 
-#### 4.5.1 Comment Sheets - Create - Single Document Change Proposal
+#### 4.6.1 Comment Sheets - Create - Single Document Change Proposal
 
 Ensures that a user can create a Comment Sheet against a Single Document Change Proposal.
 
@@ -2655,7 +2655,7 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Examine the `Revisions` panel. | No revisions are shown within the `Revisions` panel. |
 10 | Examine the `Comment Sheet Number` field within the `Summary` panel. | The number is structured in the following way: `{Group Abbreviation}-{SD(Number)}-{Nation Abbreviation}-C-{Meeting Number}`. |
 
-#### 4.5.2 Comment Sheets - Create - Multi Document Change Proposal
+#### 4.6.2 Comment Sheets - Create - Multi Document Change Proposal
 
 Ensures that a user can create a Comment Sheet against a Multi Document Change Proposal.
 
@@ -2674,7 +2674,7 @@ Step | Action | Expected Results | Success (Y/N)
 9 | Return to the `Change Proposal Details` page for the Change Proposal created in step 1. | The `Change Proposal Details` page is shown. |
 10 | Examine the table underneath the `Comment Sheets for Entire Multi Document Group` header. | The table contains the Comment Sheet created in step 5. |
 
-#### 4.5.3 Comment Sheets - Edit
+#### 4.6.3 Comment Sheets - Edit
 
 Ensure that a user can edit a Comment Sheet that has been submitted to a Change Proposal.
 
@@ -2688,7 +2688,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Click on the `Edit` button within the `Draft Revision` panel. | A Word Document is downloaded. |
 5 | Examine the Word Document downloaded in step 4. | The document is constructed using the `Comment Sheet` template. |
 
-#### 4.5.4 Comment Sheets - Check In
+#### 4.6.4 Comment Sheets - Check In
 
 Ensure that a user can check in a Comment Sheet that has been submitted to a Change Proposal.
 
@@ -2703,7 +2703,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Select a document via the `Document Field` upload button. Enter a `Check In Message` value, and click the `Check In` button. | An email is sent to all users of the Releasability nation for the document within the group, stating that a document was checked in. The `Comment Sheet Details` page is shown. |
 6 | Examine the `Check Out Status` within the `Draft Revision` panel. | The status is set to `Checked In.` |
 
-#### 4.5.5 Comment Sheets - Discard Check Out
+#### 4.6.5 Comment Sheets - Discard Check Out
 
 Ensure that a user can discard the check out for a document that has been submitted to a Change Proposal.
 
@@ -2718,7 +2718,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Examine the `Check Out Status` field within the `Draft Revision` panel. | The status is set to `Checked In`. |
 6 | Examine the `Publish Status` field within the `Draft Revision` panel. | The status is set to `Not Published`. |
 
-#### 4.5.6 Comment Sheets - Request Publish
+#### 4.6.6 Comment Sheets - Request Publish
 
 Ensure that a user can publish a Comment Sheet for a document that has been submitted to a Change Proposal.
 
@@ -2732,7 +2732,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Click on the `Request Publish` button. | An email is sent to the users with the `Head of Delegation` role. |
 5 | Examine the `Publish Status` field within the `Draft Revision` panel. | The status is set to `Awaiting Head of Delegation Approval`. |
 
-#### 4.5.7 Comment Sheets - Approve Publish
+#### 4.6.7 Comment Sheets - Approve Publish
 
 Ensure that a user can approve a request for publishing for a Comment Sheet that has been submitted to a Change Proposal.
 
@@ -2747,7 +2747,7 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Click on the `Publish` button. | An email is sent to all users of the Releasability nation for the document within the group, stating that document was checked in. | The `Comment Sheet Details` page is shown. |
 6 | Examine the `Revisions` panel. | The revision published in step 5. |
 
-#### 4.5.8 Comment Sheets - Reject Publish
+#### 4.6.8 Comment Sheets - Reject Publish
 
 Ensure that a user can reject a request for publishing for a Comment Sheet that has been submitted to a Change Proposal.
 
@@ -2764,13 +2764,13 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Enter a `Reason for Rejection` and click the `Reject Draft` button. | An email is sent to the user requesting the publish of the Comment Sheet, stating that the Comment Sheet was rejecting, and stating the reason. The `Comment Sheet Details` page is shown. |
 8 | Examine the `Publish Status` within the `Draft Revision` panel. | The status is set to `Not Published`. |
 
-### 4.6 Collaborations
+### 4.7 Collaborations
 
 These tests ensure that Collaboration Management for documents works as intended.
 
 > Prerequisites: In order for a Collaboration to be started, the document must be checked in and not published.<br>The collaboration can be started by any user of the group that the document is in draft for.
 
-#### 4.6.1 Start Collaboration
+#### 4.7.1 Start Collaboration
 
 Ensures that a user can start a Collaboration, adding users as collaborators.
 
@@ -2794,7 +2794,7 @@ Step | Action | Expected Results | Success (Y/N)
 14 | Examine the `Collaborators` field. | The Collaborators selected for the collaboration are shown. |
 15 | Examine the `Collaboration Messages` panel. | The message entered in step 12 is shown as the first collaboration message. |
 
-#### 4.6.2 Collaboration Access Rights
+#### 4.7.2 Collaboration Access Rights
 
 Ensures that a user with the `Read Only` or `Read / Write` Access Rights within a collaboration can only view or edit the document. |
 
@@ -2814,7 +2814,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Examine the document downloaded in step 11. | The document is the draft document that is being collaborated on. |
 13 | Click the `Check Out` button within the `Draft Revision` panel. | The document is checked out to the user, and the `Draft Revision` panel is updated with an `Edit` and `Check In` button. |
 
-#### 4.6.3 Add Collaboration Message
+#### 4.7.3 Add Collaboration Message
 
 Ensures that a user that is part of the collaboration can add a collaboration message.
 
@@ -2826,7 +2826,7 @@ Step | Action | Expected Results | Success (Y/N)
 4 | Enter content into the `Message` field and click the `Save` button. | An email is sent to the members of the collaboration that a message has been added. |
 5 | Examine the `Collaboration Messages` panel. | The message saved in step 4 is shown within the panel. The content, user and time is shown within the message body. |
 
-#### 4.6.4 End Collaboration
+#### 4.7.4 End Collaboration
 
 Ensures that a user that started the collaboration can end the collaboration.
 
@@ -2846,13 +2846,13 @@ Step | Action | Expected Results | Success (Y/N)
 10 | Click on the `Stop Collaboration` button. Within the modal, click the `Discard` button. | An email is sent to all collaborators that the collaboration has ended. The user is returned to the `Document Details` page. |
 11 | Examine the `Draft Revision` panel. | The `Publish Status` is set to `Not Published`, and the `Start Collaboration` button is present, as the collaboration has finished. |
 
-### 4.6 My Submissions
+### 4.8 My Submissions
 
 These tests ensure that the `My Submissions` page is updated with the submissions for a group.
 
 > Prerequisites: The user must have the relevant permissions to upload, request publish and approve a document.<br>A meeting must be open to view the submissions at the meeting.<br>Review previous tests for more information on how to create, request publishing, and publish a document.
 
-#### 4.6.1 Change Proposals - Draft
+#### 4.8.1 Change Proposals - Draft
 
 Ensures that a Change Proposal that is placed into the Draft status is shown within the `Change Proposals` section in the `My Submissions` page.
 
@@ -2864,7 +2864,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Navigate to the `My Submissions` page, found within the navigation bar for the group on the left side of the screen. | The `My Submissions` page is shown. |
 3 | Examine the `Draft - Change Proposals` section. | The Change Proposal created in step 1 is included within the list of Change Proposals. |
 
-#### 4.6.2 Change Proposals - Approval Pending
+#### 4.8.2 Change Proposals - Approval Pending
 
 Ensures that a Change Proposal that is placed into the Approval Pending status is shown within the `Change Proposals` section in the `My Submissions` page.
 
@@ -2877,7 +2877,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Approval Pending - Change Proposals` section. | The Change Proposal that was requested publishing in step 1 is included within the list of Change Proposals. |
 4 | Reject the Change Proposal created in step 1. Navigate back to the `My Submissions` page. | The Change Proposal has been removed from the `Approval Pending` section, and placed into the `Draft` section. |
 
-#### 4.6.3 Change Proposals - Approved
+#### 4.8.3 Change Proposals - Approved
 
 Ensures that a Change Proposal that is published is shown within the `Change Proposals` section in the `My Submissions` page.
 
@@ -2889,7 +2889,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Navigate to the `My Submissions` page. | The `My Submissions` page is shown. |
 3 | Examine the `Approved` section. | The Change Proposal that was approved is included within the list of Change Proposals. |
 
-#### 4.6.4 Comment Sheets - Draft
+#### 4.8.4 Comment Sheets - Draft
 
 Ensures that a Comment Sheet that is placed into the Draft status is shown within the `Comment Sheets` section in the `My Submissions` page.
 
@@ -2901,7 +2901,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Navigate to the `My Submissions` page, found within the navigation bar for the group on the left side of the screen. | The `My Submissions` page is shown. |
 3 | Examine the `Draft - Comment Sheets` section. | The Comment Sheet created in step 1 is included within the list of Change Proposals. |
 
-#### 4.6.5 Comment Sheets - Approval Pending
+#### 4.8.5 Comment Sheets - Approval Pending
 
 Ensures that a Comment Sheet that is placed into the Approval Pending status is shown within the `Comment Sheets` section in the `My Submissions` page.
 
@@ -2914,7 +2914,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Approval Pending - Comment Sheets` section. | The Comment Sheet that was requested publishing in step 1 is included within the list of Comment Sheets. |
 4 | Reject the Comment Sheet created in step 1. Navigate back to the `My Submissions` page. | The Comment Sheet has been removed from the `Approval Pending` section, and placed into the `Draft` section. |
 
-#### 4.6.6 Comment Sheets - Approved
+#### 4.8.6 Comment Sheets - Approved
 
 Ensures that a Comment Sheet that is published is shown within the `Comment Sheet` section in the `My Submissions` page.
 
@@ -2926,7 +2926,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Navigate to the `My Submissions` page. | The `My Submissions` page is shown. |
 3 | Examine the `Approved` section. | The Comment Sheet that was approved is included within the list of Comment Sheets. |
 
-#### 4.6.7 Documents - Draft
+#### 4.8.7 Documents - Draft
 
 Ensures that a document that is placed into the Draft status is shown within the `Documents` section in the `My Submissions` page. A `Document` is classed as any document that is *Not* a Change Proposal or Comment Sheet.
 
@@ -2938,7 +2938,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Navigate to the `My Submissions` page, found within the navigation bar for the group on the left side of the screen. | The `My Submissions` page is shown. |
 3 | Examine the `Documents` section. | The document created in step 1 is included within the list of documents. |
 
-#### 4.6.8 Documents - Approval Pending
+#### 4.8.8 Documents - Approval Pending
 
 Ensures that a document that is placed into the Approval Pending status is shown within the `Documents` section in the `My Submissions` page. A `Document` is classed as any document that is *Not* a Change Proposal or Comment Sheet.
 
@@ -2951,7 +2951,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Approval Pending - Documents` section. | The document that was requested publishing in step 1 is included within the list of document. |
 4 | Reject the document created in step 1. Navigate back to the `My Submissions` page. | The Comment Sheet has been removed from the `Approval Pending` section, and placed into the `Draft` section. |
 
-#### 4.6.9 Documents - Approved
+#### 4.8.9 Documents - Approved
 
 Ensures that a document that is published is shown within the `Documents` section in the `My Submissions` page.
 
@@ -2963,7 +2963,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Navigate to the `My Submissions` page. | The `My Submissions` page is shown. |
 3 | Examine the `Added Since Last Meeting` section. | The document that was approved is included within the list of Documents. |
 
-### 4.7 Change Proposals Search
+### 4.9 Change Proposals Search
 
 These tests ensure that the `Change Proposals` search functionality functions as intended. The `Change Proposal` search page can be found within the group section in the left sidebar.
 
@@ -2971,7 +2971,7 @@ The page allows users of a group to search for all Change Proposals that were pu
 
 > Prerequisites: To access the `Change Proposal Search` page, the user must be logged in as a member to which the Change Proposals were
 
-#### 4.7.1 Search - Change Proposal Number
+#### 4.9.1 Search - Change Proposal Number
 
 Ensures that a Change Proposal can be searched for via its `Change Proposal Number` field.
 
@@ -2980,7 +2980,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
 2 | Enter a partial `Change Proposal Number` value, for example, `141`. Click the `Search` button. | All Change Proposal documents with that partial change proposal number are shown. |
 
-#### 4.7.2 Search - Meeting
+#### 4.9.2 Search - Meeting
 
 Ensures that a Change Proposal can be searched for via its `Meeting` field.
 
@@ -2990,7 +2990,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Clear all other query options, and click on the `Meeting` search field. | A drop-down list is shown of all meetings that have been held within the CMS for the group. |
 3 | Select a Meeting, and click the `Search` button. | All Change Proposal documents that were submitted at the meeting selected are shown. |
 
-#### 4.7.3 Search - Title
+#### 4.9.3 Search - Title
 
 Ensures that a Change Proposal can be searched for via its `Title` field.
 
@@ -2999,7 +2999,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
 2 | Clear all other query options, and enter a partial `Title` value, for example, `Aircraft`. Click the `Search` button. | All Change Proposal documents that contains the `Title` value entered are shown. |
 
-#### 4.7.4 Search - Configuration Item
+#### 4.9.4 Search - Configuration Item
 
 Ensures that a Change Proposal can be searched for via its `Configuration Item` field.
 
@@ -3009,7 +3009,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Clear all other query options, and click on the `Configuration Item` search field. | A drop-down list is shown of all Configuration Items that have been created within the CMS for the group. |
 3 | Select a Configuration Item, and click the `Search` button. | All Change Proposal documents that were submitted against the Configuration Item selected are shown. |
 
-#### 4.7.5 Search - Incorporated In
+#### 4.9.5 Search - Incorporated In
 
 Ensures that a Change Proposal can be searched for via its `Incorporated In` field. The `Incorporated in` field is defined as the `Edition` of the `Configuration Item` selected.
 
@@ -3019,7 +3019,7 @@ Ensures that a Change Proposal can be searched for via its `Incorporated In` fie
 2 | Clear all other query options, and select a `Configuration Item` that contains Editions. Click on the `Incorporated In` query field. | The drop-down list is populated with the Editions for the Configuration Item. |
 3 | Select an `Incorporated In` value. Click the `Search` button. | All Change Proposal documents that were submitted against the Edition selected are shown. |
 
-#### 4.7.6 Search - Originator
+#### 4.9.6 Search - Originator
 
 Ensures that a Change Proposal can be searched for via its `Originator` field.
 
@@ -3029,7 +3029,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Clear all other query options, and click on the `Originator` search field. | A drop-down list is shown of all Originator nations that have been created within the CMS for the group. |
 3 | Select an Originator, and click the `Search` button. | All Change Proposal documents that were submitted against the Originator selected are shown. |
 
-#### 4.7.7 Search - Section
+#### 4.9.7 Search - Section
 
 Ensures that a Change Proposal can be searched for via its `Section` field. The `Section` is the voting status of the document, assigned by the Group Manager.
 
@@ -3038,7 +3038,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Change Proposals` search page, accessible in the left hand navigation bar. | The `Change Proposals` page is shown. |
 2 | Clear all other query options, and click on the `Sections` search field. | A list of Sections are shown within the drop down list, in the following order:<br>1. B<br>2. C<br>3. D<br>4. E<br>5. H<br>6. F<br>7. I<br>8. G<br>9. W. |
 
-#### 4.7.8 Search - Create Change Proposal
+#### 4.9.8 Search - Create Change Proposal
 
 Ensures that clicking the `Create Change Proposal` button navigates the user to the `Create Document` page.
 
@@ -3049,7 +3049,7 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Examine the `Selected Group` field. | The group is set to the current group. |
 4 | Examine the `Selected Document Type` field. | The `Document Type` is set to `Change Proposal`. |
 
-### 4.8 Documents Search
+### 4.10 Documents Search
 
 These tests ensure that the Document Search functionality is functioning as intended.
 
@@ -3059,7 +3059,7 @@ The `Document` search page can be found within the group section of the navigati
 
 > Prerequisites: In order for the documents to be shown within the `Documents` page, the document must be published.
 
-#### 4.8.1 Search - Title
+#### 4.10.1 Search - Title
 
 Ensures that a Document can be searched for via its `Title` field.
 
@@ -3068,7 +3068,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Navigate to the `Document` search page. | The `Document` search page is shown. |
 2 | Enter a partial value into the `Title` field. For example, `Platform`. Click the `Search` button. | All documents with the value entered within the title are shown. |
 
-#### 4.8.2 Search - Meeting
+#### 4.10.2 Search - Meeting
 
 Ensures that a Document can be searched for via its `Meeting` field.
 
@@ -3078,7 +3078,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click on the `Meeting` drop-down list. | The drop down list is populated with all Meetings that have been held within the CMS. |
 3 | Select a `Meeting` value. Click the `Search` button. | All documents that have been submitted to the Meeting selected are shown. |
 
-#### 4.8.3 Search - Originator
+#### 4.10.3 Search - Originator
 
 Ensures that a Document can be searched for via its `Originator` field.
 
@@ -3088,7 +3088,7 @@ Step | Action | Expected Results | Success (Y/N)
 2 | Click on the `Originator` drop-down list. | The drop-down list is populated with all Originators that are configured within the CMS. |
 3 | Select an `Originator` value. Click the `Search` button. | All documents that have been submitted by the Originator selected are shown.
 
-#### 4.8.4 Search - Types
+#### 4.10.4 Search - Types
 
 Ensures that a Document can be searched for via its `types` field.
 
@@ -4838,7 +4838,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform step 1 of [test 4.5.4](#454-comment-sheets-check-in). | A comment sheet is created and checked out to the current user. | | | | |
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.6.4](#464-comment-sheets-check-in). | A comment sheet is created and checked out to the current user. | | | | |
 2 | Log in to the system as a super user. Ensure the `Change Proposal Comment Sheets: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, un-check it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the document details for the comment sheet created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. | | | | |
 4 | Log in to the system as a super user. Ensure the `Change Proposal Comment Sheets: Check Out/In Draft` permission in the `Permission Matrix` is checked for the role currently being tested. Click `Save`. | Permission is enabled for the current role being tested. | | | | |
@@ -4852,7 +4852,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform steps 1 - 3 of [test 4.5.1](#451-comment-sheets-create-single-document-change-proposal). | A change proposal is created and published. The details for the published proposal are shown. | | | | |
+1 | Log in as a user with the role being tested. Perform steps 1 - 3 of [test 4.6.1](#461-comment-sheets-create-single-document-change-proposal). | A change proposal is created and published. The details for the published proposal are shown. | | | | |
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Generate New Comment Sheets` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. Click `New Comment`. | Permission Denied screen is shown. | | | | |
 
@@ -4862,7 +4862,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform steps 1 - 4 of [test 4.5.7](#457-comment-sheets-approve-publish). | A change proposal is created and published. The details for the published proposal are shown. | | | | |
+1 | Log in as a user with the role being tested. Perform steps 1 - 4 of [test 4.6.7](#467-comment-sheets-approve-publish). | A change proposal is created and published. The details for the published proposal are shown. | | | | |
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. | | | | |
 
@@ -4872,7 +4872,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform all steps of [test 4.5.7](#457-comment-sheets-approve-publish). | A change proposal and associated comment sheet are created and published. | | | | |
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.6.7](#467-comment-sheets-approve-publish). | A change proposal and associated comment sheet are created and published. | | | | |
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Raise New Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet published in step 1. | Document details are shown. `New Revision` button is shown. | | | | |
 4 | Click `New Revision`. | Permission Denied screen is shown. | | | | |
@@ -4883,7 +4883,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform steps 1 - 3 of [test 4.5.6](#456-comment-sheets-request-publish). | A change proposal is created and published. A comment sheet is created and ready to be published. | | | | |
+1 | Log in as a user with the role being tested. Perform steps 1 - 3 of [test 4.6.6](#466-comment-sheets-request-publish). | A change proposal is created and published. A comment sheet is created and ready to be published. | | | | |
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: Request Publish` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet created in step 1. | Document details are shown. There is no `Request Publish` button. | | | | |
 
@@ -4893,7 +4893,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform all steps of [test 4.5.5](#455-comment-sheets-discard-check-out). | A change proposal is created and published. A comment sheet is created and is checked in. | | | | |
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.6.5](#465-comment-sheets-discard-check-out). | A change proposal is created and published. A comment sheet is created and is checked in. | | | | |
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: View Drafts` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet created in step 1. | Document details are shown. There is no `View` button. | | | | |
 
@@ -4903,7 +4903,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform steps 1 - 7 of [test 4.5.1](#451-comment-sheets-create-single-document-change-proposal). | A change proposal is created and published. A comment sheet is created and its details are shown. | | | | |
+1 | Log in as a user with the role being tested. Perform steps 1 - 7 of [test 4.6.1](#461-comment-sheets-create-single-document-change-proposal). | A change proposal is created and published. A comment sheet is created and its details are shown. | | | | |
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: View Metadata` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the comment sheet created in step 1. | Permission Denied screen is shown. | | | | |
 
@@ -4913,7 +4913,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform all steps of [test 4.5.7](#457-comment-sheets-approve-publish). | A change proposal is created and published. A comment sheet is created and published. | | | | |
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.6.7](#467-comment-sheets-approve-publish). | A change proposal is created and published. A comment sheet is created and published. | | | | |
 2 | Log in to the system as a super user. Ensure that the `Change Proposal Comment Sheets: View Published Revisions` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet published in step 1. Attempt to view the published document. | Permission Denied screen is shown. | | | | |
 
@@ -4923,7 +4923,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform step 1 of [test 4.7.1](#471-search-change-proposal-number). | Permission Denied screen is shown. | | | | |
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.9.1](#491-search-change-proposal-number). | Permission Denied screen is shown. | | | | |
 
 #### 9.2.10 Change Proposals: Check Out/In Draft - Denied
 
@@ -4931,7 +4931,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform step 1 of [test 4.4.4](#444-check-in-document-change-proposal). | A change proposal is created and checked out to the current user. | | | | |
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.5.4](#454-check-in-document-change-proposal). | A change proposal is created and checked out to the current user. | | | | |
 2 | Log in to the system as a super user. Ensure the `Change Proposals: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, un-check it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. | | | | |
 4 | Log in to the system as a super user. Ensure the `Change Proposals: Check Out/In Draft` permission in the `Permission Matrix` is checked for the role currently being tested. Click `Save`. | Permission is enabled for the current role being tested. | | | | |
@@ -4946,7 +4946,7 @@ This test ensures that the permission above works correctly when denied. The who
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals: Create Change Proposal` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform steps 1 - 3 of [test 4.4.1](#441-create-document-change-proposal-upload-document). | Permission Denied message is shown. | | | | |
+2 | Log in as a user with the role being tested. Perform steps 1 - 3 of [test 4.5.1](#451-create-document-change-proposal-upload-document). | Permission Denied message is shown. | | | | |
 
 #### 9.2.12 Change Proposals: Manage Configuration Items - Denied
 
@@ -4955,7 +4955,7 @@ This test ensures that the permission above works correctly when denied. The who
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals: Manage Configuration Items` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform step 1 of [test 4.4A.1](#44a1-add-configuration-item). | `New` link is not shown. | | | | |
+2 | Log in as a user with the role being tested. Perform step 1 of [test 4.4.1](#441-add-configuration-item). | `New` link is not shown. | | | | |
 
 #### 9.2.13 Change Proposals: Manage Movements - Denied
 
@@ -4973,7 +4973,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform step 1 - 2 of [test 4.4.11](#4411-create-revision-change-proposal). | Change proposal is created and published. | | | | |
+1 | Log in as a user with the role being tested. Perform step 1 - 2 of [test 4.5.11](#4511-create-revision-change-proposal). | Change proposal is created and published. | | | | |
 2 | Log in to the system as a super user. Ensure the `Change Proposals: New Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, un-check it and click `Save`. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. Click `New Revision`. | Permission Denied message is shown. | | | | |
 
@@ -4983,7 +4983,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform step 1 of [test 4.4.9](#449-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. | | | | |
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.5.9](#459-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. | | | | |
 2 | Log in to the system as a super user. Ensure that the `Change Proposals: Publish or Reject Change Proposals` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. | | | | |
 
@@ -4993,7 +4993,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform step 1 of [test 4.4.9](#449-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. | | | | |
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.5.9](#459-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. | | | | |
 2 | Log in to the system as a super user. Ensure that the `Change Proposals: Request Publish` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Request Publish` button is not shown on the page. | | | | |
 
@@ -5003,7 +5003,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform all steps of [test 4.4.3](#443-discard-check-out-change-proposal). | A change proposal is created and has a checked in draft. | | | | |
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.5.3](#453-discard-check-out-change-proposal). | A change proposal is created and has a checked in draft. | | | | |
 2 | Log in to the system as a super user. Ensure that the `Change Proposals: View Draft Change Proposals` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. There is no `View` button. | | | | |
 
@@ -5013,7 +5013,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform all steps of [test 4.4.1](#441-create-document-change-proposal-upload-document). | A change proposal is created and its details are shown. | | | | |
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.5.1](#451-create-document-change-proposal-upload-document). | A change proposal is created and its details are shown. | | | | |
 2 | Log in to the system as a super user. Ensure that the `Change Proposals: View Metadata` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the document created in step 1. | Permission Denied screen is shown. | | | | |
 
@@ -5023,7 +5023,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform all steps of [test 4.4.10](#4410-approve-publishing-of-a-document-change-proposal). | A change proposal is created and published. | | | | |
+1 | Log in as a user with the role being tested. Perform all steps of [test 4.5.10](#4410-approve-publishing-of-a-document-change-proposal). | A change proposal is created and published. | | | | |
 2 | Log in to the system as a super user. Ensure that the `Change Proposals: View Published Change Proposals` permission in the `Permission Matrix` is unchecked for the role currently being tested. | Permission is disabled for the current role being tested. | | | | |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document published in step 1. Attempt to view the published document. | Permission Denied screen is shown. | | | | |
 
@@ -5120,7 +5120,7 @@ This test ensures that the permission above works correctly when denied. The who
 
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
-1 | Log in as a user with the role being tested. Perform step 1 of [test 4.8.1](#471-search-change-proposal-number). | Permission Denied screen is shown. | | | | |
+1 | Log in as a user with the role being tested. Perform step 1 of [test 4.10.1](#4101-search-change-proposal-number). | Permission Denied screen is shown. | | | | |
 
 #### 9.2.29 Documents: Publish or Reject Documents - Denied
 
@@ -5321,7 +5321,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: Generate New Comment Sheets` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.5.1](#451-comment-sheets-create-single-document-change-proposal). | Comments sheet is created successfully. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.6.1](#461-comment-sheets-create-single-document-change-proposal). | Comments sheet is created successfully. | | | | |
 
 #### 9.3.3 Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets - Granted
 
@@ -5330,8 +5330,8 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.5.7](#457-comment-sheets-approve-publish). | Comment Sheet is published successfully. | | | | |
-3 | Log in as a user with the role being tested. Perform [test 4.5.8](#458-comment-sheets-reject-publish). | Comment Sheet is rejected successfully. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.6.7](#467-comment-sheets-approve-publish). | Comment Sheet is published successfully. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.6.8](#468-comment-sheets-reject-publish). | Comment Sheet is rejected successfully. | | | | |
 
 #### 9.3.4 Change Proposal Comment Sheets: Raise New Revision - Granted
 
@@ -5340,8 +5340,8 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: Raise New Revisions` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.5.2](#452-comment-sheets-create-multi-document-change-proposal). | Comment Sheet is created successfully. | | | | |
-3 | Log in as a user with the role being tested. Perform [test 4.5.8](#458-comment-sheets-approve-publish). | Comment Sheet is published successfully. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.6.2](#462-comment-sheets-create-multi-document-change-proposal). | Comment Sheet is created successfully. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.6.8](#468-comment-sheets-reject-publish). | Comment Sheet is published successfully. | | | | |
 4 | From the `Comment Sheet Details` page, click on the `New Revision` button. | The `New Revision` page is shown. | | | | |
 5 | Click on the `Create` button. | The Revision is created successfully. | | | | |
 
@@ -5353,7 +5353,7 @@ Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegat
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: Request Publish` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
 2 | As the system user, ensure that the `Change Proposals Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in the `Permissions Matrix` is unchecked for the role that is currently being tested. | Permission is disabled for the current role being tested. | | | | |
-3 | Log in as a user with the role being tested. Perform [test 4.5.6](#456-comment-sheets-request-publish). | The request for publish is sent to the relevant users via email. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.6.6](#466-comment-sheets-request-publish). | The request for publish is sent to the relevant users via email. | | | | |
 
 #### 9.3.6 Change Proposal Comment Sheets: View Drafts - Granted
 
@@ -5362,7 +5362,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: View Drafts` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.5.3](#453-comment-sheets-edit). | The Comment Sheet is downloaded, allowing the user to view the contents of the file. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.6.3](#463-comment-sheets-edit). | The Comment Sheet is downloaded, allowing the user to view the contents of the file. | | | | |
 
 #### 9.3.7 Change Proposal Comment Sheets: View Metadata - Granted
 
@@ -5381,7 +5381,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals Comment Sheets: View Published Revision` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.5.1](#451-comment-sheets-create-single-document-change-proposal). | Comment sheet is created successfully. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.6.1](#461-comment-sheets-create-single-document-change-proposal). | Comment sheet is created successfully. | | | | |
 3 | Publish the Comment Sheet. Navigate to the `Change Proposal Details` page for the Change Proposal. Click on the `Electronic Copy` link in the `Comment Sheets` section. | The Comment Sheet is downloaded.  |
 
 #### 9.3.9 Change Proposals: Change Proposal Search - Granted
@@ -5391,7 +5391,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals: Change Proposal Search` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.7.1](#47-change-proposals-search). | Change Proposals can be searched for using the `Search Change Proposal` page. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.9.1](#491-search-change-proposal-number). | Change Proposals can be searched for using the `Search Change Proposal` page. | | | | |
 
 #### 9.3.10 Change Proposals: Check Out/In Draft - Granted
 
@@ -5400,8 +5400,8 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals: Check Out/In Draft` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.4.7](#447-check-out-document-change-proposal). | The Change Proposal Draft is checked out successfully. | | | | |
-3 | Log in as a user with the role being tested. Perform [test 4.4.4](#444-check-in-document-change-proposal). | The Change Proposal Draft is checked in successfully. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.5.7](#457-check-out-document-change-proposal). | The Change Proposal Draft is checked out successfully. | | | | |
+3 | Log in as a user with the role being tested. Perform [test 4.5.4](#454-check-in-document-change-proposal). | The Change Proposal Draft is checked in successfully. | | | | |
 
 #### 9.3.11 Change Proposals: Create Change Proposal - Granted
 
@@ -5410,7 +5410,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals: Change Proposal` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.4.2](#442-create-document-change-proposal-template). | Change Proposal is created successfully. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.5.2](#452-create-document-change-proposal-template). | Change Proposal is created successfully. | | | | |
 
 #### 9.3.12 Change Proposals: Manage Configuration Items - Granted
 
@@ -5419,7 +5419,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals Manage Configuration Items` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.4A.1](#44A-add-configuration-item). | Configuration Item is added successfully. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.4.1](#441-add-configuration-item). | Configuration Item is added successfully. | | | | |
 
 #### 9.3.13 Change Proposals: Manage Movements - Granted
 
@@ -5437,7 +5437,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals: New Revision` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.4.11](#4411-create-revision-change-proposal). | Change Proposal revision is created successfully. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.5.11](#4511-create-revision-change-proposal). | Change Proposal revision is created successfully. | | | | |
 
 #### 9.3.15 Change Proposals: Publish or Reject Change Proposals - Granted
 
@@ -5446,7 +5446,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals: New Revision` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.4.11](#4411-create-revision-change-proposal). | Change Proposal revision is created successfully. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.5.11](#4511-create-revision-change-proposal). | Change Proposal revision is created successfully. | | | | |
 
 #### 9.3.16 Change Proposals: Request Publish - Granted
 
@@ -5455,7 +5455,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals: Request Publish` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.4.8](#448-request-publish-to-a-document-change-proposal). | The request for publishing of the Change Proposal is sent to the Head of Delegation, or users with the `Change Proposals: Publish or Reject Documents` permission. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.5.8](#458-request-publish-to-a-document-change-proposal). | The request for publishing of the Change Proposal is sent to the Head of Delegation, or users with the `Change Proposals: Publish or Reject Documents` permission. | | | | |
 
 #### 9.3.17 Change Proposals: View Draft Change Proposals - Granted
 
@@ -5464,7 +5464,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Change Proposals: View Draft Change Proposals` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.4.5](#445-view-document-change-proposal). | The user can view the Draft Change Proposal successfully. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.5.5](#455-view-document-change-proposal). | The user can view the Draft Change Proposal successfully. | | | | |
 
 #### 9.3.18 Change Proposals: View Metadata - Granted
 
@@ -5586,7 +5586,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Group Manager Success (Y/N) | Head of Delegation Success (Y/N) | User Success (Y/N) | Limited Head of Delegation Success (Y/N) | Limited User Success (Y/N)
 :--|:--|:--|:-:|:-:|:-:|:-:|:-:
 1 | Log in to the system as a super user. Ensure that the `Documents: Document Search` permission in the `Permission Matrix` is checked for the role that is currently being tested. | Permission is enabled for the current role being tested. | | | | |
-2 | Log in as a user with the role being tested. Perform [test 4.8.1](#428-check-out-document-information-paper). | The user can search for Documents. | | | | |
+2 | Log in as a user with the role being tested. Perform [test 4.10.1](#4101-search-change-proposal-number). | The user can search for Documents. | | | | |
 
 #### 9.3.29 Documents: Publish or Reject Documents - Granted
 
@@ -5780,7 +5780,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.5.4](#454-comment-sheets-check-in). | A comment sheet is created and checked out to the current user. |
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.6.4](#464-comment-sheets-check-in). | A comment sheet is created and checked out to the current user. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Change Proposal Comment Sheets: Check Out/In Draft` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Navigate to the document details for the comment sheet created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. |
 4 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Change Proposal Comment Sheets: Check Out/In Draft` permission in `Account Permissions` is checked for the user being used for the tests. Click `Save`. | Permission is enabled for the permission test user. |
@@ -5794,7 +5794,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform steps 1 - 3 of [test 4.5.1](#451-comment-sheets-create-single-document-change-proposal). | A change proposal is created and published. The details for the published proposal are shown. |
+1 | Log in as the user being used for the permission tests. Perform steps 1 - 3 of [test 4.6.1](#461-comment-sheets-create-single-document-change-proposal). | A change proposal is created and published. The details for the published proposal are shown. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: Generate New Comment Sheets` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. Click `New Comment`. | Permission Denied screen is shown. |
 
@@ -5804,7 +5804,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform steps 1 - 4 of [test 4.5.7](#457-comment-sheets-approve-publish). | A change proposal is created and published. The details for the published proposal are shown. |
+1 | Log in as the user being used for the permission tests. Perform steps 1 - 4 of [test 4.6.7](#467-comment-sheets-approve-publish). | A change proposal is created and published. The details for the published proposal are shown. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. |
 
@@ -5814,7 +5814,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.5.7](#457-comment-sheets-approve-publish). | A change proposal and associated comment sheet are created and published. |
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.6.7](#467-comment-sheets-approve-publish). | A change proposal and associated comment sheet are created and published. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: Raise New Revision` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet published in step 1. | Document details are shown. `New Revision` button is shown. |
 4 | Click `New Revision`. | Permission Denied screen is shown. |
@@ -5825,7 +5825,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform steps 1 - 3 of [test 4.5.6](#456-comment-sheets-request-publish). | A change proposal is created and published. A comment sheet is created and ready to be published. |
+1 | Log in as the user being used for the permission tests. Perform steps 1 - 3 of [test 4.6.6](#466-comment-sheets-request-publish). | A change proposal is created and published. A comment sheet is created and ready to be published. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: Request Publish` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet created in step 1. | Document details are shown. There is no `Request Publish` button. |
 
@@ -5835,7 +5835,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.5.5](#455-comment-sheets-discard-check-out). | A change proposal is created and published. A comment sheet is created and is checked in. |
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.6.5](#465-comment-sheets-discard-check-out). | A change proposal is created and published. A comment sheet is created and is checked in. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: View Drafts` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet created in step 1. | Document details are shown. There is no `View` button. |
 
@@ -5845,7 +5845,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform steps 1 - 7 of [test 4.5.1](#451-comment-sheets-create-single-document-change-proposal). | A change proposal is created and published. A comment sheet is created and its details are shown. |
+1 | Log in as the user being used for the permission tests. Perform steps 1 - 7 of [test 4.6.1](#461-comment-sheets-create-single-document-change-proposal). | A change proposal is created and published. A comment sheet is created and its details are shown. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: View Metadata` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the comment sheet created in step 1. | Permission Denied screen is shown. |
 
@@ -5855,7 +5855,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.5.7](#457-comment-sheets-approve-publish). | A change proposal is created and published. A comment sheet is created and published. |
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.6.7](#467-comment-sheets-approve-publish). | A change proposal is created and published. A comment sheet is created and published. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposal Comment Sheets: View Published Revisions` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the comment sheet published in step 1. Attempt to view the published document. | Permission Denied screen is shown. |
 
@@ -5865,7 +5865,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.7.1](#471-search-change-proposal-number). | Permission Denied screen is shown. |
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.9.1](#491-search-change-proposal-number). | Permission Denied screen is shown. |
 
 #### 9.4.10 Change Proposals: Check Out/In Draft - Denied
 
@@ -5873,7 +5873,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.4.4](#444-check-in-document-change-proposal). | A change proposal is created and checked out to the current user. |
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.5.4](#454-check-in-document-change-proposal). | A change proposal is created and checked out to the current user. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Change Proposals: Check Out/In Draft` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, un-check it and click `Save`. | Permission is disabled for the current role being tested. |
 3 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. | Document details are shown. `Discard Check Out` and `Check In` buttons do not exist. |
 4 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Change Proposals: Check Out/In Draft` permission in `Account Permissions` is checked for the user being used for the tests. Click `Save`. | Permission is enabled for the permission test user. |
@@ -5888,7 +5888,7 @@ This test ensures that the permission above works correctly when denied.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Create Change Proposal` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform steps 1 - 3 of [test 4.4.1](#441-create-document-change-proposal-upload-document). | Permission Denied message is shown. |
+2 | Log in as the user being used for the permission tests. Perform steps 1 - 3 of [test 4.5.1](#451-create-document-change-proposal-upload-document). | Permission Denied message is shown. |
 
 #### 9.4.12 Change Proposals: Manage Configuration Items - Denied
 
@@ -5897,7 +5897,7 @@ This test ensures that the permission above works correctly when denied.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Manage Configuration Items` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.4A.1](#44a1-add-configuration-item). | `New` link is not shown. |
+2 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.4.1](#441-add-configuration-item). | `New` link is not shown. |
 
 #### 9.4.13 Change Proposals: Manage Movements - Denied
 
@@ -5915,7 +5915,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform step 1 - 2 of [test 4.4.11](#4411-create-revision-change-proposal). | Change proposal is created and published. |
+1 | Log in as the user being used for the permission tests. Perform step 1 - 2 of [test 4.5.11](#4511-create-revision-change-proposal). | Change proposal is created and published. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure the `Change Proposals: New Revision` permission in the `Permission Matrix` is unchecked for the role currently being tested. If checked, un-check it and click `Save`. | Permission is disabled for the current role being tested. |
 3 | Log in to the system using the same user used in step 1. Navigate to the document details for the change proposal created in step 1. Click `New Revision`. | Permission Denied message is shown. |
 
@@ -5925,7 +5925,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.4.9](#449-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. |
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.5.9](#459-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Publish or Reject Change Proposals` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Publish` and `Reject` buttons are not shown on the page. |
 
@@ -5935,7 +5935,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.4.9](#449-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. |
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.5.9](#459-reject-publishing-of-a-document-change-proposal). | A change proposal is created and in a state where it can be published. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Request Publish` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. `Request Publish` button is not shown on the page. |
 
@@ -5945,7 +5945,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.4.3](#443-discard-check-out-change-proposal). | A change proposal is created and has a checked in draft. |
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.5.3](#453-discard-check-out-change-proposal). | A change proposal is created and has a checked in draft. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: View Draft Change Proposals` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document created in step 1. | Document details are shown. There is no `View` button. |
 
@@ -5955,7 +5955,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.4.1](#441-create-document-change-proposal-upload-document). | A change proposal is created and its details are shown. |
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.5.1](#451-create-document-change-proposal-upload-document). | A change proposal is created and its details are shown. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: View Metadata` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Attempt to navigate to the details for the document created in step 1. | Permission Denied screen is shown. |
 
@@ -5965,7 +5965,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.4.10](#4410-approve-publishing-of-a-document-change-proposal). | A change proposal is created and published. |
+1 | Log in as the user being used for the permission tests. Perform all steps of [test 4.5.10](#4410-approve-publishing-of-a-document-change-proposal). | A change proposal is created and published. |
 2 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: View Published Change Proposals` permission in `Account Permissions` is unchecked for the user being used for the tests. If checked, un-check it and click `Save`. | Permission is disabled for the permission test user. |
 3 | Log in to the system using the same user used in step 1. Navigate to the details for the document published in step 1. Attempt to view the published document. | Permission Denied screen is shown. |
 
@@ -6062,7 +6062,7 @@ This test ensures that the permission above works correctly when denied.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.8.1](#471-search-change-proposal-number). | Permission Denied screen is shown. |
+1 | Log in as the user being used for the permission tests. Perform step 1 of [test 4.10.1](#4101-search-change-proposal-number). | Permission Denied screen is shown. |
 
 #### 9.4.29 Documents: Publish or Reject Documents - Denied
 
@@ -6257,7 +6257,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Comment Sheets: Generate New Comment Sheets` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.5.1](#451-comment-sheets-create-single-document-change-proposal). | Comments sheet is created successfully. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.6.1](#461-comment-sheets-create-single-document-change-proposal). | Comments sheet is created successfully. |
 
 #### 9.5.3 Change Proposal Comment Sheets: Publish or Reject Change Proposal Comment Sheets - Granted
 
@@ -6266,8 +6266,8 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Comment Sheets: Publish or Reject Change Proposal Comment Sheets` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.5.7](#457-comment-sheets-approve-publish). | Comment Sheet is published successfully. |
-3 | Log in as the user being used for the permission tests. Perform [test 4.5.8](#458-comment-sheets-reject-publish). | Comment Sheet is rejected successfully. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.6.7](#467-comment-sheets-approve-publish). | Comment Sheet is published successfully. |
+3 | Log in as the user being used for the permission tests. Perform [test 4.6.8](#468-comment-sheets-reject-publish). | Comment Sheet is rejected successfully. |
 
 #### 9.5.4 Change Proposal Comment Sheets: Raise New Revision - Granted
 
@@ -6276,8 +6276,8 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Comment Sheets: Raise New Revisions` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.5.2](#452-comment-sheets-create-multi-document-change-proposal). | Comment Sheet is created successfully. |
-3 | Log in as the user being used for the permission tests. Perform [test 4.5.8](#458-comment-sheets-approve-publish). | Comment Sheet is published successfully. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.6.2](#462-comment-sheets-create-multi-document-change-proposal). | Comment Sheet is created successfully. |
+3 | Log in as the user being used for the permission tests. Perform [test 4.6.8](#468-comment-sheets-reject-publish). | Comment Sheet is published successfully. |
 4 | From the `Comment Sheet Details` page, click on the `New Revision` button. | The `New Revision` page is shown. |
 5 | Click on the `Create` button. | The Revision is created successfully. |
 
@@ -6288,7 +6288,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Comment Sheets: Request Publish` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it. Also, make sure that the the `Change Proposals Comment Sheets: Publish or Reject Change Proposal Comment Sheets` is unchecked for the user. Click the `Save` button. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.5.6](#456-comment-sheets-request-publish). | the request for publish is sent to the relevant users via email.  |
+2 | Log in as the user being used for the permission tests. Perform [test 4.6.6](#466-comment-sheets-request-publish). | the request for publish is sent to the relevant users via email.  |
 
 #### 9.5.6 Change Proposal Comment Sheets: View Drafts - Granted
 
@@ -6297,7 +6297,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Comment Sheets: View Drafts` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.5.3](#453-comment-sheets-edit). | The Comment Sheet is downloaded, allowing the user to view the contents of the file. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.6.3](#463-comment-sheets-edit). | The Comment Sheet is downloaded, allowing the user to view the contents of the file. |
 
 #### 9.5.7 Change Proposal Comment Sheets: View Metadata - Granted
 
@@ -6316,7 +6316,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Change Proposal Search` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.7.1](#47-change-proposals-search). | Change Proposals can be searched for using the `Search Change Proposal` page. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.9.1](#491-search-change-proposal-number). | Change Proposals can be searched for using the `Search Change Proposal` page. |
 
 #### 9.5.9 Change Proposals: Change Proposal Search - Granted
 
@@ -6325,7 +6325,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Change Proposal Search` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.7.1](#47-change-proposals-search).| The Change Proposal Draft is checked out successfully. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.9.1](#491-search-change-proposal-number).| The Change Proposal Draft is checked out successfully. |
 
 #### 9.5.10 Change Proposals: Check Out/In Draft  - Granted
 
@@ -6334,8 +6334,8 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Check Out/In Draft` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.4.7](#447-check-out-document-change-proposal).| The Change Proposal Draft is checked out successfully. |
-3 | Log in as the user being used for the permission tests. Perform [test 4.4.4](#444-check-in-document-change-proposal). | The Change Proposal Draft is checked in successfully. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.5.7](#457-check-out-document-change-proposal).| The Change Proposal Draft is checked out successfully. |
+3 | Log in as the user being used for the permission tests. Perform [test 4.5.4](#454-check-in-document-change-proposal). | The Change Proposal Draft is checked in successfully. |
 
 #### 9.5.11 Change Proposals: Create Change Proposal - Granted
 
@@ -6344,7 +6344,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Change Proposal` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.4.2](#442-create-document-change-proposal-template). | Change Proposal is created successfully.  |
+2 | Log in as the user being used for the permission tests. Perform [test 4.5.2](#452-create-document-change-proposal-template). | Change Proposal is created successfully.  |
 
 #### 9.5.12 Change Proposals: Manage Configuration Items - Granted
 
@@ -6353,7 +6353,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals Manage Configuration Items` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.4A.1](#44A-add-configuration-item). | Configuration Item is added successfully.  |
+2 | Log in as the user being used for the permission tests. Perform [test 4.4.1](#441-add-configuration-item). | Configuration Item is added successfully.  |
 
 #### 9.5.13 Change Proposals: Manage Movements - Granted
 
@@ -6371,7 +6371,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: New Revision` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.4.11](#4411-create-revision-change-proposal). | Change Proposal revision is created successfully.  |
+2 | Log in as the user being used for the permission tests. Perform [test 4.5.11](#4511-create-revision-change-proposal). | Change Proposal revision is created successfully.  |
 
 #### 9.5.15 Change Proposals: Publish or Reject Change Proposals - Granted
 
@@ -6380,7 +6380,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: New Revision` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.4.11](#4411-create-revision-change-proposal). | Change Proposal revision is created successfully.  |
+2 | Log in as the user being used for the permission tests. Perform [test 4.5.11](#4511-create-revision-change-proposal). | Change Proposal revision is created successfully.  |
 
 #### 9.5.16 Change Proposals: Request Publish - Granted
 
@@ -6389,7 +6389,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: Request Publish` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.4.8](#448-request-publish-to-a-document-change-proposal). | The request for publishing of the Change Proposal is sent to the Head of Delegation, or users with the `Change Proposals: Publish or Reject Documents` permission.   |
+2 | Log in as the user being used for the permission tests. Perform [test 4.5.8](#458-request-publish-to-a-document-change-proposal). | The request for publishing of the Change Proposal is sent to the Head of Delegation, or users with the `Change Proposals: Publish or Reject Documents` permission.   |
 
 #### 9.5.17 Change Proposals: View Draft Change Proposals - Granted
 
@@ -6398,7 +6398,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Change Proposals: View Draft Change Proposals` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.4.5](#445-view-document-change-proposal). | The user can view the Draft Change Proposal successfully. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.5.5](#455-view-document-change-proposal). | The user can view the Draft Change Proposal successfully. |
 
 #### 9.5.18 Change Proposals: View Metadata - Granted
 
@@ -6539,7 +6539,7 @@ This test ensures that the permission above works correctly when granted. The wh
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Log in to the system as a user with the `Groups: Manage Group` permission. Ensure that the `Documents: Document Search` permission in `Account Permissions` is checked for the user being used for the tests. If unchecked, check it and click `Save`. | Permission is enabled for the permission test user. |
-2 | Log in as the user being used for the permission tests. Perform [test 4.8.1](#428-check-out-document-information-paper). | The user can search for Documents. |
+2 | Log in as the user being used for the permission tests. Perform [test 4.10.1](#4101-search-change-proposal-number). | The user can search for Documents. |
 
 #### 9.5.29 Documents: Publish or Reject Documents - Granted
 
