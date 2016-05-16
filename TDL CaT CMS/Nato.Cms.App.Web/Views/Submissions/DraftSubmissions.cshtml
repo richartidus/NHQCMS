@@ -15,6 +15,7 @@
                     <tr>
                         <th>Document Number</th>
                         <th>Title</th>
+                        <th>Action Officer</th>
                         <th>Status</th>
                     </tr>
                 </thead>
@@ -26,6 +27,9 @@
                         </td>
                         <td>
                             @draft.Title
+                        </td>
+                        <td>
+                            @draft.ActionOfficer.FullName
                         </td>
                         <td>
                             @Html.DisplayFor(m => draft.GetUnpublishedRevision().Status)
@@ -53,6 +57,7 @@
                     <tr>
                         <th>Document Number</th>
                         <th>Title</th>
+                        <th>Action Officer</th>
                         <th>Status</th>
                     </tr>
                 </thead>
@@ -64,6 +69,9 @@
                         </td>
                         <td>
                             @draft.Title
+                        </td>
+                        <td>
+                            @draft.ActionOfficer.FullName
                         </td>
                         <td>
                             @Html.DisplayFor(m => draft.GetUnpublishedRevision().Status)
