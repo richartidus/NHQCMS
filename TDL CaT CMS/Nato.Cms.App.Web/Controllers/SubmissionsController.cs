@@ -2,13 +2,13 @@
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Meetings;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Logging;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.App.Web.Builders;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -65,6 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
             var draftSubmissionViewModel = new DraftSubmissionsViewModelBuilder(UnitOfWork)
                 .WithUser(GetCurrentUser())
                 .Build();
+
             return View(draftSubmissionViewModel);
         }
     }
