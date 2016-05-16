@@ -46,7 +46,36 @@
         <h3 class="panel-title">Other Draft Submissions</h3>
     </div>
     <div class="panel-body">
-        <i>There are no other submissions to show</i>
+        @if (Model.OtherDraftSubmissions.Any())
+        {
+            <table class="table table-condensed sortable-table">
+                <thead>
+                    <tr>
+                        <th>Document Number</th>
+                        <th>Title</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                @foreach (var draft in Model.OtherDraftSubmissions)
+                {
+                    <tr>
+                        <td>
+                            @Html.ActionLink(draft.DocumentNumber, "Document", "Documents", new { id = draft.Id }, null)
+                        </td>
+                        <td>
+                            @draft.Title
+                        </td>
+                        <td>
+                            @Html.DisplayFor(m => draft.GetUnpublishedRevision().Status)
+                        </td>
+                    </tr>
+                }
+            </table>
+        }
+        else
+        {
+            <i>There are no draft submissions to show.</i>
+        }
     </div>
 </div>
 
