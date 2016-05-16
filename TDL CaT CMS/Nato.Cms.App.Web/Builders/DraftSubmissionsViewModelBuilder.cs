@@ -89,8 +89,8 @@ namespace Nato.Cms.App.Web.Builders
         {
             var draftSubmissions = GetDraftSubmissions()
                 .Where(document => document.OriginatingUser.Id != _user.Id);
-            return draftSubmissions;
 
+            return draftSubmissions;
         }
 
         /// <summary>
