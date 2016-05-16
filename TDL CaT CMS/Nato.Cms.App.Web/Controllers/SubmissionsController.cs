@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models.Meetings;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Logging;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Builders;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -61,19 +62,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View, with all the documents in a model</returns>
         public ActionResult DraftSubmissions()
         {
-            var currentUser = GetCurrentUser();
-            var draftSubmissions = GetRepository<ImsDocument>().Get()
-
-                // Return any IMS Document where any revision is in Draft or under review
-                .Where(
-                    ims =>
-                        ims.Revisions.Where(
-                            r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.UnderReview).Any())
-
-                // Filter where the ImsDocument was created by the user performing the query
-                .Where(ims => ims.OriginatingUser.Email == currentUser.Email);
-
-            return View(draftSubmissions);
+            var draftSubmissionViewModel = new DraftSubmissionsViewModelBuilder(UnitOfWork)
+                .WithUser(GetCurrentUser())
+                .Build();
+            return View(draftSubmissionViewModel);
         }
     }
 }
