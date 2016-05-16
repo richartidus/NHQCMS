@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// <returns>Valid Ac322 document</returns>
         public static Ac322Document GetValidAc322DocumentModel(int id)
         {
-            return new Ac322Document(
+           var document =  new Ac322Document(
                 DateTime.UtcNow.Year,
                 1,
                 Ac322DocumentSubType.Document,
@@ -25,6 +25,10 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
                 DocumentOwnerModels.GetValidNatoBody(1),
                 new PaperDocumentType("Type", false),
                 id);
+
+            document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
+
+            return document;
         }
     }
 }
