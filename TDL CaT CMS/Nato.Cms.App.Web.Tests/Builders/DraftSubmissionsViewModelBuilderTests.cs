@@ -3,7 +3,13 @@ using Moq;
 using Nato.Cms.App.Web.Builders;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Nato.Cms.App.Web.Tests.Builders
 {
@@ -68,6 +74,46 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 Assert.IsTrue(exception.Message.Contains(
                     $"The user was null. A user must be provided, using the {nameof(DraftSubmissionsViewModelBuilder.WithUser)} method."));
             }
+        }
+
+        /// <summary>
+        /// Ensures that the draft submissions for the user are returned.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenUser_ShowsDraftSubmissions()
+        {
+            var user = UserModels.GetValidUser();
+            var submissions = new List<ImsDocument>
+            {
+                DocumentModels.GetValidAc322DocumentModel(1),
+                DocumentModels.GetValidAc322DocumentModel(2),
+                DocumentModels.GetValidAc322DocumentModel(3),
+                DocumentModels.GetValidAc322DocumentModel(4)
+            };
+
+            submissions.ForEach(submission => submission.OriginatingUser.Email = user.Email);
+
+            var unitOfWork = GetMockUnitOfWorkWithSamples(submissions);
+
+            var viewModel = new DraftSubmissionsViewModelBuilder(unitOfWork.Object)
+                .WithUser(user)
+                .Build();
+
+            CollectionAssert.AreEqual(viewModel.YourDraftSubmissions.ToList(), submissions.ToList());
+        }
+
+        /// <summary>
+        /// Creates and returns a new <see cref="UnitOfWork"/> object, with the provided samples.
+        /// </summary>
+        /// <param name="samples">Samples to populate the mock <see cref="UnitOfWork"/> object.</param>
+        /// <returns>Mock <see cref="UnitOfWork"/> object, populated with the provided samples.</returns>
+        private Mock<UnitOfWork> GetMockUnitOfWorkWithSamples(IEnumerable<ImsDocument> samples)
+        {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var imsRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ImsDocument>, ImsDocument>(samples);
+            mockUnitOfWork.RegisterMockRepository(imsRepo.Object);
+
+            return mockUnitOfWork;
         }
     }
 }
