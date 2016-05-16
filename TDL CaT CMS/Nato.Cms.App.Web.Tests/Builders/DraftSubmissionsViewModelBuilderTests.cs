@@ -92,8 +92,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 DocumentModels.GetValidAc322DocumentModel(4)
             };
 
-            submissions.ForEach(submission => submission.OriginatingUser.Email = user.Email);
-
             var unitOfWork = GetMockUnitOfWorkWithSamples(submissions);
 
             var viewModel = new DraftSubmissionsViewModelBuilder(unitOfWork.Object)
@@ -104,12 +102,13 @@ namespace Nato.Cms.App.Web.Tests.Builders
         }
 
         /// <summary>
-        /// Ensures that draft submissions for other users are not returned for the <see cref="DraftSubmissionsViewModel.OtherDraftSubmissions"/> property.
+        /// Ensures that draft submissions for other users are not returned for the <see cref="DraftSubmissionsViewModel.YourDraftSubmissions"/> property.
         /// </summary>
         [TestMethod]
         public void Build_GivenUser_DoesNotShowDraftSubmissionsThatAreNotUser()
         {
-            var user = UserModels.GetValidUser();
+            var user = new User(627);
+
             var submissions = new List<ImsDocument>
             {
                 DocumentModels.GetValidAc322DocumentModel(1),
@@ -117,8 +116,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 DocumentModels.GetValidAc322DocumentModel(3),
                 DocumentModels.GetValidAc322DocumentModel(4)
             };
-
-            submissions.ForEach(submission => submission.OriginatingUser.Email = "otheruser@example.com");
 
             var unitOfWork = GetMockUnitOfWorkWithSamples(submissions);
 
@@ -131,7 +128,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
 
         /// <summary>
         /// Ensures that draft submissions that are not in the <see cref="RevisionStatus.Draft"/> state are not returned for
-        /// the <see cref="DraftSubmissionsViewModel.OtherDraftSubmissions"/> property.
+        /// the <see cref="DraftSubmissionsViewModel.YourDraftSubmissions"/> property.
         /// </summary>
         [TestMethod]
         public void Build_GivenUser_DoesNotShowDraftSubmissionsThatAreNotInDraft()
@@ -157,7 +154,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         }
 
         /// <summary>
-        /// Ensures that submission are returned for the <see cref="DraftSubmissionsViewModel.OtherDraftSubmissions"/> property if the
+        /// Ensures that submission are returned for the <see cref="DraftSubmissionsViewModel.YourDraftSubmissions"/> property if the
         /// revision status is set to <see cref="RevisionStatus.UnderReview"/> status.
         /// </summary>
         [TestMethod]
@@ -181,6 +178,109 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 .Build();
 
             CollectionAssert.AreEqual(viewModel.YourDraftSubmissions.ToList(), submissions.ToList());
+        }
+
+        /// <summary>
+        /// Ensures that the draft submissions are returned for the <see cref="DraftSubmissionsViewModel.OtherDraftSubmissions"/> property.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenUser_ShowsDraftOtherSubmissions()
+        {
+            var user = new User(610);
+            var submissions = new List<ImsDocument>
+            {
+                DocumentModels.GetValidAc322DocumentModel(1),
+                DocumentModels.GetValidAc322DocumentModel(2),
+                DocumentModels.GetValidAc322DocumentModel(3),
+                DocumentModels.GetValidAc322DocumentModel(4)
+            };
+
+            var unitOfWork = GetMockUnitOfWorkWithSamples(submissions);
+
+            var viewModel = new DraftSubmissionsViewModelBuilder(unitOfWork.Object)
+                .WithUser(user)
+                .Build();
+
+            CollectionAssert.AreEqual(viewModel.OtherDraftSubmissions.ToList(), submissions.ToList());
+        }
+
+        /// <summary>
+        /// Ensures that draft submissions for the current user are not returned for the <see cref="DraftSubmissionsViewModel.OtherDraftSubmissions"/> property.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenUser_DoesNotShowDraftSubmissionsThatAreUser()
+        {
+            var user = UserModels.GetValidUser();
+
+            var submissions = new List<ImsDocument>
+            {
+                DocumentModels.GetValidAc322DocumentModel(1),
+                DocumentModels.GetValidAc322DocumentModel(2),
+                DocumentModels.GetValidAc322DocumentModel(3),
+                DocumentModels.GetValidAc322DocumentModel(4)
+            };
+
+            var unitOfWork = GetMockUnitOfWorkWithSamples(submissions);
+
+            var viewModel = new DraftSubmissionsViewModelBuilder(unitOfWork.Object)
+                .WithUser(user)
+                .Build();
+
+            Assert.IsFalse(viewModel.OtherDraftSubmissions.Any());
+        }
+
+        /// <summary>
+        /// Ensures that draft submissions that are not in the <see cref="RevisionStatus.Draft"/> state are not returned for
+        /// the <see cref="DraftSubmissionsViewModel.OtherDraftSubmissions"/> property.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenUser_DoesNotShowOtherDraftSubmissionsThatAreNotInDraft()
+        {
+            var user = new User(610);
+            var submissions = new List<ImsDocument>
+            {
+                DocumentModels.GetValidAc322DocumentModel(1),
+                DocumentModels.GetValidAc322DocumentModel(2),
+                DocumentModels.GetValidAc322DocumentModel(3),
+                DocumentModels.GetValidAc322DocumentModel(4)
+            };
+
+            submissions.ForEach(submission => submission.GetUnpublishedRevision().SetToApproved(DateTime.UtcNow));
+
+            var unitOfWork = GetMockUnitOfWorkWithSamples(submissions);
+
+            var viewModel = new DraftSubmissionsViewModelBuilder(unitOfWork.Object)
+                .WithUser(user)
+                .Build();
+
+            Assert.IsFalse(viewModel.YourDraftSubmissions.Any());
+        }
+
+        /// <summary>
+        /// Ensures that submission are returned for the <see cref="DraftSubmissionsViewModel.OtherDraftSubmissions"/> property if the
+        /// revision status is set to <see cref="RevisionStatus.UnderReview"/> status.
+        /// </summary>
+        [TestMethod]
+        public void Build_GivenUser_ShowsOtherSubmissionsInUnderReview()
+        {
+            var user = new User(610);
+            var submissions = new List<ImsDocument>
+            {
+                DocumentModels.GetValidAc322DocumentModel(1),
+                DocumentModels.GetValidAc322DocumentModel(2),
+                DocumentModels.GetValidAc322DocumentModel(3),
+                DocumentModels.GetValidAc322DocumentModel(4)
+            };
+
+            submissions.ForEach(submission => submission.GetUnpublishedRevision().SetToUnderReview());
+
+            var unitOfWork = GetMockUnitOfWorkWithSamples(submissions);
+
+            var viewModel = new DraftSubmissionsViewModelBuilder(unitOfWork.Object)
+                .WithUser(user)
+                .Build();
+
+            CollectionAssert.AreEqual(viewModel.OtherDraftSubmissions.ToList(), submissions.ToList());
         }
 
         /// <summary>
