@@ -1,4 +1,7 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Models.DraftSubmissions;
@@ -8,9 +11,6 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests.MockModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Nato.Cms.App.Web.Tests.Builders
 {
