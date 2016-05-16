@@ -1150,6 +1150,7 @@
     <Content Include="Views\OfficeSymbol\Reinstate.cshtml" />
     <Content Include="Views\OfficeSymbol\Update.cshtml" />
     <Content Include="Views\NatoRankTitle\Delete.cshtml" />
+    <Content Include="Views\Submissions\_DraftSubmissions.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">

@@ -1,0 +1,31 @@
+﻿@using Nato.Cms.Models.Domain
+@model IEnumerable<ImsDocument>
+
+<table class="table table-condensed sortable-table">
+    <thead>
+        <tr>
+            <th>Document Number</th>
+            <th>Title</th>
+            <th>Action Officer</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    @foreach (var draft in Model)
+    {
+        <tr>
+            <td>
+                @Html.ActionLink(draft.DocumentNumber, "Document", "Documents", new { id = draft.Id }, null)
+            </td>
+            <td>
+                @draft.Title
+            </td>
+            <td>
+                @draft.ActionOfficer.FullName
+            </td>
+            <td>
+                @Html.DisplayFor(m => draft.GetUnpublishedRevision().Status)
+            </td>
+        </tr>
+    }
+</table>
+

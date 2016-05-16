@@ -1,7 +1,7 @@
 ﻿@model Nato.Cms.App.Web.Models.DraftSubmissions.DraftSubmissionsViewModel
 
 <h2>Draft Submissions</h2>
-<hr/>
+<hr />
 
 <div class="panel panel-primary">
     <div class="panel-heading">
@@ -10,37 +10,11 @@
     <div class="panel-body">
         @if (Model.YourDraftSubmissions.Any())
         {
-            <table class="table table-condensed sortable-table">
-                <thead>
-                    <tr>
-                        <th>Document Number</th>
-                        <th>Title</th>
-                        <th>Action Officer</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                @foreach (var draft in Model.YourDraftSubmissions)
-                {
-                    <tr>
-                        <td>
-                            @Html.ActionLink(draft.DocumentNumber, "Document", "Documents", new { id = draft.Id }, null)
-                        </td>
-                        <td>
-                            @draft.Title
-                        </td>
-                        <td>
-                            @draft.ActionOfficer.FullName
-                        </td>
-                        <td>
-                            @Html.DisplayFor(m => draft.GetUnpublishedRevision().Status)
-                        </td>
-                    </tr>
-                }
-            </table>
+             {Html.RenderPartial("~/Views/Submissions/_DraftSubmissions.cshtml", Model.YourDraftSubmissions);}
         }
         else
         {
-                <i>You have no draft submissions</i>
+            <i>You have no draft submissions</i>
         }
     </div>
 </div>
@@ -52,37 +26,11 @@
     <div class="panel-body">
         @if (Model.OtherDraftSubmissions.Any())
         {
-            <table class="table table-condensed sortable-table">
-                <thead>
-                    <tr>
-                        <th>Document Number</th>
-                        <th>Title</th>
-                        <th>Action Officer</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                @foreach (var draft in Model.OtherDraftSubmissions)
-                {
-                    <tr>
-                        <td>
-                            @Html.ActionLink(draft.DocumentNumber, "Document", "Documents", new { id = draft.Id }, null)
-                        </td>
-                        <td>
-                            @draft.Title
-                        </td>
-                        <td>
-                            @draft.ActionOfficer.FullName
-                        </td>
-                        <td>
-                            @Html.DisplayFor(m => draft.GetUnpublishedRevision().Status)
-                        </td>
-                    </tr>
-                }
-            </table>
+            {Html.RenderPartial("~/views/Submissions/_DraftSubmissions.cshtml", Model.OtherDraftSubmissions);}
         }
         else
         {
-            <i>There are no draft submissions to show.</i>
+            <i> There are no draft submissions to show.</i>
         }
     </div>
 </div>
