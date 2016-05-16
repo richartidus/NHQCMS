@@ -1,17 +1,15 @@
-﻿using Nato.Cms.App.Web.Models;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.App.Web.Models.DraftSubmissions;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 
 namespace Nato.Cms.App.Web.Builders
 {
     /// <summary>
-    /// Builder for the <see cref="DraftSubmissionsViewModel"/>
+    /// Builder for the <see cref="DraftSubmissionsViewModel"/>.
     /// </summary>
     public class DraftSubmissionsViewModelBuilder
     {
@@ -66,6 +64,7 @@ namespace Nato.Cms.App.Web.Builders
 
             var viewModel = new DraftSubmissionsViewModel();
             viewModel.YourDraftSubmissions = GetYourDraftSubmissions();
+            viewModel.OtherDraftSubmissions = GetOtherDraftSubmissions();
 
             return viewModel;
         }
@@ -76,14 +75,34 @@ namespace Nato.Cms.App.Web.Builders
         /// <returns>Draft submissions for the user.</returns>
         private IEnumerable<ImsDocument> GetYourDraftSubmissions()
         {
-            var draftSubmissions = _unitOfWork.GetRepository<ImsDocument>().Get()
-                .Where(
-                    ims =>
-                        ims.Revisions.Where(
-                            r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.UnderReview).Any())
+            var draftSubmissions = GetDraftSubmissions()
+                .Where(ims => ims.OriginatingUser.Id == _user.Id);
 
-                // Filter where the ImsDocument was created by the user performing the query
-                .Where(ims => ims.OriginatingUser.Email == _user.Email);
+            return draftSubmissions;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="DraftSubmissionsViewModel.OtherDraftSubmissions"/> submissions for the view model.
+        /// </summary>
+        /// <returns>Draft submissions for the other NHQ3CS users.</returns>
+        private IEnumerable<ImsDocument> GetOtherDraftSubmissions()
+        {
+            var draftSubmissions = GetDraftSubmissions()
+                .Where(document => document.OriginatingUser.Id != _user.Id);
+            return draftSubmissions;
+
+        }
+
+        /// <summary>
+        /// Retrieve all draft or under review IMS documents.
+        /// </summary>
+        /// <returns>All draft or under review IMS documents.</returns>
+        private IEnumerable<ImsDocument> GetDraftSubmissions()
+        {
+            var draftSubmissions = _unitOfWork.GetRepository<ImsDocument>()
+                .Get()
+                .Where(ims => ims.Revisions
+                    .Any(revision => revision.Status == RevisionStatus.Draft || revision.Status == RevisionStatus.UnderReview));
 
             return draftSubmissions;
         }
