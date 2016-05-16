@@ -11,6 +11,7 @@ using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.App.Web.Models.DraftSubmissions;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -144,9 +145,9 @@ namespace Nato.Cms.App.Web.Tests
             var documentsForTestUser = GetDocumentsForUser();
 
             var result = controller.DraftSubmissions() as ViewResult;
-            var model = result.Model as IEnumerable<ImsDocument>;
+            var model = result.Model as DraftSubmissionsViewModel;
 
-            Assert.IsTrue(model.Where(r => r.Id == 123).Any());
+            Assert.IsTrue(model.YourDraftSubmissions.Where(r => r.Id == 123).Any());
         }
 
         /// <summary>
@@ -159,9 +160,9 @@ namespace Nato.Cms.App.Web.Tests
             var documentsForTestUser = GetDocumentsForUser();
 
             var result = controller.DraftSubmissions() as ViewResult;
-            var model = result.Model as IEnumerable<ImsDocument>;
+            var model = result.Model as DraftSubmissionsViewModel;
 
-            Assert.IsTrue(model.Where(r => r.Id == 456).Any());
+            Assert.IsTrue(model.YourDraftSubmissions.Where(r => r.Id == 456).Any());
         }
 
         /// <summary>
@@ -173,10 +174,10 @@ namespace Nato.Cms.App.Web.Tests
             var controller = GetController();
 
             var result = controller.DraftSubmissions() as ViewResult;
-            var model = result.Model as IEnumerable<ImsDocument>;
+            var model = result.Model as DraftSubmissionsViewModel;
 
             // Check that document 789 DOES NOT exist in the returned list
-            Assert.IsFalse(model.Where(r => r.Id == 789).Any());
+            Assert.IsFalse(model.YourDraftSubmissions.Where(r => r.Id == 789).Any());
         }
     }
 }
