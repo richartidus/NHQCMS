@@ -217,6 +217,7 @@
     <Compile Include="Models\Documents\McmDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\StandardImsDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />
+    <Compile Include="Models\DraftSubmissions\DraftSubmissionsViewModel.cs" />
     <Compile Include="Models\Editors\DataSelectListItem.cs" />
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
