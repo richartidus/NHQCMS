@@ -932,6 +932,10 @@
     <Compile Include="Migrations\201604151021171_ChangeLogEntryToDateTimeOffset.Designer.cs">
       <DependentUpon>201604151021171_ChangeLogEntryToDateTimeOffset.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201605171629255_AddOfficeSymbolToUser.cs" />
+    <Compile Include="Migrations\201605171629255_AddOfficeSymbolToUser.Designer.cs">
+      <DependentUpon>201605171629255_AddOfficeSymbolToUser.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1793,6 +1797,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201604151021171_ChangeLogEntryToDateTimeOffset.resx">
       <DependentUpon>201604151021171_ChangeLogEntryToDateTimeOffset.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201605171629255_AddOfficeSymbolToUser.resx">
+      <DependentUpon>201605171629255_AddOfficeSymbolToUser.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
