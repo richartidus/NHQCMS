@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Gets or sets the Status of the user (e.g. NATO, National). Nullable so select lists can default to blank.
         /// </summary>
-        User.Statuses? Status { get; set; }
+        Statuses? Status { get; set; }
 
         /// <summary>
         /// Gets or sets the Status of the user within their primary status (e.g. Military, Civilian).

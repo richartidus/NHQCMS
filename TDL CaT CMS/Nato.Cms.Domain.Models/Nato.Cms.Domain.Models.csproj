@@ -108,6 +108,7 @@
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
     <Compile Include="Enums\NatoOrganisations.cs" />
+    <Compile Include="Enums\Statuses.cs" />
     <Compile Include="Exceptions\MissingGroupException.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />

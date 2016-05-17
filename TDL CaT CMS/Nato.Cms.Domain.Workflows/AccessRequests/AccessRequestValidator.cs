@@ -268,7 +268,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateOrganisationFields()
         {
-            if (_accessRequest.Status == User.Statuses.NATO)
+            if (_accessRequest.Status == Statuses.NATO)
             {
                 ValidateNatoOrganisationField();
             }
@@ -402,19 +402,19 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             switch (_accessRequest.Status)
             {
-                case User.Statuses.Industry:
+                case Statuses.Industry:
                     ValidateTitleField();
                     break;
-                case User.Statuses.National:
+                case Statuses.National:
                     ValidateSubStatusField();
                     break;
-                case User.Statuses.NATO:
+                case Statuses.NATO:
                     ValidateNationalityFieldIsNato();
                     ValidateSubStatusField();
                     break;
                 default:
                     _result.AddFieldError(
-                        GetFieldName<IAccessRequest, User.Statuses?>(field => field.Status),
+                        GetFieldName<IAccessRequest, Statuses?>(field => field.Status),
                         ErrorStatusInvalid);
                     break;
             }

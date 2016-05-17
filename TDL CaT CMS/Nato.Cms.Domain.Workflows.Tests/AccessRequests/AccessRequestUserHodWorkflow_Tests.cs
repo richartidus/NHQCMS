@@ -150,7 +150,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             const User.SubStatuses TEST_SUB_STATUSES = User.SubStatuses.Civilian;
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            accessRequest.Status = User.Statuses.NATO;
+            accessRequest.Status = Statuses.NATO;
             accessRequest.SubStatus = TEST_SUB_STATUSES;
             var workflowWithMocks = GetUserHodWorkflowWithMocks();
             var passedUser = default(User);
@@ -171,7 +171,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             const User.SubStatuses TEST_SUB_STATUSES = User.SubStatuses.Civilian;
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            accessRequest.Status = User.Statuses.National;
+            accessRequest.Status = Statuses.National;
             accessRequest.SubStatus = TEST_SUB_STATUSES;
             var workflowWithMocks = GetUserHodWorkflowWithMocks();
             var passedUser = default(User);
@@ -190,7 +190,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void SubStatusOnNonNatoNational_Test()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            accessRequest.Status = User.Statuses.Industry;
+            accessRequest.Status = Statuses.Industry;
             accessRequest.SubStatus = null;
             var workflowWithMocks = GetUserHodWorkflowWithMocks();
             var passedUser = default(User);

@@ -65,7 +65,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var request = new AccessRequest
             {
-                Status = User.Statuses.Industry,
+                Status = Statuses.Industry,
                 GroupId = GroupModels.GetValidGroup().Id,
                 NationId = NationModels.GetValidNation().Id
             };
@@ -96,7 +96,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var builder = GetBuilderWithRepositories(groupRepository: GetGroupRepositoryWithHodAccount());
             var request = new AccessRequest
             {
-                Status = User.Statuses.Industry,
+                Status = Statuses.Industry,
                 GroupId = GroupModels.GetValidGroup().Id,
                 NationId = NationModels.GetValidNation().Id
             };
@@ -117,7 +117,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var request = new AccessRequest
             {
-                Status = User.Statuses.NATO
+                Status = Statuses.NATO
             };
             var builder = GetBuilderWithRepositories();
 
@@ -139,7 +139,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var request = new AccessRequest
             {
-                Status = User.Statuses.NATO,
+                Status = Statuses.NATO,
                 OrganisationId = (int)NatoOrganisations.NHQC3S,
                 AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id
             };
@@ -170,7 +170,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var builder = GetBuilderWithRepositories(groupRepository: GetGroupRepositoryWithManagerAccount());
             var request = new AccessRequest
             {
-                Status = User.Statuses.NATO,
+                Status = Statuses.NATO,
                 OrganisationId = (int)NatoOrganisations.NHQC3S,
                 AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id
             };

@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Gets or sets the status the user belongs to.
         /// </summary>
-        public User.Statuses? Status { get; set; }
+        public Statuses? Status { get; set; }
 
         /// <summary>
         /// Gets or sets the users sub status within their status (e.g. Military, Civilian).

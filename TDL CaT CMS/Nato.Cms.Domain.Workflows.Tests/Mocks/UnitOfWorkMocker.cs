@@ -168,7 +168,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             user.Country = MockNationSetup().Object.Get(1);
             user.Nationality = MockNationSetup().Object.Get(1);
             user.NatoRankTitle = MockRankTitleSetup().Object.Get(1);
-            user.Status = User.Statuses.Industry;
+            user.Status = Statuses.Industry;
             user.SubStatus = null;
             user.SuperUser = true;
             user.AspNetMembershipId = USER_GUID;

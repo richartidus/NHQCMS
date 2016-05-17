@@ -12,18 +12,6 @@ namespace Nato.Cms.Models.Domain
     public class User : DataStoreEntityBase
     {
         /// <summary>
-        /// The sector the person belongs to.
-        /// </summary>
-        public enum Statuses
-        {
-            National = 1,
-
-            NATO = 2,
-
-            Industry = 3
-        }
-
-        /// <summary>
         /// The sub sector the person belongs to. Used when sector is set to National or NATO.
         /// </summary>
         public enum SubStatuses

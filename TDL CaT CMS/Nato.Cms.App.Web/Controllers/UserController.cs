@@ -967,7 +967,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.LastName = model.LastName;
             user.FirstName = model.FirstName;
 
-            if (user.Status == Cms.Models.Domain.User.Statuses.NATO)
+            if (user.Status == Statuses.NATO)
             {
                 user.Organisation = user.AssociatedBody.Name;
             }

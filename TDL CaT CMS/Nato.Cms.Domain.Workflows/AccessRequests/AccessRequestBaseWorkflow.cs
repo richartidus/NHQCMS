@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             var userModel = new User
             {
-                Status = (User.Statuses)request.Status,
+                Status = (Statuses)request.Status,
                 SubStatus = GetSubStatus(request),
                 NatoRankTitle = rankOrTitle,
                 LastName = request.LastName,
@@ -261,7 +261,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var subStatus = default(User.SubStatuses?);
 
-            if (request.Status == User.Statuses.NATO || request.Status == User.Statuses.National)
+            if (request.Status == Statuses.NATO || request.Status == Statuses.National)
             {
                 subStatus = request.SubStatus;
             }
@@ -404,7 +404,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>True if the request is for a support staff group, false otherwise.</returns>
         private bool RequestIsForSupportStaff(IAccessRequest request)
         {
-            return request.Status == User.Statuses.NATO && request.OrganisationId == (int)NatoOrganisations.NHQC3S;
+            return request.Status == Statuses.NATO && request.OrganisationId == (int)NatoOrganisations.NHQC3S;
         }
 
         /// <summary>

@@ -129,7 +129,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var model = new AccessRequestViewModel
             {
-                Status = User.Statuses.Industry,
+                Status = Statuses.Industry,
                 TitleId = 1,
                 LastName = "Newman",
                 FirstName = "Ben",

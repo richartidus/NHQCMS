@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -15,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         [Required]
         [DisplayName("Working Entity")]
-        public User.Statuses? Status { get; set; }
+        public Statuses? Status { get; set; }
 
         /// <summary>
         /// Gets or sets the users sub-status within their status (e.g. Military, Civilian).
