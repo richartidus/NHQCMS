@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             IEnumerable<Role> allowedRoles = new[] { Role.NatoUser };
 
-            if (_accessRequest.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            if (_accessRequest.OrganisationId == (int)NatoOrganisations.NHQC3S)
             {
                 allowedRoles = GetNhqc3sRoles();
             }

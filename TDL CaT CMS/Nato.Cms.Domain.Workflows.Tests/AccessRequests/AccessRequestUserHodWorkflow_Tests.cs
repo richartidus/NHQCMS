@@ -89,7 +89,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void OrganisationOnNhqc3s_Test()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            accessRequest.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            accessRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
             accessRequest.AssociatedBodyId = AccessRequestTestShared.GetSampleSupportStaff().Id;
             accessRequest.Organisation = null;
             var workflowWithMocks = GetUserHodWorkflowWithMocks();

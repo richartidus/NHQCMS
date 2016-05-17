@@ -145,7 +145,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var associatedBody = default(DocumentOwner);
 
-            if (request.OrganisationId != null && request.OrganisationId != (int)User.NatoOrganisations.NHQC3S)
+            if (request.OrganisationId != null && request.OrganisationId != (int)NatoOrganisations.NHQC3S)
             {
                 var agency = GetNatoAgency(request.OrganisationId);
                 if (agency != null)
@@ -153,7 +153,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     associatedBody = UnitOfWork.GetRepository<NatoBody>().Get(agency.SeniorNatoBodyId);
                 }
             }
-            else if (request.AssociatedBodyId != null && request.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            else if (request.AssociatedBodyId != null && request.OrganisationId == (int)NatoOrganisations.NHQC3S)
             {
                 associatedBody = UnitOfWork.GetRepository<DocumentOwner>().Get((int)request.AssociatedBodyId);
             }
@@ -170,7 +170,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var natoAgency = default(NatoAgency);
 
-            if (natoAgencyId != null && natoAgencyId != (int)User.NatoOrganisations.NHQC3S)
+            if (natoAgencyId != null && natoAgencyId != (int)NatoOrganisations.NHQC3S)
             {
                 natoAgency = UnitOfWork.GetRepository<NatoAgency>().Get((int)natoAgencyId);
             }
@@ -211,7 +211,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 case null: // Not a NATO organisation, use user input.
                     organisation = request.Organisation;
                     break;
-                case (int)User.NatoOrganisations.NHQC3S:
+                case (int)NatoOrganisations.NHQC3S:
                     organisation = GetParticipatingEntityName<SupportStaff>((int)request.AssociatedBodyId);
                     break;
                 default: // Non NHQC3S NATO organisation
@@ -404,7 +404,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>True if the request is for a support staff group, false otherwise.</returns>
         private bool RequestIsForSupportStaff(IAccessRequest request)
         {
-            return request.Status == User.Statuses.NATO && request.OrganisationId == (int)User.NatoOrganisations.NHQC3S;
+            return request.Status == User.Statuses.NATO && request.OrganisationId == (int)NatoOrganisations.NHQC3S;
         }
 
         /// <summary>

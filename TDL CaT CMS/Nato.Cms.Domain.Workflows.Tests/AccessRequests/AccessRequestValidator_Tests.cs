@@ -344,7 +344,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.SubStatus = User.SubStatuses.Civilian;
-            invalidModel.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = null;
             var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
 
@@ -365,7 +365,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.SubStatus = User.SubStatuses.Civilian;
-            invalidModel.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = supportStaff.Id;
             invalidModel.UserType = null;
             var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
@@ -387,7 +387,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.SubStatus = User.SubStatuses.Civilian;
-            invalidModel.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = supportStaff.Id;
             invalidModel.UserType = Role.Industry;
             var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
@@ -419,7 +419,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = User.Statuses.NATO;
             invalidModel.SubStatus = User.SubStatuses.Civilian;
-            invalidModel.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = supportStaff.Id;
             invalidModel.UserType = Role.NatoUser;
 

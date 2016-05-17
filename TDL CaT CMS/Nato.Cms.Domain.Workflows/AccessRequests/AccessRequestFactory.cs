@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             if (account.Role == Role.GroupManager
                 && account.Group.SupportStaff != null)
             {
-                organisationId = (int)User.NatoOrganisations.NHQC3S;
+                organisationId = (int)NatoOrganisations.NHQC3S;
             }
 
             return GetWorkflow(
@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var workflow = default(IAccessRequestWorkflow);
 
-            if (status == User.Statuses.NATO && organisationId == (int)User.NatoOrganisations.NHQC3S)
+            if (status == User.Statuses.NATO && organisationId == (int)NatoOrganisations.NHQC3S)
             {
                 workflow = new AccessRequestNhqc3sWorkflow(unitOfWork, urlService, mailHandler, account);
             }

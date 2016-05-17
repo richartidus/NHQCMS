@@ -332,8 +332,8 @@ namespace Nato.Cms.App.Web.Controllers
         private List<NatoAgency> GetOrganisations()
         {
             var organisations = GetRepository<NatoAgency>().Get().ToList();
-            var nhqc3sBody = new NatoBody("NHQC3S", (int)CmsUser.NatoOrganisations.NHQC3S);
-            organisations.Add(new NatoAgency("NHQC3S", nhqc3sBody, (int)CmsUser.NatoOrganisations.NHQC3S));
+            var nhqc3sBody = new NatoBody("NHQC3S", (int)NatoOrganisations.NHQC3S);
+            organisations.Add(new NatoAgency("NHQC3S", nhqc3sBody, (int)NatoOrganisations.NHQC3S));
             organisations = organisations.OrderBy(natoBody => natoBody.Name).ToList();
 
             return organisations;

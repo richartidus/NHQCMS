@@ -78,7 +78,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var model = GetValidUserRequest();
             model.UserType = null;
             model.Status = User.Statuses.NATO;
-            model.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            model.OrganisationId = (int)NatoOrganisations.NHQC3S;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
 

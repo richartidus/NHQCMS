@@ -140,7 +140,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var request = new AccessRequest
             {
                 Status = User.Statuses.NATO,
-                OrganisationId = (int)User.NatoOrganisations.NHQC3S,
+                OrganisationId = (int)NatoOrganisations.NHQC3S,
                 AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id
             };
             var builder = GetBuilderWithRepositories();
@@ -171,7 +171,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var request = new AccessRequest
             {
                 Status = User.Statuses.NATO,
-                OrganisationId = (int)User.NatoOrganisations.NHQC3S,
+                OrganisationId = (int)NatoOrganisations.NHQC3S,
                 AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id
             };
 

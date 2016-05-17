@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -10,16 +11,6 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class User : DataStoreEntityBase
     {
-        /// <summary>
-        /// The types of NATO organisations; used on the request access form.
-        /// </summary>
-        public enum NatoOrganisations
-        {
-            NHQC3S = -1,
-
-            Other = 0
-        }
-
         /// <summary>
         /// The sector the person belongs to.
         /// </summary>

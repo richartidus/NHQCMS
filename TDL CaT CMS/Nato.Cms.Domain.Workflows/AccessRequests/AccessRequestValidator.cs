@@ -193,7 +193,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             if (_accessRequest.UserType.HasValue)
             {
-                if (_accessRequest.OrganisationId.HasValue && _accessRequest.OrganisationId != (int)User.NatoOrganisations.NHQC3S)
+                if (_accessRequest.OrganisationId.HasValue && _accessRequest.OrganisationId != (int)NatoOrganisations.NHQC3S)
                 {
                     if (_accessRequest.GroupId.HasValue)
                     {
@@ -291,7 +291,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                         GetFieldName<IAccessRequest, int?>(field => field.OrganisationId),
                         ErrorNatoOrganisationRequired);
                     break;
-                case (int)User.NatoOrganisations.NHQC3S:
+                case (int)NatoOrganisations.NHQC3S:
                     ValidateSupportStaffField();
                     ValidateNHQC3SUserTypeField();
                     break;
@@ -306,7 +306,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateNHQC3SUserTypeField()
         {
-            if (_accessRequest.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            if (_accessRequest.OrganisationId == (int)NatoOrganisations.NHQC3S)
             {
                 if (_accessRequest.UserType == null)
                 {
