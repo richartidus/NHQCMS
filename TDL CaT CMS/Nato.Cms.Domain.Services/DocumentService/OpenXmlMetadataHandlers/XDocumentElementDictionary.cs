@@ -38,7 +38,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
 
             set
             {
-                m_serverPropertiesXDocument.SetElementValue(elementName, value);
+                if (value != null)
+                {
+                    m_serverPropertiesXDocument.SetElementValue(elementName, value);
+                }
+
                 RemoveNilAttributeIfValueNotNull(elementName, value);
             }
         }
