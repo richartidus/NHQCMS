@@ -773,6 +773,11 @@ namespace Nato.Cms.Models.Domain
         public virtual NatoAgency NatoAgency { get; set; }
 
         /// <summary>
+        /// Gets or sets the <see cref="OfficeSymbol"/> for the user when working with an <see cref="ImsDocument"/>.
+        /// </summary>
+        public virtual OfficeSymbol OfficeSymbol { get; set; }
+
+        /// <summary>
         /// The accounts that belong to the user.
         /// </summary>
         public virtual ICollection<Account> Accounts { get; set; }
