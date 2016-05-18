@@ -27,8 +27,11 @@ namespace Nato.Cms.Models.Domain
         public const int AddressMaxLength = 200;
 
         /// <summary>
-        /// Regular expression for emails, using format from: http://stackoverflow.com/questions/16167983/best-regular-expression-for-email-validation-in-c-sharp
+        /// Regular expression for email validation.
         /// </summary>
+        /// <remarks>
+        /// Using format from: http://stackoverflow.com/questions/16167983/best-regular-expression-for-email-validation-in-c-sharp
+        /// </remarks>
         private const string ValidEmailCharactersRegularExpression =
             @"[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?";
 
@@ -712,9 +715,9 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// To strings the user
+        /// To strings the user.
         /// </summary>
-        /// <returns></returns>
+        /// <returns>The name of the user and their nationality.</returns>
         public override string ToString()
         {
             return $"{NatoRankTitle.Name} {FirstName} {LastName}, {Nationality.Abbreviation}";
