@@ -40,102 +40,102 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Member variable for <see cref="AdditionalEmail"/> property
         /// </summary>
-        private string m_AdditionalEmail;
+        private string _additionalEmail;
 
         /// <summary>
         /// Member variable for <see cref="AddressLine1"/> property
         /// </summary>
-        private string m_AddressLine1;
+        private string _addressLine1;
 
         /// <summary>
         /// Member variable for <see cref="AddressLine2"/> property
         /// </summary>
-        private string m_AddressLine2;
+        private string _addressLine2;
 
         /// <summary>
         /// Member variable for <see cref="AddressLine3"/> property
         /// </summary>
-        private string m_AddressLine3;
+        private string _addressLine3;
 
         /// <summary>
         /// Member variable for <see cref="AspNetMembershipId"/> property
         /// </summary>
-        private Guid? m_AspNetMembershipId;
+        private Guid? _aspNetMembershipId;
 
         /// <summary>
         /// Member variable for <see cref="City"/> property
         /// </summary>
-        private string m_City = string.Empty;
+        private string _city = string.Empty;
 
         /// <summary>
         /// Member variable for <see cref="CreationToken"/> property
         /// </summary>
-        private string m_CreationToken;
+        private string _creationToken;
 
         /// <summary>
         /// Member variable for <see cref="Email"/> property
         /// </summary>
-        private string m_Email = string.Empty;
+        private string _email = string.Empty;
 
         /// <summary>
         /// Member variable for <see cref="Fax"/> property
         /// </summary>
-        private string m_Fax;
+        private string _fax;
 
         /// <summary>
         /// Member variable for <see cref="FirstName"/> property
         /// </summary>
-        private string m_FirstName = string.Empty;
+        private string _firstName = string.Empty;
 
         /// <summary>
         /// Member variable for <see cref="LastName"/> property
         /// </summary>
-        private string m_LastName = string.Empty;
+        private string _lastName = string.Empty;
 
         /// <summary>
         /// Member variable for <see cref="NsnDsn"/> property
         /// </summary>
-        private string m_NsnDsn;
+        private string _nsnDsn;
 
         /// <summary>
         /// Member variable for <see cref="Organisation"/> property
         /// </summary>
-        private string m_Organisation = string.Empty;
+        private string _organisation = string.Empty;
 
         /// <summary>
         /// Member variable for <see cref="Phone"/> property
         /// </summary>
-        private string m_Phone = string.Empty;
+        private string _phone = string.Empty;
 
         /// <summary>
         /// Member variable for <see cref="Position"/> property
         /// </summary>
-        private string m_Position = string.Empty;
+        private string _position = string.Empty;
 
         /// <summary>
         /// Member variable for <see cref="State"/> property
         /// </summary>
-        private string m_State;
+        private string _state;
 
         /// <summary>
         /// Member variable for <see cref="Status"/> property
         /// </summary>
-        private Statuses m_Status;
+        private Statuses _status;
 
         /// <summary>
         /// Member variable for <see cref="SubStatus"/> property
         /// </summary>
-        private SubStatuses? m_SubStatus;
+        private SubStatuses? _subStatus;
 
         /// <summary>
         /// Member variable for <see cref="SuperUser"/> property
         /// </summary>
-        private bool m_SuperUser = false;
+        private bool _superUser = false;
 
         /// <summary>
         /// Member variable for <see cref="ZipCode"/> property
         /// </summary>
-        private string m_ZipCode = string.Empty;
+        private string _zipCode = string.Empty;
 
         /// <summary>
         /// Constructor for Mock
@@ -158,8 +158,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public Guid? AspNetMembershipId
         {
-            get { return m_AspNetMembershipId; }
-            set { m_AspNetMembershipId = value; }
+            get { return _aspNetMembershipId; }
+            set { _aspNetMembershipId = value; }
         }
 
         /// <summary>
@@ -170,7 +170,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_LastName;
+                return _lastName;
             }
 
             set
@@ -187,7 +187,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Last name cannot exceed " + NameMaxLength + " characters.");
                 }
 
-                m_LastName = value;
+                _lastName = value;
             }
         }
 
@@ -199,7 +199,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_FirstName;
+                return _firstName;
             }
 
             set
@@ -216,7 +216,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("First name cannot exceed " + NameMaxLength + " characters.");
                 }
 
-                m_FirstName = value;
+                _firstName = value;
             }
         }
 
@@ -233,8 +233,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public Statuses Status
         {
-            get { return m_Status; }
-            set { m_Status = value; }
+            get { return _status; }
+            set { _status = value; }
         }
 
         /// <summary>
@@ -242,8 +242,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public SubStatuses? SubStatus
         {
-            get { return m_SubStatus; }
-            set { m_SubStatus = value; }
+            get { return _subStatus; }
+            set { _subStatus = value; }
         }
 
         /// <summary>
@@ -253,7 +253,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_Organisation;
+                return _organisation;
             }
 
             set
@@ -270,7 +270,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Organisation cannot exceed " + NameMaxLength + " characters.");
                 }
 
-                m_Organisation = value;
+                _organisation = value;
             }
         }
 
@@ -281,7 +281,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_Position;
+                return _position;
             }
 
             set
@@ -298,7 +298,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Position cannot exceed " + NameMaxLength + " characters.");
                 }
 
-                m_Position = value;
+                _position = value;
             }
         }
 
@@ -309,7 +309,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_Email;
+                return _email;
             }
 
             set
@@ -327,7 +327,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Email contains invalid characters.");
                 }
 
-                m_Email = value;
+                _email = value;
             }
         }
 
@@ -338,7 +338,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_AdditionalEmail;
+                return _additionalEmail;
             }
 
             set
@@ -357,7 +357,7 @@ namespace Nato.Cms.Models.Domain
                     value = null;
                 }
 
-                m_AdditionalEmail = value;
+                _additionalEmail = value;
             }
         }
 
@@ -368,7 +368,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_Phone;
+                return _phone;
             }
 
             set
@@ -393,7 +393,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Phone contains invalid characters.");
                 }
 
-                m_Phone = value;
+                _phone = value;
             }
         }
 
@@ -412,7 +412,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_NsnDsn;
+                return _nsnDsn;
             }
 
             set
@@ -439,7 +439,7 @@ namespace Nato.Cms.Models.Domain
                     value = null;
                 }
 
-                m_NsnDsn = value;
+                _nsnDsn = value;
             }
         }
 
@@ -450,7 +450,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_Fax;
+                return _fax;
             }
 
             set
@@ -477,7 +477,7 @@ namespace Nato.Cms.Models.Domain
                     value = null;
                 }
 
-                m_Fax = value;
+                _fax = value;
             }
         }
 
@@ -488,7 +488,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_AddressLine1;
+                return _addressLine1;
             }
 
             set
@@ -508,7 +508,7 @@ namespace Nato.Cms.Models.Domain
                     value = null;
                 }
 
-                m_AddressLine1 = value;
+                _addressLine1 = value;
             }
         }
 
@@ -519,7 +519,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_AddressLine2;
+                return _addressLine2;
             }
 
             set
@@ -539,7 +539,7 @@ namespace Nato.Cms.Models.Domain
                     value = null;
                 }
 
-                m_AddressLine2 = value;
+                _addressLine2 = value;
             }
         }
 
@@ -550,7 +550,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_AddressLine3;
+                return _addressLine3;
             }
 
             set
@@ -570,7 +570,7 @@ namespace Nato.Cms.Models.Domain
                     value = null;
                 }
 
-                m_AddressLine3 = value;
+                _addressLine3 = value;
             }
         }
 
@@ -581,7 +581,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_City;
+                return _city;
             }
 
             set
@@ -598,7 +598,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("City cannot exceed " + AddressMaxLength + " characters.");
                 }
 
-                m_City = value;
+                _city = value;
             }
         }
 
@@ -609,7 +609,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_State;
+                return _state;
             }
 
             set
@@ -628,7 +628,7 @@ namespace Nato.Cms.Models.Domain
                     value = null;
                 }
 
-                m_State = value;
+                _state = value;
             }
         }
 
@@ -639,7 +639,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_ZipCode;
+                return _zipCode;
             }
 
             set
@@ -656,7 +656,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("ZIP Code cannot exceed " + AddressMaxLength + " characters.");
                 }
 
-                m_ZipCode = value;
+                _zipCode = value;
             }
         }
 
@@ -665,8 +665,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public bool SuperUser
         {
-            get { return m_SuperUser; }
-            set { m_SuperUser = value; }
+            get { return _superUser; }
+            set { _superUser = value; }
         }
 
         /// <summary>
@@ -674,8 +674,8 @@ namespace Nato.Cms.Models.Domain
         /// </summary>
         public string CreationToken
         {
-            get { return m_CreationToken; }
-            set { m_CreationToken = value; }
+            get { return _creationToken; }
+            set { _creationToken = value; }
         }
 
         /// <summary>
