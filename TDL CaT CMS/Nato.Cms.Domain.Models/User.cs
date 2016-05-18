@@ -155,7 +155,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The ID of the users account in ASP .NET Membership (which is used by Extranet Collaboration Manager).
+        /// Gets or sets the ID of the users account in ASP .NET Membership (which is used by Extranet Collaboration Manager).
         /// </summary>
         public Guid? AspNetMembershipId
         {
@@ -164,7 +164,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The last name of the user.
+        /// Gets or sets the last name of the user.
         /// </summary>
         [DisplayName("Last Name")]
         public string LastName
@@ -193,7 +193,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The first name of the user.
+        /// Gets or sets the first name of the user.
         /// </summary>
         [DisplayName("First Name")]
         public string FirstName
@@ -222,7 +222,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users full name.
+        /// Gets the users full name.
         /// </summary>
         public string FullName
         {
@@ -230,7 +230,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The status the user belongs to.
+        /// Gets or sets the status the user belongs to.
         /// </summary>
         public Statuses Status
         {
@@ -239,7 +239,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The sub status the user has within their main status (e.g. Military or Civilian).
+        /// Gets or sets the sub status the user has within their main status (e.g. Military or Civilian).
         /// </summary>
         public SubStatuses? SubStatus
         {
@@ -248,7 +248,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The organisation the user belongs to.
+        /// Gets or sets the organisation the user belongs to.
         /// </summary>
         public string Organisation
         {
@@ -276,7 +276,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users position within their company.
+        /// Gets or sets the users position within their company.
         /// </summary>
         public string Position
         {
@@ -304,7 +304,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The email address of the user.
+        /// Gets or sets the email address of the user.
         /// </summary>
         public string Email
         {
@@ -333,7 +333,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The additional email address of the user.
+        /// Gets or sets the additional email address of the user.
         /// </summary>
         public string AdditionalEmail
         {
@@ -363,7 +363,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users phone number in international format.
+        /// Gets or sets the users phone number in international format.
         /// </summary>
         public string Phone
         {
@@ -399,7 +399,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The <see cref="Phone"/> property formatted with the + symbol at the start.
+        /// Gets the <see cref="Phone"/> property formatted with the + symbol at the start.
         /// </summary>
         public string FormattedPhone
         {
@@ -407,7 +407,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users NSN/DSN number.
+        /// Gets or sets the users NSN/DSN number.
         /// </summary>
         public string NsnDsn
         {
@@ -445,7 +445,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The users fax number, in international format.
+        /// Gets or sets the users fax number, in international format.
         /// </summary>
         public string Fax
         {
@@ -483,7 +483,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The 1st line of the users address.
+        /// Gets or sets the 1st line of the users address.
         /// </summary>
         public string AddressLine1
         {
@@ -514,7 +514,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The 2nd line of the users address.
+        /// Gets or sets the 2nd line of the users address.
         /// </summary>
         public string AddressLine2
         {
@@ -545,7 +545,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The 3rd line of the users address.
+        /// Gets or sets the 3rd line of the users address.
         /// </summary>
         public string AddressLine3
         {
@@ -576,7 +576,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The city the user lives in
+        /// Gets or sets the city the user lives in.
         /// </summary>
         public string City
         {
@@ -604,7 +604,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The state of the users address.
+        /// Gets or sets the state of the users address.
         /// </summary>
         public string State
         {
@@ -634,7 +634,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The zip code of the users address.
+        /// Gets or sets the zip code of the users address.
         /// </summary>
         public string ZipCode
         {
@@ -662,7 +662,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Whether the user has Super User privileges or not.
+        /// Gets or sets a value indicating whether the user has Super User privileges or not.
         /// </summary>
         public bool SuperUser
         {
@@ -671,7 +671,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Token used when creating a user account.
+        /// Gets or sets the token used when creating a user account.
         /// </summary>
         public string CreationToken
         {
@@ -703,27 +703,27 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The NATO rank (or title) the user has.
+        /// Gets or sets the NATO rank (or title) the user has.
         /// </summary>
         public virtual NatoRankTitle NatoRankTitle { get; set; }
 
         /// <summary>
-        /// The users nationality.
+        /// Gets or sets the users nationality.
         /// </summary>
         public virtual Nation Nationality { get; set; }
 
         /// <summary>
-        /// The users country for their address.
+        /// Gets or sets the users country for their address.
         /// </summary>
         public virtual Nation Country { get; set; }
 
         /// <summary>
-        /// The participating entity the user is associated with.
+        /// Gets or sets the participating entity the user is associated with.
         /// </summary>
         public virtual DocumentOwner AssociatedBody { get; set; }
 
         /// <summary>
-        /// The NATO agency the user is a part of (if any).
+        /// Gets or sets the NATO agency the user is a part of (if any).
         /// </summary>
         public virtual NatoAgency NatoAgency { get; set; }
 
@@ -733,7 +733,7 @@ namespace Nato.Cms.Models.Domain
         public virtual OfficeSymbol OfficeSymbol { get; set; }
 
         /// <summary>
-        /// The accounts that belong to the user.
+        /// Gets or sets the accounts that belong to the user.
         /// </summary>
         public virtual ICollection<Account> Accounts { get; set; }
 
@@ -776,7 +776,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Gets or Sets the MilitaryService.
+        /// Gets or sets the MilitaryService.
         /// </summary>
         public virtual MilitaryService MilitaryService { get; set; }
     }
