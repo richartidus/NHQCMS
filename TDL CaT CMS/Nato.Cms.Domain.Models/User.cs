@@ -27,21 +27,6 @@ namespace Nato.Cms.Models.Domain
         public const int ADDRESS_MAX_LENGTH = 200;
 
         /// <summary>
-        /// Regular expression to validate for Alpha-Num-Spec
-        /// </summary>
-        private const string VALID_ALPHANUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z0-9.\s\-]+$";
-
-        /// <summary>
-        /// Regular expression to validate for Alpha-Space
-        /// </summary>
-        private const string VALID_ALPHASPACE_CHARACTERS_REGULAR_EXPRESSION = @"^[A-Za-z\s]+$";
-
-        /// <summary>
-        /// Regular expression to validate for Num-Spec
-        /// </summary>
-        private const string VALID_NUMSPEC_CHARACTERS_REGULAR_EXPRESSION = @"^[0-9\s\-]+$";
-
-        /// <summary>
         /// Regular expression for emails, using format from: http://stackoverflow.com/questions/16167983/best-regular-expression-for-email-validation-in-c-sharp
         /// </summary>
         private const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION =
