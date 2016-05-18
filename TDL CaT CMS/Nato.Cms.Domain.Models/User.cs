@@ -195,10 +195,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Gets the users full name.
         /// </summary>
-        public string FullName
-        {
-            get { return string.Format("{0} {1}", FirstName, LastName); }
-        }
+        public string FullName => $"{FirstName} {LastName}";
 
         /// <summary>
         /// Gets or sets the status the user belongs to.
@@ -364,10 +361,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Gets the <see cref="Phone"/> property formatted with the + symbol at the start.
         /// </summary>
-        public string FormattedPhone
-        {
-            get { return string.Format("+{0}", Phone); }
-        }
+        public string FormattedPhone => $"+{Phone}";
 
         /// <summary>
         /// Gets or sets the users NSN/DSN number.
@@ -718,7 +712,7 @@ namespace Nato.Cms.Models.Domain
         /// <returns></returns>
         public override string ToString()
         {
-            return string.Format("{0} {1} {2}, {3}", NatoRankTitle.Name, FirstName, LastName, Nationality.Abbreviation);
+            return $"{NatoRankTitle.Name} {FirstName} {LastName}, {Nationality.Abbreviation}";
         }
 
         /// <summary>
