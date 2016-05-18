@@ -687,6 +687,11 @@ namespace Nato.Cms.Models.Domain
         public virtual ICollection<Account> Accounts { get; set; }
 
         /// <summary>
+        /// Gets or sets the MilitaryService.
+        /// </summary>
+        public virtual MilitaryService MilitaryService { get; set; }
+
+        /// <summary>
         /// Gets the users participating entity.
         /// </summary>
         /// <returns>The associated body if they have one, otherwise returns their nationality.</returns>
@@ -723,10 +728,5 @@ namespace Nato.Cms.Models.Domain
         {
             return GetParticipatingEntity() is SupportStaff;
         }
-
-        /// <summary>
-        /// Gets or sets the MilitaryService.
-        /// </summary>
-        public virtual MilitaryService MilitaryService { get; set; }
     }
 }
