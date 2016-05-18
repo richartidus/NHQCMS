@@ -403,5 +403,20 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
             return mockRoleSetup;
         }
+
+        /// <summary>
+        /// Gets a mock repository for <see cref="OfficeSymbol"/> with samples.
+        /// </summary>
+        /// <returns>Mock for the repository.</returns>
+        public static Mock<GenericRepository<OfficeSymbol>> MockOfficeSymbolSetup()
+        {
+            var officeSymbols = new List<OfficeSymbol>
+            {
+                OfficeSymbolModels.GetValidOfficeSymbol()
+            };
+
+            return RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(officeSymbols);
+        }
     }
 }

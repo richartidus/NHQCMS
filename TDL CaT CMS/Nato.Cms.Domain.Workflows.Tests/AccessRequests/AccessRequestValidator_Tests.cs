@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.AccessRequests;
@@ -56,6 +57,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             m_UnitOfWorkMocker.RegisterMockRepository<User>(UnitOfWorkMocker.MockUserSetup().Object);
             m_UnitOfWorkMocker.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
             m_UnitOfWorkMocker.RegisterMockRepository(GetMockMilitaryServiceRepo().Object);
+            m_UnitOfWorkMocker.RegisterMockRepository(UnitOfWorkMocker.MockOfficeSymbolSetup().Object);
             _nationRepoEntities = new List<Nation>();
             _accountRepoEntities = new List<Account>();
             _groupRepoEntities = new List<Group>();
@@ -621,6 +623,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
             var result = validator.Validate();
 
+            Assert.IsFalse(result.IsValid);
             CollectionAssert.Contains(result.InvalidFields.Values, AccessRequestValidator.ErrorOfficeSymbolRequired);
         }
 
@@ -639,6 +642,45 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var result = validator.Validate();
 
             CollectionAssert.DoesNotContain(result.InvalidFields.Values, AccessRequestValidator.ErrorOfficeSymbolRequired);
+        }
+
+        /// <summary>
+        /// Ensures that validation fails if an invalid <see cref="IAccessRequest.OfficeSymbolId"/>
+        /// is provided.
+        /// </summary>
+        [TestMethod]
+        public void Validate_InvalidOfficeSymbol_Fails()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.Status = Statuses.NATO;
+            accessRequest.SubStatus = SubStatuses.Civilian;
+            accessRequest.OrganisationId = (int)NatoOrganisations.Other;
+            accessRequest.OfficeSymbolId = 99999; // This ID should not exist.
+
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            CollectionAssert.Contains(result.InvalidFields.Values, AccessRequestValidator.ErrorOfficeSymbolInvalid);
+        }
+
+        /// <summary>
+        /// Ensures that validation succeeds if <see cref="IAccessRequest.OfficeSymbolId"/> is set
+        /// to a valid value.
+        /// </summary>
+        [TestMethod]
+        public void Validate_NatoRequestValidOfficeSymbol_Valid()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.Status = Statuses.NATO;
+            accessRequest.SubStatus = SubStatuses.Civilian;
+            accessRequest.OrganisationId = (int)NatoOrganisations.Other;
+            accessRequest.OfficeSymbolId = OfficeSymbolModels.GetValidOfficeSymbol().Id;
+
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var result = validator.Validate();
+
+            Assert.IsTrue(result.IsValid);
         }
     }
 }

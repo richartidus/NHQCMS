@@ -116,6 +116,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorOfficeSymbolRequired = "Office Symbol is required.";
 
         /// <summary>
+        /// Error shown when Office Symbol is provided but is invalid.
+        /// </summary>
+        public const string ErrorOfficeSymbolInvalid = "Office Symbol is invalid.";
+
+        /// <summary>
         /// The request to be validated.
         /// </summary>
         private readonly IAccessRequest _accessRequest;
@@ -436,6 +441,19 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 _result.AddFieldError(
                     GetFieldName<IAccessRequest, int?>(field => field.OfficeSymbolId),
                     ErrorOfficeSymbolRequired);
+            }
+            else
+            {
+                var officeSymbolExists = _unitOfWork
+                    .GetRepository<OfficeSymbol>()
+                    .Get(officeSymbol => officeSymbol.Id == _accessRequest.OfficeSymbolId.Value)
+                    .Any();
+                if (!officeSymbolExists)
+                {
+                    _result.AddFieldError(
+                        GetFieldName<IAccessRequest, int?>(field => field.OfficeSymbolId),
+                        ErrorOfficeSymbolInvalid);
+                }
             }
         }
 
