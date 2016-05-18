@@ -58,19 +58,9 @@ namespace Nato.Cms.Models.Domain
         private string _addressLine3;
 
         /// <summary>
-        /// Member variable for <see cref="AspNetMembershipId"/> property
-        /// </summary>
-        private Guid? _aspNetMembershipId;
-
-        /// <summary>
         /// Member variable for <see cref="City"/> property
         /// </summary>
         private string _city = string.Empty;
-
-        /// <summary>
-        /// Member variable for <see cref="CreationToken"/> property
-        /// </summary>
-        private string _creationToken;
 
         /// <summary>
         /// Member variable for <see cref="Email"/> property
@@ -118,21 +108,6 @@ namespace Nato.Cms.Models.Domain
         private string _state;
 
         /// <summary>
-        /// Member variable for <see cref="Status"/> property
-        /// </summary>
-        private Statuses _status;
-
-        /// <summary>
-        /// Member variable for <see cref="SubStatus"/> property
-        /// </summary>
-        private SubStatuses? _subStatus;
-
-        /// <summary>
-        /// Member variable for <see cref="SuperUser"/> property
-        /// </summary>
-        private bool _superUser = false;
-
-        /// <summary>
         /// Member variable for <see cref="ZipCode"/> property
         /// </summary>
         private string _zipCode = string.Empty;
@@ -157,11 +132,7 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Gets or sets the ID of the users account in ASP .NET Membership (which is used by Extranet Collaboration Manager).
         /// </summary>
-        public Guid? AspNetMembershipId
-        {
-            get { return _aspNetMembershipId; }
-            set { _aspNetMembershipId = value; }
-        }
+        public Guid? AspNetMembershipId { get; set; }
 
         /// <summary>
         /// Gets or sets the last name of the user.
@@ -232,20 +203,12 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Gets or sets the status the user belongs to.
         /// </summary>
-        public Statuses Status
-        {
-            get { return _status; }
-            set { _status = value; }
-        }
+        public Statuses Status { get; set; }
 
         /// <summary>
         /// Gets or sets the sub status the user has within their main status (e.g. Military or Civilian).
         /// </summary>
-        public SubStatuses? SubStatus
-        {
-            get { return _subStatus; }
-            set { _subStatus = value; }
-        }
+        public SubStatuses? SubStatus { get; set; }
 
         /// <summary>
         /// Gets or sets the organisation the user belongs to.
@@ -664,20 +627,12 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Gets or sets a value indicating whether the user has Super User privileges or not.
         /// </summary>
-        public bool SuperUser
-        {
-            get { return _superUser; }
-            set { _superUser = value; }
-        }
+        public bool SuperUser { get; set; } = false;
 
         /// <summary>
         /// Gets or sets the token used when creating a user account.
         /// </summary>
-        public string CreationToken
-        {
-            get { return _creationToken; }
-            set { _creationToken = value; }
-        }
+        public string CreationToken { get; set; }
 
         /// <summary>
         /// Gets the NATO organisation the user is associated with (if any).
