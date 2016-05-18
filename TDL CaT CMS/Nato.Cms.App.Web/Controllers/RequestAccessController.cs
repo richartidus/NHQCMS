@@ -264,6 +264,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             model.Countries = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
+            model.OfficeSymbols = GetOfficeSymbolSelectList();
             model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
             model.SupportStaffs = GetSupportStaffSelectList();
 
@@ -323,6 +324,16 @@ namespace Nato.Cms.App.Web.Controllers
                     .OrderBy(supportStaff => supportStaff.Name),
                 "Id",
                 "Name");
+        }
+
+        /// <summary>
+        /// Gets an ordered list of NATO <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <returns>List of symbols ordered by alpha.</returns>
+        private SelectList GetOfficeSymbolSelectList()
+        {
+            var orderedOfficeSymbols = GetRepository<OfficeSymbol>().Get().OrderBy(officeSymbol => officeSymbol.Name);
+            return new SelectList(orderedOfficeSymbols, "Id", "Name");
         }
 
         /// <summary>

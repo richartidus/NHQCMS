@@ -152,6 +152,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public int? OrganisationId { get; set; }
 
         /// <summary>
+        /// Gets or sets the database ID of the <see cref="OfficeSymbol"/> the user uses.
+        /// </summary>
+        public int? OfficeSymbolId { get; set; }
+
+        /// <summary>
         /// Gets or sets the ID of the associated body the user is associated with.
         /// </summary>
         public int? AssociatedBodyId { get; set; }
@@ -239,6 +244,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             ZipCode = user.ZipCode;
             CountryId = user.Country.Id;
             OrganisationId = (int?)user.NatoOrganisation;
+            OfficeSymbolId = user.OfficeSymbol?.Id;
             AssociatedBodyId = user.AssociatedBody?.Id;
             NatoAgencyId = user.NatoAgency?.Id;
             MilitaryServiceId = user.MilitaryService?.Id;
