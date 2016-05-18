@@ -621,7 +621,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
             var result = validator.Validate();
 
-            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorOfficeSymbolRequired));
+            CollectionAssert.Contains(result.InvalidFields.Values, AccessRequestValidator.ErrorOfficeSymbolRequired);
         }
     }
 }
