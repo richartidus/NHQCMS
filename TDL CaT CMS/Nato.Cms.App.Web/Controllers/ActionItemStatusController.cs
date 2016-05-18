@@ -411,14 +411,14 @@ namespace Nato.Cms.App.Web.Controllers
             var documentsViewModel = new List<DocumentViewModel>();
             var user = GetCurrentUser();
             var documents = GetRepository<Document>().Get()
-                .Where(fr => fr.Originator.Id == user.GetParticipatingEntity().Id && !(fr is Ac322Document));
+                .Where(fr => fr.Originator.Id == user.GetParticipatingEntity().Id && !(fr is ImsDocument));
 
             foreach (var document in documents)
             {
                 var latestRevision = document.GetLatestRevision();
                 if (latestRevision != null)
                 {
-                    if (latestRevision.Meeting.GroupId == filter.DocumentGroup &&
+                    if (latestRevision.Meeting.Group.Id == filter.DocumentGroup &&
                         document.Type.Id == filter.DocumentType)
                     {
                         documentsViewModel.Add(
