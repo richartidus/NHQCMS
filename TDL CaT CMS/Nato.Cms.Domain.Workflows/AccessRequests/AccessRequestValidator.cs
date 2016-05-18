@@ -111,6 +111,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorIncorrectUserType = "User Type is incorrect.";
 
         /// <summary>
+        /// Error shown when Office Symbol is required but missing.
+        /// </summary>
+        public const string ErrorOfficeSymbolRequired = "Office Symbol is required.";
+
+        /// <summary>
         /// The request to be validated.
         /// </summary>
         private readonly IAccessRequest _accessRequest;
@@ -410,6 +415,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     break;
                 case Statuses.NATO:
                     ValidateNationalityFieldIsNato();
+                    ValidateOfficeSymbolField();
                     ValidateSubStatusField();
                     break;
                 default:
@@ -417,6 +423,19 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                         GetFieldName<IAccessRequest, Statuses?>(field => field.Status),
                         ErrorStatusInvalid);
                     break;
+            }
+        }
+
+        /// <summary>
+        /// Validates the state of the Office Symbol field.
+        /// </summary>
+        private void ValidateOfficeSymbolField()
+        {
+            if (!_accessRequest.OfficeSymbolId.HasValue)
+            {
+                _result.AddFieldError(
+                    GetFieldName<IAccessRequest, int?>(field => field.OfficeSymbolId),
+                    ErrorOfficeSymbolRequired);
             }
         }
 

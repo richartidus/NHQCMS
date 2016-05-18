@@ -191,6 +191,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
+            invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = null;
             var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
@@ -228,6 +229,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
+            invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = SubStatuses.Civilian;
             invalidModel.TitleId = null;
@@ -248,6 +250,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
+            invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = SubStatuses.Military;
             invalidModel.MilitaryServiceId = 1;
@@ -270,6 +273,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = (SubStatuses)3;
+            invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = 1;
             var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
 
@@ -325,6 +329,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = SubStatuses.Civilian;
+            invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = null;
             var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
 
@@ -344,6 +349,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = SubStatuses.Civilian;
+            invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = null;
             var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
@@ -440,6 +446,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = SubStatuses.Civilian;
+            invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = 1;
             invalidModel.GroupId = null;
             invalidModel.UserType = null;
@@ -598,6 +605,23 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var result = validator.Validate();
 
             Assert.IsFalse(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorNonNatoCommunity));
+        }
+
+        /// <summary>
+        /// Ensures that validation fails if <see cref="IAccessRequest.Status"/> is set to NATO
+        /// and <see cref="IAccessRequest.OfficeSymbolId"/> is null.
+        /// </summary>
+        [TestMethod]
+        public void Validate_NatoRequestMissingOfficeSymbol_Fails()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.Status = Statuses.NATO;
+            accessRequest.OfficeSymbolId = null;
+
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var result = validator.Validate();
+
+            Assert.IsTrue(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorOfficeSymbolRequired));
         }
     }
 }
