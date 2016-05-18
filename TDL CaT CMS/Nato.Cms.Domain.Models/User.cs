@@ -14,28 +14,28 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Maximum length for fields that store names.
         /// </summary>
-        public const int NAME_MAX_LENGTH = 50;
+        public const int NameMaxLength = 50;
 
         /// <summary>
         /// Maximum length for fields that store phone numbers.
         /// </summary>
-        public const int PHONE_MAX_LENGTH = 20;
+        public const int PhoneMaxLength = 20;
 
         /// <summary>
         /// Maximum length for fields that store address information.
         /// </summary>
-        public const int ADDRESS_MAX_LENGTH = 200;
+        public const int AddressMaxLength = 200;
 
         /// <summary>
         /// Regular expression for emails, using format from: http://stackoverflow.com/questions/16167983/best-regular-expression-for-email-validation-in-c-sharp
         /// </summary>
-        private const string VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION =
+        private const string ValidEmailCharactersRegularExpression =
             @"[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-zA-Z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?\.)+[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?";
 
         /// <summary>
         /// Regular expression for removing whitespace.
         /// </summary>
-        private const string REMOVE_WHITESPACE_REGULAR_EXPRESSION = @"\s+";
+        private const string RemoveWhitespaceRegularExpression = @"\s+";
 
         /// <summary>
         /// Member variable for <see cref="AdditionalEmail"/> property
@@ -182,9 +182,9 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Last Name cannot be empty.");
                 }
 
-                if (value.Length > NAME_MAX_LENGTH)
+                if (value.Length > NameMaxLength)
                 {
-                    throw new ArgumentException("Last name cannot exceed " + NAME_MAX_LENGTH + " characters.");
+                    throw new ArgumentException("Last name cannot exceed " + NameMaxLength + " characters.");
                 }
 
                 m_LastName = value;
@@ -211,9 +211,9 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("First Name cannot be empty.");
                 }
 
-                if (value.Length > NAME_MAX_LENGTH)
+                if (value.Length > NameMaxLength)
                 {
-                    throw new ArgumentException("First name cannot exceed " + NAME_MAX_LENGTH + " characters.");
+                    throw new ArgumentException("First name cannot exceed " + NameMaxLength + " characters.");
                 }
 
                 m_FirstName = value;
@@ -265,9 +265,9 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Organisation cannot be empty.");
                 }
 
-                if (value.Length > NAME_MAX_LENGTH)
+                if (value.Length > NameMaxLength)
                 {
-                    throw new ArgumentException("Organisation cannot exceed " + NAME_MAX_LENGTH + " characters.");
+                    throw new ArgumentException("Organisation cannot exceed " + NameMaxLength + " characters.");
                 }
 
                 m_Organisation = value;
@@ -293,9 +293,9 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Position cannot be empty.");
                 }
 
-                if (value.Length > NAME_MAX_LENGTH)
+                if (value.Length > NameMaxLength)
                 {
-                    throw new ArgumentException("Position cannot exceed " + NAME_MAX_LENGTH + " characters.");
+                    throw new ArgumentException("Position cannot exceed " + NameMaxLength + " characters.");
                 }
 
                 m_Position = value;
@@ -321,7 +321,7 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Email cannot be empty.");
                 }
 
-                var regex = new Regex(VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION);
+                var regex = new Regex(ValidEmailCharactersRegularExpression);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("Email contains invalid characters.");
@@ -346,7 +346,7 @@ namespace Nato.Cms.Models.Domain
                 if (!string.IsNullOrEmpty(value))
                 {
                     value = value.Trim();
-                    var regex = new Regex(VALID_EMAIL_CHARACTERS_REGULAR_EXPRESSION);
+                    var regex = new Regex(ValidEmailCharactersRegularExpression);
                     if (!regex.IsMatch(value))
                     {
                         throw new ArgumentException("Additional Email contains invalid characters.");
@@ -380,9 +380,9 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Phone cannot be empty.");
                 }
 
-                if (value.Length > PHONE_MAX_LENGTH)
+                if (value.Length > PhoneMaxLength)
                 {
-                    throw new ArgumentException("Phone cannot exceed " + PHONE_MAX_LENGTH + " characters.");
+                    throw new ArgumentException("Phone cannot exceed " + PhoneMaxLength + " characters.");
                 }
 
                 value = value.Replace(" ", string.Empty).Replace("+", string.Empty);
@@ -419,13 +419,13 @@ namespace Nato.Cms.Models.Domain
             {
                 if (!string.IsNullOrEmpty(value))
                 {
-                    var whitespaceRegex = new Regex(REMOVE_WHITESPACE_REGULAR_EXPRESSION);
+                    var whitespaceRegex = new Regex(RemoveWhitespaceRegularExpression);
                     whitespaceRegex.Replace(value, string.Empty);
 
-                    if (value.Length > PHONE_MAX_LENGTH)
+                    if (value.Length > PhoneMaxLength)
                     {
                         throw new ArgumentException(
-                            "NATO Communications Network cannot exceed " + PHONE_MAX_LENGTH + " characters.");
+                            "NATO Communications Network cannot exceed " + PhoneMaxLength + " characters.");
                     }
 
                     var regex = new Regex(CommonRegex.ALPHA_NUMERIC_HYPHEN_SPACE_REGULAR_EXPRESSION);
@@ -461,9 +461,9 @@ namespace Nato.Cms.Models.Domain
 
                     value = value.Replace(" ", string.Empty).Replace("+", string.Empty);
 
-                    if (value.Length > PHONE_MAX_LENGTH)
+                    if (value.Length > PhoneMaxLength)
                     {
-                        throw new ArgumentException("Fax cannot exceed " + PHONE_MAX_LENGTH + " characters.");
+                        throw new ArgumentException("Fax cannot exceed " + PhoneMaxLength + " characters.");
                     }
 
                     var regex = new Regex(CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION);
@@ -497,10 +497,10 @@ namespace Nato.Cms.Models.Domain
                 {
                     value = value.Trim();
 
-                    if (value.Length > ADDRESS_MAX_LENGTH)
+                    if (value.Length > AddressMaxLength)
                     {
                         throw new ArgumentException(
-                            "Address Line 1 cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                            "Address Line 1 cannot exceed " + AddressMaxLength + " characters.");
                     }
                 }
                 else
@@ -528,10 +528,10 @@ namespace Nato.Cms.Models.Domain
                 {
                     value = value.Trim();
 
-                    if (value.Length > ADDRESS_MAX_LENGTH)
+                    if (value.Length > AddressMaxLength)
                     {
                         throw new ArgumentException(
-                            "Address Line 2 cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                            "Address Line 2 cannot exceed " + AddressMaxLength + " characters.");
                     }
                 }
                 else
@@ -559,10 +559,10 @@ namespace Nato.Cms.Models.Domain
                 {
                     value = value.Trim();
 
-                    if (value.Length > ADDRESS_MAX_LENGTH)
+                    if (value.Length > AddressMaxLength)
                     {
                         throw new ArgumentException(
-                            "Address Line 3 cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                            "Address Line 3 cannot exceed " + AddressMaxLength + " characters.");
                     }
                 }
                 else
@@ -593,9 +593,9 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("City cannot be empty.");
                 }
 
-                if (value.Length > ADDRESS_MAX_LENGTH)
+                if (value.Length > AddressMaxLength)
                 {
-                    throw new ArgumentException("City cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                    throw new ArgumentException("City cannot exceed " + AddressMaxLength + " characters.");
                 }
 
                 m_City = value;
@@ -618,9 +618,9 @@ namespace Nato.Cms.Models.Domain
                 {
                     value = value.Trim();
 
-                    if (value.Length > ADDRESS_MAX_LENGTH)
+                    if (value.Length > AddressMaxLength)
                     {
-                        throw new ArgumentException("State cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                        throw new ArgumentException("State cannot exceed " + AddressMaxLength + " characters.");
                     }
                 }
                 else
@@ -651,9 +651,9 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("ZIP Code cannot be empty.");
                 }
 
-                if (value.Length > ADDRESS_MAX_LENGTH)
+                if (value.Length > AddressMaxLength)
                 {
-                    throw new ArgumentException("ZIP Code cannot exceed " + ADDRESS_MAX_LENGTH + " characters.");
+                    throw new ArgumentException("ZIP Code cannot exceed " + AddressMaxLength + " characters.");
                 }
 
                 m_ZipCode = value;
