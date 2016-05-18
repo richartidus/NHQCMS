@@ -47,7 +47,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Gets or sets the users sub status within their status (e.g. Military, Civilian).
         /// </summary>
-        public User.SubStatuses? SubStatus { get; set; }
+        public SubStatuses? SubStatus { get; set; }
 
         /// <summary>
         /// Gets or sets the users NATO Rank.

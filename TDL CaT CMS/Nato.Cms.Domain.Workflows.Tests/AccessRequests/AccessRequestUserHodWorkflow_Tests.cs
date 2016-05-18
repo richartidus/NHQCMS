@@ -147,7 +147,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void SubStatusOnNatoStatus_Test()
         {
-            const User.SubStatuses TEST_SUB_STATUSES = User.SubStatuses.Civilian;
+            const SubStatuses TEST_SUB_STATUSES = SubStatuses.Civilian;
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = Statuses.NATO;
@@ -168,7 +168,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void SubStatusOnNationalStatus_Test()
         {
-            const User.SubStatuses TEST_SUB_STATUSES = User.SubStatuses.Civilian;
+            const SubStatuses TEST_SUB_STATUSES = SubStatuses.Civilian;
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = Statuses.National;

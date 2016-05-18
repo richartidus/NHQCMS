@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the users sub-status within their status (e.g. Military, Civilian).
         /// </summary>
         [DisplayName("Mil / Civ")]
-        public User.SubStatuses? SubStatus { get; set; }
+        public SubStatuses? SubStatus { get; set; }
 
         /// <summary>
         /// Gets or sets the users NATO Rank.

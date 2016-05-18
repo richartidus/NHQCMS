@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Gets or sets the Status of the user within their primary status (e.g. Military, Civilian).
         /// </summary>
-        User.SubStatuses? SubStatus { get; set; }
+        SubStatuses? SubStatus { get; set; }
 
         /// <summary>
         /// Gets or sets the Database ID of the NATO Organisation the request is for.

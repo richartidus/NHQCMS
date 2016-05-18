@@ -102,7 +102,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             var country = UnitOfWork.GetRepository<Nation>().Get(request.CountryId);
 
             var militaryService =
-                (request.SubStatus == User.SubStatuses.Military)
+                (request.SubStatus == SubStatuses.Military)
                 ? UnitOfWork.GetRepository<MilitaryService>().Get(request.MilitaryServiceId.Value)
                 : null;
 
@@ -257,9 +257,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets the Sub Status value from the work flow request.
         /// </summary>
         /// <returns>Chosen sub status if it is required by status, null otherwise.</returns>
-        private User.SubStatuses? GetSubStatus(IAccessRequest request)
+        private SubStatuses? GetSubStatus(IAccessRequest request)
         {
-            var subStatus = default(User.SubStatuses?);
+            var subStatus = default(SubStatuses?);
 
             if (request.Status == Statuses.NATO || request.Status == Statuses.National)
             {

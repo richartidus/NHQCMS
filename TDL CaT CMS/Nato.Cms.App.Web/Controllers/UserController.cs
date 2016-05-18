@@ -946,7 +946,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var rankOrTitle = GetRepository<NatoRankTitle>().Get(GetRankTitleId(model));
 
-            if (model.SubStatus == Cms.Models.Domain.User.SubStatuses.Military)
+            if (model.SubStatus == SubStatuses.Military)
             {
                 var militaryService = model.MilitaryServiceId != null
                     ? GetRepository<MilitaryService>().Get(model.MilitaryServiceId.Value)

@@ -12,16 +12,6 @@ namespace Nato.Cms.Models.Domain
     public class User : DataStoreEntityBase
     {
         /// <summary>
-        /// The sub sector the person belongs to. Used when sector is set to National or NATO.
-        /// </summary>
-        public enum SubStatuses
-        {
-            Military = 0,
-
-            Civilian = 1
-        }
-
-        /// <summary>
         /// Maximum length for fields that store names.
         /// </summary>
         public const int NAME_MAX_LENGTH = 50;

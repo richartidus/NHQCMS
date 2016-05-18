@@ -450,21 +450,21 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             switch (_accessRequest.SubStatus)
             {
-                case User.SubStatuses.Civilian:
+                case SubStatuses.Civilian:
                     ValidateTitleField();
                     break;
-                case User.SubStatuses.Military:
+                case SubStatuses.Military:
                     ValidateMilitaryServiceField();
                     ValidateRankField();
                     break;
                 case null:
                     _result.AddFieldError(
-                        GetFieldName<IAccessRequest, User.SubStatuses?>(field => field.SubStatus),
+                        GetFieldName<IAccessRequest, SubStatuses?>(field => field.SubStatus),
                         ErrorSubstatusRequired);
                     break;
                 default:
                     _result.AddFieldError(
-                        GetFieldName<IAccessRequest, User.SubStatuses?>(field => field.SubStatus),
+                        GetFieldName<IAccessRequest, SubStatuses?>(field => field.SubStatus),
                         ErrorSubstatusInvalid);
                     break;
             }
