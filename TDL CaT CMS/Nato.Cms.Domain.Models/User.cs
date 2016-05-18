@@ -138,16 +138,17 @@ namespace Nato.Cms.Models.Domain
         private string _zipCode = string.Empty;
 
         /// <summary>
-        /// Constructor for Mock
+        /// Initializes a new instance of the <see cref="User"/> class.
         /// </summary>
+        /// <remarks>Constructor for Mock.</remarks>
         public User()
         {
         }
 
         /// <summary>
-        /// constructor
+        /// Initializes a new instance of the <see cref="User"/> class.
         /// </summary>
-        /// <param name="id"></param>
+        /// <param name="id">Database ID for the user.</param>
         public User(int id)
             : base(id)
         {
