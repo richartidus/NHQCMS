@@ -18,6 +18,11 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class CommunityController : StandardMvcControllerBase<CommunityViewModel, Community>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CommunityController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger used to log information.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public CommunityController(
             ILogger logger,
             UnitOfWork unitOfWork)
