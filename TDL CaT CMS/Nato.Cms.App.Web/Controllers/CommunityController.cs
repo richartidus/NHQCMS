@@ -5,6 +5,9 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Services.CommunityServices;
+using Nato.Cms.Domain.Services.Exceptions;
+using Nato.Cms.App.Web.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -167,6 +170,32 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Post back action for adding a new <see cref="Community"/>.
+        /// </summary>
+        /// <param name="viewModel">Data from the view.</param>
+        /// <returns>Back to the Index page if the operation was successful. If not, the New page is shown
+        /// once more, with model errors.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public override ActionResult New(CommunityViewModel viewModel)
+        {
+            ActionResult returnResult = View(viewModel);
+            var service = new CommunityService(UnitOfWork);
+            var domainModel = ConvertToDomainModel(viewModel);
+            try
+            {
+                service.SaveCommunity(domainModel);
+                returnResult = RedirectToAction("Index");
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+
+            return returnResult;
         }
     }
 }
