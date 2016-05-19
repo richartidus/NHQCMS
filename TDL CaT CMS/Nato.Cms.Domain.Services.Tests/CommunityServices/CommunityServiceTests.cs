@@ -124,6 +124,27 @@ namespace Nato.Cms.Domain.Services.Tests.CommunityServices
         }
 
         /// <summary>
+        /// Ensures that when a Community is in a valid state and the Save operation is called, the Community is
+        /// saved as intended.
+        /// </summary>
+        [TestMethod]
+        public void SaveCommunity_GivenCommunity_SavesCommunity()
+        {
+            var savedCommunity = default(Community);
+            var mockUnitOfWork = GetTestUnitOfWork();
+            var communityToSave = new Community("Example Unique Community", "EUC", 4);
+            var service = new CommunityService(mockUnitOfWork.Object);
+
+            mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Community>()
+            .Save(It.IsAny<Community>()))
+            .Callback<Community>((community) => savedCommunity = community);
+
+            service.SaveCommunity(communityToSave);
+
+            Assert.AreEqual(communityToSave.Id, savedCommunity.Id);
+        }
+
+        /// <summary>
         /// Create and return a test unit of work for use within tests.
         /// </summary>
         /// <returns>Test unit of work for use within tests.</returns>
