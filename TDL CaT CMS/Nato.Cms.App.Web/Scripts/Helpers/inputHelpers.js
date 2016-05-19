@@ -123,7 +123,8 @@ var inputHelpers = {
         /// <summary>Checks with jQuery validate to see if the passed form is valid.</summary>
         /// <param name="form" type="object">jQuery object of the form to validate.</param>
 
-        return form.validate().errorList.length === 0;
+        form.validate();
+        return form.valid();
     },
 
     disableForm: function (form) {
