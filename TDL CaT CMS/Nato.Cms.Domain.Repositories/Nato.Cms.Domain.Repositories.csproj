@@ -74,6 +74,7 @@
     <Compile Include="CmsDbContextFactory.cs" />
     <Compile Include="Constants\MeetingManagementConstants.cs" />
     <Compile Include="Conventions\DateConvention.cs" />
+    <Compile Include="Exceptions\EntityExistsException.cs" />
     <Compile Include="Extensions\AccountPermissionRepository.cs" />
     <Compile Include="Extensions\AccountRepository.cs" />
     <Compile Include="Extensions\DocumentOwnerRepository.cs" />
