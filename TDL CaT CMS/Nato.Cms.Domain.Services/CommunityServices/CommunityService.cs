@@ -62,7 +62,7 @@ namespace Nato.Cms.Domain.Services.CommunityServices
         private bool AbbreviationExists(Community communityToExclude)
         {
             return _unitOfWork.GetRepository<Community>()
-                .Get(community => community.Abbreviation.ToLower() == community.Abbreviation.ToLower())
+                .Get(community => community.Abbreviation.ToLower() == communityToExclude.Abbreviation.ToLower())
                 .Where(community => community.Id != communityToExclude.Id)
                 .Any();
         }
