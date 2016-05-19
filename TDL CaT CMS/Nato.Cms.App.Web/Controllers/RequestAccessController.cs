@@ -9,17 +9,16 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Helpers;
-using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Workflows.AccessRequests;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
-using CmsUser = Nato.Cms.Models.Domain.User;
 using Nato.Cms.Domain.Services.RequestAccessService;
 using Nato.Cms.Domain.Services.SupportStaffServices;
+using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Logging;
+using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
