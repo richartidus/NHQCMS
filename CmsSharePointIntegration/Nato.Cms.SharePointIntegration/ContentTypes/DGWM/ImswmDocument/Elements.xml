@@ -7,7 +7,7 @@
       <FieldRef ID="{009cac83-fd41-4cda-84b0-abefea234206}" DisplayName="Silence Procedure" Required="TRUE" Name="SilenceProcedure" />
       <FieldRef ID="{474bb98e-2a4e-4c9c-a6f8-d73c6d1f7499}" DisplayName="Action Officer Name" Required="TRUE" Name="ActionOfficerName" />
       <FieldRef ID="{00659311-bc34-4e43-ae1e-91e1ff92630b}" DisplayName="Downgrade Instructions" Required="TRUE" Name="DowngradeInstructions" />
-      <FieldRef ID="{ef2187b6-dfb2-4784-ac73-0e0bdd023ed0}" DisplayName="Addressee" Required="TRUE" Name="Addressee" />
+      <FieldRef ID="{ef2187b6-dfb2-4784-ac73-0e0bdd023ed0}" DisplayName="Addressee" Required="FALSE" Name="Addressee" />
       <FieldRef ID="{35178792-1cdb-40f7-b343-993d148301d3}" DisplayName="Document References" Required="FALSE" Name="DocumentReferences" />
       <FieldRef ID="{883f40f6-911a-432b-9ccc-d1dc3923b23d}" DisplayName="Signature Block" Required="TRUE" Name="SignatureBlock" />
       <FieldRef ID="{6f30e42d-1f08-4bda-8dca-c6ecd4743434}" DisplayName="Document Enclosures" Required="FALSE" Name="DocumentEnclosures" />
