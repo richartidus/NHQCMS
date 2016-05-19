@@ -23,6 +23,7 @@ using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.Exceptions;
+using Nato.Cms.Domain.Repositories.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {

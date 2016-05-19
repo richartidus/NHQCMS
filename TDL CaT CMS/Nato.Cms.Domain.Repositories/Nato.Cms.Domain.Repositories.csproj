@@ -89,7 +89,7 @@
     <Compile Include="Extensions\SectionRepository.cs" />
     <Compile Include="Extensions\UserRepository.cs" />
     <Compile Include="GenericRepository.cs" />
-    <Compile Include="EntityNotFoundException.cs" />
+    <Compile Include="Exceptions\EntityNotFoundException.cs" />
     <Compile Include="IRepository.cs" />
     <Compile Include="ITransaction.cs" />
     <Compile Include="Migrations\201408191627084_InitialCreate.cs" />

@@ -4,6 +4,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Repositories.Exceptions;
 
 namespace Nato.Cms.Domain.Repositories.Tests.Extensions
 {

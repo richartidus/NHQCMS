@@ -29,6 +29,7 @@ using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Models.Domain.Group;
+using Nato.Cms.Domain.Repositories.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {

@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Repositories.Exceptions;
 
 namespace Nato.Cms.Domain.Repositories.Extensions
 {

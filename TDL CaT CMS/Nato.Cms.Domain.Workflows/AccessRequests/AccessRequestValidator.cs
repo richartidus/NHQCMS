@@ -7,6 +7,7 @@ using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Domain.Services.RequestAccessService;
 using System.Collections.Generic;
+using Nato.Cms.Domain.Repositories.Exceptions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
