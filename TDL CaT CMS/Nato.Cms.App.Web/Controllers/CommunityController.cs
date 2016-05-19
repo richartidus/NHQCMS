@@ -8,6 +8,7 @@ using Nato.Cms.Models.Domain;
 using Nato.Cms.Domain.Services.CommunityServices;
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.App.Web.Extensions;
+using System;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -50,6 +51,68 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New()
         {
             return View("New", new CommunityViewModel());
+        }
+
+        /// <summary>
+        /// Deletes a community if it is not a NATO community.
+        /// </summary>
+        /// <param name="model">Community to delete.</param>
+        /// <returns>View containing result of deletion.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public override ActionResult Delete(CommunityViewModel model)
+        {
+            var result = default(ActionResult);
+
+            var isNatoCommunity = GetRepository<Community>().Get(
+                community =>
+                    community.Id == model.Id &&
+                    community.IsNatoCommunity)
+                .Any();
+
+            if (isNatoCommunity)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "This community is required by the system and cannot be deleted.");
+                result = View("Delete", model);
+            }
+            else
+            {
+                result = base.Delete(model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Post back action for adding a new <see cref="Community"/>.
+        /// </summary>
+        /// <param name="viewModel">Data from the view.</param>
+        /// <returns>Back to the Index page if the operation was successful. If not, the New page is shown
+        /// once more, with model errors.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public override ActionResult New(CommunityViewModel viewModel)
+        {
+            ActionResult returnResult = View(viewModel);
+            var service = new CommunityService(UnitOfWork);
+            var domainModel = ConvertToDomainModel(viewModel);
+            try
+            {
+                service.SaveCommunity(domainModel);
+                returnResult = RedirectToAction("Index");
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+            catch (Exception exception)
+            {
+                ModelState.AddModelError(string.Empty, exception.Message);
+            }
+
+            return returnResult;
         }
 
         /// <summary>
@@ -138,64 +201,6 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return viewModel;
-        }
-
-        /// <summary>
-        /// Deletes a community if it is not a NATO community.
-        /// </summary>
-        /// <param name="model">Community to delete.</param>
-        /// <returns>View containing result of deletion.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public override ActionResult Delete(CommunityViewModel model)
-        {
-            var result = default(ActionResult);
-
-            var isNatoCommunity = GetRepository<Community>().Get(
-                community =>
-                    community.Id == model.Id &&
-                    community.IsNatoCommunity)
-                .Any();
-
-            if (isNatoCommunity)
-            {
-                ModelState.AddModelError(
-                    string.Empty,
-                    "This community is required by the system and cannot be deleted.");
-                result = View("Delete", model);
-            }
-            else
-            {
-                result = base.Delete(model);
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Post back action for adding a new <see cref="Community"/>.
-        /// </summary>
-        /// <param name="viewModel">Data from the view.</param>
-        /// <returns>Back to the Index page if the operation was successful. If not, the New page is shown
-        /// once more, with model errors.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public override ActionResult New(CommunityViewModel viewModel)
-        {
-            ActionResult returnResult = View(viewModel);
-            var service = new CommunityService(UnitOfWork);
-            var domainModel = ConvertToDomainModel(viewModel);
-            try
-            {
-                service.SaveCommunity(domainModel);
-                returnResult = RedirectToAction("Index");
-            }
-            catch (ModelInvalidException exception)
-            {
-                ModelState.AddModelErrors(exception.ModelErrors);
-            }
-
-            return returnResult;
         }
     }
 }
