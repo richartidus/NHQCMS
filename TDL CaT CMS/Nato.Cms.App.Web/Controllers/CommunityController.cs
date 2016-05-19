@@ -5,7 +5,6 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
-using System;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -165,32 +164,6 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 result = base.Delete(model);
-            }
-
-            return result;
-        }
-
-        public override ActionResult New(CommunityViewModel model)
-        {
-            var result = default(ActionResult);
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    var entity = ConvertToDomainModel(model);
-                    GetRepository<Community>().Save(entity);
-                    result = RedirectToAction("Index");
-                }
-                catch (Exception ex)
-                {
-                    result = View(model);
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-            else
-            {
-                result = View(model);
             }
 
             return result;

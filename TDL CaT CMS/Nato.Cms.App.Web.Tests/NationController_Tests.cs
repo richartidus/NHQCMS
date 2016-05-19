@@ -13,7 +13,6 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Models.Domain.Tests.MockModels;
-using Nato.Cms.Domain.Repositories.Exceptions;
 
 namespace Nato.Cms.App.Web.Tests
 {

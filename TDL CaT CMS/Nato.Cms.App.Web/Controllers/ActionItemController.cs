@@ -13,7 +13,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Domain.Repositories.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {

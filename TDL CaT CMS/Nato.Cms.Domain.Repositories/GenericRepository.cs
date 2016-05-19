@@ -5,7 +5,6 @@ using System.Linq;
 using System.Linq.Expressions;
 using LinqKit;
 using Nato.Cms.Models.Domain;
-using Nato.Cms.Domain.Repositories.Exceptions;
 
 namespace Nato.Cms.Domain.Repositories
 {

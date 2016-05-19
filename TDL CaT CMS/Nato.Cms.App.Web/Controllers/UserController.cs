@@ -26,7 +26,6 @@ using Nato.Cms.Models.Domain.Extensions;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Models.Domain.Group;
 using User = Nato.Cms.Models.Domain.User;
-using Nato.Cms.Domain.Repositories.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {

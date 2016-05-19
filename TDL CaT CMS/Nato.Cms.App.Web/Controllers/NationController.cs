@@ -9,7 +9,6 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Models.Domain;
 using System.Collections.Generic;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Domain.Repositories.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {

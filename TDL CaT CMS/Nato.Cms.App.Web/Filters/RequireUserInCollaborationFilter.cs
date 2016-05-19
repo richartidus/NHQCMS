@@ -7,7 +7,6 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories.Exceptions;
 
 namespace Nato.Cms.App.Web.Filters
 {
