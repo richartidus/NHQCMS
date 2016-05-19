@@ -114,6 +114,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 LastName = request.LastName,
                 FirstName = request.FirstName,
                 Nationality = nationality,
+                OfficeSymbol = GetOfficeSymbol(request.OfficeSymbolId),
                 AssociatedBody = GetAssociatedBodyFromRequest(request),
                 NatoAgency = GetNatoAgency(request.OrganisationId),
                 MilitaryService = militaryService,
@@ -134,6 +135,23 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             };
 
             return userModel;
+        }
+
+        /// <summary>
+        /// Gets the office symbol for the passed ID.
+        /// </summary>
+        /// <param name="officeSymbolId">Database ID of the office symbol to retrieve.</param>
+        /// <returns>Associated office symbol or null if ID is null.</returns>
+        private OfficeSymbol GetOfficeSymbol(int? officeSymbolId)
+        {
+            var officeSymbol = default(OfficeSymbol);
+
+            if (officeSymbolId.HasValue)
+            {
+                officeSymbol = UnitOfWork.GetRepository<OfficeSymbol>().Get(officeSymbolId.Value);
+            }
+
+            return officeSymbol;
         }
 
         /// <summary>
