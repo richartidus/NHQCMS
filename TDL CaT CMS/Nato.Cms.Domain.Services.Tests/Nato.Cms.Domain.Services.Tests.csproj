@@ -82,7 +82,6 @@
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Builders\LogEntryQueryBuilderTests.cs" />
-    <Compile Include="CommunityServices\CommunityServiceTests.cs" />
     <Compile Include="DeleteImsHeaderLogoTests.cs" />
     <Compile Include="DocumentConversionServiceTests\DocumentConversionServiceTests.cs" />
     <Compile Include="DocumentService\CollaborationServiceTests.cs" />
