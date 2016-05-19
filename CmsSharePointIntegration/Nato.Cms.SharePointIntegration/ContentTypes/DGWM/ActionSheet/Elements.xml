@@ -6,7 +6,7 @@
       <FieldRef ID="{883f40f6-911a-432b-9ccc-d1dc3923b23d}" DisplayName="Signature Block" Required="TRUE" Name="SignatureBlock" />
       <FieldRef ID="{474bb98e-2a4e-4c9c-a6f8-d73c6d1f7499}" DisplayName="Action Officer Name" Required="TRUE" Name="ActionOfficerName" />
       <FieldRef ID="{7b56854f-3efd-4703-a39f-c3455880e604}" DisplayName="Originator" Required="TRUE" Name="Originator" />
-      <FieldRef ID="{ef2187b6-dfb2-4784-ac73-0e0bdd023ed0}" DisplayName="Addressee" Required="TRUE" Name="Addressee" />
+      <FieldRef ID="{ef2187b6-dfb2-4784-ac73-0e0bdd023ed0}" DisplayName="Addressee" Required="FALSE" Name="Addressee" />
       <FieldRef ID="{650ea749-fd01-4c47-862c-3a04f3007dd2}" DisplayName="Seen By" Required="FALSE" Name="SeenBy" />
       <FieldRef ID="{1e7c4e9c-c348-4fe1-b1cd-2457aa8d5ed3}" DisplayName="Concurrence By" Required="FALSE" Name="ConcurrenceBy" />
       <FieldRef ID="{ebba1ca4-ca60-41e1-bf75-efde02bce8d8}" DisplayName="Input From" Required="FALSE" Name="InputFrom" />
