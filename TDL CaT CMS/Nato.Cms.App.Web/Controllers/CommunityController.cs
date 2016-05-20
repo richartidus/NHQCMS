@@ -19,6 +19,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class CommunityController : StandardMvcControllerBase<CommunityViewModel, Community>
     {
         /// <summary>
+        /// Service for interaction with <see cref="Community"/> entities.
+        /// </summary>
+        private readonly CommunityService _communityService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="CommunityController"/> class.
         /// </summary>
         /// <param name="logger">Logger used to log information.</param>
@@ -28,6 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _communityService = new CommunityService(unitOfWork);
         }
 
         /// <summary>
