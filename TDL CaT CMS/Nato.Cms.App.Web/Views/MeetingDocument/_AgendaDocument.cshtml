@@ -88,7 +88,7 @@
                 {
                     if (actionItem.ItemWasAddedAtMeeting(Model.FirstOrDefault().Meeting))
                     {
-                        <li>
+                        <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
                             <strong>
                                 New @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
                             </strong>
@@ -96,7 +96,7 @@
                     }
                     else
                     {
-                        <li>
+                        <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
                             @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
                         </li>
                     }
