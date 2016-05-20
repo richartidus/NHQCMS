@@ -106,12 +106,34 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public override ActionResult New(CommunityViewModel viewModel)
         {
+            return SaveCommunity(viewModel);
+        }
+
+        /// <summary>
+        /// Post back action for updating an existing <see cref="Community"/>.
+        /// </summary>
+        /// <param name="viewModel">Data from the view.</param>
+        /// <returns>Back to the Index page if the operation was successful. If not, the Update page is shown
+        /// once more, with model errors.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public override ActionResult Update(CommunityViewModel viewModel)
+        {
+            return SaveCommunity(viewModel);
+        }
+
+        /// <summary>
+        /// Save the community, returning the result of the operation.
+        /// </summary>
+        /// <param name="viewModel">View model containing new or existing community to update.</param>
+        /// <returns>Result of the save operation.</returns>
+        private ActionResult SaveCommunity(CommunityViewModel viewModel)
+        {
             ActionResult returnResult = View(viewModel);
-            var service = new CommunityService(UnitOfWork);
             var domainModel = ConvertToDomainModel(viewModel);
             try
             {
-                service.SaveCommunity(domainModel);
+                _communityService.SaveCommunity(domainModel);
                 returnResult = RedirectToAction("Index");
             }
             catch (ModelInvalidException exception)
@@ -193,7 +215,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Community entity.</returns>
         protected override Community ConvertToDomainModel(CommunityViewModel viewModel)
         {
-            var community = new Community(viewModel.Name, viewModel.Abbreviation, viewModel.Id);
+            var community = default(Community);
+            try
+            {
+                community = UnitOfWork.GetRepository<Community>().Get(viewModel.Id);
+                community.Name = viewModel.Name;
+                community.Abbreviation = viewModel.Abbreviation;
+            }
+            catch (EntityNotFoundException)
+            {
+                community = new Community(viewModel.Name, viewModel.Abbreviation, viewModel.Id);
+            }
+
             return community;
         }
 
