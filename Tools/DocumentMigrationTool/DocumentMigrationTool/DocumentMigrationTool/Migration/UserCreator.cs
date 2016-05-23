@@ -58,8 +58,8 @@ namespace DocumentMigrationTool.Migration
                     State = "Flanders",
                     Country = country,
                     Nationality = nationality,
-                    Status = User.Statuses.NATO,
-                    SubStatus = User.SubStatuses.Military,
+                    Status = Statuses.NATO,
+                    SubStatus = SubStatuses.Military,
                     NatoRankTitle = rankTitle
                 };
                 Repositories.GetRepository<User>().Save(cmsUser);
