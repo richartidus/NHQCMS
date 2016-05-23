@@ -22,7 +22,6 @@ namespace Nato.Cms.App.Web.Models
         [DataType(DataType.Password)]
         [Compare("NewPassword", ErrorMessage = "The password and confirmation password do not match.")]
         [Display(Name = "Confirm Password")]
-        [MinLengthIgnoreWhitespace(8)]
         public string ConfirmPassword { get; set; }
     }
 }
