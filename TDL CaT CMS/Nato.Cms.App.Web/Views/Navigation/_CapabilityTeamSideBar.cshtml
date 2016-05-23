@@ -4,16 +4,22 @@
 {
     if (!string.IsNullOrEmpty(Model.GroupLogo))
     {
-        <img src="~/Content/img/GroupLogos/@Model.GroupLogo" alt="Logo"/>
+        <a href="@Url.Action("Index", "Group", new { id = Model.GroupId })">
+            <img src="~/Content/img/GroupLogos/@Model.GroupLogo" alt="Logo" />
+        </a>
     }
     else
     {
-        <img src="~/Content/img/C3_Staff.png" alt="C3S Logo"/>
+        <a href="@Url.Action("Index", "Group", new { id = Model.GroupId })">
+            <img src="~/Content/img/C3_Staff.png" alt="C3S Logo" />
+        </a>
     }
 }
 else
 {
-    <img src="~/Content/img/C3_Staff.png" alt="C3S Logo"/>
+    <a href="@Url.Action("Index", "Home")">
+        <img src="~/Content/img/C3_Staff.png" alt="C3S Logo" />
+    </a>
 }
 
 @if (Model != null)
