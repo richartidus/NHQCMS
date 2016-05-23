@@ -128,6 +128,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 _userPasswordReset.ResetPassword(viewModel.NewPassword, viewModel.Key);
             }
+            else
+            {
+                return View(viewModel);
+            }
 
             return RedirectToAction("Login", "User");
         }
