@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using Nato.Cms.App.Web.Filters;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace Nato.Cms.App.Web.Models
@@ -42,7 +43,6 @@ namespace Nato.Cms.App.Web.Models
         [Compare(
             "NewPassword",
             ErrorMessage = "The New Password and Confirm New Password fields do not match.")]
-        [MinLength(MinLength, ErrorMessage = MinLengthMessage)]
         public string ConfirmNewPassword { get; set; }
     }
 }
