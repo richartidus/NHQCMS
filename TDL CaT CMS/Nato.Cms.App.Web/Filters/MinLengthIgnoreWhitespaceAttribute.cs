@@ -23,14 +23,19 @@ namespace Nato.Cms.App.Web.Filters
         /// <returns>Boolean value as to whether the text provided is of a valid length.</returns>
         public override bool IsValid(object value)
         {
-            var value2 = value as string;
-            if (value == null)
+            bool isValid = false;
+            var textValue = value as string;
+
+            if (textValue == null)
             {
                 ErrorMessage = "Value is not a valid text value.";
-                return false;
+            }
+            else
+            {
+                isValid = textValue.Length == Length;
             }
 
-            return value2.Length == Length;
+            return textValue.Length == Length;
         }
     }
 }
