@@ -81,7 +81,7 @@ namespace Nato.Cms.Domain.Services.CommunityServices
 
             if (AbbreviationExists(community))
             {
-                modelErrors.Add(nameof(community.Abbreviation), $"A Community with the abbreviation '{community.Abbreviation} already exists.");
+                modelErrors.Add(nameof(community.Abbreviation), $"A Community with the abbreviation '{community.Abbreviation}' already exists.");
             }
 
             if (modelErrors.Any())
