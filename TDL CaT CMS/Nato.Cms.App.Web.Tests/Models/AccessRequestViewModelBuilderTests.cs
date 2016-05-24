@@ -5,6 +5,7 @@ using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Models
@@ -178,6 +179,33 @@ namespace Nato.Cms.App.Web.Tests.Models
         }
 
         /// <summary>
+        /// Ensures that <see cref="AccessRequestViewModelBuilder.Build"/> populates the
+        /// <see cref="AccessRequestViewModel.Organisations"/> property.
+        /// </summary>
+        [TestMethod]
+        public void Build_ValidBuilderState_PopulatesOrganisationsSelectList()
+        {
+            var builder = GetBuilderWithMockedUnitOfWork();
+            builder.SetViewModel(new AccessRequestViewModel());
+            var viewModel = builder.Build();
+
+            CollectionAssert.Contains(
+                viewModel.Organisations.Select(item => item.Value).ToList(),
+                NatoAgencyModels.GetValidNatoAgency().Id.ToString());
+            CollectionAssert.Contains(
+                viewModel.Organisations.Select(selectListItem => selectListItem.Text).ToList(),
+                NatoAgencyModels.GetValidNatoAgency().Name);
+
+            // Builder should also add NHQC3S agency to list, assert it's there.
+            CollectionAssert.Contains(
+                viewModel.Organisations.Select(item => item.Value).ToList(),
+                ((int)NatoOrganisations.NHQC3S).ToString());
+            CollectionAssert.Contains(
+                viewModel.Organisations.Select(selectListItem => selectListItem.Text).ToList(),
+                NatoOrganisations.NHQC3S.ToString());
+        }
+
+        /// <summary>
         /// Creates a new instance of <see cref="AccessRequestViewModelBuilder"/> using a
         /// mocked <see cref="UnitOfWork"/>.
         /// </summary>
@@ -190,6 +218,7 @@ namespace Nato.Cms.App.Web.Tests.Models
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoRankTitleSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockOfficeSymbolSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoAgencySetup().Object);
 
             return new AccessRequestViewModelBuilder(mockUnitOfWork.Object);
         }

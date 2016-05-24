@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -85,6 +86,7 @@ namespace Nato.Cms.App.Web.Models.Users
             _viewModel.Ranks = GetTitleOrRankSelectLists(NatoRankTitle.RankTitle.Rank);
             _viewModel.Countries = GetCountriesSelectList();
             _viewModel.OfficeSymbols = GetOfficeSymbolSelectList();
+            _viewModel.Organisations = GetOrganisationsSelectList();
         }
 
         /// <summary>
@@ -157,6 +159,21 @@ namespace Nato.Cms.App.Web.Models.Users
                 _unitOfWork.GetRepository<OfficeSymbol>().Get().OrderBy(officeSymbol => officeSymbol.Name),
                 "Id",
                 "Name");
+        }
+
+        /// <summary>
+        /// Gets a select list of NATO agencies from the DB with the NHQC3S organisation added to it.
+        /// </summary>
+        /// <returns>List of NATO agencies.</returns>
+        private SelectList GetOrganisationsSelectList()
+        {
+            var organisations = _unitOfWork.GetRepository<NatoAgency>().Get().ToList();
+
+            var nhqc3sBody = new NatoBody("NHQC3S", (int)NatoOrganisations.NHQC3S);
+            organisations.Add(new NatoAgency("NHQC3S", nhqc3sBody, (int)NatoOrganisations.NHQC3S));
+
+            organisations = organisations.OrderBy(natoBody => natoBody.Name).ToList();
+            return new SelectList(organisations, "Id", "Name");
         }
     }
 }
