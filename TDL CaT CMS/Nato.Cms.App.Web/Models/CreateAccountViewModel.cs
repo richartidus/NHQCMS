@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [DataType(DataType.Password)]
         [Display(Name = "New Password")]
-        [MinLengthIgnoreWhitespace(User.PasswordMinimumlength, ErrorMessage = "The new password must have a minimum length of '{1}'.")]
+        [MinLength(User.PasswordMinimumlength, ErrorMessage = "The new password must have a minimum length of '{1}'.")]
         public string NewPassword { get; set; }
 
         /// <summary>
