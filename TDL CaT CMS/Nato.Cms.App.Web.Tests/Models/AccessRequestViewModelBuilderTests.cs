@@ -243,6 +243,26 @@ namespace Nato.Cms.App.Web.Tests.Models
                 MilitaryServiceModel.GetValidMilitaryService(1).Name);
         }
 
+        /// <summary>
+        /// Ensures that <see cref="AccessRequestViewModelBuilder.Build"/> populates the
+        /// <see cref="AccessRequestViewModel.Nationalities"/> property.
+        /// </summary>
+        [TestMethod]
+        public void Build_ValidBuilderState_PopulatesNationalitiesList()
+        {
+            var builder = GetBuilderWithMockedUnitOfWork();
+            builder.SetViewModel(new AccessRequestViewModel());
+            var viewModel = builder.Build();
+
+            CollectionAssert.Contains(
+                viewModel.Nationalities.Select(item => item.Value).ToList(),
+                NationModels.GetValidNation().Id.ToString());
+            CollectionAssert.Contains(
+                viewModel.Nationalities.Select(selectListItem => selectListItem.Text).ToList(),
+                NationModels.GetValidNation().Name);
+        }
+
+        /// <summary>
         /// Creates a new instance of <see cref="AccessRequestViewModelBuilder"/> using a
         /// mocked <see cref="UnitOfWork"/>.
         /// </summary>
@@ -257,6 +277,7 @@ namespace Nato.Cms.App.Web.Tests.Models
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockOfficeSymbolSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoAgencySetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockMilitaryServiceSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockCommunitySetup().Object);
 
             return new AccessRequestViewModelBuilder(mockUnitOfWork.Object);
         }

@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -90,6 +92,7 @@ namespace Nato.Cms.App.Web.Models.Users
             _viewModel.Organisations = GetOrganisationsSelectList();
             _viewModel.SupportStaffs = GetSupportStaffSelectList();
             _viewModel.MilitaryServices = GetMilitaryServiceSelectList();
+            _viewModel.Nationalities = GetNationalitiesList();
         }
 
         /// <summary>
@@ -202,6 +205,24 @@ namespace Nato.Cms.App.Web.Models.Users
                 _unitOfWork.GetRepository<MilitaryService>().Get().OrderBy(service => service.Name),
                 "Id",
                 "Name");
+        }
+
+        /// <summary>
+        /// Get a list for the Nationality field.
+        /// </summary>
+        /// <returns>A list for the Nationality field.</returns>
+        private IEnumerable<DataSelectListItem> GetNationalitiesList()
+        {
+            var natoCommunity = _unitOfWork.GetRepository<Community>().GetNatoCommunity();
+            return _unitOfWork.GetRepository<Nation>()
+                .Get()
+                .Select(nation => new DataSelectListItem
+                {
+                    Value = nation.Id.ToString(),
+                    Text = nation.Name,
+                    DataAttributes = new Dictionary<string, string> { { "NatoMember", natoCommunity.Nations.Contains(nation).ToString() } }
+                })
+                .OrderBy(nation => nation.Text);
         }
     }
 }
