@@ -1,4 +1,7 @@
-﻿using Nato.Cms.Common.Exceptions;
+﻿using System;
+using System.Linq;
+using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -8,9 +11,28 @@ namespace Nato.Cms.App.Web.Models.Users
     public class AccessRequestViewModelBuilder
     {
         /// <summary>
+        /// Unit of Work to use for data access.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
+
+        /// <summary>
         /// View model being populated.
         /// </summary>
         private AccessRequestViewModel _viewModel;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AccessRequestViewModelBuilder"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of Work to use for data access.</param>
+        public AccessRequestViewModelBuilder(UnitOfWork unitOfWork)
+        {
+            if (unitOfWork == null)
+            {
+                throw new ArgumentNullException(nameof(unitOfWork));
+            }
+
+            _unitOfWork = unitOfWork;
+        }
 
         /// <summary>
         /// Sets the view model to populate.
