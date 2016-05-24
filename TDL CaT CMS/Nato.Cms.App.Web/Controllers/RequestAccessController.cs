@@ -1,19 +1,14 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.RequestAccessService;
-using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Logging;
@@ -234,114 +229,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
         private AccessRequestViewModel GetModelWithPopulatedSelectLists(AccessRequestViewModel model)
         {
-            model.Groups =
-                new SelectList(
-                    GetRepository<Group>()
-                        .GetJoinable()
-                        .OrderBy(group => group.Name),
-                    "Id",
-                    "Name");
-            model.UserTypes = GetInitialUserTypes(model);
+            var viewModelBuilder = new AccessRequestViewModelBuilder(UnitOfWork);
+            viewModelBuilder.SetViewModel(model);
 
-            model.Titles = new SelectList(
-                GetRepository<NatoRankTitle>().Get()
-                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
-                    .OrderBy(title => title.Name),
-                "Id",
-                "Name");
-            model.Ranks = new SelectList(
-                GetRepository<NatoRankTitle>().Get()
-                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
-                    .OrderBy(title => title.Name),
-                "Id",
-                "Name");
-
-            model.Countries = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
-
-            model.OfficeSymbols = GetOfficeSymbolSelectList();
-            model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
-            model.SupportStaffs = GetSupportStaffSelectList();
-
-            model.MilitaryServices = new SelectList(
-                GetRepository<MilitaryService>().Get()
-                .OrderBy(service => service.Name),
-                "Id",
-                "Name");
-
-            var natoCommunity = GetRepository<Community>().GetNatoCommunity();
-            model.Nationalities =
-                GetRepository<Nation>()
-                .Get()
-                .Select(nation => new DataSelectListItem
-                    {
-                        Value = nation.Id.ToString(),
-                        Text = nation.Name,
-                        DataAttributes = new Dictionary<string, string> { { "NatoMember", natoCommunity.Nations.Contains(nation).ToString() } }
-                    })
-                .OrderBy(nation => nation.Text);
-
-            return model;
-        }
-
-        /// <summary>
-        /// Gets the initial page load select list for the <see cref="IAccessRequest.UserType"/> field.
-        /// </summary>
-        /// <param name="accessRequest">The access request to get the initial user types for.</param>
-        /// <returns>Populated select list for initial page load.</returns>
-        /// <remarks>
-        /// The select list is changed via JavaScript depending on selections the user makes.
-        /// This method only returns the initial select list to show on page load.
-        /// </remarks>
-        private SelectList GetInitialUserTypes(IAccessRequest accessRequest)
-        {
-            var allowedRolesBuilder = new AllowedRolesBuilder(
-                GetRepository<Group>(),
-                GetRepository<Nation>(),
-                GetRepository<SupportStaff>());
-
-            var allowedRoles = allowedRolesBuilder
-                .SetAccessRequest(accessRequest)
-                .Build();
-
-            return WebEnumHelper.GetSelectListFromEnumList(allowedRoles);
-        }
-
-        /// <summary>
-        /// Get a select list of <see cref="SupportStaff"/> entities, that have a group association.
-        /// </summary>
-        /// <returns>A select list of <see cref="SupportStaff"/> entities, that have a group association.</returns>
-        private SelectList GetSupportStaffSelectList()
-        {
-            var supportStaffService = new SupportStaffService(UnitOfWork);
-            return new SelectList(
-                    supportStaffService.GetSupportStaffWithGroups()
-                    .OrderBy(supportStaff => supportStaff.Name),
-                "Id",
-                "Name");
-        }
-
-        /// <summary>
-        /// Gets an ordered list of NATO <see cref="OfficeSymbol"/>.
-        /// </summary>
-        /// <returns>List of symbols ordered by alpha.</returns>
-        private SelectList GetOfficeSymbolSelectList()
-        {
-            var orderedOfficeSymbols = GetRepository<OfficeSymbol>().Get().OrderBy(officeSymbol => officeSymbol.Name);
-            return new SelectList(orderedOfficeSymbols, "Id", "Name");
-        }
-
-        /// <summary>
-        /// Gets a list of NATO agencies from the DB with the NHQC3S organisation added to it.
-        /// </summary>
-        /// <returns>List of NATO agencies.</returns>
-        private List<NatoAgency> GetOrganisations()
-        {
-            var organisations = GetRepository<NatoAgency>().Get().ToList();
-            var nhqc3sBody = new NatoBody("NHQC3S", (int)NatoOrganisations.NHQC3S);
-            organisations.Add(new NatoAgency("NHQC3S", nhqc3sBody, (int)NatoOrganisations.NHQC3S));
-            organisations = organisations.OrderBy(natoBody => natoBody.Name).ToList();
-
-            return organisations;
+            return viewModelBuilder.Build();
         }
 
         /// <summary>
