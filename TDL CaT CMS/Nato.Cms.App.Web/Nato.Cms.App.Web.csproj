@@ -201,7 +201,6 @@
     <Compile Include="Extensions\HtmlHelperExtensions.cs" />
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalResolver.cs" />
-    <Compile Include="Filters\MinLengthIgnoreWhitespaceAttribute.cs" />
     <Compile Include="Filters\RequireUserInCollaborationAttribute.cs" />
     <Compile Include="Filters\RequireUserInCollaborationFilter.cs" />
     <Compile Include="Helpers\MeetingListHelper.cs" />
