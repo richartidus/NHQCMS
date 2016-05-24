@@ -5,7 +5,7 @@
        Name="Addressee"
        DisplayName="Addressee"
        Type="Note"
-       Required="TRUE"
+       Required="FALSE"
        Group="NATO CMS Columns - DGWM"
        SourceID="http://schemas.microsoft.com/sharepoint/v3">
   </Field>

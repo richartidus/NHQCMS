@@ -71,7 +71,6 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Addressee of the document
         /// </summary>
-        [Required]
         [DisplayName("SSDL or Addressee")]
         public string Addressee { get; set; }
 

@@ -257,9 +257,14 @@ namespace Nato.Cms.App.Web.Controllers
         [GroupSideBar("id", GroupIdSource.MeetingActionItemId)]
         public ActionResult Respond(int id)
         {
+            var meetingId = GetRepository<MeetingActionItem>()
+                .Get(ai => ai.Id == id)
+                .Select(ai => ai.MeetingId)
+                .FirstOrDefault();
+
             // Required to see if user is still valid to respond.
-            DetermineUser(
-                GetRepository<ActionItem>().Get(ai => ai.Id == id).Select(ai => ai.MeetingId).FirstOrDefault());
+            DetermineUser(meetingId);
+
             var actionItem =
                 CreateActionItemResponseViewModel(GetRepository<MeetingActionItem>().Get(mai => mai.Id == id))
                     .FirstOrDefault();
@@ -273,6 +278,7 @@ namespace Nato.Cms.App.Web.Controllers
                 CurrentGroup =
                     GetRepository<MeetingActionItem>().Get(mai => mai.Id == id).FirstOrDefault().Meeting.GroupId,
             };
+
             return View("Respond", viewModel);
         }
 
@@ -405,14 +411,14 @@ namespace Nato.Cms.App.Web.Controllers
             var documentsViewModel = new List<DocumentViewModel>();
             var user = GetCurrentUser();
             var documents = GetRepository<Document>().Get()
-                .Where(fr => fr.Originator.Id == user.GetParticipatingEntity().Id && !(fr is Ac322Document));
+                .Where(fr => fr.Originator.Id == user.GetParticipatingEntity().Id && !(fr is ImsDocument));
 
             foreach (var document in documents)
             {
                 var latestRevision = document.GetLatestRevision();
                 if (latestRevision != null)
                 {
-                    if (latestRevision.Meeting.GroupId == filter.DocumentGroup &&
+                    if (latestRevision.Meeting.Group.Id == filter.DocumentGroup &&
                         document.Type.Id == filter.DocumentType)
                     {
                         documentsViewModel.Add(

@@ -5,9 +5,9 @@
                 id: '@ViewBag.MeetingId'
             };
 
-            $.get('@Url.Action("ActionPartial", "MeetingDocument")', data, function(response) {
+            $.get('@Url.Action("ActionPartial", "MeetingDocument")', data, function (response) {
                 $('#action').empty().append(response);
-            });
+            }).done(scrollToElementFromHash);
 
             $.getJSON('@Url.Action("GetMeetings", "MeetingDocument")', data, function(response) {
                 $.each(response, function(index, value) {
@@ -23,9 +23,14 @@
                 window.location.href = url;
             });
         });
-
-
     }());
+
+    function scrollToElementFromHash() {
+        ///<summary>Scroll to the element id provided by the hash.</summary>
+        var url = window.location.href;
+        var hash = url.substring(url.indexOf("#") + 1);
+        document.getElementById(hash).scrollIntoView(true);
+    }
 </script>
 
 <div>

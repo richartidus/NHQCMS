@@ -13,7 +13,7 @@
         @Html.AntiForgeryToken()
         @Html.HiddenFor(m => m.CreationToken)
 
-        @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
+        @Html.ValidationSummary(false, null, new { @class = "alert alert-danger" })
 
         <div class="form-group">
             @Html.LabelFor(m => m.UserName)

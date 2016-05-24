@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Meetings;
@@ -61,19 +62,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View, with all the documents in a model</returns>
         public ActionResult DraftSubmissions()
         {
-            var currentUser = GetCurrentUser();
-            var draftSubmissions = GetRepository<ImsDocument>().Get()
+            var draftSubmissionViewModel = new DraftSubmissionsViewModelBuilder(UnitOfWork)
+                .WithUser(GetCurrentUser())
+                .Build();
 
-                // Return any IMS Document where any revision is in Draft or under review
-                .Where(
-                    ims =>
-                        ims.Revisions.Where(
-                            r => r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.UnderReview).Any())
-
-                // Filter where the ImsDocument was created by the user performing the query
-                .Where(ims => ims.OriginatingUser.Email == currentUser.Email);
-
-            return View(draftSubmissions);
+            return View(draftSubmissionViewModel);
         }
     }
 }

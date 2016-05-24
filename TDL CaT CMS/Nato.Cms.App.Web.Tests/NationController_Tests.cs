@@ -123,8 +123,8 @@ namespace Nato.Cms.App.Web.Tests
                 {
                     new CheckableListTableViewModel()
                     {
-                        Id = 1,
-                        Checked = true
+                        Checked = true,
+                        Id = 1
                     }
                 }
             };
@@ -228,8 +228,8 @@ namespace Nato.Cms.App.Web.Tests
                 {
                     new CheckableListTableViewModel()
                     {
-                        Id = 1,
-                        Checked = true
+                        Checked = true,
+                        Id = 1
                     }
                 }
             };

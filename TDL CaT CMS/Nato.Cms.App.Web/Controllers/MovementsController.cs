@@ -42,6 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 viewModel = new MovementHistoryViewModel
                 {
+                    MeetingId = group.CurrentMeeting.Id,
                     Sections = sections,
                     ChangeProposalId = changeProposal.Id,
                     ChangeProposalName = changeProposal.DocumentNumber,
