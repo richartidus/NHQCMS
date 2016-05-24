@@ -50,8 +50,7 @@ namespace Nato.Cms.Domain.Services.CommunityServices
         {
             return _unitOfWork.GetRepository<Community>()
                 .Get(community => community.Name.ToLower() == communityToExclude.Name.ToLower())
-                .Where(community => community.Id != communityToExclude.Id)
-                .Any();
+                .Any(community => community.Id != communityToExclude.Id);
         }
 
         /// <summary>
@@ -63,8 +62,7 @@ namespace Nato.Cms.Domain.Services.CommunityServices
         {
             return _unitOfWork.GetRepository<Community>()
                 .Get(community => community.Abbreviation.ToLower() == communityToExclude.Abbreviation.ToLower())
-                .Where(community => community.Id != communityToExclude.Id)
-                .Any();
+                .Any(community => community.Id != communityToExclude.Id);
         }
 
         /// <summary>
