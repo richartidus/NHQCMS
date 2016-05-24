@@ -1,7 +1,7 @@
 ﻿namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
     /// <summary>
-    ///  Mocked classification models for using in tests.
+    /// Mocked classification models for using in tests.
     /// </summary>
     public static class ClassificationModels
     {
