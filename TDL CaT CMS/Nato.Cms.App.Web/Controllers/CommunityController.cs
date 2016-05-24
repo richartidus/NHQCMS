@@ -123,32 +123,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Save the community, returning the result of the operation.
-        /// </summary>
-        /// <param name="viewModel">View model containing new or existing community to update.</param>
-        /// <returns>Result of the save operation.</returns>
-        private ActionResult SaveCommunity(CommunityViewModel viewModel)
-        {
-            ActionResult returnResult = View(viewModel);
-            var domainModel = ConvertToDomainModel(viewModel);
-            try
-            {
-                _communityService.SaveCommunity(domainModel);
-                returnResult = RedirectToAction("Index");
-            }
-            catch (ModelInvalidException exception)
-            {
-                ModelState.AddModelErrors(exception.ModelErrors);
-            }
-            catch (Exception exception)
-            {
-                ModelState.AddModelError(string.Empty, exception.Message);
-            }
-
-            return returnResult;
-        }
-
-        /// <summary>
         /// Prepares the New view.
         /// </summary>
         /// <param name="model">View model to use when preparing the view.</param>
@@ -245,6 +219,32 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return viewModel;
+        }
+
+        /// <summary>
+        /// Save the community, returning the result of the operation.
+        /// </summary>
+        /// <param name="viewModel">View model containing new or existing community to update.</param>
+        /// <returns>Result of the save operation.</returns>
+        private ActionResult SaveCommunity(CommunityViewModel viewModel)
+        {
+            ActionResult returnResult = View(viewModel);
+            var domainModel = ConvertToDomainModel(viewModel);
+            try
+            {
+                _communityService.SaveCommunity(domainModel);
+                returnResult = RedirectToAction("Index");
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+            catch (Exception exception)
+            {
+                ModelState.AddModelError(string.Empty, exception.Message);
+            }
+
+            return returnResult;
         }
     }
 }
