@@ -10,7 +10,7 @@
     <div class="panel-body">
         @if (Model.YourDraftSubmissions.Any())
         {
-             {Html.RenderPartial("~/Views/Submissions/_DraftSubmissions.cshtml", Model.YourDraftSubmissions);}
+             Html.RenderPartial("~/Views/Submissions/_DraftSubmissions.cshtml", Model.YourDraftSubmissions);
         }
         else
         {
@@ -26,7 +26,7 @@
     <div class="panel-body">
         @if (Model.OtherDraftSubmissions.Any())
         {
-            {Html.RenderPartial("~/views/Submissions/_DraftSubmissions.cshtml", Model.OtherDraftSubmissions);}
+            Html.RenderPartial("~/views/Submissions/_DraftSubmissions.cshtml", Model.OtherDraftSubmissions);
         }
         else
         {
