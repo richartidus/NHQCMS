@@ -1,9 +1,11 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Models
 {
@@ -48,6 +50,25 @@ namespace Nato.Cms.App.Web.Tests.Models
             {
                 Assert.IsTrue(exception.Message.Contains(nameof(AccessRequestViewModelBuilder.SetViewModel)));
             }
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="AccessRequestViewModelBuilder.Build"/> populates the
+        /// <see cref="AccessRequestViewModel.Groups"/> property.
+        /// </summary>
+        [TestMethod]
+        public void Build_ValidBuilderState_PopulatesGroupSelectList()
+        {
+            var builder = GetBuilderWithMockedUnitOfWork();
+            builder.SetViewModel(new AccessRequestViewModel());
+            var viewModel = builder.Build();
+
+            CollectionAssert.Contains(
+                viewModel.Groups.Select(item => item.Value).ToList(),
+                GroupModels.GetValidCapabilityTeam().Id.ToString());
+            CollectionAssert.Contains(
+                viewModel.Groups.Select(selectListItem => selectListItem.Text).ToList(),
+                GroupModels.GetValidCapabilityTeam().Name);
         }
 
         /// <summary>

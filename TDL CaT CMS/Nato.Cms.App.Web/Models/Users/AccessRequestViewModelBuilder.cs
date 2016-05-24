@@ -1,7 +1,10 @@
 ﻿using System;
 using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -53,6 +56,8 @@ namespace Nato.Cms.App.Web.Models.Users
         {
             Validate();
 
+            PopulateSelectLists();
+
             return _viewModel;
         }
 
@@ -65,6 +70,26 @@ namespace Nato.Cms.App.Web.Models.Users
             {
                 throw new BuilderException($"{nameof(SetViewModel)} not called or set to null.", nameof(SetViewModel));
             }
+        }
+
+        /// <summary>
+        /// Populates the select list properties of the view model.
+        /// </summary>
+        private void PopulateSelectLists()
+        {
+            _viewModel.Groups = GetGroupSelectList();
+        }
+
+        /// <summary>
+        /// Gets a <see cref="SelectList"/> of <see cref="Group"/> that can be joined.
+        /// </summary>
+        /// <returns>List of joinable groups.</returns>
+        private SelectList GetGroupSelectList()
+        {
+            return new SelectList(
+                _unitOfWork.GetRepository<Group>().GetJoinable().OrderBy(group => group.Name),
+                "Id",
+                "Name");
         }
     }
 }
