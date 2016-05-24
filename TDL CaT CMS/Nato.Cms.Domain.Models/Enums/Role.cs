@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Attributes;
 
 namespace Nato.Cms.Models.Domain.Enums
 {
