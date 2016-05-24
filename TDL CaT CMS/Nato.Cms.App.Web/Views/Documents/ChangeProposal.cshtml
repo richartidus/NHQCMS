@@ -328,13 +328,13 @@
 {
     <script>
         $(function () {
-            /// <summary> Assigns event handlers on page load. </summary>
+            /// <summary>Assigns event handlers on page load.</summary>
 
             AssignNewMovementModalEventHandlers();
         });
 
         function AssignDefaultNewMovementInputs() {
-            /// <summary> Assigns the default values for the New Movement modal. </summary>
+            /// <summary>Assigns the default values for the New Movement modal.</summary>
 
             var meetingEditButton = $("#editMeeting");
             var meetingSelectList = $("#MeetingId");
@@ -350,7 +350,7 @@
         };
 
         function AssignNewMovementModalEventHandlers() {
-            /// <summary> Assigns the New Movement modal event handlers. </summary>
+            /// <summary>Assigns the New Movement modal event handlers.</summary>
 
             $('#newMovementBtn').click(function () {
                 modalHelpers.setModalProcessing($("#newMovement"));
@@ -367,7 +367,7 @@
 {
     <script>
         $(document).ready(function () {
-            /// <summary> Loads the Convert To Multi link modal. </summary>
+            /// <summary>Loads the Convert To Multi link modal.</summary>
 
             $('#convertToMultiLink').click(function () {
                 modalHelpers.setModalProcessing($("#convertToMultiLinkModal"));
@@ -382,7 +382,7 @@
 
 <script>
     $('#addNewMovementRecord').on("click", function () {
-        /// <summary> On clicking of the Add button, attempt to add the Movement Record. </summary>
+        /// <summary>On clicking of the Add button, attempt to add the Movement Record.</summary>
 
         var form = $('#__AjaxAntiForgeryForm');
         var token = $('input[name="__RequestVerificationToken"]', form).val();
@@ -398,7 +398,7 @@
             $('#movementErrorMessage').text("You must select a movement and a meeting");
         } else {
             $.post('@Url.Action("UpdateMovementHistory", "Movements")', data, function (response) {
-                /// <summary> Append the success or failure of the save operation to the modal. </summary>
+                /// <summary>Append the success or failure of the save operation to the modal.</summary>
 
                 if (response.Success) {
                     location.reload();
