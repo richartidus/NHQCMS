@@ -44,12 +44,12 @@ namespace Nato.Cms.App.Web.Tests
         [TestInitialize]
         public void InitialiseTests()
         {
-            m_SampleGroup = UnitOfWorkMocker.MockGroupSetup().Object.Get(1);
+            m_SampleGroup = UnitOfWorkMocker.MockCapabilityTeamSetup().Object.Get(1);
             m_SampleCustodian = UnitOfWorkMocker.MockNationSetup().Object.Get(1);
             unitOfWorkMock = UnitOfWorkMocker.MockUnitOfWork();
             PrepareSampleConfigurationItemRepository();
             PrepareSampleNationRepository();
-            unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object);
+            unitOfWorkMock.RegisterMockRepository(UnitOfWorkMocker.MockCapabilityTeamSetup().Object);
         }
 
         /// <summary>

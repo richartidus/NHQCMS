@@ -61,7 +61,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var unitOfWork = UnitOfWorkMocker.MockUnitOfWork();
 
-            unitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object)
+            unitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockCapabilityTeamSetup().Object)
                 .RegisterMockRepository(UnitOfWorkMocker.MockAccountSetup().Object)
                 .RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object)
                 .RegisterMockRepository(UnitOfWorkMocker.MockMeetingSetup().Object)

@@ -74,7 +74,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return mockUnitOfWork;
         }
 
-        public static Mock<GenericRepository<CapabilityTeam>> MockGroupSetup()
+        public static Mock<GenericRepository<CapabilityTeam>> MockCapabilityTeamSetup()
         {
             CapabilityTeam sampleGroup = new CapabilityTeam("TDL CaT", 1)
             {
@@ -95,7 +95,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             var accRepo = new Mock<GenericRepository<Account>>();
             Account account = new Account
             {
-                Group = MockGroupSetup().Object.Get(1),
+                Group = MockCapabilityTeamSetup().Object.Get(1),
                 Role = Role.GroupManager,
                 User = MockUserSetup().Object.Get(1),
                 Approved = true,
@@ -187,7 +187,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
         public static Mock<GenericRepository<Meeting>> MockMeetingSetup()
         {
-            CapabilityTeam group = MockGroupSetup().Object.Get(1);
+            CapabilityTeam group = MockCapabilityTeamSetup().Object.Get(1);
             List<Meeting> meetings = new List<Meeting>
             {
                 new Meeting(1, DateTime.Parse("17/10/2011"), DateTime.Parse("20/10/2011"), group, 1)

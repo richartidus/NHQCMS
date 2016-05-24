@@ -128,7 +128,7 @@ namespace Nato.Cms.App.Web.Tests
             MockRepositoryFacade = UnitOfWorkMocker.MockUnitOfWork();
             PrepareMeetingRepository();
             MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
-            MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object);
+            MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockCapabilityTeamSetup().Object);
         }
 
         /// <summary>
