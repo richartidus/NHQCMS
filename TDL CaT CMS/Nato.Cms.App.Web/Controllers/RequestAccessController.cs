@@ -237,12 +237,7 @@ namespace Nato.Cms.App.Web.Controllers
             model.Groups =
                 new SelectList(
                     GetRepository<Group>()
-                        .Get(
-                            group =>
-                                group.Accounts.Any(
-                                    account =>
-                                        account.Role == Role.GroupManager &&
-                                        account.Status == Account.AccountStatus.Activated))
+                        .GetJoinable()
                         .OrderBy(group => group.Name),
                     "Id",
                     "Name");
