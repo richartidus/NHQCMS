@@ -6,12 +6,15 @@
     public static class NatoRankTitleModels
     {
         /// <summary>
-        /// Gets an <see cref="NatoRankTitle"/> which is considered to be valid in tests.
+        /// Gets an <see cref="NatoRankTitle"/> which is a title considered to be valid in tests.
         /// </summary>
         /// <returns>Object that is considered valid in tests.</returns>
-        public static NatoRankTitle GetValidNatoRankTitle()
+        public static NatoRankTitle GetValidTitle()
         {
-            return new NatoRankTitle("Mr", 1);
+            return new NatoRankTitle("Mr", 1)
+            {
+                RankOrTitle = NatoRankTitle.RankTitle.Title
+            };
         }
     }
 }

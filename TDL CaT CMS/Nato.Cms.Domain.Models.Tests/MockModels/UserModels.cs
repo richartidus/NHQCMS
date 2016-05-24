@@ -30,7 +30,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
             mockUser.State = "Worcestershire";
             mockUser.ZipCode = "WR14 3SZ";
             mockUser.Country = NationModels.GetValidNation();
-            mockUser.NatoRankTitle = NatoRankTitleModels.GetValidNatoRankTitle();
+            mockUser.NatoRankTitle = NatoRankTitleModels.GetValidTitle();
             mockUser.Status = Statuses.Industry;
 
             return mockUser;
