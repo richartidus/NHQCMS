@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -27,7 +28,7 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [DataType(DataType.Password)]
         [Display(Name = "New Password")]
-        [MinLengthIgnoreWhitespace(8, ErrorMessage = "The new password must have a minimum length of '8'.")]
+        [MinLengthIgnoreWhitespace(User.PasswordMinimumlength, ErrorMessage = "The new password must have a minimum length of '{1}'.")]
         public string NewPassword { get; set; }
 
         /// <summary>
