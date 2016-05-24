@@ -32,10 +32,10 @@ namespace Nato.Cms.App.Web.Filters
             }
             else
             {
-                isValid = textValue.Length == Length;
+                isValid = textValue.Length >= Length;
             }
 
-            return textValue.Length == Length;
+            return isValid;
         }
     }
 }
