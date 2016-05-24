@@ -43,6 +43,11 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
+        /// Minimum length for the user's password.
+        /// </summary>
+        public const int PasswordMinimumlength = 8;
+
+        /// <summary>
         /// Maximum length for fields that store names.
         /// </summary>
         public const int NAME_MAX_LENGTH = 50;
