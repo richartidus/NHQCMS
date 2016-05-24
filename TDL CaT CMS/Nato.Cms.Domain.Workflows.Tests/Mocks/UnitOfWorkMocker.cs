@@ -75,6 +75,16 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         }
 
         /// <summary>
+        /// Creates a mock <see cref="GenericRepository{Group}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<Group>> MockGroupSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new List<Group> { GroupModels.GetValidCapabilityTeam() });
+        }
+
+        /// <summary>
         /// Creates a mock <see cref="GenericRepository{CapabilityTeam}"/> repository with samples.
         /// </summary>
         /// <returns><see cref="Mock"/> for the mocked repository.</returns>
