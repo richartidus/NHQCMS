@@ -89,6 +89,7 @@ namespace Nato.Cms.App.Web.Models.Users
             _viewModel.OfficeSymbols = GetOfficeSymbolSelectList();
             _viewModel.Organisations = GetOrganisationsSelectList();
             _viewModel.SupportStaffs = GetSupportStaffSelectList();
+            _viewModel.MilitaryServices = GetMilitaryServiceSelectList();
         }
 
         /// <summary>
@@ -187,6 +188,18 @@ namespace Nato.Cms.App.Web.Models.Users
             var supportStaffService = new SupportStaffService(_unitOfWork);
             return new SelectList(
                 supportStaffService.GetSupportStaffWithGroups().OrderBy(supportStaff => supportStaff.Name),
+                "Id",
+                "Name");
+        }
+
+        /// <summary>
+        /// Get a select list of <see cref="MilitaryService"/> entities.
+        /// </summary>
+        /// <returns>A select list of <see cref="MilitaryService"/> entities.</returns>
+        private SelectList GetMilitaryServiceSelectList()
+        {
+            return new SelectList(
+                _unitOfWork.GetRepository<MilitaryService>().Get().OrderBy(service => service.Name),
                 "Id",
                 "Name");
         }

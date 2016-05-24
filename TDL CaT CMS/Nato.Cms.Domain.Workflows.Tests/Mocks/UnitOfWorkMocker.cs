@@ -424,5 +424,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(
                 new List<NatoAgency> { NatoAgencyModels.GetValidNatoAgency() });
         }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{MilitaryService}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<MilitaryService>> MockMilitaryServiceSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<MilitaryService>, MilitaryService>(
+                new List<MilitaryService> { MilitaryServiceModel.GetValidMilitaryService(1) });
+        }
     }
 }
