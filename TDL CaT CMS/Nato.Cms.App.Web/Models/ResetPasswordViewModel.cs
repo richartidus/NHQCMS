@@ -1,5 +1,4 @@
-﻿using Nato.Cms.App.Web.Filters;
-using Nato.Cms.Models.Domain;
+﻿using Nato.Cms.Models.Domain;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
