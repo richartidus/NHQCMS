@@ -124,16 +124,17 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Reset(ResetPasswordViewModel viewModel)
         {
+            ActionResult result = RedirectToAction("Login", "User");
             if (ModelState.IsValid)
             {
                 _userPasswordReset.ResetPassword(viewModel.NewPassword, viewModel.Key);
             }
             else
             {
-                return View(viewModel);
+                result = View(viewModel);
             }
 
-            return RedirectToAction("Login", "User");
+            return result;
         }
     }
 }
