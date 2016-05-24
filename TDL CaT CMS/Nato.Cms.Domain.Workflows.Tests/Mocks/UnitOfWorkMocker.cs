@@ -152,7 +152,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return participatingEntityRepo;
         }
 
-        public static Mock<GenericRepository<NatoRankTitle>> MockRankTitleSetup()
+        public static Mock<GenericRepository<NatoRankTitle>> MockNatoRankTitleSetup()
         {
             NatoRankTitle rankTitle = new NatoRankTitle("Mr", 1)
             {
@@ -171,7 +171,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             var user = UserModels.GetValidUser();
             user.Country = MockNationSetup().Object.Get(1);
             user.Nationality = MockNationSetup().Object.Get(1);
-            user.NatoRankTitle = MockRankTitleSetup().Object.Get(1);
+            user.NatoRankTitle = MockNatoRankTitleSetup().Object.Get(1);
             user.Status = Statuses.Industry;
             user.SubStatus = null;
             user.SuperUser = true;
