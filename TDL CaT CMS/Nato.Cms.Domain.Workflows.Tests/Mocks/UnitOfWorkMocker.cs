@@ -74,6 +74,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return mockUnitOfWork;
         }
 
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{CapabilityTeam}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
         public static Mock<GenericRepository<CapabilityTeam>> MockCapabilityTeamSetup()
         {
             return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CapabilityTeam>, CapabilityTeam>(
