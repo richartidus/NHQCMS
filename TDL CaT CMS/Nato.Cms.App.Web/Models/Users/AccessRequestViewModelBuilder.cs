@@ -83,6 +83,7 @@ namespace Nato.Cms.App.Web.Models.Users
             _viewModel.UserTypes = GetUserTypesSelectList();
             _viewModel.Titles = GetTitleOrRankSelectLists(NatoRankTitle.RankTitle.Title);
             _viewModel.Ranks = GetTitleOrRankSelectLists(NatoRankTitle.RankTitle.Rank);
+            _viewModel.Countries = GetCountriesSelectList();
         }
 
         /// <summary>
@@ -129,6 +130,18 @@ namespace Nato.Cms.App.Web.Models.Users
         {
             return new SelectList(
                 _unitOfWork.GetRepository<NatoRankTitle>().GetByRankOrTitle(rankOrTitle).OrderBy(title => title.Name),
+                "Id",
+                "Name");
+        }
+
+        /// <summary>
+        /// Gets a <see cref="SelectList"/> of <see cref="Nation"/> for the address fields.
+        /// </summary>
+        /// <returns>List of nations for the Country part of an address.</returns>
+        private SelectList GetCountriesSelectList()
+        {
+            return new SelectList(
+                _unitOfWork.GetRepository<Nation>().Get().OrderBy(nation => nation.Name),
                 "Id",
                 "Name");
         }

@@ -140,6 +140,25 @@ namespace Nato.Cms.App.Web.Tests.Models
         }
 
         /// <summary>
+        /// Ensures that <see cref="AccessRequestViewModelBuilder.Build"/> populates the
+        /// <see cref="CommonUserViewModelProperties.Countries"/> property.
+        /// </summary>
+        [TestMethod]
+        public void Build_ValidBuilderState_PopulatesCountriesSelectList()
+        {
+            var builder = GetBuilderWithMockedUnitOfWork();
+            builder.SetViewModel(new AccessRequestViewModel());
+            var viewModel = builder.Build();
+
+            CollectionAssert.Contains(
+                viewModel.Countries.Select(item => item.Value).ToList(),
+                NationModels.GetValidNation().Id.ToString());
+            CollectionAssert.Contains(
+                viewModel.Countries.Select(selectListItem => selectListItem.Text).ToList(),
+                NationModels.GetValidNation().Name);
+        }
+
+        /// <summary>
         /// Creates a new instance of <see cref="AccessRequestViewModelBuilder"/> using a
         /// mocked <see cref="UnitOfWork"/>.
         /// </summary>
