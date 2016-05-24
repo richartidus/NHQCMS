@@ -76,18 +76,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
         public static Mock<GenericRepository<CapabilityTeam>> MockCapabilityTeamSetup()
         {
-            CapabilityTeam sampleGroup = new CapabilityTeam("TDL CaT", 1)
-            {
-                DocumentPrefix = "TDL",
-                GroupType = GroupType.CATLevel
-            };
-
-            var groupRepo = new Mock<GenericRepository<CapabilityTeam>>();
-
-            groupRepo.Setup(r => r.Get(sampleGroup.Id)).Returns(sampleGroup);
-            groupRepo.Setup(r => r.Get(false)).Returns(new List<CapabilityTeam> { sampleGroup });
-
-            return groupRepo;
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CapabilityTeam>, CapabilityTeam>(
+                new List<CapabilityTeam> { GroupModels.GetValidGroup() });
         }
 
         public static Mock<GenericRepository<Account>> MockAccountSetup()
