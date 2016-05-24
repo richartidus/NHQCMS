@@ -176,6 +176,26 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Return a JSON result as to whether a specified group contains activated users of a specific nation.
+        /// </summary>
+        /// <param name="groupId">Id of the group to check if activated users exist for.</param>
+        /// <param name="nationId">Id of the nation to check if activated users exist for within a group.</param>
+        /// <returns>Boolean value indicating whether the specified group contains activated users of a specific nation.</returns>
+        [HttpPost]
+        public JsonResult GroupContainsUsersOfNation(int groupId, int nationId)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            var nation = GetRepository<Nation>().Get(nationId);
+            var hasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
+            var json = new
+            {
+                HasUsers = hasUsers
+            };
+
+            return Json(json);
+        }
+
+        /// <summary>
         /// Adds errors within a AccessRequestValidationResult to the controllers ModelState.
         /// </summary>
         /// <param name="result">The validation result containing errors to add to the ModelState.</param>
@@ -195,7 +215,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets an ActionResult which sets a TempData value and redirect
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Redirection to login page with success message.</returns>
         private ActionResult RedirectToLoginWithPendingSuccessMessage()
         {
             TempData["requestAccessSuccess"] = true;
@@ -233,26 +253,6 @@ namespace Nato.Cms.App.Web.Controllers
             viewModelBuilder.SetViewModel(model);
 
             return viewModelBuilder.Build();
-        }
-
-        /// <summary>
-        /// Return a JSON result as to whether a specified group contains activated users of a specific nation.
-        /// </summary>
-        /// <param name="groupId">Id of the group to check if activated users exist for.</param>
-        /// <param name="nationId">Id of the nation to check if activated users exist for within a group.</param>
-        /// <returns>Boolean value indicating whether the specified group contains activated users of a specific nation.</returns>
-        [HttpPost]
-        public JsonResult GroupContainsUsersOfNation(int groupId, int nationId)
-        {
-            var group = GetRepository<Group>().Get(groupId);
-            var nation = GetRepository<Nation>().Get(nationId);
-            var hasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
-            var json = new
-            {
-                HasUsers = hasUsers
-            };
-
-            return Json(json);
         }
     }
 }
