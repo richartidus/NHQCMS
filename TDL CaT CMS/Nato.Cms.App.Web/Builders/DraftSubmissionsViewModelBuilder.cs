@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Builders
         private IEnumerable<ImsDocument> GetOtherDraftSubmissions()
         {
             var draftSubmissions = GetDraftSubmissions()
-                .Where(document => document.OriginatingUser.Id != _user.Id);
+                .Where(ims => ims.OriginatingUser.Id != _user.Id);
 
             return draftSubmissions;
         }
