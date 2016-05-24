@@ -5,6 +5,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
@@ -87,6 +88,7 @@ namespace Nato.Cms.App.Web.Models.Users
             _viewModel.Countries = GetCountriesSelectList();
             _viewModel.OfficeSymbols = GetOfficeSymbolSelectList();
             _viewModel.Organisations = GetOrganisationsSelectList();
+            _viewModel.SupportStaffs = GetSupportStaffSelectList();
         }
 
         /// <summary>
@@ -174,6 +176,19 @@ namespace Nato.Cms.App.Web.Models.Users
 
             organisations = organisations.OrderBy(natoBody => natoBody.Name).ToList();
             return new SelectList(organisations, "Id", "Name");
+        }
+
+        /// <summary>
+        /// Get a select list of <see cref="SupportStaff"/> entities, that have a group association.
+        /// </summary>
+        /// <returns>A select list of <see cref="SupportStaff"/> entities, that have a group association.</returns>
+        private SelectList GetSupportStaffSelectList()
+        {
+            var supportStaffService = new SupportStaffService(_unitOfWork);
+            return new SelectList(
+                supportStaffService.GetSupportStaffWithGroups().OrderBy(supportStaff => supportStaff.Name),
+                "Id",
+                "Name");
         }
     }
 }
