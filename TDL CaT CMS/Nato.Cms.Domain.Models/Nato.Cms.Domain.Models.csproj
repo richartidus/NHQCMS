@@ -105,6 +105,7 @@
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Attributes\HideFromPermissionsMatrixAttribute.cs" />
+    <Compile Include="Attributes\ShowOnRequestAccessPageAttribute.cs" />
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
