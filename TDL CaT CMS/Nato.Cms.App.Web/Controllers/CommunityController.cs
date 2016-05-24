@@ -1,9 +1,13 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.CommunityServices;
+using Nato.Cms.Domain.Services.Exceptions;
+using Nato.Cms.Logging;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -14,11 +18,22 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class CommunityController : StandardMvcControllerBase<CommunityViewModel, Community>
     {
+        /// <summary>
+        /// Service for interaction with <see cref="Community"/> entities.
+        /// </summary>
+        private readonly CommunityService _communityService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CommunityController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger used to log information.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public CommunityController(
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _communityService = new CommunityService(unitOfWork);
         }
 
         /// <summary>
@@ -47,6 +62,64 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New()
         {
             return View("New", new CommunityViewModel());
+        }
+
+        /// <summary>
+        /// Deletes a community if it is not a NATO community.
+        /// </summary>
+        /// <param name="model">Community to delete.</param>
+        /// <returns>View containing result of deletion.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public override ActionResult Delete(CommunityViewModel model)
+        {
+            var result = default(ActionResult);
+
+            var isNatoCommunity = GetRepository<Community>().Get(
+                community =>
+                    community.Id == model.Id &&
+                    community.IsNatoCommunity)
+                .Any();
+
+            if (isNatoCommunity)
+            {
+                ModelState.AddModelError(
+                    string.Empty,
+                    "This community is required by the system and cannot be deleted.");
+                result = View("Delete", model);
+            }
+            else
+            {
+                result = base.Delete(model);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Post back action for adding a new <see cref="Community"/>.
+        /// </summary>
+        /// <param name="viewModel">Data from the view.</param>
+        /// <returns>Back to the Index page if the operation was successful. If not, the New page is shown
+        /// once more, with model errors.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public override ActionResult New(CommunityViewModel viewModel)
+        {
+            return SaveCommunity(viewModel);
+        }
+
+        /// <summary>
+        /// Post back action for updating an existing <see cref="Community"/>.
+        /// </summary>
+        /// <param name="viewModel">Data from the view.</param>
+        /// <returns>Back to the Index page if the operation was successful. If not, the Update page is shown
+        /// once more, with model errors.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public override ActionResult Update(CommunityViewModel viewModel)
+        {
+            return SaveCommunity(viewModel);
         }
 
         /// <summary>
@@ -116,7 +189,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Community entity.</returns>
         protected override Community ConvertToDomainModel(CommunityViewModel viewModel)
         {
-            var community = new Community(viewModel.Name, viewModel.Abbreviation, viewModel.Id);
+            var community = default(Community);
+            try
+            {
+                community = UnitOfWork.GetRepository<Community>().Get(viewModel.Id);
+                community.Name = viewModel.Name;
+                community.Abbreviation = viewModel.Abbreviation;
+            }
+            catch (EntityNotFoundException)
+            {
+                community = new Community(viewModel.Name, viewModel.Abbreviation, viewModel.Id);
+            }
+
             return community;
         }
 
@@ -138,35 +222,29 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Deletes a community if it is not a NATO community.
+        /// Save the community, returning the result of the operation.
         /// </summary>
-        /// <param name="model">Community to delete.</param>
-        /// <returns>View containing result of deletion.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public override ActionResult Delete(CommunityViewModel model)
+        /// <param name="viewModel">View model containing new or existing community to update.</param>
+        /// <returns>Result of the save operation.</returns>
+        private ActionResult SaveCommunity(CommunityViewModel viewModel)
         {
-            var result = default(ActionResult);
-
-            var isNatoCommunity = GetRepository<Community>().Get(
-                community =>
-                    community.Id == model.Id &&
-                    community.IsNatoCommunity)
-                .Any();
-
-            if (isNatoCommunity)
+            ActionResult returnResult = View(viewModel);
+            var domainModel = ConvertToDomainModel(viewModel);
+            try
             {
-                ModelState.AddModelError(
-                    string.Empty,
-                    "This community is required by the system and cannot be deleted.");
-                result = View("Delete", model);
+                _communityService.SaveCommunity(domainModel);
+                returnResult = RedirectToAction("Index");
             }
-            else
+            catch (ModelInvalidException exception)
             {
-                result = base.Delete(model);
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+            catch (Exception exception)
+            {
+                ModelState.AddModelError(string.Empty, exception.Message);
             }
 
-            return result;
+            return returnResult;
         }
     }
 }

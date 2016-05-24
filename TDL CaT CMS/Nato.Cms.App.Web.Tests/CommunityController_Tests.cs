@@ -57,14 +57,14 @@ namespace Nato.Cms.App.Web.Tests
         {
             var testViewModels = new[]
             {
-                new CommunityViewModel { Name = "European Atlantic Partnership Council", Abbreviation = "EAPC" },
-                new CommunityViewModel { Name = "Partnership for Peace", Abbreviation = "PfP" }
+                new CommunityViewModel { Name = "New Community", Abbreviation = "NCB" },
+                new CommunityViewModel { Name = "New Community 2", Abbreviation = "NCA" }
             };
 
             var mockContext = UnitOfWorkMocker.MockCommunitySetup();
 
             // Will hold the object passed to repository.Save()
-            var passedObject = new Community("TemporaryName", "Abbrev");
+            var passedObject = default(Community);
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
 
             // When m_repository.Save is called using a Community object, run the callback.
@@ -94,13 +94,13 @@ namespace Nato.Cms.App.Web.Tests
         {
             var testViewModels = new[]
             {
-                new CommunityViewModel { Name = "European Atlantic Partnership Council", Abbreviation = "EAPC" },
-                new CommunityViewModel { Name = "Partnership for Peace", Abbreviation = "PfP" }
+                new CommunityViewModel { Name = "Existing Community", Abbreviation = "NCB", Id = 1 },
+                new CommunityViewModel { Name = "Existing Community 2", Abbreviation = "NCA", Id = 2 }
             };
 
             var mockRepository = UnitOfWorkMocker.MockCommunitySetup();
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            var passedObject = new Community("TemporaryName", "Abbrev");
+            var passedObject = default(Community);
 
             // Will hold the object passed to repository.Save()
 
