@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Models.Domain;
 
 namespace Nato.Cms.App.Web.Models.Users
@@ -78,6 +80,7 @@ namespace Nato.Cms.App.Web.Models.Users
         private void PopulateSelectLists()
         {
             _viewModel.Groups = GetGroupSelectList();
+            _viewModel.UserTypes = GetUserTypesSelectList();
         }
 
         /// <summary>
@@ -90,6 +93,28 @@ namespace Nato.Cms.App.Web.Models.Users
                 _unitOfWork.GetRepository<Group>().GetJoinable().OrderBy(group => group.Name),
                 "Id",
                 "Name");
+        }
+
+        /// <summary>
+        /// Gets the initial page load select list for the <see cref="IAccessRequest.UserType"/> field.
+        /// </summary>
+        /// <returns>Populated select list for initial page load.</returns>
+        /// <remarks>
+        /// The select list is changed via JavaScript depending on selections the user makes.
+        /// This method only returns the initial select list to show on page load.
+        /// </remarks>
+        private SelectList GetUserTypesSelectList()
+        {
+            var allowedRolesBuilder = new AllowedRolesBuilder(
+                _unitOfWork.GetRepository<Group>(),
+                _unitOfWork.GetRepository<Nation>(),
+                _unitOfWork.GetRepository<SupportStaff>());
+
+            var allowedRoles = allowedRolesBuilder
+                .SetAccessRequest(_viewModel)
+                .Build();
+
+            return WebEnumHelper.GetSelectListFromEnumList(allowedRoles);
         }
     }
 }
