@@ -14,7 +14,7 @@
             @Html.LabelFor(model => model.MeetingId, new { @class = "control-label col-md-2" })
 
             <div class="col-md-8">
-                @Html.DropDownListFor(model => model.MeetingId, Model.Meetings, null, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.MeetingId, Model.Meetings, new { @class = "form-control" })
             </div>
             <div class="col-md-2 col-md-pull-2">
                 <button id="editMeeting" class="btn btn-primary">Edit</button>
