@@ -154,16 +154,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
         public static Mock<GenericRepository<NatoRankTitle>> MockNatoRankTitleSetup()
         {
-            NatoRankTitle rankTitle = new NatoRankTitle("Mr", 1)
-            {
-                RankOrTitle = NatoRankTitle.RankTitle.Title
-            };
-
-            var rankTitleRepo = new Mock<GenericRepository<NatoRankTitle>>();
-
-            rankTitleRepo.Setup(r => r.Get(rankTitle.Id)).Returns(rankTitle);
-
-            return rankTitleRepo;
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoRankTitle>, NatoRankTitle>(
+                new List<NatoRankTitle> { NatoRankTitleModels.GetValidRank(), NatoRankTitleModels.GetValidTitle() });
         }
 
         public static Mock<GenericRepository<User>> MockUserSetup(Account associatedAccount = null)
