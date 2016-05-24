@@ -287,7 +287,7 @@
                         {
                             <tr>
                                 <td colspan="4">
-                                    <button data-toggle="modal" data-target="#newMovement" class="btn btn-success" type="button">New Movement</button>
+                                    <button id="newMovementBtn" data-toggle="modal" data-target="#newMovement" class="btn btn-success" type="button">New Movement</button>
                                 </td>
                             </tr>
                         }
@@ -323,12 +323,43 @@
         </div><!-- /.modal-dialog -->
     </div><!-- /.modal -->
 }
+
 @if (!Model.IsCollaborator)
 {
     <script>
-        $(document).ready(function () {
-            $('#newMovementBody').load(encodeURI("@Url.Action("UpdateMovementHistory", "Movements", new { Id = Model.Id })"));
+        $(function () {
+            /// <summary>Assigns event handlers on page load.</summary>
+
+            AssignNewMovementModalEventHandlers();
         });
+
+        function AssignDefaultNewMovementInputs() {
+            /// <summary>Assigns the default values for the New Movement modal.</summary>
+
+            var meetingEditButton = $("#editMeeting");
+            var meetingSelectList = $("#MeetingId");
+
+            $(meetingEditButton).show();
+
+            inputHelpers.applyReadonlySelectList(meetingSelectList);
+
+            $(meetingEditButton).click(function () {
+                inputHelpers.removeReadonlySelectList(meetingSelectList);
+                $(meetingEditButton).hide();
+            });
+        };
+
+        function AssignNewMovementModalEventHandlers() {
+            /// <summary>Assigns the New Movement modal event handlers.</summary>
+
+            $('#newMovementBtn').click(function () {
+                modalHelpers.setModalProcessing($("#newMovement"));
+                $('#newMovementBody').load(encodeURI("@Url.Action("UpdateMovementHistory", "Movements", new { Id = Model.Id })"), function () {
+                    AssignDefaultNewMovementInputs();
+                    modalHelpers.setModalComplete($("#newMovement"));
+                });
+            });
+        };
     </script>
 }
 
@@ -336,6 +367,8 @@
 {
     <script>
         $(document).ready(function () {
+            /// <summary>Loads the Convert To Multi link modal.</summary>
+
             $('#convertToMultiLink').click(function () {
                 modalHelpers.setModalProcessing($("#convertToMultiLinkModal"));
 
@@ -348,7 +381,9 @@
 }
 
 <script>
-    $('#addNewMovementRecord').on("click", function ($modal) {
+    $('#addNewMovementRecord').on("click", function () {
+        /// <summary>On clicking of the Add button, attempt to add the Movement Record.</summary>
+
         var form = $('#__AjaxAntiForgeryForm');
         var token = $('input[name="__RequestVerificationToken"]', form).val();
         var data = {
@@ -363,26 +398,15 @@
             $('#movementErrorMessage').text("You must select a movement and a meeting");
         } else {
             $.post('@Url.Action("UpdateMovementHistory", "Movements")', data, function (response) {
+                /// <summary>Append the success or failure of the save operation to the modal.</summary>
+
                 if (response.Success) {
                     location.reload();
                 } else {
-                    console.log(response);
                     $('#movementError').show();
                     $('#movementErrorMessage').text(response.Error);
                 };
             });
         };
     });
-
-    $('#closeAddNewMovement').on("click", function () {
-        ResetAddNewMovementRecordModal();
-    });
-
-    // Reset the New Movement form.
-    function ResetAddNewMovementRecordModal() {
-        $('#MovementId').val("");
-        $('#MeetingId').val("");
-        $('#movementErrorMessage').append("");
-        $('#movementError').hide();
-    };
 </script>
