@@ -84,6 +84,7 @@ namespace Nato.Cms.App.Web.Models.Users
             _viewModel.Titles = GetTitleOrRankSelectLists(NatoRankTitle.RankTitle.Title);
             _viewModel.Ranks = GetTitleOrRankSelectLists(NatoRankTitle.RankTitle.Rank);
             _viewModel.Countries = GetCountriesSelectList();
+            _viewModel.OfficeSymbols = GetOfficeSymbolSelectList();
         }
 
         /// <summary>
@@ -142,6 +143,18 @@ namespace Nato.Cms.App.Web.Models.Users
         {
             return new SelectList(
                 _unitOfWork.GetRepository<Nation>().Get().OrderBy(nation => nation.Name),
+                "Id",
+                "Name");
+        }
+
+        /// <summary>
+        /// Gets an ordered list of NATO <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <returns>List of symbols ordered by alpha.</returns>
+        private SelectList GetOfficeSymbolSelectList()
+        {
+            return new SelectList(
+                _unitOfWork.GetRepository<OfficeSymbol>().Get().OrderBy(officeSymbol => officeSymbol.Name),
                 "Id",
                 "Name");
         }
