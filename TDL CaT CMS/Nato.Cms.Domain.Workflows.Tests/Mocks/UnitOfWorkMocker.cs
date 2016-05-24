@@ -81,7 +81,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         public static Mock<GenericRepository<CapabilityTeam>> MockCapabilityTeamSetup()
         {
             return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CapabilityTeam>, CapabilityTeam>(
-                new List<CapabilityTeam> { GroupModels.GetValidGroup() });
+                new List<CapabilityTeam> { GroupModels.GetValidCapabilityTeam() });
         }
 
         public static Mock<GenericRepository<Account>> MockAccountSetup()

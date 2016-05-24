@@ -17,7 +17,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
 
             var mockAccount = new Mock<Account>(VALID_ACCOUNT_ID);
             mockAccount.Object.Status = Account.AccountStatus.Activated;
-            mockAccount.SetupGet(account => account.Group).Returns(GroupModels.GetValidGroup);
+            mockAccount.SetupGet(account => account.Group).Returns(GroupModels.GetValidCapabilityTeam);
             mockAccount.SetupGet(account => account.User).Returns(UserModels.GetValidUser);
             mockAccount.Object.RecieveEmailNotifications = true;
 

@@ -19,7 +19,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
                 1,
                 Ac322DocumentSubType.Document,
                 CommunityModels.GetValidCommunity(),
-                GroupModels.GetValidGroup(),
+                GroupModels.GetValidCapabilityTeam(),
                 UserModels.GetValidUser(),
                 "Bl2342342342",
                 DocumentOwnerModels.GetValidNatoBody(1),

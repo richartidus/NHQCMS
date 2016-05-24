@@ -36,7 +36,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void ConvertToMultiLinkDocument_GivenEmptyString_ThrowsArgumentException()
         {
             var documentNumber = string.Empty;
-            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 30);
+            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidCapabilityTeam(), 30);
             var changeProposal = new ChangeProposal(documentNumber, null, null, 1428, null);
             try
             {
@@ -56,7 +56,7 @@ namespace Nato.Cms.Models.Domain.Tests
         public void ConvertToMultiLinkDocument_GivenWhitespaceString_ThrowsArgumentException()
         {
             const string documentNumber = "        ";
-            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 30);
+            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidCapabilityTeam(), 30);
             var changeProposal = new ChangeProposal(documentNumber, null, null, 1428, null);
             try
             {
@@ -77,7 +77,7 @@ namespace Nato.Cms.Models.Domain.Tests
         {
             const string documentNumber = "ML-123-456";
             const string oldDocumentNumber = "TDL-SD-1428-P516-GBR-M13";
-            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 30);
+            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidCapabilityTeam(), 30);
             var changeProposal = new ChangeProposal(oldDocumentNumber, null, null, 1428, null);
 
             changeProposal.ConvertToMultiLinkDocument(multiLinkGroup, documentNumber);
@@ -91,7 +91,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void ConvertToMultiLinkDocument_GivenChangeProposalGroup_SetsBaseChangeProposalGroup()
         {
-            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 30);
+            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidCapabilityTeam(), 30);
             var changeProposal = new ChangeProposal("TDL-SD-1428-P516-GBR-M13", null, null, 1428, null);
 
             changeProposal.ConvertToMultiLinkDocument(multiLinkGroup, "TDL-MD-1428-P516-GBR-M13");
