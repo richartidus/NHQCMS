@@ -231,19 +231,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             List<Community> communities = new List<Community>()
             {
-                new Community("North Atlantic Treaty Organisation", "NATO", 1) { IsNatoCommunity = true },
+                new Community("North Atlantic Treaty Organisation", "NATO", 1)
+                {
+                    IsNatoCommunity = true,
+                    Nations = new List<Nation> { NationModels.GetValidNation() }
+                },
                 new Community("European Atlantic Partnership Council", "EAPC", 2),
                 new Community("Partnership for Peace", "PfP", 3)
             };
 
-            var mockCommunityRepo = new Mock<GenericRepository<Community>>();
-            mockCommunityRepo.Setup(m => m.Get(false)).Returns(communities);
-            mockCommunityRepo.Setup(m => m.Get(It.IsAny<int>())).Returns<int>((id) =>
-            {
-                return communities.FirstOrDefault(community => community.Id == id);
-            });
-
-            return mockCommunityRepo;
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Community>, Community>(
+                communities);
         }
 
         public static Mock<GenericRepository<ConfigurationItem>> MockConfigItemSetup()

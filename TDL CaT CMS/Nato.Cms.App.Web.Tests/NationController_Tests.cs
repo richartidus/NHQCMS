@@ -123,6 +123,7 @@ namespace Nato.Cms.App.Web.Tests
                 {
                     new CheckableListTableViewModel()
                     {
+                        Id = 1,
                         Checked = true
                     }
                 }
@@ -227,6 +228,7 @@ namespace Nato.Cms.App.Web.Tests
                 {
                     new CheckableListTableViewModel()
                     {
+                        Id = 1,
                         Checked = true
                     }
                 }
