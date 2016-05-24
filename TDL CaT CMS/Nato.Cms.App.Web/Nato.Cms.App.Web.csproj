@@ -183,6 +183,7 @@
     <Compile Include="App_Start\LessTransform.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="Builders\BuilderQueries\LogEntryQuery.cs" />
+    <Compile Include="Builders\DraftSubmissionsViewModelBuilder.cs" />
     <Compile Include="Builders\Exceptions\TimeComparisonException.cs" />
     <Compile Include="Builders\MilitaryServiceViewModelBuilder.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
@@ -217,6 +218,7 @@
     <Compile Include="Models\Documents\McmDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\StandardImsDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />
+    <Compile Include="Models\DraftSubmissions\DraftSubmissionsViewModel.cs" />
     <Compile Include="Models\Editors\DataSelectListItem.cs" />
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
@@ -1148,6 +1150,7 @@
     <Content Include="Views\OfficeSymbol\Reinstate.cshtml" />
     <Content Include="Views\OfficeSymbol\Update.cshtml" />
     <Content Include="Views\NatoRankTitle\Delete.cshtml" />
+    <Content Include="Views\Submissions\_DraftSubmissions.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
