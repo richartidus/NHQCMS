@@ -20,7 +20,6 @@ namespace Nato.Cms.App.Web.Tests.Builders
     [TestClass]
     public class DraftSubmissionsViewModelBuilderTests
     {
-
         /// <summary>
         /// Ensures that a <see cref="ArgumentNullException"/> is thrown if null is passed into the constructor of the builder.
         /// </summary>
