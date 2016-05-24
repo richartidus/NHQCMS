@@ -144,8 +144,8 @@
 
     // Finds all the votes and all the confirmed votes and displays this in a modal.
     function GetModal() {
-        var numberOfVotes = $('input:checkbox').length;
-        var numberOfConfirmedVotes = $('input:checkbox:checked').length;
+        var numberOfVotes = $('.voteRow').length;
+        var numberOfConfirmedVotes = $('.confirmCheckbox:checked').length;
         var template = $('#confirmVoteBodyTemplate').clone().html();
 
         var body = template
