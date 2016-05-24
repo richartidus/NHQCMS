@@ -136,8 +136,8 @@ namespace Nato.Cms.Domain.Services.Tests.CommunityServices
             var service = new CommunityService(mockUnitOfWork.Object);
 
             mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Community>()
-            .Save(It.IsAny<Community>()))
-            .Callback<Community>((community) => savedCommunity = community);
+                .Save(It.IsAny<Community>()))
+                .Callback<Community>((community) => savedCommunity = community);
 
             service.SaveCommunity(communityToSave);
 

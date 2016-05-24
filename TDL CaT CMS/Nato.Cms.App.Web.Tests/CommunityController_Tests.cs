@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var testViewModels = new[]
             {
-                new CommunityViewModel { Name = "New Community", Abbreviation = "NCB"} ,
+                new CommunityViewModel { Name = "New Community", Abbreviation = "NCB" },
                 new CommunityViewModel { Name = "New Community 2", Abbreviation = "NCA" }
             };
 
