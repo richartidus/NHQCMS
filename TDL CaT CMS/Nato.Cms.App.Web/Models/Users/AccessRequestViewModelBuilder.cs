@@ -61,7 +61,10 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         private void Validate()
         {
-            throw new BuilderException($"{nameof(SetViewModel)} not called or set to null.", nameof(SetViewModel));
+            if (_viewModel == null)
+            {
+                throw new BuilderException($"{nameof(SetViewModel)} not called or set to null.", nameof(SetViewModel));
+            }
         }
     }
 }
