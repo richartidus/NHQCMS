@@ -80,6 +80,7 @@
     <Compile Include="Extensions\CommunityRepository.cs" />
     <Compile Include="Extensions\GroupRepository.cs" />
     <Compile Include="Extensions\GlobalPermissionRepository.cs" />
+    <Compile Include="Extensions\NatoRankTitleRepository.cs" />
     <Compile Include="Extensions\ReleasabilityRepository.cs" />
     <Compile Include="Extensions\DocumentTypeRepository.cs" />
     <Compile Include="Extensions\DocumentVotingLinkRepository.cs" />
