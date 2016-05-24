@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         [TestMethod]
         public void Build_SetViewModelNotCalled_Throws()
         {
-            var builder = new AccessRequestViewModelBuilder(UnitOfWorkMocker.MockUnitOfWork().Object);
+            var builder = GetBuilderWithMockedUnitOfWork();
 
             try
             {
@@ -48,6 +48,19 @@ namespace Nato.Cms.App.Web.Tests.Models
             {
                 Assert.IsTrue(exception.Message.Contains(nameof(AccessRequestViewModelBuilder.SetViewModel)));
             }
+        }
+
+        /// <summary>
+        /// Creates a new instance of <see cref="AccessRequestViewModelBuilder"/> using a
+        /// mocked <see cref="UnitOfWork"/>.
+        /// </summary>
+        /// <returns>Created builder.</returns>
+        private static AccessRequestViewModelBuilder GetBuilderWithMockedUnitOfWork()
+        {
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object);
+
+            return new AccessRequestViewModelBuilder(mockUnitOfWork.Object);
         }
     }
 }
