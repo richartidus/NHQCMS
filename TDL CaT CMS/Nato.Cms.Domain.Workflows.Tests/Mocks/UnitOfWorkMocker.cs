@@ -414,5 +414,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return RepositoryMockingHelpers
                 .GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(officeSymbols);
         }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{NatoAgency}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<NatoAgency>> MockNatoAgencySetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(
+                new List<NatoAgency> { NatoAgencyModels.GetValidNatoAgency() });
+        }
     }
 }
