@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
@@ -27,8 +28,8 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
             {
                 FullName = "Valid Group Full Name",
                 DocumentPrefix = "VGF",
-                Accounts = new[] { AccountModels.GetValidAccount() },
                 GroupType = GroupType.CATLevel,
+                Accounts = new[] { AccountModels.GetValidAccount(Role.GroupManager) },
                 SupportStaff = DocumentOwnerModels.GetValidSupportStaff()
             };
         }
