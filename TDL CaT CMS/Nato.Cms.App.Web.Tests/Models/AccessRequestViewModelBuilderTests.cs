@@ -86,6 +86,60 @@ namespace Nato.Cms.App.Web.Tests.Models
         }
 
         /// <summary>
+        /// Ensures that <see cref="AccessRequestViewModelBuilder.Build"/> populates the
+        /// <see cref="CommonUserViewModelProperties.Titles"/> property.
+        /// </summary>
+        [TestMethod]
+        public void Build_ValidBuilderState_PopulatesTitlesSelectList()
+        {
+            var builder = GetBuilderWithMockedUnitOfWork();
+            builder.SetViewModel(new AccessRequestViewModel());
+            var viewModel = builder.Build();
+
+            CollectionAssert.Contains(
+                viewModel.Titles.Select(item => item.Value).ToList(),
+                NatoRankTitleModels.GetValidTitle().Id.ToString());
+            CollectionAssert.Contains(
+                viewModel.Titles.Select(selectListItem => selectListItem.Text).ToList(),
+                NatoRankTitleModels.GetValidTitle().Name);
+
+            // Assert there are no Ranks in Titles select list.
+            CollectionAssert.DoesNotContain(
+                viewModel.Titles.Select(item => item.Value).ToList(),
+                NatoRankTitleModels.GetValidRank().Id.ToString());
+            CollectionAssert.DoesNotContain(
+                viewModel.Titles.Select(selectListItem => selectListItem.Text).ToList(),
+                NatoRankTitleModels.GetValidRank().Name);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="AccessRequestViewModelBuilder.Build"/> populates the
+        /// <see cref="CommonUserViewModelProperties.Ranks"/> property.
+        /// </summary>
+        [TestMethod]
+        public void Build_ValidBuilderState_PopulatesRanksSelectList()
+        {
+            var builder = GetBuilderWithMockedUnitOfWork();
+            builder.SetViewModel(new AccessRequestViewModel());
+            var viewModel = builder.Build();
+
+            CollectionAssert.Contains(
+                viewModel.Ranks.Select(item => item.Value).ToList(),
+                NatoRankTitleModels.GetValidRank().Id.ToString());
+            CollectionAssert.Contains(
+                viewModel.Ranks.Select(selectListItem => selectListItem.Text).ToList(),
+                NatoRankTitleModels.GetValidRank().Name);
+
+            // Assert there are no Titles in Ranks select list.
+            CollectionAssert.DoesNotContain(
+                viewModel.Ranks.Select(item => item.Value).ToList(),
+                NatoRankTitleModels.GetValidTitle().Id.ToString());
+            CollectionAssert.DoesNotContain(
+                viewModel.Ranks.Select(selectListItem => selectListItem.Text).ToList(),
+                NatoRankTitleModels.GetValidTitle().Name);
+        }
+
+        /// <summary>
         /// Creates a new instance of <see cref="AccessRequestViewModelBuilder"/> using a
         /// mocked <see cref="UnitOfWork"/>.
         /// </summary>
@@ -94,6 +148,7 @@ namespace Nato.Cms.App.Web.Tests.Models
         {
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoRankTitleSetup().Object);
 
             return new AccessRequestViewModelBuilder(mockUnitOfWork.Object);
         }

@@ -81,6 +81,8 @@ namespace Nato.Cms.App.Web.Models.Users
         {
             _viewModel.Groups = GetGroupSelectList();
             _viewModel.UserTypes = GetUserTypesSelectList();
+            _viewModel.Titles = GetTitleOrRankSelectLists(NatoRankTitle.RankTitle.Title);
+            _viewModel.Ranks = GetTitleOrRankSelectLists(NatoRankTitle.RankTitle.Rank);
         }
 
         /// <summary>
@@ -115,6 +117,20 @@ namespace Nato.Cms.App.Web.Models.Users
                 .Build();
 
             return WebEnumHelper.GetSelectListFromEnumList(allowedRoles);
+        }
+
+        /// <summary>
+        /// Gets the correct select list for the <see cref="CommonUserViewModelProperties.Titles"/> or
+        /// <see cref="CommonUserViewModelProperties.Ranks"/> properties.
+        /// </summary>
+        /// <param name="rankOrTitle">Whether select list is rank or title.</param>
+        /// <returns>Filtered SelectList for property.</returns>
+        private SelectList GetTitleOrRankSelectLists(NatoRankTitle.RankTitle rankOrTitle)
+        {
+            return new SelectList(
+                _unitOfWork.GetRepository<NatoRankTitle>().GetByRankOrTitle(rankOrTitle).OrderBy(title => title.Name),
+                "Id",
+                "Name");
         }
     }
 }
