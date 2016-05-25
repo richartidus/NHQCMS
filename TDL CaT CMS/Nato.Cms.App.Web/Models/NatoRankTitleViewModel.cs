@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models
         [MaxLength(NatoRankTitle.NameMaxLength, ErrorMessage = "Name cannot exceed {1} characters.")]
         [RegularExpression(
             NatoRankTitle.NameAllowedRegex,
-            ErrorMessage = "Name can only contain letters, numbers and hyphens.")]
+            ErrorMessage = "Name can only contain letters, numbers, spaces and hyphens.")]
         public string Name { get; set; }
 
         /// <summary>
