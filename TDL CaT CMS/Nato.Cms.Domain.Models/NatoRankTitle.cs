@@ -13,22 +13,22 @@ namespace Nato.Cms.Models.Domain
         /// <summary>
         /// Max length for the Name property.
         /// </summary>
-        public const int NAME_MAX_LENGTH = 12;
+        public const int NameMaxLength = 12;
 
         /// <summary>
         /// Allowed regex in the Name property.
         /// </summary>
-        public const string NAME_ALLOWED_REGEX = @"^[a-zA-Z0-9\s\-]*$";
+        public const string NameAllowedRegex = @"^[a-zA-Z0-9\s\-]*$";
 
         /// <summary>
         /// Member variable for <see cref="Name"/> property.
         /// </summary>
-        private string m_Name = string.Empty;
+        private string _name = string.Empty;
 
         /// <summary>
         /// Member variable for <see cref="RankOrTitle"/> property.
         /// </summary>
-        private RankTitle m_RankOrTitle;
+        private RankTitle _rankOrTitle;
 
         /// <summary>
         /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
@@ -54,7 +54,7 @@ namespace Nato.Cms.Models.Domain
         {
             get
             {
-                return m_Name;
+                return _name;
             }
 
             set
@@ -66,13 +66,13 @@ namespace Nato.Cms.Models.Domain
                     throw new ArgumentException("Name cannot be empty.");
                 }
 
-                var regex = new Regex(NAME_ALLOWED_REGEX);
+                var regex = new Regex(NameAllowedRegex);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("Name contains invalid characters.");
                 }
 
-                m_Name = value;
+                _name = value;
             }
         }
 
@@ -82,8 +82,8 @@ namespace Nato.Cms.Models.Domain
         [DisplayName("Rank / Title")]
         public RankTitle RankOrTitle
         {
-            get { return m_RankOrTitle; }
-            set { m_RankOrTitle = value; }
+            get { return _rankOrTitle; }
+            set { _rankOrTitle = value; }
         }
 
         /// <summary>

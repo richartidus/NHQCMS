@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
                 .HasColumnAnnotation(
                     "Index",
                     new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
-                .HasMaxLength(NatoRankTitle.NAME_MAX_LENGTH);
+                .HasMaxLength(NatoRankTitle.NameMaxLength);
         }
     }
 }

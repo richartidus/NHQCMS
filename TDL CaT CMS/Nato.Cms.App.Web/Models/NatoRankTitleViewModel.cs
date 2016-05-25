@@ -19,9 +19,9 @@ namespace Nato.Cms.App.Web.Models
         /// Name of the NATO rank or title
         /// </summary>
         [Required]
-        [MaxLength(NatoRankTitle.NAME_MAX_LENGTH, ErrorMessage = "Name cannot exceed {1} characters.")]
+        [MaxLength(NatoRankTitle.NameMaxLength, ErrorMessage = "Name cannot exceed {1} characters.")]
         [RegularExpression(
-            NatoRankTitle.NAME_ALLOWED_REGEX,
+            NatoRankTitle.NameAllowedRegex,
             ErrorMessage = "Name can only contain letters, numbers and hyphens.")]
         public string Name { get; set; }
 
