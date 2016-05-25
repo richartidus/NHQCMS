@@ -13,6 +13,11 @@
         /// <summary>
         /// Represents a civilian title.
         /// </summary>
-        Title = 1
+        Title = 1,
+
+        /// <summary>
+        /// Represents a NATO grade for a civilian.
+        /// </summary>
+        NatoGradeCivilian = 2
     }
 }
