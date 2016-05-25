@@ -604,6 +604,22 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Repeat step 1. Enter the same value in `Name` as used in step 5. Select any value for `Type`. Click `Create`. | Error message is shown stating `The name "[Name]" already exists.`. |
 8 | Repeat step 1. Enter a valid value in `Name`, then add some spaces to the start and end of the value. Select any value for `Type`. Click `Create`. | The new rank, title or grade is shown in the list, with the spaces at the start and end of the name removed. |
 
+#### 1.14.3 Update NATO Rank, Title or Grade
+
+Ensure that a super user can update an existing rank, title or grade.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `NATO Rank, Title and Grade Management` view (see [test 1.14.1](#1141-nato-rank-title-and-grade-management-view)). Click the name of an existing rank, title or grade. | `Update NATO Rank, Title or Grade` view is displayed. Inputs contain the details of the selected item. |
+2 | Change data in all fields of the form. Click `Back to List`. | `NATO Rank, Title and Grade Management` view is shown. The data entered on the form was not saved and the selected item has not changed. |
+3 | Repeat step 1. Click `Update`. | `NATO Rank, Title and Grade Management` view is shown. The selected item has not changed. |
+3 | Repeat step 1. Set all fields to a blank value. Click `Update`. | Error messages are shown stating that every field is required. |
+4 | The `Name` field can only contain letters, numbers, spaces and hyphens, and cannot exceed 12 characters in length. Enter an invalid name. Click `Update`. | Error message is shown stating `Name can only contain letters, numbers, spaces and hyphens.`. |
+5 | Enter a valid value in `Name`. Select any value for `Type`. Click `Update`. | `NATO Rank, Title and Grade Management` view is shown. The existing item has changed in the list, with the new values shown. |
+6 | Repeat step 1. Enter a different value in `Name`, but use a name that is already in the system. Select any value for `Type`. Click `Update`. | Error message is shown stating `The name "[Name]" already exists.`. |
+7 | Repeat step 1. Enter a valid value in `Name`, then add some spaces to the start and end of the value. Select any value for `Type`. Click `Update`. | The item is updated in the list, with the spaces at the start and end of the name removed. |
+8 | Repeat step 1. Change the `Type` to another value. Clcik `Update`. | The item is updated in the list with the new type. |
+
 ## 2 User Management
 
 These tests ensure that the user management modules of the CMS work correctly.
