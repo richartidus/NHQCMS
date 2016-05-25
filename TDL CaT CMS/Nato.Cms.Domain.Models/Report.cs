@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// This is the business object "Meeting Report".

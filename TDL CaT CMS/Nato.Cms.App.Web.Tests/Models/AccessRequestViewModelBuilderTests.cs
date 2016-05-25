@@ -5,8 +5,8 @@ using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Models
 {

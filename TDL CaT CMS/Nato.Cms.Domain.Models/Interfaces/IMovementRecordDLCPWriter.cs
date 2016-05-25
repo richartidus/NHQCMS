@@ -1,7 +1,7 @@
 ﻿using System.Xml.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 
-namespace Nato.Cms.Models.Domain.Interfaces
+namespace Nato.Cms.Domain.Models.Interfaces
 {
     public interface IMovementRecordDLCPWriter
     {

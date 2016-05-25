@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.Models.Domain.Enums
+﻿namespace Nato.Cms.Domain.Models.Enums
 {
     /// <summary>
     /// The sub sector the person belongs to. Used when <see cref="Statuses"/> is National or NATO.

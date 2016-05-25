@@ -9,8 +9,8 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Builders
 {
@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         }
 
         /// <summary>
-        /// Ensures that a <see cref="ArgumentNullException"/> is thrown if null is passed into the <see cref="DraftSubmissionsViewModelBuilder.WithUser(Cms.Models.Domain.User)"/> method.
+        /// Ensures that a <see cref="ArgumentNullException"/> is thrown if null is passed into the <see cref="DraftSubmissionsViewModelBuilder.WithUser(Nato.Cms.Domain.Models.User)"/> method.
         /// </summary>
         [TestMethod]
         public void WithUser_GivenNullUser_ThrowsArgumentNullException()
@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
         }
 
         /// <summary>
-        /// Ensures that a <see cref="BuilderException"/> is thrown if the <see cref="DraftSubmissionsViewModelBuilder.Build"/> is called without the <see cref="DraftSubmissionsViewModelBuilder.WithUser(Cms.Models.Domain.User)"/> being called.
+        /// Ensures that a <see cref="BuilderException"/> is thrown if the <see cref="DraftSubmissionsViewModelBuilder.Build"/> is called without the <see cref="DraftSubmissionsViewModelBuilder.WithUser(Nato.Cms.Domain.Models.User)"/> being called.
         /// </summary>
         [TestMethod]
         public void Build_WithoutGivingUser_ThrowsBuilderException()

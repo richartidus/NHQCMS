@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Models.Domain.DGWMWorkflow
+namespace Nato.Cms.Domain.Models.DGWMWorkflow
 {
     /// <summary>
     /// Class representing a comment in a Dgwm Document Review Line

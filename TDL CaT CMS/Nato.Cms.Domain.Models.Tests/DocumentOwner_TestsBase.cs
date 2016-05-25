@@ -2,7 +2,7 @@
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
-namespace Nato.Cms.Models.Domain.Tests
+namespace Nato.Cms.Domain.Models.Tests
 {
     /// <summary>
     /// Base class containing tests common to all participating entities

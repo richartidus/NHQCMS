@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     public class File : DataStoreEntityBase
     {

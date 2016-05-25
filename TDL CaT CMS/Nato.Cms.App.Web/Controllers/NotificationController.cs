@@ -4,7 +4,7 @@ using System.Web.Mvc;
 using System.Web.Security;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Controllers
 {

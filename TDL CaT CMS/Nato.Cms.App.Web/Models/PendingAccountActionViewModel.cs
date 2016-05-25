@@ -1,5 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {

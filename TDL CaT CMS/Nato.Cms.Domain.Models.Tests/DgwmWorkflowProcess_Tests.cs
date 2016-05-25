@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Domain.Models.DGWMWorkflow;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DGWM;
-using Nato.Cms.Models.Domain.DGWMWorkflow;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Tests.MockModels;
 
-namespace Nato.Cms.Models.Domain.Tests
+namespace Nato.Cms.Domain.Models.Tests
 {
     [TestClass]
     public class DgwmWorkflowProcessTests

@@ -3,7 +3,7 @@ using System.Web;
 using System.Web.Mvc;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Helpers
 {

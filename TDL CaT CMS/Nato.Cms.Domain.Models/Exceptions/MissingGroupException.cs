@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Models.Domain.Exceptions
+namespace Nato.Cms.Domain.Models.Exceptions
 {
     /// <summary>
     /// Thrown when an object does not have a <see cref="Group"/> set.

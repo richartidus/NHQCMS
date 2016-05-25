@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.Models.Domain.NTDLIP
+﻿namespace Nato.Cms.Domain.Models.NTDLIP
 {
     /// <summary>
     /// Represent a role of a platform

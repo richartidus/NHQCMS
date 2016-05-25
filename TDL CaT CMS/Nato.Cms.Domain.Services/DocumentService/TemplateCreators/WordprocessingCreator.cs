@@ -1,7 +1,7 @@
 ﻿using System.IO;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {

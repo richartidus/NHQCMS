@@ -10,13 +10,13 @@ using Nato.Cms.Domain.Services.DocumentService.TemplateCreators;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
-using File = Nato.Cms.Models.Domain.File;
-using Group = Nato.Cms.Models.Domain.Group;
-using User = Nato.Cms.Models.Domain.User;
+using File = Nato.Cms.Domain.Models.File;
+using Group = Nato.Cms.Domain.Models.Group;
+using User = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {

@@ -1,7 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Models.Domain.NTDLIP;
+using Nato.Cms.Domain.Models.NTDLIP;
 
-namespace Nato.Cms.Models.Domain.Tests.NTDLIP
+namespace Nato.Cms.Domain.Models.Tests.NTDLIP
 {
     [TestClass]
     public class DataLinkImplementationPriorityTests

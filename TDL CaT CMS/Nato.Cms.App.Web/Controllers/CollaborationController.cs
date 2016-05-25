@@ -11,8 +11,8 @@ using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Models.Domain;
-using User = Nato.Cms.Models.Domain.User;
+using Nato.Cms.Domain.Models;
+using User = Nato.Cms.Domain.Models.User;
 using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers

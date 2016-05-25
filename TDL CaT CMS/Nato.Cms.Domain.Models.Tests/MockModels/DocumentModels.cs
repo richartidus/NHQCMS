@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Models.Domain.Tests.MockModels
+namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
     /// <summary>
     /// Mock <see cref="Document"/> models for use in tests.

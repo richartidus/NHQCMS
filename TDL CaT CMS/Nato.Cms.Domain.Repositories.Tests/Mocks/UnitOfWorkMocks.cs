@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using Moq;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Repositories.Tests.Mocks
 {

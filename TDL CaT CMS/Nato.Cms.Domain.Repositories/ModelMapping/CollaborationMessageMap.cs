@@ -1,4 +1,4 @@
-﻿using Nato.Cms.Models.Domain;
+﻿using Nato.Cms.Domain.Models;
 using System.Data.Entity.ModelConfiguration;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping

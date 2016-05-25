@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
-using Nato.Cms.Models.Domain.Interfaces;
+using Nato.Cms.Domain.Models.Interfaces;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Represents a Section Header (int is the Id passed to the parent class,
