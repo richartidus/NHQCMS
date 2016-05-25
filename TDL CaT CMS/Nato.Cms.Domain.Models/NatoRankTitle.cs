@@ -31,16 +31,18 @@ namespace Nato.Cms.Models.Domain
         private RankTitle _rankOrTitle;
 
         /// <summary>
-        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
+        /// Initializes a new instance of the <see cref="NatoRankTitle"/> class.
         /// </summary>
+        /// <remarks>Constructor used for loading from EF. Cannot be private or lazy loading breaks.</remarks>
         public NatoRankTitle()
         {
         }
 
         /// <summary>
-        /// Constructor for NatoRankTitle
+        /// Initializes a new instance of the <see cref="NatoRankTitle"/> class.
         /// </summary>
-        /// <param name="name">Name of rank or title</param>
+        /// <param name="name">Name of rank or title.</param>
+        /// <param name="id">Database ID for the rank or title (default int for new entities).</param>
         public NatoRankTitle(string name, int id = default(int))
             : base(id)
         {
@@ -48,7 +50,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// The name of the NATO rank or of a Title
+        /// Gets or sets the name of the NATO rank or of a Title
         /// </summary>
         public string Name
         {
@@ -77,7 +79,7 @@ namespace Nato.Cms.Models.Domain
         }
 
         /// <summary>
-        /// Whether the current item is a Rank or a Title.
+        /// Gets or sets whether the current item is a Rank or a Title.
         /// </summary>
         [DisplayName("Rank / Title")]
         public RankTitle RankOrTitle
