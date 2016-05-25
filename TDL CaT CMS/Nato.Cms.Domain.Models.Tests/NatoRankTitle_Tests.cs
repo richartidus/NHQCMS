@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.Tests
 {
@@ -88,7 +89,7 @@ namespace Nato.Cms.Models.Domain.Tests
         [TestMethod]
         public void SetRankOrTitle_Test()
         {
-            var expectedValue = NatoRankTitle.RankTitle.Title;
+            var expectedValue = RankTitle.Title;
 
             var natoRankTitle = new NatoRankTitle { RankOrTitle = expectedValue };
 

@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Models.Domain.Tests.MockModels
+﻿using Nato.Cms.Models.Domain.Enums;
+
+namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
     /// <summary>
     /// Sample <see cref="NatoRankTitle"/> models for use in tests.
@@ -13,7 +15,7 @@
         {
             return new NatoRankTitle("Mr", 1)
             {
-                RankOrTitle = NatoRankTitle.RankTitle.Title
+                RankOrTitle = RankTitle.Title
             };
         }
 
@@ -25,7 +27,7 @@
         {
             return new NatoRankTitle("Cdr", 2)
             {
-                RankOrTitle = NatoRankTitle.RankTitle.Rank
+                RankOrTitle = RankTitle.Rank
             };
         }
     }

@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Models.Users
                 Organisation = user.Organisation;
             }
 
-            if (user.NatoRankTitle.RankOrTitle == NatoRankTitle.RankTitle.Rank)
+            if (user.NatoRankTitle.RankOrTitle == Cms.Models.Domain.Enums.RankTitle.Rank)
             {
                 RankId = user.NatoRankTitle.Id;
             }

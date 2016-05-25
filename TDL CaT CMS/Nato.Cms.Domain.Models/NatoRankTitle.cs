@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain
 {
@@ -9,16 +10,6 @@ namespace Nato.Cms.Models.Domain
     /// </summary>
     public class NatoRankTitle : DataStoreEntityBase
     {
-        /// <summary>
-        /// Whether the current item is a Rank or a Title.
-        /// </summary>
-        public enum RankTitle
-        {
-            Rank = 0,
-
-            Title = 1
-        }
-
         /// <summary>
         /// Max length for the Name property.
         /// </summary>

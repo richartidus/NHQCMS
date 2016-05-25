@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         {
             var mockNatoRankTitle = new NatoRankTitle("Mr", 1)
             {
-                RankOrTitle = NatoRankTitle.RankTitle.Title
+                RankOrTitle = RankTitle.Title
             };
 
             return mockNatoRankTitle;

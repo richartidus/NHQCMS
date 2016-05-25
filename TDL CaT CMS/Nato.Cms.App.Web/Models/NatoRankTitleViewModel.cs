@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -29,6 +30,6 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [DisplayName("Rank / Title")]
-        public NatoRankTitle.RankTitle RankOrTitle { get; set; }
+        public RankTitle RankOrTitle { get; set; }
     }
 }

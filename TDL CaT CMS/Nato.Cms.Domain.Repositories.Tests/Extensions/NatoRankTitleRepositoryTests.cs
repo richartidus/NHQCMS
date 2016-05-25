@@ -3,6 +3,7 @@ using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Repositories.Tests.Extensions
@@ -26,7 +27,7 @@ namespace Nato.Cms.Domain.Repositories.Tests.Extensions
             var natoRankTitleRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoRankTitle>, NatoRankTitle>(
                 new List<NatoRankTitle> { rank, title });
 
-            var onlyTitles = natoRankTitleRepository.Object.GetByRankOrTitle(NatoRankTitle.RankTitle.Title).ToList();
+            var onlyTitles = natoRankTitleRepository.Object.GetByRankOrTitle(RankTitle.Title).ToList();
 
             CollectionAssert.Contains(onlyTitles, title);
             CollectionAssert.DoesNotContain(onlyTitles, rank);
@@ -45,7 +46,7 @@ namespace Nato.Cms.Domain.Repositories.Tests.Extensions
             var natoRankTitleRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoRankTitle>, NatoRankTitle>(
                 new List<NatoRankTitle> { rank, title });
 
-            var onlyTitles = natoRankTitleRepository.Object.GetByRankOrTitle(NatoRankTitle.RankTitle.Rank).ToList();
+            var onlyTitles = natoRankTitleRepository.Object.GetByRankOrTitle(RankTitle.Rank).ToList();
 
             CollectionAssert.Contains(onlyTitles, rank);
             CollectionAssert.DoesNotContain(onlyTitles, title);
