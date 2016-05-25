@@ -62,14 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var meetingDatesHelper = new MeetingDatesHelper();
                 meetingDatesHelper.SetMeeting(nextMeeting);
 
-                var votingPeriodViewModel = new VotingPeriodViewModel()
-                {
-                    VotingPeriodStartDate = viewModel.VotingPeriodStartDate,
-                    VotingPeriodEndDate = viewModel.VotingPeriodEndDate,
-                    VotingAssociationEndDate = viewModel.VotingAssociationEndDate
-                };
-
-                meetingDatesHelper.Check(votingPeriodViewModel);
+                meetingDatesHelper.Check(viewModel);
             }
             catch (ModelInvalidException exception)
             {
