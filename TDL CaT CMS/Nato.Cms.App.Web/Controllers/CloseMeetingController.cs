@@ -136,6 +136,29 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Reconstruct a view model with the properties required by the view.
+        /// </summary>
+        /// <param name="viewModelToRebuild">View model to rebuild.</param>
+        /// <returns>Rebuilt view model, containing the properties required by the view.</returns>
+        private CloseMeetingViewModel RebuildViewModel(CloseMeetingViewModel viewModelToRebuild)
+        {
+            return new CloseMeetingViewModel
+            {
+                Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModelToRebuild.Meeting.Id),
+                EndDate = DateTime.Today.ToShortDateString(),
+                VotingPeriod =
+                                    GetRepository<VotingPeriod>()
+                                        .Get()
+                                        .FirstOrDefault(vp => vp.Meeting.Id == viewModelToRebuild.Meeting.Id),
+                ChangeProposalsWithNoMovementsThisMeeting =
+                                    GetListOfChangeProposalsWithNoMovements(viewModelToRebuild.Meeting),
+                AllReportActionsClosed = AreAllMeetingActionsClosed(viewModelToRebuild.Meeting.Id),
+                ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(viewModelToRebuild.Meeting.Id),
+                VotingPeriodStartDate = viewModelToRebuild.VotingPeriodStartDate
+            };
+        }
+
+        /// <summary>
         /// Gets the new meeting and creates an agenda based on it.
         /// </summary>
         /// <param name="previousMeetingId"></param>
