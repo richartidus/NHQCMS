@@ -26,11 +26,6 @@ namespace Nato.Cms.Models.Domain
         private string _name = string.Empty;
 
         /// <summary>
-        /// Member variable for <see cref="RankOrTitle"/> property.
-        /// </summary>
-        private RankTitle _rankOrTitle;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="NatoRankTitle"/> class.
         /// </summary>
         /// <remarks>Constructor used for loading from EF. Cannot be private or lazy loading breaks.</remarks>
@@ -82,11 +77,7 @@ namespace Nato.Cms.Models.Domain
         /// Gets or sets whether the current item is a Rank or a Title.
         /// </summary>
         [DisplayName("Rank / Title")]
-        public RankTitle RankOrTitle
-        {
-            get { return _rankOrTitle; }
-            set { _rankOrTitle = value; }
-        }
+        public RankTitle RankOrTitle { get; set; }
 
         /// <summary>
         /// Returns the Rank / Title name.
