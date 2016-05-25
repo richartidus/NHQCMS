@@ -571,6 +571,39 @@ Step | Action | Expected Results | Success (Y/N)
 5 | Change the `Date From` value to be larger than the `Date To` value. Click the `Filter` button. | An error message is shown stating that the `Date From` value cannot be equal or greater than the `Date To` value.
 6 | Change the date range to valid values, and click the `Filter` button. | Entries are filtered by the date range provided. |
 
+### 1.14 NATO Rank, Title and Grade Management
+
+These tests ensure that ranks, titles and NATO grades can be managed by a Super User.
+
+> Prerequisite: Must be logged in as a Super User for this section.
+
+#### 1.14.1 NATO Rank, Title and Grade Management View
+
+Ensure that a super user can view the list of ranks, title and grades.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | In the nav bar click `Administration` > `NATO Ranks, Titles & Grades`. | `NATO Rank, Title and Grade Management` view is displayed. A list of ranks, titles and grades already in the system is shown. |
+2 | Click the `Name` header of the table. | The table is sorted by the `Name` column. |
+3 | Click the `Name` header of the table again. | The table is sorted by the `Name` column in the opposite direction. |
+4 | Click the `Type` header of the table. | The table is sorted by the `Type` column. |
+3 | Click the `Type` header of the table again. | The table is sorted by the `Type` column in the opposite direction. |
+
+#### 1.14.2 New NATO Rank, Title or Grade
+
+Ensure that a super user can create a new rank, title or grade.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `NATO Rank, Title and Grade Management` view (see [test 1.14.1](#1141-nato-rank-title-and-grade-management-view)). Click `New`. | `New NATO Rank, Title or Grade` view is displayed. |
+2 | Enter random data into all fields of the form. Click `Back to List`. | `NATO Rank, Title and Grade Management` view is shown. The data entered on the form was not saved and is not shown in the list. |
+3 | Repeat step 1. Click `Create`. | Error messages are shown stating that every field is required. |
+4 | The `Name` field can only contain letters, numbers, spaces and hyphens, and cannot exceed 12 characters in length. Enter an invalid name. Click `Create`. | Error message is shown stating `Name can only contain letters, numbers, spaces and hyphens.`. |
+5 | Enter a valid value in `Name`. Select any value for `Type`. Click `Create`. | `NATO Rank, Title and Grade Management` view is shown. The new rank, title or grade is shown in the list, with the values entered shown. |
+6 | Repeat step 1. Repeat step 5 using new values in `Name` and using each of the different `Type` values. | All `Type` values are used successfully. |
+7 | Repeat step 1. Enter the same value in `Name` as used in step 5. Select any value for `Type`. Click `Create`. | Error message is shown stating `The name "[Name]" already exists.`. |
+8 | Repeat step 1. Enter a valid value in `Name`, then add some spaces to the start and end of the value. Select any value for `Type`. Click `Create`. | The new rank, title or grade is shown in the list, with the spaces at the start and end of the name removed. |
+
 ## 2 User Management
 
 These tests ensure that the user management modules of the CMS work correctly.
