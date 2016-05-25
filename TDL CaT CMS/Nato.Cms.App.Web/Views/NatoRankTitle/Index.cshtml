@@ -8,31 +8,44 @@
 
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    @Html.ActionLink("New...", "New")
+    <div class="btn-toolbar">
+        <div class="btn-group">
+            @Html.ActionLink("New", "New", null, new { @class = "btn btn-primary" })
+        </div>
+    </div>
 
-    <table class="table sortable-table">
+    <table class="table table-hover table-middle sortable-table">
         <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.Name)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.RankOrTitle)
-            </th>
-            <th class="dt-no-sort"></th>
-        </tr>
-        </thead>
-
-        <tbody>
-        @foreach (var rank in Model)
-        {
-            var rankOrTitleDisplayName = EnumHelper.GetValueDisplayName<RankTitle>(rank.RankOrTitle);
             <tr>
-                <td>@Html.ActionLink(rank.Name, "Update", "NatoRankTitle", new { rank.Id }, null)</td>
-                <td>@rankOrTitleDisplayName</td>
-                <td class="text-right">@Html.ActionLink("Delete", "Delete", new { Id = rank.Id }, new { @class = "btn btn-sm btn-default" })</td>
+                <th>@Html.DisplayNameFor(model => model.Name)</th>
+                <th>@Html.DisplayNameFor(model => model.RankOrTitle)</th>
+                <th class="dt-no-sort"></th>
             </tr>
-        }
+        </thead>
+        <tbody>
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td>No NATO ranks, titles or grades found.</td>
+                    <td></td>
+                </tr>
+            }
+
+            @foreach (var rank in Model)
+            {
+                var rankOrTitleDisplayName = EnumHelper.GetValueDisplayName<RankTitle>(rank.RankOrTitle);
+                <tr>
+                    <td>@Html.ActionLink(rank.Name, "Update", new { rank.Id })</td>
+                    <td>@rankOrTitleDisplayName</td>
+                    <td class="text-right">
+                        @Html.ActionLink(
+                            "Archive",
+                            "Delete",
+                            new { rank.Id },
+                            new { @class = "btn btn-sm btn-default" })
+                    </td>
+                </tr>
+            }
         </tbody>
     </table>
 </div>
