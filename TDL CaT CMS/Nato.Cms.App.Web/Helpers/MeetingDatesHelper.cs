@@ -81,9 +81,9 @@ namespace Nato.Cms.App.Web.Helpers
                 modelErrors.Add(nameof(model.VotingAssociationEndDate), "Voting Association End Date must be after the Period End Date.");
             }
 
-            if (model.EndDate >= Meeting.Start)
+            if (model.EndDate <= Meeting.Start)
             {
-                modelErrors.Add(nameof(model.EndDate), "Period End Date must be after the next Meeting Start date.");
+                modelErrors.Add(nameof(model.EndDate), $"Period End Date must be after the next Meeting Start date ({Meeting.Start.ToShortDateString()}).");
             }
 
             if (modelErrors.Any())
