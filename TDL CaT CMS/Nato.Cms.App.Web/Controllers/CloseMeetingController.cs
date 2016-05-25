@@ -154,6 +154,31 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Validate the Close Meeting view model. If errors have occurred, add them to the model state.
+        /// </summary>
+        /// <param name="viewModel">View model to validate.</param>
+        private void ValidateCloseMeetingViewModel(CloseMeetingViewModel viewModel)
+        {
+            if (viewModel.VotingPeriodEndDate <= viewModel.VotingPeriodStartDate)
+            {
+                ModelState.AddModelError(nameof(viewModel.VotingPeriodEndDate), "Voting Period End Date must be after the Voting Period Start Date.");
+            }
+
+            try
+            {
+                var nextMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
+                var meetingDatesHelper = new MeetingDatesHelper();
+                meetingDatesHelper.SetMeeting(nextMeeting);
+
+                meetingDatesHelper.Check(viewModel);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+        }
+
+        /// <summary>
         /// Reconstruct a view model with the properties required by the view.
         /// </summary>
         /// <param name="viewModelToRebuild">View model to rebuild.</param>
