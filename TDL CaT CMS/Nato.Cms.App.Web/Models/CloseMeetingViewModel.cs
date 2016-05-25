@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Models
 
         public string EndDate { get; set; }
 
-        public List<string> Error { get; set; }
+        public List<string> Errors => new List<string>();
 
         public bool DateValidationError { get; set; }
 

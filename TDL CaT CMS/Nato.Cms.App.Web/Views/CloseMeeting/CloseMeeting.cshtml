@@ -8,7 +8,7 @@
     <div class="panel-heading">
         <h3 class="panel-title">Close Meeting Check</h3>
     </div>
-    @if (Model.Error == null)
+    @if (!Model.Errors.Any())
     {
         <div class="panel-body">
             <p>Before the current meeting can be closed, the following checks must pass:</p>

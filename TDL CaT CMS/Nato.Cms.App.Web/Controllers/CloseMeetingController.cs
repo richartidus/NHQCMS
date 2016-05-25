@@ -37,7 +37,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var viewModel = new CloseMeetingViewModel
                 {
-                    Error = new List<string>(),
                     Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == id),
                     EndDate = DateTime.Today.ToShortDateString(),
                     VotingPeriod = GetRepository<VotingPeriod>().Get().FirstOrDefault(vp => vp.Meeting.Id == id)
@@ -63,14 +62,15 @@ namespace Nato.Cms.App.Web.Controllers
                 "The system was unable to close the Meeting. If problems persist contact system support. Error reference: ";
 
             var oldMeeting = viewModel.MeetingId;
-            viewModel.Error = new List<string>();
             viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
             var result = default(ActionResult);
             viewModel.VotingPeriodStartDate = viewModel.Meeting.End.AddDays(1).ToShortDateString();
+
             if (DateTime.Parse(viewModel.VotingPeriodEndDate) <= DateTime.Parse(viewModel.VotingPeriodStartDate))
             {
                 ModelState.AddModelError(nameof(viewModel.VotingPeriodEndDate), "Voting Period End Date must be after the Voting Period Start Date.");
             }
+
             if (viewModel.Meeting.Group is CapabilityTeam &&
                 GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any())
             {
@@ -117,7 +117,6 @@ namespace Nato.Cms.App.Web.Controllers
                         ModelState.AddModelError(string.Empty, ex.Message + " " + errorMessage + logId);
                         var rebuiltViewModel = new CloseMeetingViewModel
                         {
-                            Error = new List<string>(),
                             Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.Meeting.Id),
                             EndDate = DateTime.Today.ToShortDateString(),
                             VotingPeriod =
