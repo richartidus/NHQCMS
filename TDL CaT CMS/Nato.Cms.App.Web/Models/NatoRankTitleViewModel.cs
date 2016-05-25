@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         /// <remarks>Nullable to allow drop-down in view to default to blank option.</remarks>
         [Required]
-        [DisplayName("Rank / Title")]
+        [DisplayName("Type")]
         [EnumDataType(typeof(RankTitle))]
         public RankTitle? RankOrTitle { get; set; }
     }
