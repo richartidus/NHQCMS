@@ -223,11 +223,11 @@ else
     @Scripts.Render("~/bundles/DataTables-Generic")
     <script>
         $(function() {
-            $("#VotingPeriodEndDate").datepicker({
+            $("#@Html.IdFor(model => model.VotingPeriodEndDate)").datepicker({
                 dateFormat: "dd/mm/yy",
             });
 
-            $("#VotingAssociationEndDate").datepicker({
+            $("#@Html.IdFor(model => model.VotingAssociationEndDate)").datepicker({
                 dateFormat: "dd/mm/yy",
             });
 
