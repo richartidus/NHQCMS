@@ -81,16 +81,14 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
-
+            var oldMeeting = viewModel.MeetingId;
+            var result = default(ActionResult);
             viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
             viewModel.VotingPeriodStartDate = viewModel.Meeting.End.AddDays(1);
             ValidateCloseMeetingViewModel(viewModel);
 
             var errorMessage =
                 "The system was unable to close the Meeting. If problems persist contact system support. Error reference: ";
-
-            var oldMeeting = viewModel.MeetingId;
-            var result = default(ActionResult);
 
             if (viewModel.Meeting.Group is CapabilityTeam &&
                 GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any())
