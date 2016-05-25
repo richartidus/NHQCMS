@@ -5,7 +5,7 @@ using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {

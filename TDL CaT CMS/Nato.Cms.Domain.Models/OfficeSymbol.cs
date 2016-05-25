@@ -1,7 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Represents a NATO Office Symbol.
@@ -74,5 +75,10 @@ namespace Nato.Cms.Models.Domain
                 _name = value;
             }
         }
+
+        /// <summary>
+        /// Gets or sets the <see cref="User"/> associated with this <see cref="OfficeSymbol"/>.
+        /// </summary>
+        public virtual ICollection<User> Users { get; set; }
     }
 }

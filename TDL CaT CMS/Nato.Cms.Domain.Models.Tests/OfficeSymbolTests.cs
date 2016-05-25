@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
-namespace Nato.Cms.Models.Domain.Tests
+namespace Nato.Cms.Domain.Models.Tests
 {
     /// <summary>
     /// Unit tests for the <see cref="OfficeSymbol"/> domain model.

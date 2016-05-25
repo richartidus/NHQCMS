@@ -4,7 +4,7 @@ using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Tests.Helpers;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models.Enums;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Tests.Helpers

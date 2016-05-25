@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Nato.Cms.Models.Domain.Enums
+namespace Nato.Cms.Domain.Models.Enums
 {
     /// <summary>
     /// The possible roles that a user can have, in a cms-wide scope.

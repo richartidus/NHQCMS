@@ -1,6 +1,6 @@
 ﻿using System;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Helpers
 {

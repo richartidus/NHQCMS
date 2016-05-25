@@ -1,6 +1,6 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Tests.Helpers
 {

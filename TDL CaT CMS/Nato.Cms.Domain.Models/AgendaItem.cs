@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
-using Nato.Cms.Models.Domain.Interfaces;
+using Nato.Cms.Domain.Models.Interfaces;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     public class AgendaItem
         : DataStoreEntityBase,

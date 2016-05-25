@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Nato.Cms.Models.Domain.NTDLIP
+namespace Nato.Cms.Domain.Models.NTDLIP
 {
     /// <summary>
     /// Represents a Data Link

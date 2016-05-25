@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Represent an IMS header logo choice for use in document generation when using a template.

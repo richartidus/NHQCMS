@@ -1,9 +1,8 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Tests.MockModels;
-using Nato.Cms.Models.Domain;
 
-namespace Nato.Cms.App.Web.Tests.ModelTests
+namespace Nato.Cms.App.Web.Tests.Models
 {
     /// <summary>
     /// Tests for the <see cref="MilitaryServiceViewModel"/> class.

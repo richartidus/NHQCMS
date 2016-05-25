@@ -1,8 +1,8 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims.Models;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization.Ims.Models
 {
@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization
         [TestMethod]
         public void Ac322GroupIdentification_NullFullName_Test()
         {
-            var group = GroupModels.GetValidGroup();
+            var group = GroupModels.GetValidCapabilityTeam();
             group.FullName = null;
 
             var mockDocument = new Mock<Ac322Document>();
@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization
 
             var metadataModel = new Ac322MetadataModel(mockDocument.Object);
 
-            Assert.AreEqual(GroupModels.GetValidGroup().Name, metadataModel.Ac322GroupIdentification);
+            Assert.AreEqual(GroupModels.GetValidCapabilityTeam().Name, metadataModel.Ac322GroupIdentification);
         }
 
         /// <summary>
@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization
         [TestMethod]
         public void Ac322GroupIdentification_WhitespaceFullName_Test()
         {
-            var group = GroupModels.GetValidGroup();
+            var group = GroupModels.GetValidCapabilityTeam();
             group.FullName = "   \n\r   ";
 
             var mockDocument = new Mock<Ac322Document>();
@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization
 
             var metadataModel = new Ac322MetadataModel(mockDocument.Object);
 
-            Assert.AreEqual(GroupModels.GetValidGroup().Name, metadataModel.Ac322GroupIdentification);
+            Assert.AreEqual(GroupModels.GetValidCapabilityTeam().Name, metadataModel.Ac322GroupIdentification);
         }
 
         /// <summary>
@@ -55,14 +55,14 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization
         [TestMethod]
         public void Ac322GroupIdentification_ValidFullName_Test()
         {
-            var group = GroupModels.GetValidGroup();
+            var group = GroupModels.GetValidCapabilityTeam();
 
             var mockDocument = new Mock<Ac322Document>();
             mockDocument.Setup(document => document.SubmittedTo()).Returns(group);
 
             var metadataModel = new Ac322MetadataModel(mockDocument.Object);
 
-            Assert.AreEqual(GroupModels.GetValidGroup().FullName, metadataModel.Ac322GroupIdentification);
+            Assert.AreEqual(GroupModels.GetValidCapabilityTeam().FullName, metadataModel.Ac322GroupIdentification);
         }
 
         /// <summary>
@@ -78,9 +78,9 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization
             var expectedGroupNames = string.Format(
                 "{0}\n{1}",
                 PARENT_GROUP_FULLNAME,
-                GroupModels.GetValidGroup().FullName);
+                GroupModels.GetValidCapabilityTeam().FullName);
 
-            var groupSubmittedTo = GroupModels.GetValidGroup();
+            var groupSubmittedTo = GroupModels.GetValidCapabilityTeam();
             var parentGroup = new NhqGroup(PARENT_GROUP_NAME, 2) { FullName = PARENT_GROUP_FULLNAME };
             groupSubmittedTo.ChangeParent(parentGroup);
 
@@ -110,9 +110,9 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentService.MetadataSynchronization
                 "{2}",
                 GRANDPARENT_GROUP_FULLNAME,
                 PARENT_GROUP_FULLNAME,
-                GroupModels.GetValidGroup().FullName);
+                GroupModels.GetValidCapabilityTeam().FullName);
 
-            var groupSubmittedTo = GroupModels.GetValidGroup();
+            var groupSubmittedTo = GroupModels.GetValidCapabilityTeam();
             var parentGroup = new NhqGroup(PARENT_GROUP_NAME, 2) { FullName = PARENT_GROUP_FULLNAME };
             var grandParentGroup = new NhqGroup(GRANDPARENT_GROUP_NAME, 3) { FullName = GRANDPARENT_GROUP_FULLNAME };
 

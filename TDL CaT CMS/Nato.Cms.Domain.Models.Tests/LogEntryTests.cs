@@ -3,7 +3,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Logging;
 
-namespace Nato.Cms.Models.Domain.Tests
+namespace Nato.Cms.Domain.Models.Tests
 {
     /// <summary>
     /// Tests for the <see cref="LogEntry"/> class.

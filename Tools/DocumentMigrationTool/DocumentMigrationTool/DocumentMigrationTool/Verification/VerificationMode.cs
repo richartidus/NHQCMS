@@ -1,16 +1,14 @@
-using System;
-using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using DocumentMigrationTool.Common;
 using Microsoft.SharePoint.Client;
 using Moq;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Logging;
-using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
-using File = Nato.Cms.Models.Domain.File;
+using File = Nato.Cms.Domain.Models.File;
 
 namespace DocumentMigrationTool.Verification
 {

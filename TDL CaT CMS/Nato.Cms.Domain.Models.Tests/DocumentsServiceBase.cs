@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using System.Linq.Expressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
-using Nato.Cms.Models.Domain.Tests.MockModels;
 
-namespace Nato.Cms.Models.Domain.Tests
+namespace Nato.Cms.Domain.Models.Tests
 {
     /// <summary>
     /// Methods for mocking <see cref="DocumentsService"/>.

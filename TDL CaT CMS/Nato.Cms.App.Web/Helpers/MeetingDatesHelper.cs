@@ -1,6 +1,6 @@
 ﻿using System;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.Exceptions;
 using System.Collections.Generic;
 using System.Linq;

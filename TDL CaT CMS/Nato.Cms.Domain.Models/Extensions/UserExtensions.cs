@@ -1,10 +1,10 @@
 ﻿using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Models.Domain.Enums;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Extension methods for the <see cref="User"/> class.

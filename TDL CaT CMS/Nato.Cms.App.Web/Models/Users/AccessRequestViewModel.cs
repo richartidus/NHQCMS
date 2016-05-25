@@ -4,8 +4,8 @@ using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Workflows.AccessRequests;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -39,6 +39,12 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         [DisplayName("NATO Organisation")]
         public int? OrganisationId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the database ID of the <see cref="OfficeSymbol"/> for the user.
+        /// </summary>
+        [DisplayName("Office Symbol")]
+        public int? OfficeSymbolId { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the associated body the user is associated with.
@@ -87,5 +93,10 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the list of support staff for the support staff drop-down.
         /// </summary>
         public SelectList SupportStaffs { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of <see cref="OfficeSymbol"/> for the Office Symbol drop-down.
+        /// </summary>
+        public SelectList OfficeSymbols { get; set; }
     }
 }

@@ -1,25 +1,19 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Helpers;
-using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.RequestAccessService;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
-using CmsUser = Nato.Cms.Models.Domain.User;
-using Nato.Cms.Domain.Services.RequestAccessService;
-using Nato.Cms.Domain.Services.SupportStaffServices;
+using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -182,6 +176,26 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Return a JSON result as to whether a specified group contains activated users of a specific nation.
+        /// </summary>
+        /// <param name="groupId">Id of the group to check if activated users exist for.</param>
+        /// <param name="nationId">Id of the nation to check if activated users exist for within a group.</param>
+        /// <returns>Boolean value indicating whether the specified group contains activated users of a specific nation.</returns>
+        [HttpPost]
+        public JsonResult GroupContainsUsersOfNation(int groupId, int nationId)
+        {
+            var group = GetRepository<Group>().Get(groupId);
+            var nation = GetRepository<Nation>().Get(nationId);
+            var hasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
+            var json = new
+            {
+                HasUsers = hasUsers
+            };
+
+            return Json(json);
+        }
+
+        /// <summary>
         /// Adds errors within a AccessRequestValidationResult to the controllers ModelState.
         /// </summary>
         /// <param name="result">The validation result containing errors to add to the ModelState.</param>
@@ -201,7 +215,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Gets an ActionResult which sets a TempData value and redirect
         /// </summary>
-        /// <returns></returns>
+        /// <returns>Redirection to login page with success message.</returns>
         private ActionResult RedirectToLoginWithPendingSuccessMessage()
         {
             TempData["requestAccessSuccess"] = true;
@@ -235,128 +249,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
         private AccessRequestViewModel GetModelWithPopulatedSelectLists(AccessRequestViewModel model)
         {
-            model.Groups =
-                new SelectList(
-                    GetRepository<Group>()
-                        .Get(
-                            group =>
-                                group.Accounts.Any(
-                                    account =>
-                                        account.Role == Role.GroupManager &&
-                                        account.Status == Account.AccountStatus.Activated))
-                        .OrderBy(group => group.Name),
-                    "Id",
-                    "Name");
-            model.UserTypes = GetInitialUserTypes(model);
+            var viewModelBuilder = new AccessRequestViewModelBuilder(UnitOfWork);
+            viewModelBuilder.SetViewModel(model);
 
-            model.Titles = new SelectList(
-                GetRepository<NatoRankTitle>().Get()
-                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
-                    .OrderBy(title => title.Name),
-                "Id",
-                "Name");
-            model.Ranks = new SelectList(
-                GetRepository<NatoRankTitle>().Get()
-                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
-                    .OrderBy(title => title.Name),
-                "Id",
-                "Name");
-
-            model.Countries = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
-
-            model.Organisations = new SelectList(GetOrganisations(), "Id", "Name");
-            model.SupportStaffs = GetSupportStaffSelectList();
-
-            model.MilitaryServices = new SelectList(
-                GetRepository<MilitaryService>().Get()
-                .OrderBy(service => service.Name),
-                "Id",
-                "Name");
-
-            var natoCommunity = GetRepository<Community>().GetNatoCommunity();
-            model.Nationalities =
-                GetRepository<Nation>()
-                .Get()
-                .Select(nation => new DataSelectListItem
-                    {
-                        Value = nation.Id.ToString(),
-                        Text = nation.Name,
-                        DataAttributes = new Dictionary<string, string> { { "NatoMember", natoCommunity.Nations.Contains(nation).ToString() } }
-                    })
-                .OrderBy(nation => nation.Text);
-
-            return model;
-        }
-
-        /// <summary>
-        /// Gets the initial page load select list for the <see cref="IAccessRequest.UserType"/> field.
-        /// </summary>
-        /// <param name="accessRequest">The access request to get the initial user types for.</param>
-        /// <returns>Populated select list for initial page load.</returns>
-        /// <remarks>
-        /// The select list is changed via JavaScript depending on selections the user makes.
-        /// This method only returns the initial select list to show on page load.
-        /// </remarks>
-        private SelectList GetInitialUserTypes(IAccessRequest accessRequest)
-        {
-            var allowedRolesBuilder = new AllowedRolesBuilder(
-                GetRepository<Group>(),
-                GetRepository<Nation>(),
-                GetRepository<SupportStaff>());
-
-            var allowedRoles = allowedRolesBuilder
-                .SetAccessRequest(accessRequest)
-                .Build();
-
-            return WebEnumHelper.GetSelectListFromEnumList(allowedRoles);
-        }
-
-        /// <summary>
-        /// Get a select list of <see cref="SupportStaff"/> entities, that have a group association.
-        /// </summary>
-        /// <returns>A select list of <see cref="SupportStaff"/> entities, that have a group association.</returns>
-        private SelectList GetSupportStaffSelectList()
-        {
-            var supportStaffService = new SupportStaffService(UnitOfWork);
-            return new SelectList(
-                    supportStaffService.GetSupportStaffWithGroups()
-                    .OrderBy(supportStaff => supportStaff.Name),
-                "Id",
-                "Name");
-        }
-
-        /// <summary>
-        /// Gets a list of NATO agencies from the DB with the NHQC3S organisation added to it.
-        /// </summary>
-        /// <returns>List of NATO agencies.</returns>
-        private List<NatoAgency> GetOrganisations()
-        {
-            var organisations = GetRepository<NatoAgency>().Get().ToList();
-            var nhqc3sBody = new NatoBody("NHQC3S", (int)CmsUser.NatoOrganisations.NHQC3S);
-            organisations.Add(new NatoAgency("NHQC3S", nhqc3sBody, (int)CmsUser.NatoOrganisations.NHQC3S));
-            organisations = organisations.OrderBy(natoBody => natoBody.Name).ToList();
-
-            return organisations;
-        }
-
-        /// <summary>
-        /// Return a JSON result as to whether a specified group contains activated users of a specific nation.
-        /// </summary>
-        /// <param name="groupId">Id of the group to check if activated users exist for.</param>
-        /// <param name="nationId">Id of the nation to check if activated users exist for within a group.</param>
-        /// <returns>Boolean value indicating whether the specified group contains activated users of a specific nation.</returns>
-        [HttpPost]
-        public JsonResult GroupContainsUsersOfNation(int groupId, int nationId)
-        {
-            var group = GetRepository<Group>().Get(groupId);
-            var nation = GetRepository<Nation>().Get(nationId);
-            var hasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
-            var json = new
-            {
-                HasUsers = hasUsers
-            };
-
-            return Json(json);
+            return viewModelBuilder.Build();
         }
     }
 }

@@ -13,9 +13,9 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -134,7 +134,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockMail = new Mock<IMailHandler>();
             var mockNotification = new Mock<INotificationService>();
 
-            var sampleGroup = GroupModels.GetValidGroup();
+            var sampleGroup = GroupModels.GetValidCapabilityTeam();
             var sampleAccount = new Mock<Account>();
             sampleAccount.SetupGet(account => account.Group).Returns(sampleGroup);
             sampleAccount.Object.Role = Role.NatoHeadOfDelegation;

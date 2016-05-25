@@ -2,19 +2,11 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Common;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class ShowOnRequestAccessPageAttribute : Attribute
-    {
-        public ShowOnRequestAccessPageAttribute()
-        {
-        }
-    }
-
     /// <summary>
     /// Represents a users account for a specific group.
     /// </summary>

@@ -5,8 +5,8 @@ using Nato.Cms.Common.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Services.PermissionService
 {

@@ -14,8 +14,8 @@ using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -108,7 +108,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var mockTransaction = new Mock<ITransaction>();
             var mockGroup = new Mock<GenericRepository<Group>>();
-            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(GroupModels.GetValidGroup);
+            mockGroup.Setup(g => g.Get(It.IsAny<int>())).Returns(GroupModels.GetValidCapabilityTeam);
             mockGroup.Setup(mg => mg.BeginTransaction()).Returns(mockTransaction.Object);
             unitOfWorkMock.RegisterMockRepository(mockGroup.Object);
 

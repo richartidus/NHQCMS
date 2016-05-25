@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.Models.Domain.Tests.MockModels
+﻿namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
     /// <summary>
     /// Sample <see cref="McmDocument"/> models for use in tests.
@@ -12,7 +12,7 @@
         public static McmDocument GetValidMcmDocument()
         {
             return new McmDocument(
-                GroupModels.GetValidGroup(),
+                GroupModels.GetValidCapabilityTeam(),
                 UserModels.GetValidUser(),
                 "MCM-0032-2016",
                 DocumentOwnerModels.GetValidSupportStaff(),

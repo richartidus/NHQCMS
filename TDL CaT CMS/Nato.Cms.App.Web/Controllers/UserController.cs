@@ -12,7 +12,6 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Users;
-using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
@@ -20,12 +19,13 @@ using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.SharePoint;
-using Group = Nato.Cms.Models.Domain.Group;
-using User = Nato.Cms.Models.Domain.User;
+using Group = Nato.Cms.Domain.Models.Group;
+using User = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -946,7 +946,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var rankOrTitle = GetRepository<NatoRankTitle>().Get(GetRankTitleId(model));
 
-            if (model.SubStatus == Cms.Models.Domain.User.SubStatuses.Military)
+            if (model.SubStatus == SubStatuses.Military)
             {
                 var militaryService = model.MilitaryServiceId != null
                     ? GetRepository<MilitaryService>().Get(model.MilitaryServiceId.Value)
@@ -967,7 +967,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.LastName = model.LastName;
             user.FirstName = model.FirstName;
 
-            if (user.Status == Cms.Models.Domain.User.Statuses.NATO)
+            if (user.Status == Statuses.NATO)
             {
                 user.Organisation = user.AssociatedBody.Name;
             }

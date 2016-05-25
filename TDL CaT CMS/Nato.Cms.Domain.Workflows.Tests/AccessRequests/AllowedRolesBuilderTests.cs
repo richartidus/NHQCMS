@@ -5,9 +5,9 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.AccessRequests;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -65,8 +65,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var request = new AccessRequest
             {
-                Status = User.Statuses.Industry,
-                GroupId = GroupModels.GetValidGroup().Id,
+                Status = Statuses.Industry,
+                GroupId = GroupModels.GetValidCapabilityTeam().Id,
                 NationId = NationModels.GetValidNation().Id
             };
             var builder = GetBuilderWithRepositories();
@@ -96,8 +96,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var builder = GetBuilderWithRepositories(groupRepository: GetGroupRepositoryWithHodAccount());
             var request = new AccessRequest
             {
-                Status = User.Statuses.Industry,
-                GroupId = GroupModels.GetValidGroup().Id,
+                Status = Statuses.Industry,
+                GroupId = GroupModels.GetValidCapabilityTeam().Id,
                 NationId = NationModels.GetValidNation().Id
             };
 
@@ -117,7 +117,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var request = new AccessRequest
             {
-                Status = User.Statuses.NATO
+                Status = Statuses.NATO
             };
             var builder = GetBuilderWithRepositories();
 
@@ -139,8 +139,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var request = new AccessRequest
             {
-                Status = User.Statuses.NATO,
-                OrganisationId = (int)User.NatoOrganisations.NHQC3S,
+                Status = Statuses.NATO,
+                OrganisationId = (int)NatoOrganisations.NHQC3S,
                 AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id
             };
             var builder = GetBuilderWithRepositories();
@@ -170,8 +170,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var builder = GetBuilderWithRepositories(groupRepository: GetGroupRepositoryWithManagerAccount());
             var request = new AccessRequest
             {
-                Status = User.Statuses.NATO,
-                OrganisationId = (int)User.NatoOrganisations.NHQC3S,
+                Status = Statuses.NATO,
+                OrganisationId = (int)NatoOrganisations.NHQC3S,
                 AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id
             };
 
@@ -189,7 +189,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Support Staff repository.</returns>
         private static GenericRepository<Group> GetGroupRepositoryWithManagerAccount()
         {
-            var groupWithManager = GroupModels.GetValidGroup();
+            var groupWithManager = GroupModels.GetValidCapabilityTeam();
             var managerUser = UserModels.GetValidUser();
             managerUser.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
             groupWithManager.Accounts = new List<Account>
@@ -214,7 +214,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Group repository.</returns>
         private static GenericRepository<Group> GetGroupRepositoryWithHodAccount()
         {
-            var groupWithExistingHodForNationality = GroupModels.GetValidGroup();
+            var groupWithExistingHodForNationality = GroupModels.GetValidCapabilityTeam();
             groupWithExistingHodForNationality.Accounts = new List<Account>
             {
                 new Account
@@ -246,7 +246,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             if (groupRepository == null)
             {
                 groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
-                    new[] { GroupModels.GetValidGroup() }).Object;
+                    new[] { GroupModels.GetValidCapabilityTeam() }).Object;
             }
 
             if (nationRepository == null)

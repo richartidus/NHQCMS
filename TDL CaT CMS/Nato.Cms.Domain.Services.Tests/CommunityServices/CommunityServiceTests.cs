@@ -8,7 +8,7 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.CommunityServices;
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.Tests.CommunityServices
 {

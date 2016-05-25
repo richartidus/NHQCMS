@@ -1,8 +1,8 @@
 ﻿using System.Runtime.CompilerServices;
 
-[assembly: InternalsVisibleTo("Nato.Cms.Models.Domain.Tests")]
+[assembly: InternalsVisibleTo("Nato.Cms.Domain.Models.Tests")]
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Base class that standard database object can interact with

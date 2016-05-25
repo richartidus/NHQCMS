@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Repositories.Tests.Extensions
 {
@@ -67,7 +69,7 @@ namespace Nato.Cms.Domain.Repositories.Tests.Extensions
         public void GetBySupportStaff_MatchingGroup_Returns()
         {
             var sampleSupportStaff = DocumentOwnerModels.GetValidSupportStaff();
-            var expectedGroup = GroupModels.GetValidGroup();
+            var expectedGroup = GroupModels.GetValidCapabilityTeam();
             expectedGroup.SupportStaff = sampleSupportStaff;
             var groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
                 new List<Group> { expectedGroup });
@@ -75,6 +77,45 @@ namespace Nato.Cms.Domain.Repositories.Tests.Extensions
             var returnedGroup = groupRepository.Object.GetBySupportStaff(sampleSupportStaff);
 
             Assert.AreEqual(expectedGroup, returnedGroup);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="GroupRepository.GetJoinable"/> does not return
+        /// <see cref="Group"/> that cannot be joined.
+        /// </summary>
+        [TestMethod]
+        public void GetJoinable_NonJoinable_Ignored()
+        {
+            var nonJoinableGroup = GroupModels.GetValidCapabilityTeam();
+
+            // Make group un-joinable by removing all accounts.
+            nonJoinableGroup.Accounts = new List<Account>();
+
+            var groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new List<Group> { nonJoinableGroup });
+
+            Assert.IsFalse(groupRepository.Object.GetJoinable().Any());
+        }
+
+        /// <summary>
+        /// Ensures <see cref="GroupRepository.GetJoinable"/> returns
+        /// <see cref="Group"/> that can be joined.
+        /// </summary>
+        [TestMethod]
+        public void GetJoinable_Joinable_Returns()
+        {
+            var joinableGroup = GroupModels.GetValidCapabilityTeam();
+
+            // Add a manager account to the group to make it joinable.
+            var managerAccount = AccountModels.GetValidAccount();
+            managerAccount.Role = Role.GroupManager;
+            managerAccount.Group = joinableGroup;
+            joinableGroup.Accounts = new List<Account> { managerAccount };
+
+            var groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new List<Group> { joinableGroup });
+
+            CollectionAssert.Contains(groupRepository.Object.GetJoinable().ToList(), joinableGroup);
         }
     }
 }

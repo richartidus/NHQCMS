@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Nato.Cms.Models.Domain.Enums
+namespace Nato.Cms.Domain.Models.Enums
 {
     /// <summary>
     /// Enum resembling the different types of reviewers

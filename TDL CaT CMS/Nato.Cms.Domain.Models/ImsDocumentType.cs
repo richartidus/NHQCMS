@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.Models.Domain
+﻿namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Contains document type information on IMS document types

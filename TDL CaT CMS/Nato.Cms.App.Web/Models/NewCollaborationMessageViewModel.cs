@@ -1,4 +1,4 @@
-﻿using Nato.Cms.Models.Domain;
+﻿using Nato.Cms.Domain.Models;
 using System;
 using System.ComponentModel.DataAnnotations;
 

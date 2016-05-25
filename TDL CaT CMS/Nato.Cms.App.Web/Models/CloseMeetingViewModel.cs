@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using System;
 using Nato.Cms.App.Web.Models.Interfaces;
 

@@ -10,8 +10,9 @@ using Nato.Cms.Common.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Attributes;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -137,6 +138,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             return Enum.GetValues(typeof(Role))
                 .Cast<Role>()
+                .Where(role => !EnumHelper.CheckIfAttributeExistsOnValue<Role>(role, typeof(HideFromPermissionsMatrixAttribute)))
                 .ToDictionary(
                     role => (int)role,
                     role => EnumHelper.GetValueDisplayName<Role>(role));

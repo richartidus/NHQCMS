@@ -4,8 +4,8 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -77,8 +77,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var model = GetValidUserRequest();
             model.UserType = null;
-            model.Status = User.Statuses.NATO;
-            model.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            model.Status = Statuses.NATO;
+            model.OrganisationId = (int)NatoOrganisations.NHQC3S;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
 
@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var account = GetValidUserAccount();
             account.Role = Role.GroupManager;
-            account.User.Status = User.Statuses.NATO;
+            account.User.Status = Statuses.NATO;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
 
@@ -110,7 +110,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             {
                 Role = Role.NatoHeadOfDelegation,
                 Group = new CapabilityTeam("Test group") { SupportStaff = new SupportStaff("Test Support Staff") },
-                User = new User { Status = User.Statuses.Industry }
+                User = new User { Status = Statuses.Industry }
             };
 
             return account;
@@ -155,7 +155,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var model = GetValidCommonModel();
 
-            model.Status = User.Statuses.Industry;
+            model.Status = Statuses.Industry;
             model.TitleId = 1;
             model.Organisation = "borwell Ltd.";
             model.GroupId = 1;

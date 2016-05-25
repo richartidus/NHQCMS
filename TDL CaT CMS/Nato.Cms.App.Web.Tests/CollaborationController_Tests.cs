@@ -15,9 +15,9 @@ using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Tests;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Tests
                 1234,
                 new DateTime(2015, 1, 2),
                 new DateTime(2015, 2, 3),
-                GroupModels.GetValidGroup());
+                GroupModels.GetValidCapabilityTeam());
 
             var classification = new Classification("Test Classification", true);
 

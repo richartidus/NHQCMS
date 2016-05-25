@@ -12,14 +12,14 @@ using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.SharePoint;
-using File = Nato.Cms.Models.Domain.File;
-using Group = Nato.Cms.Models.Domain.Group;
+using File = Nato.Cms.Domain.Models.File;
+using Group = Nato.Cms.Domain.Models.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
-using Nato.Cms.Models.Domain.Extensions;
-using CmsUser = Nato.Cms.Models.Domain.User;
+using Nato.Cms.Domain.Models.Extensions;
+using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {

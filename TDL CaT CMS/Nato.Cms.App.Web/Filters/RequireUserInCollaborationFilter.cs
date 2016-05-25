@@ -1,6 +1,6 @@
 ﻿using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using Ninject;
 using System;
 using System.Linq;

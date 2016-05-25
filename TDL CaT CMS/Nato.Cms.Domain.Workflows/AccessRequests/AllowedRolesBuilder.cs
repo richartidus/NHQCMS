@@ -4,9 +4,9 @@ using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -74,11 +74,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             switch (_accessRequest.Status)
             {
-                case User.Statuses.Industry:
-                case User.Statuses.National:
+                case Statuses.Industry:
+                case Statuses.National:
                     allowedRoles = GetNonNatoRoles();
                     break;
-                case User.Statuses.NATO:
+                case Statuses.NATO:
                     allowedRoles = GetNatoRoles();
                     break;
                 case null:
@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             IEnumerable<Role> allowedRoles = new[] { Role.NatoUser };
 
-            if (_accessRequest.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            if (_accessRequest.OrganisationId == (int)NatoOrganisations.NHQC3S)
             {
                 allowedRoles = GetNhqc3sRoles();
             }

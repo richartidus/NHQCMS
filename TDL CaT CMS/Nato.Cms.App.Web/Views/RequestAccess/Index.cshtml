@@ -1,5 +1,5 @@
 ﻿@using Nato.Cms.App.Web.Extensions
-@using CmsUser = Nato.Cms.Models.Domain.User
+@using Nato.Cms.Domain.Models.Enums
 
 @model Nato.Cms.App.Web.Models.Users.AccessRequestViewModel
 @{
@@ -62,6 +62,12 @@
                 @Html.LabelFor(model => model.NationId)
                 @Html.DataDropDownListFor(model => model.NationId, Model.Nationalities, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.NationId)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.OfficeSymbolId)
+                @Html.DropDownListFor(model => model.OfficeSymbolId, Model.OfficeSymbols, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.OfficeSymbolId)
             </div>
 
             <div class="form-group hide">
@@ -201,9 +207,9 @@
 </div>
 
 @section Scripts {
-    @(Html.GetEnums<CmsUser.Statuses>())
-    @(Html.GetEnums<CmsUser.SubStatuses>())
-    @(Html.GetEnums<CmsUser.NatoOrganisations>())
+    @(Html.GetEnums<Statuses>())
+    @(Html.GetEnums<SubStatuses>())
+    @(Html.GetEnums<NatoOrganisations>())
 
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/bundles/formatter")
@@ -221,6 +227,7 @@
                 rank: $("#@Html.IdFor(model => model.RankId)"),
                 title: $("#@Html.IdFor(model => model.TitleId)"),
                 nationality: $("#@Html.IdFor(model => model.NationId)"),
+                officeSymbol: $("#@Html.IdFor(model => model.OfficeSymbolId)"),
                 natoOrganisation: $("#@Html.IdFor(model => model.OrganisationId)"),
                 associatedBody: $("#@Html.IdFor(model => model.AssociatedBodyId)"),
                 organisation: $("#@Html.IdFor(model => model.Organisation)"),

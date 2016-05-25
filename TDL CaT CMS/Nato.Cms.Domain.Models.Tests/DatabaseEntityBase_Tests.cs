@@ -1,7 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Models.Domain.Tests.Mocks;
+using Nato.Cms.Domain.Models.Tests.Mocks;
 
-namespace Nato.Cms.Models.Domain.Tests
+namespace Nato.Cms.Domain.Models.Tests
 {
     /// <summary>
     /// Tests for the <see cref="DatabaseEntityBase"/> abstract class

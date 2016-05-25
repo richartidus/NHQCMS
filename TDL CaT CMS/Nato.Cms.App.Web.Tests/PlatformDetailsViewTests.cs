@@ -8,7 +8,7 @@ using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
-using Nato.Cms.Models.Domain.NTDLIP;
+using Nato.Cms.Domain.Models.NTDLIP;
 
 namespace Nato.Cms.App.Web.Tests
 {

@@ -1,6 +1,6 @@
 ﻿using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -42,12 +42,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Gets or sets the status the user belongs to.
         /// </summary>
-        public User.Statuses? Status { get; set; }
+        public Statuses? Status { get; set; }
 
         /// <summary>
         /// Gets or sets the users sub status within their status (e.g. Military, Civilian).
         /// </summary>
-        public User.SubStatuses? SubStatus { get; set; }
+        public SubStatuses? SubStatus { get; set; }
 
         /// <summary>
         /// Gets or sets the users NATO Rank.
@@ -152,6 +152,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public int? OrganisationId { get; set; }
 
         /// <summary>
+        /// Gets or sets the database ID of the <see cref="OfficeSymbol"/> the user uses.
+        /// </summary>
+        public int? OfficeSymbolId { get; set; }
+
+        /// <summary>
         /// Gets or sets the ID of the associated body the user is associated with.
         /// </summary>
         public int? AssociatedBodyId { get; set; }
@@ -239,6 +244,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             ZipCode = user.ZipCode;
             CountryId = user.Country.Id;
             OrganisationId = (int?)user.NatoOrganisation;
+            OfficeSymbolId = user.OfficeSymbol?.Id;
             AssociatedBodyId = user.AssociatedBody?.Id;
             NatoAgencyId = user.NatoAgency?.Id;
             MilitaryServiceId = user.MilitaryService?.Id;

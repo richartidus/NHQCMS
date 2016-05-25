@@ -1,5 +1,5 @@
 ﻿using System.Data.Entity.ModelConfiguration;
-using Nato.Cms.Models.Domain.NTDLIP;
+using Nato.Cms.Domain.Models.NTDLIP;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {

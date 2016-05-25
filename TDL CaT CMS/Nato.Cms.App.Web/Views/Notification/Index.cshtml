@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Nato.Cms.Models.Domain.Notification>
+﻿@model IEnumerable<Nato.Cms.Domain.Models.Notification>
 
 @{
     ViewBag.Title = "Notifications";
@@ -29,11 +29,11 @@
 
                 switch (notification.Category)
                 {
-                    case Nato.Cms.Models.Domain.Notification.Categories.Action:
+                    case Nato.Cms.Domain.Models.Notification.Categories.Action:
                         categoryTitle = "Action";
                         categoryIconClass = "glyphicon-flag";
                         break;
-                    case Nato.Cms.Models.Domain.Notification.Categories.Information:
+                    case Nato.Cms.Domain.Models.Notification.Categories.Information:
                         categoryTitle = "Information";
                         categoryIconClass = "glyphicon-info-sign";
                         break;

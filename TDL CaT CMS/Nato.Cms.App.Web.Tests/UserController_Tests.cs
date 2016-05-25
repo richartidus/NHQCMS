@@ -8,7 +8,7 @@ using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using System.Collections.Generic;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Domain.Repositories;

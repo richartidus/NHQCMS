@@ -9,9 +9,9 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 LastName = "Newman",
                 FirstName = "Ben",
                 NationId = GetSampleNation().Id,
-                Status = User.Statuses.Industry,
+                Status = Statuses.Industry,
                 Organisation = "borwell Ltd.",
                 Position = "Software Engineer",
                 AddressLine1 = "Unit 32",

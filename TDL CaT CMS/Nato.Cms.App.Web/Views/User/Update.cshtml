@@ -1,5 +1,5 @@
 ﻿@using Nato.Cms.App.Web.Extensions
-@using CmsUser = Nato.Cms.Models.Domain.User
+@using Nato.Cms.Domain.Models.Enums
 
 @model Nato.Cms.App.Web.Models.Users.UserDetailsViewModel
 @{
@@ -184,9 +184,9 @@
 </div>
 
 @section Scripts {
-    @(Html.GetEnums<CmsUser.Statuses>())
-    @(Html.GetEnums<CmsUser.SubStatuses>())
-    @(Html.GetEnums<CmsUser.NatoOrganisations>())
+    @(Html.GetEnums<Statuses>())
+    @(Html.GetEnums<SubStatuses>())
+    @(Html.GetEnums<NatoOrganisations>())
 
     @Scripts.Render("~/bundles/jqueryval")
     @Scripts.Render("~/bundles/formatter")

@@ -12,8 +12,9 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -129,7 +130,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var model = new AccessRequestViewModel
             {
-                Status = User.Statuses.Industry,
+                Status = Statuses.Industry,
                 TitleId = 1,
                 LastName = "Newman",
                 FirstName = "Ben",
@@ -163,6 +164,7 @@ namespace Nato.Cms.App.Web.Tests
             mockUnitOfWork.RegisterMockRepository(GetMockUserRepoWithMockTransaction().Object);
             mockUnitOfWork.RegisterMockRepository(GetMockCommunityRepository());
             mockUnitOfWork.RegisterMockRepository(GetMockMilitaryServiceRepository());
+            mockUnitOfWork.RegisterMockRepository(GetMockOfficeSymbolRepository());
             var mockUrlService = new Mock<IUrlService>();
             var mockMailHandler = new Mock<IMailHandler>();
             var mockLogger = new Mock<ILogger>();
@@ -204,6 +206,22 @@ namespace Nato.Cms.App.Web.Tests
             };
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples
                 <GenericRepository<MilitaryService>, MilitaryService>(sampleServices);
+
+            return mockRepository.Object;
+        }
+
+        /// <summary>
+        /// Gets a repository with mocked <see cref="OfficeSymbol"/> entities.
+        /// </summary>
+        /// <returns>Repository with mocked <see cref="OfficeSymbol"/> entities.</returns>
+        private static GenericRepository<OfficeSymbol> GetMockOfficeSymbolRepository()
+        {
+            var sampleOfficeSymbols = new List<OfficeSymbol>
+            {
+                OfficeSymbolModels.GetValidOfficeSymbol()
+            };
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples
+                <GenericRepository<OfficeSymbol>, OfficeSymbol>(sampleOfficeSymbols);
 
             return mockRepository.Object;
         }

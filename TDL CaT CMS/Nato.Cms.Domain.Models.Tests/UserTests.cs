@@ -1,8 +1,9 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
-namespace Nato.Cms.Models.Domain.Tests
+namespace Nato.Cms.Domain.Models.Tests
 {
     /// <summary>
     /// Unit tests for the <see cref="User"/> domain object.
@@ -679,7 +680,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var user = UserModels.GetValidUser();
             user.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
 
-            Assert.AreEqual(User.NatoOrganisations.NHQC3S, user.NatoOrganisation);
+            Assert.AreEqual(NatoOrganisations.NHQC3S, user.NatoOrganisation);
         }
 
         /// <summary>
@@ -692,7 +693,7 @@ namespace Nato.Cms.Models.Domain.Tests
             var user = UserModels.GetValidUser();
             user.AssociatedBody = DocumentOwnerModels.GetValidNatoBody(1);
 
-            Assert.AreEqual(User.NatoOrganisations.Other, user.NatoOrganisation);
+            Assert.AreEqual(NatoOrganisations.Other, user.NatoOrganisation);
         }
 
         /// <summary>

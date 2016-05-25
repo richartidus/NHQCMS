@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity.Infrastructure.Annotations;
 using System.Data.Entity.ModelConfiguration;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
@@ -17,22 +17,22 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
 
             Property(user => user.LastName)
                 .IsRequired()
-                .HasMaxLength(User.NAME_MAX_LENGTH);
+                .HasMaxLength(User.NameMaxLength);
 
             Property(user => user.FirstName)
                 .IsRequired()
-                .HasMaxLength(User.NAME_MAX_LENGTH);
+                .HasMaxLength(User.NameMaxLength);
 
             Property(user => user.Status)
                 .IsRequired();
 
             Property(user => user.Organisation)
                 .IsRequired()
-                .HasMaxLength(User.NAME_MAX_LENGTH);
+                .HasMaxLength(User.NameMaxLength);
 
             Property(user => user.Position)
                 .IsRequired()
-                .HasMaxLength(User.NAME_MAX_LENGTH);
+                .HasMaxLength(User.NameMaxLength);
 
             Property(user => user.Email)
                 .IsRequired()
@@ -46,33 +46,33 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
 
             Property(user => user.Phone)
                 .IsRequired()
-                .HasMaxLength(User.PHONE_MAX_LENGTH);
+                .HasMaxLength(User.PhoneMaxLength);
 
             Property(user => user.NsnDsn)
-                .HasMaxLength(User.PHONE_MAX_LENGTH);
+                .HasMaxLength(User.PhoneMaxLength);
 
             Property(user => user.Fax)
-                .HasMaxLength(User.PHONE_MAX_LENGTH);
+                .HasMaxLength(User.PhoneMaxLength);
 
             Property(user => user.AddressLine1)
-                .HasMaxLength(User.ADDRESS_MAX_LENGTH);
+                .HasMaxLength(User.AddressMaxLength);
 
             Property(user => user.AddressLine2)
-                .HasMaxLength(User.ADDRESS_MAX_LENGTH);
+                .HasMaxLength(User.AddressMaxLength);
 
             Property(user => user.AddressLine3)
-                .HasMaxLength(User.ADDRESS_MAX_LENGTH);
+                .HasMaxLength(User.AddressMaxLength);
 
             Property(user => user.City)
                 .IsRequired()
-                .HasMaxLength(User.ADDRESS_MAX_LENGTH);
+                .HasMaxLength(User.AddressMaxLength);
 
             Property(user => user.ZipCode)
                 .IsRequired()
-                .HasMaxLength(User.ADDRESS_MAX_LENGTH);
+                .HasMaxLength(User.AddressMaxLength);
 
             Property(user => user.State)
-                .HasMaxLength(User.ADDRESS_MAX_LENGTH);
+                .HasMaxLength(User.AddressMaxLength);
 
             Property(user => user.AspNetMembershipId)
                 .IsOptional();

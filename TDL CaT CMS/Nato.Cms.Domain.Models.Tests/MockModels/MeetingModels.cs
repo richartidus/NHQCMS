@@ -1,6 +1,6 @@
 ﻿using Moq;
 
-namespace Nato.Cms.Models.Domain.Tests.MockModels
+namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
     /// <summary>
     /// Mocked meetings for use in tests.
@@ -14,7 +14,7 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         public static Meeting GetValidMeeting()
         {
             var mockMeeting = new Mock<Meeting>();
-            mockMeeting.SetupGet(meeting => meeting.Group).Returns(GroupModels.GetValidGroup);
+            mockMeeting.SetupGet(meeting => meeting.Group).Returns(GroupModels.GetValidCapabilityTeam);
             return mockMeeting.Object;
         }
     }

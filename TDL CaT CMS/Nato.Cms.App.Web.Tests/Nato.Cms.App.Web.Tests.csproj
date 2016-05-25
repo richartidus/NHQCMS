@@ -135,7 +135,8 @@
     <Compile Include="Helpers\WebEnumHelper_Tests.cs" />
     <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
     <Compile Include="MockModels\MilitaryServiceViewModels.cs" />
-    <Compile Include="ModelTests\MilitaryServiceViewModelTests.cs" />
+    <Compile Include="Models\AccessRequestViewModelBuilderTests.cs" />
+    <Compile Include="Models\MilitaryServiceViewModelTests.cs" />
     <Compile Include="JsonResultModels\CollaboratorsJsonResult.cs" />
     <Compile Include="NatoAgencyControllerTests.cs" />
     <Compile Include="MainViewControllerTests.cs" />

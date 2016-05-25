@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models
 {

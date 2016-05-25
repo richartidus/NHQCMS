@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {

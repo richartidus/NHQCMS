@@ -1,10 +1,10 @@
 using System;
+using System.Configuration;
 using System.Linq;
 using System.Web.Security;
-using Nato.Cms.Models.Domain;
-using System.Configuration;
 using DocumentMigrationTool.Common;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace DocumentMigrationTool.Migration
 {
@@ -58,8 +58,8 @@ namespace DocumentMigrationTool.Migration
                     State = "Flanders",
                     Country = country,
                     Nationality = nationality,
-                    Status = User.Statuses.NATO,
-                    SubStatus = User.SubStatuses.Military,
+                    Status = Statuses.NATO,
+                    SubStatus = SubStatuses.Military,
                     NatoRankTitle = rankTitle
                 };
                 Repositories.GetRepository<User>().Save(cmsUser);

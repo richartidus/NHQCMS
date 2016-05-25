@@ -5,13 +5,13 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using System;
 using System.Collections.Generic;
 using System.Net.Mail;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -175,7 +175,7 @@ namespace Nato.Cms.Domain.Services.Tests
         private Document NewDocument()
         {
             var document = new Paper("13232323232", DocumentOwnerModels.GetValidNatoBody(1), new PaperDocumentType("Test Type", false), 1);
-            var meeting = new Meeting(1, new DateTime(1999, 2, 1), new DateTime(2000, 2, 3), GroupModels.GetValidGroup());
+            var meeting = new Meeting(1, new DateTime(1999, 2, 1), new DateTime(2000, 2, 3), GroupModels.GetValidCapabilityTeam());
             document.NewRevision(meeting, new Classification("New Classification", false, 1), ReleasabilityModels.GetValidReleasability());
             document.Draft.SetToApproved(DateTime.UtcNow);
             document.NewRevision(meeting, new Classification("New Classification", false, 1), ReleasabilityModels.GetValidReleasability());
