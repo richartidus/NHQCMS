@@ -58,6 +58,9 @@
     <Reference Include="Nato.Cms.Common">
       <HintPath>references\Nato.Cms.Common.dll</HintPath>
     </Reference>
+    <Reference Include="Nato.Cms.Domain.Models">
+      <HintPath>references\Nato.Cms.Domain.Models.dll</HintPath>
+    </Reference>
     <Reference Include="Nato.Cms.Domain.Repositories">
       <HintPath>references\Nato.Cms.Domain.Repositories.dll</HintPath>
     </Reference>
@@ -66,9 +69,6 @@
     </Reference>
     <Reference Include="Nato.Cms.Logging">
       <HintPath>references\Nato.Cms.Logging.dll</HintPath>
-    </Reference>
-    <Reference Include="Nato.Cms.Models.Domain">
-      <HintPath>references\Nato.Cms.Models.Domain.dll</HintPath>
     </Reference>
     <Reference Include="Nato.Cms.SharePoint">
       <HintPath>references\Nato.Cms.SharePoint.dll</HintPath>
