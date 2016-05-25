@@ -1,12 +1,18 @@
 ﻿namespace Nato.Cms.Models.Domain.Enums
 {
     /// <summary>
-    /// Whether the current item is a Rank or a Title.
+    /// The type of a <see cref="NatoRankTitle"/>.
     /// </summary>
     public enum RankTitle
     {
+        /// <summary>
+        /// Represents a rank within the military.
+        /// </summary>
         Rank = 0,
 
+        /// <summary>
+        /// Represents a civilian title.
+        /// </summary>
         Title = 1
     }
 }
