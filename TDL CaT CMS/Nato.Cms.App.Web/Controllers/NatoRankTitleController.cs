@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Logging;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -77,7 +78,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                         archivedEntity.Name = model.Name;
                         archivedEntity.Archived = false;
-                        archivedEntity.RankOrTitle = model.RankOrTitle;
+                        archivedEntity.RankOrTitle = (RankTitle)model.RankOrTitle;
 
                         GetRepository<NatoRankTitle>().Save(archivedEntity);
                     }
@@ -157,7 +158,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     existingNatoRankTitle.Name = model.Name;
-                    existingNatoRankTitle.RankOrTitle = model.RankOrTitle;
+                    existingNatoRankTitle.RankOrTitle = (RankTitle)model.RankOrTitle;
 
                     GetRepository<NatoRankTitle>().Save(existingNatoRankTitle);
                     returnView = RedirectToAction("Index");
@@ -265,7 +266,7 @@ namespace Nato.Cms.App.Web.Controllers
         private static NatoRankTitle ConvertToEntity(NatoRankTitleViewModel model)
         {
             var natoRankTitle = new NatoRankTitle(model.Name, model.Id);
-            natoRankTitle.RankOrTitle = model.RankOrTitle;
+            natoRankTitle.RankOrTitle = (RankTitle)model.RankOrTitle;
 
             return natoRankTitle;
         }

@@ -28,8 +28,9 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Whether this item is a rank or a title.
         /// </summary>
+        /// <remarks>Nullable to allow drop-down in view to default to blank option.</remarks>
         [Required]
         [DisplayName("Rank / Title")]
-        public RankTitle RankOrTitle { get; set; }
+        public RankTitle? RankOrTitle { get; set; }
     }
 }
