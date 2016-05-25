@@ -167,12 +167,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModelToRebuild.Meeting.Id),
                 EndDate = DateTime.Today.ToShortDateString(),
-                VotingPeriod =
-                                    GetRepository<VotingPeriod>()
-                                        .Get()
-                                        .FirstOrDefault(vp => vp.Meeting.Id == viewModelToRebuild.Meeting.Id),
+                VotingPeriod = GetRepository<VotingPeriod>()
+                    .Get()
+                    .FirstOrDefault(vp => vp.Meeting.Id == viewModelToRebuild.Meeting.Id),
                 ChangeProposalsWithNoMovementsThisMeeting =
-                                    GetListOfChangeProposalsWithNoMovements(viewModelToRebuild.Meeting),
+                    GetListOfChangeProposalsWithNoMovements(viewModelToRebuild.Meeting),
                 AllReportActionsClosed = AreAllMeetingActionsClosed(viewModelToRebuild.Meeting.Id),
                 ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(viewModelToRebuild.Meeting.Id),
                 VotingPeriodStartDate = viewModelToRebuild.VotingPeriodStartDate
