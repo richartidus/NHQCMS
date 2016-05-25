@@ -410,10 +410,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             meetingDatesHelper.SetMeeting(newMeeting);
 
-            if (!meetingDatesHelper.Check(dates))
-            {
-                throw new Exception("Meeting Dates Invalid!");
-            }
+            meetingDatesHelper.Check(dates);
 
             var newVotingPeriod = new VotingPeriod(
                 dates.StartDate,

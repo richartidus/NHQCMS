@@ -15,6 +15,7 @@ using Nato.Cms.Logging;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
 using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.Domain.Services.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -365,11 +366,20 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                if (ShouldMeetingBeOpened(viewModel.MeetingId) && datesHelper.Check(viewModel))
+                if (ShouldMeetingBeOpened(viewModel.MeetingId))
                 {
+                    try
+                    {
+                        datesHelper.Check(viewModel);
                     CreateVotingPeriod(viewModel);
-                    OpenMeeting(viewModel.MeetingId);
-                    returnValue = RedirectToAction("Index", new { id = group.Id });
+                        OpenMeeting(viewModel.MeetingId);
+                        returnValue = RedirectToAction("Index", new { id = group.Id });
+                    }
+                    catch (ModelInvalidException)
+                    {
+                        viewModel.MeetingId = group.CurrentMeeting.Id;
+                        throw new Exception();
+                    }
                 }
                 else
                 {
@@ -556,16 +566,16 @@ namespace Nato.Cms.App.Web.Controllers
 
             var dateHelper = new MeetingDatesHelper();
             dateHelper.SetMeeting(meeting);
-
-            if (dateHelper.Check(viewModel))
+            try
             {
+                dateHelper.Check(viewModel);
                 var votingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == meeting.Id).FirstOrDefault();
                 votingPeriod.ChangePeriodEnd(viewModel.EndDate);
                 votingPeriod.ChangeVotingAssociationEnd(viewModel.VotingAssociationEndDate);
                 GetRepository<VotingPeriod>().Save(votingPeriod);
                 view = RedirectToAction("Index", new { id = viewModel.GroupId });
             }
-            else
+            catch (ModelInvalidException ex)
             {
                 view = RedirectToAction("ErrorWithVotingDates", viewModel);
             }
