@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Linq;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Represents a document produced by the NATO Head quarters staff

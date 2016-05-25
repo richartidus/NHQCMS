@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Models

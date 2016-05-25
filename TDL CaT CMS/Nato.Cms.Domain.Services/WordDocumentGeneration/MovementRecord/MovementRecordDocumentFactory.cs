@@ -2,8 +2,8 @@
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Interfaces;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 {

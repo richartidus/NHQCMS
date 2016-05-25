@@ -4,8 +4,8 @@ using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using System;
 
 namespace Nato.Cms.Domain.Services.Tests.DocumentService

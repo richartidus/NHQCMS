@@ -1,8 +1,8 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Represents the physical sit down meeting of a meeting period

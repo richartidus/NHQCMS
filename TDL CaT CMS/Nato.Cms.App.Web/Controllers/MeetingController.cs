@@ -12,9 +12,9 @@ using Nato.Cms.Common;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Logging;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
 {

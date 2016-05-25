@@ -2,8 +2,8 @@
 using Moq;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocConversionService;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using System;
 using System.Collections.Generic;
 using Nato.Cms.Domain.Repositories.Tests;

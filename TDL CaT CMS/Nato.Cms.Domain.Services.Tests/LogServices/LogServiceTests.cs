@@ -10,7 +10,7 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.LogServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Services.Tests.LogServices
 {

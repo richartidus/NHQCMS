@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     public static class DocumentFilter
     {

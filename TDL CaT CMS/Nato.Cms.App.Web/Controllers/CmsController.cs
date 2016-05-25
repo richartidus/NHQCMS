@@ -8,13 +8,13 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.SharePoint;
-using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories.Extensions;
-using CmsUser = Nato.Cms.Models.Domain.User;
-using Group = Nato.Cms.Models.Domain.Group;
+using CmsUser = Nato.Cms.Domain.Models.User;
+using Group = Nato.Cms.Domain.Models.Group;
 
 namespace Nato.Cms.App.Web.Controllers
 {

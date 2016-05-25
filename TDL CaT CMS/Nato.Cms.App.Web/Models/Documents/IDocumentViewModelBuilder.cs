@@ -1,7 +1,7 @@
 ﻿using Microsoft.SharePoint.Client;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="document">Document to build view model</param>
         DocumentViewModel Build(
             Document document,
-            Cms.Models.Domain.User user,
+            Domain.Models.User user,
             ClientContext sharePointContext,
             UnitOfWork unitOfWork,
             ILogger logger);

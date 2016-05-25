@@ -2,7 +2,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 
-namespace Nato.Cms.Models.Domain.Tests
+namespace Nato.Cms.Domain.Models.Tests
 {
     /// <summary>
     /// Unit tests for the configuration items test

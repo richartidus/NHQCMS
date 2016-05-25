@@ -4,8 +4,9 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.DGWMWorkflow;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.DGWMWorkflow;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -47,7 +48,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get()
 
                 // Filter all the closed ones out
-                .Where(workflow => workflow.State != Cms.Models.Domain.Enums.DgwmWorkflowState.Closed);
+                .Where(workflow => workflow.State != DgwmWorkflowState.Closed);
 
             foreach (var workFlow in dgwmWorkflows)
             {

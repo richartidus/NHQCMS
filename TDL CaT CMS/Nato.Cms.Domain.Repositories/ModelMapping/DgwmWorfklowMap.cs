@@ -1,5 +1,5 @@
 ﻿using System.Data.Entity.ModelConfiguration;
-using Nato.Cms.Models.Domain.DGWMWorkflow;
+using Nato.Cms.Domain.Models.DGWMWorkflow;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {

@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Models.Domain.Enums
+namespace Nato.Cms.Domain.Models.Enums
 {
     /// <summary>
     /// Attributes to define that an enum is for use when creating an extended AC322 Document

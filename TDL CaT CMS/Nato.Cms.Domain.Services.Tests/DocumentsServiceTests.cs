@@ -6,9 +6,9 @@ using System.Text;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Tests;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Moq.Language.Flow;
 
 namespace Nato.Cms.Domain.Services.Tests

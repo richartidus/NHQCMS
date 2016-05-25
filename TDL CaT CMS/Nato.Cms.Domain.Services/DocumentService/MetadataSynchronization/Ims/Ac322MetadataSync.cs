@@ -8,7 +8,7 @@ using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims.Models;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
 {

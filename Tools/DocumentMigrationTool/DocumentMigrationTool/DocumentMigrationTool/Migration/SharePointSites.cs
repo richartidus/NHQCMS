@@ -4,7 +4,7 @@ using System.Linq;
 using System.Web;
 using DocumentMigrationTool.Common;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.SharePoint.Exceptions;
 
 namespace DocumentMigrationTool.Migration
@@ -21,7 +21,7 @@ namespace DocumentMigrationTool.Migration
                 Nato.Cms.SharePoint.SharePointSiteDefinitions.CONFIGURATION_SITE_COLLECTION);
             CreateSitesForType<SupportStaff>(topLevelSites.First(web => web.Title == "Support Staffs"),
                 Nato.Cms.SharePoint.SharePointSiteDefinitions.CONFIGURATION_SITE_COLLECTION);
-            CreateSitesForType<Nato.Cms.Models.Domain.Group>(topLevelSites.First(web => web.Title == "Groups"),
+            CreateSitesForType<Nato.Cms.Domain.Models.Group>(topLevelSites.First(web => web.Title == "Groups"),
                 Nato.Cms.SharePoint.SharePointSiteDefinitions.CONFIGURATION_GROUP_SITE);
         }
 
@@ -81,9 +81,9 @@ namespace DocumentMigrationTool.Migration
 
         private static void CreateSitesForType<T>(Web containerWeb, string webTemplateName) where T : DataStoreEntityBase
         {
-            var typeName = typeof (T).Name;
+            var typeName = typeof(T).Name;
             ConsoleHelpers.WriteTitle(string.Format("Creating {0} sites", typeName));
-            
+
             Output.Write("Getting all {0} entities from CMS DB... ", typeName);
             var entities = Repositories.GetRepository<T>().Get();
             ConsoleHelpers.WriteSuccessString("Done");

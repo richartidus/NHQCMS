@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Helpers
 {

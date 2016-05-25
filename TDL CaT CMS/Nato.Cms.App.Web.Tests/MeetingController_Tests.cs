@@ -13,7 +13,7 @@ using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -53,7 +53,7 @@ namespace Nato.Cms.App.Web.Tests
                 DateTime.Parse("20/10/2011"),
                 m_SampleGroup,
                 1);
-            meetingToUpdate.Status = Cms.Models.Domain.Enums.MeetingStatus.Open;
+            meetingToUpdate.Status = Domain.Models.Enums.MeetingStatus.Open;
 
             var originatorsChoice = new Releasability("Originators Choice", 1);
 

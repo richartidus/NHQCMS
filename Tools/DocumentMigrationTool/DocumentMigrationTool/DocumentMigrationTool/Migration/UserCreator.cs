@@ -1,10 +1,10 @@
 using System;
+using System.Configuration;
 using System.Linq;
 using System.Web.Security;
-using Nato.Cms.Models.Domain;
-using System.Configuration;
 using DocumentMigrationTool.Common;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace DocumentMigrationTool.Migration
 {

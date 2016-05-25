@@ -3,7 +3,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using Ninject;
 
 namespace Nato.Cms.App.Web.Filters

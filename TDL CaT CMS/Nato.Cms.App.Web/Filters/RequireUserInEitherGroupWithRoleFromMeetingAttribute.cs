@@ -2,10 +2,10 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Ninject;
-using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Filters

@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Models.Domain.DGWMWorkflow
+namespace Nato.Cms.Domain.Models.DGWMWorkflow
 {
     /// <summary>
     /// An object representing the workflow for a document within the DGWM cycle

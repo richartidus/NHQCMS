@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Nato.Cms.Models.Domain.NTDLIP
+namespace Nato.Cms.Domain.Models.NTDLIP
 {
     /// <summary>
     /// Contains details of a platform within the NTDLIP

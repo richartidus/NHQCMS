@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Models.Domain.Enums;
 
-namespace Nato.Cms.Models.Domain.Extensions
+namespace Nato.Cms.Domain.Models.Extensions
 {
     /// <summary>
     /// Extension methods for the <see cref="Group"/> class.

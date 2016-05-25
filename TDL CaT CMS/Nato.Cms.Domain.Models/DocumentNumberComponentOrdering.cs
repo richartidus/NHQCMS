@@ -2,7 +2,7 @@
 using System.Linq;
 using System.Text;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// class for representing how a document number's components are ordered when creating a new document

@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.Models.Domain
+﻿namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Papers are Capability team level documents not directly related to Change proposal matters

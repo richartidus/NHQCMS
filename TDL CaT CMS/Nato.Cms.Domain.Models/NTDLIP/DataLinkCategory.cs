@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.Models.Domain.NTDLIP
+﻿namespace Nato.Cms.Domain.Models.NTDLIP
 {
     /// <summary>
     /// Represents a category of data link

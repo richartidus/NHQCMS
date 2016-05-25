@@ -2,11 +2,11 @@
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Extensions;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
-namespace Nato.Cms.Models.Domain.Tests.Extensions
+namespace Nato.Cms.Domain.Models.Tests.Extensions
 {
     /// <summary>
     /// Unit tests for <see cref="GroupExtensions"/>.

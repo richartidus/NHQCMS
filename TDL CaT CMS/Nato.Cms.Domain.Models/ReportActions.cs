@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
-using Nato.Cms.Models.Domain.MeetingManagement;
+using Nato.Cms.Domain.Models.MeetingManagement;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Object representation of an Acton for the Report.

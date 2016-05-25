@@ -6,12 +6,12 @@ using System.Linq;
 using DocumentMigrationTool.Common;
 using Microsoft.SharePoint.Client;
 using Moq;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Logging;
-using Nato.Cms.Models.Domain;
 using Nato.Cms.SharePoint;
-using File = Nato.Cms.Models.Domain.File;
+using File = Nato.Cms.Domain.Models.File;
 
 namespace DocumentMigrationTool.Migration
 {
@@ -94,10 +94,10 @@ namespace DocumentMigrationTool.Migration
                         if (dbFile.Revision.Status == RevisionStatus.Approved)
                         {
                             var clientContext = new ClientContext(ConfigurationManager.AppSettings["SharePoint_Site_Url"])
-                                {
-                                    AuthenticationMode = ClientAuthenticationMode.FormsAuthentication,
-                                    FormsAuthenticationLoginInfo = SharePoint.GetFormsAuthenticationLoginInfo()
-                                };
+                            {
+                                AuthenticationMode = ClientAuthenticationMode.FormsAuthentication,
+                                FormsAuthenticationLoginInfo = SharePoint.GetFormsAuthenticationLoginInfo()
+                            };
                             using (clientContext)
                             {
                                 var documentSharePointConnector = new DocumentSharePointConnector(clientContext, Repositories.UnitOfWork,

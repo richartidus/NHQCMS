@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Validators;
 using System.Linq;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Validators;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Responsible for representing a Nation within the Domain model.

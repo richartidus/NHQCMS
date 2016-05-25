@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Text.RegularExpressions;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Models.Domain.Validators
+namespace Nato.Cms.Domain.Models.Validators
 {
     /// <summary>
     /// Validates abbreviations to ensure they are valid.

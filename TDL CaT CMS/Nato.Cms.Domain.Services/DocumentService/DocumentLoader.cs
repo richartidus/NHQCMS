@@ -7,13 +7,13 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.SharePoint;
-using CmsUser = Nato.Cms.Models.Domain.User;
-using CmsGroup = Nato.Cms.Models.Domain.Group;
+using CmsUser = Nato.Cms.Domain.Models.User;
+using CmsGroup = Nato.Cms.Domain.Models.Group;
 using File = Microsoft.SharePoint.Client.File;
-using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Domain.Models.Extensions;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
