@@ -11,6 +11,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Models.Domain;
 using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Services.Exceptions;
+using Nato.Cms.App.Web.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -47,6 +49,34 @@ namespace Nato.Cms.App.Web.Controllers
             return returnable;
         }
 
+        private void ValidateCloseMeetingViewModel(CloseMeetingViewModel viewModel)
+        {
+            if (viewModel.VotingPeriodEndDate <= viewModel.VotingPeriodStartDate)
+            {
+                ModelState.AddModelError(nameof(viewModel.VotingPeriodEndDate), "Voting Period End Date must be after the Voting Period Start Date.");
+            }
+
+            try
+            {
+                var nextMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
+                var meetingDatesHelper = new MeetingDatesHelper();
+                meetingDatesHelper.SetMeeting(nextMeeting);
+
+                var votingPeriodViewModel = new VotingPeriodViewModel()
+                {
+                    VotingPeriodStartDate = viewModel.VotingPeriodStartDate,
+                    VotingPeriodEndDate = viewModel.VotingPeriodEndDate,
+                    VotingAssociationEndDate = viewModel.VotingAssociationEndDate
+                };
+
+                meetingDatesHelper.Check(votingPeriodViewModel);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
+        }
+
         /// <summary>
         /// The post back from the meeting closure.
         /// </summary>
@@ -58,18 +88,16 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireGroupPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
+
+            viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
+            viewModel.VotingPeriodStartDate = viewModel.Meeting.End.AddDays(1);
+            ValidateCloseMeetingViewModel(viewModel);
+
             var errorMessage =
                 "The system was unable to close the Meeting. If problems persist contact system support. Error reference: ";
 
             var oldMeeting = viewModel.MeetingId;
-            viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
             var result = default(ActionResult);
-            viewModel.VotingPeriodStartDate = viewModel.Meeting.End.AddDays(1).ToShortDateString();
-
-            if (DateTime.Parse(viewModel.VotingPeriodEndDate) <= DateTime.Parse(viewModel.VotingPeriodStartDate))
-            {
-                ModelState.AddModelError(nameof(viewModel.VotingPeriodEndDate), "Voting Period End Date must be after the Voting Period Start Date.");
-            }
 
             if (viewModel.Meeting.Group is CapabilityTeam &&
                 GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any())
@@ -102,13 +130,12 @@ namespace Nato.Cms.App.Web.Controllers
                                 votingPeriodViewModel = new VotingPeriodViewModel
                                 {
                                     MeetingId = newMeeting.Id,
-                                    EndDate = DateTime.Parse(viewModel.VotingPeriodEndDate),
-                                    StartDate = DateTime.Parse(viewModel.VotingPeriodStartDate),
-                                    VotingAssociationEndDate = DateTime.Parse(viewModel.DocumentVotingAssociationStopDate)
+                                    VotingPeriodEndDate = viewModel.VotingPeriodEndDate,
+                                    VotingPeriodStartDate = viewModel.VotingPeriodStartDate,
+                                    VotingAssociationEndDate = viewModel.VotingAssociationEndDate
                                 };
                                 viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
                             }
-
                             result = View("Success", viewModel);
                             transaction.Commit();
                         }
@@ -343,7 +370,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.MeetingId = meeting.Id;
             viewModel.AllReportActionsClosed = AreAllMeetingActionsClosed(id);
             viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
-            viewModel.VotingPeriodStartDate = meeting.End.AddDays(1).ToShortDateString();
+            viewModel.VotingPeriodStartDate = meeting.End.AddDays(1);
 
             if (meeting.Group is CapabilityTeam)
             {
@@ -352,8 +379,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (viewModel.ANewMeetingHasBeenOpened)
             {
-                viewModel.VotingPeriodEndDate = meetingDates.EndVoting.ToShortDateString();
-                viewModel.DocumentVotingAssociationStopDate = meetingDates.EndAssociation.ToShortDateString();
+                viewModel.VotingPeriodEndDate = meetingDates.EndVoting;
+                viewModel.VotingAssociationEndDate = meetingDates.EndAssociation;
             }
 
             return View(viewModel);
@@ -413,8 +440,8 @@ namespace Nato.Cms.App.Web.Controllers
             meetingDatesHelper.Check(dates);
 
             var newVotingPeriod = new VotingPeriod(
-                dates.StartDate,
-                dates.EndDate,
+                dates.VotingPeriodStartDate,
+                dates.VotingPeriodEndDate,
                 dates.VotingAssociationEndDate,
                 dates.MeetingId);
 
