@@ -6,17 +6,17 @@ using Nato.Cms.Models.Domain.Enums;
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// View model for the NatoRankTitle model
+    /// View model for <see cref="NatoRankTitle"/>.
     /// </summary>
     public class NatoRankTitleViewModel
     {
         /// <summary>
-        /// Database ID for the NATO rank / title
+        /// Gets or sets the database ID for the <see cref="NatoRankTitle"/>.
         /// </summary>
         public int Id { get; set; }
 
         /// <summary>
-        /// Name of the NATO rank or title
+        /// Gets or sets the name of the <see cref="NatoRankTitle"/>.
         /// </summary>
         [Required]
         [MaxLength(NatoRankTitle.NameMaxLength, ErrorMessage = "Name cannot exceed {1} characters.")]
@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// Whether this item is a rank or a title.
+        /// Gets or sets the type of the <see cref="NatoRankTitle"/>.
         /// </summary>
         /// <remarks>Nullable to allow drop-down in view to default to blank option.</remarks>
         [Required]
