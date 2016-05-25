@@ -67,6 +67,10 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
             var result = default(ActionResult);
             viewModel.VotingPeriodStartDate = viewModel.Meeting.End.AddDays(1).ToShortDateString();
+            if (DateTime.Parse(viewModel.VotingPeriodEndDate) <= DateTime.Parse(viewModel.VotingPeriodStartDate))
+            {
+                ModelState.AddModelError(nameof(viewModel.VotingPeriodEndDate), "Voting Period End Date must be after the Voting Period Start Date.");
+            }
             if (viewModel.Meeting.Group is CapabilityTeam &&
                 GetListOfChangeProposalsWithNoMovements(viewModel.Meeting).Any())
             {
