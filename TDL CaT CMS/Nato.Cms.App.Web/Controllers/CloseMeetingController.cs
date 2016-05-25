@@ -106,6 +106,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 };
                                 viewModel.VotingPeriod = CreateVotingPeriodForNextMeeting(votingPeriodViewModel);
                             }
+
                             result = View("Success", viewModel);
                             transaction.Commit();
                         }
