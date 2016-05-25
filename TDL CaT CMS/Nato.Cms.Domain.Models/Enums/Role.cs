@@ -9,7 +9,7 @@ namespace Nato.Cms.Models.Domain.Enums
     public enum Role
     {
         /// <summary>
-        ///  Indicates that the user has no role.
+        /// Indicates that the user has no role.
         /// </summary>
         /// <remarks>Used in authorisation filters for no specific role required to access action.</remarks>
         /// TODO: Remove None option once new permission attribute has been implemented.
