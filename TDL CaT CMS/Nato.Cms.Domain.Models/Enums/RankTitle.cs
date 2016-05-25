@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Models.Domain.Enums
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Nato.Cms.Models.Domain.Enums
 {
     /// <summary>
     /// The type of a <see cref="NatoRankTitle"/>.
@@ -18,6 +20,7 @@
         /// <summary>
         /// Represents a NATO grade for a civilian.
         /// </summary>
+        [Display(Name = "NATO Grade - Civilian")]
         NatoGradeCivilian = 2
     }
 }
