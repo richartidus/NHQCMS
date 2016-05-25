@@ -2,6 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -15,13 +16,13 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         [Required]
         [DisplayName("Working Entity")]
-        public User.Statuses? Status { get; set; }
+        public Statuses? Status { get; set; }
 
         /// <summary>
         /// Gets or sets the users sub-status within their status (e.g. Military, Civilian).
         /// </summary>
         [DisplayName("Mil / Civ")]
-        public User.SubStatuses? SubStatus { get; set; }
+        public SubStatuses? SubStatus { get; set; }
 
         /// <summary>
         /// Gets or sets the users NATO Rank.
@@ -41,7 +42,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the last name of the user.
         /// </summary>
         [Required]
-        [MaxLength(User.NAME_MAX_LENGTH)]
+        [MaxLength(User.NameMaxLength)]
         [DisplayName("Last Name")]
         public string LastName { get; set; }
 
@@ -49,14 +50,14 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the first name of the user.
         /// </summary>
         [Required]
-        [MaxLength(User.NAME_MAX_LENGTH)]
+        [MaxLength(User.NameMaxLength)]
         [DisplayName("First Name")]
         public string FirstName { get; set; }
 
         /// <summary>
         /// Gets or sets the organisation / company the user belongs to.
         /// </summary>
-        [MaxLength(User.NAME_MAX_LENGTH)]
+        [MaxLength(User.NameMaxLength)]
         [DisplayName("Organisation / Company")]
         public string Organisation { get; set; }
 
@@ -64,7 +65,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the users job or position within their organisation.
         /// </summary>
         [Required]
-        [MaxLength(User.NAME_MAX_LENGTH)]
+        [MaxLength(User.NameMaxLength)]
         [DisplayName("Position / Job Title")]
         public string Position { get; set; }
 
@@ -79,7 +80,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the users NATO / National Communications Network number.
         /// </summary>
-        [MaxLength(User.PHONE_MAX_LENGTH)]
+        [MaxLength(User.PhoneMaxLength)]
         [RegularExpression(
             CommonRegex.ALPHA_NUMERIC_HYPHEN_SPACE_REGULAR_EXPRESSION,
             ErrorMessage = "NATO / National Communications Network can only contain numbers, letters, hyphens and spaces.")]
@@ -90,7 +91,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the users phone number.
         /// </summary>
         [Required]
-        [MaxLength(User.PHONE_MAX_LENGTH)]
+        [MaxLength(User.PhoneMaxLength)]
         [RegularExpression(
             CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION,
             ErrorMessage = "Phone number is only allowed in international format omitting (+). Format is: (country code)(area code)(number) without spaces.")]
@@ -99,7 +100,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the users Fax number.
         /// </summary>
-        [MaxLength(User.PHONE_MAX_LENGTH)]
+        [MaxLength(User.PhoneMaxLength)]
         [RegularExpression(
             CommonRegex.NUMERIC_SPACE_REGULAR_EXPRESSION,
             ErrorMessage = "Fax number is only allowed in international format omitting (+). Format is: (country code)(area code)(number) without spaces.")]
@@ -108,21 +109,21 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the 1st line of the users address.
         /// </summary>
-        [MaxLength(User.ADDRESS_MAX_LENGTH)]
+        [MaxLength(User.AddressMaxLength)]
         [DisplayName("Address Line 1")]
         public string AddressLine1 { get; set; }
 
         /// <summary>
         /// Gets or sets the 2nd line of the users address.
         /// </summary>
-        [MaxLength(User.ADDRESS_MAX_LENGTH)]
+        [MaxLength(User.AddressMaxLength)]
         [DisplayName("Address Line 2")]
         public string AddressLine2 { get; set; }
 
         /// <summary>
         /// Gets or sets the 3rd line of the users address.
         /// </summary>
-        [MaxLength(User.ADDRESS_MAX_LENGTH)]
+        [MaxLength(User.AddressMaxLength)]
         [DisplayName("Address Line 3")]
         public string AddressLine3 { get; set; }
 
@@ -130,13 +131,13 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the city the users address is in.
         /// </summary>
         [Required]
-        [MaxLength(User.ADDRESS_MAX_LENGTH)]
+        [MaxLength(User.AddressMaxLength)]
         public string City { get; set; }
 
         /// <summary>
         /// Gets or sets the state/county of the users address.
         /// </summary>
-        [MaxLength(User.ADDRESS_MAX_LENGTH)]
+        [MaxLength(User.AddressMaxLength)]
         public string State { get; set; }
 
         /// <summary>
@@ -144,7 +145,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         [Required]
         [DataType(DataType.PostalCode)]
-        [MaxLength(User.ADDRESS_MAX_LENGTH)]
+        [MaxLength(User.AddressMaxLength)]
         [DisplayName("ZIP Code")]
         public string ZipCode { get; set; }
 

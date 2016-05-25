@@ -111,6 +111,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorIncorrectUserType = "User Type is incorrect.";
 
         /// <summary>
+        /// Error shown when Office Symbol is required but missing.
+        /// </summary>
+        public const string ErrorOfficeSymbolRequired = "Office Symbol is required.";
+
+        /// <summary>
+        /// Error shown when Office Symbol is provided but is invalid.
+        /// </summary>
+        public const string ErrorOfficeSymbolInvalid = "Office Symbol is invalid.";
+
+        /// <summary>
         /// The request to be validated.
         /// </summary>
         private readonly IAccessRequest _accessRequest;
@@ -193,7 +203,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             if (_accessRequest.UserType.HasValue)
             {
-                if (_accessRequest.OrganisationId.HasValue && _accessRequest.OrganisationId != (int)User.NatoOrganisations.NHQC3S)
+                if (_accessRequest.OrganisationId.HasValue && _accessRequest.OrganisationId != (int)NatoOrganisations.NHQC3S)
                 {
                     if (_accessRequest.GroupId.HasValue)
                     {
@@ -268,7 +278,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateOrganisationFields()
         {
-            if (_accessRequest.Status == User.Statuses.NATO)
+            if (_accessRequest.Status == Statuses.NATO)
             {
                 ValidateNatoOrganisationField();
             }
@@ -291,7 +301,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                         GetFieldName<IAccessRequest, int?>(field => field.OrganisationId),
                         ErrorNatoOrganisationRequired);
                     break;
-                case (int)User.NatoOrganisations.NHQC3S:
+                case (int)NatoOrganisations.NHQC3S:
                     ValidateSupportStaffField();
                     ValidateNHQC3SUserTypeField();
                     break;
@@ -306,7 +316,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateNHQC3SUserTypeField()
         {
-            if (_accessRequest.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            if (_accessRequest.OrganisationId == (int)NatoOrganisations.NHQC3S)
             {
                 if (_accessRequest.UserType == null)
                 {
@@ -402,21 +412,48 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             switch (_accessRequest.Status)
             {
-                case User.Statuses.Industry:
+                case Statuses.Industry:
                     ValidateTitleField();
                     break;
-                case User.Statuses.National:
+                case Statuses.National:
                     ValidateSubStatusField();
                     break;
-                case User.Statuses.NATO:
+                case Statuses.NATO:
                     ValidateNationalityFieldIsNato();
+                    ValidateOfficeSymbolField();
                     ValidateSubStatusField();
                     break;
                 default:
                     _result.AddFieldError(
-                        GetFieldName<IAccessRequest, User.Statuses?>(field => field.Status),
+                        GetFieldName<IAccessRequest, Statuses?>(field => field.Status),
                         ErrorStatusInvalid);
                     break;
+            }
+        }
+
+        /// <summary>
+        /// Validates the state of the Office Symbol field.
+        /// </summary>
+        private void ValidateOfficeSymbolField()
+        {
+            if (!_accessRequest.OfficeSymbolId.HasValue)
+            {
+                _result.AddFieldError(
+                    GetFieldName<IAccessRequest, int?>(field => field.OfficeSymbolId),
+                    ErrorOfficeSymbolRequired);
+            }
+            else
+            {
+                var officeSymbolExists = _unitOfWork
+                    .GetRepository<OfficeSymbol>()
+                    .Get(officeSymbol => officeSymbol.Id == _accessRequest.OfficeSymbolId.Value)
+                    .Any();
+                if (!officeSymbolExists)
+                {
+                    _result.AddFieldError(
+                        GetFieldName<IAccessRequest, int?>(field => field.OfficeSymbolId),
+                        ErrorOfficeSymbolInvalid);
+                }
             }
         }
 
@@ -450,21 +487,21 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             switch (_accessRequest.SubStatus)
             {
-                case User.SubStatuses.Civilian:
+                case SubStatuses.Civilian:
                     ValidateTitleField();
                     break;
-                case User.SubStatuses.Military:
+                case SubStatuses.Military:
                     ValidateMilitaryServiceField();
                     ValidateRankField();
                     break;
                 case null:
                     _result.AddFieldError(
-                        GetFieldName<IAccessRequest, User.SubStatuses?>(field => field.SubStatus),
+                        GetFieldName<IAccessRequest, SubStatuses?>(field => field.SubStatus),
                         ErrorSubstatusRequired);
                     break;
                 default:
                     _result.AddFieldError(
-                        GetFieldName<IAccessRequest, User.SubStatuses?>(field => field.SubStatus),
+                        GetFieldName<IAccessRequest, SubStatuses?>(field => field.SubStatus),
                         ErrorSubstatusInvalid);
                     break;
             }

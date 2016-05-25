@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Tests
                 1234,
                 new DateTime(2015, 1, 2),
                 new DateTime(2015, 2, 3),
-                GroupModels.GetValidGroup());
+                GroupModels.GetValidCapabilityTeam());
 
             var classification = new Classification("Test Classification", true);
 

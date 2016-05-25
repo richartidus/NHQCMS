@@ -134,7 +134,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockMail = new Mock<IMailHandler>();
             var mockNotification = new Mock<INotificationService>();
 
-            var sampleGroup = GroupModels.GetValidGroup();
+            var sampleGroup = GroupModels.GetValidCapabilityTeam();
             var sampleAccount = new Mock<Account>();
             sampleAccount.SetupGet(account => account.Group).Returns(sampleGroup);
             sampleAccount.Object.Role = Role.NatoHeadOfDelegation;

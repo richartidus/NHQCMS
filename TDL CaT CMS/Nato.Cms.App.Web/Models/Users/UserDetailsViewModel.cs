@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Models.Users
             ZipCode = user.ZipCode;
             CountryId = user.Country.Id;
 
-            if (user.Status != User.Statuses.NATO)
+            if (user.Status != Statuses.NATO)
             {
                 Organisation = user.Organisation;
             }

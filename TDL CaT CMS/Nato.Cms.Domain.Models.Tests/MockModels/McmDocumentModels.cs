@@ -12,7 +12,7 @@
         public static McmDocument GetValidMcmDocument()
         {
             return new McmDocument(
-                GroupModels.GetValidGroup(),
+                GroupModels.GetValidCapabilityTeam(),
                 UserModels.GetValidUser(),
                 "MCM-0032-2016",
                 DocumentOwnerModels.GetValidSupportStaff(),

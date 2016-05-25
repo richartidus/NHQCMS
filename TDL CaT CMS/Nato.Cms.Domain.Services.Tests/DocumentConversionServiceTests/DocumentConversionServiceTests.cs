@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
             var changeProposalRepo = new Mock<GenericRepository<ChangeProposal>>();
             var multiDocumentGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<MultiDocumentGroup>, MultiDocumentGroup>(multiLinks);
             var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", new Nation("Test Nation"));
-            configurationItem.SetGroup(GroupModels.GetValidGroup());
+            configurationItem.SetGroup(GroupModels.GetValidCapabilityTeam());
             changeProposal.Setup(proposal => proposal.Revisions).Returns(revisions);
             changeProposal.Setup(proposal => proposal.ConfigurationItem).Returns(configurationItem);
             changeProposal.Setup(proposal => proposal.Originator).Returns(new Nation("Test Nation"));
@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
             var changeProposalRepo = new Mock<GenericRepository<ChangeProposal>>();
             var multiDocumentGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<MultiDocumentGroup>, MultiDocumentGroup>(multiLinks);
             var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", new Nation("Test Nation"));
-            configurationItem.SetGroup(GroupModels.GetValidGroup());
+            configurationItem.SetGroup(GroupModels.GetValidCapabilityTeam());
             changeProposal.Setup(proposal => proposal.Originator).Returns(new Nation("Test Nation"));
             changeProposal.Setup(proposal => proposal.Revisions).Returns(revisions);
             changeProposal.SetupProperty(proposal => proposal.ChangeProposalGroup);
@@ -165,12 +165,12 @@ namespace Nato.Cms.Domain.Services.Tests.DocumentConversionServiceTests
             // Declare test variables.
             var changeProposal = new Mock<ChangeProposal>();
             var revisions = GetTestRevisions();
-            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidGroup(), 123);
+            var multiLinkGroup = new MultiDocumentGroup(GroupModels.GetValidCapabilityTeam(), 123);
 
             // Setup UnitOfWork.
             var changeProposalRepo = new Mock<GenericRepository<ChangeProposal>>();
             var configurationItem = new ConfigurationItem("Test Configuration Item", "TCI", new Nation("Test Nation"));
-            configurationItem.SetGroup(GroupModels.GetValidGroup());
+            configurationItem.SetGroup(GroupModels.GetValidCapabilityTeam());
             changeProposal.Setup(proposal => proposal.Originator).Returns(new Nation("Test Nation"));
             changeProposal.Setup(proposal => proposal.Revisions).Returns(revisions);
             changeProposal.SetupProperty(proposal => proposal.ChangeProposalGroup);

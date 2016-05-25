@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Models.Domain.Tests.MockModels
+﻿using Nato.Cms.Models.Domain.Enums;
+
+namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
     /// <summary>
     /// Mocked user models for use in tests.
@@ -28,8 +30,8 @@
             mockUser.State = "Worcestershire";
             mockUser.ZipCode = "WR14 3SZ";
             mockUser.Country = NationModels.GetValidNation();
-            mockUser.NatoRankTitle = NatoRankTitleModels.GetValidNatoRankTitle();
-            mockUser.Status = User.Statuses.Industry;
+            mockUser.NatoRankTitle = NatoRankTitleModels.GetValidTitle();
+            mockUser.Status = Statuses.Industry;
 
             return mockUser;
         }

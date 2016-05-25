@@ -74,20 +74,24 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return mockUnitOfWork;
         }
 
-        public static Mock<GenericRepository<CapabilityTeam>> MockGroupSetup()
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{Group}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<Group>> MockGroupSetup()
         {
-            CapabilityTeam sampleGroup = new CapabilityTeam("TDL CaT", 1)
-            {
-                DocumentPrefix = "TDL",
-                GroupType = GroupType.CATLevel
-            };
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new List<Group> { GroupModels.GetValidCapabilityTeam() });
+        }
 
-            var groupRepo = new Mock<GenericRepository<CapabilityTeam>>();
-
-            groupRepo.Setup(r => r.Get(sampleGroup.Id)).Returns(sampleGroup);
-            groupRepo.Setup(r => r.Get(false)).Returns(new List<CapabilityTeam> { sampleGroup });
-
-            return groupRepo;
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{CapabilityTeam}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<CapabilityTeam>> MockCapabilityTeamSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<CapabilityTeam>, CapabilityTeam>(
+                new List<CapabilityTeam> { GroupModels.GetValidCapabilityTeam() });
         }
 
         public static Mock<GenericRepository<Account>> MockAccountSetup()
@@ -95,7 +99,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             var accRepo = new Mock<GenericRepository<Account>>();
             Account account = new Account
             {
-                Group = MockGroupSetup().Object.Get(1),
+                Group = MockCapabilityTeamSetup().Object.Get(1),
                 Role = Role.GroupManager,
                 User = MockUserSetup().Object.Get(1),
                 Approved = true,
@@ -148,18 +152,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return participatingEntityRepo;
         }
 
-        public static Mock<GenericRepository<NatoRankTitle>> MockRankTitleSetup()
+        public static Mock<GenericRepository<NatoRankTitle>> MockNatoRankTitleSetup()
         {
-            NatoRankTitle rankTitle = new NatoRankTitle("Mr", 1)
-            {
-                RankOrTitle = NatoRankTitle.RankTitle.Title
-            };
-
-            var rankTitleRepo = new Mock<GenericRepository<NatoRankTitle>>();
-
-            rankTitleRepo.Setup(r => r.Get(rankTitle.Id)).Returns(rankTitle);
-
-            return rankTitleRepo;
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoRankTitle>, NatoRankTitle>(
+                new List<NatoRankTitle> { NatoRankTitleModels.GetValidRank(), NatoRankTitleModels.GetValidTitle() });
         }
 
         public static Mock<GenericRepository<User>> MockUserSetup(Account associatedAccount = null)
@@ -167,8 +163,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             var user = UserModels.GetValidUser();
             user.Country = MockNationSetup().Object.Get(1);
             user.Nationality = MockNationSetup().Object.Get(1);
-            user.NatoRankTitle = MockRankTitleSetup().Object.Get(1);
-            user.Status = User.Statuses.Industry;
+            user.NatoRankTitle = MockNatoRankTitleSetup().Object.Get(1);
+            user.Status = Statuses.Industry;
             user.SubStatus = null;
             user.SuperUser = true;
             user.AspNetMembershipId = USER_GUID;
@@ -187,7 +183,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
         public static Mock<GenericRepository<Meeting>> MockMeetingSetup()
         {
-            CapabilityTeam group = MockGroupSetup().Object.Get(1);
+            CapabilityTeam group = MockCapabilityTeamSetup().Object.Get(1);
             List<Meeting> meetings = new List<Meeting>
             {
                 new Meeting(1, DateTime.Parse("17/10/2011"), DateTime.Parse("20/10/2011"), group, 1)
@@ -235,13 +231,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             List<Community> communities = new List<Community>()
             {
-                new Community("North Atlantic Treaty Organisation", "NATO", 1) { IsNatoCommunity = true },
+                new Community("North Atlantic Treaty Organisation", "NATO", 1)
+                {
+                    IsNatoCommunity = true,
+                    Nations = new List<Nation> { NationModels.GetValidNation() }
+                },
                 new Community("European Atlantic Partnership Council", "EAPC", 2),
                 new Community("Partnership for Peace", "PfP", 3)
             };
 
-            var mockCommunityRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Community>, Community>(communities);
-            return mockCommunityRepo;
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Community>, Community>(
+                communities);
         }
 
         public static Mock<GenericRepository<ConfigurationItem>> MockConfigItemSetup()
@@ -396,6 +396,41 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             mockRoleSetup.Setup(r => r.Get(114)).Returns(roles[5]);
 
             return mockRoleSetup;
+        }
+
+        /// <summary>
+        /// Gets a mock repository for <see cref="OfficeSymbol"/> with samples.
+        /// </summary>
+        /// <returns>Mock for the repository.</returns>
+        public static Mock<GenericRepository<OfficeSymbol>> MockOfficeSymbolSetup()
+        {
+            var officeSymbols = new List<OfficeSymbol>
+            {
+                OfficeSymbolModels.GetValidOfficeSymbol()
+            };
+
+            return RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(officeSymbols);
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{NatoAgency}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<NatoAgency>> MockNatoAgencySetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(
+                new List<NatoAgency> { NatoAgencyModels.GetValidNatoAgency() });
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{MilitaryService}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<MilitaryService>> MockMilitaryServiceSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<MilitaryService>, MilitaryService>(
+                new List<MilitaryService> { MilitaryServiceModel.GetValidMilitaryService(1) });
         }
     }
 }

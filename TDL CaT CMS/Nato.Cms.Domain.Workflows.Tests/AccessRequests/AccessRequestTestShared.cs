@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 LastName = "Newman",
                 FirstName = "Ben",
                 NationId = GetSampleNation().Id,
-                Status = User.Statuses.Industry,
+                Status = Statuses.Industry,
                 Organisation = "borwell Ltd.",
                 Position = "Software Engineer",
                 AddressLine1 = "Unit 32",

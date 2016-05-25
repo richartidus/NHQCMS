@@ -84,6 +84,7 @@
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Extensions\GroupRepositoryTests.cs" />
+    <Compile Include="Extensions\NatoRankTitleRepositoryTests.cs" />
     <Compile Include="Mocks\UnitOfWorkMocks.cs" />
     <Compile Include="SpecificationBuilder_Tests.cs" />
     <Compile Include="Specification_Tests.cs" />

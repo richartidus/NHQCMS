@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Domain.Repositories.Extensions
 {
@@ -58,6 +60,19 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             }
 
             return matchingGroup;
+        }
+
+        /// <summary>
+        /// Gets a list of <see cref="Group"/> which users can request access to.
+        /// </summary>
+        /// <param name="repository">The group repository this extension will be applied to.</param>
+        /// <returns>List of <see cref="Group"/> which users can request to join.</returns>
+        public static IEnumerable<Group> GetJoinable(this GenericRepository<Group> repository)
+        {
+            return repository.Get(group =>
+                group.Accounts.Any(account =>
+                    account.Role == Role.GroupManager &&
+                    account.Status == Account.AccountStatus.Activated));
         }
     }
 }

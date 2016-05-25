@@ -36,6 +36,7 @@ RequestAccessDetailsFormHandler.prototype.validateInputFields = function () {
     // Validate request access inputs.
     var expectedInputs = [
         "nationality",
+        "officeSymbol",
         "natoOrganisation",
         "associatedBody",
         "group",
@@ -58,6 +59,7 @@ RequestAccessDetailsFormHandler.prototype.showInputsWithValues = function () {
 
     // Check request access specific inputs.
     var inputsToCheck = [
+        this.inputFields.officeSymbol,
         this.inputFields.natoOrganisation,
         this.inputFields.associatedBody,
         this.inputFields.group,
@@ -107,6 +109,7 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
     var selectedStatus = inputHelpers.getValueAsInt(this.inputFields.status);
 
     var inputsToHide = [
+        this.inputFields.officeSymbol,
         this.inputFields.natoOrganisation,
         this.inputFields.associatedBody,
         this.inputFields.group,
@@ -124,6 +127,7 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
             break;
         case Enum.Statuses.NATO:
             inputsToRequire = [
+                this.inputFields.officeSymbol,
                 this.inputFields.natoOrganisation
             ];
             break;

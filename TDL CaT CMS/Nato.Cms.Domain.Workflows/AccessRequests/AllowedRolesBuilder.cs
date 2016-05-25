@@ -74,11 +74,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             switch (_accessRequest.Status)
             {
-                case User.Statuses.Industry:
-                case User.Statuses.National:
+                case Statuses.Industry:
+                case Statuses.National:
                     allowedRoles = GetNonNatoRoles();
                     break;
-                case User.Statuses.NATO:
+                case Statuses.NATO:
                     allowedRoles = GetNatoRoles();
                     break;
                 case null:
@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             IEnumerable<Role> allowedRoles = new[] { Role.NatoUser };
 
-            if (_accessRequest.OrganisationId == (int)User.NatoOrganisations.NHQC3S)
+            if (_accessRequest.OrganisationId == (int)NatoOrganisations.NHQC3S)
             {
                 allowedRoles = GetNhqc3sRoles();
             }

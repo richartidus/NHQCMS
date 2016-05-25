@@ -24,8 +24,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var workflow = GetNhqc3sWorkflowWithMocks().Workflow;
             var supportStaffRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            supportStaffRequest.Status = User.Statuses.NATO;
-            supportStaffRequest.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            supportStaffRequest.Status = Statuses.NATO;
+            supportStaffRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
             supportStaffRequest.AssociatedBodyId = 1;
             supportStaffRequest.UserType = InvalidNhqc3sRole;
 
@@ -58,8 +58,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Callback<Account>(account => createdAccount = account);
 
             var supportStaffRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            supportStaffRequest.Status = User.Statuses.NATO;
-            supportStaffRequest.OrganisationId = (int)User.NatoOrganisations.NHQC3S;
+            supportStaffRequest.Status = Statuses.NATO;
+            supportStaffRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
             supportStaffRequest.AssociatedBodyId = 1;
             supportStaffRequest.UserType = ValidNhqc3sRole;
 

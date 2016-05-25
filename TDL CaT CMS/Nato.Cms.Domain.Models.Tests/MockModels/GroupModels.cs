@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Nato.Cms.Models.Domain.Enums;
 
 namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
@@ -21,13 +22,14 @@ namespace Nato.Cms.Models.Domain.Tests.MockModels
         /// Gets a group that is considered to be valid for use in tests.
         /// </summary>
         /// <returns>Valid group model.</returns>
-        public static CapabilityTeam GetValidGroup()
+        public static CapabilityTeam GetValidCapabilityTeam()
         {
             return new CapabilityTeam("Valid Group", ValidGroupId)
             {
                 FullName = "Valid Group Full Name",
                 DocumentPrefix = "VGF",
-                Accounts = new[] { AccountModels.GetValidAccount() },
+                GroupType = GroupType.CATLevel,
+                Accounts = new[] { AccountModels.GetValidAccount(Role.GroupManager) },
                 SupportStaff = DocumentOwnerModels.GetValidSupportStaff()
             };
         }

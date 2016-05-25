@@ -41,6 +41,12 @@ namespace Nato.Cms.App.Web.Models.Users
         public int? OrganisationId { get; set; }
 
         /// <summary>
+        /// Gets or sets the database ID of the <see cref="OfficeSymbol"/> for the user.
+        /// </summary>
+        [DisplayName("Office Symbol")]
+        public int? OfficeSymbolId { get; set; }
+
+        /// <summary>
         /// Gets or sets the ID of the associated body the user is associated with.
         /// </summary>
         [DisplayName("Associated Body")]
@@ -87,5 +93,10 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the list of support staff for the support staff drop-down.
         /// </summary>
         public SelectList SupportStaffs { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of <see cref="OfficeSymbol"/> for the Office Symbol drop-down.
+        /// </summary>
+        public SelectList OfficeSymbols { get; set; }
     }
 }

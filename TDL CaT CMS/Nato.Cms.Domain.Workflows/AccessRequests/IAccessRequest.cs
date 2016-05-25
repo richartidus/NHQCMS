@@ -11,17 +11,22 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Gets or sets the Status of the user (e.g. NATO, National). Nullable so select lists can default to blank.
         /// </summary>
-        User.Statuses? Status { get; set; }
+        Statuses? Status { get; set; }
 
         /// <summary>
         /// Gets or sets the Status of the user within their primary status (e.g. Military, Civilian).
         /// </summary>
-        User.SubStatuses? SubStatus { get; set; }
+        SubStatuses? SubStatus { get; set; }
 
         /// <summary>
         /// Gets or sets the Database ID of the NATO Organisation the request is for.
         /// </summary>
         int? OrganisationId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the database ID of the <see cref="OfficeSymbol"/> the user uses.
+        /// </summary>
+        int? OfficeSymbolId { get; set; }
 
         /// <summary>
         /// Gets or sets the Database ID of the Support Staff group the request is for.

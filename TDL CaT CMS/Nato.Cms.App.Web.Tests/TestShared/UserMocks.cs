@@ -102,7 +102,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
                 FirstName = "John",
                 NatoRankTitle = GetMockNatoRankTitle(),
                 Nationality = GetMockNation(),
-                Status = User.Statuses.Industry,
+                Status = Statuses.Industry,
                 Email = "john@smith.com",
                 AspNetMembershipId = new Guid(MOCK_USER_GUID),
                 AddressLine2 = "1A",
