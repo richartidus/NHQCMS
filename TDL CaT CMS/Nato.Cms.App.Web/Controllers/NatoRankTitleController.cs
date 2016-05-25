@@ -31,7 +31,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all NATO Ranks and Titles</returns>
         public ActionResult Index()
         {
-            var ranks = GetRepository<NatoRankTitle>().Get().OrderBy(natoRankTitle => natoRankTitle.Name);
+            var ranks = GetRepository<NatoRankTitle>()
+                .Get()
+                .OrderBy(natoRankTitle => natoRankTitle.Name)
+                .Select(natoRankTitle => new NatoRankTitleViewModel(natoRankTitle));
             return View("Index", ranks);
         }
 
