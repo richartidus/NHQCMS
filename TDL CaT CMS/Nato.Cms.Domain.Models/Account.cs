@@ -7,14 +7,6 @@ using Nato.Cms.Models.Domain.Exceptions;
 
 namespace Nato.Cms.Models.Domain
 {
-    [AttributeUsage(AttributeTargets.Field, Inherited = false, AllowMultiple = true)]
-    public class ShowOnRequestAccessPageAttribute : Attribute
-    {
-        public ShowOnRequestAccessPageAttribute()
-        {
-        }
-    }
-
     /// <summary>
     /// Represents a users account for a specific group.
     /// </summary>

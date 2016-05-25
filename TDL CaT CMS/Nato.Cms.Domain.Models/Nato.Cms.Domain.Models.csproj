@@ -104,6 +104,8 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="Attributes\HideFromPermissionsMatrixAttribute.cs" />
+    <Compile Include="Attributes\ShowOnRequestAccessPageAttribute.cs" />
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
@@ -161,7 +163,7 @@
     <Compile Include="Exceptions\CannotCommentOnDraftException.cs" />
     <Compile Include="Exceptions\CannotReviseDocumentException.cs" />
     <Compile Include="Exceptions\CyclicHeirarchyException.cs" />
-	<Compile Include="Exceptions\GroupAccountNotFoundException.cs" />
+    <Compile Include="Exceptions\GroupAccountNotFoundException.cs" />
     <Compile Include="Extensions\GroupExtensions.cs" />
     <Compile Include="Extensions\UserExtensions.cs" />
     <Compile Include="Classification.cs" />
@@ -180,7 +182,7 @@
     <Compile Include="AgendaReleasability.cs">
       <SubType>Code</SubType>
     </Compile>
-	<Compile Include="LogEntry.cs" />
+    <Compile Include="LogEntry.cs" />
     <Compile Include="McmDocument.cs" />
     <Compile Include="MeetingManagement\BoldItem.cs" />
     <Compile Include="MilitaryService.cs" />
