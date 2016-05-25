@@ -49,27 +49,6 @@ namespace Nato.Cms.App.Web.Controllers
             return returnable;
         }
 
-        private void ValidateCloseMeetingViewModel(CloseMeetingViewModel viewModel)
-        {
-            if (viewModel.VotingPeriodEndDate <= viewModel.VotingPeriodStartDate)
-            {
-                ModelState.AddModelError(nameof(viewModel.VotingPeriodEndDate), "Voting Period End Date must be after the Voting Period Start Date.");
-            }
-
-            try
-            {
-                var nextMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
-                var meetingDatesHelper = new MeetingDatesHelper();
-                meetingDatesHelper.SetMeeting(nextMeeting);
-
-                meetingDatesHelper.Check(viewModel);
-            }
-            catch (ModelInvalidException exception)
-            {
-                ModelState.AddModelErrors(exception.ModelErrors);
-            }
-        }
-
         /// <summary>
         /// The post back from the meeting closure.
         /// </summary>
