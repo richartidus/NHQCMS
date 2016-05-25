@@ -1,6 +1,9 @@
 ﻿using System;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Services.Exceptions;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -51,8 +54,8 @@ namespace Nato.Cms.App.Web.Helpers
         /// Ensures that any dates that come back from the view are set to the end of the day.
         /// </summary>
         /// <param name="model">Data from the users view.</param>
-        /// <returns>True if the dates are acceptable.</returns>
-        public bool Check(VotingPeriodViewModel model)
+        /// <exception cref="ModelInvalidException">Thrown if the model is invalid.</exception>
+        public void Check(VotingPeriodViewModel model)
         {
             MeetingDates.EndAssociation = model.VotingAssociationEndDate;
             MeetingDates.EndVoting = model.EndDate;
@@ -62,7 +65,31 @@ namespace Nato.Cms.App.Web.Helpers
             model.EndDate = MeetingDates.EndVoting;
             model.VotingAssociationEndDate = MeetingDates.EndAssociation;
 
-            return model.VotingAssociationEndDate < model.EndDate && model.EndDate < Meeting.Start;
+            AddModelErrors(model);
+        }
+
+        /// <summary>
+        /// Add model errors to a <see cref="ModelInvalidException"/>, and throw the exception if errors exist.
+        /// </summary>
+        /// <param name="model">Model to validate.</param>
+        /// <exception cref="ModelInvalidException">Thrown if the model is invalid.</exception>
+        private void AddModelErrors(VotingPeriodViewModel model)
+        {
+            var modelErrors = new Dictionary<string, string>();
+            if (model.VotingAssociationEndDate >= model.EndDate)
+            {
+                modelErrors.Add(nameof(model.VotingAssociationEndDate), "Voting Association End Date must be after the Period End Date.");
+            }
+
+            if (model.EndDate >= Meeting.Start)
+            {
+                modelErrors.Add(nameof(model.EndDate), "Period End Date must be after the next Meeting Start date.");
+            }
+
+            if (modelErrors.Any())
+            {
+                throw new ModelInvalidException(modelErrors);
+            }
         }
 
         /// <summary>
