@@ -11,6 +11,24 @@ namespace Nato.Cms.App.Web.Models
     public class NatoRankTitleViewModel
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="NatoRankTitleViewModel"/> class.
+        /// </summary>
+        public NatoRankTitleViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NatoRankTitleViewModel"/> class.
+        /// </summary>
+        /// <param name="natoRankTitle">Domain object to create view model from.</param>
+        public NatoRankTitleViewModel(NatoRankTitle natoRankTitle)
+        {
+            Id = natoRankTitle.Id;
+            Name = natoRankTitle.Name;
+            RankOrTitle = natoRankTitle.RankOrTitle;
+        }
+
+        /// <summary>
         /// Gets or sets the database ID for the <see cref="NatoRankTitle"/>.
         /// </summary>
         public int Id { get; set; }

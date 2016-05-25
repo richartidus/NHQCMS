@@ -112,7 +112,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var natoRankTitle = GetRepository<NatoRankTitle>().Get(id);
 
-                var model = ConvertToViewModel(natoRankTitle);
+                var model = new NatoRankTitleViewModel(natoRankTitle);
 
                 view = View(model);
             }
@@ -186,7 +186,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var entity = GetRepository<NatoRankTitle>().Get(id);
-                model = ConvertToViewModel(entity);
+                model = new NatoRankTitleViewModel(entity);
 
                 view = View(model);
             }
@@ -239,23 +239,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
-        }
-
-        /// <summary>
-        /// Converts a NATO Rank / Title domain model to a view model.
-        /// </summary>
-        /// <param name="domainModel">The domain model to convert from.</param>
-        /// <returns>View model of the domain model.</returns>
-        private static NatoRankTitleViewModel ConvertToViewModel(NatoRankTitle domainModel)
-        {
-            var model = new NatoRankTitleViewModel
-            {
-                Id = domainModel.Id,
-                Name = domainModel.Name,
-                RankOrTitle = domainModel.RankOrTitle
-            };
-
-            return model;
         }
 
         /// <summary>
