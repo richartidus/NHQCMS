@@ -37,11 +37,13 @@ namespace Nato.Cms.Domain.Models
         /// Initializes a new instance of the <see cref="NatoRankTitle"/> class.
         /// </summary>
         /// <param name="name">Name of rank or title.</param>
+        /// <param name="type">The <see cref="RankTitle"/> type of the entity.</param>
         /// <param name="id">Database ID for the rank or title (default int for new entities).</param>
-        public NatoRankTitle(string name, int id = default(int))
+        public NatoRankTitle(string name, RankTitle type, int id = default(int))
             : base(id)
         {
             Name = name;
+            RankOrTitle = type;
         }
 
         /// <summary>

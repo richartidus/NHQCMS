@@ -170,7 +170,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 {
                     FirstName = firstName,
                     LastName = surname,
-                    NatoRankTitle = new NatoRankTitle("Mr"),
+                    NatoRankTitle = NatoRankTitleModels.GetValidTitle(),
                     Nationality = new Nation("United Kingdom")
                 },
                 right);

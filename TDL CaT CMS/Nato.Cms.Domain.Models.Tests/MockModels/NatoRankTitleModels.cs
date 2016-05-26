@@ -13,10 +13,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// <returns>Object that is considered valid in tests.</returns>
         public static NatoRankTitle GetValidTitle()
         {
-            return new NatoRankTitle("Mr", 1)
-            {
-                RankOrTitle = RankTitle.Title
-            };
+            return new NatoRankTitle("Mr", RankTitle.Title, 1);
         }
 
         /// <summary>
@@ -25,10 +22,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// <returns>Object that is considered valid in tests.</returns>
         public static NatoRankTitle GetValidRank()
         {
-            return new NatoRankTitle("Cdr", 2)
-            {
-                RankOrTitle = RankTitle.Rank
-            };
+            return new NatoRankTitle("Cdr", RankTitle.Rank, 2);
         }
     }
 }

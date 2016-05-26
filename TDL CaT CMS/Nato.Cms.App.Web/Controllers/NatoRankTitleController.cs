@@ -251,10 +251,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>NatoRankTitle entity</returns>
         private static NatoRankTitle ConvertToEntity(NatoRankTitleViewModel model)
         {
-            var natoRankTitle = new NatoRankTitle(model.Name, model.Id);
-            natoRankTitle.RankOrTitle = (RankTitle)model.RankOrTitle;
-
-            return natoRankTitle;
+            return new NatoRankTitle(model.Name, (RankTitle)model.RankOrTitle, model.Id);
         }
 
         /// <summary>
