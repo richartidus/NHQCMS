@@ -1,8 +1,8 @@
-﻿using Nato.Cms.App.Web.Models.Interfaces;
-using System;
+﻿using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Interfaces;
 
 namespace Nato.Cms.App.Web.Models
 {

@@ -1,8 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Domain.Models;
-using System;
 using Nato.Cms.App.Web.Models.Interfaces;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models
 {
