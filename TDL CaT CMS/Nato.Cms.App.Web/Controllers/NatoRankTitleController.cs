@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                         archivedEntity.Name = model.Name;
                         archivedEntity.Archived = false;
-                        archivedEntity.RankOrTitle = (RankTitle)model.RankOrTitle;
+                        archivedEntity.RankOrTitle = model.RankOrTitle.Value;
 
                         GetRepository<NatoRankTitle>().Save(archivedEntity);
                     }
