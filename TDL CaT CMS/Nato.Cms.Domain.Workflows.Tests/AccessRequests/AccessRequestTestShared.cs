@@ -165,12 +165,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Valid Rank/Title.</returns>
         public static List<NatoRankTitle> GetSampleRankTitles()
         {
-            var rankTitles = new List<NatoRankTitle>
+            return new List<NatoRankTitle>
             {
-                new NatoRankTitle("Mr", 1)
+                NatoRankTitleModels.GetValidTitle()
             };
-
-            return rankTitles;
         }
 
         /// <summary>

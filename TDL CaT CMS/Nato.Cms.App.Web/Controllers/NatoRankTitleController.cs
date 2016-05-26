@@ -5,9 +5,10 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -30,7 +31,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all NATO Ranks and Titles</returns>
         public ActionResult Index()
         {
-            var ranks = GetRepository<NatoRankTitle>().Get().OrderBy(natoRankTitle => natoRankTitle.Name);
+            var ranks = GetRepository<NatoRankTitle>()
+                .Get()
+                .OrderBy(natoRankTitle => natoRankTitle.Name)
+                .Select(natoRankTitle => new NatoRankTitleViewModel(natoRankTitle));
             return View("Index", ranks);
         }
 
@@ -77,7 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                         archivedEntity.Name = model.Name;
                         archivedEntity.Archived = false;
-                        archivedEntity.RankOrTitle = model.RankOrTitle;
+                        archivedEntity.RankOrTitle = model.RankOrTitle.Value;
 
                         GetRepository<NatoRankTitle>().Save(archivedEntity);
                     }
@@ -111,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var natoRankTitle = GetRepository<NatoRankTitle>().Get(id);
 
-                var model = ConvertToViewModel(natoRankTitle);
+                var model = new NatoRankTitleViewModel(natoRankTitle);
 
                 view = View(model);
             }
@@ -157,7 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     existingNatoRankTitle.Name = model.Name;
-                    existingNatoRankTitle.RankOrTitle = model.RankOrTitle;
+                    existingNatoRankTitle.RankOrTitle = model.RankOrTitle.Value;
 
                     GetRepository<NatoRankTitle>().Save(existingNatoRankTitle);
                     returnView = RedirectToAction("Index");
@@ -177,7 +181,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the rank/title to delete.</param>
         /// <returns>View containing confirmation form if rank/title is found.</returns>
         [HttpGet]
-        public virtual ActionResult Delete(int id)
+        public ActionResult Delete(int id)
         {
             ActionResult view;
             var model = default(NatoRankTitleViewModel);
@@ -185,7 +189,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var entity = GetRepository<NatoRankTitle>().Get(id);
-                model = ConvertToViewModel(entity);
+                model = new NatoRankTitleViewModel(entity);
 
                 view = View(model);
             }
@@ -209,7 +213,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to rank/title index page on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult Delete(NatoRankTitleViewModel model)
+        public ActionResult Delete(NatoRankTitleViewModel model)
         {
             ActionResult view;
 
@@ -241,33 +245,13 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Converts a NATO Rank / Title domain model to a view model.
-        /// </summary>
-        /// <param name="domainModel">The domain model to convert from.</param>
-        /// <returns>View model of the domain model.</returns>
-        private static NatoRankTitleViewModel ConvertToViewModel(NatoRankTitle domainModel)
-        {
-            var model = new NatoRankTitleViewModel
-            {
-                Id = domainModel.Id,
-                Name = domainModel.Name,
-                RankOrTitle = domainModel.RankOrTitle
-            };
-
-            return model;
-        }
-
-        /// <summary>
         /// Converts a NatoRankTitleViewModel to a NatoRankTitle entity
         /// </summary>
         /// <param name="model">NatoRankTitleViewModel to convert</param>
         /// <returns>NatoRankTitle entity</returns>
         private static NatoRankTitle ConvertToEntity(NatoRankTitleViewModel model)
         {
-            var natoRankTitle = new NatoRankTitle(model.Name, model.Id);
-            natoRankTitle.RankOrTitle = model.RankOrTitle;
-
-            return natoRankTitle;
+            return new NatoRankTitle(model.Name, model.RankOrTitle.Value, model.Id);
         }
 
         /// <summary>

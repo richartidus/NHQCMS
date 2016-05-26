@@ -5,6 +5,7 @@ using Moq;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.TestShared
 {
@@ -50,20 +51,6 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         }
 
         /// <summary>
-        /// Gets a mock NATO rank or title.
-        /// </summary>
-        /// <returns>Mock title for Mr.</returns>
-        public static NatoRankTitle GetMockNatoRankTitle()
-        {
-            var mockNatoRankTitle = new NatoRankTitle("Mr", 1)
-            {
-                RankOrTitle = NatoRankTitle.RankTitle.Title
-            };
-
-            return mockNatoRankTitle;
-        }
-
-        /// <summary>
         /// Gets a mock community.
         /// </summary>
         /// <returns>Mock community for NATO Full.</returns>
@@ -100,7 +87,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
             {
                 LastName = "Smith",
                 FirstName = "John",
-                NatoRankTitle = GetMockNatoRankTitle(),
+                NatoRankTitle = NatoRankTitleModels.GetValidTitle(),
                 Nationality = GetMockNation(),
                 Status = Statuses.Industry,
                 Email = "john@smith.com",

@@ -110,6 +110,7 @@
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
     <Compile Include="Enums\NatoOrganisations.cs" />
+    <Compile Include="Enums\RankTitle.cs" />
     <Compile Include="Enums\Statuses.cs" />
     <Compile Include="Enums\SubStatuses.cs" />
     <Compile Include="Exceptions\MissingGroupException.cs" />

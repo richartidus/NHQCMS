@@ -829,13 +829,13 @@ namespace Nato.Cms.App.Web.Controllers
         {
             model.Titles = new SelectList(
                 GetRepository<NatoRankTitle>().Get()
-                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Title)
+                    .Where(titleRank => titleRank.RankOrTitle == RankTitle.Title)
                     .OrderBy(title => title.Name),
                 "Id",
                 "Name");
             model.Ranks = new SelectList(
                 GetRepository<NatoRankTitle>().Get()
-                    .Where(titleRank => titleRank.RankOrTitle == NatoRankTitle.RankTitle.Rank)
+                    .Where(titleRank => titleRank.RankOrTitle == RankTitle.Rank)
                     .OrderBy(title => title.Name),
                 "Id",
                 "Name");

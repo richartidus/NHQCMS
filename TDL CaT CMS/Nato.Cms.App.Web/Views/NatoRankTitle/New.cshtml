@@ -1,41 +1,39 @@
 ﻿@model Nato.Cms.App.Web.Models.NatoRankTitleViewModel
-
 @{
-    ViewBag.Title = "New NATO Rank / Title";
+    ViewBag.Title = "New NATO Rank, Title or Grade";
 }
 
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    @using (Html.BeginForm())
+    @using (Html.BeginForm("New", "NatoRankTitle", FormMethod.Post, new { @class = "form-horizontal" }))
     {
         @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "Unable to create NATO Rank, Title or Grade.", new { @class = "alert alert-danger" }, "strong")
 
-        <div class="form-horizontal">
-            @Html.ValidationSummary(true)
-
-            <div class="form-group">
-                @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
-                    @Html.ValidationMessageFor(model => model.Name)
-                </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
+                @Html.ValidationMessageFor(model => model.Name)
             </div>
+        </div>
 
-            <div class="form-group">
-                @Html.LabelFor(model => model.RankOrTitle, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
-                    @Html.EnumDropDownListFor(model => model.RankOrTitle, new { @class = "form-control" })
-                    @Html.ValidationMessageFor(model => model.RankOrTitle)
-                </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.RankOrTitle, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EnumDropDownListFor(model => model.RankOrTitle, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.RankOrTitle)
             </div>
+        </div>
 
-            <div class="form-group">
-                <div class="col-md-offset-2 col-md-10">
-                    <input type="submit" value="Create" class="btn btn-primary"/>
-                </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-primary"/>
             </div>
         </div>
     }
+
+    <div>@Html.ActionLink("Back to List", "Index")</div>
 </div>
 
 @section Scripts {

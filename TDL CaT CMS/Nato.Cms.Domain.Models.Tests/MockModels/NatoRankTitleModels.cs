@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models.Tests.MockModels
+﻿using Nato.Cms.Domain.Models.Enums;
+namespace Nato.Cms.Domain.Models.Tests.MockModels
+
 {
     /// <summary>
     /// Sample <see cref="NatoRankTitle"/> models for use in tests.
@@ -11,10 +13,7 @@
         /// <returns>Object that is considered valid in tests.</returns>
         public static NatoRankTitle GetValidTitle()
         {
-            return new NatoRankTitle("Mr", 1)
-            {
-                RankOrTitle = NatoRankTitle.RankTitle.Title
-            };
+            return new NatoRankTitle("Mr", RankTitle.Title, 1);
         }
 
         /// <summary>
@@ -23,10 +22,7 @@
         /// <returns>Object that is considered valid in tests.</returns>
         public static NatoRankTitle GetValidRank()
         {
-            return new NatoRankTitle("Cdr", 2)
-            {
-                RankOrTitle = NatoRankTitle.RankTitle.Rank
-            };
+            return new NatoRankTitle("Cdr", RankTitle.Rank, 2);
         }
     }
 }

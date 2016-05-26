@@ -1,6 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -10,60 +11,49 @@ namespace Nato.Cms.Domain.Models
     public class NatoRankTitle : DataStoreEntityBase
     {
         /// <summary>
-        /// Whether the current item is a Rank or a Title.
-        /// </summary>
-        public enum RankTitle
-        {
-            Rank = 0,
-
-            Title = 1
-        }
-
-        /// <summary>
         /// Max length for the Name property.
         /// </summary>
-        public const int NAME_MAX_LENGTH = 12;
+        public const int NameMaxLength = 12;
 
         /// <summary>
         /// Allowed regex in the Name property.
         /// </summary>
-        public const string NAME_ALLOWED_REGEX = @"^[a-zA-Z0-9\s\-]*$";
+        public const string NameAllowedRegex = @"^[a-zA-Z0-9\s\-]*$";
 
         /// <summary>
         /// Member variable for <see cref="Name"/> property.
         /// </summary>
-        private string m_Name = string.Empty;
+        private string _name = string.Empty;
 
         /// <summary>
-        /// Member variable for <see cref="RankOrTitle"/> property.
+        /// Initializes a new instance of the <see cref="NatoRankTitle"/> class.
         /// </summary>
-        private RankTitle m_RankOrTitle;
-
-        /// <summary>
-        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
-        /// </summary>
+        /// <remarks>Constructor used for loading from EF. Cannot be private or lazy loading breaks.</remarks>
         public NatoRankTitle()
         {
         }
 
         /// <summary>
-        /// Constructor for NatoRankTitle
+        /// Initializes a new instance of the <see cref="NatoRankTitle"/> class.
         /// </summary>
-        /// <param name="name">Name of rank or title</param>
-        public NatoRankTitle(string name, int id = default(int))
+        /// <param name="name">Name of rank or title.</param>
+        /// <param name="type">The <see cref="RankTitle"/> type of the entity.</param>
+        /// <param name="id">Database ID for the rank or title (default int for new entities).</param>
+        public NatoRankTitle(string name, RankTitle type, int id = default(int))
             : base(id)
         {
             Name = name;
+            RankOrTitle = type;
         }
 
         /// <summary>
-        /// The name of the NATO rank or of a Title
+        /// Gets or sets the name of the NATO rank or of a Title
         /// </summary>
         public string Name
         {
             get
             {
-                return m_Name;
+                return _name;
             }
 
             set
@@ -75,25 +65,21 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentException("Name cannot be empty.");
                 }
 
-                var regex = new Regex(NAME_ALLOWED_REGEX);
+                var regex = new Regex(NameAllowedRegex);
                 if (!regex.IsMatch(value))
                 {
                     throw new ArgumentException("Name contains invalid characters.");
                 }
 
-                m_Name = value;
+                _name = value;
             }
         }
 
         /// <summary>
-        /// Whether the current item is a Rank or a Title.
+        /// Gets or sets whether the current item is a Rank or a Title.
         /// </summary>
         [DisplayName("Rank / Title")]
-        public RankTitle RankOrTitle
-        {
-            get { return m_RankOrTitle; }
-            set { m_RankOrTitle = value; }
-        }
+        public RankTitle RankOrTitle { get; set; }
 
         /// <summary>
         /// Returns the Rank / Title name.

@@ -1,34 +1,55 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// View model for the NatoRankTitle model
+    /// View model for <see cref="NatoRankTitle"/>.
     /// </summary>
     public class NatoRankTitleViewModel
     {
         /// <summary>
-        /// Database ID for the NATO rank / title
+        /// Initializes a new instance of the <see cref="NatoRankTitleViewModel"/> class.
+        /// </summary>
+        public NatoRankTitleViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NatoRankTitleViewModel"/> class.
+        /// </summary>
+        /// <param name="natoRankTitle">Domain object to create view model from.</param>
+        public NatoRankTitleViewModel(NatoRankTitle natoRankTitle)
+        {
+            Id = natoRankTitle.Id;
+            Name = natoRankTitle.Name;
+            RankOrTitle = natoRankTitle.RankOrTitle;
+        }
+
+        /// <summary>
+        /// Gets or sets the database ID for the <see cref="NatoRankTitle"/>.
         /// </summary>
         public int Id { get; set; }
 
         /// <summary>
-        /// Name of the NATO rank or title
+        /// Gets or sets the name of the <see cref="NatoRankTitle"/>.
         /// </summary>
         [Required]
-        [MaxLength(NatoRankTitle.NAME_MAX_LENGTH, ErrorMessage = "Name cannot exceed {1} characters.")]
+        [MaxLength(NatoRankTitle.NameMaxLength, ErrorMessage = "Name cannot exceed {1} characters.")]
         [RegularExpression(
-            NatoRankTitle.NAME_ALLOWED_REGEX,
-            ErrorMessage = "Name can only contain letters, numbers and hyphens.")]
+            NatoRankTitle.NameAllowedRegex,
+            ErrorMessage = "Name can only contain letters, numbers, spaces and hyphens.")]
         public string Name { get; set; }
 
         /// <summary>
-        /// Whether this item is a rank or a title.
+        /// Gets or sets the type of the <see cref="NatoRankTitle"/>.
         /// </summary>
+        /// <remarks>Nullable to allow drop-down in view to default to blank option.</remarks>
         [Required]
-        [DisplayName("Rank / Title")]
-        public NatoRankTitle.RankTitle RankOrTitle { get; set; }
+        [DisplayName("Type")]
+        [EnumDataType(typeof(RankTitle))]
+        public RankTitle? RankOrTitle { get; set; }
     }
 }
