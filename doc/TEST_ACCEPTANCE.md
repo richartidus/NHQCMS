@@ -608,6 +608,8 @@ Step | Action | Expected Results | Success (Y/N)
 
 Ensure that a super user can update an existing rank, title or grade.
 
+> Prerequisite: At least 1 rank, title or grade exists in the system (see [test 1.14.2](#1142-new-nato-rank-title-or-grade)).
+
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the `NATO Rank, Title and Grade Management` view (see [test 1.14.1](#1141-nato-rank-title-and-grade-management-view)). Click the name of an existing rank, title or grade. | `Update NATO Rank, Title or Grade` view is displayed. Inputs contain the details of the selected item. |
