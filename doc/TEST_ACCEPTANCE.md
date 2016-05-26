@@ -622,6 +622,18 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Repeat step 1. Enter a valid value in `Name`, then add some spaces to the start and end of the value. Select any value for `Type`. Click `Update`. | The item is updated in the list, with the spaces at the start and end of the name removed. |
 8 | Repeat step 1. Change the `Type` to another value. Clcik `Update`. | The item is updated in the list with the new type. |
 
+#### 1.14.4 Delete NATO Rank, Title or Grade
+
+Ensure that a super user can delete an existing rank, title or grade.
+
+> Prerequisite: At least 1 rank, title or grade exists in the system (see [test 1.14.2](#1142-new-nato-rank-title-or-grade)).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `NATO Rank, Title and Grade Management` view (see [test 1.14.1](#1141-nato-rank-title-and-grade-management-view)). Click the `Delete` button to the right of an existing rank, title or grade. | `Delete NATO Rank, Title or Grade` view is displayed. Details of the selected item are shown. |
+2 | Click `Cancel`. | `NATO Rank, Title and Grade Management` view is shown. The rank, title or grade is not deleted and is still shown. |
+3 | Repeat step 1. Click `Delete`. | `NATO Rank, Title and Grade Management` view is shown. The rank, title or grade is deleted and is no longer shown. |
+
 ## 2 User Management
 
 These tests ensure that the user management modules of the CMS work correctly.
