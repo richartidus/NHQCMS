@@ -5,7 +5,7 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;

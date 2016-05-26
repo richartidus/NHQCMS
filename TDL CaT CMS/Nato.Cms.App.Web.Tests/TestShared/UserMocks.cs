@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq.Expressions;
 using Moq;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Tests.TestShared
 {

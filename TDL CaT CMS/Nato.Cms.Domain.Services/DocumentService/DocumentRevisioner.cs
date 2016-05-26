@@ -4,10 +4,10 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using File = Microsoft.SharePoint.Client.File;
-using CmsUser = Nato.Cms.Models.Domain.User;
+using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {

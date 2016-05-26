@@ -5,8 +5,8 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.DocConversionService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 

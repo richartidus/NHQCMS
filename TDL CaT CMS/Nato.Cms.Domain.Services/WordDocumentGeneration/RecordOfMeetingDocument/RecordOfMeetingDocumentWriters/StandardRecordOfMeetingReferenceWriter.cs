@@ -6,7 +6,7 @@ using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {

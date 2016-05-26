@@ -5,9 +5,9 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.App.Web.ViewConfigurationFactories
 {

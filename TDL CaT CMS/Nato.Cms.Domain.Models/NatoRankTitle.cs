@@ -1,9 +1,9 @@
 ﻿using System;
 using System.ComponentModel;
 using System.Text.RegularExpressions;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Represents a Rank within NATO or a Title for non-military personnel.

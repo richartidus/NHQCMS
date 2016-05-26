@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Exceptions;
-using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Domain.Models.Extensions;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// A proposed change to a configuration item

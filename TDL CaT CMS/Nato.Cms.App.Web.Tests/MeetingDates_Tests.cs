@@ -2,7 +2,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Tests
 {

@@ -10,9 +10,9 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Models.Domain.Tests.MockModels;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests
 {

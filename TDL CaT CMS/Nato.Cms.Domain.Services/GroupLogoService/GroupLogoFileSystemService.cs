@@ -1,5 +1,5 @@
 ﻿using System.IO;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using File = System.IO.File;
 
 namespace Nato.Cms.Domain.Services.GroupLogoService

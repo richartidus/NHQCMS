@@ -11,8 +11,8 @@ using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.DGWMWorkflow;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.DGWMWorkflow;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -111,7 +111,7 @@ namespace Nato.Cms.App.Web.Tests
             var dgwmClosedWorkFlow = new DgwmWorkflow(imsDocument, GetMockedUser().FirstOrDefault());
 
             // Close this state
-            dgwmClosedWorkFlow.State = Cms.Models.Domain.Enums.DgwmWorkflowState.Closed;
+            dgwmClosedWorkFlow.State = Domain.Models.Enums.DgwmWorkflowState.Closed;
 
             var dgwmWorkflows = new List<DgwmWorkflow>
             {

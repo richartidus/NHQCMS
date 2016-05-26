@@ -1,6 +1,6 @@
 ﻿using System.Data.Entity.ModelConfiguration;
 using Nato.Cms.Domain.Repositories.Constants;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {

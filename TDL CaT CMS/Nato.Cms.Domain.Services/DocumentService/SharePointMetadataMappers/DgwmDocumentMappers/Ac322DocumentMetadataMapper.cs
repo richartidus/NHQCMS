@@ -1,6 +1,6 @@
 ﻿using System;
 using Nato.Cms.Common.Helpers;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using File = Microsoft.SharePoint.Client.File;
 

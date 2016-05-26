@@ -34,13 +34,13 @@
                 <td style="text-align: right;">
                     @switch (item.UserStatusInGroup)
                     {
-                        case Nato.Cms.Models.Domain.Account.AccountStatus.Activated:
+                        case Nato.Cms.Domain.Models.Account.AccountStatus.Activated:
                             <button class="btn btn-success btn-sm" disabled>Active</button>
                             break;
-                        case Nato.Cms.Models.Domain.Account.AccountStatus.AwaitingApproval:
+                        case Nato.Cms.Domain.Models.Account.AccountStatus.AwaitingApproval:
                             <button class="btn btn-warning btn-sm" disabled>Awaiting Head of Delegation Approval</button>
                             break;
-                        case Nato.Cms.Models.Domain.Account.AccountStatus.AwaitingActivation:
+                        case Nato.Cms.Domain.Models.Account.AccountStatus.AwaitingActivation:
                             <button class="btn btn-warning btn-sm" disabled>Awaiting Manager Activation</button>
                             break;
                         default:

@@ -5,7 +5,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Filters

@@ -1,5 +1,5 @@
-﻿using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Extensions;
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Extensions;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {

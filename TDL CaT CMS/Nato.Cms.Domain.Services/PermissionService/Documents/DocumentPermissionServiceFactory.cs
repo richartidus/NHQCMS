@@ -1,7 +1,7 @@
 ﻿using System;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.PermissionService.Documents
 {

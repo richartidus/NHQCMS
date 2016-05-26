@@ -1,6 +1,6 @@
-﻿using Nato.Cms.Models.Domain.Enums;
+﻿using Nato.Cms.Domain.Models.Enums;
+namespace Nato.Cms.Domain.Models.Tests.MockModels
 
-namespace Nato.Cms.Models.Domain.Tests.MockModels
 {
     /// <summary>
     /// Sample <see cref="NatoRankTitle"/> models for use in tests.

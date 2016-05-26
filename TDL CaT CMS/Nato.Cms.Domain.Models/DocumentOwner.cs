@@ -1,8 +1,8 @@
 ﻿using System;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Validators;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Validators;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Document owners are a <see cref="NatoWorkingStructureEntity"/>" who can produce documents within the CMS.

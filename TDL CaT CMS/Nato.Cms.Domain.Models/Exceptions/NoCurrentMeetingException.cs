@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Runtime.Serialization;
 
-namespace Nato.Cms.Models.Domain.Exceptions
+namespace Nato.Cms.Domain.Models.Exceptions
 {
     /// <summary>
     /// Exception thrown if there is no current meeting.

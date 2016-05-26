@@ -1,8 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
-using Nato.Cms.Models.Domain.Interfaces;
-using Nato.Cms.Models.Domain.MeetingManagement;
+using Nato.Cms.Domain.Models.Interfaces;
+using Nato.Cms.Domain.Models.MeetingManagement;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     public class AgendaAction
         : BoldItem,

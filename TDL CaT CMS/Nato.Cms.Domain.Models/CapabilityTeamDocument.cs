@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.Models.Domain.Exceptions;
+using Nato.Cms.Domain.Models.Exceptions;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Subtype of document which is only raised and submitted at the Capability team level.

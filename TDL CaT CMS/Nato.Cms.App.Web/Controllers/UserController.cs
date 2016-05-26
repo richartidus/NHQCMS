@@ -20,12 +20,12 @@ using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Logging;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Extensions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.SharePoint;
-using Group = Nato.Cms.Models.Domain.Group;
-using User = Nato.Cms.Models.Domain.User;
+using Group = Nato.Cms.Domain.Models.Group;
+using User = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.App.Web.Controllers
 {

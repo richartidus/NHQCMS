@@ -1,5 +1,5 @@
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain;
 
 namespace DocumentMigrationTool.Common
 {

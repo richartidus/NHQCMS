@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace Nato.Cms.Models.Domain.Enums
+namespace Nato.Cms.Domain.Models.Enums
 {
     /// <summary>
     /// The type of a <see cref="NatoRankTitle"/>.

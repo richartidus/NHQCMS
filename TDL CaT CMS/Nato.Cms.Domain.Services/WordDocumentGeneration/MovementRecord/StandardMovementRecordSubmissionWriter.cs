@@ -3,7 +3,7 @@ using System.Linq;
 using System.Xml.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
-using Nato.Cms.Models.Domain.Interfaces;
+using Nato.Cms.Domain.Models.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 {

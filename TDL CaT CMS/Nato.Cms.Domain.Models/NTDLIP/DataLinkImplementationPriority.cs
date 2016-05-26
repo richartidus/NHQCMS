@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.Models.Domain.NTDLIP
+﻿namespace Nato.Cms.Domain.Models.NTDLIP
 {
     /// <summary>
     /// Represents that priority of a data link implementation

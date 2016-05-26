@@ -1,5 +1,5 @@
 ﻿using System.IO;
-using File = Nato.Cms.Models.Domain.File;
+using File = Nato.Cms.Domain.Models.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {

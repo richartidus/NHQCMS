@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// The AC322 document sub types

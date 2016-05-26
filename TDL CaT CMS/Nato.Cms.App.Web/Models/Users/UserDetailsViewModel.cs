@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -57,7 +57,7 @@ namespace Nato.Cms.App.Web.Models.Users
                 Organisation = user.Organisation;
             }
 
-            if (user.NatoRankTitle.RankOrTitle == Cms.Models.Domain.Enums.RankTitle.Rank)
+            if (user.NatoRankTitle.RankOrTitle == Domain.Models.Enums.RankTitle.Rank)
             {
                 RankId = user.NatoRankTitle.Id;
             }

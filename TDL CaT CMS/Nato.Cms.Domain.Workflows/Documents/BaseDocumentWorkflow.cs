@@ -4,7 +4,7 @@ using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Workflows.Documents.Exceptions;
-using Nato.Cms.Models.Domain;
+using Nato.Cms.Domain.Models;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Workflows.Documents

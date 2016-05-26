@@ -7,8 +7,8 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.NTDLIP.Models;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.NTDLIP;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.NTDLIP;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {

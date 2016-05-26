@@ -1,7 +1,7 @@
 ﻿using Moq;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Models.Domain.Tests.MockModels
+namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
     /// <summary>
     /// Mock account models for use in tests.

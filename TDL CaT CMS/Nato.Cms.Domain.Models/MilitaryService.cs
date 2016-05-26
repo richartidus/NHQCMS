@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Text.RegularExpressions;
-using Nato.Cms.Models.Domain.Enums;
-using Nato.Cms.Models.Domain.Validators;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Validators;
 
-namespace Nato.Cms.Models.Domain
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Represents a service for a military entity.

@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
-using Nato.Cms.Models.Domain.Enums;
+using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Models.Domain.DGWMWorkflow
+namespace Nato.Cms.Domain.Models.DGWMWorkflow
 {
     /// <summary>
     /// Class resembling a single review line in the workflow process

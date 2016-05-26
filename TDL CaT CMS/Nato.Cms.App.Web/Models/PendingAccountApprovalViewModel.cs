@@ -1,5 +1,5 @@
-﻿using Nato.Cms.Models.Domain;
-using Nato.Cms.Models.Domain.Enums;
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models
