@@ -161,7 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
 
                     existingNatoRankTitle.Name = model.Name;
-                    existingNatoRankTitle.RankOrTitle = (RankTitle)model.RankOrTitle;
+                    existingNatoRankTitle.RankOrTitle = model.RankOrTitle.Value;
 
                     GetRepository<NatoRankTitle>().Save(existingNatoRankTitle);
                     returnView = RedirectToAction("Index");
@@ -251,7 +251,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>NatoRankTitle entity</returns>
         private static NatoRankTitle ConvertToEntity(NatoRankTitleViewModel model)
         {
-            return new NatoRankTitle(model.Name, (RankTitle)model.RankOrTitle, model.Id);
+            return new NatoRankTitle(model.Name, model.RankOrTitle.Value, model.Id);
         }
 
         /// <summary>
