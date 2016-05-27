@@ -290,46 +290,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Creates a Account object for a standard user using data in the work flows access request.
         /// </summary>
+        /// <param name="request">Request to create <see cref="Account"/> object for.</param>
         /// <returns>Account with User role created from access request data.</returns>
-        protected Account GetAccountFromRequestAndUser(IAccessRequest request)
-        {
-            var requestedGroup = default(Group);
-
-            if (RequestIsForSupportStaff(request))
-            {
-                requestedGroup =
-                    UnitOfWork.GetRepository<Group>()
-                        .Get(group => group.SupportStaff.Id == request.AssociatedBodyId)
-                        .First();
-            }
-            else if (request.GroupId != null)
-            {
-                requestedGroup = UnitOfWork.GetRepository<Group>().Get((int)request.GroupId);
-            }
-            else
-            {
-                throw new ArgumentException("Could not obtain the requested group.");
-            }
-
-            var account = new Account
-            {
-                User = User,
-                Group = requestedGroup,
-                Role = GetRole(request),
-                Status = GetPendingStatus(request, requestedGroup, User.GetParticipatingEntity()),
-                RequestReason = request.Reason,
-                RecieveEmailNotifications = true
-            };
-
-            return account;
-        }
+        protected abstract Account GetAccountFromRequestAndUser(IAccessRequest request);
 
         /// <summary>
         /// Gets the role of the new account from the passed request.
         /// </summary>
         /// <param name="request">The request to determine the role from.</param>
         /// <returns>The role/user type of the access request.</returns>
-        private Role GetRole(IAccessRequest request)
+        protected Role GetRole(IAccessRequest request)
         {
             var role = default(Role);
 
@@ -420,7 +390,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="request">The request to check.</param>
         /// <returns>True if the request is for a support staff group, false otherwise.</returns>
-        private bool RequestIsForSupportStaff(IAccessRequest request)
+        protected bool RequestIsForSupportStaff(IAccessRequest request)
         {
             return request.Status == Statuses.NATO && request.OrganisationId == (int)NatoOrganisations.NHQC3S;
         }
@@ -432,7 +402,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="group">The group the account is for.</param>
         /// <param name="participatingEntity">The entity of the user the account is for.</param>
         /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
-        private Account.AccountStatus GetPendingStatus(
+        protected Account.AccountStatus GetPendingStatus(
             IAccessRequest request,
             Group group,
             DocumentOwner participatingEntity)

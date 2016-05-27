@@ -250,5 +250,43 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 throw new UnauthorizedAccessException("Invoker does not have the required role.");
             }
         }
+
+        /// <summary>
+        /// Creates a Account object for a standard user using data in the work flows access request.
+        /// </summary>
+        /// <param name="request">Request to create <see cref="Account"/> object for.</param>
+        /// <returns>Account with User role created from access request data.</returns>
+        protected override Account GetAccountFromRequestAndUser(IAccessRequest request)
+        {
+            var requestedGroup = default(Group);
+
+            if (RequestIsForSupportStaff(request))
+            {
+                requestedGroup =
+                    UnitOfWork.GetRepository<Group>()
+                        .Get(group => group.SupportStaff.Id == request.AssociatedBodyId)
+                        .First();
+            }
+            else if (request.GroupId != null)
+            {
+                requestedGroup = UnitOfWork.GetRepository<Group>().Get((int)request.GroupId);
+            }
+            else
+            {
+                throw new ArgumentException("Could not obtain the requested group.");
+            }
+
+            var account = new Account
+            {
+                User = User,
+                Group = requestedGroup,
+                Role = GetRole(request),
+                Status = GetPendingStatus(request, requestedGroup, User.GetParticipatingEntity()),
+                RequestReason = request.Reason,
+                RecieveEmailNotifications = true
+            };
+
+            return account;
+        }
     }
 }
