@@ -97,6 +97,23 @@ namespace Nato.Cms.Domain.Models.Extensions
 
             return documentOwners;
         }
+
+        /// <summary>
+        /// Gets a list of active Head of Delegation users, based on the nation provided.
+        /// </summary>
+        /// <param name="group">Group to retrieve Head of Delegation users for.</param>
+        /// <param name="participatingEntity">Participating to retrieve Head of Delegation users for.</param>
+        /// <returns>Active Head of Delegation users, based on the nation provided.</returns>
+        public static IEnumerable<User> GetHeadOfDelegations(this Group group, DocumentOwner participatingEntity)
+        {
+            var headOfDelegationAccounts = group.Accounts
+                .Where(account =>
+                    account.Status == Account.AccountStatus.Activated
+                    && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation)
+                    && account.User.GetParticipatingEntity() == participatingEntity)
+                .Select(account => account.User);
+
+            return headOfDelegationAccounts;
         }
 
         /// <summary>

@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         public override void NotifySubmission()
         {
-            var usersToNotify = default(List<User>);
+            var usersToNotify = default(IEnumerable<User>);
 
             switch (Account.Status)
             {
@@ -62,11 +62,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                             GetNatoOrLimitedHod(Account.Role),
                             Account.Group.Id,
                             User.GetParticipatingEntity().Id)
-                            .Select(account => account.User).ToList();
+                            .Select(account => account.User);
                     break;
                 case Account.AccountStatus.AwaitingActivation:
                     usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group.Id)
-                        .Select(account => account.User).ToList();
+                        .Select(account => account.User);
                     break;
                 default:
                     throw new InvalidAccountStatusException("Account is not in the required state.");

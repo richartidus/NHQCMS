@@ -5,6 +5,9 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -51,9 +54,54 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             UnitOfWork.GetRepository<Account>().Save(Account);
         }
 
+        /// <summary>
+        /// Notifies relevant users of a new access request submission.
+        /// </summary>
         public override void NotifySubmission()
         {
-            throw new NotImplementedException();
+            var usersToNotify = RetrieveUsersForNotification();
+
+            if (!usersToNotify.Any())
+            {
+                NotifyGroupManagerIfNoHod(Account.Group, User.Nationality);
+            }
+
+            foreach (var user in usersToNotify)
+            {
+                _notificationService.SendNotification(
+                     user,
+                     Account.Group,
+                     Notification.Categories.Action,
+                     string.Format(
+                         "A new access request for the group {0} has been submitted by {1} {2}.",
+                         Account.Group.Name,
+                         User.FirstName,
+                         User.LastName),
+                     "User",
+                     "Pending");
+            }
+        }
+
+        /// <summary>
+        /// Retrieve the users that are to be sent notifications.
+        /// </summary>
+        /// <returns>The users that are to be sent notification in regards to the access request.</returns>
+        private IEnumerable<User> RetrieveUsersForNotification()
+        {
+            var users = default(IEnumerable<User>);
+            switch (Account.Status)
+            {
+                case Account.AccountStatus.AwaitingApproval:
+                    users = Account.Group.GetHeadOfDelegations(Account.User.GetParticipatingEntity());
+                    break;
+                case Account.AccountStatus.AwaitingActivation:
+                    users = Account.Group.GetGroupManagers();
+                    break;
+                default:
+                    throw new InvalidAccountStatusException("Account is not in the required state.");
+            }
+
+            return users;
         }
 
         /// <summary>
@@ -103,10 +151,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Notify the Group Manager for a group that a user exists that cannot currently be approved.
         /// </summary>
         /// <param name="group">Group to notify group managers for.</param>
-        /// <param name="nation">Nation that the user is a member of.</param>
-        private void NotifyGroupManagerIfNoHod(Group group, Nation nation)
+        /// <param name="documentOwner">Document Owner entity that the user is a member of.</param>
+        private void NotifyGroupManagerIfNoHod(Group group, DocumentOwner documentOwner)
         {
-            if (!group.HasActiveHod(nation))
+            if (!group.HasActiveHod(documentOwner))
             {
                 var groupManagers = group.GetGroupManagers();
                 foreach (var groupManager in groupManagers)
@@ -115,8 +163,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                         groupManager,
                         group,
                         Notification.Categories.Action,
-                        $"{User.FirstName} {User.LastName}, of the nation {User.Nationality}, has requested access for the group {group.Name}. No Head of Delegation users exists to approve the user. To " +
-                            $"approve the user, please add a Head of Delegation of the user's nation.",
+                        $"{User.FirstName} {User.LastName}, of the participating entity {User.GetParticipatingEntity()}, has requested access for the group {group.Name}. No Head of Delegation users exists to approve the user. To " +
+                            $"approve the user, please add a suitable Head of Delegation.",
                         "User",
                         "Pending");
                 }
