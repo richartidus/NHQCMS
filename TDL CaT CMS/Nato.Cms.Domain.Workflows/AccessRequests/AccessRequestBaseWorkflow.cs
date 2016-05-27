@@ -31,6 +31,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         protected readonly IUrlService UrlService;
 
         /// <summary>
+        /// Notification service for sending mail and sending notifications.
+        /// </summary>
+        protected readonly INotificationService _notificationService;
+
+        /// <summary>
         /// The account that belongs to the access request.
         /// </summary>
         protected Account Account;
@@ -56,6 +61,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             UnitOfWork = unitOfWork;
             UrlService = urlService;
             MailHandler = mailHandler;
+            _notificationService = new NotificationService(unitOfWork, mailHandler, urlService);
 
             if (account != null)
             {
