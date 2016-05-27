@@ -141,6 +141,57 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         }
 
         /// <summary>
+        /// Ensures that <see cref="GroupExtensions.GroupHasActiveHod(Group, Nation)"/> returns
+        /// true if there is an active Head of Delegation for the provided Nation in the group.
+        /// </summary>
+        [TestMethod]
+        public void GroupHasActiveHod_ContainsHod_ReturnsTrue()
+        {
+            var nation = NationModels.GetValidNation();
+            var group = GroupModels.GetValidCapabilityTeam();
+            var sampleHodAccount = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
+            sampleHodAccount.User.Nationality = nation;
+            group.Accounts = new[] { sampleHodAccount };
+
+            var groupHasActiveHod = group.GroupHasActiveHod(nation);
+            Assert.IsTrue(groupHasActiveHod);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="GroupExtensions.GroupHasActiveHod(Group, Nation)"/> returns
+        /// false if there is not an active Head of Delegation for the provided Nation in the group.
+        /// </summary>
+        [TestMethod]
+        public void GrouphasActiveHod_DoesNotContainHod_ReturnsFalse()
+        {
+            var nation = NationModels.GetValidNation();
+            var group = GroupModels.GetValidCapabilityTeam();
+            var sampleGroupManagerAccount = AccountModels.GetValidAccount(Role.GroupManager);
+            sampleGroupManagerAccount.User.Nationality = nation;
+            group.Accounts = new[] { sampleGroupManagerAccount };
+
+            var groupHasActiveHod = group.GroupHasActiveHod(nation);
+            Assert.IsFalse(groupHasActiveHod);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="GroupExtensions.GroupHasActiveHod(Group, Nation)"/> returns
+        /// false if there is not an active Head of Delegation for the provided Nation in the group.
+        /// </summary>
+        [TestMethod]
+        public void GrouphasActiveHod_ContainsHodOfDifferentNation_ReturnsFalse()
+        {
+            var nation = NationModels.GetValidNation();
+            var group = GroupModels.GetValidCapabilityTeam();
+            var sampleHodAccount = AccountModels.GetValidAccountMock(Role.NatoHeadOfDelegation);
+            sampleHodAccount.Setup(account => account.User.Nationality).Returns(new Nation("Example Nationality", 66));
+            group.Accounts = new[] { sampleHodAccount.Object };
+
+            var groupHasActivated = group.GroupHasActiveHod(nation);
+            Assert.IsFalse(groupHasActivated);
+        }
+
+        /// <summary>
         /// Ensures that <see cref="GroupExtensions.SupportStaffHasManager"/> returns
         /// false if there is no active manager in the associated group.
         /// </summary>

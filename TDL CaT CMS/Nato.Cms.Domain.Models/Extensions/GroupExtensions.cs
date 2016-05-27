@@ -91,11 +91,24 @@ namespace Nato.Cms.Domain.Models.Extensions
             var nations = group.Accounts
                 .Where(account =>
                     account.Status == Account.AccountStatus.Activated
-                    && account.Role == Role.NatoHeadOfDelegation)
+                    && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation))
                 .Select(account => account.User.Nationality)
                 .Distinct();
 
             return nations;
+        }
+
+        /// <summary>
+        /// Returns a boolean value indicating whether the group has an Active <see cref="Role.NatoHeadOfDelegation"/> of a specified
+        /// nation.
+        /// </summary>
+        /// <param name="group">The group to get nations with HoDs.</param>
+        /// <param name="nation">The nation that the HoDs must be for.</param>
+        /// <returns>Boolean value indicating whether the group has an Active <see cref="Role.NatoHeadOfDelegation"/> of a specified
+        /// nation.</returns>
+        public static bool GroupHasActiveHod(this Group group, Nation nation)
+        {
+            return GetNationsWithActiveHod(group).Contains(nation);
         }
 
         /// <summary>
