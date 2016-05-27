@@ -136,6 +136,29 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
+        /// Gets the pending status to use for the passed group and entity ID.
+        /// </summary>
+        /// <param name="request">The access request to determine the pending status for.</param>
+        /// <param name="group">The group the account is for.</param>
+        /// <param name="participatingEntity">The entity of the user the account is for.</param>
+        /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
+        protected override Account.AccountStatus GetPendingStatus(
+         IAccessRequest request,
+         Group group,
+         DocumentOwner participatingEntity)
+        {
+            var status = Account.AccountStatus.AwaitingApproval;
+
+            if (RequestIsForSupportStaff(request) ||
+                !CheckHodAvailability(group, participatingEntity, GetNatoOrLimitedHod(GetNatoOrLimitedRole(request))))
+            {
+                status = Account.AccountStatus.AwaitingActivation;
+            }
+
+            return status;
+        }
+
+        /// <summary>
         /// Activates the request to a NHQC3S support staff group.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>

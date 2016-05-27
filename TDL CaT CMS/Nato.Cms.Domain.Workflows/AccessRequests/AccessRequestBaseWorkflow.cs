@@ -337,7 +337,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="request">The access request to get the role of.</param>
         /// <returns>The correct limited or NATO role for the request.</returns>
-        private Role GetNatoOrLimitedRole(IAccessRequest request)
+        protected Role GetNatoOrLimitedRole(IAccessRequest request)
         {
             var requestedRole = (Role)request.UserType;
             var nationality = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
@@ -395,6 +395,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             return request.Status == Statuses.NATO && request.OrganisationId == (int)NatoOrganisations.NHQC3S;
         }
 
+
         /// <summary>
         /// Gets the pending status to use for the passed group and entity ID.
         /// </summary>
@@ -402,21 +403,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="group">The group the account is for.</param>
         /// <param name="participatingEntity">The entity of the user the account is for.</param>
         /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
-        protected Account.AccountStatus GetPendingStatus(
+        protected abstract Account.AccountStatus GetPendingStatus(
             IAccessRequest request,
             Group group,
-            DocumentOwner participatingEntity)
-        {
-            var status = Account.AccountStatus.AwaitingApproval;
-
-            if (RequestIsForSupportStaff(request) ||
-                !CheckHodAvailability(group, participatingEntity, GetNatoOrLimitedHod(GetNatoOrLimitedRole(request))))
-            {
-                status = Account.AccountStatus.AwaitingActivation;
-            }
-
-            return status;
-        }
+            DocumentOwner participatingEntity);
 
         /// <summary>
         /// Checks a group to see if it has any HoDs for the passed entity.
@@ -424,7 +414,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="group">The group to check for HoDs.</param>
         /// <param name="participatingEntity">The entity of HoDs to look for.</param>
         /// <returns>True if a HoD for the group/entity passed can approve an account, false otherwise.</returns>
-        private bool CheckHodAvailability(Group group, DocumentOwner participatingEntity, Role requiredHodRole)
+        protected bool CheckHodAvailability(Group group, DocumentOwner participatingEntity, Role requiredHodRole)
         {
             var hodUsersInGroup = UnitOfWork.GetRepository<Account>()
                 .Get(
