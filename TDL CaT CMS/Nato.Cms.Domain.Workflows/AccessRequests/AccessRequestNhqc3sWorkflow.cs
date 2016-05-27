@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -140,17 +141,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="request">The access request to determine the pending status for.</param>
         /// <param name="group">The group the account is for.</param>
-        /// <param name="participatingEntity">The entity of the user the account is for.</param>
         /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
-        protected override Account.AccountStatus GetPendingStatus(
-         IAccessRequest request,
-         Group group,
-         DocumentOwner participatingEntity)
+        protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
+            var nation = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
             var status = Account.AccountStatus.AwaitingApproval;
-
-            if (RequestIsForSupportStaff(request) ||
-                !CheckHodAvailability(group, participatingEntity, GetNatoOrLimitedHod(GetNatoOrLimitedRole(request))))
+            if (RequestIsForSupportStaff(request) || !group.HasActiveHod(nation))
             {
                 status = Account.AccountStatus.AwaitingActivation;
             }
@@ -304,7 +300,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 User = User,
                 Group = requestedGroup,
                 Role = GetRole(request),
-                Status = GetPendingStatus(request, requestedGroup, User.GetParticipatingEntity()),
+                Status = GetPendingStatus(request, requestedGroup),
                 RequestReason = request.Reason,
                 RecieveEmailNotifications = true
             };

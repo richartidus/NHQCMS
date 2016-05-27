@@ -401,32 +401,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="request">The access request to determine the pending status for.</param>
         /// <param name="group">The group the account is for.</param>
-        /// <param name="participatingEntity">The entity of the user the account is for.</param>
         /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
         protected abstract Account.AccountStatus GetPendingStatus(
             IAccessRequest request,
-            Group group,
-            DocumentOwner participatingEntity);
-
-        /// <summary>
-        /// Checks a group to see if it has any HoDs for the passed entity.
-        /// </summary>
-        /// <param name="group">The group to check for HoDs.</param>
-        /// <param name="participatingEntity">The entity of HoDs to look for.</param>
-        /// <returns>True if a HoD for the group/entity passed can approve an account, false otherwise.</returns>
-        protected bool CheckHodAvailability(Group group, DocumentOwner participatingEntity, Role requiredHodRole)
-        {
-            var hodUsersInGroup = UnitOfWork.GetRepository<Account>()
-                .Get(
-                    account =>
-                        account.Group.Id == group.Id
-                        && account.Role == requiredHodRole
-                        && account.Status == Account.AccountStatus.Activated)
-                .Select(account => account.User)
-                .ToList();
-
-            return hodUsersInGroup.Any(user => user.GetParticipatingEntity().Id == participatingEntity.Id);
-        }
+            Group group);
 
         /// <summary>
         /// Checks if the request account has the passed status.
