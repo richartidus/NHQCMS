@@ -103,9 +103,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Notify the Group Manager for a group that a user exists that cannot currently be approved.
         /// </summary>
         /// <param name="group">Group to notify group managers for.</param>
+        /// <param name="nation">Nation that the user is a member of.</param>
         private void NotifyGroupManagerIfNoHod(Group group, Nation nation)
         {
-            if (!group.HasActiveHod(nation)
+            if (!group.HasActiveHod(nation))
             {
                 var groupManagers = group.GetGroupManagers();
                 foreach (var groupManager in groupManagers)
