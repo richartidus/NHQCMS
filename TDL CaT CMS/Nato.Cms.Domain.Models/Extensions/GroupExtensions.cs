@@ -86,16 +86,17 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// </summary>
         /// <param name="group">The group to get nations with HoDs.</param>
         /// <returns>List of nations which have an active Head of Delegation.</returns>
-        public static IEnumerable<Nation> GetNationsWithActiveHod(this Group group)
+        public static IEnumerable<DocumentOwner> GetDocumentOwnersWithActiveHods(this Group group)
         {
-            var nations = group.Accounts
+            var documentOwners = group.Accounts
                 .Where(account =>
                     account.Status == Account.AccountStatus.Activated
                     && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation))
-                .Select(account => account.User.Nationality)
+                .Select(account => account.User.GetParticipatingEntity())
                 .Distinct();
 
-            return nations;
+            return documentOwners;
+        }
         }
 
         /// <summary>
@@ -121,12 +122,12 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// nation.
         /// </summary>
         /// <param name="group">The group to get nations with HoDs.</param>
-        /// <param name="nation">The nation that the HoDs must be for.</param>
+        /// <param name="documentOwner">The Document Owner that the HoDs must be for.</param>
         /// <returns>Boolean value indicating whether the group has an Active <see cref="Role.NatoHeadOfDelegation"/> of a specified
         /// nation.</returns>
-        public static bool HasActiveHod(this Group group, Nation nation)
+        public static bool HasActiveHod(this Group group, DocumentOwner documentOwner)
         {
-            return GetNationsWithActiveHod(group).Contains(nation);
+            return GetDocumentOwnersWithActiveHods(group).Contains(documentOwner);
         }
 
         /// <summary>
