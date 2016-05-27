@@ -96,12 +96,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <remarks>If no HoD exists in the group, the Group Manager is notified.</remarks>
         protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
-            var nation = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
-            if (!group.HasActiveHod(nation))
-            {
-                NotifyGroupManager(group);
-            }
-
             return Account.AccountStatus.AwaitingApproval;
         }
 
@@ -109,21 +103,23 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Notify the Group Manager for a group that a user exists that cannot currently be approved.
         /// </summary>
         /// <param name="group">Group to notify group managers for.</param>
-        private void NotifyGroupManager(Group group)
+        private void NotifyGroupManagerIfNoHod(Group group, Nation nation)
         {
-            var groupManagers = group.GetGroupManagers();
-            foreach (var groupManager in groupManagers)
+            if (!group.HasActiveHod(nation)
             {
-                _notificationService.SendNotification(
-                    groupManager,
-                    group,
-                    Notification.Categories.Action,
-                    $"{User.FirstName} {User.LastName}, of the nation {User.Nationality}, has requested access for the group {group.Name}. No Head of Delegation users exists to approve the user. To " +
-                        $"approve the user, please add a Head of Delegation of the user's nation.",
-                    "User",
-                    "Pending");
+                var groupManagers = group.GetGroupManagers();
+                foreach (var groupManager in groupManagers)
+                {
+                    _notificationService.SendNotification(
+                        groupManager,
+                        group,
+                        Notification.Categories.Action,
+                        $"{User.FirstName} {User.LastName}, of the nation {User.Nationality}, has requested access for the group {group.Name}. No Head of Delegation users exists to approve the user. To " +
+                            $"approve the user, please add a Head of Delegation of the user's nation.",
+                        "User",
+                        "Pending");
+                }
             }
-
         }
     }
 }
