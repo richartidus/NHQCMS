@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -79,7 +80,7 @@ namespace Nato.Cms.App.Web.Helpers
             }
             else
             {
-                usersToNotify = GetGroupManagers(pendingAccount.Group, unitOfWork);
+                usersToNotify = pendingAccount.Group.GetGroupManagers();
             }
 
             foreach (var userToNotify in usersToNotify)
@@ -117,26 +118,6 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
-        /// Gets the managers for the passed group.
-        /// </summary>
-        /// <param name="group">The group to get managers for.</param>
-        /// <returns>List of Users for group managers.</returns>
-        private static List<User> GetGroupManagers(
-            Group group,
-            UnitOfWork unitOfWork)
-        {
-            var groupManagerAccounts = unitOfWork.GetRepository<Account>().Get().Where(
-                account =>
-                    account.Role == Role.GroupManager
-                    && Equals(account.Group, group)
-                    && account.Status == Account.AccountStatus.Activated);
-
-            var managerList = GetUsersForAccounts(
-                groupManagerAccounts);
-            return managerList;
-        }
-
-        /// <summary>
         /// Gets the Heads of Delegations for the passed nation within the passed group.
         /// </summary>
         /// <param name="group">The group the nation belongs to.</param>
@@ -152,11 +133,11 @@ namespace Nato.Cms.App.Web.Helpers
                     account.Role == Role.NatoHeadOfDelegation
                     && Equals(account.Group, group)
                     && Equals(account.User.Nationality, nation)
-                    && account.Status == Account.AccountStatus.Activated);
+                    && account.Status == Account.AccountStatus.Activated)
+                .Select(account => account.User)
+                .ToList();
 
-            var listOfHoDs = GetUsersForAccounts(
-                accountsOfHoD);
-            return listOfHoDs;
+            return accountsOfHoD;
         }
 
         /// <summary>
@@ -240,24 +221,6 @@ namespace Nato.Cms.App.Web.Helpers
                     && account.Status == Account.AccountStatus.Activated).Any();
 
             return nationHasHodInGroup;
-        }
-
-        /// <summary>
-        /// Converts an IEnumerable of Account to a List of User.
-        /// </summary>
-        /// <param name="accounts">The accounts to convert.</param>
-        /// <returns>List of User accounts.</returns>
-        private static List<User> GetUsersForAccounts(
-            IEnumerable<Account> accounts)
-        {
-            var userList = new List<User>();
-
-            foreach (var account in accounts)
-            {
-                userList.Add(account.User);
-            }
-
-            return userList;
         }
     }
 }

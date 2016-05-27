@@ -99,6 +99,24 @@ namespace Nato.Cms.Domain.Models.Extensions
         }
 
         /// <summary>
+        /// Gets the managers for the passed group.
+        /// </summary>
+        /// <param name="group">The group to get managers for.</param>
+        /// <returns>List of Users for group managers.</returns>
+        public static List<User> GetGroupManagers(this Group group)
+        {
+            var groupManagerAccounts = group.Accounts
+                .Where(account =>
+                    account.Role == Role.GroupManager
+                    && Equals(account.Group, group)
+                    && account.Status == Account.AccountStatus.Activated)
+                .Select(account => account.User)
+                .ToList();
+
+            return groupManagerAccounts;
+        }
+
+        /// <summary>
         /// Returns a boolean value indicating whether the group has an Active <see cref="Role.NatoHeadOfDelegation"/> of a specified
         /// nation.
         /// </summary>
