@@ -141,7 +141,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         }
 
         /// <summary>
-        /// Ensures that <see cref="GroupExtensions.GroupHasActiveHod(Group, Nation)"/> returns
+        /// Ensures that <see cref="GroupExtensions.HasActiveHod(Group, Nation)"/> returns
         /// true if there is an active Head of Delegation for the provided Nation in the group.
         /// </summary>
         [TestMethod]
@@ -153,12 +153,12 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             sampleHodAccount.User.Nationality = nation;
             group.Accounts = new[] { sampleHodAccount };
 
-            var groupHasActiveHod = group.GroupHasActiveHod(nation);
+            var groupHasActiveHod = group.HasActiveHod(nation);
             Assert.IsTrue(groupHasActiveHod);
         }
 
         /// <summary>
-        /// Ensures that <see cref="GroupExtensions.GroupHasActiveHod(Group, Nation)"/> returns
+        /// Ensures that <see cref="GroupExtensions.HasActiveHod(Group, Nation)"/> returns
         /// false if there is not an active Head of Delegation for the provided Nation in the group.
         /// </summary>
         [TestMethod]
@@ -170,12 +170,12 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             sampleGroupManagerAccount.User.Nationality = nation;
             group.Accounts = new[] { sampleGroupManagerAccount };
 
-            var groupHasActiveHod = group.GroupHasActiveHod(nation);
+            var groupHasActiveHod = group.HasActiveHod(nation);
             Assert.IsFalse(groupHasActiveHod);
         }
 
         /// <summary>
-        /// Ensures that <see cref="GroupExtensions.GroupHasActiveHod(Group, Nation)"/> returns
+        /// Ensures that <see cref="GroupExtensions.HasActiveHod(Group, Nation)"/> returns
         /// false if there is not an active Head of Delegation for the provided Nation in the group.
         /// </summary>
         [TestMethod]
@@ -187,7 +187,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             sampleHodAccount.Setup(account => account.User.Nationality).Returns(new Nation("Example Nationality", 66));
             group.Accounts = new[] { sampleHodAccount.Object };
 
-            var groupHasActivated = group.GroupHasActiveHod(nation);
+            var groupHasActivated = group.HasActiveHod(nation);
             Assert.IsFalse(groupHasActivated);
         }
 

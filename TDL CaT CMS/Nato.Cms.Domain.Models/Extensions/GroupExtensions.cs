@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// <param name="nation">The nation that the HoDs must be for.</param>
         /// <returns>Boolean value indicating whether the group has an Active <see cref="Role.NatoHeadOfDelegation"/> of a specified
         /// nation.</returns>
-        public static bool GroupHasActiveHod(this Group group, Nation nation)
+        public static bool HasActiveHod(this Group group, Nation nation)
         {
             return GetNationsWithActiveHod(group).Contains(nation);
         }
