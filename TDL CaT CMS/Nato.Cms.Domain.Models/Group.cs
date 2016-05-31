@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Navigation property to accounts that belong to this group.
         /// </summary>
-        public virtual ICollection<Account> Accounts { get; set; }
+        public virtual ICollection<Account> Accounts { get; set; } = new List<Account>();
 
         /// <summary>
         /// Meetings that are run by the group.
