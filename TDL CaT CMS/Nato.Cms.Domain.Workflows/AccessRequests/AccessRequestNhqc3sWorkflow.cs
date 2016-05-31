@@ -50,7 +50,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Stores a new <see cref="Account"/> for an existing user in the database ready for approval.
         /// </summary>
         /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
-        public override void CreateRequestForExistingUser(IAccessRequest request)
+        public override void CreateRequestForExistingUser(IAccessRequest request, User user)
         {
             throw new NotImplementedException();
         }

@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Stores a new <see cref="Account"/> for an existing user in the database ready for approval.
         /// </summary>
         /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
-        void CreateRequestForExistingUser(IAccessRequest request);
+        void CreateRequestForExistingUser(IAccessRequest request, User user);
 
         /// <summary>
         /// Notifies relevant users that a new access request has been submitted.
