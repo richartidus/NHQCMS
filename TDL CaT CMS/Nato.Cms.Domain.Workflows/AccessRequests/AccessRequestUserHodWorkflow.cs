@@ -53,7 +53,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
         public override void CreateRequestForExistingUser(IAccessRequest request, User user)
         {
-            throw new NotImplementedException();
+            User = user;
+
+            Account = GetAccountFromRequestAndUser(request);
+            UnitOfWork.GetRepository<Account>().Save(Account);
         }
 
         /// <summary>
