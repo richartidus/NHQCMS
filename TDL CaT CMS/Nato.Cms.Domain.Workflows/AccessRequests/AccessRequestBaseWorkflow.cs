@@ -401,7 +401,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             return request.Status == Statuses.NATO && request.OrganisationId == (int)NatoOrganisations.NHQC3S;
         }
 
-
         /// <summary>
         /// Gets the pending status to use for the passed group and entity ID.
         /// </summary>
