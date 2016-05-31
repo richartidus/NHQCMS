@@ -32,9 +32,56 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
         }
 
+        /// <summary>
+        /// Activates a users account.
+        /// </summary>
+        /// <param name="invoker">The user performing the activation.</param>
+        /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
         public override void Activate(User invoker, Role? actualRole = default(Role?))
         {
-            throw new NotImplementedException();
+            CheckInvokerCanPerformAction(invoker, Role.GroupManager);
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
+
+            ManagerUpdateAccountUserType(actualRole);
+            Account.Activated = true;
+
+            if (!UserHasMembershipAccount())
+            {
+                CreateCreationToken();
+            }
+            else
+            {
+                ActivateAccount();
+            }
+
+            UnitOfWork.GetRepository<User>().Save(User);
+            UnitOfWork.GetRepository<Account>().Save(Account);
+        }
+
+        /// <summary>
+        /// Checks if a manager needs to set an actual user type and updates it if necessary.
+        /// </summary>
+        /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
+        private void ManagerUpdateAccountUserType(Role? actualUserType)
+        {
+            if (ManagerNeedsToSetActualUserType())
+            {
+                if (actualUserType == null)
+                {
+                    throw new ArgumentException("Actual role needs to be defined.");
+                }
+
+                Account.Role = GetNatoOrLimitedRole(User.Nationality, (Role)actualUserType);
+            }
+        }
+
+        /// <summary>
+        /// Checks to see if a HoD approved the request to verify that they were able to set an actual user type.
+        /// </summary>
+        /// <returns>True if a manager needs to set a user type, false if a HoD set a user type.</returns>
+        private bool ManagerNeedsToSetActualUserType()
+        {
+            return Account.Approved == false;
         }
 
         /// <summary>
@@ -153,7 +200,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 Status = GetPendingStatus(request, requestedGroup),
                 RequestReason = request.Reason,
                 RecieveEmailNotifications = true
-
             };
 
             return account;
