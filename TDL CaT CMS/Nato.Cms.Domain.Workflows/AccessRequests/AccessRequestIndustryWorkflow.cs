@@ -134,6 +134,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             UnitOfWork.GetRepository<Account>().Save(Account);
         }
 
+        /// <summary>
+        /// Stores a new <see cref="Account"/> for an existing user in the database ready for approval.
+        /// </summary>
+        /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
         public override void CreateRequestForExistingUser(IAccessRequest request)
         {
             throw new NotImplementedException();
