@@ -261,7 +261,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void InvalidGroupIdInAccessRequestThrows_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
             accessRequest.GroupId = null;
             var workflowWithMocks = GetUserHodWorkflowWithMocks();
 
@@ -282,7 +282,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void NotifyHodsIfExist_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
             var workflowWithMocks = GetUserHodWorkflowWithMocks();
             var passedMessage = default(MailMessage);
             workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
@@ -307,7 +307,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void NotifyManagersIfNoHods_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
             accessRequest.GroupId = 2;
             var workflowWithMocks = GetUserHodWorkflowWithMocks();
             var passedMessage = default(MailMessage);

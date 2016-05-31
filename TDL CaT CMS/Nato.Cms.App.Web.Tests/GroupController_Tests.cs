@@ -186,7 +186,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockNotification = new Mock<INotificationService>();
 
             mockRepository.RegisterMockRepository(UserMocks.GetMockGroupRepoWithGroup(false).Object);
-            mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser().Object);
+            mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser(Statuses.National).Object);
 
             var mockAccountRepo = GetMockAccountRepoWithAccountAndCallback();
             mockRepository.RegisterMockRepository(mockAccountRepo.Object);
