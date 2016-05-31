@@ -37,6 +37,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// </summary>
         public Mock<GenericRepository<Account>> MockAccountRepo { get; set; }
 
+        public Mock<GenericRepository<Group>> MockGroupRepo { get; set; }
+
         /// <summary>
         /// Gets or sets the URL service used in the work flow.
         /// </summary>

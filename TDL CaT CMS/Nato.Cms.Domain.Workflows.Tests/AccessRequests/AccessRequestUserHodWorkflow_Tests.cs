@@ -8,6 +8,9 @@ using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -284,6 +287,16 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
             var workflowWithMocks = GetUserHodWorkflowWithMocks();
+            var sampleAccount = GetSampleAccountAwaitingHodApproval();
+            sampleAccount.Status = Account.AccountStatus.Activated;
+            sampleAccount.Activated = true;
+            sampleAccount.Role = Role.NatoHeadOfDelegation;
+            var sampleGroup = new CapabilityTeam("Group Name", 1)
+            {
+                Accounts = new List<Account> { sampleAccount }
+            };
+            workflowWithMocks.MockGroupRepo.Setup(account => account.Get(It.IsAny<int>())).Returns(sampleGroup);
+
             var passedMessage = default(MailMessage);
             workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
                 .Callback<MailMessage>(

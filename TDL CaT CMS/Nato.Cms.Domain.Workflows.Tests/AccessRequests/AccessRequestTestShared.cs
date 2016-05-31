@@ -388,6 +388,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 MockNationRepo = mockNationRepo,
                 MockUserRepo = mockUserRepo,
                 MockAccountRepo = mockAccountRepo,
+                MockGroupRepo = mockGroupRepo,
                 MockUrlService = mockUrlService,
                 MockMailHandler = mockMailHandler
             };
