@@ -835,7 +835,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                             result = GetErrorAlertView(
                                 "Unable To Send Email",
-                                "Unable to send email. If problems persist contact system support."
+                                "Unable to send email. If problems persist contact system support.",
                                 string.Empty);
                         }
                         catch (Exception exception)
