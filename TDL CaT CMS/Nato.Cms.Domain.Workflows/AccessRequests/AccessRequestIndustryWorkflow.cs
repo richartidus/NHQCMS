@@ -37,9 +37,33 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             throw new NotImplementedException();
         }
 
+        /// <summary>
+        /// Marks an account as approved by heads of delegation, sets status to awaiting manager activation and notifies managers.
+        /// </summary>
+        /// <param name="invoker">The user performing the approval.</param>
+        /// <param name="actualRole">The actual role of the access request.</param>
         public override void Approve(User invoker, Role actualRole)
         {
-            throw new NotImplementedException();
+            CheckInvokerCanPerformAction(invoker, GetNatoOrLimitedHod(Account.Role));
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
+
+            Account.Role = GetNatoOrLimitedRole(User.Nationality, actualRole);
+            Account.Approved = true;
+            Account.Status = Account.AccountStatus.AwaitingActivation;
+            UnitOfWork.GetRepository<Account>().Save(Account);
+
+            var usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group)
+                .Select(account => account.User);
+            foreach (var userToNotify in usersToNotify)
+            {
+                _notificationService.SendNotification(
+                    userToNotify,
+                    Account.Group,
+                    Notification.Categories.Action,
+                    $"A Head of Delegation has approved {User.FirstName} {User.LastName}'s access request for the group {Account.Group.Name}. A manager must now activate or reject the access request.",
+                    "User",
+                    "Pending");
+            }
         }
 
         /// <summary>
@@ -169,6 +193,52 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                         "Pending");
                 }
             }
+        }
+
+        /// <summary>
+        /// Checks if the passed user can approve or activate the request.
+        /// </summary>
+        /// <param name="invoker">
+        /// The user performing the action.
+        /// </param>
+        /// <param name="requiredRole">
+        /// The role the invoker needs to have.
+        /// </param>
+        private void CheckInvokerCanPerformAction(User invoker, Role requiredRole)
+        {
+            var participatingEntityId = invoker.GetParticipatingEntity().Id;
+
+            var hasValidRole = GetApprovalAccounts(
+                requiredRole,
+                Account.Group,
+                participatingEntityId).Select(account => account.User).Contains(invoker);
+            if (!hasValidRole)
+            {
+                throw new UnauthorizedAccessException("Invoker does not have the required role.");
+            }
+        }
+
+        /// <summary>
+        /// Gets accounts that can approve/activate a request.
+        /// </summary>
+        /// <param name="userType">The role the user needs to be able to approve this request.</param>
+        /// <param name="group">Group the user needs to be in.</param>
+        /// <param name="participatingEntityId">ID of participating entity the user needs to be within (if any).</param>
+        /// <returns>List of accounts that meet the passed criteria.</returns>
+        private IEnumerable<Account> GetApprovalAccounts(Role userType, Group group, int? participatingEntityId = null)
+        {
+            var accounts = UnitOfWork.GetRepository<Account>().Get(
+                account =>
+                    account.Group == group
+                    && account.Role == userType
+                    && account.Status == Account.AccountStatus.Activated);
+
+            if (userType == Role.NatoHeadOfDelegation || userType == Role.LimitedHeadOfDelegation)
+            {
+                accounts = accounts.Where(account => account.User.GetParticipatingEntity().Id == participatingEntityId);
+            }
+
+            return accounts;
         }
     }
 }
