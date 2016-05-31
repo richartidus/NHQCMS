@@ -75,6 +75,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             switch (_accessRequest.Status)
             {
                 case Statuses.Industry:
+                    allowedRoles = AccessRequestIndustryWorkflow.GetAvailableRoles();
+                    break;
                 case Statuses.National:
                     allowedRoles = GetNonNatoRoles();
                     break;

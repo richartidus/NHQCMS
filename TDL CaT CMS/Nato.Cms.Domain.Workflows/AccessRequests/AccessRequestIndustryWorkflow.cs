@@ -33,6 +33,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
+        /// Returns the roles available for requesting for the workflow.
+        /// </summary>
+        /// <returns>The roles that a user can request access for.</returns>
+        public static IEnumerable<Role> GetAvailableRoles()
+        {
+            return new Role[] { Role.NatoUser };
+        }
+
+        /// <summary>
         /// Activates a users account.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
