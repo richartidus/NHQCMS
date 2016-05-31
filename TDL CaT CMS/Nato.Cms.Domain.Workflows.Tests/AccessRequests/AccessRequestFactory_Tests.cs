@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void GetWorkflowUserRequestReturnsUserHodWorkflow_Test()
         {
-            var model = GetValidUserRequest();
+            var model = GetValidUserRequest(Statuses.National);
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
 
@@ -29,12 +29,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that a pending account for a user returns the User/HoD work flow when passed to GetWorkflowFromAccount().
+        /// Ensures that a pending account for a user with the <see cref="Statuses.National"/> status returns the User/HoD work flow when passed to GetWorkflowFromAccount().
         /// </summary>
         [TestMethod]
         public void GetWorkflowUserAccountReturnsUserHodWorkflow_Test()
         {
-            var account = GetValidUserAccount();
+            var account = GetValidUserAccount(Statuses.National);
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
 
@@ -47,7 +47,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void GetWorkflowHodRequestReturnsUserHodWorkflow_Test()
         {
-            var model = GetValidUserRequest();
+            var model = GetValidUserRequest(Statuses.National);
             model.UserType = Role.NatoHeadOfDelegation;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
@@ -56,12 +56,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that a pending account for a HoD returns the User/HoD work flow when passed to GetWorkflowFromAccount().
+        /// Ensures that a pending account for a <see cref="Statuses.National"/> status HoD returns the User/HoD work flow when passed to GetWorkflowFromAccount().
         /// </summary>
         [TestMethod]
         public void GetWorkflowHodAccountReturnsUserHodWorkflow_Test()
         {
-            var account = GetValidUserAccount();
+            var account = GetValidUserAccount(Statuses.National);
             account.Role = Role.NatoHeadOfDelegation;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
@@ -75,7 +75,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void GetWorkflowNhqc3sRequestReturnsNhqc3sWorkflow_Test()
         {
-            var model = GetValidUserRequest();
+            var model = GetValidUserRequest(Statuses.National);
             model.UserType = null;
             model.Status = Statuses.NATO;
             model.OrganisationId = (int)NatoOrganisations.NHQC3S;
@@ -91,7 +91,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void GetWorkflowNhqc3sAccountReturnsUserHodWorkflow_Test()
         {
-            var account = GetValidUserAccount();
+            var account = GetValidUserAccount(Statuses.National);
             account.Role = Role.GroupManager;
             account.User.Status = Statuses.NATO;
 
@@ -104,13 +104,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets a valid account for a pending user.
         /// </summary>
         /// <returns>Account for a pending user.</returns>
-        private Account GetValidUserAccount()
+        /// <param name="userStatus">Status of the user account.</param>
+        private Account GetValidUserAccount(Statuses userStatus)
         {
             var account = new Account
             {
                 Role = Role.NatoHeadOfDelegation,
                 Group = new CapabilityTeam("Test group") { SupportStaff = new SupportStaff("Test Support Staff") },
-                User = new User { Status = Statuses.Industry }
+                User = new User { Status = userStatus }
             };
 
             return account;
@@ -150,12 +151,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <summary>
         /// Gets a valid view model with a request for a standard user.
         /// </summary>
+        /// <param name="status">Status of the request.</param>
         /// <returns>A valid request access view model for a standard user request.</returns>
-        private AccessRequest GetValidUserRequest()
+        private AccessRequest GetValidUserRequest(Statuses status)
         {
             var model = GetValidCommonModel();
 
-            model.Status = Statuses.Industry;
+            model.Status = status;
             model.TitleId = 1;
             model.Organisation = "borwell Ltd.";
             model.GroupId = 1;
