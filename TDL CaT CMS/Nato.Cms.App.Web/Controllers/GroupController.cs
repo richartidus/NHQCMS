@@ -818,9 +818,12 @@ namespace Nato.Cms.App.Web.Controllers
                         try
                         {
                             var accessRequest = AccessRequest.CreateAccessRequestForExistingUser(currentUser, group);
+                            accessRequest.Reason = model.Reason;
+                            accessRequest.UserType = model.UserType;
+
                             var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(accessRequest, UnitOfWork, _urlService, _mailHandler);
 
-                            workflow.CreateRequest(accessRequest);
+                            workflow.CreateRequestForExistingUser(accessRequest, GetCurrentUser());
                             workflow.NotifySubmission();
 
                             transaction.Commit();
