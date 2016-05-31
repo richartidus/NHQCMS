@@ -275,7 +275,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var accounts = UnitOfWork.GetRepository<Account>().Get(
                 account =>
-                    account.Group == group
+                    account.Group.Id == group.Id
                     && account.Role == userType
                     && account.Status == Account.AccountStatus.Activated);
 
