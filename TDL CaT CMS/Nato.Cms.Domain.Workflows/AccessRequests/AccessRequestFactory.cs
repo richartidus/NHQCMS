@@ -85,7 +85,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var workflow = default(IAccessRequestWorkflow);
 
-            if (status == Statuses.NATO && organisationId == (int)NatoOrganisations.NHQC3S)
+            if (status == Statuses.Industry)
+            {
+                workflow = new AccessRequestIndustryWorkflow(unitOfWork, urlService, mailHandler, account);
+            }
+            else if (status == Statuses.NATO && organisationId == (int)NatoOrganisations.NHQC3S)
             {
                 workflow = new AccessRequestNhqc3sWorkflow(unitOfWork, urlService, mailHandler, account);
             }
