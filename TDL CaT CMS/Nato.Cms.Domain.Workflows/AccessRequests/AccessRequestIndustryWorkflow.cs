@@ -134,6 +134,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             UnitOfWork.GetRepository<Account>().Save(Account);
         }
 
+        public override void CreateRequestForExistingUser(IAccessRequest request)
+        {
+            throw new NotImplementedException();
+        }
+
         /// <summary>
         /// Notifies relevant users of a new access request submission.
         /// </summary>

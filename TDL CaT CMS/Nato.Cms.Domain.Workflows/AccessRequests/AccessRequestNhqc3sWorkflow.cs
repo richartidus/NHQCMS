@@ -47,6 +47,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
+        /// Stores a new <see cref="Account"/> for an existing user in the database ready for approval.
+        /// </summary>
+        /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
+        public override void CreateRequestForExistingUser(IAccessRequest request)
+        {
+            throw new NotImplementedException();
+        }
+
+        /// <summary>
         /// Notifies support staff members that a request has been sent to join their support group.
         /// Notifies super users if a support staff group has no members.
         /// </summary>

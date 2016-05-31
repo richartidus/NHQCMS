@@ -77,6 +77,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public abstract void CreateRequest(IAccessRequest request);
 
         /// <summary>
+        /// Stores an access request for an existing user, ready for approval.
+        /// </summary>
+        /// <param name="request">The access request to be stored.</param>
+        public abstract void CreateRequestForExistingUser(IAccessRequest request);
+
+        /// <summary>
         /// Notifies relevant users of a new access request submission.
         /// </summary>
         public abstract void NotifySubmission();
