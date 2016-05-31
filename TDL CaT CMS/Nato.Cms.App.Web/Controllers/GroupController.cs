@@ -812,14 +812,39 @@ namespace Nato.Cms.App.Web.Controllers
 
                     var currentUser = GetCurrentUser();
                     ValidateUserType(GetCurrentUser(), group, model.UserType);
-                    var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser, UnitOfWork);
-                    AccountHelper.NotifyApprovalUsers(
-                        newAccount,
-                        _urlService,
-                        _mailHandler,
-                        UnitOfWork);
 
-                    result = RedirectToAction("JoinList");
+                    using (var transaction = UnitOfWork.GetRepository<User>().BeginTransaction())
+                    {
+                        try
+                        {
+                            var accessRequest = AccessRequest.CreateAccessRequestForExistingUser(currentUser, group);
+                            var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(accessRequest, UnitOfWork, _urlService, _mailHandler);
+
+                            workflow.CreateRequest(accessRequest);
+                            workflow.NotifySubmission();
+
+                            transaction.Commit();
+
+                            result = RedirectToAction("JoinList");
+                        }
+                        catch (SmtpException exception)
+                        {
+                            transaction.Rollback();
+
+                            Logger.Fatal(exception.Message);
+
+                            result = GetErrorAlertView(
+                                "Unable To Send Email",
+                                "Unable to send email. If problems persist contact system support."
+                                string.Empty);
+                        }
+                        catch (Exception exception)
+                        {
+                            Logger.Fatal(exception.Message);
+                            transaction.Rollback();
+                            throw;
+                        }
+                    }
                 }
                 catch (EntityNotFoundException)
                 {
