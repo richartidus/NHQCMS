@@ -53,6 +53,7 @@ namespace Nato.Cms.Domain.Workflows.Tests
 
             _mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
             _mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoRankTitleSetup().Object);
+            _mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockGroupSetup().Object);
         }
 
         /// <summary>
@@ -165,6 +166,64 @@ namespace Nato.Cms.Domain.Workflows.Tests
             workflow.CreateRequest(accessRequest);
 
             Assert.IsNull(savedUser.SubStatus);
+        }
+
+        /// <summary>
+        /// Ensures that properties correctly map from the access request to teh user object, upon saving by creating
+        /// a new request.
+        /// </summary>
+        [TestMethod]
+        public void CreateRequest_GivenRequest_RequestMapsToUser()
+        {
+            var savedUser = default(User);
+            var workflow = NewIndustryWorfklow();
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
+                .Callback<User>(user => { savedUser = user; });
+
+            workflow.CreateRequest(accessRequest);
+
+            Assert.AreEqual(accessRequest.TitleId, savedUser.NatoRankTitle.Id);
+            Assert.AreEqual(accessRequest.LastName, savedUser.LastName);
+            Assert.AreEqual(accessRequest.FirstName, savedUser.FirstName);
+            Assert.AreEqual(accessRequest.NationId, savedUser.Nationality.Id);
+            Assert.AreEqual(accessRequest.Status, savedUser.Status);
+            Assert.AreEqual(accessRequest.Organisation, savedUser.Organisation);
+            Assert.AreEqual(accessRequest.Position, savedUser.Position);
+            Assert.AreEqual(accessRequest.AddressLine1, savedUser.AddressLine1);
+            Assert.AreEqual(accessRequest.AddressLine2, savedUser.AddressLine2);
+            Assert.AreEqual(accessRequest.City, savedUser.City);
+            Assert.AreEqual(accessRequest.State, savedUser.State);
+            Assert.AreEqual(accessRequest.ZipCode, savedUser.ZipCode);
+            Assert.AreEqual(accessRequest.CountryId, savedUser.Country.Id);
+            Assert.AreEqual(accessRequest.Email, savedUser.Email);
+            Assert.AreEqual(accessRequest.Phone, savedUser.Phone);
+        }
+
+        /// <summary>
+        /// Ensures that properties correctly map from the access request to the account object.
+        /// </summary>
+        [TestMethod]
+        public void CreateRequest_GivenRequest_RequestMapsToAccount()
+        {
+            var savedAccount = default(Account);
+            var savedUser = default(User);
+            var workflow = NewIndustryWorfklow();
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
+                .Callback<User>(user => { savedUser = user; });
+            _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
+                .Callback<Account>(account => { savedAccount = account; });
+
+            workflow.CreateRequest(accessRequest);
+
+            Assert.AreEqual(savedUser, savedAccount.User);
+            Assert.AreEqual(accessRequest.GroupId, savedAccount.Group.Id);
+            Assert.AreEqual(Role.NatoHeadOfDelegation, savedAccount.Role);
+            Assert.AreEqual(false, savedAccount.Approved);
+            Assert.AreEqual(false, savedAccount.Activated);
 
         }
 
