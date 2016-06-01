@@ -116,6 +116,20 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures that a pending account for an <see cref="Statuses.Industry"/> request returns the <see cref="AccessRequestIndustryWorkflow"/> work flow when
+        /// passed to <see cref="AccessRequestFactory.GetWorkflowForAccount(Account, Repositories.UnitOfWork, IUrlService, IMailHandler)"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetWorkflowForAccount_GivenIndustryAccount_ReturnsIndustryWorfklow()
+        {
+            var account = GetValidUserAccount(Statuses.Industry);
+
+            var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
+
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestIndustryWorkflow));
+        }
+
+        /// <summary>
         /// Gets a valid account for a pending user.
         /// </summary>
         /// <returns>Account for a pending user.</returns>
