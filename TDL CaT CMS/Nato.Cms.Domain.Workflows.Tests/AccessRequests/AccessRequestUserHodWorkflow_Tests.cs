@@ -287,13 +287,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
             var workflowWithMocks = GetUserHodWorkflowWithMocks();
-            var sampleAccount = GetSampleAccountAwaitingHodApproval();
-            sampleAccount.Status = Account.AccountStatus.Activated;
-            sampleAccount.Activated = true;
-            sampleAccount.Role = Role.NatoHeadOfDelegation;
+            var sampleExistingHodAccount = GetSampleAccountAwaitingHodApproval();
+            sampleExistingHodAccount.Status = Account.AccountStatus.Activated;
+            sampleExistingHodAccount.Activated = true;
+            sampleExistingHodAccount.Role = Role.NatoHeadOfDelegation;
             var sampleGroup = new CapabilityTeam("Group Name", 1)
             {
-                Accounts = new List<Account> { sampleAccount }
+                Accounts = new List<Account> { sampleExistingHodAccount }
             };
             workflowWithMocks.MockGroupRepo.Setup(account => account.Get(It.IsAny<int>())).Returns(sampleGroup);
 
