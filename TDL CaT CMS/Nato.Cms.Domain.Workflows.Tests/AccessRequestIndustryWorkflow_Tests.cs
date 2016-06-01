@@ -1,0 +1,139 @@
+﻿using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Domain.Repositories;
+using Moq;
+using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Domain.Workflows.Tests.AccessRequests;
+
+namespace Nato.Cms.Domain.Workflows.Tests
+{
+    /// <summary>
+    /// Tests for the <see cref="AccessRequestIndustryWorkflow"/> class.
+    /// </summary>
+    [TestClass]
+    public class AccessRequestIndustryWorkflow_Tests
+    {
+        /// <summary>
+        /// Mock unit of work for use in tests.
+        /// </summary>
+        private Mock<UnitOfWork> _mockUnitOfWork;
+
+        /// <summary>
+        /// Mock URL service for use in tests.
+        /// </summary>
+        private Mock<IUrlService> _mockUrlService;
+
+        /// <summary>
+        /// Mock mail handler for use in tests.
+        /// </summary>
+        private Mock<IMailHandler> _mockMailHandler;
+
+        /// <summary>
+        /// The roles that are available when requesting access as an <see cref="Statuses.Industry"/> user.
+        /// </summary>
+        private ICollection _validRequestRoles = new List<Role> { Role.NatoUser };
+
+        /// <summary>
+        /// Perform processes at the start of each test.
+        /// </summary>
+        [TestInitialize]
+        public void OnTestInitialize()
+        {
+            _mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            _mockUrlService = new Mock<IUrlService>();
+            _mockMailHandler = new Mock<IMailHandler>();
+
+            _mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
+            _mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoRankTitleSetup().Object);
+        }
+
+        /// <summary>
+        /// Ensure that requesting the available roles returns the correct roles.
+        /// </summary>
+        [TestMethod]
+        public void GetAvailableRoles_GivenValidWorkflow_ReturnsAvailableRoles()
+        {
+            CollectionAssert.AreEqual(_validRequestRoles, AccessRequestIndustryWorkflow.GetAvailableRoles().ToList());
+        }
+
+        /// <summary>
+        /// Ensures that a user is saved when the <see cref="AccessRequestIndustryWorkflow.CreateRequest(IAccessRequest)"/> method
+        /// is called.
+        /// </summary>
+        [TestMethod]
+        public void CreateRequest_GivenRequest_SavesUser()
+        {
+            _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()));
+            var workflow = NewIndustryWorfklow();
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+
+            workflow.CreateRequest(accessRequest);
+
+            _mockUnitOfWork.Verify(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()), Times.Once());
+        }
+
+        /// <summary>
+        /// Ensures that a new account is saved when the <see cref="AccessRequestIndustryWorkflow.CreateRequest(IAccessRequest)"/> method
+        /// is called.
+        /// </summary>
+        [TestMethod]
+        public void CreateRequest_GivenRequest_SavesNewAccount()
+        {
+            _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()));
+            var workflow = NewIndustryWorfklow();
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+
+            workflow.CreateRequest(accessRequest);
+
+            _mockUnitOfWork.Verify(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()), Times.Once());
+        }
+
+        /// <summary>
+        /// Ensures that if the request's <see cref="IAccessRequest.RankId"/> field is populated, this is used to populate the
+        /// saved <see cref="User.NatoRankTitle"/> property.
+        /// </summary>
+        [TestMethod]
+        public void CreateRequest_GivenRequest_StoresRankIdInNatoRankTitle()
+        {
+            const int testRankId = 1;
+
+            var workflow = NewIndustryWorfklow();
+            var savedUser = default(User);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            accessRequest.RankId = testRankId;
+            accessRequest.TitleId = null;
+
+            _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
+                .Callback<User>(userSaved => { savedUser = userSaved; });
+
+            workflow.CreateRequest(accessRequest);
+
+            Assert.AreEqual(testRankId, savedUser.NatoRankTitle.Id);
+        }
+
+        /// <summary>
+        /// Create a new <see cref="AccessRequestIndustryWorkflow"/> for use in tests.
+        /// </summary>
+        /// <param name="account">Account the work flow is for. Null if the work flow is for a new access request.</param>
+        /// <returns>New <see cref="AccessRequestIndustryWorkflow"/> for use in tests.</returns>
+        private AccessRequestIndustryWorkflow NewIndustryWorfklow(Account account = null)
+        {
+            return new AccessRequestIndustryWorkflow(
+                _mockUnitOfWork.Object,
+                _mockUrlService.Object,
+                _mockMailHandler.Object,
+                account);
+        }
+    }
+}
