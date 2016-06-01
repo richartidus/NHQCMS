@@ -110,7 +110,7 @@ namespace Nato.Cms.Domain.Models.Extensions
                 .Where(account =>
                     account.Status == Account.AccountStatus.Activated
                     && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation)
-                    && account.User.GetParticipatingEntity() == participatingEntity)
+                    && account.User.GetParticipatingEntity().Equals(participatingEntity))
                 .Select(account => account.User);
 
             return headOfDelegationAccounts;
