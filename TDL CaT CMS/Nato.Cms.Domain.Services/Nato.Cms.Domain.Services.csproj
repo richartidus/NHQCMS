@@ -139,7 +139,6 @@
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\CapabilityTeam\ChangeProposalOpenXmlWordprocessingMetadataHandler.cs" />
     <Compile Include="DocumentService\MetadataSynchronization\CapabilityTeam\ChangeProposalMetadataSync.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\Ims\ImsOpenXmlWordprocessingMetadataHandler.cs" />
-    <Compile Include="DocumentService\OpenXmlMetadataHandlers\OpenXmlWordprocessingMetadataHandlerFactory.cs" />
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\XDocumentElementDictionary.cs" />
     <Compile Include="DocumentService\PaperNumberGenerator.cs" />
     <Compile Include="DocumentService\DocumentRevisioner.cs" />
@@ -186,7 +185,6 @@
     <Compile Include="PermissionService\Documents\DocumentPermissionServiceFactory.cs" />
     <Compile Include="PermissionService\Documents\IDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\ImsDocumentPermissionService.cs" />
-    <Compile Include="PermissionService\Exceptions\OriginatorPermissionException.cs" />
     <Compile Include="INotificationService.cs" />
     <Compile Include="PermissionService\Exceptions\MissingPermissionException.cs" />
     <Compile Include="PermissionService\AccountPermissionsService.cs" />
@@ -195,8 +193,6 @@
     <Compile Include="PermissionService\PermissionChecker.cs" />
     <Compile Include="PermissionService\RevisionPermissionService.cs" />
     <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
-    <Compile Include="PermissionService\Exceptions\ReleasabilityPermissionException.cs" />
-    <Compile Include="PermissionService\Exceptions\GroupPermissionException.cs" />
     <Compile Include="RequestAccessService\RequestAccessService.cs" />
     <Compile Include="SupportStaffServices\SupportStaffService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\IMembershipService.cs" />
@@ -209,9 +205,7 @@
     <Compile Include="UserService\Exceptions\GroupAccountExistsException.cs" />
     <Compile Include="UserService\Exceptions\PasswordRequirementException.cs" />
     <Compile Include="UserService\Exceptions\UserNotFoundException.cs" />
-    <Compile Include="UserService\Exceptions\UserNotLoggedInException.cs" />
     <Compile Include="UserService\UserPasswordReset.cs" />
-    <Compile Include="WordDocumentGeneration\ActionItemStatusDocument\AiStatusListWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentFactory.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\AIDocumentWriters\Interfaces\IActionItemReferenceWriter.cs" />
@@ -224,7 +218,6 @@
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentNumberingStyler.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentStyleInformation.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\AgendaDocumentBodyWriterSetUpParameters.cs" />
-    <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\HyperlinkedAgendaReferenceWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IAgendaActionItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\INatoReportContentWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\Interfaces\IAgendaItemWriter.cs" />
@@ -239,7 +232,6 @@
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaDocumentWriters\StandardAgendaSectionHeaderWriter.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\AgendaWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\AgendaDocument\StandardAgendaWordDocumentStyler.cs" />
-    <Compile Include="WordDocumentGeneration\AgendaDocument\ZipFolderAgendaDocumentStyler.cs" />
     <Compile Include="WordDocumentGeneration\FileLocationHelper.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecordWordDocument.cs" />
     <Compile Include="WordDocumentGeneration\MovementRecord\MovementRecordDocumentBodyWriter.cs" />

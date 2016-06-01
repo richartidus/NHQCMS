@@ -107,7 +107,6 @@
     <Compile Include="Enums\RankTitle.cs" />
     <Compile Include="Enums\Statuses.cs" />
     <Compile Include="Enums\SubStatuses.cs" />
-    <Compile Include="Exceptions\MissingGroupException.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />
@@ -136,12 +135,8 @@
     <Compile Include="DGWMWorkflow\DgwmWorkflowComment.cs" />
     <Compile Include="DGWMWorkflow\DgwmWorkflowReviewLine.cs" />
     <Compile Include="DocumentCollaboration.cs" />
-    <Compile Include="DocumentFileGenerator.cs" />
-    <Compile Include="DocumentFilter.cs" />
     <Compile Include="ChangeProposalGroupBase.cs" />
     <Compile Include="DocumentNumberComponentOrdering.cs" />
-    <Compile Include="DocumentNumberGenerator.cs" />
-    <Compile Include="DocumentRelevancy.cs" />
     <Compile Include="ConfigurationItem.cs" />
     <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="DocumentType.cs" />
@@ -184,7 +179,6 @@
     <Compile Include="Nhqc3sDocument.cs" />
     <Compile Include="NhqGroup.cs" />
     <Compile Include="Paper.cs" />
-    <Compile Include="AgendaMeetingDocument.cs" />
     <Compile Include="Interfaces\IAgendaModel.cs" />
     <Compile Include="MeetingActionItem.cs" />
     <Compile Include="NatoAgency.cs" />
