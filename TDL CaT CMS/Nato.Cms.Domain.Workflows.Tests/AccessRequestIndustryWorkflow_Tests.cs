@@ -326,6 +326,32 @@ namespace Nato.Cms.Domain.Workflows.Tests
         }
 
         /// <summary>
+        /// Ensures that calling the <see cref="AccessRequestIndustryWorkflow.Approve(User, Role)"/> method sets the account to
+        /// <see cref="Account.AccountStatus.AwaitingActivation"/>.
+        /// </summary>
+        [TestMethod]
+        public void Approve_UponCall_SetsAccountToAwaitingActivation()
+        {
+            var savedAccount = default(Account);
+            var accounts = GetHeadOfDelegationAccounts();
+            var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
+
+            accountRepo.Setup(repository => repository.Save(It.IsAny<Account>()))
+                .Callback<Account>(account => { savedAccount = account; });
+            _mockUnitOfWork.RegisterMockRepository(accountRepo.Object);
+
+            var approvingAccount = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
+
+            var workflow = NewIndustryWorfklow();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            workflow.CreateRequest(accessRequest);
+            workflow.Approve(approvingAccount.User, Role.NatoUser);
+
+            Assert.IsTrue(savedAccount.Status == Account.AccountStatus.AwaitingActivation);
+            Assert.IsTrue(savedAccount.Approved);
+        }
+
+        /// <summary>
         /// Create a new <see cref="AccessRequestIndustryWorkflow"/> for use in tests.
         /// </summary>
         /// <param name="account">Account the work flow is for. Null if the work flow is for a new access request.</param>
