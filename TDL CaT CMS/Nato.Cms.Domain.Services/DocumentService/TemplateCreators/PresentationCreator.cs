@@ -35,7 +35,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <summary>
         /// Font size to use for third-level text.
         /// </summary>
-        private const int TeriaryFontSize = 1100;
+        private const int TertiaryFontSize = 1100;
 
         /// <summary>
         /// The user creating the presentation template.
@@ -77,8 +77,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <returns>Stream containing generated presentation document.</returns>
         public override Stream GenerateStream()
         {
-            const int TITLE_SLIDE_POSITION = 0;
-            const int CONCLUSION_SLIDE_POSITION = 2;
+            const int titleSlidePosition = 0;
+            const int conclusionSlidePosition = 2;
 
             var templateStream = GetTemplate();
 
@@ -86,8 +86,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             {
                 PopulateSlideMaster(presentationDocument.GetSingleSlideMaster());
 
-                PopulateTitleSlide(presentationDocument.GetSlideByPosition(TITLE_SLIDE_POSITION));
-                PopulateConclusionSlide(presentationDocument.GetSlideByPosition(CONCLUSION_SLIDE_POSITION));
+                PopulateTitleSlide(presentationDocument.GetSlideByPosition(titleSlidePosition));
+                PopulateConclusionSlide(presentationDocument.GetSlideByPosition(conclusionSlidePosition));
 
                 presentationDocument.ChangeDocumentType(PresentationDocumentType.Presentation);
                 presentationDocument.PresentationPart.Presentation.Save();
@@ -118,14 +118,14 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="titleSlide">The title slide to populate.</param>
         private void PopulateTitleSlide(Slide titleSlide)
         {
-            const string TITLE_SHAPE_NAME = "Document Title";
-            const string AUTHOR_ENTITY_SHAPE_NAME = "Name / Entity";
+            const string titleShapeName = "Document Title";
+            const string authorEntityShapeName = "Name / Entity";
 
             var titleRun = new Run(new Text(_unpublishedRevision.Document.Title));
-            titleSlide.GetShapeByName(TITLE_SHAPE_NAME)
+            titleSlide.GetShapeByName(titleShapeName)
                 .Descendants<Paragraph>().Single().InsertAt(titleRun, 0);
 
-            PopulateAuthorShape(titleSlide.GetShapeByName(AUTHOR_ENTITY_SHAPE_NAME));
+            PopulateAuthorShape(titleSlide.GetShapeByName(authorEntityShapeName));
         }
 
         /// <summary>
@@ -150,15 +150,15 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="conclusionSlide">The conclusion slide to populate.</param>
         private void PopulateConclusionSlide(Slide conclusionSlide)
         {
-            const string TITLE_SHAPE_NAME = "Document Title";
-            const string CONTACT_DETAILS_SHAPE_NAME = "Contact Details";
+            const string titleShapeName = "Document Title";
+            const string contactDetailsShapeName = "Contact Details";
 
             // Placeholder already has a paragraph; adding title as a run to it.
             var titleRun = new Run(new Text(_unpublishedRevision.Document.Title));
-            conclusionSlide.GetShapeByName(TITLE_SHAPE_NAME)
+            conclusionSlide.GetShapeByName(titleShapeName)
                 .Descendants<Paragraph>().Single().InsertAt(titleRun, 0);
 
-            PopulateContactShape(conclusionSlide.GetShapeByName(CONTACT_DETAILS_SHAPE_NAME));
+            PopulateContactShape(conclusionSlide.GetShapeByName(contactDetailsShapeName));
         }
 
         /// <summary>
@@ -190,16 +190,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var elementList = new List<OpenXmlElement>();
 
-            elementList.AddRange(GetRunWithFollowingBreak(_creatingUser.FormattedPhone, TeriaryFontSize));
+            elementList.AddRange(GetRunWithFollowingBreak(_creatingUser.FormattedPhone, TertiaryFontSize));
 
             if (!string.IsNullOrWhiteSpace(_creatingUser.NsnDsn))
             {
-                elementList.AddRange(GetRunWithFollowingBreak(_creatingUser.NsnDsn, TeriaryFontSize));
+                elementList.AddRange(GetRunWithFollowingBreak(_creatingUser.NsnDsn, TertiaryFontSize));
             }
 
             elementList.Add(
                 new Run(
-                    new RunProperties { FontSize = TeriaryFontSize },
+                    new RunProperties { FontSize = TertiaryFontSize },
                     new Text(_creatingUser.Email)));
 
             return elementList;
@@ -294,19 +294,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private void PopulateSlideMaster(SlideMaster slideMaster)
         {
             // The names of the shapes that contains placeholders to update.
-            const string DOCUMENT_NUMBER_SHAPE_NAME = "Document Number";
-            const string CLASSIFICATION_RELEASABILITY_SHAPE_NAME = "Classification / Releasability";
-            const string DOCUMENT_DATE_SHAPE_NAME = "Document Date";
+            const string documentNumberShapeName = "Document Number";
+            const string classificationReleasabilityShapeName = "Classification / Releasability";
+            const string documentDateShapeName = "Document Date";
 
-            slideMaster.GetShapeByName(DOCUMENT_NUMBER_SHAPE_NAME)
+            slideMaster.GetShapeByName(documentNumberShapeName)
                 .Descendants<Run>().Single().Text = new Text(_unpublishedRevision.DocumentNumberForRevision);
 
-            slideMaster.GetShapeByName(CLASSIFICATION_RELEASABILITY_SHAPE_NAME)
+            slideMaster.GetShapeByName(classificationReleasabilityShapeName)
                 .Descendants<Run>().First().Text = new Text(_unpublishedRevision.Classification.Name.ToUpper());
-            slideMaster.GetShapeByName(CLASSIFICATION_RELEASABILITY_SHAPE_NAME)
+            slideMaster.GetShapeByName(classificationReleasabilityShapeName)
                 .Descendants<Run>().Last().Text = new Text(GetReleasability());
 
-            slideMaster.GetShapeByName(DOCUMENT_DATE_SHAPE_NAME)
+            slideMaster.GetShapeByName(documentDateShapeName)
                 .Descendants<Run>().Single().Text = new Text(DateTime.Now.ToString("d"));
 
             PopulateGroupLogo(slideMaster);
@@ -319,12 +319,12 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private void PopulateGroupLogo(SlideMaster slideMaster)
         {
             // The name of the shape that contains the Group Logo.
-            const string GROUP_LOGO_SHAPE_NAME = "Group Logo";
+            const string groupLogoShapeName = "Group Logo";
 
             var groupSubmittedTo = _unpublishedRevision.Document.SubmittedTo();
             var logoStream = _groupLogoService.GetGroupLogoStream(groupSubmittedTo);
 
-            var groupLogoShape = slideMaster.GetShapeByName(GROUP_LOGO_SHAPE_NAME);
+            var groupLogoShape = slideMaster.GetShapeByName(groupLogoShapeName);
 
             groupLogoShape.FillUsingImage(slideMaster.SlideMasterPart, logoStream);
         }
