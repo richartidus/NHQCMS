@@ -12,6 +12,8 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Domain.Workflows.Tests.AccessRequests;
+using System.Net.Mail;
+using Nato.Cms.Domain.Repositories.Tests;
 
 namespace Nato.Cms.Domain.Workflows.Tests
 {
@@ -224,7 +226,103 @@ namespace Nato.Cms.Domain.Workflows.Tests
             Assert.AreEqual(Role.NatoHeadOfDelegation, savedAccount.Role);
             Assert.AreEqual(false, savedAccount.Approved);
             Assert.AreEqual(false, savedAccount.Activated);
+        }
 
+        /// <summary>
+        /// Ensures that properties correctly map from the access request to the account object.
+        /// </summary>
+        [TestMethod]
+        public void CreateRequestForExistingUser_GivenRequestAndUser_RequestMapsToAccount()
+        {
+            var savedAccount = default(Account);
+            var user = UserModels.GetValidUser();
+            var workflow = NewIndustryWorfklow();
+            var group = GroupModels.GetValidCapabilityTeam();
+
+            var accessRequest = AccessRequest.CreateAccessRequestForExistingUser(user, group);
+            accessRequest.UserType = Role.NatoUser;
+            accessRequest.Reason = "I wish to have access.";
+
+            _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
+                .Callback<Account>(account => { savedAccount = account; });
+
+            workflow.CreateRequestForExistingUser(accessRequest, user);
+
+            Assert.AreEqual(user, savedAccount.User);
+            Assert.AreEqual(accessRequest.GroupId, savedAccount.Group.Id);
+            Assert.AreEqual(Role.NatoUser, savedAccount.Role);
+            Assert.AreEqual(false, savedAccount.Approved);
+            Assert.AreEqual(false, savedAccount.Activated);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="Role.GroupManager"/> users are notified when <see cref="Role.NatoHeadOfDelegation"/> users
+        /// do not exist to notify.
+        /// </summary>
+        [TestMethod]
+        public void NotifySubmission_IfNoHod_NotifyGroupManagers()
+        {
+            var group = GroupModels.GetValidCapabilityTeam();
+            var groupManagersNotifiedEmails = new List<string>();
+
+            _mockMailHandler.Setup(handler => handler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
+                .Returns<string, string>((recepient, secondRecepient) =>
+                {
+                    groupManagersNotifiedEmails.Add(recepient);
+                    return new MailMessage();
+                });
+
+            var workflow = NewIndustryWorfklow();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            workflow.CreateRequest(accessRequest);
+            workflow.NotifySubmission();
+
+            if (groupManagersNotifiedEmails.Any() == false)
+            {
+                Assert.Fail("Group Managers were not sent a notification.");
+            }
+
+            foreach (var email in groupManagersNotifiedEmails)
+            {
+                Assert.IsTrue(group.Accounts.Any(account => account.User.Email == email));
+            }
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="AccessRequestIndustryWorkflow.NotifySubmission"/> method notifies <see cref="Role.LimitedHeadOfDelegation"/>
+        /// and <see cref="Role.NatoHeadOfDelegation"/> users that a new access request has been created.
+        /// </summary>
+        [TestMethod]
+        public void NotifySubmission_IfHodUsersExist_NotifyHod()
+        {
+            var group = GroupModels.GetValidCapabilityTeam();
+            group.Accounts = GetHeadOfDelegationAccounts().ToList();
+
+            var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new Group[] { group });
+            _mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
+
+            var headOfDelegationsNotifiedEmails = new List<string>();
+            _mockMailHandler.Setup(handler => handler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
+                .Returns<string, string>((recepient, secondRecepient) =>
+                {
+                    headOfDelegationsNotifiedEmails.Add(recepient);
+                    return new MailMessage();
+                });
+
+            var workflow = NewIndustryWorfklow();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            workflow.CreateRequest(accessRequest);
+            workflow.NotifySubmission();
+
+            if (headOfDelegationsNotifiedEmails.Any() == false)
+            {
+                Assert.Fail("Head of Delegations were not sent a notification.");
+            }
+
+            foreach (var email in headOfDelegationsNotifiedEmails)
+            {
+                Assert.IsTrue(group.Accounts.Any(account => account.User.Email == email));
+            }
         }
 
         /// <summary>
@@ -239,6 +337,26 @@ namespace Nato.Cms.Domain.Workflows.Tests
                 _mockUrlService.Object,
                 _mockMailHandler.Object,
                 account);
+        }
+
+        /// <summary>
+        /// Retrieve a list of Head of delegation accounts for a group.
+        /// </summary>
+        /// <param name="group">Group to retrieve accounts for</param>
+        /// <returns>Head of delegation accounts</returns>
+        private IEnumerable<Account> GetHeadOfDelegationAccounts()
+        {
+            var limitedHod = AccountModels.GetValidAccount(Role.LimitedHeadOfDelegation);
+            var headOfDelegation = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
+
+            limitedHod.User.Email = "LimiteHod@example.com";
+            headOfDelegation.User.Email = "Hod@example.com";
+
+            return new List<Account>()
+            {
+                limitedHod,
+                headOfDelegation
+            };
         }
     }
 }
