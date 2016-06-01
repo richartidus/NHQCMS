@@ -136,8 +136,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var authorBody = authorShape.TextBody;
 
-            var authorNameRun = GetAuthorsNameRun();
-            authorBody.GetFirstChild<Paragraph>().PrependChild(authorNameRun);
+            authorBody.GetFirstChild<Paragraph>().PrependChild(GetAuthorsNameRun());
+            authorBody.GetFirstChild<Paragraph>().PrependChild(new Break());
+            authorBody.GetFirstChild<Paragraph>().PrependChild(new Run(new Text("presented by")));
 
             var entityParagraph = new Paragraph(GetAuthorsEntityRun());
             authorBody.AppendChild(entityParagraph);
