@@ -23,6 +23,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     internal class PresentationCreator : TemplateCreatorBase
     {
         /// <summary>
+        /// The string used by string.Format when formatting the releasability name.
+        /// </summary>
+        private const string ReleasabilityFormatString = "Releasable to {0}";
+
+        /// <summary>
         /// Font size to use for second-level text.
         /// </summary>
         private const int SecondaryFontSize = 1200;
@@ -296,9 +301,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 .Descendants<Run>().Single().Text = new Text(_unpublishedRevision.DocumentNumberForRevision);
 
             slideMaster.GetShapeByName(CLASSIFICATION_RELEASABILITY_SHAPE_NAME)
-                .Descendants<Run>().First().Text = new Text(m_unpublishedRevision.Classification.Name);
+                .Descendants<Run>().First().Text = new Text(_unpublishedRevision.Classification.Name.ToUpper());
             slideMaster.GetShapeByName(CLASSIFICATION_RELEASABILITY_SHAPE_NAME)
-                .Descendants<Run>().Last().Text = new Text(m_unpublishedRevision.Releasability.DisplayName);
+                .Descendants<Run>().Last().Text = new Text(GetReleasability());
 
             slideMaster.GetShapeByName(DOCUMENT_DATE_SHAPE_NAME)
                 .Descendants<Run>().Single().Text = new Text(DateTime.Now.ToString("d"));
@@ -321,6 +326,37 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             var groupLogoShape = slideMaster.GetShapeByName(GROUP_LOGO_SHAPE_NAME);
 
             groupLogoShape.FillUsingImage(slideMaster.SlideMasterPart, logoStream);
+        }
+
+        /// <summary>
+        /// Gets the releasability string to display in headers.
+        /// </summary>
+        /// <returns>String to display in headers.</returns>
+        private string GetReleasability()
+        {
+            var releasability = string.Empty;
+
+            if (!ReleasabilityIsNone(_unpublishedRevision))
+            {
+                releasability = string.Format(
+                    ReleasabilityFormatString,
+                    _unpublishedRevision.Releasability.DisplayName);
+            }
+
+            return releasability;
+        }
+
+        /// <summary>
+        /// Checks if a revisions releasability is the "None" releasability.
+        /// </summary>
+        /// <param name="revision">The revision to check the releasability of.</param>
+        /// <returns>True if the releasability is None, false otherwise.</returns>
+        private bool ReleasabilityIsNone(Revision revision)
+        {
+            return string.Equals(
+                revision.Releasability.DisplayName,
+                Releasability.NONE_RELEASABILITY_NAME,
+                StringComparison.OrdinalIgnoreCase);
         }
     }
 }
