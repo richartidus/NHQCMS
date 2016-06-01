@@ -1101,10 +1101,6 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
-      <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
-      <Name>Nato.Cms.Common</Name>
-    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Domain.Models</Name>
