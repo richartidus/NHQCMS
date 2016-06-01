@@ -77,7 +77,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var model = GetValidUserRequest(Statuses.National);
             model.UserType = null;
-            model.Status = Statuses.NATO;
             model.OrganisationId = (int)NatoOrganisations.NHQC3S;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
@@ -98,6 +97,22 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
 
             Assert.IsInstanceOfType(workflow, typeof(AccessRequestNhqc3sWorkflow));
+        }
+
+        /// <summary>
+        /// Ensures that an access request for a user returns the <see cref="AccessRequestIndustryWorkflow"/> workflow when passed to
+        /// <see cref="AccessRequestFactory.GetWorkflowFromAccessRequest(IAccessRequest, Repositories.UnitOfWork, IUrlService, IMailHandler)"/>.
+        /// </summary>
+        [TestMethod]
+        public void GetWorkflowFromAccessRequest_GivenIndustryAccount_ReturnsIndustryWorflow()
+        {
+            var accessRequest = GetValidUserRequest(Statuses.Industry);
+            accessRequest.UserType = null;
+            accessRequest.OrganisationId = null;
+
+            var workflow = GetAccessRequestWorkflowWithMockedRepos(accessRequest);
+
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestIndustryWorkflow));
         }
 
         /// <summary>
