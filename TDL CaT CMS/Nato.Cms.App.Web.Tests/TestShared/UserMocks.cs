@@ -116,6 +116,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
                 User = GetMockUser(),
                 Approved = true,
                 Activated = true,
+                Status = Account.AccountStatus.Activated,
                 Role = mockRole
             };
 
