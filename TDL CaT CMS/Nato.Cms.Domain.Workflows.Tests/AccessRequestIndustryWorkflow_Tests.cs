@@ -100,10 +100,10 @@ namespace Nato.Cms.Domain.Workflows.Tests
 
         /// <summary>
         /// Ensures that if the request's <see cref="IAccessRequest.RankId"/> field is populated, this is used to populate the
-        /// saved <see cref="User.NatoRankTitle"/> property.
+        /// saved user's <see cref="User.NatoRankTitle"/> property.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenRequest_StoresRankIdInNatoRankTitle()
+        public void CreateRequest_GivenRequestWithRankId_StoresRankIdInNatoRankTitle()
         {
             const int testRankId = 1;
 
@@ -120,6 +120,30 @@ namespace Nato.Cms.Domain.Workflows.Tests
             workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(testRankId, savedUser.NatoRankTitle.Id);
+        }
+
+        /// <summary>
+        /// Ensures that if the request's <see cref="IAccessRequest.TitleId"/> field is populated, this is used to populate
+        /// the saved user's <see cref="User.NatoRankTitle"/> property.
+        /// </summary>
+        [TestMethod]
+        public void CreateRequest_GivenRequestWithTitleId_StoresTitleIdInNatoRankTitle()
+        {
+            const int testTitleId = 1;
+
+            var workflow = NewIndustryWorfklow();
+            var savedUser = default(User);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            accessRequest.TitleId = testTitleId;
+            accessRequest.RankId = null;
+
+            _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
+                .Callback<User>(userSaved => { savedUser = userSaved; });
+
+            workflow.CreateRequest(accessRequest);
+
+            Assert.AreEqual(testTitleId, savedUser.NatoRankTitle.Id);
         }
 
         /// <summary>
