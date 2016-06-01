@@ -75,7 +75,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void GetWorkflowNhqc3sRequestReturnsNhqc3sWorkflow_Test()
         {
-            var model = GetValidUserRequest(Statuses.National);
+            var model = GetValidUserRequest(Statuses.NATO);
             model.UserType = null;
             model.OrganisationId = (int)NatoOrganisations.NHQC3S;
 
