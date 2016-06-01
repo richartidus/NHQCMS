@@ -147,6 +147,28 @@ namespace Nato.Cms.Domain.Workflows.Tests
         }
 
         /// <summary>
+        /// Ensures that if the request's <see cref="IAccessRequest.SubStatus"/> field is null, and the status is <see cref="Statuses.Industry"/>,
+        /// the saved user's <see cref="User.SubStatus"/> is set to null.
+        /// </summary>
+        [TestMethod]
+        public void CreateRequest_GivenSubStatusNull_StoresNullSubStatus()
+        {
+            var workflow = NewIndustryWorfklow();
+            var savedUser = default(User);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.Status = Statuses.Industry;
+            accessRequest.SubStatus = null;
+            _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
+                .Callback<User>(user => { savedUser = user; });
+
+            workflow.CreateRequest(accessRequest);
+
+            Assert.IsNull(savedUser.SubStatus);
+
+        }
+
+        /// <summary>
         /// Create a new <see cref="AccessRequestIndustryWorkflow"/> for use in tests.
         /// </summary>
         /// <param name="account">Account the work flow is for. Null if the work flow is for a new access request.</param>
