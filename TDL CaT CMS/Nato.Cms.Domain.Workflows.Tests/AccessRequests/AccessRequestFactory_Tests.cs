@@ -100,11 +100,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that an access request for a user returns the <see cref="AccessRequestIndustryWorkflow"/> workflow when passed to
+        /// Ensures that an access request for a user returns the <see cref="AccessRequestIndustryWorkflow"/> work flow when passed to
         /// <see cref="AccessRequestFactory.GetWorkflowFromAccessRequest(IAccessRequest, Repositories.UnitOfWork, IUrlService, IMailHandler)"/>.
         /// </summary>
         [TestMethod]
-        public void GetWorkflowFromAccessRequest_GivenIndustryAccount_ReturnsIndustryWorflow()
+        public void GetWorkflowFromAccessRequest_GivenIndustryAccessRequest_ReturnsIndustryWorflow()
         {
             var accessRequest = GetValidUserRequest(Statuses.Industry);
             accessRequest.UserType = null;
