@@ -666,7 +666,7 @@ User 4 |  |  | National | Head of Delegation | Head of Delegation | User
 User 5 |  |  | National | User | User | Head of Delegation
 User 6 |  |  | NHQC3S (NATO) | N/A | Group Manager | User
 User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager
-User 8 |  |  | Industry | User | N/A | N/A
+User 8 |  |  | Industry | User | N/A | User
 
 #### 2.1.1 Request Access as a Support Staff Group Manager
 
@@ -1137,7 +1137,35 @@ Step | Action | Expected Results | Success (Y/N)
 16 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 2` appears in the list of `Authorised Groups`. |
 17 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.17 Rejecting Request
+#### 2.1.17 Add Group as Industry User
+
+This test ensures that an Industry user can join other groups.
+
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.14 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system using the credentials for `User 8`. | The home page is shown. |
+2 | In the nav bar at the top of the screen click `My Groups` > `Add Group`. | The Add Group page is displayed. A list of groups with managers in them are shown. `Group 3` should be listed. |
+3 | Click the `Request Access` button next to `Group 3`. | The Request Access screen is shown. |
+4 | Set `User Type` to `User`. Set `Reason for Request` to Test 2.1.18. Click `Send Request`. | Add Group page is shown. The button next to the added group states `Awaiting Head of Delegation Activation`. An email is received by `User 5`. |
+5 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+6 | Open the email sent to `User 5` at the end of step 4. Open the notification link in the email. | System shows the log in page. |
+7 | Log in using the username and password for `User 5`. | System shows the Pending user's page. The request made in step 4 is shown. |
+8 | At the bottom of the request made in step 4 are controls for approving the request. Set `Actual User Type` to `User`. Click `Approve`. | Success message is shown. An email is received at the addresses for `User 1`, `User 2` and `User 6`. |
+9 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+10 | Open the email sent to `User 7` at the end of step 8. Open the notification link in the email. | System shows the log in page. |
+11 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request approved in step 8 is shown. |
+12 | At the bottom of the request approved in step 8 are controls for activating the request. Click `Activate`. | Success message is shown. An email is received at the addresses for `User 8`. |
+13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+14 | Click the link in the notification email sent to `User 8`. | The log in page is shown. |
+15 | Log in using the credentials for `User 8`. | The home page for `Group 3` is shown. |
+16 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 3` appears in the list of `Authorised Groups`. |
+17 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.18 Rejecting Request
 
 This test ensures that an access request can be rejected.
 
@@ -1146,7 +1174,7 @@ This test ensures that an access request can be rejected.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click the `Request Access` button. | The Request Access form should be displayed. |
-2 | Enter the following values:<br>- Working Entity: (Any value which is not NATO)<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.17<br>- Email: (A unique address for this test run, e.g. [surname].[date]@rejecting.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 4`. |
+2 | Enter the following values:<br>- Working Entity: (Any value which is not NATO)<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.18<br>- Email: (A unique address for this test run, e.g. [surname].[date]@rejecting.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 4`. |
 3 | Click `Close`. | System redirects to the log in page. |
 4 | Open the email sent to the head of delegation account at the end of step 2. Open the notification link in the email. | System shows the log in page. |
 5 | Log in using the email and password for `User 4`. | System shows the Pending user's page. The request made in step 2 is shown. |
