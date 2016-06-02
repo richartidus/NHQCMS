@@ -5,12 +5,12 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Domain.Workflows.AccessRequests;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -85,8 +85,8 @@ namespace Nato.Cms.App.Web.Models.Users
         {
             _viewModel.Groups = GetGroupSelectList();
             _viewModel.UserTypes = GetUserTypesSelectList();
-            _viewModel.Titles = GetTitleOrRankSelectLists(NatoRankTitle.RankTitle.Title);
-            _viewModel.Ranks = GetTitleOrRankSelectLists(NatoRankTitle.RankTitle.Rank);
+            _viewModel.Titles = GetTitleOrRankSelectLists(RankTitle.Title);
+            _viewModel.Ranks = GetTitleOrRankSelectLists(RankTitle.Rank);
             _viewModel.Countries = GetCountriesSelectList();
             _viewModel.OfficeSymbols = GetOfficeSymbolSelectList();
             _viewModel.Organisations = GetOrganisationsSelectList();
@@ -135,7 +135,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </summary>
         /// <param name="rankOrTitle">Whether select list is rank or title.</param>
         /// <returns>Filtered SelectList for property.</returns>
-        private SelectList GetTitleOrRankSelectLists(NatoRankTitle.RankTitle rankOrTitle)
+        private SelectList GetTitleOrRankSelectLists(RankTitle rankOrTitle)
         {
             return new SelectList(
                 _unitOfWork.GetRepository<NatoRankTitle>().GetByRankOrTitle(rankOrTitle).OrderBy(title => title.Name),
