@@ -373,6 +373,53 @@ namespace Nato.Cms.Domain.Workflows.Tests
                 Assert.IsTrue(accounts.Any(account => account.User.Email.Equals(email)));
             }
         }
+
+        /// <summary>
+        /// Ensures that if a user with the incorrect permission attempts to approve an account,
+        /// an <see cref="UnauthorizedAccessException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void Approve_UponIncorrectApprovingUser_ThrowsUnauthorisedException()
+        {
+            var approvingAccount = AccountModels.GetValidAccount(Role.GroupManager);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var workflow = NewIndustryWorfklow();
+            workflow.CreateRequest(accessRequest);
+
+            try
+            {
+                workflow.Approve(approvingAccount.User, Role.NatoUser);
+                Assert.Fail($"{nameof(UnauthorizedAccessException)} not thrown.");
+            }
+            catch (UnauthorizedAccessException exception)
+            {
+                Assert.AreEqual("Invoker does not have the required role.", exception.Message);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that if a user with the incorrect permission attempts to activate an account,
+        /// an <see cref="UnauthorizedAccessException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void Activate_UponIncorrectApprovingUser_ThrowsUnauthorisedException()
+        {
+            var approvingAccount = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var workflow = NewIndustryWorfklow();
+            workflow.CreateRequest(accessRequest);
+
+            try
+            {
+                workflow.Activate(approvingAccount.User, Role.NatoUser);
+                Assert.Fail($"{nameof(UnauthorizedAccessException)} not thrown.");
+            }
+            catch (UnauthorizedAccessException exception)
+            {
+                Assert.AreEqual("Invoker does not have the required role.", exception.Message);
+            }
+        }
+
         /// <summary>
         /// Return the users emailed when the <see cref="IMailHandler.SendMessage(MailMessage)"/> method is called.
         /// </summary>
