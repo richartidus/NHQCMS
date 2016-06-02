@@ -1,9 +1,11 @@
 ﻿using System.Net;
+using System.Web;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Services;
+using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 
@@ -57,19 +59,24 @@ namespace Nato.Cms.App.Web.Tests.Filters
         /// <returns>Mock AuthorizationContext.</returns>
         private Mock<AuthorizationContext> GetMockAuthorizationContext(bool includeSpAuthCookie)
         {
-            var mockContext = new Mock<AuthorizationContext> { DefaultValue = DefaultValue.Mock };
-            mockContext.Setup(ctx => ctx.HttpContext.User.Identity.IsAuthenticated).Returns(true);
+            var mockHttpContext = new Mock<HttpContextBase> { DefaultValue = DefaultValue.Mock };
+            mockHttpContext.Setup(ctx => ctx.User.Identity.IsAuthenticated).Returns(true);
 
             if (includeSpAuthCookie)
             {
-                mockContext.Setup(ctx => ctx.HttpContext.Session[SharePointHelper.COOKIE_SESSION_VARIABLE])
-                    .Returns(new Cookie());
+                var mockHttpSession = new MockHttpSession { [SharePointHelper.COOKIE_SESSION_VARIABLE] = new Cookie() };
+                mockHttpContext.Setup(ctx => ctx.Session)
+                    .Returns(mockHttpSession);
             }
             else
             {
-                mockContext.Setup(ctx => ctx.HttpContext.Session[SharePointHelper.COOKIE_SESSION_VARIABLE])
-                    .Returns(null);
+                var mockHttpSession = new MockHttpSession { [SharePointHelper.COOKIE_SESSION_VARIABLE] = null };
+                mockHttpContext.Setup(ctx => ctx.Session)
+                    .Returns(mockHttpSession);
             }
+
+            var mockContext = new Mock<AuthorizationContext> { DefaultValue = DefaultValue.Mock };
+            mockContext.SetupGet(ctx => ctx.HttpContext).Returns(mockHttpContext.Object);
 
             return mockContext;
         }
