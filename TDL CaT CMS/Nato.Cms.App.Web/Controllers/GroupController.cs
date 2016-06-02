@@ -841,9 +841,8 @@ namespace Nato.Cms.App.Web.Controllers
                                 "Unable to send email. If problems persist contact system support.",
                                 string.Empty);
                         }
-                        catch (Exception exception)
+                        catch (Exception)
                         {
-                            Logger.Fatal(exception.Message);
                             transaction.Rollback();
                             throw;
                         }
