@@ -7,9 +7,9 @@ using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Presentation;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.GroupLogoService;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Shape = DocumentFormat.OpenXml.Presentation.Shape;
 using Text = DocumentFormat.OpenXml.Drawing.Text;
@@ -23,32 +23,37 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
     internal class PresentationCreator : TemplateCreatorBase
     {
         /// <summary>
+        /// The string used by string.Format when formatting the releasability name.
+        /// </summary>
+        private const string ReleasabilityFormatString = "Releasable to {0}";
+
+        /// <summary>
         /// Font size to use for second-level text.
         /// </summary>
-        private const int SECONDARY_FONT_SIZE = 1200;
+        private const int SecondaryFontSize = 1200;
 
         /// <summary>
         /// Font size to use for third-level text.
         /// </summary>
-        private const int TERTIARY_FONT_SIZE = 1100;
+        private const int TertiaryFontSize = 1100;
 
         /// <summary>
         /// The user creating the presentation template.
         /// </summary>
-        private readonly User m_creatingUser;
+        private readonly User _creatingUser;
 
         /// <summary>
         /// Service to use when working with group logos.
         /// </summary>
-        private readonly IGroupLogoService m_groupLogoService;
+        private readonly IGroupLogoService _groupLogoService;
 
         /// <summary>
         /// The unpublished revision the template will be created for.
         /// </summary>
-        private readonly Revision m_unpublishedRevision;
+        private readonly Revision _unpublishedRevision;
 
         /// <summary>
-        /// Creates a new Presentation creator for a presentation document.
+        /// Initializes a new instance of the <see cref="PresentationCreator"/> class, which creates a presentation document.
         /// </summary>
         /// <param name="sharePointContext">Context to use when communicating with SharePoint.</param>
         /// <param name="revision">The revision to create a template for.</param>
@@ -61,9 +66,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             User creatingUser)
             : base(sharePointContext, PresentationContentType.CONTENT_TYPE_ID)
         {
-            m_unpublishedRevision = revision;
-            m_groupLogoService = groupLogoService;
-            m_creatingUser = creatingUser;
+            _unpublishedRevision = revision;
+            _groupLogoService = groupLogoService;
+            _creatingUser = creatingUser;
         }
 
         /// <summary>
@@ -72,8 +77,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <returns>Stream containing generated presentation document.</returns>
         public override Stream GenerateStream()
         {
-            const int TITLE_SLIDE_POSITION = 0;
-            const int CONCLUSION_SLIDE_POSITION = 2;
+            const int titleSlidePosition = 0;
+            const int conclusionSlidePosition = 2;
 
             var templateStream = GetTemplate();
 
@@ -81,8 +86,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
             {
                 PopulateSlideMaster(presentationDocument.GetSingleSlideMaster());
 
-                PopulateTitleSlide(presentationDocument.GetSlideByPosition(TITLE_SLIDE_POSITION));
-                PopulateConclusionSlide(presentationDocument.GetSlideByPosition(CONCLUSION_SLIDE_POSITION));
+                PopulateTitleSlide(presentationDocument.GetSlideByPosition(titleSlidePosition));
+                PopulateConclusionSlide(presentationDocument.GetSlideByPosition(conclusionSlidePosition));
 
                 presentationDocument.ChangeDocumentType(PresentationDocumentType.Presentation);
                 presentationDocument.PresentationPart.Presentation.Save();
@@ -94,19 +99,33 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         }
 
         /// <summary>
+        /// Gets a enumerable containing a Run element with the passed text followed by a Break element.
+        /// </summary>
+        /// <param name="runText">The text to use for the Run element.</param>
+        /// <param name="fontSize">The font size to create the Run/Break with.</param>
+        /// <returns>Enumerable containing the Run and Break.</returns>
+        private static IEnumerable<OpenXmlElement> GetRunWithFollowingBreak(string runText, int fontSize)
+        {
+            var textRun = new Run(new RunProperties { FontSize = fontSize }, new Text(runText));
+            var breakRun = new Break(new RunProperties { FontSize = fontSize });
+
+            return new OpenXmlElement[] { textRun, breakRun };
+        }
+
+        /// <summary>
         /// Populates the title slide of the template.
         /// </summary>
         /// <param name="titleSlide">The title slide to populate.</param>
         private void PopulateTitleSlide(Slide titleSlide)
         {
-            const string TITLE_SHAPE_NAME = "Document Title";
-            const string AUTHOR_ENTITY_SHAPE_NAME = "Name / Entity";
+            const string titleShapeName = "Document Title";
+            const string authorEntityShapeName = "Name / Entity";
 
-            var titleRun = new Run(new Text(m_unpublishedRevision.Document.Title));
-            titleSlide.GetShapeByName(TITLE_SHAPE_NAME)
+            var titleRun = new Run(new Text(_unpublishedRevision.Document.Title));
+            titleSlide.GetShapeByName(titleShapeName)
                 .Descendants<Paragraph>().Single().InsertAt(titleRun, 0);
 
-            PopulateAuthorShape(titleSlide.GetShapeByName(AUTHOR_ENTITY_SHAPE_NAME));
+            PopulateAuthorShape(titleSlide.GetShapeByName(authorEntityShapeName));
         }
 
         /// <summary>
@@ -117,8 +136,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var authorBody = authorShape.TextBody;
 
-            var authorNameRun = GetAuthorsNameRun();
-            authorBody.GetFirstChild<Paragraph>().PrependChild(authorNameRun);
+            authorBody.GetFirstChild<Paragraph>().PrependChild(GetAuthorsNameRun());
+            authorBody.GetFirstChild<Paragraph>().PrependChild(new Break());
+            authorBody.GetFirstChild<Paragraph>().PrependChild(new Run(new Text("presented by")));
 
             var entityParagraph = new Paragraph(GetAuthorsEntityRun());
             authorBody.AppendChild(entityParagraph);
@@ -130,21 +150,21 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="conclusionSlide">The conclusion slide to populate.</param>
         private void PopulateConclusionSlide(Slide conclusionSlide)
         {
-            const string TITLE_SHAPE_NAME = "Document Title";
-            const string CONTACT_DETAILS_SHAPE_NAME = "Contact Details";
+            const string titleShapeName = "Document Title";
+            const string contactDetailsShapeName = "Contact Details";
 
             // Placeholder already has a paragraph; adding title as a run to it.
-            var titleRun = new Run(new Text(m_unpublishedRevision.Document.Title));
-            conclusionSlide.GetShapeByName(TITLE_SHAPE_NAME)
+            var titleRun = new Run(new Text(_unpublishedRevision.Document.Title));
+            conclusionSlide.GetShapeByName(titleShapeName)
                 .Descendants<Paragraph>().Single().InsertAt(titleRun, 0);
 
-            PopulateContactShape(conclusionSlide.GetShapeByName(CONTACT_DETAILS_SHAPE_NAME));
+            PopulateContactShape(conclusionSlide.GetShapeByName(contactDetailsShapeName));
         }
 
         /// <summary>
         /// Populates the contact shape with the creating users contact details.
         /// </summary>
-        /// <param name="contactShape"></param>
+        /// <param name="contactShape">The shape to populate.</param>
         private void PopulateContactShape(Shape contactShape)
         {
             var shapeBody = contactShape.TextBody;
@@ -170,17 +190,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var elementList = new List<OpenXmlElement>();
 
-            elementList.AddRange(GetRunWithFollowingBreak(m_creatingUser.FormattedPhone, TERTIARY_FONT_SIZE));
+            elementList.AddRange(GetRunWithFollowingBreak(_creatingUser.FormattedPhone, TertiaryFontSize));
 
-            if (!string.IsNullOrWhiteSpace(m_creatingUser.NsnDsn))
+            if (!string.IsNullOrWhiteSpace(_creatingUser.NsnDsn))
             {
-                elementList.AddRange(GetRunWithFollowingBreak(m_creatingUser.NsnDsn, TERTIARY_FONT_SIZE));
+                elementList.AddRange(GetRunWithFollowingBreak(_creatingUser.NsnDsn, TertiaryFontSize));
             }
 
             elementList.Add(
                 new Run(
-                    new RunProperties { FontSize = TERTIARY_FONT_SIZE },
-                    new Text(m_creatingUser.Email)));
+                    new RunProperties { FontSize = TertiaryFontSize },
+                    new Text(_creatingUser.Email)));
 
             return elementList;
         }
@@ -192,7 +212,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private Run GetAuthorsEntityRun()
         {
             return new Run(
-                new RunProperties { FontSize = SECONDARY_FONT_SIZE },
+                new RunProperties { FontSize = SecondaryFontSize },
                 new Text(GetAuthorsFormattedEntity()));
         }
 
@@ -204,8 +224,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             return string.Format(
                 "{0} / {1}",
-                m_unpublishedRevision.Document.SubmittedTo().Name,
-                m_creatingUser.GetParticipatingEntity().Name);
+                _unpublishedRevision.Document.SubmittedTo().Name,
+                _creatingUser.GetParticipatingEntity().Name);
         }
 
         /// <summary>
@@ -225,10 +245,10 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             return string.Format(
                 "{0} ({1}) {2} {3}",
-                m_creatingUser.NatoRankTitle.Name,
-                m_creatingUser.Nationality.Abbreviation,
-                m_creatingUser.FirstName,
-                m_creatingUser.LastName);
+                _creatingUser.NatoRankTitle.Name,
+                _creatingUser.Nationality.Abbreviation,
+                _creatingUser.FirstName,
+                _creatingUser.LastName);
         }
 
         /// <summary>
@@ -239,30 +259,30 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         {
             var returnList = new List<OpenXmlElement>();
 
-            if (!string.IsNullOrWhiteSpace(m_creatingUser.AddressLine1))
+            if (!string.IsNullOrWhiteSpace(_creatingUser.AddressLine1))
             {
-                returnList.AddRange(GetRunWithFollowingBreak(m_creatingUser.AddressLine1, SECONDARY_FONT_SIZE));
+                returnList.AddRange(GetRunWithFollowingBreak(_creatingUser.AddressLine1, SecondaryFontSize));
             }
 
-            if (!string.IsNullOrWhiteSpace(m_creatingUser.AddressLine2))
+            if (!string.IsNullOrWhiteSpace(_creatingUser.AddressLine2))
             {
-                returnList.AddRange(GetRunWithFollowingBreak(m_creatingUser.AddressLine2, SECONDARY_FONT_SIZE));
+                returnList.AddRange(GetRunWithFollowingBreak(_creatingUser.AddressLine2, SecondaryFontSize));
             }
 
-            if (!string.IsNullOrWhiteSpace(m_creatingUser.AddressLine3))
+            if (!string.IsNullOrWhiteSpace(_creatingUser.AddressLine3))
             {
-                returnList.AddRange(GetRunWithFollowingBreak(m_creatingUser.AddressLine3, SECONDARY_FONT_SIZE));
+                returnList.AddRange(GetRunWithFollowingBreak(_creatingUser.AddressLine3, SecondaryFontSize));
             }
 
-            returnList.AddRange(GetRunWithFollowingBreak(m_creatingUser.City, SECONDARY_FONT_SIZE));
+            returnList.AddRange(GetRunWithFollowingBreak(_creatingUser.City, SecondaryFontSize));
 
-            if (!string.IsNullOrWhiteSpace(m_creatingUser.State))
+            if (!string.IsNullOrWhiteSpace(_creatingUser.State))
             {
-                returnList.AddRange(GetRunWithFollowingBreak(m_creatingUser.State, SECONDARY_FONT_SIZE));
+                returnList.AddRange(GetRunWithFollowingBreak(_creatingUser.State, SecondaryFontSize));
             }
 
-            var zipCountry = string.Format("{0} {1}", m_creatingUser.ZipCode, m_creatingUser.Country.Name);
-            returnList.AddRange(GetRunWithFollowingBreak(zipCountry, SECONDARY_FONT_SIZE));
+            var zipCountry = string.Format("{0} {1}", _creatingUser.ZipCode, _creatingUser.Country.Name);
+            returnList.AddRange(GetRunWithFollowingBreak(zipCountry, SecondaryFontSize));
 
             return returnList;
         }
@@ -274,19 +294,19 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private void PopulateSlideMaster(SlideMaster slideMaster)
         {
             // The names of the shapes that contains placeholders to update.
-            const string DOCUMENT_NUMBER_SHAPE_NAME = "Document Number";
-            const string CLASSIFICATION_RELEASABILITY_SHAPE_NAME = "Classification / Releasability";
-            const string DOCUMENT_DATE_SHAPE_NAME = "Document Date";
+            const string documentNumberShapeName = "Document Number";
+            const string classificationReleasabilityShapeName = "Classification / Releasability";
+            const string documentDateShapeName = "Document Date";
 
-            slideMaster.GetShapeByName(DOCUMENT_NUMBER_SHAPE_NAME)
-                .Descendants<Run>().Single().Text = new Text(m_unpublishedRevision.DocumentNumberForRevision);
+            slideMaster.GetShapeByName(documentNumberShapeName)
+                .Descendants<Run>().Single().Text = new Text(_unpublishedRevision.DocumentNumberForRevision);
 
-            slideMaster.GetShapeByName(CLASSIFICATION_RELEASABILITY_SHAPE_NAME)
-                .Descendants<Run>().First().Text = new Text(m_unpublishedRevision.Classification.Name);
-            slideMaster.GetShapeByName(CLASSIFICATION_RELEASABILITY_SHAPE_NAME)
-                .Descendants<Run>().Last().Text = new Text(m_unpublishedRevision.Releasability.DisplayName);
+            slideMaster.GetShapeByName(classificationReleasabilityShapeName)
+                .Descendants<Run>().First().Text = new Text(_unpublishedRevision.Classification.Name.ToUpper());
+            slideMaster.GetShapeByName(classificationReleasabilityShapeName)
+                .Descendants<Run>().Last().Text = new Text(GetReleasability());
 
-            slideMaster.GetShapeByName(DOCUMENT_DATE_SHAPE_NAME)
+            slideMaster.GetShapeByName(documentDateShapeName)
                 .Descendants<Run>().Single().Text = new Text(DateTime.Now.ToString("d"));
 
             PopulateGroupLogo(slideMaster);
@@ -299,28 +319,45 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         private void PopulateGroupLogo(SlideMaster slideMaster)
         {
             // The name of the shape that contains the Group Logo.
-            const string GROUP_LOGO_SHAPE_NAME = "Group Logo";
+            const string groupLogoShapeName = "Group Logo";
 
-            var groupSubmittedTo = m_unpublishedRevision.Document.SubmittedTo();
-            var logoStream = m_groupLogoService.GetGroupLogoStream(groupSubmittedTo);
+            var groupSubmittedTo = _unpublishedRevision.Document.SubmittedTo();
+            var logoStream = _groupLogoService.GetGroupLogoStream(groupSubmittedTo);
 
-            var groupLogoShape = slideMaster.GetShapeByName(GROUP_LOGO_SHAPE_NAME);
+            var groupLogoShape = slideMaster.GetShapeByName(groupLogoShapeName);
 
             groupLogoShape.FillUsingImage(slideMaster.SlideMasterPart, logoStream);
         }
 
         /// <summary>
-        /// Gets a enumerable containing a Run element with the passed text followed by a Break element.
+        /// Gets the releasability string to display in headers.
         /// </summary>
-        /// <param name="runText">The text to use for the Run element.</param>
-        /// <param name="fontSize">The font size to create the Run/Break with.</param>
-        /// <returns>Enumerable containing the Run and Break.</returns>
-        private static IEnumerable<OpenXmlElement> GetRunWithFollowingBreak(string runText, int fontSize)
+        /// <returns>String to display in headers.</returns>
+        private string GetReleasability()
         {
-            var textRun = new Run(new RunProperties { FontSize = fontSize }, new Text(runText));
-            var breakRun = new Break(new RunProperties { FontSize = fontSize });
+            var releasability = string.Empty;
 
-            return new OpenXmlElement[] { textRun, breakRun };
+            if (!ReleasabilityIsNone(_unpublishedRevision))
+            {
+                releasability = string.Format(
+                    ReleasabilityFormatString,
+                    _unpublishedRevision.Releasability.DisplayName);
+            }
+
+            return releasability;
+        }
+
+        /// <summary>
+        /// Checks if a revisions releasability is the "None" releasability.
+        /// </summary>
+        /// <param name="revision">The revision to check the releasability of.</param>
+        /// <returns>True if the releasability is None, false otherwise.</returns>
+        private bool ReleasabilityIsNone(Revision revision)
+        {
+            return string.Equals(
+                revision.Releasability.DisplayName,
+                Releasability.NONE_RELEASABILITY_NAME,
+                StringComparison.OrdinalIgnoreCase);
         }
     }
 }
