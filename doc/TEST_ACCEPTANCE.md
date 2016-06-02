@@ -662,8 +662,8 @@ Super User |  |  | N/A | N/A | N/A | N/A
 User 1 |  |  | NHQC3S (NATO) | Group Manager | Group Manager | N/A
 User 2 |  |  | NHQC3S (NATO) | User | Group Manager | User
 User 3 |  |  | NATO | User | User | N/A
-User 4 |  |  | National / Industry | Head of Delegation | Head of Delegation | User
-User 5 |  |  | National / Industry | User | User | Head of Delegation
+User 4 |  |  | National | Head of Delegation | Head of Delegation | User
+User 5 |  |  | National | User | User | Head of Delegation
 User 6 |  |  | NHQC3S (NATO) | N/A | Group Manager | User
 User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager
 
@@ -752,7 +752,7 @@ Ensure a new user can request access to the system as a Head of Delegation.
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click the `Request Access` button. | The Request Access form should be displayed. |
-2 | Enter the following values:<br>- Working Entity: (Any value which is not NATO)<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 1`)<br>- User Type: Head of Delegation<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.4<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user4.example) (Note this address as the `Username` for `User 4`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 1`. |
+2 | Enter the following values:<br>- Working Entity: National<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 1`)<br>- User Type: Head of Delegation<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.4<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user4.example) (Note this address as the `Username` for `User 4`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 1`. |
 3 | Click `Close`. | System redirects to the log in page. |
 4 | Open the email sent to `User 1` at the end of step 2. Open the notification link in the email. | System shows the log in page. |
 5 | Log in using the username and password for `User 1`. | System shows the Pending user's page. The request made in step 2 is shown. |
@@ -764,9 +764,9 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.5 Request Access as a User
+#### 2.1.5 Request Access as a National User
 
-Ensure a new user can request access to the system as a national / industry user.
+Ensure a new user can request access to the system as a national user.
 
 > Prerequisites:
 > - User must be logged out of the system.
@@ -775,7 +775,7 @@ Ensure a new user can request access to the system as a national / industry user
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click the `Request Access` button. | The Request Access form should be displayed. |
-2 | Enter the following values:<br>- Working Entity: (Any value which is not NATO)<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.5<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user5.example) (Note this address as the `Username` for `User 5`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 4`. |
+2 | Enter the following values:<br>- Working Entity: National<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.5<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user5.example) (Note this address as the `Username` for `User 5`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 4`. |
 3 | Click `Close`. | System redirects to the log in page. |
 4 | Open the email sent to `User 4` at the end of step 2. Open the notification link in the email. | System shows the log in page. |
 5 | Log in using the username and password for `User 4`. | System shows the Pending user's page. The request made in step 2 is shown. |
