@@ -372,23 +372,44 @@ namespace Nato.Cms.Domain.Workflows.Tests
         }
 
         /// <summary>
-        /// Retrieve a list of Head of delegation accounts for a group.
+        /// Return a list of <see cref="Role.GroupManager"/> accounts.
         /// </summary>
-        /// <param name="group">Group to retrieve accounts for</param>
+        /// <returns>List of <see cref="Role.GroupManager"/> accounts.</returns>
+        private IEnumerable<Account> GetGroupManagerAccounts()
+        {
+            var groupManagers = new List<Account>()
+            {
+                AccountModels.GetValidAccount(Role.GroupManager),
+                AccountModels.GetValidAccount(Role.GroupManager),
+                AccountModels.GetValidAccount(Role.GroupManager)
+            };
+
+            foreach (var groupManager in groupManagers)
+            {
+                groupManager.User.Email = $"{Guid.NewGuid()}@example.com";
+            }
+
+            return groupManagers;
+        }
+
+        /// <summary>
+        /// Retrieve a list of <see cref="Role.GroupManager"/> accounts.
+        /// </summary>
         /// <returns>Head of delegation accounts</returns>
         private IEnumerable<Account> GetHeadOfDelegationAccounts()
         {
-            var limitedHod = AccountModels.GetValidAccount(Role.LimitedHeadOfDelegation);
-            var headOfDelegation = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
-
-            limitedHod.User.Email = "LimiteHod@example.com";
-            headOfDelegation.User.Email = "Hod@example.com";
-
-            return new List<Account>()
+            var headOfDelegations = new List<Account>()
             {
-                limitedHod,
-                headOfDelegation
+                AccountModels.GetValidAccount(Role.LimitedHeadOfDelegation),
+                AccountModels.GetValidAccount(Role.NatoHeadOfDelegation)
             };
+
+            foreach (var headOfDelegation in headOfDelegations)
+            {
+                headOfDelegation.User.Email = $"{Guid.NewGuid()}@example.com";
+            }
+
+            return headOfDelegations;
         }
     }
 }
