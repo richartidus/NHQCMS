@@ -84,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 ViewBag.ErrorMessage = "The group requested does not exist.";
                 ViewBag.Title = "Error";
-                result = PartialView("ErrorAlert.cshtml");
+                result = PartialView("ErrorAlert");
             }
 
             return result;

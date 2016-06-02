@@ -46,55 +46,12 @@
     <DocumentationFile>bin\Staging\Nato.Cms.Domain.Models.xml</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <Private>True</Private>
-      <HintPath>..\packages\DocumentFormat.OpenXml.2.5\lib\DocumentFormat.OpenXml.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="NReco.PdfGenerator">
-      <HintPath>..\packages\NReco.PdfGenerator.1.1.1.0\lib\net20\NReco.PdfGenerator.dll</HintPath>
-    </Reference>
-    <Reference Include="OpenXmlPowerTools">
-      <HintPath>..\packages\OpenXmlPowerTools.3.0.0\lib\OpenXmlPowerTools.dll</HintPath>
-    </Reference>
-    <Reference Include="PdfSharp">
-      <HintPath>..\packages\PDFsharp.1.32.3057.0\lib\net20\PdfSharp.dll</HintPath>
-    </Reference>
-    <Reference Include="PdfSharp.Charting">
-      <HintPath>..\packages\PDFsharp.1.32.3057.0\lib\net20\PdfSharp.Charting.dll</HintPath>
-    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=2.5.5631.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL" />
     <Reference Include="PresentationFramework" />
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
-    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
-    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
     <Reference Include="System.Xaml" />
     <Reference Include="System.XML" />
     <Reference Include="System.Xml.Linq" />
@@ -113,7 +70,6 @@
     <Compile Include="Enums\RankTitle.cs" />
     <Compile Include="Enums\Statuses.cs" />
     <Compile Include="Enums\SubStatuses.cs" />
-    <Compile Include="Exceptions\MissingGroupException.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />
@@ -142,12 +98,8 @@
     <Compile Include="DGWMWorkflow\DgwmWorkflowComment.cs" />
     <Compile Include="DGWMWorkflow\DgwmWorkflowReviewLine.cs" />
     <Compile Include="DocumentCollaboration.cs" />
-    <Compile Include="DocumentFileGenerator.cs" />
-    <Compile Include="DocumentFilter.cs" />
     <Compile Include="ChangeProposalGroupBase.cs" />
     <Compile Include="DocumentNumberComponentOrdering.cs" />
-    <Compile Include="DocumentNumberGenerator.cs" />
-    <Compile Include="DocumentRelevancy.cs" />
     <Compile Include="ConfigurationItem.cs" />
     <Compile Include="ConfigurationItemEdition.cs" />
     <Compile Include="DocumentType.cs" />
@@ -190,7 +142,6 @@
     <Compile Include="Nhqc3sDocument.cs" />
     <Compile Include="NhqGroup.cs" />
     <Compile Include="Paper.cs" />
-    <Compile Include="AgendaMeetingDocument.cs" />
     <Compile Include="Interfaces\IAgendaModel.cs" />
     <Compile Include="MeetingActionItem.cs" />
     <Compile Include="NatoAgency.cs" />

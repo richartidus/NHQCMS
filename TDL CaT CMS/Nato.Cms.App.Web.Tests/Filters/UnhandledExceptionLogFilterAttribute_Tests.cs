@@ -17,16 +17,6 @@ namespace Nato.Cms.App.Web.Tests.Filters
     public class UnhandledExceptionLogFilterAttribute_Tests
     {
         /// <summary>
-        /// Exception message to use for mock exceptions.
-        /// </summary>
-        private const string SampleExceptionMessage = "Test exception message";
-
-        /// <summary>
-        /// Stack trace to use for mock exceptions.
-        /// </summary>
-        private const string SampleExceptionStackTrace = "   at line 10 etc....";
-
-        /// <summary>
         /// Ensures that OnException logs an exception correctly.
         /// </summary>
         [TestMethod]
@@ -50,8 +40,6 @@ namespace Nato.Cms.App.Web.Tests.Filters
         private Mock<ExceptionContext> GetMockContextWithException()
         {
             var mockContext = new Mock<ExceptionContext>() { DefaultValue = DefaultValue.Mock };
-            mockContext.SetupGet(context => context.Exception.Message).Returns(SampleExceptionMessage);
-            mockContext.SetupGet(context => context.Exception.StackTrace).Returns(SampleExceptionStackTrace);
 
             var mockRequestContext = new Mock<RequestContext>();
             mockRequestContext.SetupGet(requestContext => requestContext.HttpContext.Request.ContentType)

@@ -46,11 +46,6 @@
     <DocumentationFile>bin\Staging\Nato.Cms.SharePoint.XML</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Microsoft.IdentityModel, Version=3.5.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
-      <Private>True</Private>
-      <HintPath>..\packages\Microsoft.IdentityModel.6.1.7600.16394\lib\net35\Microsoft.IdentityModel.dll</HintPath>
-    </Reference>
-    <Reference Include="Microsoft.IdentityModel.Extensions, Version=2.0.0.0, Culture=neutral, PublicKeyToken=69c3241e6f0468ca, processorArchitecture=MSIL" />
     <Reference Include="Microsoft.SharePoint.Client, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL" />
     <Reference Include="Microsoft.SharePoint.Client.Runtime, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL" />
     <Reference Include="System" />
@@ -94,7 +89,6 @@
     <Compile Include="ContentTypes\CapabilityTeamTypes\CommentSheetContentType.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\WorkingPaperContentType.cs" />
     <Compile Include="Exceptions\DocumentAlreadyExistsException.cs" />
-    <Compile Include="Exceptions\SharePointSiteExistsException.cs" />
     <Compile Include="Extensions\ClientContextExtensions.cs" />
     <Compile Include="SharePointFileExtensions.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -112,10 +106,6 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
-      <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
-      <Name>Nato.Cms.Common</Name>
-    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Logging\Nato.Cms.Logging.csproj">
       <Project>{928e74b9-3ec7-4bdd-9a89-6462743ef162}</Project>
       <Name>Nato.Cms.Logging</Name>

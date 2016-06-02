@@ -76,19 +76,19 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(
                 new StyleBundle("~/Content/DataTables").IncludeWithCssRewriteUrlTransform(
-                    "~/Content/DataTables-1.10.4/css/dataTables.bootstrap.css"));
+                    "~/Content/DataTables/css/dataTables.bootstrap.css"));
             bundles.Add(
                 new ScriptBundle("~/bundles/DataTables-Generic").Include(
                     "~/Scripts/moment.min.js",
-                    "~/Scripts/DataTables-1.10.4/jquery.dataTables.min.js",
-                    "~/Scripts/DataTables-1.10.4/dataTables.bootstrap.js",
+                    "~/Scripts/DataTables/jquery.dataTables.min.js",
+                    "~/Scripts/DataTables/dataTables.bootstrap.js",
                     "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js",
                     "~/Scripts/DataTable-GenericInit.js"));
             bundles.Add(
                 new ScriptBundle("~/bundles/DataTables-Basic").Include(
                     "~/Scripts/moment.min.js",
-                    "~/Scripts/DataTables-1.10.4/jquery.dataTables.min.js",
-                    "~/Scripts/DataTables-1.10.4/dataTables.bootstrap.js",
+                    "~/Scripts/DataTables/jquery.dataTables.min.js",
+                    "~/Scripts/DataTables/dataTables.bootstrap.js",
                     "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js"));
 
             bundles.Add(
