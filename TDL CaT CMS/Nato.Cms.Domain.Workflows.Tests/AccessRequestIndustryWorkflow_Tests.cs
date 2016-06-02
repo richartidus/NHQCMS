@@ -342,6 +342,37 @@ namespace Nato.Cms.Domain.Workflows.Tests
         }
 
         /// <summary>
+        /// Ensures that when an account has been approved, the <see cref="Role.GroupManager"/> users within the
+        /// group are informed.
+        /// </summary>
+        [TestMethod]
+        public void Approve_UponCall_NotifiesGroupManagers()
+        {
+            var approvingAccount = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
+            var accounts = GetHeadOfDelegationAccounts().ToList();
+            accounts.AddRange(GetGroupManagerAccounts().ToList());
+
+            var groupManagersNotifiedEmails = new List<string>();
+            AttachToMailSenderEmail(groupManagersNotifiedEmails);
+
+            var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
+            _mockUnitOfWork.RegisterMockRepository(accountRepo.Object);
+
+            var workflow = NewIndustryWorfklow();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            workflow.CreateRequest(accessRequest);
+            workflow.Approve(approvingAccount.User, Role.NatoUser);
+
+            if (groupManagersNotifiedEmails.Any() == false)
+            {
+                Assert.Fail("No Group Managers were notified.");
+            }
+
+            foreach (var email in groupManagersNotifiedEmails)
+            {
+                Assert.IsTrue(accounts.Any(account => account.User.Email.Equals(email)));
+            }
+        }
         /// <summary>
         /// Return the users emailed when the <see cref="IMailHandler.SendMessage(MailMessage)"/> method is called.
         /// </summary>
