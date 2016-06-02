@@ -260,6 +260,9 @@
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\font-awesome.css" />
+    <Content Include="Content\font-awesome.min.css" />
+    <Content Include="fonts\fontawesome-webfont.svg" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="NTDLIP\Views\DataLink\Add.cshtml" />
     <Content Include="NTDLIP\Views\DataLink\Delete.cshtml" />
@@ -307,6 +310,11 @@
     <Content Include="Content\bootstrap.css.map" />
     <Content Include="Content\bootstrap-theme.min.css.map" />
     <Content Include="Content\bootstrap-theme.css.map" />
+    <Content Include="fonts\FontAwesome.otf" />
+    <Content Include="fonts\fontawesome-webfont.woff2" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
     <None Include="Scripts\jquery.validate-vsdoc.js" />
     <Content Include="Scripts\jquery.validate.js" />
     <Content Include="Scripts\UserDetailsFormHandlers\RequestAccessDetailsFormHandler.js" />
@@ -678,7 +686,6 @@
     <Content Include="Content\DataTables-1.10.4\images\xls_hover.png" />
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls.swf" />
     <Content Include="Content\DataTables-1.10.4\swf\copy_csv_xls_pdf.swf" />
-    <Content Include="Content\font-awesome.css" />
     <Content Include="Content\img\C3_Staff.png" />
     <Content Include="Content\img\FileTypeIcons\acrobat.ico" />
     <Content Include="Content\img\FileTypeIcons\word.ico" />
@@ -766,7 +773,6 @@
     <Content Include="Content\wysibb\theme\default\wbbie8fixes.css" />
     <Content Include="Content\wysibb\theme\default\wbbtheme.css" />
     <Content Include="favicon.ico" />
-    <Content Include="fonts\fontawesome-webfont.svg" />
     <Content Include="Global.asax" />
     <Content Include="Content\Site.css" />
     <Content Include="Scripts\agenda\agenda.js" />
@@ -779,10 +785,6 @@
     <Content Include="Content\wysibb\theme\fonts\wysibbiconfont-wb.woff" />
     <Content Include="Content\wysibb\wysibb.jquery.json" />
     <Content Include="Content\less\bootstrap-toggle.less" />
-    <Content Include="fonts\fontawesome-webfont.woff" />
-    <Content Include="fonts\fontawesome-webfont.ttf" />
-    <Content Include="fonts\fontawesome-webfont.eot" />
-    <Content Include="fonts\FontAwesome.otf" />
     <Compile Include="Models\NewDocument\NewAc322ExtensionViewModel.cs" />
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
