@@ -865,8 +865,9 @@ F[Allowed User Types:<br>- User]
 G{Does selected Support Staff<br>have an existing Manager?}
 I[Allowed User Types:<br>- Group Manager]
 J[Allowed User Types:<br>- Head of Delegation]
+K[Allowed User Types:<br>- User]
 
-A-->|Industry|B
+A-->|Industry|K
 A-->|National|B
 A-->|NATO|C
 B-->|Yes|D
