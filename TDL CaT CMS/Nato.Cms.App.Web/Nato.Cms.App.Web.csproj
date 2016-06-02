@@ -298,6 +298,14 @@
     <Content Include="Scripts\es5-shim-4.5.8\tests\spec\s-object.js" />
     <Content Include="Scripts\es5-shim-4.5.8\tests\spec\s-regexp.js" />
     <Content Include="Scripts\es5-shim-4.5.8\tests\spec\s-string.js" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff2" />
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-theme.min.css.map" />
+    <Content Include="Content\bootstrap-theme.css.map" />
     <None Include="Scripts\jquery.validate-vsdoc.js" />
     <Content Include="Scripts\jquery.validate.js" />
     <Content Include="Scripts\UserDetailsFormHandlers\RequestAccessDetailsFormHandler.js" />
@@ -775,11 +783,6 @@
     <Content Include="fonts\fontawesome-webfont.eot" />
     <Content Include="fonts\FontAwesome.otf" />
     <Compile Include="Models\NewDocument\NewAc322ExtensionViewModel.cs" />
-    <Content Include="fonts\glyphicons-halflings-regular.woff" />
-    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
-    <Content Include="fonts\glyphicons-halflings-regular.eot" />
-    <Content Include="Content\bootstrap.css.map" />
-    <Content Include="Content\bootstrap-theme.css.map" />
     <None Include="NLog.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -797,7 +800,6 @@
     <Content Include="Scripts\sprintf.js-1.0.3\src\angular-sprintf.js" />
     <Content Include="Scripts\sprintf.js-1.0.3\src\sprintf.js" />
     <Content Include="Scripts\sprintf.js-1.0.3\test\test.js" />
-    <Content Include="Scripts\npm.js" />
     <Content Include="Scripts\UserDetailsFormHandlers\CoreUserDetailsFormHandler.js" />
     <Content Include="Private.AppSettings.config.sample" />
     <Content Include="Private.ConnectionStrings.config.sample" />
