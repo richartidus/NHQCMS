@@ -20,12 +20,12 @@
 {
     @Html.AntiForgeryToken()
     @Html.HiddenFor(model => model.MeetingId)
-    @Html.HiddenFor(model => model.StartDate)
+    @Html.HiddenFor(model => model.VotingPeriodStartDate)
     @Html.HiddenFor(model => model.GroupId)
 
     <div class="form-group">
-        @Html.LabelFor(model => model.StartDate) <br/>
-        @Html.DisplayFor(model => model.StartDate, new { @Class = "form-control" })
+        @Html.LabelFor(model => model.VotingPeriodStartDate) <br/>
+        @Html.DisplayFor(model => model.VotingPeriodStartDate, new { @Class = "form-control" })
     </div>
 
     <div class="form-group">
@@ -35,9 +35,9 @@
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.EndDate)
-        @Html.EditorFor(model => model.EndDate)
-        @Html.ValidationMessageFor(modle => Model.EndDate)
+        @Html.LabelFor(model => model.VotingPeriodEndDate)
+        @Html.EditorFor(model => model.VotingPeriodEndDate)
+        @Html.ValidationMessageFor(modle => Model.VotingPeriodEndDate)
     </div>
 
     <button class="btn btn-primary">Open Meeting</button>
