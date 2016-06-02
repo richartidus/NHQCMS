@@ -422,7 +422,6 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
   ('NATO HQ',107,0),
   ('International Staff', 107,0),
   ('International Military Staff',107,0),
-  ('NHQC3 Staff',107,0),
   ('HQ JFC Brunssum',107,0),
   ('HQ JFC Naples',107,0),
   ('HQ Allied Air Command',107,0),
