@@ -1,20 +1,27 @@
 ﻿using System.Reflection;
+using System.Web;
 using System.Web.Configuration;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Logging;
 using Ninject;
 using Ninject.Web.Common;
 using Ninject.Web.Mvc.FilterBindingSyntax;
 
 namespace Nato.Cms.App.Web
 {
+    /// <summary>
+    /// Startup class.
+    /// </summary>
     public class MvcApplication : NinjectHttpApplication
     {
+        /// <summary>
+        /// Called when the application is started.
+        /// </summary>
         protected override void OnApplicationStarted()
         {
             base.OnApplicationStarted();
@@ -88,7 +95,7 @@ namespace Nato.Cms.App.Web
         }
 
         /// <summary>
-        /// Handle end of application requests.
+        /// Called when the application request is ending.
         /// </summary>
         protected void Application_EndRequest()
         {

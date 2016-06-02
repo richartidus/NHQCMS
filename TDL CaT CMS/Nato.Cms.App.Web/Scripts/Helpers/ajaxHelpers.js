@@ -18,7 +18,7 @@ var ajaxHelpers = {
         });
     },
 
-    validateHeaderPrefixKey: function(key) {
+    validateHeaderPrefixKey: function (key) {
         ///<summary>Checks if a X header key name is valid.</summary>
         ///<param name="key" type="string">The name of the header.</param>
         ///<returns type="Boolean">True if key name is valid, false otherwise.</returns>
