@@ -666,6 +666,7 @@ User 4 |  |  | National | Head of Delegation | Head of Delegation | User
 User 5 |  |  | National | User | User | Head of Delegation
 User 6 |  |  | NHQC3S (NATO) | N/A | Group Manager | User
 User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager
+User 8 |  |  | Industry | User | N/A | N/A
 
 #### 2.1.1 Request Access as a Support Staff Group Manager
 
@@ -788,6 +789,33 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Open the email sent to the email addresses at the end of step 10. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 5`. |
 13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 5`). Click `Create Account`. | Log in page is shown with an account created message. |
 14 | Enter the `Username` and `Password` for `User 5`. Click `Log In`. | System logs in. The `Username` for `User 5` is shown in the top-right corner. |
+15 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
+16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.6 Request Access as an Industry User
+
+Ensure a new user can request access to the system as an industry user.
+
+> Prerequisites:
+> - User must be logged out of the system.
+> - Test 2.1.4 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the `Request Access` button. | The Request Access form should be displayed. |
+2 | Enter the following values:<br>- Working Entity: Industry<br>- Title: (Your title)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.6<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user6.example) (Note this address as the `Username` for `User 8`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 4`. |
+3 | Click `Close`. | System redirects to the log in page. |
+4 | Open the email sent to `User 4` at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the username and password for `User 4`. | System shows the Pending user's page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for approving the request. Set `Actual User Type` to `User`. Click `Approve`. | Success message is shown. An email is received at the addresses specified for `User 1`. |
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+8 | Open the email sent to `User 1` at the end of step 6. Open the notification link in the email. | System shows the log in page. |
+9 | Log in using the username and password for `User 1`. | System shows the Pending user's page. The request approved in step 6 is shown. |
+10 | At the bottom of the request from step 6 are controls for activating the request. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
+11 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+12 | Open the email sent to the email addresses at the end of step 10. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 8`. |
+13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 8`). Click `Create Account`. | Log in page is shown with an account created message. |
+14 | Enter the `Username` and `Password` for `User 8`. Click `Log In`. | System logs in. The `Username` for `User 8` is shown in the top-right corner. |
 15 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
 16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
