@@ -28,6 +28,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             const int VALID_ACCOUNT_ID = 1;
 
             var mockAccount = new Mock<Account>(VALID_ACCOUNT_ID);
+            mockAccount.SetupAllProperties();
             mockAccount.Object.Role = role;
             mockAccount.Object.Status = Account.AccountStatus.Activated;
             mockAccount.SetupGet(account => account.Group).Returns(GroupModels.GetValidCapabilityTeam);

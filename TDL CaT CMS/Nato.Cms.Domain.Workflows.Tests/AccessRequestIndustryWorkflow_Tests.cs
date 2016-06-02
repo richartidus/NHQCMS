@@ -421,6 +421,68 @@ namespace Nato.Cms.Domain.Workflows.Tests
         }
 
         /// <summary>
+        /// Ensures that when the <see cref="AccessRequestIndustryWorkflow.Activate(User, Role?)"/> method
+        /// is called, the account is activated.
+        /// </summary>
+        [TestMethod]
+        public void Activate_UponCall_ActivatesAccount()
+        {
+            var user = UserModels.GetValidUser();
+            user.AspNetMembershipId = Guid.NewGuid();
+            var existingAccount = AccountModels.GetValidAccountMock(Role.NatoUser);
+            existingAccount.Object.Status = Account.AccountStatus.AwaitingActivation;
+            existingAccount.Setup(account => account.User).Returns(user);
+
+            AttachToMailSenderEmail(new List<string>());
+            var activatedAccount = AccountModels.GetValidAccount(Role.GroupManager);
+            var approvingAccounts = GetGroupManagerAccounts();
+            var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(approvingAccounts);
+            accountRepo.Setup(repository => repository.Save(It.IsAny<Account>()))
+                .Callback<Account>(account => { activatedAccount = account; });
+            _mockUnitOfWork.RegisterMockRepository(accountRepo.Object);
+
+            var workflow = NewIndustryWorfklow(existingAccount.Object);
+            workflow.Activate(activatedAccount.User, Role.NatoUser);
+
+            Assert.IsTrue(activatedAccount.Status == Account.AccountStatus.Activated);
+            Assert.IsTrue(activatedAccount.Activated);
+        }
+
+        [TestMethod]
+        public void Activate_UponCall_NotifiesUser()
+        {
+            var activatingAccount = AccountModels.GetValidAccount(Role.NatoUser);
+            var usersEmailed = new List<string>();
+            var user = UserModels.GetValidUser();
+            user.AspNetMembershipId = Guid.NewGuid();
+
+            var existingAccount = AccountModels.GetValidAccountMock(Role.NatoUser);
+            existingAccount.Object.Status = Account.AccountStatus.AwaitingActivation;
+            existingAccount.Setup(account => account.User).Returns(user);
+
+            AttachToMailSenderEmail(usersEmailed);
+
+            var approvingAccounts = GetGroupManagerAccounts();
+            var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(approvingAccounts);
+            _mockUnitOfWork.RegisterMockRepository(accountRepo.Object);
+
+            var workflow = NewIndustryWorfklow(existingAccount.Object);
+            workflow.Activate(activatingAccount.User, Role.NatoUser);
+
+            if (usersEmailed.Any() == false)
+            {
+                Assert.Fail("User was not notified of account activation.");
+            }
+
+            if (usersEmailed.Count > 1)
+            {
+                Assert.Fail("More than one user was notified.");
+            }
+
+            Assert.IsTrue(existingAccount.Object.User.Email.Equals(usersEmailed.First()));
+        }
+
+        /// <summary>
         /// Return the users emailed when the <see cref="IMailHandler.SendMessage(MailMessage)"/> method is called.
         /// </summary>
         /// <param name="emailList">Users that were sent emails using the <see cref="IMailHandler.SendMessage(MailMessage)"/>
