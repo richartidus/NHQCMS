@@ -71,6 +71,7 @@
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="CmsDbContext.cs" />
+    <Compile Include="CmsDbContextFactory.cs" />
     <Compile Include="Constants\MeetingManagementConstants.cs" />
     <Compile Include="Conventions\DateConvention.cs" />
     <Compile Include="Extensions\AccountPermissionRepository.cs" />
