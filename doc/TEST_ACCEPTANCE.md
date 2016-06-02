@@ -651,6 +651,7 @@ Use the following table to keep track of the groups that are created while perfo
 Group 1 |  |
 Group 2 |  |
 Group 3 |  |
+Group 4 |  |
 
 #### Users Created
 
@@ -667,6 +668,7 @@ User 5 |  |  | National | User | User | Head of Delegation
 User 6 |  |  | NHQC3S (NATO) | N/A | Group Manager | User
 User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager
 User 8 |  |  | Industry | User | N/A | User
+User 9 |  |  | NHQC3S (NATO) | N/A | N/A | N/A
 
 #### 2.1.1 Request Access as a Support Staff Group Manager
 
@@ -1181,6 +1183,21 @@ Step | Action | Expected Results | Success (Y/N)
 6 | At the bottom of the request made in step 2 are controls for approving the request. Click `Reject`. | Reject page is shown. |
 7 | Click `Reject`. | Error message is shown stating a reason is required. |
 8 | Enter any value into the rejection reason field. Click `Reject`. | Pending page is displayed. A message is shown stating the account has been rejected. An email is received by the rejected account. |
+
+#### 2.1.19 Industry User request without Head of Delegation
+
+This test ensures that group managers are notified if an industry user requests access and there are no head of delegations to approve the request.
+
+> Prerequisites:
+> - User must be logged out of the system.
+> - A new support staff must be created (see test 1.11.2) (note the created `Support Staff` for `Group 4`).
+> - A new group must be created using the support staff created above (see test 1.12.2) (note the created `Group Name` for `Group 4`).
+> - A support staff manager has joined `Group 4` (see test 2.1.1, note the joined user as `User 9`).
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the `Request Access` button. | The Request Access form should be displayed. |
+2 | Enter the following values:<br>- Working Entity: Industry<br>Title: (Your title)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 4`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.19<br>- Email: (A unique address for this test run, e.g. [surname].[date]@rejecting.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 9` stating that there is no Head of Delegation to approve the request. |
 
 ### 2.2 Current User Management
 
