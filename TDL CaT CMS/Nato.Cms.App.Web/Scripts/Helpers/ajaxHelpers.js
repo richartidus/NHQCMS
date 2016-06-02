@@ -31,5 +31,24 @@ var ajaxHelpers = {
         }
 
         return isValid;
+    },
+
+    handleUnauthorized: function (xhr) {
+        ///<summary>Checks whether a 401 Unauthorized has been received. If so then page is refreshed to force login page to be displayed.</summary>
+        ///<param name="xhr">Contains the XMLHttpRequest object.</param>
+
+        if (xhr.status == 401) {
+            location.reload();
+        }
     }
 };
+
+$(document).ajaxComplete(function (event, xhr, options) {
+    ///<summary>Performs checks after an AJAX request completes.</summary>
+    ///<param name="event">Contains the event object.</param>
+    ///<param name="xhr">Contains the XMLHttpRequest object.</param>
+    ///<param name="AjaxOptions">Contains the options used in the AJAX request.</param>
+
+    // Check for 401 Unauthorized errors.
+    ajaxHelpers.handleUnauthorized(xhr);
+});
