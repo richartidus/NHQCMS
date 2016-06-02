@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Domain.Workflows.Tests.AccessRequests;
 using System.Net.Mail;
 using Nato.Cms.Domain.Repositories.Tests;
+using System;
 
 namespace Nato.Cms.Domain.Workflows.Tests
 {
@@ -264,13 +265,7 @@ namespace Nato.Cms.Domain.Workflows.Tests
         {
             var group = GroupModels.GetValidCapabilityTeam();
             var groupManagersNotifiedEmails = new List<string>();
-
-            _mockMailHandler.Setup(handler => handler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
-                .Returns<string, string>((recepient, secondRecepient) =>
-                {
-                    groupManagersNotifiedEmails.Add(recepient);
-                    return new MailMessage();
-                });
+            AttachToMailSenderEmail(groupManagersNotifiedEmails);
 
             var workflow = NewIndustryWorfklow();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
@@ -302,12 +297,7 @@ namespace Nato.Cms.Domain.Workflows.Tests
             _mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
 
             var headOfDelegationsNotifiedEmails = new List<string>();
-            _mockMailHandler.Setup(handler => handler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
-                .Returns<string, string>((recepient, secondRecepient) =>
-                {
-                    headOfDelegationsNotifiedEmails.Add(recepient);
-                    return new MailMessage();
-                });
+            AttachToMailSenderEmail(headOfDelegationsNotifiedEmails);
 
             var workflow = NewIndustryWorfklow();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
@@ -349,6 +339,22 @@ namespace Nato.Cms.Domain.Workflows.Tests
 
             Assert.IsTrue(savedAccount.Status == Account.AccountStatus.AwaitingActivation);
             Assert.IsTrue(savedAccount.Approved);
+        }
+
+        /// <summary>
+        /// <summary>
+        /// Return the users emailed when the <see cref="IMailHandler.SendMessage(MailMessage)"/> method is called.
+        /// </summary>
+        /// <param name="emailList">Users that were sent emails using the <see cref="IMailHandler.SendMessage(MailMessage)"/>
+        /// method. </param>
+        private void AttachToMailSenderEmail(List<string> emailList)
+        {
+            _mockMailHandler.Setup(handler => handler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
+               .Returns<string, string>((recepient, secondRecepient) =>
+               {
+                   emailList.Add(recepient);
+                   return new MailMessage();
+               });
         }
 
         /// <summary>
