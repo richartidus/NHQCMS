@@ -1,7 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Web;
 
-namespace Nato.Cms.App.Web.Tests.Helpers
+namespace Nato.Cms.App.Web.Tests.Mocks
 {
     /// <summary>
     /// Helper class for Mocking the HttpSession.

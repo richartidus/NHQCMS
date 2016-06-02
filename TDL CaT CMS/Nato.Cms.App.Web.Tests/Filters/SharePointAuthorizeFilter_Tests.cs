@@ -5,9 +5,9 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Services;
-using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
+using Nato.Cms.App.Web.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests.Filters
 {
