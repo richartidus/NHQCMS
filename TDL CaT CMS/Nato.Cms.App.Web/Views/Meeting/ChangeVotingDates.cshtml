@@ -48,11 +48,11 @@
 
 <script>
     (function() {
-        $("#EndDate").datepicker({ dateFormat: "dd/mm/yy" })
-        $('#EndDate').addClass("form-control");
+        $('#@Html.IdFor(model => model.VotingPeriodEndDate)').datepicker({ dateFormat: "dd/mm/yy" });
+        $('#@Html.IdFor(model => model.VotingPeriodEndDate)').addClass("form-control");
 
-        $("#VotingAssociationEndDate").datepicker({ dateFormat: "dd/mm/yy" })
-        $('#VotingAssociationEndDate').addClass("form-control");
+        $('#@Html.IdFor(model => model.VotingAssociationEndDate)').datepicker({ dateFormat: "dd/mm/yy" });
+        $('#@Html.IdFor(model => model.VotingAssociationEndDate)').addClass("form-control");
     }());
 </script>
 
