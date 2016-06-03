@@ -82,20 +82,69 @@ namespace Nato.Cms.Domain.Models.Extensions
         }
 
         /// <summary>
-        /// Gets a list of nations which have an active Head of Delegation within the group.
+        /// Gets a list of document owners which have an active Head of Delegation within the group.
         /// </summary>
-        /// <param name="group">The group to get nations with HoDs.</param>
-        /// <returns>List of nations which have an active Head of Delegation.</returns>
-        public static IEnumerable<Nation> GetNationsWithActiveHod(this Group group)
+        /// <param name="group">The group to get document owners with HoDs.</param>
+        /// <returns>List of document owners which have an active Head of Delegation.</returns>
+        public static IEnumerable<DocumentOwner> GetDocumentOwnersWithActiveHods(this Group group)
         {
-            var nations = group.Accounts
+            var documentOwners = group.Accounts
                 .Where(account =>
                     account.Status == Account.AccountStatus.Activated
-                    && account.Role == Role.NatoHeadOfDelegation)
-                .Select(account => account.User.Nationality)
+                    && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation))
+                .Select(account => account.User.GetParticipatingEntity())
                 .Distinct();
 
-            return nations;
+            return documentOwners;
+        }
+
+        /// <summary>
+        /// Gets a list of active Head of Delegation users, based on the document owner provided.
+        /// </summary>
+        /// <param name="group">Group to retrieve Head of Delegation users for.</param>
+        /// <param name="participatingEntity">Participating to retrieve Head of Delegation users for.</param>
+        /// <returns>Active Head of Delegation users, based on the document owner provided.</returns>
+        public static IEnumerable<User> GetHeadOfDelegations(this Group group, DocumentOwner participatingEntity)
+        {
+            var headOfDelegationAccounts = group.Accounts
+                .Where(account =>
+                    account.Status == Account.AccountStatus.Activated
+                    && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation)
+                    && account.User.GetParticipatingEntity().Equals(participatingEntity))
+                .Select(account => account.User);
+
+            return headOfDelegationAccounts;
+        }
+
+        /// <summary>
+        /// Gets the managers for the passed group.
+        /// </summary>
+        /// <param name="group">The group to get managers for.</param>
+        /// <returns>List of Users for group managers.</returns>
+        public static List<User> GetGroupManagers(this Group group)
+        {
+            var groupManagerAccounts = group.Accounts
+                .Where(account =>
+                    account.Role == Role.GroupManager
+                    && Equals(account.Group, group)
+                    && account.Status == Account.AccountStatus.Activated)
+                .Select(account => account.User)
+                .ToList();
+
+            return groupManagerAccounts;
+        }
+
+        /// <summary>
+        /// Returns a boolean value indicating whether the group has an Active <see cref="Role.NatoHeadOfDelegation"/> of a specified
+        /// document owner.
+        /// </summary>
+        /// <param name="group">The group to get document owners with HoDs.</param>
+        /// <param name="documentOwner">The Document Owner that the HoDs must be for.</param>
+        /// <returns>Boolean value indicating whether the group has an Active <see cref="Role.NatoHeadOfDelegation"/> of a specified
+        /// document owner.</returns>
+        public static bool HasActiveHod(this Group group, DocumentOwner documentOwner)
+        {
+            return GetDocumentOwnersWithActiveHods(group).Contains(documentOwner);
         }
 
         /// <summary>

@@ -24,7 +24,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets a valid access request for use in testing.
         /// </summary>
         /// <returns>Access request containing valid data.</returns>
-        public static IAccessRequest GetSampleAccessRequest()
+        /// <param name="status">Status of the access request.</param>
+        public static IAccessRequest GetSampleAccessRequest(Statuses status = Statuses.Industry)
         {
             var validRequest = new AccessRequest
             {
@@ -32,7 +33,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 LastName = "Newman",
                 FirstName = "Ben",
                 NationId = GetSampleNation().Id,
-                Status = Statuses.Industry,
+                Status = status,
                 Organisation = "borwell Ltd.",
                 Position = "Software Engineer",
                 AddressLine1 = "Unit 32",
@@ -387,6 +388,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 MockNationRepo = mockNationRepo,
                 MockUserRepo = mockUserRepo,
                 MockAccountRepo = mockAccountRepo,
+                MockGroupRepo = mockGroupRepo,
                 MockUrlService = mockUrlService,
                 MockMailHandler = mockMailHandler
             };

@@ -8,6 +8,9 @@ using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -261,7 +264,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void InvalidGroupIdInAccessRequestThrows_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
             accessRequest.GroupId = null;
             var workflowWithMocks = GetUserHodWorkflowWithMocks();
 
@@ -282,8 +285,18 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void NotifyHodsIfExist_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
             var workflowWithMocks = GetUserHodWorkflowWithMocks();
+            var sampleExistingHodAccount = GetSampleAccountAwaitingHodApproval();
+            sampleExistingHodAccount.Status = Account.AccountStatus.Activated;
+            sampleExistingHodAccount.Activated = true;
+            sampleExistingHodAccount.Role = Role.NatoHeadOfDelegation;
+            var sampleGroup = new CapabilityTeam("Group Name", 1)
+            {
+                Accounts = new List<Account> { sampleExistingHodAccount }
+            };
+            workflowWithMocks.MockGroupRepo.Setup(account => account.Get(It.IsAny<int>())).Returns(sampleGroup);
+
             var passedMessage = default(MailMessage);
             workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
                 .Callback<MailMessage>(
@@ -307,7 +320,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void NotifyManagersIfNoHods_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
             accessRequest.GroupId = 2;
             var workflowWithMocks = GetUserHodWorkflowWithMocks();
             var passedMessage = default(MailMessage);

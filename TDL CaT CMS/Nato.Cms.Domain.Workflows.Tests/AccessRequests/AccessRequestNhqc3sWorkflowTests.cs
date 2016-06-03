@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Setup(accountRepository => accountRepository.Save(It.IsAny<Account>()))
                 .Callback<Account>(account => createdAccount = account);
 
-            var supportStaffRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            var supportStaffRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
             supportStaffRequest.Status = Statuses.NATO;
             supportStaffRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
             supportStaffRequest.AssociatedBodyId = 1;

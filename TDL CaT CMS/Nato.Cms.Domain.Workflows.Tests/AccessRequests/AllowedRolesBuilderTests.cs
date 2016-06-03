@@ -65,7 +65,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var request = new AccessRequest
             {
-                Status = Statuses.Industry,
+                Status = Statuses.National,
                 GroupId = GroupModels.GetValidCapabilityTeam().Id,
                 NationId = NationModels.GetValidNation().Id
             };
@@ -96,7 +96,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var builder = GetBuilderWithRepositories(groupRepository: GetGroupRepositoryWithHodAccount());
             var request = new AccessRequest
             {
-                Status = Statuses.Industry,
+                Status = Statuses.National,
                 GroupId = GroupModels.GetValidCapabilityTeam().Id,
                 NationId = NationModels.GetValidNation().Id
             };

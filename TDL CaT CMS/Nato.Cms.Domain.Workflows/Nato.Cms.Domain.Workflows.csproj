@@ -60,6 +60,7 @@
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="AccessRequests\AccessRequestBaseWorkflow.cs" />
+    <Compile Include="AccessRequests\AccessRequestIndustryWorkflow.cs" />
     <Compile Include="AccessRequests\AccessRequestNhqc3sWorkflow.cs" />
     <Compile Include="AccessRequests\AllowedRolesBuilder.cs" />
     <Compile Include="AccessRequests\Exceptions\InvalidRoleException.cs" />
