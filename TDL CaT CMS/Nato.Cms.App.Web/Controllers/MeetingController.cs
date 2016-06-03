@@ -378,7 +378,7 @@ namespace Nato.Cms.App.Web.Controllers
                     catch (ModelInvalidException)
                     {
                         viewModel.MeetingId = group.CurrentMeeting.Id;
-                        throw new Exception();
+                        throw;
                     }
                 }
                 else
@@ -387,7 +387,7 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new Exception();
                 }
             }
-            catch
+            catch (Exception)
             {
                 returnValue = RedirectToAction(
                     "CreateVotingPeriodForMeeting",
