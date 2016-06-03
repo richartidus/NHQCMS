@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web
                     "~/Scripts/firstopinion-formatter.js-51c068b/dist/jquery.formatter.js"));
 
             bundles.Add(
-                new StyleBundle("~/Content/DataTables").IncludeWithCssRewriteUrlTransform(
+                new StyleBundle("~/Content/DataTables-Bootstrap").IncludeWithCssRewriteUrlTransform(
                     "~/Content/DataTables/css/dataTables.bootstrap.css"));
             bundles.Add(
                 new ScriptBundle("~/bundles/DataTables-Generic").Include(
