@@ -51,9 +51,13 @@
     <DocumentationFile>bin\Staging\Nato.Cms.Domain.Models.Tests.xml</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="Moq, Version=4.2.1408.717, Culture=neutral, PublicKeyToken=69f491c39445e920, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\packages\Moq.4.2.1408.0717\lib\net40\Moq.dll</HintPath>
+    <Reference Include="Castle.Core, Version=3.3.0.0, Culture=neutral, PublicKeyToken=407dd0808d44fbdc, processorArchitecture=MSIL">
+      <HintPath>..\packages\Castle.Core.3.3.3\lib\net45\Castle.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Moq, Version=4.5.8.0, Culture=neutral, PublicKeyToken=69f491c39445e920, processorArchitecture=MSIL">
+      <HintPath>..\packages\Moq.4.5.8\lib\net45\Moq.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="System" />
   </ItemGroup>
@@ -143,10 +147,6 @@
     <Compile Include="VotingPeriodTests.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Nato.Cms.Common\Nato.Cms.Common.csproj">
-      <Project>{5e46cc01-6596-4143-adaf-810f5bb94c88}</Project>
-      <Name>Nato.Cms.Common</Name>
-    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Domain.Repositories\Nato.Cms.Domain.Repositories.csproj">
       <Project>{D89E4B3C-73EA-450F-A217-B271F1BA80D2}</Project>
       <Name>Nato.Cms.Domain.Repositories</Name>
@@ -163,19 +163,9 @@
       <Project>{928e74b9-3ec7-4bdd-9a89-6462743ef162}</Project>
       <Name>Nato.Cms.Logging</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.SharePoint\Nato.Cms.SharePoint.csproj">
-      <Project>{FC8F83C4-443B-4665-ACB8-935B1066E8AA}</Project>
-      <Name>Nato.Cms.SharePoint</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
-    <None Include="ProjectAssets\ChangeProposal_template.dotx">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="ProjectAssets\MockCPDocument.docx">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="MockModels\GroupModels.cs" />

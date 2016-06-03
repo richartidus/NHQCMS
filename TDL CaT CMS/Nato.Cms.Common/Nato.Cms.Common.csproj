@@ -78,11 +78,8 @@
     <Compile Include="WordAutomation\Archiving\MeetingZipDirectoryStructure.cs" />
     <Compile Include="WordAutomation\Xml\DocumentGeneration\DocumentWriterBase.cs" />
     <Compile Include="WordAutomation\Xml\DocumentGeneration\IDocumentWriter.cs" />
-    <Compile Include="WordAutomation\Xml\DocumentGeneration\ITransformer.cs" />
     <Compile Include="WordAutomation\Xml\DocumentGeneration\WordprocessingDocumentFacade.cs" />
-    <Compile Include="WordAutomation\Xml\DocumentGeneration\WordTransformer.cs" />
     <Compile Include="WordAutomation\Xml\OpenXml\Wordprocessing\WordprocessingMLHelper.cs" />
-    <Compile Include="WordAutomation\Xml\XMLDocumentConversions.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

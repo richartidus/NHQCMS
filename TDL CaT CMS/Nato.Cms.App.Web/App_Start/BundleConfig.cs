@@ -75,20 +75,20 @@ namespace Nato.Cms.App.Web
                     "~/Scripts/firstopinion-formatter.js-51c068b/dist/jquery.formatter.js"));
 
             bundles.Add(
-                new StyleBundle("~/Content/DataTables").IncludeWithCssRewriteUrlTransform(
-                    "~/Content/DataTables-1.10.4/css/dataTables.bootstrap.css"));
+                new StyleBundle("~/Content/DataTables-Bootstrap").IncludeWithCssRewriteUrlTransform(
+                    "~/Content/DataTables/css/dataTables.bootstrap.css"));
             bundles.Add(
                 new ScriptBundle("~/bundles/DataTables-Generic").Include(
                     "~/Scripts/moment.min.js",
-                    "~/Scripts/DataTables-1.10.4/jquery.dataTables.min.js",
-                    "~/Scripts/DataTables-1.10.4/dataTables.bootstrap.js",
+                    "~/Scripts/DataTables/jquery.dataTables.min.js",
+                    "~/Scripts/DataTables/dataTables.bootstrap.js",
                     "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js",
                     "~/Scripts/DataTable-GenericInit.js"));
             bundles.Add(
                 new ScriptBundle("~/bundles/DataTables-Basic").Include(
                     "~/Scripts/moment.min.js",
-                    "~/Scripts/DataTables-1.10.4/jquery.dataTables.min.js",
-                    "~/Scripts/DataTables-1.10.4/dataTables.bootstrap.js",
+                    "~/Scripts/DataTables/jquery.dataTables.min.js",
+                    "~/Scripts/DataTables/dataTables.bootstrap.js",
                     "~/Scripts/DataTables-Plugins/sorting/datetime-moment.js"));
 
             bundles.Add(
@@ -127,7 +127,7 @@ namespace Nato.Cms.App.Web
                     "~/Content/bootstrap-datetimepicker.css"));
 
             bundles.Add(
-                new ScriptBundle("~/bundles/sprintf.js")
+                new ScriptBundle("~/bundles/sprintfjs")
                 .Include("~/Scripts/sprintf.js-1.0.3/src/sprintf.js"));
 
             bundles.Add(
