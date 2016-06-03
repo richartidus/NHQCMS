@@ -321,10 +321,10 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult view = View("EditPeriod", model);
             if (ModelState.IsValid)
             {
-                model.EndDate = model.EndDate.AddDays(1).AddSeconds(-1);
+                model.VotingPeriodEndDate = model.VotingPeriodEndDate.AddDays(1).AddSeconds(-1);
                 VotingPeriod period = GetRepository<VotingPeriod>().Get(model.Id);
-                UpdateDocumentDates(period, period.PeriodEnd, model.EndDate);
-                period.ChangePeriodEnd(model.EndDate);
+                UpdateDocumentDates(period, period.PeriodEnd, model.VotingPeriodEndDate);
+                period.ChangePeriodEnd(model.VotingPeriodEndDate);
                 period.ChangeVotingAssociationEnd(model.VotingAssociationEndDate);
                 GetRepository<VotingPeriod>().Save(period);
                 view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = period.Meeting.GroupId });
@@ -606,8 +606,8 @@ namespace Nato.Cms.App.Web.Controllers
         {
             VotingPeriodViewModel model = new VotingPeriodViewModel
             {
-                StartDate = votePeriod.PeriodStart,
-                EndDate = votePeriod.PeriodEnd,
+                VotingPeriodStartDate = votePeriod.PeriodStart,
+                VotingPeriodEndDate = votePeriod.PeriodEnd,
                 Status = votePeriod.Status,
                 Id = votePeriod.Id,
                 MeetingId = votePeriod.MeetingId,
