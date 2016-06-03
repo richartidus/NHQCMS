@@ -14,6 +14,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         public static Meeting GetValidMeeting()
         {
             var mockMeeting = new Mock<Meeting>();
+            mockMeeting.Object.Status = Enums.MeetingStatus.Open;
             mockMeeting.SetupGet(meeting => meeting.Group).Returns(GroupModels.GetValidCapabilityTeam);
             return mockMeeting.Object;
         }

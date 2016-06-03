@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Repositories.Extensions
 {
@@ -9,14 +10,14 @@ namespace Nato.Cms.Domain.Repositories.Extensions
     public static class VotingPeriodRepository
     {
         /// <summary>
-        /// Extends
+        /// Returns a voting period for a specific <see cref="Meeting"/>.
         /// </summary>
-        /// <param name="repository"></param>
-        /// <param name="group"></param>
-        /// <returns></returns>
-        public static IEnumerable<VotingPeriod> Get(this GenericRepository<VotingPeriod> repository, Group group)
+        /// <param name="repository">Repository for the <see cref="VotingPeriod"/> entity.</param>
+        /// <param name="meeting"><see cref="Meeting"/> to retrieve the voting period for.</param>
+        /// <returns>Voting Period for the meeting provided.</returns>
+        public static VotingPeriod Get(this GenericRepository<VotingPeriod> repository, Meeting meeting)
         {
-            return repository.Get(m => m.Meeting.GroupId.Equals(group.Id));
+            return repository.Get(period => period.Meeting.Id == meeting.Id).FirstOrDefault();
         }
     }
 }

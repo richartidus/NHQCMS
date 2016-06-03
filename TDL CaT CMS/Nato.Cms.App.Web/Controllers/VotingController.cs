@@ -107,8 +107,12 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 CapabilityTeam group = GetRepository<CapabilityTeam>().Get(groupId);
-                List<VotingPeriod> periods =
-                    GetRepository<VotingPeriod>().Get(group).OrderByDescending(p => p.Id).ToList();
+                var periods =
+                    GetRepository<VotingPeriod>()
+                        .Get()
+                        .Where(votingPeriod => votingPeriod.Meeting.Group.Id == groupId)
+                        .OrderByDescending(p => p.Id)
+                        .ToList();
                 VotingResultsViewModel model = new VotingResultsViewModel
                 {
                     GroupName = group.Name,
@@ -175,13 +179,13 @@ namespace Nato.Cms.App.Web.Controllers
             };
             if (UsersEntityCanVote())
             {
-                List<VotingPeriod> activePeriod = GetRepository<VotingPeriod>().Get(group).Where(v => v.Active).ToList();
-                if (activePeriod.Any())
+                var activePeriod = GetRepository<VotingPeriod>().Get(group.CurrentMeeting);
+                if (activePeriod.Active)
                 {
                     model.Movements = GetVoteableSections();
 
                     var documentVotingPeriodsRequiringvotes =
-                        GetDocumentVotingPeriodsRequiringvotes(activePeriod.First());
+                        GetDocumentVotingPeriodsRequiringvotes(activePeriod);
 
                     model.Documents = documentVotingPeriodsRequiringvotes.ToDictionary(
                         k => k.Revision.Id,
