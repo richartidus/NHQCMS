@@ -26,15 +26,19 @@ namespace Nato.Cms.App.Web.Models.Users
 
         /// <summary>
         /// Gets or sets the users NATO Rank.
-        /// Only used for views; controllers need to bind this to the RankTitleId property.
         /// </summary>
+        /// <remarks>
+        /// Only used for views; controllers need to bind this to the <see cref="User.NatoRankTitle"/> property.
+        /// </remarks>
         [DisplayName("Rank")]
         public int? RankId { get; set; }
 
         /// <summary>
         /// Gets or sets the users title.
-        /// Only used for views; controllers need to bind this to the RankTitleId property.
         /// </summary>
+        /// <remarks>
+        /// Only used for views; controllers need to bind this to the <see cref="User.NatoRankTitle"/> property.
+        /// </remarks>
         [DisplayName("Title")]
         public int? TitleId { get; set; }
 
