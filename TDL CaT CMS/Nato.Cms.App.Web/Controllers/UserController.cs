@@ -839,6 +839,12 @@ namespace Nato.Cms.App.Web.Controllers
                     .OrderBy(title => title.Name),
                 "Id",
                 "Name");
+            model.NatoGradesCivilian = new SelectList(
+                GetRepository<NatoRankTitle>().Get()
+                    .Where(titleRank => titleRank.RankOrTitle == RankTitle.NatoGradeCivilian)
+                    .OrderBy(title => title.Name),
+                "Id",
+                "Name");
 
             model.Countries = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
