@@ -65,9 +65,13 @@ namespace Nato.Cms.Domain.Models
             VotingAssociationDate = NewVotingAssociationEnd;
         }
 
-        public void ActivatePeriod()
+        /// <summary>
+        /// Return a boolean value as to whether the voting period is active.
+        /// </summary>
+        /// <returns>Boolean value indicating whether the voting period is active.</returns>
+        private bool VotingPeriodIsActive()
         {
-            Active = true;
+            return DateTime.UtcNow < PeriodEnd && DateTime.UtcNow > PeriodStart;
         }
     }
 }

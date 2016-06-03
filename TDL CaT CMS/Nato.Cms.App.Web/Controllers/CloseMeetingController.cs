@@ -397,8 +397,6 @@ namespace Nato.Cms.App.Web.Controllers
                 dates.VotingAssociationEndDate,
                 dates.MeetingId);
 
-            newVotingPeriod.ActivatePeriod();
-
             GetRepository<VotingPeriod>().Save(newVotingPeriod);
 
             AddDocumentsToVotingPeriod(newVotingPeriod);

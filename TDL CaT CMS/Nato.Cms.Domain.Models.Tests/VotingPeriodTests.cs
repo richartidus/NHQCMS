@@ -52,8 +52,6 @@ namespace Nato.Cms.Domain.Models.Tests
 
             VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1, 1);
 
-            votePeriod.ActivatePeriod();
-
             Assert.IsTrue(votePeriod.Active);
         }
 
