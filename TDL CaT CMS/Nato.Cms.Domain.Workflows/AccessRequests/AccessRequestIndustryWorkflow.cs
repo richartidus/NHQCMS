@@ -127,11 +127,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         public override void CreateRequest(IAccessRequest request)
         {
-            User = GetUserFromRequest(request);
-            UnitOfWork.GetRepository<User>().Save(User);
+            var user = GetUserFromRequest(request);
+            UnitOfWork.GetRepository<User>().Save(user);
 
-            Account = GetAccountFromRequestAndUser(request);
-            UnitOfWork.GetRepository<Account>().Save(Account);
+            CreateRequestForExistingUser(request, user);
         }
 
         /// <summary>
