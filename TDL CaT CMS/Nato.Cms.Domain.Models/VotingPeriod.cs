@@ -40,22 +40,9 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="VotingPeriod"/> class.
-        /// </summary>
-        protected VotingPeriod()
-        {
-        }
-
-        /// <summary>
         /// Gets a string representation of the status of the voting period.
         /// </summary>
-        public string Status
-        {
-            get
-            {
-                return GetStatusForVotingPeriod();
-            }
-        }
+        public string Status => GetStatusForVotingPeriod();
 
         /// <summary>
         /// Gets the start date of the Voting Period.
@@ -77,13 +64,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets a value indicating whether the Voting Period is active.
         /// </summary>
-        public bool Active
-        {
-            get
-            {
-                return VotingPeriodIsActive();
-            }
-        }
+        public bool Active => VotingPeriodIsActive();
 
         /// <summary>
         /// Gets the foreign key for the Meeting.
@@ -130,7 +111,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>Boolean value indicating whether the voting period is active.</returns>
         private bool VotingPeriodIsActive()
         {
-            return DateTime.UtcNow < PeriodEnd && DateTime.UtcNow > PeriodStart;
+            return DateTime.UtcNow > PeriodStart && DateTime.UtcNow < PeriodEnd;
         }
 
         /// <summary>
