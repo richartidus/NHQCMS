@@ -31,6 +31,7 @@ namespace Nato.Cms.App.Web.Models.Users
             Status = user.Status;
             SubStatus = user.SubStatus;
             RankTitle = user.NatoRankTitle.Name;
+            NatoGrade = user.NatoGrade?.Name;
             MilitaryServiceId = user.MilitaryService?.Id;
             MilitaryService = user.MilitaryService?.Name;
             LastName = user.LastName;
@@ -80,6 +81,15 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </remarks>
         [DisplayName("Rank / Title")]
         public string RankTitle { get; private set; }
+
+        /// <summary>
+        /// Gets the NATO grade of the user.
+        /// </summary>
+        /// /// <remarks>
+        /// This field cannot be updated and is used for views only.
+        /// </remarks>
+        [DisplayName("NATO Grade")]
+        public string NatoGrade { get; private set; }
 
         /// <summary>
         /// Gets the Military Service of the user.
