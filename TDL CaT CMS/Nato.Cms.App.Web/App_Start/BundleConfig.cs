@@ -127,7 +127,7 @@ namespace Nato.Cms.App.Web
                     "~/Content/bootstrap-datetimepicker.css"));
 
             bundles.Add(
-                new ScriptBundle("~/bundles/sprintf.js")
+                new ScriptBundle("~/bundles/sprintfjs")
                 .Include("~/Scripts/sprintf.js-1.0.3/src/sprintf.js"));
 
             bundles.Add(
