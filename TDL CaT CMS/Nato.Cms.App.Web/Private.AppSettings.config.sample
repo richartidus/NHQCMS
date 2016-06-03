@@ -18,7 +18,7 @@ It must contain the following appSettings.
 
   <!-- Uploaded resource settings -->
   <!-- Changing these values will cause images to be deleted when using Web Deploy to
-	upgrade the CMS IIS package. -->
+  upgrade the CMS IIS package. -->
   <add key="GroupLogoRelativeFolder" value="~/Content/img/GroupLogos" />
   <add key="ImsHeaderLogoRelativeFolder" value="~/Content/img/ImsHeaderLogo" />
 

@@ -4,9 +4,18 @@ using Nato.Cms.App.Web.Helpers;
 
 namespace Nato.Cms.App.Web
 {
+    /// <summary>
+    /// Bundle management.
+    /// </summary>
     public class BundleConfig
     {
-        // For more information on bundling, visit http://go.microsoft.com/fwlink/?LinkId=301862
+        /// <summary>
+        /// Registers bundles.
+        /// </summary>
+        /// <remarks>
+        /// For more information on bundling, visit http://go.microsoft.com/fwlink/?LinkId=301862
+        /// </remarks>
+        /// <param name="bundles">Bundle collection to add to.</param>
         public static void RegisterBundles(BundleCollection bundles)
         {
 #if (DEBUG == false)
