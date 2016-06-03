@@ -39,6 +39,15 @@ namespace Nato.Cms.App.Web.Models.Users
         public int? TitleId { get; set; }
 
         /// <summary>
+        /// Gets or sets the users NATO Grade.
+        /// </summary>
+        /// <remarks>
+        /// Only used for views; controllers need to bind this to the <see cref="User.NatoRankTitle"/> property.
+        /// </remarks>
+        [DisplayName("NATO Grade")]
+        public int? NatoGradeCivilianId { get; set; }
+
+        /// <summary>
         /// Gets or sets the last name of the user.
         /// </summary>
         [Required]
@@ -181,5 +190,10 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the list of titles for the title drop-down.
         /// </summary>
         public SelectList Titles { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of NATO grades for the NATO grade drop-down.
+        /// </summary>
+        public SelectList NatoGradesCivilian { get; set; }
     }
 }

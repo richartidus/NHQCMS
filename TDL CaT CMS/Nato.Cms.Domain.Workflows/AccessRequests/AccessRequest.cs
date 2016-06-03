@@ -62,6 +62,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public int? TitleId { get; set; }
 
         /// <summary>
+        /// Gets or sets the users NATO Grade.
+        /// </summary>
+        /// <remarks>
+        /// Only used for views; controllers need to bind this to the <see cref="User.NatoRankTitle"/> property.
+        /// </remarks>
+        public int? NatoGradeCivilianId { get; set; }
+
+        /// <summary>
         /// Gets or sets the last name of the user.
         /// </summary>
         public string LastName { get; set; }
