@@ -82,10 +82,10 @@ namespace Nato.Cms.Domain.Models.Extensions
         }
 
         /// <summary>
-        /// Gets a list of nations which have an active Head of Delegation within the group.
+        /// Gets a list of document owners which have an active Head of Delegation within the group.
         /// </summary>
-        /// <param name="group">The group to get nations with HoDs.</param>
-        /// <returns>List of nations which have an active Head of Delegation.</returns>
+        /// <param name="group">The group to get document owners with HoDs.</param>
+        /// <returns>List of document owners which have an active Head of Delegation.</returns>
         public static IEnumerable<DocumentOwner> GetDocumentOwnersWithActiveHods(this Group group)
         {
             var documentOwners = group.Accounts
@@ -99,11 +99,11 @@ namespace Nato.Cms.Domain.Models.Extensions
         }
 
         /// <summary>
-        /// Gets a list of active Head of Delegation users, based on the nation provided.
+        /// Gets a list of active Head of Delegation users, based on the document owner provided.
         /// </summary>
         /// <param name="group">Group to retrieve Head of Delegation users for.</param>
         /// <param name="participatingEntity">Participating to retrieve Head of Delegation users for.</param>
-        /// <returns>Active Head of Delegation users, based on the nation provided.</returns>
+        /// <returns>Active Head of Delegation users, based on the document owner provided.</returns>
         public static IEnumerable<User> GetHeadOfDelegations(this Group group, DocumentOwner participatingEntity)
         {
             var headOfDelegationAccounts = group.Accounts
@@ -136,12 +136,12 @@ namespace Nato.Cms.Domain.Models.Extensions
 
         /// <summary>
         /// Returns a boolean value indicating whether the group has an Active <see cref="Role.NatoHeadOfDelegation"/> of a specified
-        /// nation.
+        /// document owner.
         /// </summary>
-        /// <param name="group">The group to get nations with HoDs.</param>
+        /// <param name="group">The group to get document owners with HoDs.</param>
         /// <param name="documentOwner">The Document Owner that the HoDs must be for.</param>
         /// <returns>Boolean value indicating whether the group has an Active <see cref="Role.NatoHeadOfDelegation"/> of a specified
-        /// nation.</returns>
+        /// document owner.</returns>
         public static bool HasActiveHod(this Group group, DocumentOwner documentOwner)
         {
             return GetDocumentOwnersWithActiveHods(group).Contains(documentOwner);
