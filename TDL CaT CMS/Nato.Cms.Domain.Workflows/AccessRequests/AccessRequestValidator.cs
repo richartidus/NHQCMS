@@ -31,6 +31,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorTitleRequired = "Title is required.";
 
         /// <summary>
+        /// Error shown when <see cref="IAccessRequest.NatoGradeCivilianId"/> is required but not selected.
+        /// </summary>
+        public const string ErrorNatoGradeRequired = "NATO Grade is required.";
+
+        /// <summary>
         /// Error shown when organisation is required but missing.
         /// </summary>
         public const string ErrorOrganisationRequired = "Organisation is required.";
@@ -489,6 +494,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 case SubStatuses.Civilian:
                     ValidateTitleField();
+                    ValidateNatoGradeCivilianField();
                     break;
                 case SubStatuses.Military:
                     ValidateMilitaryServiceField();
@@ -549,6 +555,17 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             if (_accessRequest.TitleId == null)
             {
                 _result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.TitleId), ErrorTitleRequired);
+            }
+        }
+
+        /// <summary>
+        /// Validate the NATO Grade (civilian) field to make sure it is required.
+        /// </summary>
+        private void ValidateNatoGradeCivilianField()
+        {
+            if (_accessRequest.TitleId == null)
+            {
+                _result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.NatoGradeCivilianId), ErrorNatoGradeRequired);
             }
         }
     }
