@@ -47,7 +47,7 @@ $(document).ajaxComplete(function (event, xhr, options) {
     ///<summary>Performs checks after an AJAX request completes.</summary>
     ///<param name="event">Contains the event object.</param>
     ///<param name="xhr">Contains the XMLHttpRequest object.</param>
-    ///<param name="AjaxOptions">Contains the options used in the AJAX request.</param>
+    ///<param name="options">Contains the options used in the AJAX request.</param>
 
     // Check for 401 Unauthorized errors.
     ajaxHelpers.handleUnauthorized(xhr);
