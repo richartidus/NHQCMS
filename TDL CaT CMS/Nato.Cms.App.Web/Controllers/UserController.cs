@@ -952,6 +952,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var rankOrTitle = GetRepository<NatoRankTitle>().Get(GetRankTitleId(model));
 
+            var natoGrade = default(NatoRankTitle);
+            if (model.NatoGradeCivilianId.HasValue)
+            {
+                natoGrade = GetRepository<NatoRankTitle>().Get(model.NatoGradeCivilianId.Value);
+            }
+
             if (model.SubStatus == SubStatuses.Military)
             {
                 var militaryService = model.MilitaryServiceId != null
@@ -970,6 +976,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.SubStatus = model.SubStatus;
 
             user.NatoRankTitle = rankOrTitle;
+            user.NatoGrade = natoGrade;
             user.LastName = model.LastName;
             user.FirstName = model.FirstName;
 
