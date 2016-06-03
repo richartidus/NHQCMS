@@ -109,9 +109,8 @@ namespace Nato.Cms.App.Web.Controllers
                 CapabilityTeam group = GetRepository<CapabilityTeam>().Get(groupId);
                 var periods =
                     GetRepository<VotingPeriod>()
-                        .Get()
-                        .Where(votingPeriod => votingPeriod.Meeting.Group.Id == groupId)
-                        .OrderByDescending(p => p.Id)
+                        .Get(group)
+                        .OrderByDescending(period => period.Id)
                         .ToList();
                 VotingResultsViewModel model = new VotingResultsViewModel
                 {
