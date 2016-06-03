@@ -37,7 +37,7 @@ var ajaxHelpers = {
         ///<summary>Checks whether a 401 Unauthorized has been received. If so then page is refreshed to force login page to be displayed.</summary>
         ///<param name="xhr">Contains the XMLHttpRequest object.</param>
 
-        if (xhr.status == 401) {
+        if (xhr.status === 401) {
             location.reload();
         }
     }
