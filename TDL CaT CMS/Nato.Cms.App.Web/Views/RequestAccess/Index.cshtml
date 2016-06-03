@@ -46,6 +46,12 @@
                 @Html.ValidationMessageFor(model => model.TitleId)
             </div>
 
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.NatoGradeCivilianId)
+                @Html.DropDownListFor(model => model.NatoGradeCivilianId, Model.NatoGradesCivilian, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.NatoGradeCivilianId)
+            </div>
+
             <div class="form-group">
                 @Html.LabelFor(model => model.LastName)
                 @Html.TextBoxFor(model => model.LastName, new { @class = "form-control" })
@@ -226,6 +232,7 @@
                 subStatus: $("#@Html.IdFor(model => model.SubStatus)"),
                 rank: $("#@Html.IdFor(model => model.RankId)"),
                 title: $("#@Html.IdFor(model => model.TitleId)"),
+                natoGradeCivilian: $("#@Html.IdFor(model => model.NatoGradeCivilianId)"),
                 nationality: $("#@Html.IdFor(model => model.NationId)"),
                 officeSymbol: $("#@Html.IdFor(model => model.OfficeSymbolId)"),
                 natoOrganisation: $("#@Html.IdFor(model => model.OrganisationId)"),

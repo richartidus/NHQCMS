@@ -34,6 +34,7 @@ CoreUserDetailsFormHandler.prototype.validateInputFields = function () {
         "subStatus",
         "rank",
         "title",
+        "natoGradeCivilian",
         "organisation",
         "position",
         "militaryService"
@@ -48,6 +49,7 @@ CoreUserDetailsFormHandler.prototype.showInputsWithValues = function () {
         this.inputFields.subStatus,
         this.inputFields.rank,
         this.inputFields.title,
+        this.inputFields.natoGradeCivilian,
         this.inputFields.organisation,
         this.inputFields.position,
         this.inputFields.militaryService
@@ -73,6 +75,7 @@ CoreUserDetailsFormHandler.prototype.onStatusChange = function () {
     var inputsToHide = [
         this.inputFields.rank,
         this.inputFields.title,
+        this.inputFields.natoGradeCivilian,
         this.inputFields.subStatus,
         this.inputFields.militaryService];
     if (selectedStatus === Enum.Statuses.NATO || isNaN(selectedStatus)) {
@@ -115,6 +118,7 @@ CoreUserDetailsFormHandler.prototype.onSubStatusChange = function () {
     var inputsToHide = [
         this.inputFields.rank,
         this.inputFields.title,
+        this.inputFields.natoGradeCivilian,
         this.inputFields.militaryService
     ];
     inputHelpers.hideInputs(inputsToHide);
@@ -128,6 +132,7 @@ CoreUserDetailsFormHandler.prototype.onSubStatusChange = function () {
             break;
         case Enum.SubStatuses.Civilian:
             inputHelpers.showAndRequireInput(this.inputFields.title);
+            inputHelpers.showAndRequireInput(this.inputFields.natoGradeCivilian);
             break;
     }
 }
