@@ -24,7 +24,6 @@ namespace Nato.Cms.Domain.Models
             PeriodStart = start;
             PeriodEnd = end;
             MeetingId = meetingId;
-            Active = false;
         }
 
         [DisplayName("Period Start")]
@@ -38,7 +37,16 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         public virtual DateTime VotingAssociationDate { get; private set; }
 
-        public bool Active { get; private set; }
+        /// <summary>
+        /// Gets a value indicating whether the Voting Period is active.
+        /// </summary>
+        public bool Active
+        {
+            get
+            {
+                return VotingPeriodIsActive();
+            }
+        }
 
         [ForeignKey("Meeting")]
         public int MeetingId { get; private set; }
