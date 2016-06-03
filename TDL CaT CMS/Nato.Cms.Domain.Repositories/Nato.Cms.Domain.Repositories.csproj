@@ -937,6 +937,10 @@
     <Compile Include="Migrations\201605171629255_AddOfficeSymbolToUser.Designer.cs">
       <DependentUpon>201605171629255_AddOfficeSymbolToUser.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201606031503406_AddNatoGradeToUser.cs" />
+    <Compile Include="Migrations\201606031503406_AddNatoGradeToUser.Designer.cs">
+      <DependentUpon>201606031503406_AddNatoGradeToUser.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1796,6 +1800,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201605171629255_AddOfficeSymbolToUser.resx">
       <DependentUpon>201605171629255_AddOfficeSymbolToUser.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201606031503406_AddNatoGradeToUser.resx">
+      <DependentUpon>201606031503406_AddNatoGradeToUser.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
