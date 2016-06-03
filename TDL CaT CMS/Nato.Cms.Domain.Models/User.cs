@@ -46,6 +46,11 @@ namespace Nato.Cms.Domain.Models
         private const string RemoveWhitespaceRegularExpression = @"\s+";
 
         /// <summary>
+        /// Member variable for the <see cref="NatoGrade"/> property.
+        /// </summary>
+        private NatoRankTitle _natoGrade;
+
+        /// <summary>
         /// Member variable for <see cref="AdditionalEmail"/> property
         /// </summary>
         private string _additionalEmail;
@@ -663,6 +668,28 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets the NATO rank (or title) the user has.
         /// </summary>
         public virtual NatoRankTitle NatoRankTitle { get; set; }
+
+        /// <summary>
+        /// Gets or sets the NATO Grade for the user.
+        /// </summary>
+        public virtual NatoRankTitle NatoGrade
+        {
+            get
+            {
+                return _natoGrade;
+            }
+
+            set
+            {
+                if (value != null
+                    && value.RankOrTitle != RankTitle.NatoGradeCivilian)
+                {
+                    throw new ArgumentException($"{nameof(NatoGrade.RankOrTitle)} must be a NATO grade.", nameof(NatoGrade));
+                }
+
+                _natoGrade = value;
+            }
+        }
 
         /// <summary>
         /// Gets or sets the users nationality.
