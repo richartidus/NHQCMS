@@ -42,87 +42,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Activates a users account.
-        /// </summary>
-        /// <param name="invoker">The user performing the activation.</param>
-        /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
-        public override void Activate(User invoker, Role? actualRole = null)
-        {
-            CheckInvokerCanPerformAction(invoker, Role.GroupManager);
-            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
-
-            ManagerUpdateAccountUserType(actualRole);
-            Account.Activated = true;
-
-            if (!UserHasMembershipAccount())
-            {
-                CreateCreationToken();
-            }
-            else
-            {
-                ActivateAccount();
-            }
-
-            UnitOfWork.GetRepository<User>().Save(User);
-            UnitOfWork.GetRepository<Account>().Save(Account);
-        }
-
-        /// <summary>
-        /// Checks if a manager needs to set an actual user type and updates it if necessary.
-        /// </summary>
-        /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
-        private void ManagerUpdateAccountUserType(Role? actualUserType)
-        {
-            if (ManagerNeedsToSetActualUserType())
-            {
-                if (actualUserType == null)
-                {
-                    throw new ArgumentException("Actual role needs to be defined.");
-                }
-
-                Account.Role = GetNatoOrLimitedRole(User.Nationality, (Role)actualUserType);
-            }
-        }
-
-        /// <summary>
-        /// Checks to see if a HoD approved the request to verify that they were able to set an actual user type.
-        /// </summary>
-        /// <returns>True if a manager needs to set a user type, false if a HoD set a user type.</returns>
-        private bool ManagerNeedsToSetActualUserType()
-        {
-            return Account.Approved == false;
-        }
-
-        /// <summary>
-        /// Marks an account as approved by heads of delegation, sets status to awaiting manager activation and notifies managers.
-        /// </summary>
-        /// <param name="invoker">The user performing the approval.</param>
-        /// <param name="actualRole">The actual role of the access request.</param>
-        public override void Approve(User invoker, Role actualRole)
-        {
-            CheckInvokerCanPerformAction(invoker, GetNatoOrLimitedHod(Account.Role));
-            CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
-
-            Account.Role = GetNatoOrLimitedRole(User.Nationality, actualRole);
-            Account.Approved = true;
-            Account.Status = Account.AccountStatus.AwaitingActivation;
-            UnitOfWork.GetRepository<Account>().Save(Account);
-
-            var usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group)
-                .Select(account => account.User);
-            foreach (var userToNotify in usersToNotify)
-            {
-                _notificationService.SendNotification(
-                    userToNotify,
-                    Account.Group,
-                    Notification.Categories.Action,
-                    $"A Head of Delegation has approved {User.FirstName} {User.LastName}'s access request for the group {Account.Group.Name}. A manager must now activate or reject the access request.",
-                    "User",
-                    "Pending");
-            }
-        }
-
-        /// <summary>
         /// Stores a new <see cref="Account"/> for a new user in the database ready for approval.
         /// </summary>
         /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
@@ -176,25 +95,58 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Retrieve the users that are to be sent notifications.
+        /// Marks an account as approved by heads of delegation, sets status to awaiting manager activation and notifies managers.
         /// </summary>
-        /// <returns>The users that are to be sent notification in regards to the access request.</returns>
-        private IEnumerable<User> RetrieveUsersForNotification()
+        /// <param name="invoker">The user performing the approval.</param>
+        /// <param name="actualRole">The actual role of the access request.</param>
+        public override void Approve(User invoker, Role actualRole)
         {
-            var users = default(IEnumerable<User>);
-            switch (Account.Status)
+            CheckInvokerCanPerformAction(invoker, GetNatoOrLimitedHod(Account.Role));
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
+
+            Account.Role = GetNatoOrLimitedRole(User.Nationality, actualRole);
+            Account.Approved = true;
+            Account.Status = Account.AccountStatus.AwaitingActivation;
+            UnitOfWork.GetRepository<Account>().Save(Account);
+
+            var usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group)
+                .Select(account => account.User);
+            foreach (var userToNotify in usersToNotify)
             {
-                case Account.AccountStatus.AwaitingApproval:
-                    users = Account.Group.GetHeadOfDelegations(Account.User.GetParticipatingEntity());
-                    break;
-                case Account.AccountStatus.AwaitingActivation:
-                    users = Account.Group.GetGroupManagers();
-                    break;
-                default:
-                    throw new InvalidAccountStatusException("Account is not in the required state.");
+                _notificationService.SendNotification(
+                    userToNotify,
+                    Account.Group,
+                    Notification.Categories.Action,
+                    $"A Head of Delegation has approved {User.FirstName} {User.LastName}'s access request for the group {Account.Group.Name}. A manager must now activate or reject the access request.",
+                    "User",
+                    "Pending");
+            }
+        }
+
+        /// <summary>
+        /// Activates a users account.
+        /// </summary>
+        /// <param name="invoker">The user performing the activation.</param>
+        /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
+        public override void Activate(User invoker, Role? actualRole = null)
+        {
+            CheckInvokerCanPerformAction(invoker, Role.GroupManager);
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
+
+            ManagerUpdateAccountUserType(actualRole);
+            Account.Activated = true;
+
+            if (!UserHasMembershipAccount())
+            {
+                CreateCreationToken();
+            }
+            else
+            {
+                ActivateAccount();
             }
 
-            return users;
+            UnitOfWork.GetRepository<User>().Save(User);
+            UnitOfWork.GetRepository<Account>().Save(Account);
         }
 
         /// <summary>
@@ -237,6 +189,54 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
             return Account.AccountStatus.AwaitingApproval;
+        }
+
+        /// <summary>
+        /// Checks if a manager needs to set an actual user type and updates it if necessary.
+        /// </summary>
+        /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
+        private void ManagerUpdateAccountUserType(Role? actualUserType)
+        {
+            if (ManagerNeedsToSetActualUserType())
+            {
+                if (actualUserType == null)
+                {
+                    throw new ArgumentException("Actual role needs to be defined.");
+                }
+
+                Account.Role = GetNatoOrLimitedRole(User.Nationality, (Role)actualUserType);
+            }
+        }
+
+        /// <summary>
+        /// Checks to see if a HoD approved the request to verify that they were able to set an actual user type.
+        /// </summary>
+        /// <returns>True if a manager needs to set a user type, false if a HoD set a user type.</returns>
+        private bool ManagerNeedsToSetActualUserType()
+        {
+            return Account.Approved == false;
+        }
+
+        /// <summary>
+        /// Retrieve the users that are to be sent notifications.
+        /// </summary>
+        /// <returns>The users that are to be sent notification in regards to the access request.</returns>
+        private IEnumerable<User> RetrieveUsersForNotification()
+        {
+            var users = default(IEnumerable<User>);
+            switch (Account.Status)
+            {
+                case Account.AccountStatus.AwaitingApproval:
+                    users = Account.Group.GetHeadOfDelegations(Account.User.GetParticipatingEntity());
+                    break;
+                case Account.AccountStatus.AwaitingActivation:
+                    users = Account.Group.GetGroupManagers();
+                    break;
+                default:
+                    throw new InvalidAccountStatusException("Account is not in the required state.");
+            }
+
+            return users;
         }
 
         /// <summary>
