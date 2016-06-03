@@ -4,12 +4,18 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Nato.Cms.Domain.Models
 {
+    /// <summary>
+    /// Represents a voting period for a meeting.
+    /// </summary>
     public class VotingPeriod : DataStoreEntityBase
     {
-        protected VotingPeriod()
-        {
-        }
-
+        /// <summary>
+        /// Initializes a new instance of the <see cref="VotingPeriod"/> class.
+        /// </summary>
+        /// <param name="start">The start date of the Voting Period.</param>
+        /// <param name="end">The end date of the Voting Period.</param>
+        /// <param name="votingAssociationDate">The Voting Association End date of the Voting Period.</param>
+        /// <param name="meetingId">The unique identifier for the Meeting that the Voting Period is being raised for.</param>
         public VotingPeriod(DateTime start, DateTime end, DateTime votingAssociationDate, int meetingId)
         {
             PeriodStart = start;
@@ -18,6 +24,13 @@ namespace Nato.Cms.Domain.Models
             MeetingId = meetingId;
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="VotingPeriod"/> class.
+        /// </summary>
+        /// <param name="start">The start date of the Voting Period.</param>
+        /// <param name="end">The end date of the Voting Period.</param>
+        /// <param name="meetingId">The unique identifier for the Meeting that the Voting Period is being raised for.</param>
+        /// <param name="id">The unique identifier for the existing Voting Period.</param>
         public VotingPeriod(DateTime start, DateTime end, int meetingId, int id)
             : base(id)
         {
@@ -26,14 +39,27 @@ namespace Nato.Cms.Domain.Models
             MeetingId = meetingId;
         }
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="VotingPeriod"/> class.
+        /// </summary>
+        protected VotingPeriod()
+        {
+        }
+
+        /// <summary>
+        /// Gets the start date of the Voting Period.
+        /// </summary>
         [DisplayName("Period Start")]
         public DateTime PeriodStart { get; private set; }
 
+        /// <summary>
+        /// Gets the end date of the Voting Period.
+        /// </summary>
         [DisplayName("Period End")]
         public DateTime PeriodEnd { get; private set; }
 
         /// <summary>
-        /// The cut-off date for a document being allowed into a Meeting's Voting Period.
+        /// Gets the cut-off date for a document being allowed into a Meeting's Voting Period.
         /// </summary>
         public virtual DateTime VotingAssociationDate { get; private set; }
 
@@ -48,16 +74,30 @@ namespace Nato.Cms.Domain.Models
             }
         }
 
+        /// <summary>
+        /// Gets the foreign key for the Meeting.
+        /// </summary>
         [ForeignKey("Meeting")]
         public int MeetingId { get; private set; }
 
+        /// <summary>
+        /// Gets or sets the Meeting that the Voting Period is being raised for.
+        /// </summary>
         public virtual Meeting Meeting { get; set; }
 
+        /// <summary>
+        /// Change the <see cref="PeriodStart"/> value.
+        /// </summary>
+        /// <param name="newDate">The new value to change the <see cref="PeriodStart"/> property to.</param>
         public void ChangePeriodStart(DateTime newDate)
         {
             PeriodStart = newDate;
         }
 
+        /// <summary>
+        /// Change the <see cref="PeriodEnd"/> value.
+        /// </summary>
+        /// <param name="newDate">The new value to change the <see cref="PeriodEnd"/> property to.</param>
         public void ChangePeriodEnd(DateTime newDate)
         {
             PeriodEnd = newDate;
@@ -67,10 +107,10 @@ namespace Nato.Cms.Domain.Models
         /// Change the VotingAssociationEnd date.
         /// Changes the time to be at the end of the day.
         /// </summary>
-        /// <param name="NewVotingAssociationEnd">The new date.</param>
-        public void ChangeVotingAssociationEnd(DateTime NewVotingAssociationEnd)
+        /// <param name="newVotingAssociationDate">The new date.</param>
+        public void ChangeVotingAssociationEnd(DateTime newVotingAssociationDate)
         {
-            VotingAssociationDate = NewVotingAssociationEnd;
+            VotingAssociationDate = newVotingAssociationDate;
         }
 
         /// <summary>
