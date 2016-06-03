@@ -179,8 +179,8 @@ namespace Nato.Cms.App.Web.Controllers
             };
             if (UsersEntityCanVote())
             {
-                var activePeriod = GetRepository<VotingPeriod>().Get(group.CurrentMeeting);
-                if (activePeriod.Active)
+                var activePeriod = GetRepository<VotingPeriod>().GetByMeeting(group.CurrentMeeting);
+                if (activePeriod != null && activePeriod.Active)
                 {
                     model.Movements = GetVoteableSections();
 
@@ -608,7 +608,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 StartDate = votePeriod.PeriodStart,
                 EndDate = votePeriod.PeriodEnd,
-                Status = votePeriod.Active ? "Active" : "Closed",
+                Status = votePeriod.Status,
                 Id = votePeriod.Id,
                 MeetingId = votePeriod.MeetingId,
                 MeetingNumber = votePeriod.Meeting.Number,

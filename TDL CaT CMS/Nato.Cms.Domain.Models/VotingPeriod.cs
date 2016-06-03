@@ -47,6 +47,17 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets a string representation of the status of the voting period.
+        /// </summary>
+        public string Status
+        {
+            get
+            {
+                return GetStatusForVotingPeriod();
+            }
+        }
+
+        /// <summary>
         /// Gets the start date of the Voting Period.
         /// </summary>
         [DisplayName("Period Start")]
@@ -120,6 +131,25 @@ namespace Nato.Cms.Domain.Models
         private bool VotingPeriodIsActive()
         {
             return DateTime.UtcNow < PeriodEnd && DateTime.UtcNow > PeriodStart;
+        }
+
+        /// <summary>
+        /// Return a string representation of the status of the voting period.
+        /// </summary>
+        /// <returns>String representation of the status of the voting period.</returns>
+        private string GetStatusForVotingPeriod()
+        {
+            var status = "Closed";
+            if (DateTime.UtcNow < PeriodStart)
+            {
+                status = "Pending";
+            }
+            else if (DateTime.UtcNow < PeriodEnd)
+            {
+                status = "Active";
+            }
+
+            return status;
         }
     }
 }
