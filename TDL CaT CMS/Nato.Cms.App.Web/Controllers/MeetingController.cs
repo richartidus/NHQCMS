@@ -575,7 +575,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GetRepository<VotingPeriod>().Save(votingPeriod);
                 view = RedirectToAction("Index", new { id = viewModel.GroupId });
             }
-            catch (ModelInvalidException ex)
+            catch (ModelInvalidException)
             {
                 view = RedirectToAction("ErrorWithVotingDates", viewModel);
             }
