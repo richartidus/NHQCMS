@@ -123,8 +123,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Stores an access request in the database ready for approval.
+        /// Stores a new <see cref="Account"/> for a new user in the database ready for approval.
         /// </summary>
+        /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
         public override void CreateRequest(IAccessRequest request)
         {
             var user = GetUserFromRequest(request);
@@ -137,6 +138,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Stores a new <see cref="Account"/> for an existing user in the database ready for approval.
         /// </summary>
         /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
+        /// <param name="user">The user to create the <see cref="Account"/> for.</param>
         public override void CreateRequestForExistingUser(IAccessRequest request, User user)
         {
             User = user;
