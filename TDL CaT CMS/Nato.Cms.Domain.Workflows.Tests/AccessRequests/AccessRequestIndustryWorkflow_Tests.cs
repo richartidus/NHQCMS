@@ -1,22 +1,21 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Workflows.AccessRequests;
-using Nato.Cms.Domain.Repositories;
 using Moq;
-using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Workflows.Tests.AccessRequests;
-using System.Net.Mail;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using System;
+using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
-namespace Nato.Cms.Domain.Workflows.Tests
+namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
     /// <summary>
     /// Tests for the <see cref="AccessRequestIndustryWorkflow"/> class.
@@ -448,6 +447,10 @@ namespace Nato.Cms.Domain.Workflows.Tests
             Assert.IsTrue(activatedAccount.Activated);
         }
 
+        /// <summary>
+        /// Ensures that when the <see cref="AccessRequestIndustryWorkflow.Activate(User, Role?)"/> method
+        /// is called, the user is notified.
+        /// </summary>
         [TestMethod]
         public void Activate_UponCall_NotifiesUser()
         {
