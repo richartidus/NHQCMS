@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.Helpers
             var modelErrors = new Dictionary<string, string>();
             if (model.VotingAssociationEndDate >= model.VotingPeriodEndDate)
             {
-                modelErrors.Add(nameof(model.VotingAssociationEndDate), "Voting Association End Date must be after the Period End Date.");
+                modelErrors.Add(nameof(model.VotingAssociationEndDate), "Voting Association End Date must be before the Period End Date.");
             }
 
             if (model.VotingPeriodEndDate <= Meeting.Start)
