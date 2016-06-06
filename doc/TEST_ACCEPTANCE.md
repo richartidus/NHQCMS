@@ -744,9 +744,9 @@ Step | Action | Expected Results | Success (Y/N)
 11 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
 12 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.4 Request Access as a Head of Delegation
+#### 2.1.4 Request Access as a National Head of Delegation
 
-Ensure a new user can request access to the system as a Head of Delegation.
+Ensure a new user can request access to the system as a national Head of Delegation.
 
 > Prerequisites:
 > - User must be logged out of the system.
