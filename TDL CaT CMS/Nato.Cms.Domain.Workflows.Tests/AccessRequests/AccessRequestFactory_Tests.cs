@@ -25,7 +25,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
 
-            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestNationalWorkflow));
         }
 
         /// <summary>
@@ -38,7 +38,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
 
-            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestNationalWorkflow));
         }
 
         /// <summary>
@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
 
-            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestNationalWorkflow));
         }
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
 
-            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestNationalWorkflow));
         }
 
         /// <summary>

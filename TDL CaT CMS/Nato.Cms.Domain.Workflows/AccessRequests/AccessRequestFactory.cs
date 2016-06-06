@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
             else
             {
-                workflow = new AccessRequestUserHodWorkflow(unitOfWork, urlService, mailHandler, account);
+                workflow = new AccessRequestNationalWorkflow(unitOfWork, urlService, mailHandler, account);
             }
 
             return workflow;

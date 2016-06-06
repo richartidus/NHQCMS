@@ -548,14 +548,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Gets an instance of <see cref="AccessRequestUserHodWorkflow"/> with mocked repositories.
+        /// Gets an instance of <see cref="AccessRequestNationalWorkflow"/> with mocked repositories.
         /// </summary>
         /// <param name="account">Account to use in the work flow.</param>
         /// <returns>Object containing work flow and the mocked repositories it was created with.</returns>
         private static WorkflowWithMockedRepos GetUserHodWorkflowWithMocks(Account account = null)
         {
             var workflowTestObject = AccessRequestTestShared.GetPreparedReposForMockWorkflow();
-            workflowTestObject.Workflow = new AccessRequestUserHodWorkflow(
+            workflowTestObject.Workflow = new AccessRequestNationalWorkflow(
                 workflowTestObject.MockUnitOfWork.Object,
                 workflowTestObject.MockUrlService.Object,
                 workflowTestObject.MockMailHandler.Object,

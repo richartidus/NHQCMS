@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     /// <summary>
     /// Work flow for dealing with access requests for standard users.
     /// </summary>
-    public class AccessRequestUserHodWorkflow : AccessRequestBaseWorkflow
+    public class AccessRequestNationalWorkflow : AccessRequestBaseWorkflow
     {
         /// <summary>
         /// Creates a new work flow to handle access requests for standard users.
@@ -24,7 +24,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
-        public AccessRequestUserHodWorkflow(
+        public AccessRequestNationalWorkflow(
             UnitOfWork unitOfWork,
             IUrlService urlService,
             IMailHandler mailHandler,
