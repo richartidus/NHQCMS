@@ -40,6 +40,14 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="VotingPeriod"/> class.
+        /// </summary>
+        /// <remarks>Used by Entity Framework.</remarks>
+        protected VotingPeriod()
+        {
+        }
+
+        /// <summary>
         /// Gets a string representation of the status of the voting period.
         /// </summary>
         public string Status => GetStatusForVotingPeriod();
