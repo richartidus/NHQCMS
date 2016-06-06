@@ -53,7 +53,7 @@ namespace Nato.Cms.Domain.Models.Tests
         ///
         /// var person = new Person();
         /// var invalidValues = string[]{"!Robert","1Gareth","_Simon"};
-        /// AssignInvalidValuesToProperty_TestHelper<Person,ArgumentException>person,invalidValues,x=>x.FirstName);
+        /// AssignInvalidValuesToProperty_TestHelper&lt;Person,ArgumentException&gt;person,invalidValues,x=>x.FirstName);
         ///
         /// </example>
         public static void AssignInvalidValuesToProperty_TestHelper<TPropertyHolder, TException, TValues>(

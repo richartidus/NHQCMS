@@ -43,7 +43,6 @@ namespace Nato.Cms.Domain.Services.Exceptions
         /// <summary>
         /// Gets or sets the errors relating to the model.
         /// </summary>
-        /// <param name="modelErrors">The model errors that the exception is being raised for.</param>
         public Dictionary<string, string> ModelErrors { get; private set; } = new Dictionary<string, string>();
     }
 }

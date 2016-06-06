@@ -13,7 +13,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Capab
         /// <summary>
         /// Creates a new handler to work with properties within an OpenXML word processing document for a change proposal.
         /// </summary>
-        /// <param name="wordprocessingDocument">The change proposal document containing the properties to work with.</param>
         public ChangeProposalOpenXmlWordprocessingMetadataHandler(Stream documentStream, File sharePointFile)
             : base(documentStream, sharePointFile)
         {

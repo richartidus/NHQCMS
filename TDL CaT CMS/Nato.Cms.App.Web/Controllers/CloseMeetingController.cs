@@ -422,7 +422,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Determined whether a voting period exists for the current meeting.
         /// </summary>
-        /// <param name="id">The id of the meeting</param>
         /// <returns>true if exists, else false</returns>
         private VotingPeriod CreateVotingPeriodForNextMeeting(VotingPeriodViewModel dates)
         {

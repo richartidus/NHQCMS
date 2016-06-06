@@ -56,7 +56,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// If a report does not exist for the Meeting, create one.
         /// </summary>
-        /// <param name="meetingForGroup"></param>
         private void CreateAgendaReport(int id)
         {
             var agenda = GetRepository<Agenda>().Get(r => r.MeetingId == id);
@@ -133,7 +132,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// When we want to save a new Section Header in the database, we pass the Section Header object
         /// into this method call.
         /// </summary>
-        /// <param name="newSectionHeader">The new Section Header we want to save in the database.</param>
+        /// <param name="saveSectionHeader">The new Section Header we want to save in the database.</param>
         /// <returns>
         /// In a JSON representation:
         /// Success = true if the new Section Header was saved without incident in the database (else false).
@@ -238,7 +237,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// When we want to save a new Agenda Item within the database, we pass the correct values in the Agenda Item
         /// object and then attempt to save it within the database.
         /// </summary>
-        /// <param name="agendaItem">The new Agenda Item that we want to save in the database.</param>
+        /// <param name="newAgendaItem">The new Agenda Item that we want to save in the database.</param>
         /// <returns>
         /// In a JSON representation:
         /// Success = true if the new Agenda Item was saved without incident in the database (else false).

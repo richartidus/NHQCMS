@@ -610,7 +610,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Finds all the Meeting Action Items for a given Meeting Id.
         /// </summary>
-        /// <param name="meetingId"></param>
         /// <returns></returns>
         private List<ActionItemViewModel> FindMeetingActionsForMeeting(ActionItemViewModel viewModel)
         {

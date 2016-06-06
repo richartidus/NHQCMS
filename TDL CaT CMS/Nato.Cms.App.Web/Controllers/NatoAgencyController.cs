@@ -29,7 +29,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="controller"></param>
         public NatoAgencyController(
             GenericRepository<NatoAgency> agencyRepository,
             GenericRepository<DocumentOwner> documentOwner)

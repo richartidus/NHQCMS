@@ -217,7 +217,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the document voting period still waiting on votes for the specified nation and voting period
         /// </summary>
         /// <param name="votingPeriod">Parent voting period of the document voting period</param>
-        /// <param name="nation">Nation to get document voting periods still requiring votes</param>
         /// <returns>Document voting periods awaiting a vote from the nation</returns>
         private IEnumerable<DocumentVotingLink> GetDocumentVotingPeriodsRequiringvotes(VotingPeriod votingPeriod)
         {
@@ -341,7 +340,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Any voted on Change Proposals and documents.</param>
         /// <returns>
-        /// To the <see cref="ConfirmVotes"/> page if successful,
+        /// To the ConfirmVotes page if successful,
         /// otherwise back to the <see cref="ActiveVotingPeriodIndex"/> page with errors.
         /// </returns>
         [HttpPost]

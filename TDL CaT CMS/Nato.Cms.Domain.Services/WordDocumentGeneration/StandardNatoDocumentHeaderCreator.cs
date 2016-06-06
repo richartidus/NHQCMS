@@ -16,7 +16,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         /// <summary>
         /// Appends a header to the supplied document document
         /// </summary>
-        /// <param name="document">The document header to append to</param>
         /// <returns>Header part that was appended.</returns>
         public Header CreateHeader(string releasability)
         {

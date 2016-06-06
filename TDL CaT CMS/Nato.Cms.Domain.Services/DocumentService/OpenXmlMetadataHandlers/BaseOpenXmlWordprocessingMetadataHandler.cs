@@ -37,7 +37,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers
         /// <summary>
         /// Creates a new handler to work with properties within an OpenXML word processing document.
         /// </summary>
-        /// <param name="wordprocessingDocument">The document containing the properties to work with.</param>
         public BaseOpenXmlWordprocessingMetadataHandler(Stream stream, File file)
         {
             m_documentStream = stream;

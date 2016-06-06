@@ -30,7 +30,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
         /// Creates a new MetadataSync factory using the passed objects.
         /// </summary>
         /// <param name="revision">The revision containing metadata to update.</param>
-        /// <param name="openXmlDocument">The OpenXML document containing metadata to update.</param>
         public WordprocessingMetadataSyncFactory(Revision revision, Stream stream, File sharePointFile)
         {
             m_revision = revision;

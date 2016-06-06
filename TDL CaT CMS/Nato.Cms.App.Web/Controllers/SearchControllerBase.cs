@@ -97,7 +97,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Convert the domain model returned in search to the view model for displaying
         /// </summary>
-        /// <param name="documents"></param>
+        /// <param name="document"></param>
         /// <returns></returns>
         /// <remarks>Return string.empty if you don't wish to include any properties</remarks>
         protected abstract TSearchHit ConvertToSearchHitViewModel(TDocument document);

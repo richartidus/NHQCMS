@@ -125,7 +125,6 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         /// <param name="documentOwner">The originator of the comment sheet.</param>
         /// <param name="meeting">The meeting the comment sheet was raised at.</param>
-        /// <param name="changeProposalRevision">The Change Proposal revision the comment sheet is for.</param>
         /// <returns>The latest published comment sheet for the change proposal and passed parameters.</returns>
         public CommentSheet GetLatestCommentSheet(DocumentOwner documentOwner, Meeting meeting)
         {

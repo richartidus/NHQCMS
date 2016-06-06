@@ -11,7 +11,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims
         /// <summary>
         /// Creates a new handler to work with properties within an OpenXML word processing document for an IMSM document.
         /// </summary>
-        /// <param name="wordprocessingDocument">The document containing the properties to work with.</param>
         public ImsmOpenXmlWordprocessingMetadataHandler(Stream documentStream, File sharePointFile)
             : base(documentStream, sharePointFile)
         {
