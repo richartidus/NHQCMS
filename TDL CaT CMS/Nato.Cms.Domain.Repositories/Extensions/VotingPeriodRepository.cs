@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <param name="repository">Repository for the <see cref="VotingPeriod"/> entity.</param>
         /// <param name="group"><see cref="Group"/> to retrieve the voting periods for.</param>
         /// <returns>Voting periods for the <see cref="Group"/> provided.</returns>
-        public static IEnumerable<VotingPeriod> Get(this GenericRepository<VotingPeriod> repository, Group group)
+        public static IEnumerable<VotingPeriod> GetByGroup(this GenericRepository<VotingPeriod> repository, Group group)
         {
             return repository.Get(period => period.Meeting.Group.Equals(group));
         }
