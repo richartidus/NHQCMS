@@ -217,14 +217,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Boolean value indicating whether the account to be activated is the first <see cref="Role.NatoHeadOfDelegation"/> or
         /// <see cref="Role.LimitedHeadOfDelegation"/> for that <see cref="Nation"/>.
         /// </returns>
-        private bool AccountIsFirstHeadOfDelegation(Account accountToBeActivated)
+        private bool AccountIsFirstHeadOfDelegation()
         {
-            var group = accountToBeActivated.Group;
-            var nationality = accountToBeActivated.User.Nationality;
+            var group = Account.Group;
+            var nationality = Account.User.Nationality;
 
-            return (group.HasActiveHod(nationality) == false
-                && Account.Role == Role.LimitedHeadOfDelegation)
-                || Account.Role == Role.NatoHeadOfDelegation;
+            return group.HasActiveHod(nationality) == false
+                && (Account.Role == Role.LimitedHeadOfDelegation
+                || Account.Role == Role.NatoHeadOfDelegation);
         }
 
         /// <summary>
