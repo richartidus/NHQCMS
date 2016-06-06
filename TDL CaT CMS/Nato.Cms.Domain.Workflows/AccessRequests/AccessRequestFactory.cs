@@ -91,6 +91,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 workflow = new AccessRequestIndustryWorkflow(unitOfWork, urlService, mailHandler, account);
             }
+            else if (status == Statuses.National)
+            {
+                workflow = new AccessRequestNationalWorkflow(unitOfWork, urlService, mailHandler, account);
+            }
             else if (status == Statuses.NATO && organisationId == (int)NatoOrganisations.NHQC3S)
             {
                 workflow = new AccessRequestNhqc3sWorkflow(unitOfWork, urlService, mailHandler, account);
@@ -98,10 +102,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             else if (requestedRole == Role.GroupManager && status == Statuses.NATO)
             {
                 throw new NotImplementedException("Non NHQC3S agencies are not yet implemented.");
-            }
-            else
-            {
-                workflow = new AccessRequestNationalWorkflow(unitOfWork, urlService, mailHandler, account);
             }
 
             return workflow;
