@@ -1,6 +1,6 @@
-﻿using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
-using Nato.Cms.Domain.Models;
+﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
