@@ -179,8 +179,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var nation = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
             var status = Account.AccountStatus.AwaitingApproval;
-            if (RequestIsForSupportStaff(request) || !group.HasActiveHod(nation))
+            if (group.HasActiveHod(nation) == false)
             {
+                // If no Head of Delegations exist, the account request will go to Group Manager.
                 status = Account.AccountStatus.AwaitingActivation;
             }
 
