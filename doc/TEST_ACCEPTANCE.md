@@ -1199,6 +1199,21 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Click the `Request Access` button. | The Request Access form should be displayed. |
 2 | Enter the following values:<br>- Working Entity: Industry<br>Title: (Your title)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 4`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.19<br>- Email: (A unique address for this test run, e.g. [surname].[date]@rejecting.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 9` stating that there is no Head of Delegation to approve the request. |
 
+#### 2.1.20 National Head of Delegation Approval Updates Existing Requests
+
+This test ensures that when a National Head of Delegation is approved, any existing Head of Delegation requests for the same Nationality are updated to require approval by the newly activated account.
+
+> Prerequisites:
+> - User must be logged out of the system.
+> - Tests 2.1.4, 2.1.5 and 2.1.19 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as `User 4`. Use `Add Group` to create a Head of Delegation request to `Group 4` (see test 2.1.14 steps 2 - 4). | A Head of Delegation request to `Group 4` is created. `User 9` recieves an email notifying of the pending request. |
+2 | Log in to the system as `User 5`. Use `Add Group` to create a Head of Delegation request to `Group 4` (see test 2.1.14 steps 2 - 4). | A Head of Delegation request to `Group 4` is created. `User 9` recieves an email notifying of the pending request. |
+3 | Log in to the system as `User 9`. Click `My Groups` followed by the name of `Group 4`. Within the side bar click `Pending Access Requests`. | A list of pending access requests are shown. The requests from step 1 and 2 are both shown. |
+4 | Activate the request created in step 1 for `User 4`. | Request is successfully activated and the request for `User 5` is no longer shown. `User 4` recieves 2 emails, one stating that they have been added to the group, and one stating that `User 5` has created an access request. |
+
 ### 2.2 Current User Management
 
 These tests ensure that a logged in user can manage their account.
