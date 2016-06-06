@@ -134,7 +134,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
 
             ManagerUpdateAccountUserType(actualRole);
-            var accountIsFirstHod = AccountIsFirstHeadOfDelegation(Account);
+            var accountIsFirstHod = AccountIsFirstHeadOfDelegation();
 
             Account.Activated = true;
 
