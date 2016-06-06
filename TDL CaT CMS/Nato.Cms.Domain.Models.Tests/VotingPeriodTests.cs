@@ -45,27 +45,12 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         [TestMethod]
-        public void CloseVotingPeriod()
-        {
-            DateTime startDate = DateTime.UtcNow;
-            DateTime finishTime = DateTime.UtcNow.AddMonths(1);
-
-            VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1, 1);
-
-            votePeriod.CloseVotingPeriod();
-
-            Assert.IsTrue(votePeriod.PeriodEnd.Equals(DateTime.UtcNow));
-        }
-
-        [TestMethod]
         public void OpenPeriodTest()
         {
-            DateTime startDate = DateTime.UtcNow;
+            DateTime startDate = DateTime.UtcNow.AddDays(-3);
             DateTime finishTime = DateTime.UtcNow.AddMonths(1);
 
             VotingPeriod votePeriod = new VotingPeriod(startDate, finishTime, 1, 1);
-
-            votePeriod.ActivatePeriod();
 
             Assert.IsTrue(votePeriod.Active);
         }

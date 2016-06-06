@@ -107,8 +107,11 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 CapabilityTeam group = GetRepository<CapabilityTeam>().Get(groupId);
-                List<VotingPeriod> periods =
-                    GetRepository<VotingPeriod>().Get(group).OrderByDescending(p => p.Id).ToList();
+                var periods =
+                    GetRepository<VotingPeriod>()
+                        .GetByGroup(group)
+                        .OrderByDescending(period => period.Id)
+                        .ToList();
                 VotingResultsViewModel model = new VotingResultsViewModel
                 {
                     GroupName = group.Name,
@@ -175,13 +178,13 @@ namespace Nato.Cms.App.Web.Controllers
             };
             if (UsersEntityCanVote())
             {
-                List<VotingPeriod> activePeriod = GetRepository<VotingPeriod>().Get(group).Where(v => v.Active).ToList();
-                if (activePeriod.Any())
+                var activePeriod = GetRepository<VotingPeriod>().GetByMeeting(group.CurrentMeeting);
+                if (activePeriod != null && activePeriod.Active)
                 {
                     model.Movements = GetVoteableSections();
 
                     var documentVotingPeriodsRequiringvotes =
-                        GetDocumentVotingPeriodsRequiringvotes(activePeriod.First());
+                        GetDocumentVotingPeriodsRequiringvotes(activePeriod);
 
                     model.Documents = documentVotingPeriodsRequiringvotes.ToDictionary(
                         k => k.Revision.Id,
@@ -604,7 +607,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 VotingPeriodStartDate = votePeriod.PeriodStart,
                 VotingPeriodEndDate = votePeriod.PeriodEnd,
-                Status = votePeriod.Active ? "Active" : "Closed",
+                Status = votePeriod.Status,
                 Id = votePeriod.Id,
                 MeetingId = votePeriod.MeetingId,
                 MeetingNumber = votePeriod.Meeting.Number,
