@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Repositories;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -18,7 +19,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     /// Tests for the request access User work flow.
     /// </summary>
     [TestClass]
-    public class AccessRequestUserHodWorkflow_Tests
+    public class AccessRequestNationalWorkflow_Tests
     {
         /// <summary>
         /// Ensures that an access request with a rank ID stores the rank in the NatoRankTitle field of the User model.
@@ -545,6 +546,60 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             workflowWithMocks.Workflow.Activate(AccessRequestTestShared.GetSampleUsers()[1], TARGET_ROLE);
 
             Assert.AreEqual(TARGET_ROLE, account.Role);
+        }
+
+        /// <summary>
+        /// Ensures that retrieving the available roles for the work flow returns only the <see cref="Role.NatoHeadOfDelegation"/>
+        /// role when no active Head of Delegations exist for the nation.
+        /// </summary>
+        [TestMethod]
+        public void GetAvailableRoles_GivenGroupWithNoActiveHod_ReturnsHeadOfDelegation()
+        {
+            var group = GroupModels.GetValidCapabilityTeam();
+            var nation = NationModels.GetValidNation();
+
+            var roles = AccessRequestNationalWorkflow.GetAvailableRoles(group, nation);
+
+            Assert.IsTrue(roles.Count().Equals(1));
+            Assert.AreEqual(roles.First(), Role.NatoHeadOfDelegation);
+        }
+
+        /// <summary>
+        /// Ensures that retrieving the available roles for the work flow returns the <see cref="Role.NatoHeadOfDelegation"/>
+        /// and <see cref="Role.NatoUser"/> roles when an active Head of Delegation exist for the nation.
+        /// </summary>
+        [TestMethod]
+        public void GetAvailableRoles_GivenGroupWithActiveHod_ReturnsHeadOfDelegationAndGroupManager()
+        {
+            var headOfDelegationAccount = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
+            var nation = NationModels.GetValidNation();
+            var group = GroupModels.GetValidCapabilityTeam();
+            group.Accounts = new List<Account> { headOfDelegationAccount };
+
+            var roles = AccessRequestNationalWorkflow.GetAvailableRoles(group, nation);
+
+            Assert.IsTrue(roles.Count().Equals(2));
+            Assert.IsTrue(roles.Contains(Role.NatoHeadOfDelegation));
+            Assert.IsTrue(roles.Contains(Role.NatoUser));
+        }
+
+        /// <summary>
+        /// Ensures that retrieving the available roles for the work flow returns the <see cref="Role.NatoHeadOfDelegation"/>
+        /// role when a Head of Delegation exists, but is of a different nation.
+        /// </summary>
+        [TestMethod]
+        public void GetAvailableRoles_GivenGroupWithDifferentNation_ReturnsHeadOfDelegation()
+        {
+            var headOfDelegationAccount = AccountModels.GetValidAccountMock(Role.NatoHeadOfDelegation);
+            headOfDelegationAccount.Setup(account => account.User.Nationality).Returns(new Nation("Example Nationality", 66));
+            var nation = NationModels.GetValidNation();
+            var group = GroupModels.GetValidCapabilityTeam();
+            group.Accounts = new List<Account> { headOfDelegationAccount.Object };
+
+            var roles = AccessRequestNationalWorkflow.GetAvailableRoles(group, nation);
+
+            Assert.IsTrue(roles.Count().Equals(1));
+            Assert.IsTrue(roles.Contains(Role.NatoHeadOfDelegation));
         }
 
         /// <summary>
