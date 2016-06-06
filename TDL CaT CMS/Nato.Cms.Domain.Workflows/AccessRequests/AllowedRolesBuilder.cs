@@ -78,7 +78,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     allowedRoles = AccessRequestIndustryWorkflow.GetAvailableRoles();
                     break;
                 case Statuses.National:
-                    allowedRoles = GetNonNatoRoles();
+                    allowedRoles = GetNationalRoles();
                     break;
                 case Statuses.NATO:
                     allowedRoles = GetNatoRoles();
@@ -87,6 +87,27 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     break;
                 default:
                     throw new NotImplementedException($"{_accessRequest.Status} not implemented.");
+            }
+
+            return allowedRoles;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="Statuses.National"/> roles available for the work flow.
+        /// </summary>
+        /// <returns>The roles available for the work flow.</returns>
+        private IEnumerable<Role> GetNationalRoles()
+        {
+            IEnumerable<Role> allowedRoles = new List<Role>();
+            if (_accessRequest.GroupId.HasValue)
+            {
+                var group = _groupRepository.Get(_accessRequest.GroupId.Value);
+                var nation = _nationRepository.Get(_accessRequest.NationId);
+                allowedRoles = AccessRequestNationalWorkflow.GetAvailableRoles(group, nation);
+            }
+            else
+            {
+                allowedRoles = new Role[] { };
             }
 
             return allowedRoles;

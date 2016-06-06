@@ -34,6 +34,27 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
+        /// Gets the available roles for the work flow.
+        /// </summary>
+        /// <param name="group">The group that the user is requesting access to.</param>
+        /// <param name="nation">The nation that the user is requesting access for.</param>
+        /// <returns>Available roles for the work flow.</returns>
+        public static IEnumerable<Role> GetAvailableRoles(Group group, Nation nation)
+        {
+            var roles = new List<Role>()
+            {
+                Role.NatoHeadOfDelegation
+            };
+
+            if (group.HasActiveHod(nation))
+            {
+                roles.Add(Role.NatoUser);
+            }
+
+            return roles;
+        }
+
+        /// <summary>
         /// Stores an access request in the database ready for approval.
         /// </summary>
         /// <param name="request">Access request to store within the database.</param>
