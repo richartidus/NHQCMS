@@ -12,6 +12,7 @@ using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Repositories;
 using System.Linq;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -600,6 +601,48 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsTrue(roles.Count().Equals(1));
             Assert.IsTrue(roles.Contains(Role.NatoHeadOfDelegation));
+        }
+
+        /// <summary>
+        /// Ensures that approving a <see cref="Role.LimitedHeadOfDelegation"/> or <see cref="Role.NatoHeadOfDelegation"/> user
+        /// will update the other accounts, if it is the first to be approved.
+        /// </summary>
+        [TestMethod]
+        public void Activate_GivenGroupWithHods_SetsRemainingAccountsToAwaitingApproval()
+        {
+            // Create user that is invoking the approval request.
+            var invoker = UserModels.GetValidUser();
+            var invokerAccount = AccountModels.GetValidAccount(Role.GroupManager);
+            invoker.Accounts = new List<Account>()
+            {
+                invokerAccount
+            };
+
+            // Create user being activated and set ASP.NET membership ID to prevent need to create user account / password.
+            var userBeingActivated = UserModels.GetValidUser();
+            userBeingActivated.AspNetMembershipId = Guid.NewGuid();
+
+            // Account that is being activated.
+            var accountBeingActivated = AccountModels.GetValidAccountMock(Role.NatoHeadOfDelegation);
+            accountBeingActivated.Object.Status = Account.AccountStatus.AwaitingActivation;
+            accountBeingActivated.SetupGet(account => account.User).Returns(userBeingActivated);
+
+            // Account that will be updated to need HoD approval.
+            var accountBeingUpdated = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
+            accountBeingUpdated.Status = Account.AccountStatus.AwaitingActivation;
+
+            // Place samples in mocked repository.
+            var samples = new List<Account>
+            {
+                invokerAccount,
+                accountBeingActivated.Object,
+                accountBeingUpdated
+            };
+            var mockAccountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(samples);
+
+            var workflowWithMocks = GetUserHodWorkflowWithMocks(accountBeingActivated.Object);
+            workflowWithMocks.MockUnitOfWork.RegisterMockRepository(mockAccountRepository.Object);
+            workflowWithMocks.Workflow.Activate(invoker, Role.NatoHeadOfDelegation);
         }
 
         /// <summary>
