@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     public class AccessRequestNationalWorkflow : AccessRequestBaseWorkflow
     {
         /// <summary>
-        /// Creates a new work flow to handle access requests for standard users.
+        /// Initializes a new instance of the <see cref="AccessRequestNationalWorkflow"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use for repository access.</param>
         /// <param name="urlService">Service for working with URLs.</param>
