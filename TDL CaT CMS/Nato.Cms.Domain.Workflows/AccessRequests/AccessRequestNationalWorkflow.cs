@@ -196,16 +196,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var requestedGroup = default(Group);
 
-            if (RequestIsForSupportStaff(request))
+            if (request.GroupId.HasValue)
             {
-                requestedGroup =
-                    UnitOfWork.GetRepository<Group>()
-                        .Get(group => group.SupportStaff.Id == request.AssociatedBodyId)
-                        .First();
-            }
-            else if (request.GroupId != null)
-            {
-                requestedGroup = UnitOfWork.GetRepository<Group>().Get((int)request.GroupId);
+                requestedGroup = UnitOfWork.GetRepository<Group>().Get(request.GroupId.Value);
             }
             else
             {
