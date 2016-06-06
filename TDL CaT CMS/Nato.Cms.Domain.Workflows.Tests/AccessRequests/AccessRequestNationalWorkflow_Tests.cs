@@ -643,6 +643,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var workflowWithMocks = GetWorkflowWithMocks(accountBeingActivated.Object);
             workflowWithMocks.MockUnitOfWork.RegisterMockRepository(mockAccountRepository.Object);
             workflowWithMocks.Workflow.Activate(invoker, Role.NatoHeadOfDelegation);
+
+            Assert.AreEqual(accountBeingUpdated.Status, Account.AccountStatus.AwaitingApproval);
         }
 
         /// <summary>
