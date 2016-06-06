@@ -657,18 +657,18 @@ Group 4 |  |
 
 Use the following table to keep track of the users that are created while performing the Request Access tests. The tests will inform you when to fill in this table.
 
-&nbsp; | Username | Password | Working Entity | Group 1 Role | Group 2 Role | Group 3 Role |
+&nbsp; | Username | Password | Working Entity | Group 1 Role | Group 2 Role | Group 3 Role | Group 4 Role |
 :--|:--|:--|:--|:--|:--|:--|:--
-Super User |  |  | N/A | N/A | N/A | N/A
-User 1 |  |  | NHQC3S (NATO) | Group Manager | Group Manager | N/A
-User 2 |  |  | NHQC3S (NATO) | User | Group Manager | User
-User 3 |  |  | NATO | User | User | N/A
-User 4 |  |  | National | Head of Delegation | Head of Delegation | User
-User 5 |  |  | National | User | User | Head of Delegation
-User 6 |  |  | NHQC3S (NATO) | N/A | Group Manager | User
-User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager
-User 8 |  |  | Industry | User | N/A | User
-User 9 |  |  | NHQC3S (NATO) | N/A | N/A | N/A
+Super User |  |  | N/A | N/A | N/A | N/A | N/A
+User 1 |  |  | NHQC3S (NATO) | Group Manager | Group Manager | N/A | N/A
+User 2 |  |  | NHQC3S (NATO) | User | Group Manager | User | N/A
+User 3 |  |  | NATO | User | User | N/A | N/A
+User 4 |  |  | National | Head of Delegation | Head of Delegation | User | Head of Delegation
+User 5 |  |  | National | User | User | Head of Delegation | Head of Delegation
+User 6 |  |  | NHQC3S (NATO) | N/A | Group Manager | User | N/A
+User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager | N/A
+User 8 |  |  | Industry | User | N/A | User | N/A
+User 9 |  |  | NHQC3S (NATO) | N/A | N/A | N/A | Group Manager
 
 #### 2.1.1 Request Access as a Support Staff Group Manager
 
