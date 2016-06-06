@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
                     returnResult = returnAction;
                 }
             }
-            catch (EntityNotFoundException ex)
+            catch (EntityNotFoundException)
             {
                 ViewData["ErrorTitle"] = "Document Not Found";
                 ViewData["ErrorMessage"] = "The requested document could not be found or does not exist.";
@@ -1035,7 +1035,7 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Contributers = GetPossibleReviewers();
                 returnPartial = PartialView("_AddContributerContent", model);
             }
-            catch (EntityNotFoundException ex)
+            catch (EntityNotFoundException)
             {
                 Logger.Error("Error finding workflow with id " + workflowId);
                 ViewData["ErrorTitle"] = "Workflow Not Found";
