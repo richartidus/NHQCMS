@@ -42,8 +42,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             User = GetUserFromRequest(request);
             UnitOfWork.GetRepository<User>().Save(User);
 
-            EnsureAssociatedBodyIfNatoAgency();
-
             Account = GetAccountFromRequestAndUser(request);
             UnitOfWork.GetRepository<Account>().Save(Account);
         }
@@ -287,17 +285,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
 
             return requiredParticipatingEntityId;
-        }
-
-        /// <summary>
-        /// Checks to see if the user is part of a NATO agency. If they are, set their associated body to the senior NATO body.
-        /// </summary>
-        private void EnsureAssociatedBodyIfNatoAgency()
-        {
-            if (User.NatoAgency != null)
-            {
-                User.AssociatedBody = User.NatoAgency.SeniorNatoBody;
-            }
         }
 
         /// <summary>
