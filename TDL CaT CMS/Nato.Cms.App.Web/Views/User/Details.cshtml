@@ -8,77 +8,67 @@
 
 @if (TempData["UpdateSuccess"] != null)
 {
-    <div class="row-fluid">
-        <div class="alert alert-success" role="alert">
-            <span class="glyphicon glyphicon-check"></span> Changes saved.
-        </div>
+    <div class="alert alert-success" role="alert">
+        <span class="glyphicon glyphicon-check"></span> Changes saved.
     </div>
 }
 
-<div class="row-fluid">
-    <h3>User Information</h3>
-</div>
+<h3>User Information</h3>
 
 @if (ViewBag.ShowEditButton != null)
 {
     <a href="@Url.Action("Update", "User", new { id = Model.Id })" class="btn btn-default"><span class="glyphicon glyphicon-pencil"></span> Edit</a>
 }
 
-<div class="row-fluid">
+<div class="row">
     @{ Html.RenderPartial("_DetailsDisplay", Model); }
 </div>
 
-<div class="row-fluid">
-    <hr/>
-</div>
+<h3>Authorised Groups</h3>
+<table class="table sortable-table table-middle">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>User Type</th>
+        @if (Model.IsCurrentUser)
+        {
+            <th>Email Notifications</th>
+        }
+        <th style="width: 300px;" class="dt-no-sort"></th>
+    </tr>
+    </thead>
 
-<div class="row-fluid">
-    <h3>Authorised Groups</h3>
-    <table class="table sortable-table table-middle">
-        <thead>
+    <tbody>
+    @foreach (var item in Model.Accounts)
+    {
+        var roleName = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Role>(item.Role);
         <tr>
-            <th>Name</th>
-            <th>User Type</th>
+            <td>@Html.DisplayName(item.Group.Name)</td>
+            <td>@roleName</td>
             @if (Model.IsCurrentUser)
             {
-                <th>Email Notifications</th>
+                <td>
+                    <![if !IE]>
+                        @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailNotificationToggle" })
+                    <![endif]>
+                    <!--[if gte IE 9]>
+                        @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailNotificationToggle" })
+                    <![endif]-->
+                    <!--[if lt IE 9]>
+                        @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new { @class = "emailNotificationToggle", data_accountId = item.Id })
+                    <![endif]-->
+                </td>
             }
-            <th style="width: 300px;" class="dt-no-sort"></th>
-        </tr>
-        </thead>
-
-        <tbody>
-        @foreach (var item in Model.Accounts)
-        {
-            var roleName = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Role>(item.Role);
-            <tr>
-                <td>@Html.DisplayName(item.Group.Name)</td>
-                <td>@roleName</td>
+            <td style="text-align: right;">
                 @if (Model.IsCurrentUser)
                 {
-                    <td>
-                        <![if !IE]>
-                            @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailNotificationToggle" })
-                        <![endif]>
-                        <!--[if gte IE 9]>
-                            @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new { data_toggle = "toggle", data_accountId = item.Id, @class = "emailNotificationToggle" })
-                        <![endif]-->
-                        <!--[if lt IE 9]>
-                            @Html.CheckBoxFor(m => item.RecieveEmailNotifications, new { @class = "emailNotificationToggle", data_accountId = item.Id })
-                        <![endif]-->
-                    </td>
+                    @Html.ActionLink("Remove Group", "Remove", "Group", new { id = item.Group.Id }, new { @class = "btn btn-sm btn-danger" })
                 }
-                <td style="text-align: right;">
-                    @if (Model.IsCurrentUser)
-                    {
-                        @Html.ActionLink("Remove Group", "Remove", "Group", new { id = item.Group.Id }, new { @class = "btn btn-sm btn-danger" })
-                    }
-                </td>
-            </tr>
-        }
-        </tbody>
-    </table>
-</div>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
 
 <script language="javascript">
     $(function() {
