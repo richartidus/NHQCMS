@@ -85,9 +85,9 @@ namespace Nato.Cms.App.Web.Models.Users
         {
             _viewModel.Groups = GetGroupSelectList();
             _viewModel.UserTypes = GetUserTypesSelectList();
-            _viewModel.Titles = GetTitleOrRankSelectLists(RankTitle.Title);
-            _viewModel.Ranks = GetTitleOrRankSelectLists(RankTitle.Rank);
-            _viewModel.NatoGrades = GetTitleOrRankSelectLists(RankTitle.NatoGrade);
+            _viewModel.Titles = GetNatoRankTitleSelectLists(RankTitle.Title);
+            _viewModel.Ranks = GetNatoRankTitleSelectLists(RankTitle.Rank);
+            _viewModel.NatoGrades = GetNatoRankTitleSelectLists(RankTitle.NatoGrade);
             _viewModel.Countries = GetCountriesSelectList();
             _viewModel.OfficeSymbols = GetOfficeSymbolSelectList();
             _viewModel.Organisations = GetOrganisationsSelectList();
@@ -131,15 +131,14 @@ namespace Nato.Cms.App.Web.Models.Users
         }
 
         /// <summary>
-        /// Gets the correct select list for the <see cref="CommonUserViewModelProperties.Titles"/> or
-        /// <see cref="CommonUserViewModelProperties.Ranks"/> properties.
+        /// Gets the correct select list for the <see cref="NatoRankTitle"/> properties.
         /// </summary>
-        /// <param name="rankOrTitle">Whether select list is rank or title.</param>
+        /// <param name="rankTitleType">The type of select list.</param>
         /// <returns>Filtered SelectList for property.</returns>
-        private SelectList GetTitleOrRankSelectLists(RankTitle rankOrTitle)
+        private SelectList GetNatoRankTitleSelectLists(RankTitle rankTitleType)
         {
             return new SelectList(
-                _unitOfWork.GetRepository<NatoRankTitle>().GetByRankOrTitle(rankOrTitle).OrderBy(title => title.Name),
+                _unitOfWork.GetRepository<NatoRankTitle>().GetByRankOrTitle(rankTitleType).OrderBy(title => title.Name),
                 "Id",
                 "Name");
         }

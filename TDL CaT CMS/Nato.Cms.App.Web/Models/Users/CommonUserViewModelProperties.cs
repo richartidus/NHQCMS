@@ -46,7 +46,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the users NATO Grade.
         /// </summary>
         /// <remarks>
-        /// Only used for views; controllers need to bind this to the <see cref="User.NatoRankTitle"/> property.
+        /// Only used for views; controllers need to bind this to the <see cref="User.NatoGrade"/> property.
         /// </remarks>
         [DisplayName("NATO Grade")]
         public int? NatoGradeId { get; set; }

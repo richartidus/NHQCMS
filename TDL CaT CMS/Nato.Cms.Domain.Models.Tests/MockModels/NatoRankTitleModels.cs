@@ -26,7 +26,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         }
 
         /// <summary>
-        /// Gets an <see cref="NatoRankTitle"/> which is a NATO grade (civilian) considered to be valid in tests.
+        /// Gets an <see cref="NatoRankTitle"/> which is a NATO grade considered to be valid in tests.
         /// </summary>
         /// <returns>Object that is considered valid in tests.</returns>
         public static NatoRankTitle GetValidNatoGrade()
