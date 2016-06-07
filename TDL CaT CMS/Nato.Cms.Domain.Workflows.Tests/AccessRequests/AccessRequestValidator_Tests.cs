@@ -686,5 +686,81 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.IsTrue(result.IsValid);
         }
+
+        /// <summary>
+        /// Ensures that validation fails if <see cref="IAccessRequest.Status"/> is set to NATO,
+        /// <see cref="IAccessRequest.SubStatus"/> is set to Civilian and <see cref="IAccessRequest.NatoGradeCivilianId"/> is null.
+        /// </summary>
+        [TestMethod]
+        public void Validate_NatoCivilianRequestMissingNatoGrade_Fails()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.Status = Statuses.NATO;
+            accessRequest.SubStatus = SubStatuses.Civilian;
+            accessRequest.NatoGradeCivilianId = null;
+
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            CollectionAssert.Contains(result.InvalidFields.Values, AccessRequestValidator.ErrorNatoGradeRequired);
+        }
+
+        /// <summary>
+        /// Ensures that validation does not occur on <see cref="IAccessRequest.NatoGradeCivilianId"/> if
+        /// <see cref="IAccessRequest.Status"/> is not set to NATO and / or <see cref="IAccessRequest.SubStatus"/> is not set to Civilian.
+        /// </summary>
+        [TestMethod]
+        public void Validate_NonNatoCivilianRequest_IgnoresNatoGrade()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.Status = Statuses.NATO;
+            accessRequest.SubStatus = SubStatuses.Military;
+            accessRequest.NatoGradeCivilianId = null;
+
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var result = validator.Validate();
+
+            CollectionAssert.DoesNotContain(result.InvalidFields.Values, AccessRequestValidator.ErrorNatoGradeRequired);
+        }
+
+        /// <summary>
+        /// Ensures that validation fails if an invalid <see cref="IAccessRequest.NatoGradeCivilianId"/>
+        /// is provided.
+        /// </summary>
+        [TestMethod]
+        public void Validate_InvalidNatoGrade_Fails()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.Status = Statuses.NATO;
+            accessRequest.SubStatus = SubStatuses.Civilian;
+            accessRequest.NatoGradeCivilianId = 99999; // This ID should not exist.
+
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var result = validator.Validate();
+
+            Assert.IsFalse(result.IsValid);
+            CollectionAssert.Contains(result.InvalidFields.Values, AccessRequestValidator.ErrorNatoGradeInvalid);
+        }
+
+        /// <summary>
+        /// Ensures that validation succeeds if <see cref="IAccessRequest.NatoGradeCivilianId"/> is set
+        /// to a valid value.
+        /// </summary>
+        [TestMethod]
+        public void Validate_NatoRequestValidNatoGrade_Valid()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.Status = Statuses.NATO;
+            accessRequest.SubStatus = SubStatuses.Civilian;
+            accessRequest.NatoGradeCivilianId = NatoRankTitleModels.GetValidNatoGradeCivilian().Id;
+            accessRequest.OfficeSymbolId = OfficeSymbolModels.GetValidOfficeSymbol().Id;
+            accessRequest.OrganisationId = (int)NatoOrganisations.Other;
+
+            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var result = validator.Validate();
+
+            Assert.IsTrue(result.IsValid);
+        }
     }
 }
