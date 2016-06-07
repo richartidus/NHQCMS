@@ -111,6 +111,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 Status = (Statuses)request.Status,
                 SubStatus = GetSubStatus(request),
                 NatoRankTitle = rankOrTitle,
+                NatoGrade = GetNatoGrade(request),
                 LastName = request.LastName,
                 FirstName = request.FirstName,
                 Nationality = nationality,
@@ -214,6 +215,23 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
 
             return rankTitleId;
+        }
+
+        /// <summary>
+        /// Gets the NATO Grade for the access request.
+        /// </summary>
+        /// <param name="request">Request to get the value from.</param>
+        /// <returns>NATO grade if one is specified.</returns>
+        private NatoRankTitle GetNatoGrade(IAccessRequest request)
+        {
+            var natoGrade = default(NatoRankTitle);
+
+            if (request.NatoGradeCivilianId.HasValue)
+            {
+                natoGrade = UnitOfWork.GetRepository<NatoRankTitle>().Get(request.NatoGradeCivilianId.Value);
+            }
+
+            return natoGrade;
         }
 
         /// <summary>
