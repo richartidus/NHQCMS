@@ -36,15 +36,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <summary>
         /// Mock unit of work
         /// </summary>
-        private Mock<UnitOfWork> m_UnitOfWorkMocker { get; set; }
+        private Mock<UnitOfWork> MockUnitOfWork { get; set; }
 
         /// <summary>
         /// Mocked unit of work
         /// </summary>
-        private UnitOfWork m_UnitOfWorkMock
-        {
-            get { return m_UnitOfWorkMocker.Object; }
-        }
+        private UnitOfWork MockUnitOfWorkObject => MockUnitOfWork.Object;
 
         /// <summary>
         /// Initializes items needed by all tests
@@ -52,12 +49,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestInitialize]
         public void TestInitalise()
         {
-            m_UnitOfWorkMocker = UnitOfWorkMocker.MockUnitOfWork();
-            m_UnitOfWorkMocker.RegisterMockRepository<User>(UnitOfWorkMocker.MockUserSetup().Object);
-            m_UnitOfWorkMocker.RegisterMockRepository(UnitOfWorkMocker.MockNatoRankTitleSetup().Object);
-            m_UnitOfWorkMocker.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
-            m_UnitOfWorkMocker.RegisterMockRepository(GetMockMilitaryServiceRepo().Object);
-            m_UnitOfWorkMocker.RegisterMockRepository(UnitOfWorkMocker.MockOfficeSymbolSetup().Object);
+            MockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            MockUnitOfWork.RegisterMockRepository<User>(UnitOfWorkMocker.MockUserSetup().Object);
+            MockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoRankTitleSetup().Object);
+            MockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
+            MockUnitOfWork.RegisterMockRepository(GetMockMilitaryServiceRepo().Object);
+            MockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockOfficeSymbolSetup().Object);
             _nationRepoEntities = new List<Nation>();
             _accountRepoEntities = new List<Account>();
             _groupRepoEntities = new List<Group>();
@@ -88,7 +85,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void ValidViewModel_Test()
         {
             var validModel = AccessRequestTestShared.GetSampleAccessRequest();
-            var validator = new AccessRequestValidator(validModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(validModel, MockUnitOfWorkObject);
 
             var validationResult = validator.Validate();
 
@@ -107,7 +104,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.AddressLine1 = null;
             invalidModel.AddressLine2 = string.Empty;
             invalidModel.AddressLine3 = "    ";
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var validationResult = validator.Validate();
 
@@ -126,7 +123,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.MilitaryServiceId = null;
             invalidModel.SubStatus = SubStatuses.Military;
             invalidModel.Status = Statuses.National;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var validationResult = validator.Validate();
 
@@ -143,7 +140,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.MilitaryServiceId = 66;
             invalidModel.SubStatus = SubStatuses.Military;
             invalidModel.Status = Statuses.National;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var validationResult = validator.Validate();
 
@@ -158,7 +155,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = (Statuses)9999;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -176,7 +173,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.Industry;
             invalidModel.TitleId = null;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -196,7 +193,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = null;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -214,7 +211,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.National;
             invalidModel.SubStatus = null;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -236,7 +233,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = SubStatuses.Civilian;
             invalidModel.TitleId = null;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -258,7 +255,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.SubStatus = SubStatuses.Military;
             invalidModel.MilitaryServiceId = 1;
             invalidModel.RankId = null;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -278,7 +275,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.SubStatus = (SubStatuses)3;
             invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = 1;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -295,7 +292,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Organisation = null;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -313,7 +310,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.GroupId = null;
             invalidModel.UserType = null;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -335,7 +332,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.NatoGradeCivilianId = NatoRankTitleModels.GetValidNatoGradeCivilian().Id;
             invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = null;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -357,7 +354,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = null;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -379,7 +376,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = supportStaff.Id;
             invalidModel.UserType = null;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -401,7 +398,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = supportStaff.Id;
             invalidModel.UserType = Role.Industry;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -423,9 +420,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             };
 
             var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groups);
-            m_UnitOfWorkMocker.Setup(unitOfWork => unitOfWork.GetRepository<SupportStaff>().Get(It.IsAny<int>()))
+            MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<SupportStaff>().Get(It.IsAny<int>()))
                 .Returns(supportStaff);
-            m_UnitOfWorkMocker.RegisterMockRepository(groupRepo.Object);
+            MockUnitOfWork.RegisterMockRepository(groupRepo.Object);
 
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
@@ -434,7 +431,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.AssociatedBodyId = supportStaff.Id;
             invalidModel.UserType = Role.NatoUser;
 
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -456,7 +453,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.OrganisationId = 1;
             invalidModel.GroupId = null;
             invalidModel.UserType = null;
-            var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -475,7 +472,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Email = "foo.bar@borwell.com";
 
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
@@ -493,7 +490,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.OrganisationId = 4;
             accessRequest.GroupId = 1;
             accessRequest.UserType = Role.NatoUser;
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -512,7 +509,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.OrganisationId = 4;
             accessRequest.GroupId = 1;
             accessRequest.UserType = Role.NatoHeadOfDelegation;
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -543,15 +540,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var nationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(_nationRepoEntities);
             var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(_accountRepoEntities);
 
-            m_UnitOfWorkMocker.RegisterMockRepository(nationRepo.Object);
-            m_UnitOfWorkMocker.RegisterMockRepository(groupRepo.Object);
-            m_UnitOfWorkMocker.RegisterMockRepository(accountRepo.Object);
+            MockUnitOfWork.RegisterMockRepository(nationRepo.Object);
+            MockUnitOfWork.RegisterMockRepository(groupRepo.Object);
+            MockUnitOfWork.RegisterMockRepository(accountRepo.Object);
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = 3;
             accessRequest.GroupId = 1;
             accessRequest.UserType = Role.GroupManager;
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
 
             var result = validator.Validate();
 
@@ -572,13 +569,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                     new Community("Test Community", "TC")
                 }
             };
-            m_UnitOfWorkMocker.Setup(unitOfWork => unitOfWork.GetRepository<Nation>().Get(It.IsAny<int>())).Returns(nation);
+            MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Nation>().Get(It.IsAny<int>())).Returns(nation);
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = Statuses.NATO;
             accessRequest.Email = "foo.bar@borwell.com";
 
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
@@ -601,13 +598,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 }
             };
 
-            m_UnitOfWorkMocker.Setup(unitOfWork => unitOfWork.GetRepository<Nation>().Get(It.IsAny<int>())).Returns(nation);
+            MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Nation>().Get(It.IsAny<int>())).Returns(nation);
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = Statuses.NATO;
             accessRequest.Email = "foo.bar@borwell.com";
 
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
 
             Assert.IsFalse(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorNonNatoCommunity));
@@ -624,7 +621,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.Status = Statuses.NATO;
             accessRequest.OfficeSymbolId = null;
 
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
@@ -642,7 +639,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.Status = Statuses.Industry;
             accessRequest.OfficeSymbolId = null;
 
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
 
             CollectionAssert.DoesNotContain(result.InvalidFields.Values, AccessRequestValidator.ErrorOfficeSymbolRequired);
@@ -661,7 +658,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.OrganisationId = (int)NatoOrganisations.Other;
             accessRequest.OfficeSymbolId = 99999; // This ID should not exist.
 
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
@@ -682,7 +679,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.OrganisationId = (int)NatoOrganisations.Other;
             accessRequest.OfficeSymbolId = OfficeSymbolModels.GetValidOfficeSymbol().Id;
 
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
 
             Assert.IsTrue(result.IsValid);
@@ -700,7 +697,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.SubStatus = SubStatuses.Civilian;
             accessRequest.NatoGradeCivilianId = null;
 
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
@@ -719,7 +716,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.SubStatus = SubStatuses.Military;
             accessRequest.NatoGradeCivilianId = null;
 
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
 
             CollectionAssert.DoesNotContain(result.InvalidFields.Values, AccessRequestValidator.ErrorNatoGradeRequired);
@@ -737,7 +734,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.SubStatus = SubStatuses.Civilian;
             accessRequest.NatoGradeCivilianId = 99999; // This ID should not exist.
 
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
 
             Assert.IsFalse(result.IsValid);
@@ -758,7 +755,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             accessRequest.OfficeSymbolId = OfficeSymbolModels.GetValidOfficeSymbol().Id;
             accessRequest.OrganisationId = (int)NatoOrganisations.Other;
 
-            var validator = new AccessRequestValidator(accessRequest, m_UnitOfWorkMock);
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
 
             Assert.IsTrue(result.IsValid);
