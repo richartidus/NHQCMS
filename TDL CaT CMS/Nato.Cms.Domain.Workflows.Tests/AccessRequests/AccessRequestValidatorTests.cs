@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     /// Tests for the AccessRequestValidator.
     /// </summary>
     [TestClass]
-    public class AccessRequestValidator_Tests
+    public class AccessRequestValidatorTests
     {
         /// <summary>
         /// List of Nation entities which are to be returned by <see cref="UnitOfWork"/> interaction.
