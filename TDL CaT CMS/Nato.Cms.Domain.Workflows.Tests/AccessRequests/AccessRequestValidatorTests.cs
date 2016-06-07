@@ -53,29 +53,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             MockUnitOfWork.RegisterMockRepository<User>(UnitOfWorkMocker.MockUserSetup().Object);
             MockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoRankTitleSetup().Object);
             MockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
-            MockUnitOfWork.RegisterMockRepository(GetMockMilitaryServiceRepo().Object);
+            MockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockMilitaryServiceSetup().Object);
             MockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockOfficeSymbolSetup().Object);
             _nationRepoEntities = new List<Nation>();
             _accountRepoEntities = new List<Account>();
             _groupRepoEntities = new List<Group>();
-        }
-
-        /// <summary>
-        /// Return a new <see cref="MilitaryService"/> repository with test data.
-        /// </summary>
-        /// <returns>New <see cref="MilitaryService"/> repository with test data.</returns>
-        private Mock<GenericRepository<MilitaryService>> GetMockMilitaryServiceRepo()
-        {
-            var militaryServices = new List<MilitaryService>()
-            {
-                new MilitaryService("Test Service One", "TA", 1),
-                new MilitaryService("Test Service Two", "TB", 2),
-                new MilitaryService("Test Service Three", "TC", 3)
-            };
-            var repo = RepositoryMockingHelpers
-                .GetMockedRepositoryWithSamples<GenericRepository<MilitaryService>, MilitaryService>(militaryServices);
-
-            return repo;
         }
 
         /// <summary>
