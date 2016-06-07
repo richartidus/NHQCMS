@@ -104,7 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
                     returnResult = returnAction;
                 }
             }
-            catch (EntityNotFoundException ex)
+            catch (EntityNotFoundException)
             {
                 ViewData["ErrorTitle"] = "Document Not Found";
                 ViewData["ErrorMessage"] = "The requested document could not be found or does not exist.";
@@ -592,9 +592,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">
         /// The view model returned from the view
         /// </param>
-        /// <param name="vote">
-        /// A string representation of the vote casted
-        /// </param>
         [ValidateAntiForgeryToken]
         public void Vote(DgwmWorkflowProcessViewModel viewModel)
         {
@@ -865,8 +862,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Increase a Review Line's order within a list of Review lines in a workflow
         /// </summary>
-        /// <param name="reviewLineId">The Id of the review line to increase order for</param>
-        /// <param name="workflowId">The workflow that the review line is included within</param>
+        /// <param name="orderNumber">The Id of the review line to increase order for</param>
+        /// <param name="process">The workflow that the review line is included within</param>
         /// <returns>Partial view containing the updated list of review lines</returns>
         [ValidateAjaxAntiForgeryToken]
         [HttpPost]
@@ -1038,7 +1035,7 @@ namespace Nato.Cms.App.Web.Controllers
                 model.Contributers = GetPossibleReviewers();
                 returnPartial = PartialView("_AddContributerContent", model);
             }
-            catch (EntityNotFoundException ex)
+            catch (EntityNotFoundException)
             {
                 Logger.Error("Error finding workflow with id " + workflowId);
                 ViewData["ErrorTitle"] = "Workflow Not Found";

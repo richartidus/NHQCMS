@@ -586,8 +586,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Converts a User domain model to a Participant view model.
         /// </summary>
-        /// <param name="user">The user domain model to convert from.</param>
-        /// <param name="groupPosition">The users account role (position in group).</param>
         /// <returns>Participant view model with passed users data in it.</returns>
         private ParticipantsViewModel GetParticipantViewModelFromUser(Account account)
         {

@@ -29,7 +29,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
         /// <param name="sharePointContext">SharePoint context to use when working with SharePoint.</param>
         /// <param name="documentModel">Document to use for metadata.</param>
         /// <param name="imsHeaderLogoService">Service to use for IMS header logos.</param>
-        /// <param name="headerLogo">The header logo to use on the template.</param>
         public Ac322DocumentCreator(
             ClientContext sharePointContext,
             string contentTypeId,

@@ -14,7 +14,7 @@ using SharePointFile = Microsoft.SharePoint.Client.File;
 namespace Nato.Cms.Domain.Services.DocumentService
 {
     /// <summary>
-    /// Creates & stores draft documents within SharePoint.
+    /// Creates and stores draft documents within SharePoint.
     /// </summary>
     public class SharePointDraftCreator
     {

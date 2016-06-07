@@ -43,7 +43,7 @@ namespace Nato.Cms.Common.WordAutomation.Archiving
         /// <summary>
         /// Creates a directory in the zip file
         /// </summary>
-        /// <param name="">Name of directory to create</param>
+        /// <param name="directory">Name of directory to create</param>
         public void CreateDirectory(string directory)
         {
             m_ZipFile.AddDirectoryByName(directory);

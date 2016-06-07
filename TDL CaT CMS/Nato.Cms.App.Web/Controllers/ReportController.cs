@@ -23,7 +23,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Constructor used for changing the repository to that of a mocked repository.
         /// </summary>
-        /// <param name="repository">Mocked item from one of the Repository Interfaces.</param>
         public ReportController(
             ILogger logger,
             UnitOfWork unitOfWork)
@@ -124,7 +123,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Returns all the section headers for a given meeting.
         /// </summary>
-        /// <param name="meetingId">The Unique Identifier of the meeting to return data for.</param>
         /// <returns>A JSON object representation of the related section headers.</returns>
         [HttpPost]
         [RequireGroupPermission(Permission.MeetingsManage, "Id", GroupIdSource.ReportId)]
@@ -336,7 +334,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Order the Agenda Items based on the position.
         /// </summary>
-        /// <param name="unorderedSectionHeaders"></param>
+        /// <param name="unorderedAgendaItems"></param>
         /// <returns></returns>
         private List<ReportAgendaItemViewModel> OrderAgendaItems(
             IEnumerable<ReportAgendaItemViewModel> unorderedAgendaItems)

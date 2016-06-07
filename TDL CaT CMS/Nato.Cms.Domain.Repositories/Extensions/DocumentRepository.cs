@@ -12,8 +12,8 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <summary>
         /// Returns publisehd documents of specified type for a given group
         /// </summary>
-        /// <param name="group"></param>
-        /// <param name="type"></param>
+        /// <param name="groupId"></param>
+        /// <param name="typeId"></param>
         /// <returns></returns>
         public static IEnumerable<Document> GetAllPublishedDocumentsOfTypeForGroup(
             this GenericRepository<Document> repository,

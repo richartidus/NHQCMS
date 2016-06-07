@@ -230,7 +230,7 @@ namespace Nato.Cms.Domain.Services.DGWM
         /// <summary>
         /// Decrease the order of a Review Line
         /// </summary>
-        /// <param name="reviewLineId">The Order Number of the review line to decrease order for</param>
+        /// <param name="orderNumber">The Order Number of the review line to decrease order for</param>
         public void DecreaseReviewerOrder(int orderNumber)
         {
             Workflow.DecreaseReviewerOrder(orderNumber);
