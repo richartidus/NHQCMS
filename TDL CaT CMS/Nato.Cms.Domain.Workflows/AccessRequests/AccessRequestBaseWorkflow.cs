@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -147,6 +148,68 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             };
 
             return userModel;
+        }
+
+        /// <summary>
+        /// Checks if the passed user can approve or activate the request.
+        /// </summary>
+        /// <param name="invoker">
+        /// The user performing the action.
+        /// </param>
+        /// <param name="requiredRole">
+        /// The role the invoker needs to have.
+        /// </param>
+        protected void CheckInvokerCanPerformAction(User invoker, Role requiredRole)
+        {
+            var participatingEntityId = GetInvokerRequiredEntityId(requiredRole);
+
+            var hasValidRole = GetApprovalAccounts(
+                requiredRole,
+                Account.Group,
+                participatingEntityId).Select(account => account.User).Contains(invoker);
+            if (!hasValidRole)
+            {
+                throw new UnauthorizedAccessException("Invoker does not have the required role.");
+            }
+        }
+
+        /// <summary>
+        /// Gets accounts that can approve/activate a request.
+        /// </summary>
+        /// <param name="userType">The role the user needs to be able to approve this request.</param>
+        /// <param name="group">The group the user needs to be in.</param>
+        /// <param name="participatingEntityId">ID of participating entity the user needs to be within (if any).</param>
+        /// <returns>List of accounts that meet the passed criteria.</returns>
+        protected IEnumerable<Account> GetApprovalAccounts(Role userType, Group group, int? participatingEntityId = null)
+        {
+            var accounts = UnitOfWork.GetRepository<Account>().Get(
+                account =>
+                    account.Group.Equals(group)
+                    && account.Role == userType
+                    && account.Status == Account.AccountStatus.Activated);
+
+            if (userType == Role.NatoHeadOfDelegation || userType == Role.LimitedHeadOfDelegation)
+            {
+                accounts = accounts.Where(account => account.User.GetParticipatingEntity().Id == participatingEntityId);
+            }
+
+            return accounts;
+        }
+
+        /// <summary>
+        /// Gets the participating entity an invoker needs to perform an action.
+        /// </summary>
+        /// <param name="requiredRole">The role that the invoker needs to have.</param>
+        /// <returns>ID of the participating entity the invoker needs or null if the invoker does not require a participating entity.</returns>
+        private int? GetInvokerRequiredEntityId(Role requiredRole)
+        {
+            var requiredParticipatingEntityId = (int?)User.GetParticipatingEntity().Id;
+            if (requiredRole == Role.GroupManager)
+            {
+                requiredParticipatingEntityId = null;
+            }
+
+            return requiredParticipatingEntityId;
         }
 
         /// <summary>

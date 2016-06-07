@@ -262,51 +262,5 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 }
             }
         }
-
-        /// <summary>
-        /// Checks if the passed user can approve or activate the request.
-        /// </summary>
-        /// <param name="invoker">
-        /// The user performing the action.
-        /// </param>
-        /// <param name="requiredRole">
-        /// The role the invoker needs to have.
-        /// </param>
-        private void CheckInvokerCanPerformAction(User invoker, Role requiredRole)
-        {
-            var participatingEntityId = invoker.GetParticipatingEntity().Id;
-
-            var hasValidRole = GetApprovalAccounts(
-                requiredRole,
-                Account.Group,
-                participatingEntityId).Select(account => account.User).Contains(invoker);
-            if (!hasValidRole)
-            {
-                throw new UnauthorizedAccessException("Invoker does not have the required role.");
-            }
-        }
-
-        /// <summary>
-        /// Gets accounts that can approve/activate a request.
-        /// </summary>
-        /// <param name="userType">The role the user needs to be able to approve this request.</param>
-        /// <param name="group">Group the user needs to be in.</param>
-        /// <param name="participatingEntityId">ID of participating entity the user needs to be within (if any).</param>
-        /// <returns>List of accounts that meet the passed criteria.</returns>
-        private IEnumerable<Account> GetApprovalAccounts(Role userType, Group group, int? participatingEntityId = null)
-        {
-            var accounts = UnitOfWork.GetRepository<Account>().Get(
-                account =>
-                    account.Group.Id == group.Id
-                    && account.Role == userType
-                    && account.Status == Account.AccountStatus.Activated);
-
-            if (userType == Role.NatoHeadOfDelegation || userType == Role.LimitedHeadOfDelegation)
-            {
-                accounts = accounts.Where(account => account.User.GetParticipatingEntity().Id == participatingEntityId);
-            }
-
-            return accounts;
-        }
     }
 }

@@ -103,7 +103,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             Account.Status = Account.AccountStatus.AwaitingActivation;
             UnitOfWork.GetRepository<Account>().Save(Account);
 
-            var usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group.Id)
+            var usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group)
                 .Select(account => account.User);
             foreach (var userToNotify in usersToNotify)
             {
@@ -260,12 +260,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     usersToNotify =
                         GetApprovalAccounts(
                             GetNatoOrLimitedHod(account.Role),
-                            account.Group.Id,
+                            account.Group,
                             User.GetParticipatingEntity().Id)
                             .Select(approvalAccount => approvalAccount.User);
                     break;
                 case Account.AccountStatus.AwaitingActivation:
-                    usersToNotify = GetApprovalAccounts(Role.GroupManager, account.Group.Id)
+                    usersToNotify = GetApprovalAccounts(Role.GroupManager, account.Group)
                         .Select(approvalAccount => approvalAccount.User);
                     break;
                 default:
@@ -292,68 +292,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     "User",
                     "Pending");
             }
-        }
-
-        /// <summary>
-        /// Gets accounts that can approve/activate a request.
-        /// </summary>
-        /// <param name="userType">The role the user needs to be able to approve this request.</param>
-        /// <param name="groupId">ID of the group the user needs to be in.</param>
-        /// <param name="participatingEntityId">ID of participating entity the user needs to be within (if any).</param>
-        /// <returns>List of accounts that meet the passed criteria.</returns>
-        private IEnumerable<Account> GetApprovalAccounts(Role userType, int groupId, int? participatingEntityId = null)
-        {
-            var accounts = UnitOfWork.GetRepository<Account>().Get(
-                account =>
-                    account.Group.Id == groupId
-                    && account.Role == userType
-                    && account.Status == Account.AccountStatus.Activated);
-
-            if (userType == Role.NatoHeadOfDelegation || userType == Role.LimitedHeadOfDelegation)
-            {
-                accounts = accounts.Where(account => account.User.GetParticipatingEntity().Id == participatingEntityId);
-            }
-
-            return accounts;
-        }
-
-        /// <summary>
-        /// Checks if the passed user can approve or activate the request.
-        /// </summary>
-        /// <param name="invoker">
-        /// The user performing the action.
-        /// </param>
-        /// <param name="requiredRole">
-        /// The role the invoker needs to have.
-        /// </param>
-        private void CheckInvokerCanPerformAction(User invoker, Role requiredRole)
-        {
-            var participatingEntityId = GetInvokerRequiredEntityId(requiredRole);
-
-            var hasValidRole = GetApprovalAccounts(
-                requiredRole,
-                Account.Group.Id,
-                participatingEntityId).Select(account => account.User).Contains(invoker);
-            if (!hasValidRole)
-            {
-                throw new UnauthorizedAccessException("Invoker does not have the required role.");
-            }
-        }
-
-        /// <summary>
-        /// Gets the participating entity an invoker needs to perform an action.
-        /// </summary>
-        /// <param name="requiredRole">The role that the invoker needs to have.</param>
-        /// <returns>ID of the participating entity the invoker needs or null if the invoker does not require a participating entity.</returns>
-        private int? GetInvokerRequiredEntityId(Role requiredRole)
-        {
-            var requiredParticipatingEntityId = (int?)User.GetParticipatingEntity().Id;
-            if (requiredRole == Role.GroupManager)
-            {
-                requiredParticipatingEntityId = null;
-            }
-
-            return requiredParticipatingEntityId;
         }
 
         /// <summary>
