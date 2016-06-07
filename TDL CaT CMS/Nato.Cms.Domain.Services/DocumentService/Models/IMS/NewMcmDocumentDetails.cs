@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Models.IMS
 {
@@ -8,9 +9,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models.IMS
     public class NewMcmDocumentDetails : DocumentModel
     {
         /// <summary>
-        /// Gets or sets the action officer.
+        /// Gets or sets the action officers.
         /// </summary>
-        public User ActionOfficer { get; set; }
+        public List<User> ActionOfficers { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="User"/> creating the document.

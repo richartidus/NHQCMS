@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Models
@@ -14,9 +15,9 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         public int Year { get; set; }
 
         /// <summary>
-        /// The action officer
+        /// Gets or sets the action officers.
         /// </summary>
-        public User ActionOfficer { get; set; }
+        public List<User> ActionOfficers { get; set; }
 
         /// <summary>
         /// Date and time when comment or silence is due
