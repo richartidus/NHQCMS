@@ -198,6 +198,6 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the list of NATO grades for the NATO grade drop-down.
         /// </summary>
-        public SelectList NatoGradesCivilian { get; set; }
+        public SelectList NatoGrades { get; set; }
     }
 }

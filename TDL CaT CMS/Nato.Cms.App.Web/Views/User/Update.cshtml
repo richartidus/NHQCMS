@@ -49,7 +49,7 @@
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.NatoGradeId)
-                @Html.DropDownListFor(model => model.NatoGradeId, Model.NatoGradesCivilian, string.Empty, new { @class = "form-control" })
+                @Html.DropDownListFor(model => model.NatoGradeId, Model.NatoGrades, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.NatoGradeId)
             </div>
 
