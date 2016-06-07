@@ -563,7 +563,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateNatoGradeCivilianField()
         {
-            if (_accessRequest.TitleId == null)
+            if (_accessRequest.NatoGradeCivilianId == null)
             {
                 _result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.NatoGradeCivilianId), ErrorNatoGradeRequired);
             }
