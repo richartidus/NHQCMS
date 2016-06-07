@@ -13,7 +13,7 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
     /// <summary>
-    /// Tests for the AccessRequestValidator.
+    /// Tests for <see cref="AccessRequestValidator"/>.
     /// </summary>
     [TestClass]
     public class AccessRequestValidatorTests
@@ -34,17 +34,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         private List<Account> _accountRepoEntities;
 
         /// <summary>
-        /// Mock unit of work
+        /// Gets or sets the mock of the mocked <see cref="UnitOfWork"/>.
         /// </summary>
         private Mock<UnitOfWork> MockUnitOfWork { get; set; }
 
         /// <summary>
-        /// Mocked unit of work
+        /// Gets the object of the mocked <see cref="UnitOfWork"/>.
         /// </summary>
         private UnitOfWork MockUnitOfWorkObject => MockUnitOfWork.Object;
 
         /// <summary>
-        /// Initializes items needed by all tests
+        /// Initializes items needed by all tests.
         /// </summary>
         [TestInitialize]
         public void TestInitalise()
@@ -464,7 +464,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensure that an access request which uses an existing email address fails validation
+        /// Ensure that an access request which uses an existing email address fails validation.
         /// </summary>
         [TestMethod]
         public void AccessRequestValidator_Validate_DuplicateEmailAddressFailsValidation()
@@ -500,7 +500,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
         /// <summary>
         /// Ensure that an access request which requests access to a group that does not have any users (excluding
-        /// a group manager), does not provide an error if the user chooses <see cref="Role.NatoHeadOfDelegation"/>
+        /// a group manager), does not provide an error if the user chooses <see cref="Role.NatoHeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
         public void Validate_GivenCorrectUserTypeForNonNhqc3sThatHasNoUsers_DoesNotReturnError()
