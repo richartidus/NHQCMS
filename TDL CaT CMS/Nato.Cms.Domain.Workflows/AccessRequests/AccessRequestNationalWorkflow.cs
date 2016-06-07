@@ -199,7 +199,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 User = User,
                 Group = requestedGroup,
-                Role = GetRole(request),
+                Role = GetNatoOrLimitedRole(request),
                 Status = GetPendingStatus(request, requestedGroup),
                 RequestReason = request.Reason,
                 RecieveEmailNotifications = true
