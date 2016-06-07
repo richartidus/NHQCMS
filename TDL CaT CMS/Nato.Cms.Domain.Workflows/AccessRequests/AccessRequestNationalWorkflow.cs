@@ -36,22 +36,27 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Gets the available roles for the work flow.
         /// </summary>
-        /// <param name="group">The group that the user is requesting access to.</param>
-        /// <param name="nation">The nation that the user is requesting access for.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        /// <param name="accessRequest">The current access request that is being used to request roles.</param>
         /// <returns>Available roles for the work flow.</returns>
-        public static IEnumerable<Role> GetAvailableRoles(Group group, Nation nation)
+        public static IEnumerable<Role> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequest accessRequest)
         {
-            var roles = new List<Role>()
-            {
-                Role.NatoHeadOfDelegation
-            };
+            var allowedRoles = new List<Role>();
 
-            if (group.HasActiveHod(nation))
+            if (accessRequest.GroupId.HasValue)
             {
-                roles.Add(Role.NatoUser);
+                allowedRoles.Add(Role.NatoHeadOfDelegation);
+
+                var group = unitOfWork.GetRepository<Group>().Get(accessRequest.GroupId.Value);
+                var nation = unitOfWork.GetRepository<Nation>().Get(accessRequest.NationId);
+
+                if (group.HasActiveHod(nation))
+                {
+                    allowedRoles.Add(Role.NatoUser);
+                }
             }
 
-            return roles;
+            return allowedRoles;
         }
 
         /// <summary>
