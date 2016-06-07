@@ -677,6 +677,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = Statuses.NATO;
             accessRequest.SubStatus = SubStatuses.Civilian;
+            accessRequest.NatoGradeCivilianId = NatoRankTitleModels.GetValidNatoGradeCivilian().Id;
             accessRequest.OrganisationId = (int)NatoOrganisations.Other;
             accessRequest.OfficeSymbolId = OfficeSymbolModels.GetValidOfficeSymbol().Id;
 
