@@ -68,8 +68,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             User = GetUserFromRequest(request);
             UnitOfWork.GetRepository<User>().Save(User);
 
-            Account = GetAccountFromRequestAndUser(request);
-            UnitOfWork.GetRepository<Account>().Save(Account);
+            CreateRequestForExistingUser(request, User);
         }
 
         /// <summary>
