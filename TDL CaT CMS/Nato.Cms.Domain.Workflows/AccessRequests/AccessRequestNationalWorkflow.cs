@@ -279,7 +279,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     user,
                     account.Group,
                     Notification.Categories.Action,
-                    $"A new access request for the group {account.Group.Name} has been submitted by {account.User.FirstName} {account.User.LastName}.",
+                    $"A new access request for the group {account.Group.Name} has been submitted by {account.User.FullName}.",
                     "User",
                     "Pending");
             }

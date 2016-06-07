@@ -84,7 +84,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                      user,
                      Account.Group,
                      Notification.Categories.Action,
-                     $"A new access request for the group {Account.Group.Name} has been submitted by {User.FirstName} {User.LastName}.",
+                     $"A new access request for the group {Account.Group.Name} has been submitted by {User.FullName}.",
                      "User",
                      "Pending");
             }
@@ -113,7 +113,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     userToNotify,
                     Account.Group,
                     Notification.Categories.Action,
-                    $"A Head of Delegation has approved {User.FirstName} {User.LastName}'s access request for the group {Account.Group.Name}. A manager must now activate or reject the access request.",
+                    $"A Head of Delegation has approved {User.FullName}'s access request for the group {Account.Group.Name}. A manager must now activate or reject the access request.",
                     "User",
                     "Pending");
             }
@@ -242,8 +242,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                         groupManager,
                         group,
                         Notification.Categories.Action,
-                        $"{User.FirstName} {User.LastName}, of the participating entity {User.GetParticipatingEntity()}, has requested access for the group {group.Name}. No Head of Delegation users exists to approve the user. To " +
-                            $"approve the user, please add a suitable Head of Delegation.",
+                        $"{User.FullName}, of the participating entity {User.GetParticipatingEntity()}, has requested access for the group {group.Name}. No Head of Delegation users exists to approve the user. To approve the user, please add a suitable Head of Delegation.",
                         "User",
                         "Pending");
                 }
