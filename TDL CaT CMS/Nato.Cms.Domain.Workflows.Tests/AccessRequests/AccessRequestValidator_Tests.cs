@@ -230,6 +230,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
+            invalidModel.NatoGradeCivilianId = NatoRankTitleModels.GetValidNatoGradeCivilian().Id;
             invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = SubStatuses.Civilian;
@@ -330,6 +331,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = SubStatuses.Civilian;
+            invalidModel.NatoGradeCivilianId = NatoRankTitleModels.GetValidNatoGradeCivilian().Id;
             invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = null;
             var validator = new AccessRequestValidator(invalidModel, m_UnitOfWorkMock);
@@ -350,6 +352,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = SubStatuses.Civilian;
+            invalidModel.NatoGradeCivilianId = NatoRankTitleModels.GetValidNatoGradeCivilian().Id;
             invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = null;
@@ -447,6 +450,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = SubStatuses.Civilian;
+            invalidModel.NatoGradeCivilianId = NatoRankTitleModels.GetValidNatoGradeCivilian().Id;
             invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = 1;
             invalidModel.GroupId = null;
