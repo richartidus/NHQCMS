@@ -267,8 +267,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 
         public static Mock<GenericRepository<VotingPeriod>> MockVotingPeriodSetup()
         {
-            Meeting meeting1 = MockMeetingSetup().Object.Get(1);
-            Meeting meeting2 = MockMeetingSetup().Object.Get(1);
+            Meeting meeting1 = MeetingModels.GetValidMeeting();
+            Meeting meeting2 = MeetingModels.GetValidMeeting();
             List<VotingPeriod> periods = new List<VotingPeriod>
             {
                 new VotingPeriod(DateTime.UtcNow, DateTime.UtcNow.AddDays(5), 1, 1) { Meeting = meeting1 },
@@ -276,10 +276,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 new VotingPeriod(DateTime.UtcNow.AddDays(10), DateTime.UtcNow.AddDays(15), 1, 3) { Meeting = meeting2 }
             };
 
-            var mockVotingPeriodRepo = new Mock<GenericRepository<VotingPeriod>>();
-            mockVotingPeriodRepo.Setup(v => v.Get(false)).Returns(periods);
-            mockVotingPeriodRepo.Setup(v => v.Get(1)).Returns(periods[1]);
-            mockVotingPeriodRepo.Setup(v => v.Get(2)).Returns(periods[2]);
+            var mockVotingPeriodRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<VotingPeriod>, VotingPeriod>(periods);
             return mockVotingPeriodRepo;
         }
 

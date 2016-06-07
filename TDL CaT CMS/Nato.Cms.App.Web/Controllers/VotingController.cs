@@ -107,8 +107,11 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 CapabilityTeam group = GetRepository<CapabilityTeam>().Get(groupId);
-                List<VotingPeriod> periods =
-                    GetRepository<VotingPeriod>().Get(group).OrderByDescending(p => p.Id).ToList();
+                var periods =
+                    GetRepository<VotingPeriod>()
+                        .GetByGroup(group)
+                        .OrderByDescending(period => period.Id)
+                        .ToList();
                 VotingResultsViewModel model = new VotingResultsViewModel
                 {
                     GroupName = group.Name,
@@ -175,13 +178,13 @@ namespace Nato.Cms.App.Web.Controllers
             };
             if (UsersEntityCanVote())
             {
-                List<VotingPeriod> activePeriod = GetRepository<VotingPeriod>().Get(group).Where(v => v.Active).ToList();
-                if (activePeriod.Any())
+                var activePeriod = GetRepository<VotingPeriod>().GetByMeeting(group.CurrentMeeting);
+                if (activePeriod != null && activePeriod.Active)
                 {
                     model.Movements = GetVoteableSections();
 
                     var documentVotingPeriodsRequiringvotes =
-                        GetDocumentVotingPeriodsRequiringvotes(activePeriod.First());
+                        GetDocumentVotingPeriodsRequiringvotes(activePeriod);
 
                     model.Documents = documentVotingPeriodsRequiringvotes.ToDictionary(
                         k => k.Revision.Id,
@@ -217,7 +220,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the document voting period still waiting on votes for the specified nation and voting period
         /// </summary>
         /// <param name="votingPeriod">Parent voting period of the document voting period</param>
-        /// <param name="nation">Nation to get document voting periods still requiring votes</param>
         /// <returns>Document voting periods awaiting a vote from the nation</returns>
         private IEnumerable<DocumentVotingLink> GetDocumentVotingPeriodsRequiringvotes(VotingPeriod votingPeriod)
         {
@@ -317,10 +319,10 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult view = View("EditPeriod", model);
             if (ModelState.IsValid)
             {
-                model.EndDate = model.EndDate.AddDays(1).AddSeconds(-1);
+                model.VotingPeriodEndDate = model.VotingPeriodEndDate.AddDays(1).AddSeconds(-1);
                 VotingPeriod period = GetRepository<VotingPeriod>().Get(model.Id);
-                UpdateDocumentDates(period, period.PeriodEnd, model.EndDate);
-                period.ChangePeriodEnd(model.EndDate);
+                UpdateDocumentDates(period, period.PeriodEnd, model.VotingPeriodEndDate);
+                period.ChangePeriodEnd(model.VotingPeriodEndDate);
                 period.ChangeVotingAssociationEnd(model.VotingAssociationEndDate);
                 GetRepository<VotingPeriod>().Save(period);
                 view = RedirectToAction("VotingPeriodDocumentsIndex", new { groupId = period.Meeting.GroupId });
@@ -341,7 +343,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="model">Any voted on Change Proposals and documents.</param>
         /// <returns>
-        /// To the <see cref="ConfirmVotes"/> page if successful,
+        /// To the ConfirmVotes page if successful,
         /// otherwise back to the <see cref="ActiveVotingPeriodIndex"/> page with errors.
         /// </returns>
         [HttpPost]
@@ -602,9 +604,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             VotingPeriodViewModel model = new VotingPeriodViewModel
             {
-                StartDate = votePeriod.PeriodStart,
-                EndDate = votePeriod.PeriodEnd,
-                Status = votePeriod.Active ? "Active" : "Closed",
+                VotingPeriodStartDate = votePeriod.PeriodStart,
+                VotingPeriodEndDate = votePeriod.PeriodEnd,
+                Status = votePeriod.Status,
                 Id = votePeriod.Id,
                 MeetingId = votePeriod.MeetingId,
                 MeetingNumber = votePeriod.Meeting.Number,

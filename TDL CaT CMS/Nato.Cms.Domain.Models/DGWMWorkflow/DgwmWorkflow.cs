@@ -32,10 +32,6 @@ namespace Nato.Cms.Domain.Models.DGWMWorkflow
             State = DgwmWorkflowState.Starting;
         }
 
-        /// <summary>
-        /// Retrieve an existing workflow from the database
-        /// </summary>
-        /// <param name="id">Id of the workflow, to retrieve it from the database</param>
         protected DgwmWorkflow()
         {
         }

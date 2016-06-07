@@ -196,7 +196,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Used to produce the Agenda Word document which is then downloaded to the users computer.
         /// </summary>
-        /// <param name="meetingId"></param>
+        /// <param name="id"></param>
         /// <returns></returns>
         [RequireGroupPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
         [EnforceManageMeetingReleasability("id")]

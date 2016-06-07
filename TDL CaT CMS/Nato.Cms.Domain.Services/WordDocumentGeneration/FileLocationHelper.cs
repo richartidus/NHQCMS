@@ -6,13 +6,13 @@ using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {
-    /// <summary>
-    /// Figure out the directory for the hyperlink
-    /// </summary>
-    /// <param name="actionItemResponse"></param>
-    /// <returns></returns>
     public static class FileLocationHelper
     {
+        /// <summary>
+        /// Figure out the directory for the hyperlink
+        /// </summary>
+        /// <param name="actionItemResponse"></param>
+        /// <returns></returns>
         public static string DetermineDocumentType(ActionItemResponse actionItemResponse, Meeting currentMeeting)
         {
             string directory = string.Empty;

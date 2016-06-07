@@ -586,8 +586,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Converts a User domain model to a Participant view model.
         /// </summary>
-        /// <param name="user">The user domain model to convert from.</param>
-        /// <param name="groupPosition">The users account role (position in group).</param>
         /// <returns>Participant view model with passed users data in it.</returns>
         private ParticipantsViewModel GetParticipantViewModelFromUser(Account account)
         {
@@ -812,14 +810,41 @@ namespace Nato.Cms.App.Web.Controllers
 
                     var currentUser = GetCurrentUser();
                     ValidateUserType(GetCurrentUser(), group, model.UserType);
-                    var newAccount = AccountHelper.CreateAndStorePendingAccount(model, currentUser, UnitOfWork);
-                    AccountHelper.NotifyApprovalUsers(
-                        newAccount,
-                        _urlService,
-                        _mailHandler,
-                        UnitOfWork);
 
-                    result = RedirectToAction("JoinList");
+                    using (var transaction = UnitOfWork.GetRepository<User>().BeginTransaction())
+                    {
+                        try
+                        {
+                            var accessRequest = AccessRequest.CreateAccessRequestForExistingUser(currentUser, group);
+                            accessRequest.Reason = model.Reason;
+                            accessRequest.UserType = model.UserType;
+
+                            var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(accessRequest, UnitOfWork, _urlService, _mailHandler);
+
+                            workflow.CreateRequestForExistingUser(accessRequest, GetCurrentUser());
+                            workflow.NotifySubmission();
+
+                            transaction.Commit();
+
+                            result = RedirectToAction("JoinList");
+                        }
+                        catch (SmtpException exception)
+                        {
+                            transaction.Rollback();
+
+                            Logger.Fatal(exception.Message);
+
+                            result = GetErrorAlertView(
+                                "Unable To Send Email",
+                                "Unable to send email. If problems persist contact system support.",
+                                string.Empty);
+                        }
+                        catch (Exception)
+                        {
+                            transaction.Rollback();
+                            throw;
+                        }
+                    }
                 }
                 catch (EntityNotFoundException)
                 {

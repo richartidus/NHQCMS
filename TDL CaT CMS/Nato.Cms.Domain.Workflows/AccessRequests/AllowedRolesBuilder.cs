@@ -75,6 +75,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             switch (_accessRequest.Status)
             {
                 case Statuses.Industry:
+                    allowedRoles = AccessRequestIndustryWorkflow.GetAvailableRoles();
+                    break;
                 case Statuses.National:
                     allowedRoles = GetNonNatoRoles();
                     break;
@@ -146,7 +148,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 var targetGroup = _groupRepository.Get(_accessRequest.GroupId.Value);
                 var targetNation = _nationRepository.Get(_accessRequest.NationId);
 
-                if (targetGroup.GetNationsWithActiveHod().Contains(targetNation))
+                if (targetGroup.GetDocumentOwnersWithActiveHods().Contains(targetNation))
                 {
                     allowedRoles = new[] { Role.NatoHeadOfDelegation, Role.NatoUser };
                 }

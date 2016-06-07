@@ -24,12 +24,12 @@
             <div class="form-group">
                 @Html.LabelFor(model => model.VotingAssociationEndDate)
                 @Html.EditorFor(model => model.VotingAssociationEndDate, new { htmlAttributes = new { @class = "datepicker form-control" } })
-                @Html.ValidationMessageFor(model => model.EndDate)
+                @Html.ValidationMessageFor(model => model.VotingAssociationEndDate)
             </div>
             <div class="form-group">
-                @Html.LabelFor(model => model.EndDate)
-                @Html.EditorFor(model => model.EndDate, new { htmlAttributes = new { @class = "datepicker form-control" } })
-                @Html.ValidationMessageFor(model => model.EndDate)
+                @Html.LabelFor(model => model.VotingPeriodEndDate)
+                @Html.EditorFor(model => model.VotingPeriodEndDate, new { htmlAttributes = new { @class = "datepicker form-control" } })
+                @Html.ValidationMessageFor(model => model.VotingPeriodEndDate)
             </div>
 
             <div class="form-group">
@@ -46,7 +46,7 @@
             $(document).ready((function() {
                 $(".datepicker").datepicker({
                     dateFormat: 'dd/mm/yy',
-                    minDate: '@Model.StartDate'
+                    minDate: '@Model.VotingPeriodStartDate'
                 });
             }));
         }());

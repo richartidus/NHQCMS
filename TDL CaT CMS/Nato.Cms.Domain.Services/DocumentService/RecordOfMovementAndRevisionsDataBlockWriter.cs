@@ -167,7 +167,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Determines the final section movement of the proposal at the specified meeting
         /// </summary>
-        /// <param name="meeting"></param>
+        /// <param name="movement"></param>
         /// <returns></returns>
         private bool IsFinalMovementForProposalAtMeeting(Movement movement)
         {
@@ -184,8 +184,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Writes the data block for a change proposal that is at revision 0 and hasn't been published yet
         /// </summary>
-        /// <param name="changeProposal"></param>
-        /// <param name="dataBlock"></param>
         private void WriteDataBlockForDraftRevisionZeroChangeProposal()
         {
             var revision = m_changeProposal.GetUnpublishedRevision();
@@ -212,7 +210,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Revision was the last revision of proposal to be submitted at meeting
         /// </summary>
         /// <param name="revision"></param>
-        /// <param name="meeting"></param>
         /// <returns></returns>
         private bool IsLastRevisisionSubmittedAtMeetingOfSubmission(Revision revision)
         {

@@ -8,7 +8,7 @@
     <div class="panel-heading">
         <h3 class="panel-title">Close Meeting Check</h3>
     </div>
-    @if (Model.Error == null)
+    @if (!Model.Errors.Any())
     {
         <div class="panel-body">
             <p>Before the current meeting can be closed, the following checks must pass:</p>
@@ -91,17 +91,17 @@
                     @Html.HiddenFor(m => m.MeetingId)
                     <div class="form-group">
                         @Html.LabelFor(m => m.VotingPeriodStartDate) <br/>
-                        @Html.DisplayFor(m => m.VotingPeriodStartDate)
+                        @string.Format("{0:d}", Model.VotingPeriodStartDate)
                     </div>
                     <div class="form-group">
                         @Html.LabelFor(m => m.VotingPeriodEndDate) <br/>
-                        @Html.TextBoxFor(m => m.VotingPeriodEndDate)
-                        @Html.ValidationMessageFor(m => m.VotingPeriodEndDate)
+                        @Html.TextBoxFor(m => m.VotingPeriodEndDate, "{0:d}", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.VotingPeriodEndDate)
                     </div>
                     <div class="form-group">
-                        @Html.LabelFor(m => m.DocumentVotingAssociationStopDate) <br/>
-                        @Html.TextBoxFor(m => m.DocumentVotingAssociationStopDate)
-                        @Html.ValidationMessageFor(m => m.DocumentVotingAssociationStopDate)
+                        @Html.LabelFor(m => m.VotingAssociationEndDate) <br/>
+                        @Html.TextBoxFor(m => m.VotingAssociationEndDate, "{0:d}", new { @class="form-control" })
+                        @Html.ValidationMessageFor(model => model.VotingAssociationEndDate)
                     </div>
                 }
 
@@ -124,7 +124,7 @@ else
 
 <center>
 
-    @Html.ValidationSummary(string.Empty)
+    @Html.ValidationSummary(true)
 
     @if (Model.Meeting.Group is CapabilityTeam)
     {
@@ -216,18 +216,18 @@ else
 }
 
 @section styles{
-    @Styles.Render("~/Content/DataTables")
+    @Styles.Render("~/Content/DataTables-Bootstrap")
 }
 
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
     <script>
         $(function() {
-            $("#VotingPeriodEndDate").datepicker({
+            $("#@Html.IdFor(model => model.VotingPeriodEndDate)").datepicker({
                 dateFormat: "dd/mm/yy",
             });
 
-            $("#DocumentVotingAssociationStopDate").datepicker({
+            $("#@Html.IdFor(model => model.VotingAssociationEndDate)").datepicker({
                 dateFormat: "dd/mm/yy",
             });
 

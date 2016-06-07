@@ -2,10 +2,11 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Interfaces;
 
 namespace Nato.Cms.App.Web.Models
 {
-    public class VotingPeriodViewModel
+    public class VotingPeriodViewModel : INewMeetingDateViewModel
     {
         public int Id { get; set; }
 
@@ -17,12 +18,12 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Period Start")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         [Required]
-        public DateTime StartDate { get; set; }
+        public DateTime VotingPeriodStartDate { get; set; }
 
         [DisplayName("Period End")]
         [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
         [Required]
-        public DateTime EndDate { get; set; }
+        public DateTime VotingPeriodEndDate { get; set; }
 
         public string Status { get; set; }
 

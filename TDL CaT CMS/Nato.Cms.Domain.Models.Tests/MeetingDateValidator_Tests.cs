@@ -386,8 +386,8 @@ namespace Nato.Cms.Domain.Models.Tests
         /// Helper class that attempts to create a meeting with the assertion the factory will find it valid
         /// </summary>
         /// <param name="meetingNumber">Number the meeting is to have</param>
-        /// <param name="start">the start date</param>
-        /// <param name="end">the end date</param>
+        /// <param name="startDate">the start date</param>
+        /// <param name="endDate">the end date</param>
         private void AssertMeetingCreatedSuccessfully_TestHelper(int meetingNumber, string startDate, string endDate)
         {
             AssertMeetingCreatedSuccessfully_TestHelper(meetingNumber, startDate, endDate, ExistingMeetings);
@@ -399,7 +399,6 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <param name="meetingNumber">Number the meeting is to have</param>
         /// <param name="startDate">the start date</param>
         /// <param name="endDate">the end date</param>
-        /// <param name="group">Group that new meeting will belong to</param>
         /// <param name="existingMeetings">Set of existing meetings to use</param>
         private void AssertMeetingCreatedSuccessfully_TestHelper(
             int meetingNumber,

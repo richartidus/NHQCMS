@@ -271,7 +271,6 @@ namespace Nato.Cms.Domain.Models.Tests
         /// Adds a published revision to the document
         /// </summary>
         /// <param name="document">Document to add revision to</param>
-        /// <param name="revisionNumber">Revision number of revision</param>
         /// <param name="approvedTime">Time revision was approved</param>
         private void AddPublishedRevisionToDocument(CapabilityTeamDocument document, DateTime approvedTime)
         {

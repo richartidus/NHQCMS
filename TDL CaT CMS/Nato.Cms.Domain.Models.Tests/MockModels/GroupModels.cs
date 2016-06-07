@@ -30,7 +30,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 DocumentPrefix = "VGF",
                 GroupType = GroupType.CATLevel,
                 Accounts = new[] { AccountModels.GetValidAccount(Role.GroupManager) },
-                SupportStaff = DocumentOwnerModels.GetValidSupportStaff()
+                SupportStaff = DocumentOwnerModels.GetValidSupportStaff(),
+                Meetings = new List<Meeting>() { MeetingModels.GetValidMeeting() }
             };
         }
 

@@ -133,6 +133,7 @@ namespace Nato.Cms.App.Web.Tests
             var mockUrlService = new Mock<IUrlService>();
             var mockMail = new Mock<IMailHandler>();
             var mockNotification = new Mock<INotificationService>();
+            var mockNationRepo = UnitOfWorkMocker.MockNationSetup();
 
             var sampleGroup = GroupModels.GetValidCapabilityTeam();
             var sampleAccount = new Mock<Account>();
@@ -140,15 +141,21 @@ namespace Nato.Cms.App.Web.Tests
             sampleAccount.Object.Role = Role.NatoHeadOfDelegation;
             sampleAccount.SetupGet(account => account.User).Returns(new User(2));
             sampleAccount.Object.Status = Account.AccountStatus.Activated;
-
+            sampleAccount.Object.User.Nationality = mockNationRepo.Object.Get(1);
+            sampleAccount.Object.RecieveEmailNotifications = false;
             sampleGroup.Accounts = new List<Account> { sampleAccount.Object };
+
             var mockGroupRepository = RepositoryMockingHelpers
                 .GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
                     new List<Group> { sampleGroup });
-            mockRepository.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
-            mockRepository.RegisterMockRepository(mockGroupRepository.Object);
-            var mockAccountRepo = new Mock<GenericRepository<Account>>();
+            var mockAccountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(new Account[] { sampleAccount.Object });
+            var mockUserRepo = UnitOfWorkMocker.MockUserSetup();
+            mockUserRepo.Setup(repository => repository.BeginTransaction()).Returns(new Mock<ITransaction>().Object);
+
             mockRepository.RegisterMockRepository(mockAccountRepo.Object);
+            mockRepository.RegisterMockRepository(mockUserRepo.Object);
+            mockRepository.RegisterMockRepository(mockNationRepo.Object);
+            mockRepository.RegisterMockRepository(mockGroupRepository.Object);
 
             var mockLogger = new Mock<ILogger>();
 
@@ -186,10 +193,11 @@ namespace Nato.Cms.App.Web.Tests
             var mockNotification = new Mock<INotificationService>();
 
             mockRepository.RegisterMockRepository(UserMocks.GetMockGroupRepoWithGroup(false).Object);
-            mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser().Object);
+            mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser(Statuses.National).Object);
 
             var mockAccountRepo = GetMockAccountRepoWithAccountAndCallback();
             mockRepository.RegisterMockRepository(mockAccountRepo.Object);
+            mockRepository.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
 
             var mockLogger = new Mock<ILogger>();
 
@@ -221,7 +229,11 @@ namespace Nato.Cms.App.Web.Tests
         /// <returns>Mock account repository containing an account and with callbacks set up on it.</returns>
         private Mock<GenericRepository<Account>> GetMockAccountRepoWithAccountAndCallback()
         {
-            var mockAccountRepo = new Mock<GenericRepository<Account>> { DefaultValue = DefaultValue.Mock };
+            var mockAccounts = new List<Account>()
+            {
+                UserMocks.GetMockAccount(Role.GroupManager)
+            };
+            var mockAccountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(mockAccounts);
             mockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback(
                 (Account account) =>
                 {

@@ -1,10 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.App.Web.Models.Interfaces;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models
 {
-    public class CloseMeetingViewModel
+    public class CloseMeetingViewModel : INewMeetingDateViewModel
     {
         public bool AllReportActionsClosed { get; set; }
 
@@ -22,22 +24,22 @@ namespace Nato.Cms.App.Web.Models
 
         public string EndDate { get; set; }
 
-        public List<string> Error { get; set; }
+        public List<string> Errors => new List<string>();
 
         public bool DateValidationError { get; set; }
 
         public VotingPeriod VotingPeriod { get; set; }
 
         [Display(Name = "Voting Period Start Date")]
-        public string VotingPeriodStartDate { get; set; }
+        public DateTime VotingPeriodStartDate { get; set; }
 
         [Required]
         [Display(Name = "Voting Period End Date")]
-        public string VotingPeriodEndDate { get; set; }
+        public DateTime VotingPeriodEndDate { get; set; }
 
         [Required]
         [Display(Name = "Document Voting Association Stop Date")]
-        public string DocumentVotingAssociationStopDate { get; set; }
+        public DateTime VotingAssociationEndDate { get; set; }
 
         /// <summary>
         /// Contains a list of all the change proposals without a Movement Record for

@@ -33,7 +33,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Constructor with simple repository pattern.
         /// </summary>
-        /// <param name="repository"></param>
         public MeetingFileController(
             ILogger logger,
             UnitOfWork unitOfWork)
@@ -302,7 +301,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Writes any errors out to a text file within the root of the Zip file.
         /// </summary>
-        /// <param name="zipFile">The .zip file that is downloaded to the user.</param>
+        /// <param name="data">The .zip file that is downloaded to the user.</param>
         private void ErrorLogger(ZipFileErrorLogViewModel data)
         {
             var error = data.ExceptionMessage + ". Unable to add file to path " + data.Path;

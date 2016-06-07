@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
         /// <summary>
         /// Set the <see cref="ChangeProposal"/> to write the Paragraph for
         /// </summary>
-        /// <param name="changeProposal">Either a Multi-Link or Single Link Document</param>
+        /// <param name="changeProposalRevision">Either a Multi-Link or Single Link Document</param>
         /// <returns>This object</returns>
         public MovementRecordParagraphWriter ChangeProposal(Revision changeProposalRevision)
         {

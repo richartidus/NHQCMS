@@ -24,7 +24,6 @@ namespace Nato.Cms.Domain.Models
         /// <param name="originator">Originator of the document</param>
         /// <param name="type">Type of document</param>
         /// <param name="id">Id of the document</param>
-        /// <param name="year">Year document was generated</param>
         /// <param name="targetSubstructure">Group document is being submitted to</param>
         protected ImsDocument(
             Group targetSubstructure,
@@ -87,7 +86,6 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Factory method that creates a new revision of the document
         /// </summary>
-        /// <param name="meetingRaisedAt">Meeting the revision is being raised at</param>
         /// <param name="classification">Classification of the revision</param>
         /// <param name="releasability">Releasability of the revision</param>
         /// <returns>New revision</returns>

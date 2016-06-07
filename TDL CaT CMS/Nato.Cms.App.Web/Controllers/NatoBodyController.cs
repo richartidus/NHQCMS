@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="documentOwnerRepository">Repositroy this controller will use to store entity</param>
+        /// <param name="repository">Repositroy this controller will use to store entity</param>
         public NatoBodyController(GenericRepository<NatoBody> repository)
         {
             m_documentOwnerRepository = repository;

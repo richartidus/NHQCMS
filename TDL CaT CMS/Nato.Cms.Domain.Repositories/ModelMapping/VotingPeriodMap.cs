@@ -12,7 +12,6 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             Property(vp => vp.PeriodStart).IsRequired();
             Property(vp => vp.PeriodEnd).IsRequired();
             Property(vp => vp.MeetingId).IsRequired();
-            Property(vp => vp.Active).IsRequired();
         }
     }
 }

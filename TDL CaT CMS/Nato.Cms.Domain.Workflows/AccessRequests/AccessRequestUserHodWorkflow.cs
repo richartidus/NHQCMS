@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -47,11 +48,23 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
+        /// Stores a new <see cref="Account"/> for an existing user in the database ready for approval.
+        /// </summary>
+        /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
+        public override void CreateRequestForExistingUser(IAccessRequest request, User user)
+        {
+            User = user;
+
+            Account = GetAccountFromRequestAndUser(request);
+            UnitOfWork.GetRepository<Account>().Save(Account);
+        }
+
+        /// <summary>
         /// Notifies relevant users of a new access request submission.
         /// </summary>
         public override void NotifySubmission()
         {
-            var usersToNotify = default(List<User>);
+            var usersToNotify = default(IEnumerable<User>);
 
             switch (Account.Status)
             {
@@ -61,11 +74,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                             GetNatoOrLimitedHod(Account.Role),
                             Account.Group.Id,
                             User.GetParticipatingEntity().Id)
-                            .Select(account => account.User).ToList();
+                            .Select(account => account.User);
                     break;
                 case Account.AccountStatus.AwaitingActivation:
                     usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group.Id)
-                        .Select(account => account.User).ToList();
+                        .Select(account => account.User);
                     break;
                 default:
                     throw new InvalidAccountStatusException("Account is not in the required state.");
@@ -91,6 +104,64 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     "User",
                     "Pending");
             }
+        }
+
+        /// <summary>
+        /// Gets the pending status to use for the passed group and access request.
+        /// </summary>
+        /// <param name="request">The access request to determine the pending status for.</param>
+        /// <param name="group">The group the account is for.</param>
+        /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
+        protected override Account.AccountStatus GetPendingStatus(
+         IAccessRequest request,
+         Group group)
+        {
+            var nation = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
+            var status = Account.AccountStatus.AwaitingApproval;
+            if (RequestIsForSupportStaff(request) || !group.HasActiveHod(nation))
+            {
+                status = Account.AccountStatus.AwaitingActivation;
+            }
+
+            return status;
+        }
+
+        /// <summary>
+        /// Creates a Account object for a standard user using data in the work flows access request.
+        /// </summary>
+        /// <param name="request">Request to create <see cref="Account"/> object for.</param>
+        /// <returns>Account with User role created from access request data.</returns>
+        protected override Account GetAccountFromRequestAndUser(IAccessRequest request)
+        {
+            var requestedGroup = default(Group);
+
+            if (RequestIsForSupportStaff(request))
+            {
+                requestedGroup =
+                    UnitOfWork.GetRepository<Group>()
+                        .Get(group => group.SupportStaff.Id == request.AssociatedBodyId)
+                        .First();
+            }
+            else if (request.GroupId != null)
+            {
+                requestedGroup = UnitOfWork.GetRepository<Group>().Get((int)request.GroupId);
+            }
+            else
+            {
+                throw new ArgumentException("Could not obtain the requested group.");
+            }
+
+            var account = new Account
+            {
+                User = User,
+                Group = requestedGroup,
+                Role = GetRole(request),
+                Status = GetPendingStatus(request, requestedGroup),
+                RequestReason = request.Reason,
+                RecieveEmailNotifications = true
+            };
+
+            return account;
         }
 
         /// <summary>

@@ -41,11 +41,12 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// Gets a mock user repository with a mock user in it.
         /// </summary>
         /// <returns>Mock of a UserRepository with a user in it.</returns>
-        public static Mock<GenericRepository<User>> GetMockUserRepoWithUser()
+        /// <param name="status">Status of the user to populate the repository with.</param>
+        public static Mock<GenericRepository<User>> GetMockUserRepoWithUser(Statuses status = Statuses.Industry)
         {
             var mockUserRepo = new Mock<GenericRepository<User>> { DefaultValue = DefaultValue.Mock };
             mockUserRepo.Setup(userRepo => userRepo.Get(It.IsAny<Expression<Func<User, bool>>>(), false, false))
-                .Returns(new List<User> { GetMockUser() });
+                .Returns(new List<User> { GetMockUser(status) });
 
             return mockUserRepo;
         }
@@ -81,7 +82,8 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// Gets a mock user.
         /// </summary>
         /// <returns>Mock user with same ASP GUID as the mock membership user.</returns>
-        public static User GetMockUser()
+        /// <param name="status">Status of the mock user.</param>
+        public static User GetMockUser(Statuses status = Statuses.Industry)
         {
             var mockUser = new User(1)
             {
@@ -89,7 +91,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
                 FirstName = "John",
                 NatoRankTitle = NatoRankTitleModels.GetValidTitle(),
                 Nationality = GetMockNation(),
-                Status = Statuses.Industry,
+                Status = status,
                 Email = "john@smith.com",
                 AspNetMembershipId = new Guid(MOCK_USER_GUID),
                 AddressLine2 = "1A",
@@ -114,6 +116,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
                 User = GetMockUser(),
                 Approved = true,
                 Activated = true,
+                Status = Account.AccountStatus.Activated,
                 Role = mockRole
             };
 

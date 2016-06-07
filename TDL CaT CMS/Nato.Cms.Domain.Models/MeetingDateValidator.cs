@@ -101,8 +101,6 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Determines if the proposed meeting dates fall within the currently active meeting period
         /// </summary>
-        /// <param name="start">Start of proposed meeting</param>
-        /// <param name="end">End of proposed meeting</param>
         /// <exception cref="ArugmentException">Thrown if the proposed dates fall within the active meeting</exception>
         private void CheckForOpenMeetingPeriodProposedDatesClash(Meeting meeting)
         {
