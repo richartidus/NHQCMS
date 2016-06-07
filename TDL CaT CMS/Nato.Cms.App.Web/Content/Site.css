@@ -543,19 +543,15 @@ div.checkbox label {
     margin-right: 1em;
 }
 
-
-#actionPresentations{
+.notifications{
     width:48rem;
     margin-top:-1px;
 }
 
-#actionPresentations > .dropdown-header{
+.notifications > .dropdown-header {
     font-weight: bolder;
     text-align: center;
     font-weight: bolder;
-    color: #fff;
-    background-color: #d9534f;
-    border-color: #d43f3a;
     padding: 10px;
     margin-top:-5px;
     position:fixed;
@@ -564,13 +560,25 @@ div.checkbox label {
     border-radius: 2px 2px 0 0;
 }
 
-#actionPresentations li a{
+#informationNotifications > .dropdown-header{
+    color: #fff;
+    background-color: #337ab7;
+    border-color: #337ab7;
+}
+
+#actionNotifications > .dropdown-header{
+    color: #fff;
+    background-color: #d9534f;
+    border-color: #d43f3a;
+}
+
+.notifications li a{
     border-bottom: 1px solid #e5e5e5;
     white-space: normal;
     padding-top: 10px;
     padding-bottom: 10px;
 }
 
-#actionPresentations > li:first-of-type{
+.notifications > li:first-of-type{
     margin-top:35px;
 }
