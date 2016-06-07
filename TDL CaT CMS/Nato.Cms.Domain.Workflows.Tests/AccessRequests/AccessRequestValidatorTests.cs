@@ -19,21 +19,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     public class AccessRequestValidatorTests
     {
         /// <summary>
-        /// List of Nation entities which are to be returned by <see cref="UnitOfWork"/> interaction.
-        /// </summary>
-        private List<Nation> _nationRepoEntities;
-
-        /// <summary>
-        /// List of Group entities which are to be returned by <see cref="UnitOfWork"/> interaction.
-        /// </summary>
-        private List<Group> _groupRepoEntities;
-
-        /// <summary>
-        /// List of Account entities which are to be returned by <see cref="UnitOfWork"/> interaction.
-        /// </summary>
-        private List<Account> _accountRepoEntities;
-
-        /// <summary>
         /// Gets or sets the mock of the mocked <see cref="UnitOfWork"/>.
         /// </summary>
         private Mock<UnitOfWork> MockUnitOfWork { get; set; }
@@ -55,9 +40,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             MockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
             MockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockMilitaryServiceSetup().Object);
             MockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockOfficeSymbolSetup().Object);
-            _nationRepoEntities = new List<Nation>();
-            _accountRepoEntities = new List<Account>();
-            _groupRepoEntities = new List<Group>();
         }
 
         /// <summary>
@@ -506,21 +488,19 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Validate_GivenIncorrectUserTypeForNonNhqc3sThatHasUsers_ReturnsError()
         {
-            _groupRepoEntities.Add(new NhqGroup("Example Group", 1));
-            _nationRepoEntities.Add(new Nation("Test Nation", 1));
-            var user = new User(1) { Nationality = _nationRepoEntities.First() };
-            var account = new Account(1)
-            {
-                Group = _groupRepoEntities.First(),
-                Status = Account.AccountStatus.Activated,
-                Role = Role.NatoUser,
-                User = user
-            };
-            _accountRepoEntities.Add(account);
+            var sampleGroup = GroupModels.GetValidCapabilityTeam();
+            var sampleNation = NationModels.GetValidNation();
+            var sampleUser = UserModels.GetValidUser();
+            sampleUser.Nationality = sampleNation;
+            var sampleAccount = AccountModels.GetValidAccount(Role.NatoUser);
+            sampleAccount.Group = sampleGroup;
 
-            var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(_groupRepoEntities);
-            var nationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(_nationRepoEntities);
-            var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(_accountRepoEntities);
+            var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { sampleGroup });
+            var nationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(
+                new[] { sampleNation });
+            var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(
+                new[] { sampleAccount });
 
             MockUnitOfWork.RegisterMockRepository(nationRepo.Object);
             MockUnitOfWork.RegisterMockRepository(groupRepo.Object);
