@@ -197,7 +197,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
         private void ManagerUpdateAccountUserType(Role? actualUserType)
         {
-            if (ManagerNeedsToSetActualUserType())
+            if (Account.Approved == false)
             {
                 if (actualUserType == null)
                 {
@@ -206,15 +206,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
                 Account.Role = GetNatoOrLimitedRole(User.Nationality, (Role)actualUserType);
             }
-        }
-
-        /// <summary>
-        /// Checks to see if a HoD approved the request to verify that they were able to set an actual user type.
-        /// </summary>
-        /// <returns>True if a manager needs to set a user type, false if a HoD set a user type.</returns>
-        private bool ManagerNeedsToSetActualUserType()
-        {
-            return Account.Approved == false;
         }
 
         /// <summary>
