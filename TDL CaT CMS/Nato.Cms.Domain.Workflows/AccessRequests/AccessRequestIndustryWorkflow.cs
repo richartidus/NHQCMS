@@ -84,11 +84,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                      user,
                      Account.Group,
                      Notification.Categories.Action,
-                     string.Format(
-                         "A new access request for the group {0} has been submitted by {1} {2}.",
-                         Account.Group.Name,
-                         User.FirstName,
-                         User.LastName),
+                     $"A new access request for the group {Account.Group.Name} has been submitted by {User.FirstName} {User.LastName}.",
                      "User",
                      "Pending");
             }

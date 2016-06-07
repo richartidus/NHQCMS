@@ -112,12 +112,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     userToNotify,
                     Account.Group,
                     Notification.Categories.Action,
-                    string.Format(
-                        "A Head of Delegation has approved {0} {1}'s access request for the group {2}. " +
-                        "A manager must now activate or reject the access request.",
-                        User.FirstName,
-                        User.LastName,
-                        Account.Group.Name),
+                    $"A Head of Delegation has approved {User.FullName}'s access request for the group {Account.Group.Name}. A manager must now activate or reject the access request.",
                     "User",
                     "Pending");
             }
@@ -284,11 +279,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     user,
                     account.Group,
                     Notification.Categories.Action,
-                    string.Format(
-                        "A new access request for the group {0} has been submitted by {1} {2}.",
-                        account.Group.Name,
-                        account.User.FirstName,
-                        account.User.LastName),
+                    $"A new access request for the group {account.Group.Name} has been submitted by {account.User.FirstName} {account.User.LastName}.",
                     "User",
                     "Pending");
             }
