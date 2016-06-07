@@ -164,8 +164,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
         protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
-            var nation = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
             var status = Account.AccountStatus.AwaitingApproval;
+            var nation = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
             if (group.HasActiveHod(nation) == false)
             {
                 // If no Head of Delegations exist, the account request will go to Group Manager.
