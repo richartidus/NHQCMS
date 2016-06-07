@@ -556,10 +556,23 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void GetAvailableRoles_GivenGroupWithNoActiveHod_ReturnsHeadOfDelegation()
         {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
             var group = GroupModels.GetValidCapabilityTeam();
-            var nation = NationModels.GetValidNation();
+            var groupRepo = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new Group[] { group });
 
-            var roles = AccessRequestNationalWorkflow.GetAvailableRoles(group, nation);
+            var nation = NationModels.GetValidNation();
+            var nationRepo = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(new Nation[] { nation });
+
+            mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(nationRepo.Object);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.NationId = nation.Id;
+            accessRequest.GroupId = group.Id;
+
+            var roles = AccessRequestNationalWorkflow.GetAvailableRoles(mockUnitOfWork.Object, accessRequest);
 
             Assert.IsTrue(roles.Count().Equals(1));
             Assert.AreEqual(roles.First(), Role.NatoHeadOfDelegation);
@@ -573,11 +586,21 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void GetAvailableRoles_GivenGroupWithActiveHod_ReturnsHeadOfDelegationAndGroupManager()
         {
             var headOfDelegationAccount = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
-            var nation = NationModels.GetValidNation();
+
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+
+            var nationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(
+                new Nation[] { NationModels.GetValidNation() });
             var group = GroupModels.GetValidCapabilityTeam();
             group.Accounts = new List<Account> { headOfDelegationAccount };
+            var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new Group[] { group });
 
-            var roles = AccessRequestNationalWorkflow.GetAvailableRoles(group, nation);
+            mockUnitOfWork.RegisterMockRepository(nationRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
+
+            var roles = AccessRequestNationalWorkflow.GetAvailableRoles(mockUnitOfWork.Object, accessRequest);
 
             Assert.IsTrue(roles.Count().Equals(2));
             Assert.IsTrue(roles.Contains(Role.NatoHeadOfDelegation));
@@ -591,13 +614,24 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void GetAvailableRoles_GivenGroupWithDifferentNation_ReturnsHeadOfDelegation()
         {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+
+            var nation = NationModels.GetValidNation();
+            var nationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(
+                new Nation[] { nation });
+
             var headOfDelegationAccount = AccountModels.GetValidAccountMock(Role.NatoHeadOfDelegation);
             headOfDelegationAccount.Setup(account => account.User.Nationality).Returns(new Nation("Example Nationality", 66));
-            var nation = NationModels.GetValidNation();
             var group = GroupModels.GetValidCapabilityTeam();
             group.Accounts = new List<Account> { headOfDelegationAccount.Object };
+            var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new Group[] { group });
 
-            var roles = AccessRequestNationalWorkflow.GetAvailableRoles(group, nation);
+            var mockUnitOfWork = new Mock<UnitOfWork>();
+            mockUnitOfWork.RegisterMockRepository(nationRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
+
+            var roles = AccessRequestNationalWorkflow.GetAvailableRoles(mockUnitOfWork.Object, accessRequest);
 
             Assert.IsTrue(roles.Count().Equals(1));
             Assert.IsTrue(roles.Contains(Role.NatoHeadOfDelegation));

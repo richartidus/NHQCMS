@@ -16,19 +16,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     public class AllowedRolesBuilder
     {
         /// <summary>
-        /// Repository to use for accessing <see cref="Group"/> models.
+        /// Unit of work for interaction with the database.
         /// </summary>
-        private readonly GenericRepository<Group> _groupRepository;
-
-        /// <summary>
-        /// Repository to use for accessing <see cref="Nation"/> models.
-        /// </summary>
-        private readonly GenericRepository<Nation> _nationRepository;
-
-        /// <summary>
-        /// Repository to use for accessing <see cref="SupportStaff"/> models.
-        /// </summary>
-        private readonly GenericRepository<SupportStaff> _supportStaffRepository;
+        private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
         /// The access request to get roles for.
@@ -38,17 +28,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Initializes a new instance of the <see cref="AllowedRolesBuilder"/> class.
         /// </summary>
-        /// <param name="groupRepository">Repository to use for accessing <see cref="Group"/> models.</param>
-        /// <param name="nationRepository">Repository to use for accessing <see cref="Nation"/> models.</param>
-        /// <param name="supportStaffRepository">Repository to use for accessing <see cref="SupportStaff"/> models.</param>
-        public AllowedRolesBuilder(
-            GenericRepository<Group> groupRepository,
-            GenericRepository<Nation> nationRepository,
-            GenericRepository<SupportStaff> supportStaffRepository)
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        public AllowedRolesBuilder(UnitOfWork unitOfWork)
         {
-            _groupRepository = groupRepository;
-            _nationRepository = nationRepository;
-            _supportStaffRepository = supportStaffRepository;
+            _unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -140,8 +123,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (_accessRequest.AssociatedBodyId.HasValue)
             {
-                var targetSupportStaffTeam = _supportStaffRepository.Get(_accessRequest.AssociatedBodyId.Value);
-                var targetGroup = _groupRepository.GetBySupportStaff(targetSupportStaffTeam);
+                var targetSupportStaffTeam = _unitOfWork.GetRepository<SupportStaff>().Get(_accessRequest.AssociatedBodyId.Value);
+                var targetGroup = _unitOfWork.GetRepository<Group>().GetBySupportStaff(targetSupportStaffTeam);
 
                 if (targetGroup.SupportStaffHasManager())
                 {
@@ -166,8 +149,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (_accessRequest.GroupId.HasValue)
             {
-                var targetGroup = _groupRepository.Get(_accessRequest.GroupId.Value);
-                var targetNation = _nationRepository.Get(_accessRequest.NationId);
+                var targetGroup = _unitOfWork.GetRepository<Group>().Get(_accessRequest.GroupId.Value);
+                var targetNation = _unitOfWork.GetRepository<Nation>().Get(_accessRequest.NationId);
 
                 if (targetGroup.GetDocumentOwnersWithActiveHods().Contains(targetNation))
                 {
