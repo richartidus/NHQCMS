@@ -31,12 +31,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorTitleRequired = "Title is required.";
 
         /// <summary>
-        /// Error shown when <see cref="IAccessRequest.NatoGradeCivilianId"/> is required but not selected.
+        /// Error shown when <see cref="IAccessRequest.NatoGradeId"/> is required but not selected.
         /// </summary>
         public const string ErrorNatoGradeRequired = "NATO Grade is required.";
 
         /// <summary>
-        /// Error shown when <see cref="IAccessRequest.NatoGradeCivilianId"/> is provided but is invalid.
+        /// Error shown when <see cref="IAccessRequest.NatoGradeId"/> is provided but is invalid.
         /// </summary>
         public const string ErrorNatoGradeInvalid = "NATO Grade is invalid.";
 
@@ -499,7 +499,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 case SubStatuses.Civilian:
                     ValidateTitleField();
-                    ValidateNatoGradeCivilianField();
+                    ValidateNatoGradeField();
                     break;
                 case SubStatuses.Military:
                     ValidateMilitaryServiceField();
@@ -564,26 +564,26 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Validate the NATO Grade (civilian) field to make sure it is required.
+        /// Validate the NATO Grade field to make sure it is required.
         /// </summary>
-        private void ValidateNatoGradeCivilianField()
+        private void ValidateNatoGradeField()
         {
-            if (!_accessRequest.NatoGradeCivilianId.HasValue)
+            if (!_accessRequest.NatoGradeId.HasValue)
             {
                 _result.AddFieldError(
-                    GetFieldName<IAccessRequest, int?>(field => field.NatoGradeCivilianId),
+                    GetFieldName<IAccessRequest, int?>(field => field.NatoGradeId),
                     ErrorNatoGradeRequired);
             }
             else
             {
                 var natoGrade = _unitOfWork
                     .GetRepository<NatoRankTitle>()
-                    .Get(natoRankTitle => natoRankTitle.Id == _accessRequest.NatoGradeCivilianId.Value)
+                    .Get(natoRankTitle => natoRankTitle.Id == _accessRequest.NatoGradeId.Value)
                     .SingleOrDefault();
-                if (natoGrade == null || natoGrade.RankOrTitle != RankTitle.NatoGradeCivilian)
+                if (natoGrade == null || natoGrade.RankOrTitle != RankTitle.NatoGrade)
                 {
                     _result.AddFieldError(
-                        GetFieldName<IAccessRequest, int?>(field => field.NatoGradeCivilianId),
+                        GetFieldName<IAccessRequest, int?>(field => field.NatoGradeId),
                         ErrorNatoGradeInvalid);
                 }
             }

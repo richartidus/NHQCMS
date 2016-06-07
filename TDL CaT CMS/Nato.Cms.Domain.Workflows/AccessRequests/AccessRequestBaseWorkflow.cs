@@ -238,9 +238,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var natoGrade = default(NatoRankTitle);
 
-            if (request.NatoGradeCivilianId.HasValue)
+            if (request.NatoGradeId.HasValue)
             {
-                natoGrade = UnitOfWork.GetRepository<NatoRankTitle>().Get(request.NatoGradeCivilianId.Value);
+                natoGrade = UnitOfWork.GetRepository<NatoRankTitle>().Get(request.NatoGradeId.Value);
             }
 
             return natoGrade;

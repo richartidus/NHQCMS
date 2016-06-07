@@ -748,7 +748,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void NatoGrade_Valid_Stores()
         {
-            var natoGrade = NatoRankTitleModels.GetValidNatoGradeCivilian();
+            var natoGrade = NatoRankTitleModels.GetValidNatoGrade();
 
             var user = new User
             {

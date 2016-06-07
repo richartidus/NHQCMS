@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Only used for views; controllers need to bind this to the <see cref="User.NatoRankTitle"/> property.
         /// </remarks>
         [DisplayName("NATO Grade")]
-        public int? NatoGradeCivilianId { get; set; }
+        public int? NatoGradeId { get; set; }
 
         /// <summary>
         /// Gets or sets the last name of the user.

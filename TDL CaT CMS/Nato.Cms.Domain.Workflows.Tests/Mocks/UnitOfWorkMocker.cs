@@ -159,7 +159,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 {
                     NatoRankTitleModels.GetValidRank(),
                     NatoRankTitleModels.GetValidTitle(),
-                    NatoRankTitleModels.GetValidNatoGradeCivilian()
+                    NatoRankTitleModels.GetValidNatoGrade()
                 });
         }
 

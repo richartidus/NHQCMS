@@ -191,7 +191,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
-            invalidModel.NatoGradeCivilianId = NatoRankTitleModels.GetValidNatoGradeCivilian().Id;
+            invalidModel.NatoGradeId = NatoRankTitleModels.GetValidNatoGrade().Id;
             invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = 1;
             invalidModel.SubStatus = SubStatuses.Civilian;
@@ -292,7 +292,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = SubStatuses.Civilian;
-            invalidModel.NatoGradeCivilianId = NatoRankTitleModels.GetValidNatoGradeCivilian().Id;
+            invalidModel.NatoGradeId = NatoRankTitleModels.GetValidNatoGrade().Id;
             invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = null;
             var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
@@ -313,7 +313,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = SubStatuses.Civilian;
-            invalidModel.NatoGradeCivilianId = NatoRankTitleModels.GetValidNatoGradeCivilian().Id;
+            invalidModel.NatoGradeId = NatoRankTitleModels.GetValidNatoGrade().Id;
             invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = null;
@@ -411,7 +411,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var invalidModel = AccessRequestTestShared.GetSampleAccessRequest();
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = SubStatuses.Civilian;
-            invalidModel.NatoGradeCivilianId = NatoRankTitleModels.GetValidNatoGradeCivilian().Id;
+            invalidModel.NatoGradeId = NatoRankTitleModels.GetValidNatoGrade().Id;
             invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = 1;
             invalidModel.GroupId = null;
@@ -636,7 +636,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = Statuses.NATO;
             accessRequest.SubStatus = SubStatuses.Civilian;
-            accessRequest.NatoGradeCivilianId = NatoRankTitleModels.GetValidNatoGradeCivilian().Id;
+            accessRequest.NatoGradeId = NatoRankTitleModels.GetValidNatoGrade().Id;
             accessRequest.OrganisationId = (int)NatoOrganisations.Other;
             accessRequest.OfficeSymbolId = OfficeSymbolModels.GetValidOfficeSymbol().Id;
 
@@ -648,7 +648,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
         /// <summary>
         /// Ensures that validation fails if <see cref="IAccessRequest.Status"/> is set to NATO,
-        /// <see cref="IAccessRequest.SubStatus"/> is set to Civilian and <see cref="IAccessRequest.NatoGradeCivilianId"/> is null.
+        /// <see cref="IAccessRequest.SubStatus"/> is set to Civilian and <see cref="IAccessRequest.NatoGradeId"/> is null.
         /// </summary>
         [TestMethod]
         public void Validate_NatoCivilianRequestMissingNatoGrade_Fails()
@@ -656,7 +656,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = Statuses.NATO;
             accessRequest.SubStatus = SubStatuses.Civilian;
-            accessRequest.NatoGradeCivilianId = null;
+            accessRequest.NatoGradeId = null;
 
             var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
@@ -666,7 +666,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that validation does not occur on <see cref="IAccessRequest.NatoGradeCivilianId"/> if
+        /// Ensures that validation does not occur on <see cref="IAccessRequest.NatoGradeId"/> if
         /// <see cref="IAccessRequest.Status"/> is not set to NATO and / or <see cref="IAccessRequest.SubStatus"/> is not set to Civilian.
         /// </summary>
         [TestMethod]
@@ -675,7 +675,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = Statuses.NATO;
             accessRequest.SubStatus = SubStatuses.Military;
-            accessRequest.NatoGradeCivilianId = null;
+            accessRequest.NatoGradeId = null;
 
             var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
@@ -684,7 +684,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that validation fails if an invalid <see cref="IAccessRequest.NatoGradeCivilianId"/>
+        /// Ensures that validation fails if an invalid <see cref="IAccessRequest.NatoGradeId"/>
         /// is provided.
         /// </summary>
         [TestMethod]
@@ -693,7 +693,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = Statuses.NATO;
             accessRequest.SubStatus = SubStatuses.Civilian;
-            accessRequest.NatoGradeCivilianId = 99999; // This ID should not exist.
+            accessRequest.NatoGradeId = 99999; // This ID should not exist.
 
             var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
             var result = validator.Validate();
@@ -703,7 +703,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that validation succeeds if <see cref="IAccessRequest.NatoGradeCivilianId"/> is set
+        /// Ensures that validation succeeds if <see cref="IAccessRequest.NatoGradeId"/> is set
         /// to a valid value.
         /// </summary>
         [TestMethod]
@@ -712,7 +712,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = Statuses.NATO;
             accessRequest.SubStatus = SubStatuses.Civilian;
-            accessRequest.NatoGradeCivilianId = NatoRankTitleModels.GetValidNatoGradeCivilian().Id;
+            accessRequest.NatoGradeId = NatoRankTitleModels.GetValidNatoGrade().Id;
             accessRequest.OfficeSymbolId = OfficeSymbolModels.GetValidOfficeSymbol().Id;
             accessRequest.OrganisationId = (int)NatoOrganisations.Other;
 

@@ -682,7 +682,7 @@ namespace Nato.Cms.Domain.Models
             set
             {
                 if (value != null
-                    && value.RankOrTitle != RankTitle.NatoGradeCivilian)
+                    && value.RankOrTitle != RankTitle.NatoGrade)
                 {
                     throw new ArgumentException($"{nameof(NatoGrade.RankOrTitle)} must be a NATO grade.", nameof(NatoGrade));
                 }

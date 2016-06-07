@@ -87,7 +87,7 @@ namespace Nato.Cms.App.Web.Models.Users
             _viewModel.UserTypes = GetUserTypesSelectList();
             _viewModel.Titles = GetTitleOrRankSelectLists(RankTitle.Title);
             _viewModel.Ranks = GetTitleOrRankSelectLists(RankTitle.Rank);
-            _viewModel.NatoGradesCivilian = GetTitleOrRankSelectLists(RankTitle.NatoGradeCivilian);
+            _viewModel.NatoGradesCivilian = GetTitleOrRankSelectLists(RankTitle.NatoGrade);
             _viewModel.Countries = GetCountriesSelectList();
             _viewModel.OfficeSymbols = GetOfficeSymbolSelectList();
             _viewModel.Organisations = GetOrganisationsSelectList();

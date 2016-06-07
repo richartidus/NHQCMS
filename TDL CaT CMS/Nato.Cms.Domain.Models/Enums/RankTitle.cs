@@ -21,6 +21,6 @@ namespace Nato.Cms.Domain.Models.Enums
         /// Represents a NATO grade for a civilian.
         /// </summary>
         [Display(Name = "NATO Grade - Civilian")]
-        NatoGradeCivilian = 2
+        NatoGrade = 2
     }
 }
