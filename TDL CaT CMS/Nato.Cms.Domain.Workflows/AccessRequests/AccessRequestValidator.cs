@@ -36,6 +36,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorNatoGradeRequired = "NATO Grade is required.";
 
         /// <summary>
+        /// Error shown when <see cref="IAccessRequest.NatoGradeCivilianId"/> is provided but is invalid.
+        /// </summary>
+        public const string ErrorNatoGradeInvalid = "NATO Grade is invalid.";
+
+        /// <summary>
         /// Error shown when organisation is required but missing.
         /// </summary>
         public const string ErrorOrganisationRequired = "Organisation is required.";
@@ -563,9 +568,24 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateNatoGradeCivilianField()
         {
-            if (_accessRequest.NatoGradeCivilianId == null)
+            if (!_accessRequest.NatoGradeCivilianId.HasValue)
             {
-                _result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.NatoGradeCivilianId), ErrorNatoGradeRequired);
+                _result.AddFieldError(
+                    GetFieldName<IAccessRequest, int?>(field => field.NatoGradeCivilianId),
+                    ErrorNatoGradeRequired);
+            }
+            else
+            {
+                var natoGrade = _unitOfWork
+                    .GetRepository<NatoRankTitle>()
+                    .Get(natoRankTitle => natoRankTitle.Id == _accessRequest.NatoGradeCivilianId.Value)
+                    .SingleOrDefault();
+                if (natoGrade == null || natoGrade.RankOrTitle != RankTitle.NatoGradeCivilian)
+                {
+                    _result.AddFieldError(
+                        GetFieldName<IAccessRequest, int?>(field => field.NatoGradeCivilianId),
+                        ErrorNatoGradeInvalid);
+                }
             }
         }
     }
