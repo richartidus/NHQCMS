@@ -1747,6 +1747,8 @@ Step | Action | Expected Results | Success (Y/N)
 1 | As a user with the `Meeting: Meeting Management` permission, add an Action Item to a Record of Meeting. Add all of the nations as Actionees. Make sure the `Deadline` value is in the future. See test `3.3.14` for more information on adding Action Items. | The Action Item is created successfully.
 2 | Navigate to the `Action Item Status List` page. | The `Action Item Status List` page is shown, stating the Action Items that have been raised at the meeting. No button is shown to respond to the Action Item. |
 3 | Examine the `Actionees` column on the Action Item created in step 1. | The abbreviations of the Actionees are shown, the abbreviation for the user's Nationality is highlighted. |
+4 | Return to the Record of Meeting and remove the current user's Nation from the list of `Actionees`. Return to the `Action Item Status List` page. | The Action Item modified is no longer shown within the list of Action Items, as the Nation is neither an Actionee or Exempt. |
+5 | Return to the Record of Meeting and add the current user's Nation to the `Exempt Actionees` list. Return to the `Action Item Status` page. | The Action Item modified is shown within the list of Action Items, as the nation is exempt from responding, but can still view the Action Item. |
 
 #### 3.4.2 Action Item Status List - Respond
 
