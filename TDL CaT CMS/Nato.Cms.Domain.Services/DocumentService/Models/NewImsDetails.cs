@@ -17,7 +17,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models
         /// <summary>
         /// Gets or sets the action officers.
         /// </summary>
-        public List<User> ActionOfficers { get; set; }
+        public ICollection<User> ActionOfficers { get; set; }
 
         /// <summary>
         /// Date and time when comment or silence is due

@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Models.IMS
         /// <summary>
         /// Gets or sets the action officers.
         /// </summary>
-        public List<User> ActionOfficers { get; set; }
+        public ICollection<User> ActionOfficers { get; set; }
 
         /// <summary>
         /// Gets or sets the <see cref="User"/> creating the document.

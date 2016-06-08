@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 
@@ -23,16 +25,21 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public SelectList ValidYears { get; set; }
 
         /// <summary>
-        /// Id of the action officer
+        /// Gets the database ID of the selected action officers.
         /// </summary>
-        [Required]
-        [DisplayName("Action Officer")]
-        public int? ActionOfficerId { get; set; }
+        [DisplayName("Action Officers")]
+        public IEnumerable<int> ActionOfficerIds => ActionOfficerIdsString.Split(';').Select(id => int.Parse(id));
 
         /// <summary>
-        /// Available action officers
+        /// Gets or sets the stringified database ID of the selected action officers.
         /// </summary>
-        public SelectList ActionOfficers { get; set; }
+        [Required(ErrorMessage = "You must specify an Action Officer.")]
+        public string ActionOfficerIdsString { get; set; }
+
+        /// <summary>
+        /// Gets or sets a list of available action officers.
+        /// </summary>
+        public SelectList Users { get; set; }
 
         /// <summary>
         /// Date when comment or silence is due

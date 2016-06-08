@@ -92,7 +92,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                                     user.Nationality.Abbreviation)
                         });
 
-            m_viewModelBeingBuilt.ActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
+            m_viewModelBeingBuilt.Users = new SelectList(actionOfficers, "Id", "DisplayName");
         }
 
         /// <summary>

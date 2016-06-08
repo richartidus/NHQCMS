@@ -105,10 +105,17 @@
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.ActionOfficerId, new { @class = "col-sm-1 control-label" })
+        @Html.LabelFor(model => model.ActionOfficerIds, new { @class = "col-sm-1 control-label" })
         <div class="col-sm-7">
-            @Html.DropDownListFor(model => model.ActionOfficerId, Model.ActionOfficers, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.ActionOfficerId)
+            @Html.DropDownList("dropdownActionOfficer", Model.Users, "Please Select...", new { @id = "dropdownActionOfficer", @class = "form-control", @style = "display:inline-block; margin-right:15px;" })
+            <button type="button" class="btn btn-primary" onclick="addActionOfficer()">
+                <i class="fa fa-plus"></i>
+            </button>
+            <div>
+                @Html.HiddenFor(model => model.ActionOfficerIdsString)
+                @Html.ValidationMessageFor(model => model.ActionOfficerIdsString)
+                <ul id="listActionOfficers" class="list-unstyled"></ul>
+            </div>
         </div>
     </div>
 
@@ -276,6 +283,75 @@
 
             });
 
+    }
+
+    /// Keep track of which action officers have been selected.
+    var actionOfficersIdsInput = new Array();
+
+    // Populates the list with any previously selected action officers.
+    var currentValues = $('#@Html.IdFor(model => model.ActionOfficerIdsString)').val();
+    if(currentValues.length > 0)
+    {
+        actionOfficersIdsInput = currentValues.split(';');
+    }
+    updateActionOfficersList();
+
+    function addActionOfficer() {
+        /// <summary>Adds the action officer to the selected list.</summary>
+
+        var dropdownActionOfficer = $('#dropdownActionOfficer');
+
+        // Has a user been selected?
+        var userId = dropdownActionOfficer.val();
+        if (userId) {
+
+            // Has this user already been added?
+            if($.inArray(userId, actionOfficersIdsInput) < 0) {
+                // Add value to array and serialize.
+                actionOfficersIdsInput.push(userId);
+                $('#@Html.IdFor(model => model.ActionOfficerIdsString)').val(actionOfficersIdsInput.join(';'));
+
+                // Deselect the dropdown value.
+                dropdownActionOfficer.val('');
+
+                // Update the display list.
+                updateActionOfficersList();
+            }
+        }
+    }
+
+    function removeActionOfficer(userId) {
+        /// <summary>Removes an action officer from the selected list.</summary>
+        /// <param name="userId" type="Number">The userId of the action officer to remove.</param
+
+        if (userId) {
+            // Remove user from array and serialize.
+            actionOfficersIdsInput = $.grep(actionOfficersIdsInput, function(value) { return value != userId });
+            $('#@Html.IdFor(model => model.ActionOfficerIdsString)').val(actionOfficersIdsInput.join(';'));
+
+            // Update the display list.
+            updateActionOfficersList();
+        }
+    }
+
+    function updateActionOfficersList() {
+        /// <summary>Populate the list with the currently selected action officers.</summary>
+
+        // Clear the previous list.
+        $('#listActionOfficers').empty();
+
+        // Add each selected action officer.
+        actionOfficersIdsInput.forEach(
+            function(actionOfficerId) {
+                // Add to the display list.
+                $('#listActionOfficers').append(
+                    '<li class="top-margin">' +
+                    '   <button type="button" class="btn btn-xs btn-danger" onclick="removeActionOfficer(' + actionOfficerId + ')" style="margin-right:10px;">' +
+                    '       <i class="fa fa-minus"></i>' +
+                    '   </button>' +
+                    '   ' + $("#dropdownActionOfficer option[value='" + actionOfficerId + "']").text() +
+                    '</li>');
+            });
     }
 
     $(document).ready(function() {
