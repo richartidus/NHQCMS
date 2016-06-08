@@ -203,10 +203,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>ID of the participating entity the invoker needs or null if the invoker does not require a participating entity.</returns>
         private int? GetInvokerRequiredEntityId(Role requiredRole)
         {
-            var requiredParticipatingEntityId = (int?)User.GetParticipatingEntity().Id;
-            if (requiredRole == Role.GroupManager)
+            int? requiredParticipatingEntityId = null;
+
+            // If the required role is a Group Manager, the participating entity is null as any Group Manager can approve a user.
+            if (requiredRole != Role.GroupManager)
             {
-                requiredParticipatingEntityId = null;
+                requiredParticipatingEntityId = User.GetParticipatingEntity().Id;
             }
 
             return requiredParticipatingEntityId;
