@@ -130,6 +130,8 @@
                         </li>
                         <li class="viewNotifications">@Html.ActionLink("View All Notifications", "Index", "Notification")</li>
                     </ul>
+                </li>
+
                 <li class="dropdown">
                     <a class="dropdown-toggle username-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
                         @User.Identity.Name <span class="caret"></span>
@@ -147,8 +149,8 @@
                             <a href="javascript:$('#logOutForm').submit()">Log Out</a>
                         </li>
                     </ul>
-
                 </li>
+
             </ul>
         </div>
     </div>
