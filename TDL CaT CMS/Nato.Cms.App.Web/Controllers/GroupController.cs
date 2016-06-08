@@ -730,7 +730,9 @@ namespace Nato.Cms.App.Web.Controllers
                                 group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser)))
                     });
 
-            return View("JoinList", groupViewModels);
+            var joinGroupViewModel = new JoinGroupViewModel(groupViewModels, GetCurrentUser().IsNatoHqStaff());
+
+            return View("JoinList", joinGroupViewModel);
         }
 
         /// <summary>

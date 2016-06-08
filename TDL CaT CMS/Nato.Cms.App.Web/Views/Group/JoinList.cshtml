@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Nato.Cms.App.Web.Models.JoinGroupListViewModel>
+﻿@model Nato.Cms.App.Web.Models.JoinGroupViewModel
 
 @{
     ViewBag.Title = "Add Group";
@@ -11,9 +11,12 @@
     <div class="col-md-2">
         <h2>@ViewBag.Title</h2>
     </div>
-    <div class="col-md-1 pull-right">
-        @Html.ActionLink("Activate Group", "Activate", null, new { @class = "btn btn-primary"})
-    </div>
+    @if (Model.IsNhq3csUser)
+    {
+        <div class="col-md-1 pull-right">
+            @Html.ActionLink("Activate Group", "Activate", null, new { @class = "btn btn-primary" })
+        </div>
+    }
 </div>
 
 <div class="row-fluid">
@@ -28,13 +31,13 @@
     <table class="table sortable-table table-middle">
         <thead>
         <tr>
-            <th>@Html.DisplayNameFor(model => model.Name)</th>
+            <th>Name</th>
             <th style="width: 300px;" class="dt-no-sort"></th>
         </tr>
         </thead>
 
         <tbody>
-        @foreach (var item in Model)
+        @foreach (var item in Model.Groups)
         {
             <tr>
                 <td>@Html.DisplayName(item.Name)</td>
