@@ -97,6 +97,10 @@
                                         </a>
                                     </li>
                                 }
+                                @if (Model.UnreadNotifications.Where(notification => notification.Category == Notification.Categories.Action).Any() == false)
+                                {
+                                    <li class="empty">No new notifications.</li>
+                                }
                             </ul>
                         </li>
                         <li class="viewNotifications">@Html.ActionLink("View All Notifications", "Index", "Notification")</li>
@@ -125,6 +129,10 @@
                                             <span class="glyphicon glyphicon-info-sign"></span> @notification.Message
                                         </a>
                                     </li>
+                                }
+                                @if (Model.UnreadNotifications.Where(notification => notification.Category == Notification.Categories.Information).Any() == false)
+                                {
+                                    <li role="contentinfo" class="empty">No new notifications.</li>
                                 }
                             </ul>
                         </li>

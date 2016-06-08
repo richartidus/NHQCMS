@@ -44,6 +44,11 @@
     cursor: pointer;
 }
 
+.notificationItems li.empty {
+    padding: 10px 20px 10px 20px;
+    text-align: center;
+}
+
 .notificationItems li a {
     color: #333;
     display: block;
