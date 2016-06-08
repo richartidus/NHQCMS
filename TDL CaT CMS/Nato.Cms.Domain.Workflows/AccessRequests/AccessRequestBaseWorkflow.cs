@@ -373,6 +373,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         protected abstract Account GetAccountFromRequestAndUser(IAccessRequest request);
 
         /// <summary>
+        /// Gets the pending status to use for the passed group and entity ID.
+        /// </summary>
+        /// <param name="request">The access request to determine the pending status for.</param>
+        /// <param name="group">The group the account is for.</param>
+        /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
+        protected abstract Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group);
+
+        /// <summary>
         /// Gets the role of the new account from the passed request.
         /// </summary>
         /// <param name="request">The request to determine the role from.</param>
@@ -472,16 +480,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             return request.Status == Statuses.NATO && request.OrganisationId == (int)NatoOrganisations.NHQC3S;
         }
-
-        /// <summary>
-        /// Gets the pending status to use for the passed group and entity ID.
-        /// </summary>
-        /// <param name="request">The access request to determine the pending status for.</param>
-        /// <param name="group">The group the account is for.</param>
-        /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
-        protected abstract Account.AccountStatus GetPendingStatus(
-            IAccessRequest request,
-            Group group);
 
         /// <summary>
         /// Checks if the request account has the passed status.

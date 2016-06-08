@@ -153,6 +153,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         protected override Account GetAccountFromRequestAndUser(IAccessRequest request)
         {
             var requestedGroup = default(Group);
+
             if (request.GroupId != null)
             {
                 requestedGroup = UnitOfWork.GetRepository<Group>().Get((int)request.GroupId);

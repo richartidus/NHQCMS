@@ -65,10 +65,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="request">Access request to store within the database.</param>
         public override void CreateRequest(IAccessRequest request)
         {
-            User = GetUserFromRequest(request);
-            UnitOfWork.GetRepository<User>().Save(User);
+            var user = GetUserFromRequest(request);
+            UnitOfWork.GetRepository<User>().Save(user);
 
-            CreateRequestForExistingUser(request, User);
+            CreateRequestForExistingUser(request, user);
         }
 
         /// <summary>
@@ -156,25 +156,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Gets the pending status to use for the passed group and access request.
-        /// </summary>
-        /// <param name="request">The access request to determine the pending status for.</param>
-        /// <param name="group">The group the account is for.</param>
-        /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
-        protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
-        {
-            var status = Account.AccountStatus.AwaitingApproval;
-            var nation = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
-            if (group.HasActiveHod(nation) == false)
-            {
-                // If no Head of Delegations exist, the account request will go to Group Manager.
-                status = Account.AccountStatus.AwaitingActivation;
-            }
-
-            return status;
-        }
-
-        /// <summary>
         /// Creates a Account object for a standard user using data in the work flows access request.
         /// </summary>
         /// <param name="request">Request to create <see cref="Account"/> object for.</param>
@@ -206,6 +187,42 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
+        /// Gets the pending status to use for the passed group and access request.
+        /// </summary>
+        /// <param name="request">The access request to determine the pending status for.</param>
+        /// <param name="group">The group the account is for.</param>
+        /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
+        protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
+        {
+            var status = Account.AccountStatus.AwaitingApproval;
+            var nation = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
+            if (group.HasActiveHod(nation) == false)
+            {
+                // If no Head of Delegations exist, the account request will go to Group Manager.
+                status = Account.AccountStatus.AwaitingActivation;
+            }
+
+            return status;
+        }
+
+        /// <summary>
+        /// Checks if a manager needs to set an actual user type and updates it if necessary.
+        /// </summary>
+        /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
+        private void ManagerUpdateAccountUserType(Role? actualUserType)
+        {
+            if (Account.Approved == false)
+            {
+                if (actualUserType == null)
+                {
+                    throw new ArgumentException("Actual role needs to be defined.");
+                }
+
+                Account.Role = GetNatoOrLimitedRole(User.Nationality, actualUserType.Value);
+            }
+        }
+
+        /// <summary>
         /// Returns a boolean value indicating whether the account to be activated is the first <see cref="Role.NatoHeadOfDelegation"/> or
         /// <see cref="Role.LimitedHeadOfDelegation"/> for that <see cref="Nation"/>.
         /// </summary>
@@ -219,7 +236,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             var nationality = Account.User.Nationality;
 
             return group.HasActiveHod(nationality) == false
-                && (Account.Role.IsHeadOfDelegation());
+                && Account.Role.IsHeadOfDelegation();
         }
 
         /// <summary>
@@ -283,23 +300,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     $"A new access request for the group {account.Group.Name} has been submitted by {account.User.FullName}.",
                     "User",
                     "Pending");
-            }
-        }
-
-        /// <summary>
-        /// Checks if a manager needs to set an actual user type and updates it if necessary.
-        /// </summary>
-        /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
-        private void ManagerUpdateAccountUserType(Role? actualUserType)
-        {
-            if (Account.Approved == false)
-            {
-                if (actualUserType == null)
-                {
-                    throw new ArgumentException("Actual role needs to be defined.");
-                }
-
-                Account.Role = GetNatoOrLimitedRole(User.Nationality, actualUserType.Value);
             }
         }
     }
