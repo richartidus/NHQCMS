@@ -216,6 +216,7 @@
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\Interfaces\INewMeetingDateViewModel.cs" />
+    <Compile Include="Models\JoinGroupViewModel.cs" />
     <Compile Include="Models\Logs\LogsFilterViewModel.cs" />
     <Compile Include="Models\McmDocumentViewModel.cs" />
     <Compile Include="Models\MilitaryServiceViewModel.cs" />
