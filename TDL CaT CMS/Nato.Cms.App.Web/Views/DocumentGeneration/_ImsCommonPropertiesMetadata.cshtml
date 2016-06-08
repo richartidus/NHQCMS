@@ -121,6 +121,8 @@
 @Scripts.Render("~/bundles/jqueryval")
 
 <script type="text/javascript">
+    /// Keep track of which action officers have been selected.
+    var actionOfficersIdsInput = new Array();
 
     function DetermineDisplayActionControls() {
         ///<summary>Determines the visibility of controls related to the action tyep select box</summary>
@@ -186,9 +188,6 @@
             inputHelpers.hideInput(originatorsChoiceInput);
         }
     }
-
-    /// Keep track of which action officers have been selected.
-    var actionOfficersIdsInput = new Array();
 
     // Populates the list with any previously selected action officers.
     var currentValues = $('#@Html.IdFor(model => model.ActionOfficerIdsString)').val();
