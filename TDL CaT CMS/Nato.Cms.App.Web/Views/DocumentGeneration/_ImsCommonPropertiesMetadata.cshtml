@@ -190,7 +190,11 @@
     }
 
     function assignEventHandlers() {
+        /// <summary>Assigned event handlers to inputs and buttons.</summary>
+        
         $('#addActionOfficerButton').click(addActionOfficer);
+
+        // Remove buttons are added when a action officer is added; delegate the event handler so new buttons are assigned.
         $('#listActionOfficers').delegate('.removeActionOfficerButton', 'click', removeActionOfficer);
     }
 
