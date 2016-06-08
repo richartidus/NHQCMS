@@ -987,10 +987,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Select list containing the correct user types within a select list for an access request.</returns>
         private SelectList GetUserTypesForRequest(Group targetGroup)
         {
-            var allowedRolesBuilder = new AllowedRolesBuilder(
-                GetRepository<Group>(),
-                GetRepository<Nation>(),
-                GetRepository<SupportStaff>());
+            var allowedRolesBuilder = new AllowedRolesBuilder(UnitOfWork);
 
             var allowedRoles = allowedRolesBuilder
                 .SetAccessRequest(AccessRequest.CreateAccessRequestForExistingUser(GetCurrentUser(), targetGroup))
@@ -1008,10 +1005,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <exception cref="InvalidRoleException">Thrown if role is invalid.</exception>
         private void ValidateUserType(User user, Group targetGroup, Role requestedRole)
         {
-            var allowedRolesBuilder = new AllowedRolesBuilder(
-                GetRepository<Group>(),
-                GetRepository<Nation>(),
-                GetRepository<SupportStaff>());
+            var allowedRolesBuilder = new AllowedRolesBuilder(UnitOfWork);
 
             var allowedRoles = allowedRolesBuilder
                 .SetAccessRequest(AccessRequest.CreateAccessRequestForExistingUser(user, targetGroup))

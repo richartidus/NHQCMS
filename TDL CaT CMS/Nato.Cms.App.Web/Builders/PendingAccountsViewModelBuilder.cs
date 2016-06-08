@@ -39,10 +39,7 @@ namespace Nato.Cms.App.Web.Builders
         /// <param name="unitOfWork">Unit of work to retrieve repositories from.</param>
         public PendingAccountsViewModelBuilder(UnitOfWork unitOfWork)
         {
-            _allowedRolesBuilder = new AllowedRolesBuilder(
-                unitOfWork.GetRepository<Group>(),
-                unitOfWork.GetRepository<Nation>(),
-                unitOfWork.GetRepository<SupportStaff>());
+            _allowedRolesBuilder = new AllowedRolesBuilder(unitOfWork);
         }
 
         /// <summary>

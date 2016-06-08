@@ -11,7 +11,10 @@
         /// <returns>Valid community.</returns>
         public static Community GetValidCommunity()
         {
-            var community = new Community("North Atlantic Treaty Organisation", "NATO", 1);
+            var community = new Community("North Atlantic Treaty Organisation", "NATO", 1)
+            {
+                IsNatoCommunity = true
+            };
             return community;
         }
     }

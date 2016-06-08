@@ -1,13 +1,15 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -243,6 +245,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             GenericRepository<Nation> nationRepository = null,
             GenericRepository<SupportStaff> supportStaffRepository = null)
         {
+            var unitOfWork = new Mock<UnitOfWork>();
             if (groupRepository == null)
             {
                 groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
@@ -261,7 +264,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                     new[] { DocumentOwnerModels.GetValidSupportStaff() }).Object;
             }
 
-            return new AllowedRolesBuilder(groupRepository, nationRepository, supportStaffRepository);
+            unitOfWork.RegisterMockRepository(groupRepository);
+            unitOfWork.RegisterMockRepository(nationRepository);
+            unitOfWork.RegisterMockRepository(supportStaffRepository);
+
+            return new AllowedRolesBuilder(unitOfWork.Object);
         }
     }
 }

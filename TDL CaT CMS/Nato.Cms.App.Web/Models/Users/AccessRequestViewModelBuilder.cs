@@ -117,10 +117,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// </remarks>
         private SelectList GetUserTypesSelectList()
         {
-            var allowedRolesBuilder = new AllowedRolesBuilder(
-                _unitOfWork.GetRepository<Group>(),
-                _unitOfWork.GetRepository<Nation>(),
-                _unitOfWork.GetRepository<SupportStaff>());
+            var allowedRolesBuilder = new AllowedRolesBuilder(_unitOfWork);
 
             var allowedRoles = allowedRolesBuilder
                 .SetAccessRequest(_viewModel)
