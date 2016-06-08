@@ -1,13 +1,14 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
-using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -188,7 +189,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     && account.Role == userType
                     && account.Status == Account.AccountStatus.Activated);
 
-            if (userType == Role.NatoHeadOfDelegation || userType == Role.LimitedHeadOfDelegation)
+            if (userType.IsHeadOfDelegation())
             {
                 accounts = accounts.Where(account => account.User.GetParticipatingEntity().Id == participatingEntityId);
             }

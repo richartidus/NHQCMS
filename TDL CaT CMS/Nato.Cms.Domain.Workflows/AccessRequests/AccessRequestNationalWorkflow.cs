@@ -219,7 +219,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             var nationality = Account.User.Nationality;
 
             return group.HasActiveHod(nationality) == false
-                && (Account.IsHeadOfDelegation());
+                && (Account.Role.IsHeadOfDelegation());
         }
 
         /// <summary>
@@ -232,7 +232,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 .Get(account => account.Status == Account.AccountStatus.AwaitingActivation
                     && account.Group.Equals(Account.Group)
                     && account.User.Nationality.Equals(Account.User.Nationality)
-                    && account.IsHeadOfDelegation());
+                    && account.Role.IsHeadOfDelegation());
 
             foreach (var account in accountsToUpdate)
             {
