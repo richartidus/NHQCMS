@@ -7,8 +7,15 @@
 @section styles{
     @Styles.Render("~/Content/DataTables-Bootstrap")
 }
+<div class="row-fluid">
+    <div class="col-md-2">
+        <h2>@ViewBag.Title</h2>
+    </div>
+    <div class="col-md-1 pull-right">
+        @Html.ActionLink("Activate Group", "Activate", null, new { @class = "btn btn-primary"})
+    </div>
+</div>
 
-<h2>@ViewBag.Title</h2>
 <div class="row-fluid">
     @if (TempData["AccountRemoved"] != null)
     {
