@@ -121,7 +121,7 @@
 @Scripts.Render("~/bundles/jqueryval")
 
 <script type="text/javascript">
-    /// Keep track of which action officers have been selected.
+    /// <field name="actionOfficersIdsInput" type="Object">Keep track of which action officers have been selected.</field>
     var actionOfficersIdsInput = new Array();
 
     /// <field name="actionOfficerIdsStringInput" type="Object">jQuery object of the hidden input of id's of action officers.</field>
@@ -138,7 +138,7 @@
     }
 
     function DetermineDisplayActionControls() {
-        ///<summary>Determines the visibility of controls related to the action tyep select box</summary>
+        ///<summary>Determines the visibility of controls related to the action tyep select box.</summary>
 
         if ($("#@Html.IdFor(model => model.ActionType)").find('option:selected').val() === '0') {
             inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
