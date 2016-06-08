@@ -140,16 +140,6 @@
         }
     }
 
-    function SetUpActionTypeSelectListEventHandler() {
-        ///<summary>Sets up the event handlers for the action type select list</summary>
-
-        $("#@Html.IdFor(model => model.ActionType)")
-            .change(function() {
-                    DetermineDisplayActionControls();
-                }
-            );
-    }
-
     function SetUpDateTimePicker() {
         ///<summary>Sets up the date picker for the End of comment or silence check box</summary>
 
@@ -197,6 +187,8 @@
         /// <summary>Assigned event handlers to inputs and buttons.</summary>
         
         $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
+
+        $("#@Html.IdFor(model => model.ActionType)").change(DetermineDisplayActionControls);
 
         $('#addActionOfficerButton').click(addActionOfficer);
 
@@ -285,7 +277,6 @@
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
         DetermineDisplayActionControls();
-        SetUpActionTypeSelectListEventHandler();
         SetUpDateTimePicker();
         restoreActionOfficers();
         assignEventHandlers();
