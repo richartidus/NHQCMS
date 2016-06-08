@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Gets the database ID of the selected action officers.
         /// </summary>
         [DisplayName("Action Officers")]
-        public IEnumerable<int> ActionOfficerIds => ActionOfficerIdsString.Split(';').Select(id => int.Parse(id));
+        public IEnumerable<int> ActionOfficerIds => ActionOfficerIdsString.Split(';').Select(int.Parse);
 
         /// <summary>
         /// Gets or sets the stringified database ID of the selected action officers.
