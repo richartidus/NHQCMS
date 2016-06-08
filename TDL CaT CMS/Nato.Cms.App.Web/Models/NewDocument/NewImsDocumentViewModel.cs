@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// <summary>
         /// Gets or sets a list of available action officers.
         /// </summary>
-        public SelectList Users { get; set; }
+        public SelectList SelectActionOfficers { get; set; }
 
         /// <summary>
         /// Date when comment or silence is due

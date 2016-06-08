@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                                     user.Nationality.Abbreviation)
                         });
 
-            ViewModelBeingBuilt.Users = new SelectList(actionOfficers, "Id", "DisplayName");
+            ViewModelBeingBuilt.SelectActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
         }
     }
 }
