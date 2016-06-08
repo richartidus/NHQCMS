@@ -97,7 +97,7 @@
         <div>
             @Html.HiddenFor(model => model.ActionOfficerIdsString)
             @Html.ValidationMessageFor(model => model.ActionOfficerIdsString)
-            <ul id="listActionOfficers" class="list-unstyled"></ul>
+            <ul id="listActionOfficers" class="list-unstyled hide"></ul>
         </div>
     </div>
 </div>
@@ -267,6 +267,12 @@
                     '   ' + $("#dropdownActionOfficer option[value='" + actionOfficerId + "']").text() +
                     '</li>');
             });
+
+        if (actionOfficersIdsInput.length === 0) {
+            $('#listActionOfficers').addClass('hide');
+        } else {
+            $('#listActionOfficers').removeClass('hide');
+        }
     }
 
     $(document).ready(function() {
