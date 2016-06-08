@@ -189,13 +189,16 @@
         }
     }
 
-    // Populates the list with any previously selected action officers.
-    var currentValues = $('#@Html.IdFor(model => model.ActionOfficerIdsString)').val();
-    if(currentValues.length > 0)
-    {
-        actionOfficersIdsInput = currentValues.split(';');
+    function restoreActionOfficers() {
+        /// <summary>Populates the list with any previously selected action officers.</summary>
+
+        var currentValues = $('#@Html.IdFor(model => model.ActionOfficerIdsString)').val();
+        if(currentValues.length > 0)
+        {
+            actionOfficersIdsInput = currentValues.split(';');
+        }
+        updateActionOfficersList();
     }
-    updateActionOfficersList();
 
     function addActionOfficer() {
         /// <summary>Adds the action officer to the selected list.</summary>
@@ -261,6 +264,7 @@
         DetermineDisplayActionControls();
         SetUpActionTypeSelectListEventHandler();
         SetUpDateTimePicker();
+        restoreActionOfficers();
 
         $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
     });
