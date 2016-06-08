@@ -237,7 +237,7 @@
 
         if (userId) {
             // Remove user from array and serialize.
-            actionOfficersIdsInput = $.grep(actionOfficersIdsInput, function(value) { return value != userId });
+            actionOfficersIdsInput = $.grep(actionOfficersIdsInput, function(value) { return value !== userId });
             $('#@Html.IdFor(model => model.ActionOfficerIdsString)').val(actionOfficersIdsInput.join(';'));
 
             // Update the display list.
