@@ -37,7 +37,6 @@
 .notificationItems li {
     border-bottom: 1px solid #e5e5e5;
     white-space: normal;
-    padding: 10px 20px 10px 20px;
 }
 
 .notificationItems li:hover {
@@ -47,6 +46,8 @@
 
 .notificationItems li a {
     color: #333;
+    display: block;
+    padding: 10px 20px 10px 20px;
 }
 
 .notificationItems li a:hover {
