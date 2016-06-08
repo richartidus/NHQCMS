@@ -40,13 +40,13 @@
     padding: 10px 20px 10px 20px;
 }
 
-.notificationItems li a {
-    color: #333;
-}
-
 .notificationItems li:hover {
     background-color: whitesmoke;
     cursor: pointer;
+}
+
+.notificationItems li a {
+    color: #333;
 }
 
 .notificationItems li a:hover {
