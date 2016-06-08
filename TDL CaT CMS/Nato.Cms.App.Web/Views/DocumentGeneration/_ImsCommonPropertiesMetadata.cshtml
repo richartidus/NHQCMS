@@ -124,9 +124,18 @@
     /// Keep track of which action officers have been selected.
     var actionOfficersIdsInput = new Array();
 
-    var actionOfficerIdsStringInput = $('#@Html.IdFor(model => model.ActionOfficerIdsString)');
+    /// <field name="actionOfficerIdsStringInput" type="Object">jQuery object of the hidden input of id's of action officers.</field>
+    var actionOfficerIdsStringInput;
 
-    var actionOfficerList = $('#listActionOfficers');
+    /// <field name="actionOfficerList" type="Object">jQuery object of the list of selected action officers.</field>
+    var actionOfficerList;
+
+    function assignInputsToVars() {
+        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
+
+        actionOfficerIdsStringInput = $('#@Html.IdFor(model => model.ActionOfficerIdsString)');
+        actionOfficerList = $('#listActionOfficers');
+    }
 
     function DetermineDisplayActionControls() {
         ///<summary>Determines the visibility of controls related to the action tyep select box</summary>
@@ -276,6 +285,7 @@
     $(document).ready(function() {
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
+        assignInputsToVars();
         DetermineDisplayActionControls();
         SetUpDateTimePicker();
         restoreActionOfficers();
