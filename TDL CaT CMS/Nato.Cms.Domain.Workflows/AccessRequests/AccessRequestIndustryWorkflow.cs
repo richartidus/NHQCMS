@@ -200,7 +200,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     throw new ArgumentException("Actual role needs to be defined.");
                 }
 
-                Account.Role = GetNatoOrLimitedRole(User.Nationality, (Role)actualUserType);
+                Account.Role = GetNatoOrLimitedRole(User.Nationality, actualUserType.Value);
             }
         }
 
