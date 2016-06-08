@@ -1,12 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -112,32 +111,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 else
                 {
                     allowedRoles = new[] { Role.GroupManager };
-                }
-            }
-
-            return allowedRoles;
-        }
-
-        /// <summary>
-        /// Gets roles for access requests where <see cref="IAccessRequest.Status"/> is non-NATO.
-        /// </summary>
-        /// <returns>Allowed roles for the access request.</returns>
-        private IEnumerable<Role> GetNonNatoRoles()
-        {
-            IEnumerable<Role> allowedRoles = new List<Role>();
-
-            if (_accessRequest.GroupId.HasValue)
-            {
-                var targetGroup = _unitOfWork.GetRepository<Group>().Get(_accessRequest.GroupId.Value);
-                var targetNation = _unitOfWork.GetRepository<Nation>().Get(_accessRequest.NationId);
-
-                if (targetGroup.GetDocumentOwnersWithActiveHods().Contains(targetNation))
-                {
-                    allowedRoles = new[] { Role.NatoHeadOfDelegation, Role.NatoUser };
-                }
-                else
-                {
-                    allowedRoles = new[] { Role.NatoHeadOfDelegation };
                 }
             }
 
