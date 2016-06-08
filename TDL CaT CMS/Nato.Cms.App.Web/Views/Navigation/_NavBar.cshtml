@@ -86,7 +86,7 @@
                         <span class="glyphicon glyphicon-flag"></span> @Model.UnreadNotifications.Count(notification => notification.Category == Notification.Categories.Action)
                     </a>
                     <ul id="actionNotifications" class="dropdown-menu scrollable-menu notifications" role="menu">
-                        <span role="presentation" class="dropdown-header">New Action Notifications</span>
+                        <li role="presentation" class="dropdown-header">New Action Notifications</li>
                         @foreach (var notification in Model.UnreadNotifications.Where(notification => notification.Category == Notification.Categories.Action))
                         {
                             <li>
@@ -95,9 +95,7 @@
                                 </a>
                             </li>
                         }
-
-                        <li class="divider"></li>
-                        <li>@Html.ActionLink("View All Notifications", "Index", "Notification")</li>
+                        <li>@Html.ActionLink("View All Notifications", "Index", "Notification", new { @class = "viewNotifications" })</li>
                     </ul>
                 </li>
 
@@ -122,9 +120,7 @@
                                 </a>
                             </li>
                         }
-
-                        <li class="divider"></li>
-                        <li>@Html.ActionLink("View All Notifications", "Index", "Notification")</li>
+                        <li>@Html.ActionLink("View All Notifications", "Index", "Notification", new { @class = "viewNotifications" })</li>
                     </ul>
                 </li>
 
