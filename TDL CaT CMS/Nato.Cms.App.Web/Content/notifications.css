@@ -1,7 +1,7 @@
 ﻿/* Contains the styling properties for the navigation bar notification drop down lists. */
 
-.notificationList{
-    width:48rem;
+.notificationList {
+    width: 48rem;
     padding: 0;
     margin-top: 4px !important;
 }
@@ -10,14 +10,14 @@
     font-size: 16px;
     text-align: center;
     padding: 10px;
-    margin-top:-5px;
-    position:fixed;
-    width:47.8rem;
-    z-index:2;
+    margin-top: -5px;
+    position: fixed;
+    width: 47.8rem;
+    z-index: 2;
 }
 
-.notificationList .dropdown-header + li{
-    margin-top:35px;
+.notificationList .dropdown-header + li {
+    margin-top: 35px;
 }
 
 .notificationList .viewNotifications {
@@ -40,11 +40,11 @@
     padding: 10px 20px 10px 20px;
 }
 
-.notificationItems li a{
+.notificationItems li a {
     color: #333;
 }
 
-.notificationItems li:hover{
+.notificationItems li:hover {
     background-color: whitesmoke;
     cursor: pointer;
 }
@@ -55,7 +55,7 @@
 
 /* Individual notification list styling. */
 
-#informationNotifications > .dropdown-header{
+#informationNotifications > .dropdown-header {
     color: #fff;
     background-color: #337ab7;
     border-color: #337ab7;
