@@ -124,6 +124,8 @@
     /// Keep track of which action officers have been selected.
     var actionOfficersIdsInput = new Array();
 
+    var actionOfficerIdsStringInput = $('#@Html.IdFor(model => model.ActionOfficerIdsString)');
+
     function DetermineDisplayActionControls() {
         ///<summary>Determines the visibility of controls related to the action tyep select box</summary>
 
@@ -192,6 +194,8 @@
     function assignEventHandlers() {
         /// <summary>Assigned event handlers to inputs and buttons.</summary>
         
+        $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
+
         $('#addActionOfficerButton').click(addActionOfficer);
 
         // Remove buttons are added when a action officer is added; delegate the event handler so new buttons are assigned.
@@ -201,7 +205,7 @@
     function restoreActionOfficers() {
         /// <summary>Populates the list with any previously selected action officers.</summary>
 
-        var currentValues = $('#@Html.IdFor(model => model.ActionOfficerIdsString)').val();
+        var currentValues = actionOfficerIdsStringInput.val();
         if(currentValues.length > 0)
         {
             actionOfficersIdsInput = currentValues.split(';');
@@ -222,7 +226,7 @@
             if($.inArray(userId, actionOfficersIdsInput) < 0) {
                 // Add value to array and serialize.
                 actionOfficersIdsInput.push(userId);
-                $('#@Html.IdFor(model => model.ActionOfficerIdsString)').val(actionOfficersIdsInput.join(';'));
+                actionOfficerIdsStringInput.val(actionOfficersIdsInput.join(';'));
 
                 // Deselect the dropdown value.
                 dropdownActionOfficer.val('');
@@ -242,7 +246,7 @@
         if (userId) {
             // Remove user from array and serialize.
             actionOfficersIdsInput = $.grep(actionOfficersIdsInput, function(value) { return value != userId });
-            $('#@Html.IdFor(model => model.ActionOfficerIdsString)').val(actionOfficersIdsInput.join(';'));
+            actionOfficerIdsStringInput.val(actionOfficersIdsInput.join(';'));
 
             // Update the display list.
             updateActionOfficersList();
@@ -283,7 +287,5 @@
         SetUpDateTimePicker();
         restoreActionOfficers();
         assignEventHandlers();
-
-        $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
     });
 </script>
