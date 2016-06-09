@@ -30,5 +30,24 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
 
             return document;
         }
+
+        /// <summary>
+        /// Gets a valid <see cref="ImsmDocument"/>.
+        /// </summary>
+        /// <returns>Valid document.</returns>
+        public static ImsmDocument GetValidImsmDocument()
+        {
+            var document = new ImsmDocument(
+                GroupModels.GetValidCapabilityTeam(),
+                UserModels.GetValidUser(),
+                "Bl2342342342",
+                DocumentOwnerModels.GetValidNatoBody(1),
+                new PaperDocumentType("Type", false),
+                1);
+
+            document.NewRevision(ClassificationModels.GetValidClassification(), ReleasabilityModels.GetValidReleasability());
+
+            return document;
+        }
     }
 }
