@@ -196,6 +196,7 @@
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalResolver.cs" />
     <Compile Include="Filters\RequireUserInCollaborationAttribute.cs" />
     <Compile Include="Filters\RequireUserInCollaborationFilter.cs" />
+    <Compile Include="Filters\RequireUserIsNatoAttribute.cs" />
     <Compile Include="Helpers\MeetingListHelper.cs" />
     <Compile Include="Helpers\SharePointDocumentHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
