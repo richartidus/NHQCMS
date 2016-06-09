@@ -1,8 +1,7 @@
-﻿using System;
+﻿using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Common.Extensions;
 
 namespace Nato.Cms.Domain.Services.GroupServices
 {
