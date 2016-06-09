@@ -77,6 +77,11 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets or sets the <see cref="NatoAgency"/> associated with the <see cref="OfficeSymbol"/>.
+        /// </summary>
+        public virtual ICollection<NatoAgency> NatoAgencies { get; set; }
+
+        /// <summary>
         /// Gets or sets the <see cref="User"/> associated with this <see cref="OfficeSymbol"/>.
         /// </summary>
         public virtual ICollection<User> Users { get; set; }
