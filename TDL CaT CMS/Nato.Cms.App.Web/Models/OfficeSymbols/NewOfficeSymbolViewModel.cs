@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.OfficeSymbols
@@ -19,6 +20,11 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
             CommonRegex.UppercaseAlphaNumericHyphenAmpersandExpression,
             ErrorMessage = "{0} may only contain upper case letters, numbers, hyphens and ampersands.")]
         public string Name { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="OfficeSymbol.NatoAgencies"/> associated with the symbol.
+        /// </summary>
+        public IEnumerable<CheckableListTableViewModel> NatoAgencies { get; set; }
 
         /// <summary>
         /// Converts the view model to a <see cref="OfficeSymbol"/> domain model.

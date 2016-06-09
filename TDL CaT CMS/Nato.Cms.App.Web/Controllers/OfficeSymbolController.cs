@@ -1,6 +1,7 @@
 ﻿using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
@@ -22,6 +23,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly OfficeSymbolService _officeSymbolService;
 
         /// <summary>
+        /// Builder to populate view models with.
+        /// </summary>
+        private readonly NewOfficeSymbolViewModelBuilder _newOfficeSymbolViewModelBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="OfficeSymbolController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
@@ -32,6 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _officeSymbolService = new OfficeSymbolService(GetRepository<OfficeSymbol>());
+            _newOfficeSymbolViewModelBuilder = new NewOfficeSymbolViewModelBuilder(UnitOfWork);
         }
 
         /// <summary>
@@ -52,7 +59,11 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            return View();
+            var viewModel = _newOfficeSymbolViewModelBuilder
+                .SetViewModel(new NewOfficeSymbolViewModel())
+                .Build();
+
+            return View(viewModel);
         }
 
         /// <summary>
@@ -70,12 +81,18 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    _officeSymbolService.Save(viewModel.ToDomainModel());
+                    var domainModel = new OfficeSymbolDomainModelBuilder(UnitOfWork)
+                        .SetViewModel(viewModel)
+                        .Build();
+                    _officeSymbolService.Save(domainModel);
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException modelInvalidException)
                 {
                     ModelState.AddModelErrors(modelInvalidException.ModelErrors);
+                    _newOfficeSymbolViewModelBuilder
+                        .SetViewModel(viewModel)
+                        .Build();
                 }
             }
 
