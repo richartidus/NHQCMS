@@ -22,6 +22,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.SharePoint;
+using Nato.Cms.Domain.Services.GroupServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -51,6 +52,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly SupportStaffService _supportStaffService;
 
         /// <summary>
+        /// Service for working with <see cref="Group"/> entities.
+        /// </summary>
+        private readonly GroupService _groupService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="GroupController"/> class.
         /// </summary>
         /// <param name="logger">Service for adding log entries.</param>
@@ -70,12 +76,14 @@ namespace Nato.Cms.App.Web.Controllers
             _mailHandler = mailHandler;
             _notificationService = notificationService;
             _supportStaffService = new SupportStaffService(unitOfWork);
+            _groupService = new GroupService(unitOfWork);
         }
 
         /// <summary>
         /// Returns the view for activating a group.
         /// </summary>
         /// <returns>View</returns>
+        [RequireUserIsNato]
         [HttpGet]
         public ActionResult Activate()
         {
@@ -89,6 +97,23 @@ namespace Nato.Cms.App.Web.Controllers
                     });
 
             return View(groups);
+        }
+
+        /// <summary>
+        /// Activates a group.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="Group"/> to activate.</param>
+        /// <returns>View containing errors, or the index page for available groups. </returns>
+        [ValidateAntiForgeryToken]
+        [RequireUserIsNato]
+        [HttpPost]
+        public ActionResult Activate(int id)
+        {
+            var group = GetRepository<Group>().Get(id);
+
+            _groupService.ActivateGroup(GetCurrentUser(), group);
+
+            return RedirectToAction("JoinList");
         }
 
         /// <summary>
