@@ -16,7 +16,6 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             const int VALID_USER_ID = 1;
             var mockUser = new User(VALID_USER_ID);
             mockUser.Nationality = NationModels.GetValidNation();
-            mockUser.Email = "ExampleUser@Example.com";
             mockUser.FirstName = "Foo";
             mockUser.LastName = "Bar";
             mockUser.Organisation = "borwell";
