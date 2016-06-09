@@ -30,5 +30,34 @@ namespace Nato.Cms.Domain.Models.Tests
 
             Assert.AreEqual(expectedName, imsDocument.FormattedActionOfficers());
         }
+
+        /// <summary>
+        /// Ensures that <see cref="ImsDocument.FormattedActionOfficers"/> returns the correct format
+        /// for multiple officers.
+        /// </summary>
+        [TestMethod]
+        public void FormattedActionOfficers_MultipleOfficers_FormatsNames()
+        {
+            var actionOfficerA = UserModels.GetValidUser();
+            var actionOfficerB = UserModels.GetValidUser();
+            actionOfficerB.FirstName = "Different";
+            actionOfficerB.LastName = "Name";
+
+            var expectedString = string.Format(
+                "{0} {1}, {2} ({3})\r\n{4} {5}, {6} ({7})",
+                actionOfficerA.NatoRankTitle.Name,
+                actionOfficerA.LastName,
+                actionOfficerA.OfficeSymbol.Name,
+                actionOfficerA.Phone.Substring(Math.Max(0, actionOfficerA.Phone.Length - 4)),
+                actionOfficerB.NatoRankTitle.Name,
+                actionOfficerB.LastName,
+                actionOfficerB.OfficeSymbol.Name,
+                actionOfficerB.Phone.Substring(Math.Max(0, actionOfficerB.Phone.Length - 4)));
+
+            var imsDocument = DocumentModels.GetValidImsmDocument();
+            imsDocument.ActionOfficers = new[] { actionOfficerA, actionOfficerB };
+
+            Assert.AreEqual(expectedString, imsDocument.FormattedActionOfficers());
+        }
     }
 }
