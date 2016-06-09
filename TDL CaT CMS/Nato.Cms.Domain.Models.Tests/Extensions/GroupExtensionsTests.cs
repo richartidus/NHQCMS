@@ -202,5 +202,48 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
 
             Assert.IsFalse(group.SupportStaffHasManager());
         }
+
+        /// <summary>
+        /// Ensures that <see cref="GroupExtensions.HasActiveGroupManager"/> returns
+        /// false if there is no active manager in the associated group.
+        /// </summary>
+        [TestMethod]
+        public void HasActiveManager_NoManager_ReturnsFalse()
+        {
+            var group = GroupModels.GetValidCapabilityTeam();
+
+            Assert.IsFalse(group.HasActiveGroupManager());
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="GroupExtensions.HasActiveGroupManager"/> returns
+        /// true if there is an active manager in the associated group.
+        /// </summary>
+        [TestMethod]
+        public void HasActiveManager_HasManager_ReturnsTrue()
+        {
+            var group = GroupModels.GetValidCapabilityTeam();
+            group.Accounts = new List<Account>
+            {
+                AccountModels.GetValidAccount(Role.GroupManager)
+            };
+
+            Assert.IsTrue(group.HasActiveGroupManager());
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="GroupExtensions.HasActiveGroupManager"/> returns
+        /// false if there is a manager that is not activated in the associated group.
+        /// </summary>
+        [TestMethod]
+        public void HasActiveManager_HasManagerNotActivated_ReturnsFalse()
+        {
+            var group = GroupModels.GetValidCapabilityTeam();
+            var account = AccountModels.GetValidAccount(Role.GroupManager);
+            account.Status = Account.AccountStatus.AwaitingActivation;
+            group.Accounts = new List<Account> { account };
+
+            Assert.IsFalse(group.HasActiveGroupManager());
+        }
     }
 }

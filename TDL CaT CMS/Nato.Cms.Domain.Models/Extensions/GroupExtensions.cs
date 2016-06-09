@@ -135,6 +135,17 @@ namespace Nato.Cms.Domain.Models.Extensions
         }
 
         /// <summary>
+        /// Returns a boolean value indicating whether the provided group has active <see cref="Role.GroupManager"/>
+        /// accounts.
+        /// </summary>
+        /// <param name="group">Group to determine whether active <see cref="Role.GroupManager"/> accounts exist for.</param>
+        /// <returns>Boolean value indicating whether the provided group has active <see cref="Role.GroupManager"/>.</returns>
+        public static bool HasActiveGroupManager(this Group group)
+        {
+            return GetGroupManagers(group).Any();
+        }
+
+        /// <summary>
         /// Returns a boolean value indicating whether the group has an Active <see cref="Role.NatoHeadOfDelegation"/> of a specified
         /// document owner.
         /// </summary>
