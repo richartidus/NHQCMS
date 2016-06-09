@@ -13,8 +13,8 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// <returns>Valid user.</returns>
         public static User GetValidUser()
         {
-            const int VALID_USER_ID = 1;
-            var mockUser = new User(VALID_USER_ID);
+            const int validUserId = 1;
+            var mockUser = new User(validUserId);
             mockUser.Nationality = NationModels.GetValidNation();
             mockUser.FirstName = "Foo";
             mockUser.LastName = "Bar";
