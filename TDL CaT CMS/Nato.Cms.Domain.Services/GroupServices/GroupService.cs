@@ -1,0 +1,51 @@
+﻿using System;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+
+namespace Nato.Cms.Domain.Services.GroupServices
+{
+    /// <summary>
+    /// Service for the interaction with <see cref="Group"/> entities.
+    /// </summary>
+    public class GroupService
+    {
+        /// <summary>
+        /// Unit of work for interaction with the database.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="GroupService"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        public GroupService(UnitOfWork unitOfWork)
+        {
+            if (unitOfWork == null)
+            {
+                throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null");
+            }
+
+            _unitOfWork = unitOfWork;
+        }
+
+        /// <summary>
+        /// Activate a <see cref="Group"/> and make a user the <see cref="Role.GroupManager"/> for the group.
+        /// </summary>
+        /// <param name="user">User to make the <see cref="Role.GroupManager"/> for the group.</param>
+        /// <param name="group">Group to activate.</param>
+        public void ActivateGroup(User user, Group group)
+        {
+            var account = new Account
+            {
+                User = user,
+                Group = group,
+                Role = Role.GroupManager,
+                Status = Account.AccountStatus.Activated,
+                RecieveEmailNotifications = true
+            };
+
+            _unitOfWork.GetRepository<Account>().Save(account);
+        }
+    }
+}
