@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             ViewModelBeingBuilt.Ac322DocumentId = m_BaseAc322Document.Id;
             ViewModelBeingBuilt.ActionType = m_BaseAc322Document.ActionType;
             ViewModelBeingBuilt.SubType = m_BaseAc322Document.SubType;
-            ViewModelBeingBuilt.ActionOfficerIdsString = string.Join(";", m_BaseAc322Document.ActionOfficers.Select(user => user.Id));
+            ViewModelBeingBuilt.ActionOfficers.SelectedValuesString = string.Join(";", m_BaseAc322Document.ActionOfficers.Select(user => user.Id));
             ViewModelBeingBuilt.ActionSheetRequired = m_BaseAc322Document.ActionSheetRequired;
             ViewModelBeingBuilt.Addressee = m_BaseAc322Document.Addressee;
             ViewModelBeingBuilt.ClassificationId = m_BaseAc322Document.Classification.Id;
@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                                     user.Nationality.Abbreviation)
                         });
 
-            ViewModelBeingBuilt.SelectActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
+            ViewModelBeingBuilt.ActionOfficers.AvailableChoices = new SelectList(actionOfficers, "Id", "DisplayName");
         }
     }
 }

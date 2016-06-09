@@ -88,17 +88,10 @@
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.ActionOfficerIds, new { @class = "col-sm-5 control-label" })
+    @Html.LabelFor(model => model.ActionOfficers, new { @class = "col-sm-5 control-label" })
     <div class="col-sm-7">
-        @Html.DropDownList("dropdownActionOfficer", Model.SelectActionOfficers, string.Empty, new { id = "dropdownActionOfficer", @class = "form-control", style = "display:inline-block; margin-right:15px;" })
-        <button id="addActionOfficerButton" type="button" class="btn btn-primary">
-            <i class="fa fa-plus"></i>
-        </button>
-        <div>
-            @Html.HiddenFor(model => model.ActionOfficerIdsString)
-            @Html.ValidationMessageFor(model => model.ActionOfficerIdsString)
-            <ul id="listActionOfficers" class="list-unstyled hide"></ul>
-        </div>
+        @Html.EditorFor(model => model.ActionOfficers)
+        @Html.ValidationMessageFor(model => model.ActionOfficers.SelectedValuesString)
     </div>
 </div>
 
@@ -121,22 +114,6 @@
 @Scripts.Render("~/bundles/jqueryval")
 
 <script type="text/javascript">
-    /// <field name="actionOfficersIdsInput" type="Object">Keep track of which action officers have been selected.</field>
-    var actionOfficersIdsInput = new Array();
-
-    /// <field name="actionOfficerIdsStringInput" type="Object">jQuery object of the hidden input of id's of action officers.</field>
-    var actionOfficerIdsStringInput;
-
-    /// <field name="actionOfficerList" type="Object">jQuery object of the list of selected action officers.</field>
-    var actionOfficerList;
-
-    function assignInputsToVars() {
-        /// <summary>Assigns relevant inputs to global JS vars so they can be used in other functions.</summary>
-
-        actionOfficerIdsStringInput = $('#@Html.IdFor(model => model.ActionOfficerIdsString)');
-        actionOfficerList = $('#listActionOfficers');
-    }
-
     function DetermineDisplayActionControls() {
         ///<summary>Determines the visibility of controls related to the action tyep select box.</summary>
 
@@ -196,99 +173,14 @@
         /// <summary>Assigned event handlers to inputs and buttons.</summary>
         
         $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
-
         $("#@Html.IdFor(model => model.ActionType)").change(DetermineDisplayActionControls);
-
-        $('#addActionOfficerButton').click(addActionOfficer);
-
-        // Remove buttons are added when a action officer is added; delegate the event handler so new buttons are assigned.
-        actionOfficerList.delegate('.removeActionOfficerButton', 'click', removeActionOfficer);
-    }
-
-    function restoreActionOfficers() {
-        /// <summary>Populates the list with any previously selected action officers.</summary>
-
-        var currentValues = actionOfficerIdsStringInput.val();
-        if(currentValues.length > 0)
-        {
-            actionOfficersIdsInput = currentValues.split(';');
-        }
-        updateActionOfficersList();
-    }
-
-    function addActionOfficer() {
-        /// <summary>Adds the action officer to the selected list.</summary>
-
-        var dropdownActionOfficer = $('#dropdownActionOfficer');
-
-        // Has a user been selected?
-        var userId = dropdownActionOfficer.val();
-        if (userId) {
-
-            // Has this user already been added?
-            if($.inArray(userId, actionOfficersIdsInput) < 0) {
-                // Add value to array and serialize.
-                actionOfficersIdsInput.push(userId);
-                actionOfficerIdsStringInput.val(actionOfficersIdsInput.join(';'));
-
-                // Deselect the dropdown value.
-                dropdownActionOfficer.val('');
-
-                // Update the display list.
-                updateActionOfficersList();
-            }
-        }
-    }
-
-    function removeActionOfficer() {
-        /// <summary>Removes an action officer from the selected list.</summary>
-        /// <remarks>This is an event handler. $(this) represents the object that triggered the event.</remarks>
-
-        var userId = $(this).data('user-id');
-
-        if (userId) {
-            // Remove user from array and serialize.
-            actionOfficersIdsInput = $.grep(actionOfficersIdsInput, function(value) { return value != userId });
-            actionOfficerIdsStringInput.val(actionOfficersIdsInput.join(';'));
-
-            // Update the display list.
-            updateActionOfficersList();
-        }
-    }
-
-    function updateActionOfficersList() {
-        /// <summary>Populate the list with the currently selected action officers.</summary>
-
-        // Clear the previous list.
-        actionOfficerList.empty();
-
-        // Add each selected action officer.
-        actionOfficersIdsInput.forEach(
-            function(actionOfficerId) {
-                // Add to the display list.
-                actionOfficerList.append(
-                    '<li class="top-margin">' +
-                    '   <button type="button" class="btn btn-xs btn-danger removeActionOfficerButton" style="margin-right:10px;" data-user-id="' + actionOfficerId + '">' +
-                    '       <i class="fa fa-minus"></i>' +
-                    '   </button>' +
-                    '   ' + $("#dropdownActionOfficer option[value='" + actionOfficerId + "']").text() +
-                    '</li>');
-            });
-
-        if (actionOfficersIdsInput.length === 0) {
-            actionOfficerList.addClass('hide');
-        } else {
-            actionOfficerList.removeClass('hide');
-        }
     }
 
     $(document).ready(function() {
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
-        assignInputsToVars();
         assignEventHandlers();
         DetermineDisplayActionControls();
         SetUpDateTimePicker();
-        restoreActionOfficers();
     });
 </script>

@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
 
             var classification = _unitOfWork.GetRepository<Classification>().Get(_viewModel.ClassificationId);
             var releasability = _unitOfWork.GetRepository<Releasability>().Get(_viewModel.ReleasabilityId.Value);
-            var actionOfficers = _unitOfWork.GetRepository<User>().Get(user => _viewModel.ActionOfficerIds.Contains(user.Id)).ToList();
+            var actionOfficers = _unitOfWork.GetRepository<User>().Get(user => _viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).ToList();
 
             return new NewMcmDocumentDetails
             {
@@ -118,9 +118,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
                 throw new BuilderException("View model parameter is null.", nameof(_viewModel.ReleasabilityId));
             }
 
-            if (!_viewModel.ActionOfficerIds.Any())
+            if (!_viewModel.ActionOfficers.SelectedValues.Any())
             {
-                throw new BuilderException("View model parameter is null.", nameof(_viewModel.ActionOfficerIds));
+                throw new BuilderException("View model parameter is null.", nameof(_viewModel.ActionOfficers.SelectedValues));
             }
 
             if (!_viewModel.SequenceNumber.HasValue)

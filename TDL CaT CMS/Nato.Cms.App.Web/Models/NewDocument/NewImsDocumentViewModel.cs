@@ -1,9 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
@@ -28,18 +27,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         /// Gets the database ID of the selected action officers.
         /// </summary>
         [DisplayName("Action Officers")]
-        public IEnumerable<int> ActionOfficerIds => ActionOfficerIdsString.Split(';').Select(int.Parse);
-
-        /// <summary>
-        /// Gets or sets the stringified database ID of the selected action officers.
-        /// </summary>
-        [Required(ErrorMessage = "You must specify an Action Officer.")]
-        public string ActionOfficerIdsString { get; set; }
-
-        /// <summary>
-        /// Gets or sets a list of available action officers.
-        /// </summary>
-        public SelectList SelectActionOfficers { get; set; }
+        public MultipleChoiceSelectListModel ActionOfficers { get; set; } = new MultipleChoiceSelectListModel();
 
         /// <summary>
         /// Date when comment or silence is due
