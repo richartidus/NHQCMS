@@ -12,9 +12,9 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// </summary>
         /// <param name="id">Id of the Ac322 document.</param>
         /// <returns>Valid Ac322 document</returns>
-        public static Ac322Document GetValidAc322DocumentModel(int id)
+        public static Ac322Document GetValidAc322DocumentModel(int id = 1)
         {
-           var document =  new Ac322Document(
+           var document = new Ac322Document(
                 DateTime.UtcNow.Year,
                 1,
                 Ac322DocumentSubType.Document,
