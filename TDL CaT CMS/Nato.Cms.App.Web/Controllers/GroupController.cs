@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Returns the view for activating a group.
         /// </summary>
-        /// <returns>View</returns>
+        /// <returns>View for activating a group.</returns>
         [RequireUserIsNato]
         [HttpGet]
         public ActionResult Activate()
