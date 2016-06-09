@@ -20,28 +20,30 @@
         </div>
     </div>
 </div>
-
-<div class="row-fluid">
-    <table class="table sortable-table table-middle">
-        <thead>
-            <tr>
-                <th>Name</th>
-                <th style="width: 300px;" class="dt-no-sort"></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var group in Model)
-            {
+@using (Html.BeginForm("Activate", "Group", null, FormMethod.Post, new { Id = "activateForm" }))
+{
+    <div class="row-fluid">
+        <table class="table sortable-table table-middle">
+            <thead>
                 <tr>
-                    <td>@Html.DisplayName(group.Name)</td>
-                    <td style="text-align: right;">
-                        @Html.ActionLink("Activate", "Activate", new { groupId = group.Id }, new { @class = "btn btn-primary" })
-                    </td>
+                    <th>Name</th>
+                    <th style="width: 300px;" class="dt-no-sort"></th>
                 </tr>
-            }
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+                @foreach (var group in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayName(group.Name)</td>
+                        <td style="text-align: right;">
+                            <button type="submit" value="@group.Id" name="@nameof(group.Id)" class="btn btn-primary activateGroup">Activate</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
 }
