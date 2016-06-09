@@ -138,9 +138,21 @@ namespace Nato.Cms.Domain.Models
         public string FormattedActionOfficers()
         {
             var returnValue = new StringBuilder();
-            foreach (var actionOfficer in ActionOfficers)
+
+            var lastIndex = ActionOfficers.Count - 1;
+            for (var currentIndex = 0; currentIndex <= lastIndex; currentIndex++)
             {
-                returnValue.AppendLine(FormattedActionOfficer(actionOfficer));
+                var actionOfficer = ActionOfficers.ElementAt(currentIndex);
+
+                if (currentIndex == lastIndex)
+                {
+                    // This is the last action officer, don't append a new line.
+                    returnValue.Append(FormattedActionOfficer(actionOfficer));
+                }
+                else
+                {
+                    returnValue.AppendLine(FormattedActionOfficer(actionOfficer));
+                }
             }
 
             return returnValue.ToString();
