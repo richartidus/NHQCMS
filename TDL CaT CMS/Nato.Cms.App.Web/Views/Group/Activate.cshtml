@@ -22,6 +22,7 @@
 </div>
 @using (Html.BeginForm("Activate", "Group", null, FormMethod.Post, new { Id = "activateForm" }))
 {
+    @Html.AntiForgeryToken()
     <div class="row-fluid">
         <table class="table sortable-table table-middle">
             <thead>
