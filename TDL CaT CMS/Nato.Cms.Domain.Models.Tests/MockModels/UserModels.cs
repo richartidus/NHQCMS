@@ -33,6 +33,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 Country = NationModels.GetValidNation(),
                 NatoRankTitle = NatoRankTitleModels.GetValidTitle(),
                 Status = Statuses.Industry,
+                MilitaryService = MilitaryServiceModel.GetValidMilitaryService(),
                 OfficeSymbol = OfficeSymbolModels.GetValidOfficeSymbol()
             };
         }

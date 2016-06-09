@@ -10,7 +10,7 @@
         /// </summary>
         /// <param name="militaryServiceId">ID to use for the military service.</param>
         /// <returns>Test <see cref="MilitaryService"/> for test cases.</returns>
-        public static MilitaryService GetValidMilitaryService(int militaryServiceId)
+        public static MilitaryService GetValidMilitaryService(int militaryServiceId = 1)
         {
             return new MilitaryService("A Test Service", "AT", militaryServiceId)
             {
