@@ -31,6 +31,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             mockUser.Country = NationModels.GetValidNation();
             mockUser.NatoRankTitle = NatoRankTitleModels.GetValidTitle();
             mockUser.Status = Statuses.Industry;
+            mockUser.OfficeSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
 
             return mockUser;
         }
