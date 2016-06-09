@@ -73,6 +73,25 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns the view for activating a group.
+        /// </summary>
+        /// <returns>View</returns>
+        [HttpGet]
+        public ActionResult Activate()
+        {
+            var groups = GetRepository<Group>()
+                .Get()
+                .Where(group => group.HasActiveGroupManager() == false)
+                    .Select(group => new GroupViewModel()
+                    {
+                        Id = group.Id,
+                        Name = group.Name
+                    });
+
+            return View(groups);
+        }
+
+        /// <summary>
         /// Returns the index view for the groups
         /// </summary>
         /// <returns>View with list of all groups.</returns>

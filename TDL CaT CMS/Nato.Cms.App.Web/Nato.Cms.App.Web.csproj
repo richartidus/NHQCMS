@@ -844,6 +844,7 @@
     <Content Include="Views\Community\Update.cshtml" />
     <Content Include="Views\Classification\Update.cshtml" />
     <Content Include="Views\Classification\Delete.cshtml" />
+    <Content Include="Views\Group\Activate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
