@@ -210,7 +210,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         [TestMethod]
         public void HasActiveManager_NoManager_ReturnsFalse()
         {
-            var group = GroupModels.GetValidCapabilityTeam();
+            var group = GroupModels.GetInvalidGroup();
 
             Assert.IsFalse(group.HasActiveGroupManager());
         }
