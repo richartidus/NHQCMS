@@ -2,6 +2,7 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Common.Extensions;
 
 namespace Nato.Cms.Domain.Services.GroupServices
 {
@@ -21,11 +22,7 @@ namespace Nato.Cms.Domain.Services.GroupServices
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public GroupService(UnitOfWork unitOfWork)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null");
-            }
-
+            unitOfWork.EnsureNotNull(nameof(unitOfWork));
             _unitOfWork = unitOfWork;
         }
 
@@ -36,6 +33,9 @@ namespace Nato.Cms.Domain.Services.GroupServices
         /// <param name="group">Group to activate.</param>
         public void ActivateGroup(User user, Group group)
         {
+            user.EnsureNotNull(nameof(user));
+            group.EnsureNotNull(nameof(group));
+
             var account = new Account
             {
                 User = user,
