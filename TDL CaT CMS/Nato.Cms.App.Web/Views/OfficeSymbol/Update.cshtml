@@ -24,6 +24,22 @@
                 <input type="submit" value="Update" class="btn btn-primary"/>
             </div>
         </div>
+
+        <div class="col-md-6">
+            <table class="table sortable-table community-table">
+                <thead>
+                    <tr>
+                        <th>NATO Agency</th>
+                        <th class="dt-no-sort" style="width: 130px;">Included</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @Html.EditorFor(model => model.NatoAgencies)
+                </tbody>
+            </table>
+
+            @Html.ValidationMessageFor(model => model.NatoAgencies)
+        </div>
     }
 
     <div>@Html.ActionLink("Back to List", "Index")</div>

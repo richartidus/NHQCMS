@@ -135,7 +135,11 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Update(int id)
         {
             var officeSymbol = _officeSymbolService.GetActiveSymbol(id);
-            return View(new UpdateOfficeSymbolViewModel(officeSymbol));
+            var updateViewModel = new UpdateOfficeSymbolViewModelBuilder(UnitOfWork)
+                .SetDomainModel(officeSymbol)
+                .Build();
+
+            return View(updateViewModel);
         }
 
         /// <summary>
