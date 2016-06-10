@@ -11,7 +11,10 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         {
             Id = officeSymbol.Id;
             Name = officeSymbol.Name;
-            NatoAgencies = officeSymbol.NatoAgencies.Select(agency => agency.Name);
+            NatoAgencies = officeSymbol
+                .NatoAgencies
+                .Select(agency => agency.Name)
+                .OrderBy(agency => agency);
         }
 
         public int Id { get; }

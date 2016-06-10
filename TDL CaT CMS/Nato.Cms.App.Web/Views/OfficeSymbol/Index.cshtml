@@ -37,9 +37,9 @@
                     <td>@Html.ActionLink(officeSymbol.Name, "Update", new { id = officeSymbol.Id })</td>
                     <td>
                         <ul class="list-unstyled">
-                            @foreach (var natoAgency in officeSymbol.NatoAgencies.OrderBy(agency => agency.Name))
+                            @foreach (var natoAgency in officeSymbol.NatoAgencies)
                             {
-                                <li>@natoAgency.Name</li>
+                                <li>@natoAgency</li>
                             }
                         </ul>
                     </td>
