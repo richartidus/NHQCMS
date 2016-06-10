@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using Nato.Cms.Common.Exceptions;
+﻿using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
@@ -53,7 +52,7 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
 
             // Replace all existing agencies.
             officeSymbol.NatoAgencies.Clear();
-            foreach (var agencyId in _viewModel.NatoAgencies.Where(checkableItem => checkableItem.Checked).Select(checkableItem => checkableItem.Id))
+            foreach (var agencyId in _viewModel.NatoAgencies.SelectedValues)
             {
                 officeSymbol.NatoAgencies.Add(_unitOfWork.GetRepository<NatoAgency>().Get(agencyId));
             }

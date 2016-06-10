@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -52,7 +51,7 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
             var officeSymbol = new OfficeSymbol(_viewModel.Name);
 
             var natoAgencies = new List<NatoAgency>();
-            foreach (var agencyId in _viewModel.NatoAgencies.Where(a => a.Checked).Select(a => a.Id))
+            foreach (var agencyId in _viewModel.NatoAgencies.SelectedValues)
             {
                 natoAgencies.Add(_unitOfWork.GetRepository<NatoAgency>().Get(agencyId));
             }

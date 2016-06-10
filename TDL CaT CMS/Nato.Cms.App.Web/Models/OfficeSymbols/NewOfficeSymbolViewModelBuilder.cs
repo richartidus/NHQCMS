@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -63,9 +64,7 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
                 .Get()
                 .OrderBy(natoAgency => natoAgency.Name);
 
-            _viewModel.NatoAgencies = CheckableListTableHelpers.EntitiesToCheckableList(
-                natoAgencies,
-                natoAgency => natoAgency.Name);
+            _viewModel.NatoAgencies.AvailableChoices = new SelectList(natoAgencies, "Id", "Name");
         }
 
         /// <summary>

@@ -146,7 +146,9 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Update(UpdateOfficeSymbolViewModel viewModel)
         {
-            ActionResult result = View(viewModel);
+            ActionResult result = View(new UpdateOfficeSymbolViewModelBuilder(UnitOfWork)
+                .SetViewModel(viewModel)
+                .Build());
 
             if (ModelState.IsValid)
             {

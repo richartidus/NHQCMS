@@ -1,5 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.OfficeSymbols
@@ -30,6 +31,8 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         /// <summary>
         /// Gets or sets the <see cref="OfficeSymbol.NatoAgencies"/> associated with the symbol.
         /// </summary>
-        public IEnumerable<CheckableListTableViewModel> NatoAgencies { get; set; }
+        [DisplayName("Associated NATO Organisations")]
+        public MultipleChoiceSelectListModel NatoAgencies { get; set; }
+            = new MultipleChoiceSelectListModel();
     }
 }
