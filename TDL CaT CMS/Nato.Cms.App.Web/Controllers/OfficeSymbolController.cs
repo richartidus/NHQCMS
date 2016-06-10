@@ -69,7 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New(NewOfficeSymbolViewModel viewModel)
         {
-            ActionResult result = View(viewModel);
+            var result = default(ActionResult);
 
             if (ModelState.IsValid)
             {
@@ -84,9 +84,10 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (ModelInvalidException modelInvalidException)
                 {
                     ModelState.AddModelErrors(modelInvalidException.ModelErrors);
-                    new NewOfficeSymbolDomainModelBuilder(UnitOfWork)
+                    viewModel = new NewOfficeSymbolViewModelBuilder(UnitOfWork)
                         .SetViewModel(viewModel)
                         .Build();
+                    result = View(viewModel);
                 }
             }
 
