@@ -9,12 +9,12 @@ using Ninject;
 namespace Nato.Cms.App.Web.Filters
 {
     /// <summary>
-    /// Atribute for verifying that the current user is a <see cref="Statuses.NATO"/> status user.
+    /// Atribute for verifying that the current user is a Support Staff user.
     /// </summary>
-    public class RequireUserIsNatoAttribute : AuthorizeAttribute
+    public class RequireUserIsSupportStaffAttribute : AuthorizeAttribute
     {
         /// <summary>
-        /// Ensures that the user must be of a <see cref="Statuses.NATO"/> status.
+        /// Ensures that the user must be a Support Staff user.
         /// </summary>
         /// <param name="filterContext">The current context that the authorization is currently running in.</param>
         public override void OnAuthorization(AuthorizationContext filterContext)

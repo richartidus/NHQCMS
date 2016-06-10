@@ -83,7 +83,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns the view for activating a group.
         /// </summary>
         /// <returns>View for activating a group.</returns>
-        [RequireUserIsNato]
+        [RequireUserIsSupportStaff]
         [HttpGet]
         public ActionResult Activate()
         {
@@ -105,7 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="Group"/> to activate.</param>
         /// <returns>View containing errors, or the index page for available groups. </returns>
         [ValidateAntiForgeryToken]
-        [RequireUserIsNato]
+        [RequireUserIsSupportStaff]
         [HttpPost]
         public ActionResult Activate(int id)
         {
