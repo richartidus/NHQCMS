@@ -6,17 +6,35 @@ using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.OfficeSymbols
 {
+    /// <summary>
+    /// Populates an <see cref="NewOfficeSymbolViewModel"/>.
+    /// </summary>
     public class NewOfficeSymbolViewModelBuilder
     {
+        /// <summary>
+        /// Unit of Work to use for data access.
+        /// </summary>
         private readonly UnitOfWork _unitOfWork;
 
+        /// <summary>
+        /// View model being populated.
+        /// </summary>
         private NewOfficeSymbolViewModel _viewModel;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NewOfficeSymbolViewModelBuilder"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         public NewOfficeSymbolViewModelBuilder(UnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }
 
+        /// <summary>
+        /// Sets the view model to populate.
+        /// </summary>
+        /// <param name="viewModel">View model to populate.</param>
+        /// <returns>The current builder object.</returns>
         public NewOfficeSymbolViewModelBuilder SetViewModel(NewOfficeSymbolViewModel viewModel)
         {
             _viewModel = viewModel;
@@ -36,6 +54,9 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
             return _viewModel;
         }
 
+        /// <summary>
+        /// Populates the <see cref="NewOfficeSymbolViewModel.NatoAgencies"/> property.
+        /// </summary>
         private void PopulateNatoAgencies()
         {
             var natoAgencies = _unitOfWork.GetRepository<NatoAgency>()
