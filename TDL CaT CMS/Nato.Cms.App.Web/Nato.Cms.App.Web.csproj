@@ -241,6 +241,7 @@
     <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
+    <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolDomainModelBuilder.cs" />
     <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModelBuilder.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModelBuilder.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolDomainModelBuilder.cs" />

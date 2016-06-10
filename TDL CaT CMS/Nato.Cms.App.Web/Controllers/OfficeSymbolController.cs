@@ -157,7 +157,10 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    _officeSymbolService.Save(viewModel.ToDomainModel());
+                    var domainModel = new UpdateOfficeSymbolDomainModelBuilder(UnitOfWork)
+                        .SetViewModel(viewModel)
+                        .Build();
+                    _officeSymbolService.Save(domainModel);
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException modelInvalidException)
