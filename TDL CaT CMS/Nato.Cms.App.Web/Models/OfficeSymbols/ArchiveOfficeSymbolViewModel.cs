@@ -1,4 +1,7 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
+using System.Linq;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.OfficeSymbols
 {
@@ -15,6 +18,10 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         {
             Id = officeSymbol.Id;
             Name = officeSymbol.Name;
+            NatoAgencies = officeSymbol
+                .NatoAgencies
+                .Select(agency => agency.Name)
+                .OrderBy(agency => agency);
         }
 
         /// <summary>
@@ -40,5 +47,15 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         /// (this should only be set server-side via constructor).
         /// </remarks>
         public string Name { get; private set; }
+
+        /// <summary>
+        /// Gets the <see cref="OfficeSymbol.NatoAgencies"/> associated with the symbol.
+        /// </summary>
+        /// <remarks>
+        /// Setter is private to prevent client-side data from being bound
+        /// (this should only be set server-side via constructor).
+        /// </remarks>
+        [DisplayName("Associated NATO Organisations")]
+        public IEnumerable<string> NatoAgencies { get; private set; }
     }
 }
