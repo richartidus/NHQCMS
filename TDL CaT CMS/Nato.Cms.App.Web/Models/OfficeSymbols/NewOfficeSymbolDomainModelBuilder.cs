@@ -6,18 +6,18 @@ using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.OfficeSymbols
 {
-    public class OfficeSymbolDomainModelBuilder
+    public class NewOfficeSymbolDomainModelBuilder
     {
         private readonly UnitOfWork _unitOfWork;
 
         private NewOfficeSymbolViewModel _viewModel;
 
-        public OfficeSymbolDomainModelBuilder(UnitOfWork unitOfWork)
+        public NewOfficeSymbolDomainModelBuilder(UnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
         }
 
-        public OfficeSymbolDomainModelBuilder SetViewModel(NewOfficeSymbolViewModel viewModel)
+        public NewOfficeSymbolDomainModelBuilder SetViewModel(NewOfficeSymbolViewModel viewModel)
         {
             _viewModel = viewModel;
             return this;

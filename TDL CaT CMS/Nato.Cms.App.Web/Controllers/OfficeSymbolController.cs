@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var domainModel = new OfficeSymbolDomainModelBuilder(UnitOfWork)
+                    var domainModel = new NewOfficeSymbolDomainModelBuilder(UnitOfWork)
                         .SetViewModel(viewModel)
                         .Build();
                     _officeSymbolService.Save(domainModel);

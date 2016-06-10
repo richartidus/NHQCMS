@@ -243,7 +243,7 @@
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
     <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModelBuilder.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModelBuilder.cs" />
-    <Compile Include="Models\OfficeSymbols\OfficeSymbolDomainModelBuilder.cs" />
+    <Compile Include="Models\OfficeSymbols\NewOfficeSymbolDomainModelBuilder.cs" />
     <Compile Include="Models\OfficeSymbols\OfficeSymbolViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\ArchiveOfficeSymbolViewModel.cs" />
