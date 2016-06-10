@@ -8,7 +8,14 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         public ImsDocumentMap()
         {
             ToTable("ImsDocument");
-            HasKey(cp => cp.Id);
+            HasKey(imsDocument => imsDocument.Id);
+            HasMany(imsDocument => imsDocument.ActionOfficers)
+                .WithMany()
+                .Map(map =>
+                {
+                    map.MapRightKey("ActionOfficer_Id");
+                    map.ToTable("ImsDocumentActionOfficers");
+                });
         }
     }
 }

@@ -91,7 +91,7 @@ namespace Nato.Cms.Domain.Models.Extensions
             var documentOwners = group.Accounts
                 .Where(account =>
                     account.Status == Account.AccountStatus.Activated
-                    && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation))
+                    && account.Role.IsHeadOfDelegation())
                 .Select(account => account.User.GetParticipatingEntity())
                 .Distinct();
 
@@ -109,7 +109,7 @@ namespace Nato.Cms.Domain.Models.Extensions
             var headOfDelegationAccounts = group.Accounts
                 .Where(account =>
                     account.Status == Account.AccountStatus.Activated
-                    && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation)
+                    && account.Role.IsHeadOfDelegation()
                     && account.User.GetParticipatingEntity().Equals(participatingEntity))
                 .Select(account => account.User);
 

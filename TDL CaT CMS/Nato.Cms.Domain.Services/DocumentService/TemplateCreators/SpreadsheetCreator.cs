@@ -4,8 +4,8 @@ using System.Linq;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Spreadsheet;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Extensions;
 
 namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
 {
@@ -68,17 +68,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.TemplateCreators
                 }
                 else
                 {
-                    var formattedActionOfficerName = string.Format(
-                        "{0} {1}. {2}, {3}",
-                        imsDocument.ActionOfficer.NatoRankTitle.Name,
-                        imsDocument.ActionOfficer.FirstName[0],
-                        imsDocument.ActionOfficer.LastName,
-                        imsDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
                     footer.Text =
                         string.Format(
                             "&C&\"Arial,Regular\"&12Page &P of &N\n{0}&RAction Officer: {1}\nOriginal: English",
                             m_unpublishedRevision.Classification.Name.ToUpper(),
-                            formattedActionOfficerName);
+                            imsDocument.FormattedActionOfficers());
                 }
 
                 spreadsheetDocument.Close();

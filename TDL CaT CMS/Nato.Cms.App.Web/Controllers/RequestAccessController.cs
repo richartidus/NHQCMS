@@ -144,10 +144,7 @@ namespace Nato.Cms.App.Web.Controllers
             var result = default(JsonContainer);
             try
             {
-                var allowedRolesBuilder = new AllowedRolesBuilder(
-                    GetRepository<Group>(),
-                    GetRepository<Nation>(),
-                    GetRepository<SupportStaff>());
+                var allowedRolesBuilder = new AllowedRolesBuilder(UnitOfWork);
 
                 var allowedRoles = allowedRolesBuilder
                     .SetAccessRequest(accessRequest)

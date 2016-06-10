@@ -4,19 +4,20 @@ using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
-using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
-using SharePointFile = Microsoft.SharePoint.Client.File;
 using CmsUser = Nato.Cms.Domain.Models.User;
-using Nato.Cms.Domain.Repositories.Extensions;
+using SharePointFile = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -223,7 +224,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 buttonsToShow |= GetDraftCollaborationButtons(draftRevision);
             }
             else if (draftRevision.Status == RevisionStatus.ApprovalPending &&
-                     RoleIsNatoOrLimitedHod(m_User.GetRoleInGroup(m_latestRevision.Meeting.Group)))
+                     m_User.GetRoleInGroup(m_latestRevision.Meeting.Group).IsHeadOfDelegation())
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
                 if (!(m_Document is ImsDocument))
@@ -233,16 +234,6 @@ namespace Nato.Cms.App.Web.Models.Documents
             }
 
             return buttonsToShow;
-        }
-
-        /// <summary>
-        /// Checks if a role is a HoD, regardless of NATO or Limited status.
-        /// </summary>
-        /// <param name="role">The role to check if it is a type of HoD.</param>
-        /// <returns>True if a HoD, false otherwise.</returns>
-        private static bool RoleIsNatoOrLimitedHod(Role role)
-        {
-            return role == Role.NatoHeadOfDelegation || role == Role.LimitedHeadOfDelegation;
         }
 
         /// <summary>

@@ -69,7 +69,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Returns an appropriate work flow for the passed user type. Optionally gets a work flow for an account.
         /// </summary>
         /// <param name="status">The status the user belongs to (e.g. NATO, Industry, National etc.).</param>
+        /// <param name="requestedRole">The role that has been requested by the user.</param>
         /// <param name="organisationId">The ID of the NATO organisation the request is for (or null for a non-NATO status).</param>
+        /// <param name="unitOfWork">The unit of work for interaction with the database.</param>
         /// <param name="urlService">Service for getting system URLs.</param>
         /// <param name="mailHandler">Handler to use when send mail messages.</param>
         /// <param name="account">The account to get the work flow for. Null for a new access request work flow.</param>
@@ -89,6 +91,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 workflow = new AccessRequestIndustryWorkflow(unitOfWork, urlService, mailHandler, account);
             }
+            else if (status == Statuses.National)
+            {
+                workflow = new AccessRequestNationalWorkflow(unitOfWork, urlService, mailHandler, account);
+            }
             else if (status == Statuses.NATO && organisationId == (int)NatoOrganisations.NHQC3S)
             {
                 workflow = new AccessRequestNhqc3sWorkflow(unitOfWork, urlService, mailHandler, account);
@@ -96,10 +102,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             else if (requestedRole == Role.GroupManager && status == Statuses.NATO)
             {
                 throw new NotImplementedException("Non NHQC3S agencies are not yet implemented.");
-            }
-            else
-            {
-                workflow = new AccessRequestUserHodWorkflow(unitOfWork, urlService, mailHandler, account);
             }
 
             return workflow;

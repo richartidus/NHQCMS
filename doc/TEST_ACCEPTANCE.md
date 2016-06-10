@@ -657,18 +657,18 @@ Group 4 |  |
 
 Use the following table to keep track of the users that are created while performing the Request Access tests. The tests will inform you when to fill in this table.
 
-&nbsp; | Username | Password | Working Entity | Group 1 Role | Group 2 Role | Group 3 Role |
+&nbsp; | Username | Password | Working Entity | Group 1 Role | Group 2 Role | Group 3 Role | Group 4 Role |
 :--|:--|:--|:--|:--|:--|:--|:--
-Super User |  |  | N/A | N/A | N/A | N/A
-User 1 |  |  | NHQC3S (NATO) | Group Manager | Group Manager | N/A
-User 2 |  |  | NHQC3S (NATO) | User | Group Manager | User
-User 3 |  |  | NATO | User | User | N/A
-User 4 |  |  | National | Head of Delegation | Head of Delegation | User
-User 5 |  |  | National | User | User | Head of Delegation
-User 6 |  |  | NHQC3S (NATO) | N/A | Group Manager | User
-User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager
-User 8 |  |  | Industry | User | N/A | User
-User 9 |  |  | NHQC3S (NATO) | N/A | N/A | N/A
+Super User |  |  | N/A | N/A | N/A | N/A | N/A
+User 1 |  |  | NHQC3S (NATO) | Group Manager | Group Manager | N/A | N/A
+User 2 |  |  | NHQC3S (NATO) | User | Group Manager | User | N/A
+User 3 |  |  | NATO | User | User | N/A | N/A
+User 4 |  |  | National | Head of Delegation | Head of Delegation | User | Head of Delegation
+User 5 |  |  | National | User | User | Head of Delegation | Head of Delegation
+User 6 |  |  | NHQC3S (NATO) | N/A | Group Manager | User | N/A
+User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager | N/A
+User 8 |  |  | Industry | User | N/A | User | N/A
+User 9 |  |  | NHQC3S (NATO) | N/A | N/A | N/A | Group Manager
 
 #### 2.1.1 Request Access as a Support Staff Group Manager
 
@@ -744,9 +744,9 @@ Step | Action | Expected Results | Success (Y/N)
 11 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
 12 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.4 Request Access as a Head of Delegation
+#### 2.1.4 Request Access as a National Head of Delegation
 
-Ensure a new user can request access to the system as a Head of Delegation.
+Ensure a new user can request access to the system as a national Head of Delegation.
 
 > Prerequisites:
 > - User must be logged out of the system.
@@ -1198,6 +1198,21 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click the `Request Access` button. | The Request Access form should be displayed. |
 2 | Enter the following values:<br>- Working Entity: Industry<br>Title: (Your title)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 4`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.19<br>- Email: (A unique address for this test run, e.g. [surname].[date]@rejecting.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 9` stating that there is no Head of Delegation to approve the request. |
+
+#### 2.1.20 National Head of Delegation Approval Updates Existing Requests
+
+This test ensures that when a National Head of Delegation is approved, any existing Head of Delegation requests for the same Nationality are updated to require approval by the newly activated account.
+
+> Prerequisites:
+> - User must be logged out of the system.
+> - Tests 2.1.4, 2.1.5 and 2.1.19 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Log in to the system as `User 4`. Use `Add Group` to create a Head of Delegation request to `Group 4` (see test 2.1.14 steps 2 - 4). | A Head of Delegation request to `Group 4` is created. `User 9` recieves an email notifying of the pending request. |
+2 | Log in to the system as `User 5`. Use `Add Group` to create a Head of Delegation request to `Group 4` (see test 2.1.14 steps 2 - 4). | A Head of Delegation request to `Group 4` is created. `User 9` recieves an email notifying of the pending request. |
+3 | Log in to the system as `User 9`. Click `My Groups` followed by the name of `Group 4`. Within the side bar click `Pending Access Requests`. | A list of pending access requests are shown. The requests from step 1 and 2 are both shown. |
+4 | Activate the request created in step 1 for `User 4`. | Request is successfully activated and the request for `User 5` is no longer shown. `User 4` recieves 2 emails, one stating that they have been added to the group, and one stating that `User 5` has created an access request. |
 
 ### 2.2 Current User Management
 
@@ -1821,6 +1836,8 @@ Step | Action | Expected Results | Success (Y/N)
 1 | As a user with the `Meeting: Meeting Management` permission, add an Action Item to a Record of Meeting. Add all of the nations as Actionees. Make sure the `Deadline` value is in the future. See test `3.3.14` for more information on adding Action Items. | The Action Item is created successfully.
 2 | Navigate to the `Action Item Status List` page. | The `Action Item Status List` page is shown, stating the Action Items that have been raised at the meeting. No button is shown to respond to the Action Item. |
 3 | Examine the `Actionees` column on the Action Item created in step 1. | The abbreviations of the Actionees are shown, the abbreviation for the user's Nationality is highlighted. |
+4 | Return to the Record of Meeting and remove the current user's Nation from the list of `Actionees`. Return to the `Action Item Status List` page. | The Action Item modified is no longer shown within the list of Action Items, as the Nation is neither an Actionee or Exempt. |
+5 | Return to the Record of Meeting and add the current user's Nation to the `Exempt Actionees` list. Return to the `Action Item Status` page. | The Action Item modified is shown within the list of Action Items, as the nation is exempt from responding, but can still view the Action Item. |
 
 #### 3.4.2 Action Item Status List - Respond
 

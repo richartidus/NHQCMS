@@ -1,9 +1,9 @@
 ﻿using System.Linq;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.Domain.Services.DGWM;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Services.DGWM;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         public override void AddConcretePropertiesToViewModel()
         {
-            m_imsViewModel.ActionOfficer = m_imsDocument.ActionOfficer.ToString();
+            m_imsViewModel.ActionOfficers = m_imsDocument.ActionOfficers.Select(actionOfficer => actionOfficer.ToString());
             m_imsViewModel.ActionType = m_imsDocument.ActionType;
 
             if (m_imsDocument.ActionType != ImsDocumentActionType.None)

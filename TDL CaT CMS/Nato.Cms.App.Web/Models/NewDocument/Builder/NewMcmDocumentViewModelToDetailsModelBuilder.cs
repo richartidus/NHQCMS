@@ -1,8 +1,8 @@
-﻿using Nato.Cms.Common.Exceptions;
+﻿using System.Linq;
+using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.NewDocument.Builder
 {
@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
 
             var classification = _unitOfWork.GetRepository<Classification>().Get(_viewModel.ClassificationId);
             var releasability = _unitOfWork.GetRepository<Releasability>().Get(_viewModel.ReleasabilityId.Value);
-            var actionOfficer = _unitOfWork.GetRepository<User>().Get(_viewModel.ActionOfficerId.Value);
+            var actionOfficers = _unitOfWork.GetRepository<User>().Get(user => _viewModel.ActionOfficers.SelectedValues.Contains(user.Id)).ToList();
 
             return new NewMcmDocumentDetails
             {
@@ -77,7 +77,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
                 DocumentCreator = _creatingUser,
                 SequenceNumber = _viewModel.SequenceNumber.Value,
                 Title = _viewModel.Title,
-                ActionOfficer = actionOfficer,
+                ActionOfficers = actionOfficers,
                 FrenchTranslationRequired = _viewModel.FrenchTranslationRequired.Value,
                 Remarks = _viewModel.Remarks,
                 TteNumber = _viewModel.TteNumber
@@ -118,9 +118,9 @@ namespace Nato.Cms.App.Web.Models.NewDocument.Builder
                 throw new BuilderException("View model parameter is null.", nameof(_viewModel.ReleasabilityId));
             }
 
-            if (!_viewModel.ActionOfficerId.HasValue)
+            if (!_viewModel.ActionOfficers.SelectedValues.Any())
             {
-                throw new BuilderException("View model parameter is null.", nameof(_viewModel.ActionOfficerId));
+                throw new BuilderException("View model parameter is null.", nameof(_viewModel.ActionOfficers.SelectedValues));
             }
 
             if (!_viewModel.SequenceNumber.HasValue)

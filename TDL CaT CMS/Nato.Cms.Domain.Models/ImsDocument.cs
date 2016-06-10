@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
@@ -44,9 +46,9 @@ namespace Nato.Cms.Domain.Models
         public bool FrenchTranslationRequired { get; set; }
 
         /// <summary>
-        /// The action officer
+        /// Gets or sets the action officers.
         /// </summary>
-        public virtual User ActionOfficer { get; set; }
+        public virtual ICollection<User> ActionOfficers { get; set; }
 
         /// <summary>
         /// Date and time when comment or silence is due
@@ -125,6 +127,49 @@ namespace Nato.Cms.Domain.Models
         public override Group SubmittedTo()
         {
             return TargetSubstructure;
+        }
+
+        /// <summary>
+        /// Generates a formatted action officers string.
+        /// </summary>
+        /// <returns>Formatted action officers string.</returns>
+        public string FormattedActionOfficers()
+        {
+            var returnValue = new StringBuilder();
+
+            var lastIndex = ActionOfficers.Count - 1;
+            for (var currentIndex = 0; currentIndex <= lastIndex; currentIndex++)
+            {
+                var actionOfficer = ActionOfficers.ElementAt(currentIndex);
+
+                if (currentIndex == lastIndex)
+                {
+                    // This is the last action officer, don't append a new line.
+                    returnValue.Append(FormattedActionOfficer(actionOfficer));
+                }
+                else
+                {
+                    returnValue.AppendLine(FormattedActionOfficer(actionOfficer));
+                }
+            }
+
+            return returnValue.ToString();
+        }
+
+        /// <summary>
+        /// Generates a formatted action officer.
+        /// </summary>
+        /// <param name="actionOfficer">Action officer to format.</param>
+        /// <returns>Formatted action officer string.</returns>
+        protected virtual string FormattedActionOfficer(User actionOfficer)
+        {
+            // Title/Rank Surname, OfficeSymbol (last 4 of phone number)
+            return string.Format(
+                "{0} {1}, {2} ({3})",
+                actionOfficer.NatoRankTitle.Name,
+                actionOfficer.LastName,
+                actionOfficer.OfficeSymbol.Name,
+                actionOfficer.Phone.Substring(Math.Max(0, actionOfficer.Phone.Length - 4)));
         }
 
         #region Permissions

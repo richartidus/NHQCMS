@@ -3,12 +3,12 @@ using DocumentFormat.OpenXml.Drawing;
 using DocumentFormat.OpenXml.Packaging;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.Helpers;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims.Models;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
 {
@@ -129,16 +129,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         /// </summary>
         private void SetActionOfficerMetadata()
         {
-            var actionOfficer = Ac322Document.ActionOfficer;
-            var formattedActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}",
-                actionOfficer.NatoRankTitle.Name,
-                actionOfficer.FirstName[0],
-                actionOfficer.LastName,
-                actionOfficer.GetParticipatingEntity().Abbreviation);
-
             SetMetadataProperty(
-                formattedActionOfficerName,
+                Ac322Document.FormattedActionOfficers(),
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.ActionOfficerName);
 
