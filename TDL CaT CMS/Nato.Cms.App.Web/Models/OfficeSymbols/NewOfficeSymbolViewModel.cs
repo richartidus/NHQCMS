@@ -25,14 +25,5 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         /// Gets or sets the <see cref="OfficeSymbol.NatoAgencies"/> associated with the symbol.
         /// </summary>
         public IEnumerable<CheckableListTableViewModel> NatoAgencies { get; set; }
-
-        /// <summary>
-        /// Converts the view model to a <see cref="OfficeSymbol"/> domain model.
-        /// </summary>
-        /// <returns>View model as a domain model.</returns>
-        public OfficeSymbol ToDomainModel()
-        {
-            return new OfficeSymbol(Name);
-        }
     }
 }
