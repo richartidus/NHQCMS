@@ -10,7 +10,9 @@ using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.NewDocument.Builder;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.App.Web.ViewConfigurationFactories;
-using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
@@ -18,9 +20,7 @@ using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.Exceptions;
 
@@ -952,7 +952,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Classification = GetRepository<Classification>().Get(model.ClassificationId),
                 Releasability = DetermineReleasabilityFromViewModel(model),
                 Title = model.Title,
-                ActionOfficer = GetRepository<User>().Get(model.ActionOfficerId.Value),
+                ActionOfficers = GetRepository<User>().Get(user => model.ActionOfficers.SelectedValues.Contains(user.Id)).ToList(),
                 EndOfCommentOrSilence = GetEndTimeForSilenceFromModel(model),
                 ActionSheetRequired = model.ActionSheetRequired,
                 FrenchTranslationRequired = model.FrenchTranslationRequired,
@@ -987,7 +987,7 @@ namespace Nato.Cms.App.Web.Controllers
                 SourceSubstructure = document.SourceSubstructure,
                 SubType = model.SubType.Value,
                 Community = document.Owner,
-                ActionOfficer = GetRepository<User>().Get(model.ActionOfficerId.Value),
+                ActionOfficers = GetRepository<User>().Get(user => model.ActionOfficers.SelectedValues.Contains(user.Id)).ToList(),
                 EndOfCommentOrSilence = GetEndTimeForSilenceFromModel(model),
                 ActionSheetRequired = model.ActionSheetRequired,
                 FrenchTranslationRequired = model.FrenchTranslationRequired,

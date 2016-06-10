@@ -1,6 +1,6 @@
 ﻿using System;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
@@ -9,8 +9,7 @@ using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
 using Nato.Cms.Domain.Services.DocumentService.TemplateCreators;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
@@ -588,7 +587,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 Title = details.Title,
                 SourceSubstructure = details.SourceSubstructure,
-                ActionOfficer = details.ActionOfficer,
+                ActionOfficers = details.ActionOfficers,
                 EndOfCommentOrSilence = details.EndOfCommentOrSilence,
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
                 Remarks = details.Remarks,
@@ -632,7 +631,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 imstamDocumentType)
             {
                 Title = details.Title,
-                ActionOfficer = details.ActionOfficer,
+                ActionOfficers = details.ActionOfficers,
                 EndOfCommentOrSilence = details.EndOfCommentOrSilence,
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
                 Remarks = details.Remarks,
@@ -894,7 +893,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var imsDocument = CreateExternalDocumentFromDetails(details);
 
             imsDocument.Title = details.Title;
-            imsDocument.ActionOfficer = details.ActionOfficer;
+            imsDocument.ActionOfficers = details.ActionOfficers;
             imsDocument.EndOfCommentOrSilence = details.EndOfCommentOrSilence;
             imsDocument.FrenchTranslationRequired = details.FrenchTranslationRequired;
             imsDocument.Remarks = details.Remarks;
@@ -924,7 +923,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 GetRepository<ImsDocumentType>().GetMcmDocumentType())
             {
                 Title = details.Title,
-                ActionOfficer = details.ActionOfficer,
+                ActionOfficers = details.ActionOfficers,
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
                 Remarks = details.Remarks,
                 TteNumber = details.TteNumber
@@ -1097,7 +1096,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 nhqc3SDocumentType)
             {
                 Title = details.Title,
-                ActionOfficer = details.ActionOfficer,
+                ActionOfficers = details.ActionOfficers,
                 EndOfCommentOrSilence = details.EndOfCommentOrSilence,
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
                 Remarks = details.Remarks,
@@ -1191,7 +1190,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 Title = details.Title,
                 SourceSubstructure = details.SourceSubstructure,
-                ActionOfficer = details.ActionOfficer,
+                ActionOfficers = details.ActionOfficers,
                 EndOfCommentOrSilence = details.EndOfCommentOrSilence,
                 FrenchTranslationRequired = details.FrenchTranslationRequired,
                 Remarks = details.Remarks,

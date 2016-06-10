@@ -941,6 +941,10 @@
     <Compile Include="Migrations\201606031303204_RemoveActiveFieldFromVotingPeriod.Designer.cs">
       <DependentUpon>201606031303204_RemoveActiveFieldFromVotingPeriod.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201606061502309_AddMultipleActionOfficersToImsDocuments.cs" />
+    <Compile Include="Migrations\201606061502309_AddMultipleActionOfficersToImsDocuments.Designer.cs">
+      <DependentUpon>201606061502309_AddMultipleActionOfficersToImsDocuments.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1803,6 +1807,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201606031303204_RemoveActiveFieldFromVotingPeriod.resx">
       <DependentUpon>201606031303204_RemoveActiveFieldFromVotingPeriod.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201606061502309_AddMultipleActionOfficersToImsDocuments.resx">
+      <DependentUpon>201606061502309_AddMultipleActionOfficersToImsDocuments.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

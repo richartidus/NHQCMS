@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
@@ -11,16 +12,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
     public class NewMcmDocumentViewModel : NewDocumentViewModel
     {
         /// <summary>
-        /// Gets or sets the database ID of the selected action officer.
+        /// Gets or sets the action offices for the document.
         /// </summary>
-        [Required]
-        [DisplayName("Action Officer")]
-        public int? ActionOfficerId { get; set; }
-
-        /// <summary>
-        /// Gets or sets a list of available action officers.
-        /// </summary>
-        public SelectList ActionOfficers { get; set; }
+        public MultipleChoiceSelectListModel ActionOfficers { get; set; }
+            = new MultipleChoiceSelectListModel();
 
         /// <summary>
         /// Gets or sets a value indicating whether French translation is required.

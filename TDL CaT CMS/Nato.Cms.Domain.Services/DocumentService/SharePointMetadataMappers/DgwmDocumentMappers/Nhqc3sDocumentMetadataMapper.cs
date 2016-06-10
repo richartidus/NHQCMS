@@ -5,13 +5,24 @@ using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.DgwmDocumentMappers
 {
+    /// <summary>
+    /// SharePoint mapper for the <see cref="Nhqc3sDocumentContentType"/>.
+    /// </summary>
     public class Nhqc3sDocumentMetadataMapper : BaseDgwmDocumentMetadataMapper<Nhqc3sDocumentContentType>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Nhqc3sDocumentMetadataMapper"/> class.
+        /// </summary>
+        /// <param name="revision">Revision to get data from.</param>
+        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
         public Nhqc3sDocumentMetadataMapper(Revision revision, File sharePointFile)
             : base(revision, new Nhqc3sDocumentContentType(sharePointFile))
         {
         }
 
+        /// <summary>
+        /// Updates metadata that is not included in the base mapper.
+        /// </summary>
         protected override void UpdateAdditionalMetadata()
         {
             var nhqc3sDocument = Revision.Document as Nhqc3sDocument;

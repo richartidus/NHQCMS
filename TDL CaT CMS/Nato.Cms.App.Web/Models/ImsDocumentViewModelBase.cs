@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 
@@ -9,8 +10,11 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class ImsDocumentViewModelBase : DocumentViewModel
     {
-        [DisplayName("Action Officer")]
-        public string ActionOfficer { get; set; }
+        /// <summary>
+        /// Gets or sets the action officers.
+        /// </summary>
+        [DisplayName("Action Officers")]
+        public IEnumerable<string> ActionOfficers { get; set; }
 
         /// <summary>
         /// The workflow currently open for the document

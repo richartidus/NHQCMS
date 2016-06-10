@@ -214,6 +214,7 @@
     <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\DraftSubmissions\DraftSubmissionsViewModel.cs" />
     <Compile Include="Models\Editors\DataSelectListItem.cs" />
+    <Compile Include="Models\Editors\MultipleChoiceSelectListModel.cs" />
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\Interfaces\INewMeetingDateViewModel.cs" />
@@ -488,6 +489,7 @@
     <Content Include="Scripts\DataTables\responsive.foundation.min.js" />
     <Content Include="Scripts\DataTables\responsive.jqueryui.js" />
     <Content Include="Scripts\DataTables\responsive.jqueryui.min.js" />
+    <Content Include="Scripts\Editors\MultipleChoiceSelectListEditor.js" />
     <Content Include="Scripts\es5-shim-4.5.8\es5-sham.js" />
     <Content Include="Scripts\es5-shim-4.5.8\es5-sham.min.js" />
     <Content Include="Scripts\es5-shim-4.5.8\es5-shim.js" />
@@ -845,6 +847,7 @@
     <Content Include="Views\Community\Update.cshtml" />
     <Content Include="Views\Classification\Update.cshtml" />
     <Content Include="Views\Classification\Delete.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MultipleChoiceSelectListModel.cshtml" />
     <Content Include="Views\Group\Activate.cshtml" />
   </ItemGroup>
   <ItemGroup>
