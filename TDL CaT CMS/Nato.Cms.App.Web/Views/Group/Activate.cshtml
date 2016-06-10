@@ -23,6 +23,7 @@
 @using (Html.BeginForm("Activate", "Group", null, FormMethod.Post, new { Id = "activateForm" }))
 {
     @Html.AntiForgeryToken()
+    <input type="hidden" name="id" id="selectedGroup" />
     <div class="row-fluid">
         <table class="table sortable-table table-middle">
             <thead>
@@ -37,7 +38,7 @@
                     <tr>
                         <td>@Html.DisplayName(group.Name)</td>
                         <td style="text-align: right;">
-                            <button type="submit" value="@group.Id" name="@nameof(group.Id)" class="btn btn-primary activateGroup">Activate</button>
+                            <button type="button" value="@group.Id" data-toggle="modal" data-target="#confirm-submit" data-group-name="@group.Name" class="btn btn-primary activateGroup">Activate</button>
                         </td>
                     </tr>
                 }
@@ -45,6 +46,45 @@
         </table>
     </div>
 }
-@section scripts{
-    @Scripts.Render("~/bundles/DataTables-Generic")
-}
+
+<div class="modal fade" id="confirm-submit" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                Confirm Activation
+            </div>
+            <div class="modal-body">
+                Are you sure you want to activate the group <strong id="groupName"></strong>?
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cancel</button>
+                <button type="submit" id="submit" class="btn btn-success success">Activate</button>
+            </div>
+        </div>
+    </div>
+</div>
+    @section scripts{
+        @Scripts.Render("~/bundles/DataTables-Generic")
+    }
+
+    <script>
+        $(function () {
+            // The id that has been selected by the user.
+            var selectedId;
+
+            $(".activateGroup").click(function () {
+                ///<summary> Show the modal for confirming the activation of a group, upon clicking of an activate button. </summary>
+
+                $("#groupName").text($(this).data("group-name"));
+                selectedId = $(this).val();
+            });
+
+            $("#submit").click(function () {
+                ///<summary> Submit the form containing the newly selected group. </summary>
+
+                $("#selectedGroup").val(selectedId);
+                $("#activateForm").submit();
+            })
+        })
+    </script>
