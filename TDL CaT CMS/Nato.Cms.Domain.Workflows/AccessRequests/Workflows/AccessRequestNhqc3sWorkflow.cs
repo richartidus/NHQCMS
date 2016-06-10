@@ -10,7 +10,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 
-namespace Nato.Cms.Domain.Workflows.AccessRequests
+namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 {
     /// <summary>
     /// Work flow for dealing with access requests for standard users.

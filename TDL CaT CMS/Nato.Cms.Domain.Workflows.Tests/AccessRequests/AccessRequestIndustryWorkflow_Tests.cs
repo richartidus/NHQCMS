@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {

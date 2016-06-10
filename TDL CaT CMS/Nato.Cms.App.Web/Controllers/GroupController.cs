@@ -22,6 +22,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.SharePoint;
+using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -819,7 +820,7 @@ namespace Nato.Cms.App.Web.Controllers
                             accessRequest.Reason = model.Reason;
                             accessRequest.UserType = model.UserType;
 
-                            var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(accessRequest, UnitOfWork, _urlService, _mailHandler);
+                            IAccessRequestWorkflow workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(accessRequest, UnitOfWork, _urlService, _mailHandler);
 
                             workflow.CreateRequestForExistingUser(accessRequest, GetCurrentUser());
                             workflow.NotifySubmission();
