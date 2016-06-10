@@ -390,7 +390,7 @@ input[type="checkbox"].input-validation-error {
 }
 
 .top-margin {
-    margin-top: 2.5%;
+    margin-top: 10px;
 }
 
 /* .modal-vcenter can be added to .modal to vertically center them */
