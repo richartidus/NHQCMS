@@ -23,11 +23,6 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly OfficeSymbolService _officeSymbolService;
 
         /// <summary>
-        /// Builder to populate view models with.
-        /// </summary>
-        private readonly NewOfficeSymbolViewModelBuilder _newOfficeSymbolViewModelBuilder;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="OfficeSymbolController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
@@ -38,7 +33,6 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _officeSymbolService = new OfficeSymbolService(GetRepository<OfficeSymbol>());
-            _newOfficeSymbolViewModelBuilder = new NewOfficeSymbolViewModelBuilder(UnitOfWork);
         }
 
         /// <summary>
@@ -59,7 +53,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            var viewModel = _newOfficeSymbolViewModelBuilder
+            var viewModel = new NewOfficeSymbolViewModelBuilder(UnitOfWork)
                 .SetViewModel(new NewOfficeSymbolViewModel())
                 .Build();
 
@@ -90,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (ModelInvalidException modelInvalidException)
                 {
                     ModelState.AddModelErrors(modelInvalidException.ModelErrors);
-                    _newOfficeSymbolViewModelBuilder
+                    new NewOfficeSymbolDomainModelBuilder(UnitOfWork)
                         .SetViewModel(viewModel)
                         .Build();
                 }
