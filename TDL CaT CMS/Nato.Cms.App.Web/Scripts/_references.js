@@ -50,6 +50,7 @@
 /// <reference path="datatables-plugins/sorting/datetime-moment.js" />
 /// <reference path="Dgwm/review-action-sorter.js" />
 /// <reference path="editors/matrixtableeditor.js" />
+/// <reference path="editors/multiplechoiceselectlisteditor.js" />
 /// <reference path="editors/ReleasabilityMembersEditor.js" />
 /// <reference path="es5-shim-4.5.8/es5-sham.js" />
 /// <reference path="es5-shim-4.5.8/es5-shim.js" />

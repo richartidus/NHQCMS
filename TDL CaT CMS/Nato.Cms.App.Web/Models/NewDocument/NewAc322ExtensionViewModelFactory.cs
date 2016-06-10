@@ -2,12 +2,11 @@
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
 {
@@ -61,7 +60,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
             ViewModelBeingBuilt.Ac322DocumentId = m_BaseAc322Document.Id;
             ViewModelBeingBuilt.ActionType = m_BaseAc322Document.ActionType;
             ViewModelBeingBuilt.SubType = m_BaseAc322Document.SubType;
-            ViewModelBeingBuilt.ActionOfficerId = m_BaseAc322Document.ActionOfficer.Id;
+            ViewModelBeingBuilt.ActionOfficers.SelectedValuesString = string.Join(";", m_BaseAc322Document.ActionOfficers.Select(user => user.Id));
             ViewModelBeingBuilt.ActionSheetRequired = m_BaseAc322Document.ActionSheetRequired;
             ViewModelBeingBuilt.Addressee = m_BaseAc322Document.Addressee;
             ViewModelBeingBuilt.ClassificationId = m_BaseAc322Document.Classification.Id;
@@ -126,7 +125,7 @@ namespace Nato.Cms.App.Web.Models.NewDocument
                                     user.Nationality.Abbreviation)
                         });
 
-            ViewModelBeingBuilt.ActionOfficers = new SelectList(actionOfficers, "Id", "DisplayName");
+            ViewModelBeingBuilt.ActionOfficers.AvailableChoices = new SelectList(actionOfficers, "Id", "DisplayName");
         }
     }
 }

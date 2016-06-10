@@ -79,6 +79,7 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="Ac322DocumentTests.cs" />
     <Compile Include="ChangeProposal_Tests.cs" />
     <Compile Include="ConfigurationItemEdition_Tests.cs" />
     <Compile Include="DgwmWorkflowTests.cs" />
@@ -89,6 +90,7 @@
     <Compile Include="Extensions\RoleExtensionsTests.cs" />
     <Compile Include="Extensions\GroupExtensionsTests.cs" />
     <Compile Include="Group_Tests.cs" />
+    <Compile Include="ImsDocumentTests.cs" />
     <Compile Include="LogEntryTests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />

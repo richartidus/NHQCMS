@@ -88,10 +88,10 @@
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.ActionOfficerId, new { @class = "col-sm-5 control-label" })
+    @Html.LabelFor(model => model.ActionOfficers, new { @class = "col-sm-5 control-label" })
     <div class="col-sm-7">
-        @Html.DropDownListFor(model => model.ActionOfficerId, Model.ActionOfficers, string.Empty, new { @class = "form-control" })
-        @Html.ValidationMessageFor(model => model.ActionOfficerId)
+        @Html.EditorFor(model => model.ActionOfficers)
+        @Html.ValidationMessageFor(model => model.ActionOfficers.SelectedValuesString)
     </div>
 </div>
 
@@ -114,9 +114,8 @@
 @Scripts.Render("~/bundles/jqueryval")
 
 <script type="text/javascript">
-
     function DetermineDisplayActionControls() {
-        ///<summary>Determines the visibility of controls related to the action tyep select box</summary>
+        ///<summary>Determines the visibility of controls related to the action tyep select box.</summary>
 
         if ($("#@Html.IdFor(model => model.ActionType)").find('option:selected').val() === '0') {
             inputHelpers.hideInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
@@ -125,16 +124,6 @@
             inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.EndOfCommentOrSilence)"));
             inputHelpers.showAndRequireInput($("#@Html.IdFor(model => model.Time)"));
         }
-    }
-
-    function SetUpActionTypeSelectListEventHandler() {
-        ///<summary>Sets up the event handlers for the action type select list</summary>
-
-        $("#@Html.IdFor(model => model.ActionType)")
-            .change(function() {
-                    DetermineDisplayActionControls();
-                }
-            );
     }
 
     function SetUpDateTimePicker() {
@@ -180,13 +169,18 @@
         }
     }
 
+    function assignEventHandlers() {
+        /// <summary>Assigned event handlers to inputs and buttons.</summary>
+        
+        $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
+        $("#@Html.IdFor(model => model.ActionType)").change(DetermineDisplayActionControls);
+    }
+
     $(document).ready(function() {
         /// <summary>Initialise the page once the DOM is ready.</summary>
 
+        assignEventHandlers();
         DetermineDisplayActionControls();
-        SetUpActionTypeSelectListEventHandler();
         SetUpDateTimePicker();
-
-        $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
     });
 </script>

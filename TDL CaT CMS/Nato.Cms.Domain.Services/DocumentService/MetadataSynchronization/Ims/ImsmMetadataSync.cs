@@ -1,6 +1,6 @@
-﻿using Nato.Cms.Domain.Services.DocumentService.Enums;
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.OpenXmlMetadataHandlers.Ims;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
 {
@@ -77,16 +77,8 @@ namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization.Ims
         /// </summary>
         private void SetActionOfficerMetadata()
         {
-            var actionOfficer = ImsmDocument.ActionOfficer;
-            var formattedActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}",
-                actionOfficer.NatoRankTitle.Name,
-                actionOfficer.FirstName[0],
-                actionOfficer.LastName,
-                actionOfficer.GetParticipatingEntity().Abbreviation);
-
             SetMetadataProperty(
-                formattedActionOfficerName,
+                ImsmDocument.FormattedActionOfficers(),
                 OpenXmlWordprocessingMetadataHandler,
                 openXml => openXml.ActionOfficerName);
         }

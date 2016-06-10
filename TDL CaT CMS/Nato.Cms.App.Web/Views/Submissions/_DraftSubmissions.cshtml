@@ -20,7 +20,12 @@
                 @draft.Title
             </td>
             <td>
-                @draft.ActionOfficer.FullName
+                <ul class="list-unstyled">
+                    @foreach (var actionOfficer in draft.ActionOfficers)
+                    {
+                        <li>@actionOfficer.FullName</li>
+                    }
+                </ul>
             </td>
             <td>
                 @Html.DisplayFor(model => draft.GetUnpublishedRevision().Status)
