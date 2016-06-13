@@ -1,13 +1,12 @@
-﻿using Nato.Cms.Common.Mail;
+﻿using System;
+using System.Linq;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
-using System;
-using System.Linq;
 
-namespace Nato.Cms.Domain.Workflows.AccessRequests
+namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 {
     /// <summary>
     /// Factory for getting the appropriate work flows for passed access requests.
