@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 
 namespace Nato.Cms.App.Web.Controllers
 {

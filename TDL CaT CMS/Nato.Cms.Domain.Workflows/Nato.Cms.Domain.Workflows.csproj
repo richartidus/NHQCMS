@@ -59,7 +59,7 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="AccessRequests\AccessRequestBaseWorkflow.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestBaseWorkflow.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestIndustryWorkflow.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestNatoAgencyWorkflow.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestNhqc3sWorkflow.cs" />
@@ -76,7 +76,7 @@
     <Compile Include="AccessRequests\AccessRequest.cs" />
     <Compile Include="AccessRequests\IAccessRequest.cs" />
     <Compile Include="AccessRequests\Workflows\IAccessRequestWorkflow.cs" />
-    <Compile Include="AccessRequests\AccessRequestWorkflowFactory.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestWorkflowFactory.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestNationalWorkflow.cs" />
     <Compile Include="AccessRequests\AccessRequestValidator.cs" />
     <Compile Include="AccessRequests\AccessRequestValidationResult.cs" />
