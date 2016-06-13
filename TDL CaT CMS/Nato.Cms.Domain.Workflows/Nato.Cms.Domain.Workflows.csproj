@@ -76,7 +76,7 @@
     <Compile Include="AccessRequests\AccessRequest.cs" />
     <Compile Include="AccessRequests\IAccessRequest.cs" />
     <Compile Include="AccessRequests\Workflows\IAccessRequestWorkflow.cs" />
-    <Compile Include="AccessRequests\AccessRequestFactory.cs" />
+    <Compile Include="AccessRequests\AccessRequestWorkflowFactory.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestNationalWorkflow.cs" />
     <Compile Include="AccessRequests\AccessRequestValidator.cs" />
     <Compile Include="AccessRequests\AccessRequestValidationResult.cs" />

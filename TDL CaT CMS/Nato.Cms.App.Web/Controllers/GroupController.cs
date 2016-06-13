@@ -52,6 +52,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly SupportStaffService _supportStaffService;
 
         /// <summary>
+        /// Factory for generating work flows for an <see cref="IAccessRequest"/>.
+        /// </summary>
+        private readonly AccessRequestWorkflowFactory _accessRequestWorkflowFactory;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="GroupController"/> class.
         /// </summary>
         /// <param name="logger">Service for adding log entries.</param>
@@ -71,6 +76,7 @@ namespace Nato.Cms.App.Web.Controllers
             _mailHandler = mailHandler;
             _notificationService = notificationService;
             _supportStaffService = new SupportStaffService(unitOfWork);
+            _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
         }
 
         /// <summary>
@@ -820,7 +826,7 @@ namespace Nato.Cms.App.Web.Controllers
                             accessRequest.Reason = model.Reason;
                             accessRequest.UserType = model.UserType;
 
-                            IAccessRequestWorkflow workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(accessRequest, UnitOfWork, _urlService, _mailHandler);
+                            IAccessRequestWorkflow workflow = _accessRequestWorkflowFactory.GetWorkflowFromAccessRequest(accessRequest);
 
                             workflow.CreateRequestForExistingUser(accessRequest, GetCurrentUser());
                             workflow.NotifySubmission();

@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     /// <summary>
     /// Factory for getting the appropriate work flows for passed access requests.
     /// </summary>
-    public class AccessRequestFactory
+    public class AccessRequestWorkflowFactory
     {
         /// <summary>
         /// Unit of Work for access to the database.
@@ -29,12 +29,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private readonly IMailHandler _mailHandler;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="AccessRequestFactory"/> class.
+        /// Initializes a new instance of the <see cref="AccessRequestWorkflowFactory"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for access to the database.</param>
         /// <param name="urlService">URL service for resolving URLs.</param>
         /// <param name="mailHandler">Mail handler for sending emails.</param>
-        public AccessRequestFactory(UnitOfWork unitOfWork, IUrlService urlService, IMailHandler mailHandler)
+        public AccessRequestWorkflowFactory(UnitOfWork unitOfWork, IUrlService urlService, IMailHandler mailHandler)
         {
             _unitOfWork = unitOfWork;
             _urlService = urlService;

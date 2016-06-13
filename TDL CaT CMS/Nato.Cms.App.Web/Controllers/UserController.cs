@@ -56,6 +56,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IUrlService _urlService;
 
         /// <summary>
+        /// Access request factory for generating work flows.
+        /// </summary>
+        private readonly AccessRequestWorkflowFactory _accessRequestWorkflowFactory;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="UserController"/> class.
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
@@ -74,6 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
             _urlService = urlService;
             _mailHandler = mailHandler;
             _membershipService = membershipService;
+            _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
         }
 
         /// <summary>
@@ -425,11 +431,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var targetAccount = GetRepository<Account>().Get(model.AccountId);
-                var workflow = AccessRequestFactory.GetWorkflowForAccount(
-                    targetAccount,
-                    UnitOfWork,
-                    _urlService,
-                    _mailHandler);
+                var workflow = _accessRequestWorkflowFactory.GetWorkflowForAccount(targetAccount);
 
                 var currentUser = GetCurrentUser();
 
