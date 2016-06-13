@@ -2,6 +2,8 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
@@ -73,6 +75,22 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         }
 
         /// <summary>
+        /// Ensures that <see cref="NewOfficeSymbolDomainModelBuilder.Build"/> correctly
+        /// sets <see cref="OfficeSymbol.Name"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_ValidViewModel_SetsName()
+        {
+            var validViewModel = GetValidViewModel();
+            var builder = new NewOfficeSymbolDomainModelBuilder(GetPreparedUnitOfWork())
+                .SetViewModel(validViewModel);
+
+            var officeSymbol = builder.Build();
+
+            Assert.AreEqual(validViewModel.Name, officeSymbol.Name);
+        }
+
+        /// <summary>
         /// Gets a prepared <see cref="UnitOfWork"/> with required repositories set up.
         /// </summary>
         /// <returns>Prepared <see cref="UnitOfWork"/>.</returns>
@@ -83,6 +101,22 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoAgencySetup().Object);
 
             return mockUnitOfWork.Object;
+        }
+
+        /// <summary>
+        /// Gets a valid <see cref="NewOfficeSymbolViewModel"/>.
+        /// </summary>
+        /// <returns>Valid view model.</returns>
+        private NewOfficeSymbolViewModel GetValidViewModel()
+        {
+            return new NewOfficeSymbolViewModel
+            {
+                Name = OfficeSymbolModels.GetValidOfficeSymbol().Name,
+                NatoAgencies =
+                {
+                    SelectedValuesString = $"{NatoAgencyModels.GetValidNatoAgency().Id}"
+                }
+            };
         }
     }
 }
