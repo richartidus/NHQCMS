@@ -228,7 +228,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                         groupManager,
                         group,
                         Notification.Categories.Action,
-                        $"{User.FullName}, of the participating entity {User.GetParticipatingEntity()}, has requested access for the group {group.Name}. No Head of Delegation users exists to approve the user. To approve the user, please add a suitable Head of Delegation.",
+                        $"{User.FullName} has requested access to the Agency '{User.NatoAgency}', for the group '{group}'. However, no Head of Delegation exists for the Senior Body '{User.GetParticipatingEntity()}' to approve the user. To approve the user, please add a suitable Head of Delegation.",
                         "User",
                         "Pending");
                 }
