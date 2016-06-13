@@ -669,5 +669,58 @@ namespace Nato.Cms.Domain.Models.Tests
             Assert.AreEqual(associatedBody, participatingEntity);
             Assert.AreNotEqual(nation, participatingEntity);
         }
+
+        /// <summary>
+        /// Ensures that the <see cref="User.OrganisationId"/> is set to the Agency Id of the user,
+        /// if set.
+        /// </summary>
+        [TestMethod]
+        public void OrganisationId_GivenNotNullAgency_SetsOrganisationIdToAgencyId()
+        {
+            var user = UserModels.GetValidUser();
+            user.NatoAgency = NatoAgencyModels.GetValidNatoAgency();
+
+            Assert.AreEqual(user.NatoAgency.Id, user.OrganisationId);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="User.OrganisationId"/> is set to the <see cref="NatoOrganisations.NHQC3S"/>
+        /// if the <see cref="User.AssociatedBody"/> is a <see cref="SupportStaff"/>.
+        /// </summary>
+        [TestMethod]
+        public void OrganisationId_GivenSupportStaffAssociatedBody_SetsOrganisationIdToNhqc3s()
+        {
+            var user = UserModels.GetValidUser();
+            user.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
+
+            Assert.AreEqual((int)NatoOrganisations.NHQC3S, user.OrganisationId);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="User.OrganisationId"/> is set to the <see cref="User.AssociatedBody"/> value,
+        /// if the <see cref="User.AssociatedBody"/> is set but is not a <see cref="SupportStaff"/>.
+        /// </summary>
+        [TestMethod]
+        public void OrganisationId_GivenAssociatedBodyNotSupportStaff_SetsorganisationIdToAssociatedBody()
+        {
+            var user = UserModels.GetValidUser();
+            user.AssociatedBody = DocumentOwnerModels.GetValidNatoBody(1);
+
+            Assert.AreEqual(user.AssociatedBody.Id, user.OrganisationId);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="User.OrganisationId"/> is set to null if the <see cref="User.AssociatedBody"/>
+        /// and <see cref="User.NatoAgency"/> is set to null.
+        /// </summary>
+        [TestMethod]
+        public void Organisationid_GivenNullAssociatedBodyAndAgency_ReturnsNull()
+        {
+            var user = UserModels.GetValidUser();
+            user.AssociatedBody = null;
+            user.NatoAgency = null;
+
+            Assert.IsNull(user.OrganisationId);
+        }
     }
 }
