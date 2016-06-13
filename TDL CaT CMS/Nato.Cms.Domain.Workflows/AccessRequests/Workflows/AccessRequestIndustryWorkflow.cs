@@ -182,7 +182,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="request">The access request to determine the pending status for.</param>
         /// <param name="group">The group the account is for.</param>
         /// <returns><see cref="Account.AccountStatus.AwaitingApproval"/>, as only HoD users can approve Industry users.</returns>
-        /// <remarks>If no HoD exists in the group, the Group Manager is notified.</remarks>
         protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
             return Account.AccountStatus.AwaitingApproval;
