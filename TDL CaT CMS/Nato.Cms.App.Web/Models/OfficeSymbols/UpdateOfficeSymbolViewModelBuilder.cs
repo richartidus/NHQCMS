@@ -70,7 +70,11 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
                 _viewModel = new UpdateOfficeSymbolViewModel
                 {
                     Id = _domainModel.Id,
-                    Name = _domainModel.Name
+                    Name = _domainModel.Name,
+                    NatoAgencies =
+                    {
+                        SelectedValuesString = string.Join(";", _domainModel.NatoAgencies.Select(user => user.Id))
+                    }
                 };
             }
 
