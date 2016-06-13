@@ -102,8 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var workflow = _accessRequestFactory.GetWorkflowFromAccessRequest(
-                            model);
+                        var workflow = _accessRequestFactory.GetWorkflowFromAccessRequest(model);
 
                         workflow.CreateRequest(model);
                         workflow.NotifySubmission();
