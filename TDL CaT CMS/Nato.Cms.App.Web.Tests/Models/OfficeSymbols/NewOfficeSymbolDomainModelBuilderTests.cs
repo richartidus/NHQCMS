@@ -30,5 +30,46 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
                 Assert.AreEqual("unitOfWork", exception.ParamName);
             }
         }
+
+        /// <summary>
+        /// Ensures that <see cref="NewOfficeSymbolDomainModelBuilder.Build"/> throws
+        /// if <see cref="NewOfficeSymbolDomainModelBuilder.SetViewModel"/> is not called.
+        /// </summary>
+        [TestMethod]
+        public void Build_SetViewModelNotCalled_Throws()
+        {
+            var builder = new NewOfficeSymbolDomainModelBuilder(UnitOfWorkMocker.MockUnitOfWork().Object);
+
+            try
+            {
+                builder.Build();
+                Assert.Fail($"{nameof(BuilderException)} not thrown.");
+            }
+            catch (BuilderException exception)
+            {
+                Assert.IsTrue(exception.Message.Contains(nameof(NewOfficeSymbolDomainModelBuilder.SetViewModel)));
+            }
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="NewOfficeSymbolDomainModelBuilder.Build"/> throws
+        /// if <see cref="NewOfficeSymbolDomainModelBuilder.SetViewModel"/> is null.
+        /// </summary>
+        [TestMethod]
+        public void Build_SetViewModelNull_Throws()
+        {
+            var builder = new NewOfficeSymbolDomainModelBuilder(UnitOfWorkMocker.MockUnitOfWork().Object);
+            builder.SetViewModel(null);
+
+            try
+            {
+                builder.Build();
+                Assert.Fail($"{nameof(BuilderException)} not thrown.");
+            }
+            catch (BuilderException exception)
+            {
+                Assert.IsTrue(exception.Message.Contains(nameof(NewOfficeSymbolDomainModelBuilder.SetViewModel)));
+            }
+        }
     }
 }
