@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.Common.Exceptions;
@@ -88,6 +89,22 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
             var officeSymbol = builder.Build();
 
             Assert.AreEqual(validViewModel.Name, officeSymbol.Name);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="NewOfficeSymbolDomainModelBuilder.Build"/> correctly
+        /// sets <see cref="OfficeSymbol.NatoAgencies"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_ValidViewModel_SetsAgencies()
+        {
+            var validViewModel = GetValidViewModel();
+            var builder = new NewOfficeSymbolDomainModelBuilder(GetPreparedUnitOfWork())
+                .SetViewModel(validViewModel);
+
+            var officeSymbol = builder.Build();
+
+            CollectionAssert.Contains(officeSymbol.NatoAgencies.ToList(), NatoAgencyModels.GetValidNatoAgency());
         }
 
         /// <summary>
