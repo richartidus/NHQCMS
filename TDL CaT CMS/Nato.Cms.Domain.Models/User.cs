@@ -637,29 +637,6 @@ namespace Nato.Cms.Domain.Models
         public string CreationToken { get; set; }
 
         /// <summary>
-        /// Gets the NATO organisation the user is associated with (if any).
-        /// </summary>
-        public NatoOrganisations? NatoOrganisation
-        {
-            get
-            {
-                NatoOrganisations? natoOrganisation = null;
-
-                if (AssociatedBody != null)
-                {
-                    natoOrganisation = NatoOrganisations.Other;
-                }
-
-                if (AssociatedBody is SupportStaff)
-                {
-                    natoOrganisation = NatoOrganisations.NHQC3S;
-                }
-
-                return natoOrganisation;
-            }
-        }
-
-        /// <summary>
         /// Gets or sets the NATO rank (or title) the user has.
         /// </summary>
         public virtual NatoRankTitle NatoRankTitle { get; set; }

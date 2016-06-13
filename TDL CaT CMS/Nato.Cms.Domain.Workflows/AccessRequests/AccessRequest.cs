@@ -243,11 +243,37 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             State = user.State;
             ZipCode = user.ZipCode;
             CountryId = user.Country.Id;
-            OrganisationId = (int?)user.NatoOrganisation;
+            OrganisationId = GetOrganisationId(user);
             OfficeSymbolId = user.OfficeSymbol?.Id;
             AssociatedBodyId = user.AssociatedBody?.Id;
             NatoAgencyId = user.NatoAgency?.Id;
             MilitaryServiceId = user.MilitaryService?.Id;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="IAccessRequest.OrganisationId"/> property from a user object.
+        /// </summary>
+        /// <param name="user">User object to retrieve <see cref="IAccessRequest.OrganisationId"/> property from.</param>
+        /// <returns><see cref="IAccessRequest.OrganisationId"/> property from the user object provided.</returns>
+        private int? GetOrganisationId(User user)
+        {
+            int? natoOrganisationId = null;
+
+            if (user.NatoAgency != null)
+            {
+                natoOrganisationId = user.NatoAgency.Id;
+            }
+            else if (user.AssociatedBody != null && user.AssociatedBody is SupportStaff)
+            {
+                natoOrganisationId = (int)NatoOrganisations.NHQC3S;
+            }
+            else if (user.AssociatedBody != null)
+            {
+                natoOrganisationId = user.AssociatedBody.Id;
+            }
+
+
+            return natoOrganisationId;
         }
     }
 }
