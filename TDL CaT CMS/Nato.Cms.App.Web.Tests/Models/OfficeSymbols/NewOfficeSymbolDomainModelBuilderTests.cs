@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         [TestMethod]
         public void Build_SetViewModelNotCalled_Throws()
         {
-            var builder = new NewOfficeSymbolDomainModelBuilder(UnitOfWorkMocker.MockUnitOfWork().Object);
+            var builder = new NewOfficeSymbolDomainModelBuilder(GetPreparedUnitOfWork());
 
             try
             {
@@ -58,7 +58,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         [TestMethod]
         public void Build_SetViewModelNull_Throws()
         {
-            var builder = new NewOfficeSymbolDomainModelBuilder(UnitOfWorkMocker.MockUnitOfWork().Object);
+            var builder = new NewOfficeSymbolDomainModelBuilder(GetPreparedUnitOfWork());
             builder.SetViewModel(null);
 
             try
@@ -70,6 +70,19 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
             {
                 Assert.IsTrue(exception.Message.Contains(nameof(NewOfficeSymbolDomainModelBuilder.SetViewModel)));
             }
+        }
+
+        /// <summary>
+        /// Gets a prepared <see cref="UnitOfWork"/> with required repositories set up.
+        /// </summary>
+        /// <returns>Prepared <see cref="UnitOfWork"/>.</returns>
+        private UnitOfWork GetPreparedUnitOfWork()
+        {
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoAgencySetup().Object);
+
+            return mockUnitOfWork.Object;
         }
     }
 }
