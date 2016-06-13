@@ -2,6 +2,7 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -71,24 +72,33 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var result = default(ActionResult);
 
-            if (ModelState.IsValid)
+            try
             {
-                try
+                if (ModelState.IsValid == false)
                 {
-                    var domainModel = new NewOfficeSymbolDomainModelBuilder(UnitOfWork)
-                        .SetViewModel(viewModel)
-                        .Build();
-                    _officeSymbolService.Save(domainModel);
-                    result = RedirectToAction("Index");
+                    throw new ModelStateException();
                 }
-                catch (ModelInvalidException modelInvalidException)
-                {
-                    ModelState.AddModelErrors(modelInvalidException.ModelErrors);
-                    viewModel = new NewOfficeSymbolViewModelBuilder(UnitOfWork)
-                        .SetViewModel(viewModel)
-                        .Build();
-                    result = View(viewModel);
-                }
+
+                var domainModel = new NewOfficeSymbolDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _officeSymbolService.Save(domainModel);
+                result = RedirectToAction("Index");
+            }
+            catch (ModelStateException)
+            {
+                viewModel = new NewOfficeSymbolViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                result = View(viewModel);
+            }
+            catch (ModelInvalidException modelInvalidException)
+            {
+                ModelState.AddModelErrors(modelInvalidException.ModelErrors);
+                viewModel = new NewOfficeSymbolViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                result = View(viewModel);
             }
 
             return result;
