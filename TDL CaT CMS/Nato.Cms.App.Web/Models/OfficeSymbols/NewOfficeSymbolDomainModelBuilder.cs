@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -26,6 +27,11 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         public NewOfficeSymbolDomainModelBuilder(UnitOfWork unitOfWork)
         {
+            if (unitOfWork == null)
+            {
+                throw new ArgumentNullException(nameof(unitOfWork));
+            }
+
             _unitOfWork = unitOfWork;
         }
 
