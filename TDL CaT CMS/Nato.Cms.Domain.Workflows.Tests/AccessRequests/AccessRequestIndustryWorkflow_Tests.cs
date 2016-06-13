@@ -224,7 +224,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.AreEqual(savedUser, savedAccount.User);
             Assert.AreEqual(accessRequest.GroupId, savedAccount.Group.Id);
-            Assert.AreEqual(Role.NatoHeadOfDelegation, savedAccount.Role);
+            Assert.AreEqual(Role.NatoUser, savedAccount.Role);
             Assert.AreEqual(false, savedAccount.Approved);
             Assert.AreEqual(false, savedAccount.Activated);
         }

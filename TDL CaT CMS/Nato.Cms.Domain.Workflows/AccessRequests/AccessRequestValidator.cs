@@ -145,7 +145,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             ValidateStatusFields();
             ValidateOrganisationFields();
             ValidateEmailAddressNotUsed();
-            ValidateUserTypeField();
             return _result;
         }
 
