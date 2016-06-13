@@ -826,7 +826,7 @@ namespace Nato.Cms.App.Web.Controllers
                             accessRequest.Reason = model.Reason;
                             accessRequest.UserType = model.UserType;
 
-                            IAccessRequestWorkflow workflow = _accessRequestWorkflowFactory.GetWorkflowFromAccessRequest(accessRequest);
+                            var workflow = _accessRequestWorkflowFactory.GetWorkflowFromAccessRequest(accessRequest);
 
                             workflow.CreateRequestForExistingUser(accessRequest, GetCurrentUser());
                             workflow.NotifySubmission();
