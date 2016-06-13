@@ -1,10 +1,11 @@
-﻿using System;
-using Nato.Cms.Common.Mail;
+﻿using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
+using System;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -117,9 +118,22 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private IAccessRequestWorkflow GetNatoWorkflow(Account account, int? organisationId)
         {
             var workflow = default(IAccessRequestWorkflow);
-            if (organisationId.HasValue && organisationId == (int)NatoOrganisations.NHQC3S)
+            if (organisationId.HasValue == false)
+            {
+                throw new ArgumentNullException(nameof(organisationId), $"{nameof(organisationId)} is required for NATO requests.");
+            }
+
+            if (organisationId == (int)NatoOrganisations.NHQC3S)
             {
                 workflow = new AccessRequestNhqc3sWorkflow(_unitOfWork, _urlService, _mailHandler, account);
+            }
+            else
+            {
+                var organisation = _unitOfWork.GetRepository<NatoAgency>().Get().SingleOrDefault(agency => agency.Id == organisationId.Value);
+                if (organisation != null)
+                {
+                    workflow = new AccessRequestNatoAgencyWorkflow(_unitOfWork, _urlService, _mailHandler, account);
+                }
             }
 
             return workflow;
