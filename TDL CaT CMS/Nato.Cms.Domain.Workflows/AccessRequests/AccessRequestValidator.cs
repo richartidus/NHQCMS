@@ -96,16 +96,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorInvalidSupportStaff = "The selected Support Staff is invalid.";
 
         /// <summary>
-        /// Error shown when the user has selected 'NHQC3S', but not a user type.
-        /// </summary>
-        public const string ErrorNHQ3CSUserTypeRequired = "User Type is required for NHQC3S users.";
-
-        /// <summary>
-        /// Error shown when the user has not selected an allowed NHQC3S user type.
-        /// </summary>
-        public const string ErrorNHQ3CSIncorrectUserType = "User Type for NHQC3S user is incorrect.";
-
-        /// <summary>
         /// Error shown when the user has chosen a user type that is not allowed for the request.
         /// </summary>
         public const string ErrorIncorrectUserType = "User Type is incorrect.";
@@ -136,21 +126,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Request access service for performing operations related to requesting access to the system.
-        /// </summary>
-        private readonly RequestAccessService _requestAccessService;
-
-        /// <summary>
-        /// The roles that non-NHQC3s user types are allowed to use.
-        /// </summary>
-        private readonly IEnumerable<Role> _allowedNonNhqc3sUserTypes = new List<Role> { Role.NatoHeadOfDelegation, Role.NatoUser };
-
-        /// <summary>
-        /// The roles that NHQC3s user types are allowed to use.
-        /// </summary>
-        private readonly IEnumerable<Role> _allowedNhqc3sUserTypes = new List<Role> { Role.GroupManager, Role.NatoUser };
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="AccessRequestValidator"/> class.
         /// </summary>
         /// <param name="viewModel">The access request to be validated.</param>
@@ -160,7 +135,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             _accessRequest = viewModel;
             _result = new AccessRequestValidationResult();
             _unitOfWork = unitOfWork;
-            _requestAccessService = new RequestAccessService(_unitOfWork);
         }
 
         /// <summary>
@@ -201,43 +175,25 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateUserTypeField()
         {
-            if (_accessRequest.UserType.HasValue)
+            if (_accessRequest.UserType == null)
             {
-                if (_accessRequest.OrganisationId.HasValue && _accessRequest.OrganisationId != (int)NatoOrganisations.NHQC3S)
-                {
-                    if (_accessRequest.GroupId.HasValue)
-                    {
-                        if (!UserTypeIsCorrect())
-                        {
-                            _result.AddFieldError(
-                                GetFieldName<IAccessRequest, Role?>(field => field.UserType),
-                                ErrorIncorrectUserType);
-                        }
-                    }
-                }
-            }
-        }
-
-        /// <summary>
-        /// Return a boolean value as to whether a standard non-NHQC3S request has selected the correct user type.
-        /// </summary>
-        /// <returns>Boolean value as to whether the correct user type has been selected.</returns>
-        private bool UserTypeIsCorrect()
-        {
-            var userTypeIsCorrect = false;
-            var group = _unitOfWork.GetRepository<Group>().Get(_accessRequest.GroupId.Value);
-            var nation = _unitOfWork.GetRepository<Nation>().Get(_accessRequest.NationId);
-            var groupHasUsers = _requestAccessService.GroupHasUsersExcludingGroupManagers(group, nation);
-            if (!groupHasUsers)
-            {
-                userTypeIsCorrect = _accessRequest.UserType == Role.NatoHeadOfDelegation;
+                _result.AddFieldError(
+                    GetFieldName<IAccessRequest, Role?>(field => field.UserType),
+                    ErrorUserTypeRequired);
             }
             else
             {
-                userTypeIsCorrect = _allowedNonNhqc3sUserTypes.Any(type => type == _accessRequest.UserType);
-            }
+                var allowedRoles = new AllowedRolesBuilder(_unitOfWork)
+                    .SetAccessRequest(_accessRequest)
+                    .Build();
 
-            return userTypeIsCorrect;
+                if (allowedRoles.Contains(_accessRequest.UserType.Value) == false)
+                {
+                    _result.AddFieldError(
+                        GetFieldName<IAccessRequest, Role?>(field => field.UserType),
+                        ErrorIncorrectUserType);
+                }
+            }
         }
 
         /// <summary>
@@ -285,7 +241,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             else
             {
                 ValidateOrganisationField();
-                ValidateGroupUserTypeFields();
+                ValidateGroupField();
+                ValidateUserTypeField();
             }
         }
 
@@ -303,50 +260,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     break;
                 case (int)NatoOrganisations.NHQC3S:
                     ValidateSupportStaffField();
-                    ValidateNHQC3SUserTypeField();
+                    ValidateUserTypeField();
                     break;
                 default:
-                    ValidateGroupUserTypeFields();
+                    ValidateGroupField();
+                    ValidateUserTypeField();
                     break;
-            }
-        }
-
-        /// <summary>
-        /// Validate the User Type field when the NHQC3S Organisation is selected.
-        /// </summary>
-        private void ValidateNHQC3SUserTypeField()
-        {
-            if (_accessRequest.OrganisationId == (int)NatoOrganisations.NHQC3S)
-            {
-                if (_accessRequest.UserType == null)
-                {
-                    _result.AddFieldError(
-                        GetFieldName<IAccessRequest, Role?>(field => field.UserType),
-                        ErrorNHQ3CSUserTypeRequired);
-                }
-                else
-                {
-                    if (_accessRequest.AssociatedBodyId != null)
-                    {
-                        var supportStaff = _unitOfWork.GetRepository<SupportStaff>().Get(_accessRequest.AssociatedBodyId.Value);
-                        if (!_requestAccessService.SupportStaffGroupHasGroupManager(supportStaff)
-                            && _accessRequest.UserType != Role.GroupManager)
-                        {
-                            _result.AddFieldError(
-                                GetFieldName<IAccessRequest, Role?>(field => field.UserType),
-                                ErrorNHQ3CSIncorrectUserType);
-                        }
-                        else
-                        {
-                            if (!_allowedNhqc3sUserTypes.Any(role => role == _accessRequest.UserType))
-                            {
-                                _result.AddFieldError(
-                                    GetFieldName<IAccessRequest, Role?>(field => field.UserType),
-                                    ErrorNHQ3CSIncorrectUserType);
-                            }
-                        }
-                    }
-                }
             }
         }
 
@@ -377,18 +296,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Validates the group and user type fields to make sure they are required.
         /// </summary>
-        private void ValidateGroupUserTypeFields()
+        private void ValidateGroupField()
         {
             if (_accessRequest.GroupId == null)
             {
                 _result.AddFieldError(GetFieldName<IAccessRequest, int?>(field => field.GroupId), ErrorGroupRequired);
-            }
-
-            if (_accessRequest.UserType == null)
-            {
-                _result.AddFieldError(
-                    GetFieldName<IAccessRequest, Role?>(field => field.UserType),
-                    ErrorUserTypeRequired);
             }
         }
 
