@@ -172,7 +172,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that properties correctly map from the access request to teh user object, upon saving by creating
+        /// Ensures that properties correctly map from the access request to the user object, upon saving by creating
         /// a new request.
         /// </summary>
         [TestMethod]
