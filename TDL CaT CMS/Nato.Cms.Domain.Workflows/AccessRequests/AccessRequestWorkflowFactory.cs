@@ -92,21 +92,34 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var workflow = default(IAccessRequestWorkflow);
 
-            if (status == Statuses.Industry)
+            switch (status)
             {
-                workflow = new AccessRequestIndustryWorkflow(_unitOfWork, _urlService, _mailHandler, account);
+                case Statuses.Industry:
+                    workflow = new AccessRequestIndustryWorkflow(_unitOfWork, _urlService, _mailHandler, account);
+                    break;
+                case Statuses.National:
+                    workflow = new AccessRequestNationalWorkflow(_unitOfWork, _urlService, _mailHandler, account);
+                    break;
+                case Statuses.NATO:
+                    workflow = GetNatoWorkflow(account, organisationId);
+                    break;
             }
-            else if (status == Statuses.National)
-            {
-                workflow = new AccessRequestNationalWorkflow(_unitOfWork, _urlService, _mailHandler, account);
-            }
-            else if (status == Statuses.NATO && organisationId == (int)NatoOrganisations.NHQC3S)
+
+            return workflow;
+        }
+
+        /// <summary>
+        /// Retrieve a work flow for a <see cref="Statuses.NATO"/> user request.
+        /// </summary>
+        /// <param name="account">Account that is requesting the work flow.</param>
+        /// <param name="organisationId">Id of the organisation that the access request is for.</param>
+        /// <returns>Work flow for a <see cref="Statuses.NATO"/> user.</returns>
+        private IAccessRequestWorkflow GetNatoWorkflow(Account account, int? organisationId)
+        {
+            var workflow = default(IAccessRequestWorkflow);
+            if (organisationId.HasValue && organisationId == (int)NatoOrganisations.NHQC3S)
             {
                 workflow = new AccessRequestNhqc3sWorkflow(_unitOfWork, _urlService, _mailHandler, account);
-            }
-            else if (requestedRole == Role.GroupManager && status == Statuses.NATO)
-            {
-                throw new NotImplementedException("Non NHQC3S agencies are not yet implemented.");
             }
 
             return workflow;
