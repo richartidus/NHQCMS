@@ -249,6 +249,5 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             NatoAgencyId = user.NatoAgency?.Id;
             MilitaryServiceId = user.MilitaryService?.Id;
         }
-
     }
 }
