@@ -143,6 +143,33 @@ namespace Nato.Cms.Domain.Models
         public Guid? AspNetMembershipId { get; set; }
 
         /// <summary>
+        /// Gets the Id of the organisation that the user is associated with.
+        /// </summary>
+        /// <remarks>This is exclusively used for Request Access operations.</remarks>
+        public int? OrganisationId
+        {
+            get
+            {
+                int? natoOrganisationId = null;
+
+                if (NatoAgency != null)
+                {
+                    natoOrganisationId = NatoAgency.Id;
+                }
+                else if (AssociatedBody != null && AssociatedBody is SupportStaff)
+                {
+                    natoOrganisationId = (int)NatoOrganisations.NHQC3S;
+                }
+                else if (AssociatedBody != null)
+                {
+                    natoOrganisationId = AssociatedBody.Id;
+                }
+
+                return natoOrganisationId;
+            }
+        }
+
+        /// <summary>
         /// Gets or sets the last name of the user.
         /// </summary>
         [DisplayName("Last Name")]

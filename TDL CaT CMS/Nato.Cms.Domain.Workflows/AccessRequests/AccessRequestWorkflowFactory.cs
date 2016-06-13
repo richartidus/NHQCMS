@@ -62,7 +62,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>Work flow for the passed accessRequest.</returns>
         public IAccessRequestWorkflow GetWorkflowForAccount(Account account)
         {
-            var organisationId = default(int);
+            var organisationId = account.User.OrganisationId;
 
             if (account.Role == Role.GroupManager
                 && account.Group.SupportStaff != null)
