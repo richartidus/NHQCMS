@@ -295,9 +295,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                         .Get(group => group.SupportStaff.Id == request.AssociatedBodyId)
                         .First();
             }
-            else if (request.GroupId != null)
+            else if (request.GroupId.HasValue)
             {
-                requestedGroup = UnitOfWork.GetRepository<Group>().Get((int)request.GroupId);
+                requestedGroup = UnitOfWork.GetRepository<Group>().Get(request.GroupId.Value);
             }
             else
             {

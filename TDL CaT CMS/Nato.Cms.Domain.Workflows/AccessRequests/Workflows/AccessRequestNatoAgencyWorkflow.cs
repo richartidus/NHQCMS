@@ -156,9 +156,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         {
             var requestedGroup = default(Group);
 
-            if (request.GroupId != null)
+            if (request.GroupId.HasValue)
             {
-                requestedGroup = UnitOfWork.GetRepository<Group>().Get((int)request.GroupId);
+                requestedGroup = UnitOfWork.GetRepository<Group>().Get(request.GroupId.Value);
             }
             else
             {
