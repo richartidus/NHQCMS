@@ -88,6 +88,23 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         }
 
         /// <summary>
+        /// Ensures that <see cref="UpdateOfficeSymbolDomainModelBuilder.Build"/> updates the
+        /// <see cref="OfficeSymbol.Name"/> property.
+        /// </summary>
+        [TestMethod]
+        public void Build_ValidViewModel_UpdatesName()
+        {
+            var viewModel = GetValidViewModel();
+            viewModel.Name = "NEW-NAME";
+
+            var builder = new UpdateOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork());
+            builder.SetViewModel(viewModel);
+            var updatedOfficeSymbol = builder.Build();
+
+            Assert.AreEqual(viewModel.Name, updatedOfficeSymbol.Name);
+        }
+
+        /// <summary>
         /// Gets a view model in a valid state to be passed to the builder.
         /// </summary>
         /// <returns>Valid view model.</returns>
