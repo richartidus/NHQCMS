@@ -97,11 +97,11 @@ namespace Nato.Cms.App.Web.Controllers
             var groups = GetRepository<Group>()
                 .Get()
                 .Where(group => group.HasActiveGroupManager() == false)
-                    .Select(group => new GroupViewModel()
-                    {
-                        Id = group.Id,
-                        Name = group.Name
-                    });
+                .Select(group => new GroupViewModel
+                {
+                    Id = group.Id,
+                    Name = group.Name
+                });
 
             return View(groups);
         }
