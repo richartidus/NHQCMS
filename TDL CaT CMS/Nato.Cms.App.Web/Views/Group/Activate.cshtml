@@ -64,19 +64,19 @@
     }
 
     <script>
-        $(function () {
+        $(function() {
             // The id that has been selected by the user.
             var selectedId;
 
-            $(".activateGroup").click(function () {
-                ///<summary> Show the modal for confirming the activation of a group, upon clicking of an activate button. </summary>
+            $(".activateGroup").click(function() {
+                /// <summary>Show the modal for confirming the activation of a group, upon clicking of an activate button.</summary>
 
                 $("#groupName").text($(this).data("group-name"));
                 selectedId = $(this).val();
             });
 
-            $("#submit").click(function () {
-                ///<summary> Submit the form containing the newly selected group. </summary>
+            $("#submit").click(function() {
+                /// <summary>Submit the form containing the newly selected group.</summary>
 
                 $("#selectedGroup").val(selectedId);
                 $("#activateForm").submit();
