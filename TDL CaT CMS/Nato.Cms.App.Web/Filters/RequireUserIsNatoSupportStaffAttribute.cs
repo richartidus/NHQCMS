@@ -11,7 +11,7 @@ namespace Nato.Cms.App.Web.Filters
     /// <summary>
     /// Atribute for verifying that the current user is a Support Staff user.
     /// </summary>
-    public class RequireUserIsSupportStaffAttribute : AuthorizeAttribute
+    public class RequireUserIsNatoSupportStaffAttribute : AuthorizeAttribute
     {
         /// <summary>
         /// Ensures that the user must be a Support Staff user.
