@@ -2,6 +2,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
@@ -69,6 +70,30 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
             {
                 Assert.IsTrue(exception.Message.Contains(nameof(UpdateOfficeSymbolDomainModelBuilder.SetViewModel)));
             }
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="UpdateOfficeSymbolDomainModelBuilder.Build"/> retrieves
+        /// the correct domain model from the Unit of Work for the provided view model.
+        /// </summary>
+        [TestMethod]
+        public void Build_ExistingOfficeSymbol_RetrievesFromUnitOfWork()
+        {
+            var validViewModel = new UpdateOfficeSymbolViewModel
+            {
+                Id = OfficeSymbolModels.GetValidOfficeSymbol().Id,
+                Name = OfficeSymbolModels.GetValidOfficeSymbol().Name,
+                NatoAgencies =
+                {
+                    SelectedValuesString = $"{NatoAgencyModels.GetValidNatoAgency().Id}"
+                }
+            };
+
+            var builder = new UpdateOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork());
+            builder.SetViewModel(validViewModel);
+            var officeSymbol = builder.Build();
+
+            Assert.AreEqual(OfficeSymbolModels.GetValidOfficeSymbol().Id, officeSymbol.Id);
         }
     }
 }
