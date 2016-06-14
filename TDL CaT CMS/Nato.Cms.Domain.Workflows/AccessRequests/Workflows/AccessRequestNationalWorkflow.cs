@@ -206,23 +206,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Checks if a manager needs to set an actual user type and updates it if necessary.
-        /// </summary>
-        /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
-        private void ManagerUpdateAccountUserType(Role? actualUserType)
-        {
-            if (Account.Approved == false)
-            {
-                if (actualUserType == null)
-                {
-                    throw new ArgumentException("Actual role needs to be defined.");
-                }
-
-                Account.Role = GetNatoOrLimitedRole(User.Nationality, actualUserType.Value);
-            }
-        }
-
-        /// <summary>
         /// Returns a boolean value indicating whether the account to be activated is the first <see cref="Role.NatoHeadOfDelegation"/> or
         /// <see cref="Role.LimitedHeadOfDelegation"/> for that <see cref="Nation"/>.
         /// </summary>

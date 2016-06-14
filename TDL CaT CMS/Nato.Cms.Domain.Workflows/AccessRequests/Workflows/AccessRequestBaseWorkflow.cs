@@ -198,6 +198,23 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
+        /// Checks if a manager needs to set an actual user type and updates it if necessary.
+        /// </summary>
+        /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
+        protected void ManagerUpdateAccountUserType(Role? actualUserType)
+        {
+            if (Account.Approved == false)
+            {
+                if (actualUserType == null)
+                {
+                    throw new ArgumentException("Actual role needs to be defined.");
+                }
+
+                Account.Role = GetNatoOrLimitedRole(User.Nationality, actualUserType.Value);
+            }
+        }
+
+        /// <summary>
         /// Gets the participating entity an invoker needs to perform an action.
         /// </summary>
         /// <param name="requiredRole">The role that the invoker needs to have.</param>
