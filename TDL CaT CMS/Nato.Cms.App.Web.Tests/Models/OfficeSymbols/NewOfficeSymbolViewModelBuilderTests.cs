@@ -39,7 +39,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         [TestMethod]
         public void Build_SetViewModelNotCalled_Throws()
         {
-            var builder = new NewOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork());
+            var builder = new NewOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject());
 
             try
             {
@@ -59,7 +59,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         [TestMethod]
         public void Build_SetViewModelNull_Throws()
         {
-            var builder = new NewOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork());
+            var builder = new NewOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject());
             builder.SetViewModel(null);
 
             try
@@ -80,7 +80,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         [TestMethod]
         public void Build_PopulatedUnitOfWork_SetsNatoAgencies()
         {
-            var builder = new NewOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork());
+            var builder = new NewOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject());
             builder.SetViewModel(new NewOfficeSymbolViewModel());
 
             var populatedViewModel = builder.Build();

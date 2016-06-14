@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         [TestMethod]
         public void Build_SetViewModelNotCalled_Throws()
         {
-            var builder = new NewOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork());
+            var builder = new NewOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject());
 
             try
             {
@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         [TestMethod]
         public void Build_SetViewModelNull_Throws()
         {
-            var builder = new NewOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork());
+            var builder = new NewOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject());
             builder.SetViewModel(null);
 
             try
@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         public void Build_ValidViewModel_SetsName()
         {
             var validViewModel = GetValidViewModel();
-            var builder = new NewOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork())
+            var builder = new NewOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject())
                 .SetViewModel(validViewModel);
 
             var officeSymbol = builder.Build();
@@ -98,7 +98,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         public void Build_ValidViewModel_SetsAgencies()
         {
             var validViewModel = GetValidViewModel();
-            var builder = new NewOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork())
+            var builder = new NewOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject())
                 .SetViewModel(validViewModel);
 
             var officeSymbol = builder.Build();
