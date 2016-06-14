@@ -6,7 +6,6 @@ using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
 {
@@ -41,7 +40,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         [TestMethod]
         public void Build_SetViewModelNotCalled_Throws()
         {
-            var builder = new NewOfficeSymbolDomainModelBuilder(GetPreparedUnitOfWork());
+            var builder = new NewOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork());
 
             try
             {
@@ -61,7 +60,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         [TestMethod]
         public void Build_SetViewModelNull_Throws()
         {
-            var builder = new NewOfficeSymbolDomainModelBuilder(GetPreparedUnitOfWork());
+            var builder = new NewOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork());
             builder.SetViewModel(null);
 
             try
@@ -83,7 +82,7 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         public void Build_ValidViewModel_SetsName()
         {
             var validViewModel = GetValidViewModel();
-            var builder = new NewOfficeSymbolDomainModelBuilder(GetPreparedUnitOfWork())
+            var builder = new NewOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork())
                 .SetViewModel(validViewModel);
 
             var officeSymbol = builder.Build();
@@ -99,25 +98,12 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         public void Build_ValidViewModel_SetsAgencies()
         {
             var validViewModel = GetValidViewModel();
-            var builder = new NewOfficeSymbolDomainModelBuilder(GetPreparedUnitOfWork())
+            var builder = new NewOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork())
                 .SetViewModel(validViewModel);
 
             var officeSymbol = builder.Build();
 
             CollectionAssert.Contains(officeSymbol.NatoAgencies.ToList(), NatoAgencyModels.GetValidNatoAgency());
-        }
-
-        /// <summary>
-        /// Gets a prepared <see cref="UnitOfWork"/> with required repositories set up.
-        /// </summary>
-        /// <returns>Prepared <see cref="UnitOfWork"/>.</returns>
-        private UnitOfWork GetPreparedUnitOfWork()
-        {
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoAgencySetup().Object);
-
-            return mockUnitOfWork.Object;
         }
 
         /// <summary>
