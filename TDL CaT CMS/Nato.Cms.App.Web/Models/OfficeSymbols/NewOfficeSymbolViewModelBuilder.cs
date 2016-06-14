@@ -1,6 +1,6 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -28,6 +28,11 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         public NewOfficeSymbolViewModelBuilder(UnitOfWork unitOfWork)
         {
+            if (unitOfWork == null)
+            {
+                throw new ArgumentNullException(nameof(unitOfWork));
+            }
+
             _unitOfWork = unitOfWork;
         }
 

@@ -144,6 +144,7 @@
     <Compile Include="Models\MilitaryServiceViewModelTests.cs" />
     <Compile Include="JsonResultModels\CollaboratorsJsonResult.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolDomainModelBuilderTests.cs" />
+    <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModelBuilderTests.cs" />
     <Compile Include="NatoAgencyControllerTests.cs" />
     <Compile Include="MainViewControllerTests.cs" />
     <Compile Include="PlatformDetailsViewTests.cs" />
