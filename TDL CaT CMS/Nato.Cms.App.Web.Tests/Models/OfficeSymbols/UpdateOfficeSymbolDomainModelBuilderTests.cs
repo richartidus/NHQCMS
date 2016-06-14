@@ -2,6 +2,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 
@@ -79,7 +80,20 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
         [TestMethod]
         public void Build_ExistingOfficeSymbol_RetrievesFromUnitOfWork()
         {
-            var validViewModel = new UpdateOfficeSymbolViewModel
+            var builder = new UpdateOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork());
+            builder.SetViewModel(GetValidViewModel());
+            var officeSymbol = builder.Build();
+
+            Assert.AreEqual(OfficeSymbolModels.GetValidOfficeSymbol().Id, officeSymbol.Id);
+        }
+
+        /// <summary>
+        /// Gets a view model in a valid state to be passed to the builder.
+        /// </summary>
+        /// <returns>Valid view model.</returns>
+        private UpdateOfficeSymbolViewModel GetValidViewModel()
+        {
+            return new UpdateOfficeSymbolViewModel
             {
                 Id = OfficeSymbolModels.GetValidOfficeSymbol().Id,
                 Name = OfficeSymbolModels.GetValidOfficeSymbol().Name,
@@ -88,12 +102,6 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
                     SelectedValuesString = $"{NatoAgencyModels.GetValidNatoAgency().Id}"
                 }
             };
-
-            var builder = new UpdateOfficeSymbolDomainModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork());
-            builder.SetViewModel(validViewModel);
-            var officeSymbol = builder.Build();
-
-            Assert.AreEqual(OfficeSymbolModels.GetValidOfficeSymbol().Id, officeSymbol.Id);
         }
     }
 }
