@@ -91,33 +91,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Archives an existing <see cref="OfficeSymbol"/>.
-        /// </summary>
-        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the symbol to archive.</param>
-        /// <returns>Confirmation view to archive symbol.</returns>
-        [HttpGet]
-        public ActionResult Archive(int id)
-        {
-            var unarchivedSymbol = _officeSymbolService.GetActiveSymbol(id);
-            return View(new ArchiveOfficeSymbolViewModel(unarchivedSymbol));
-        }
-
-        /// <summary>
-        /// Processes a request to archive a <see cref="OfficeSymbol"/>.
-        /// </summary>
-        /// <param name="model">Details of the symbol to archive.</param>
-        /// <returns>Redirect to Index on success.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Archive(ArchiveOfficeSymbolViewModel model)
-        {
-            var officeSymbol = _officeSymbolService.GetActiveSymbol(model.Id);
-            _officeSymbolService.Archive(officeSymbol);
-
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
         /// Gets the view to update an <see cref="OfficeSymbol"/>.
         /// </summary>
         /// <param name="id">Database ID of the office symbol to update.</param>
@@ -163,6 +136,33 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Archives an existing <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the symbol to archive.</param>
+        /// <returns>Confirmation view to archive symbol.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
+        {
+            var unarchivedSymbol = _officeSymbolService.GetActiveSymbol(id);
+            return View(new ArchiveOfficeSymbolViewModel(unarchivedSymbol));
+        }
+
+        /// <summary>
+        /// Processes a request to archive a <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="model">Details of the symbol to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(ArchiveOfficeSymbolViewModel model)
+        {
+            var officeSymbol = _officeSymbolService.GetActiveSymbol(model.Id);
+            _officeSymbolService.Archive(officeSymbol);
+
+            return RedirectToAction("Index");
         }
 
         /// <summary>
