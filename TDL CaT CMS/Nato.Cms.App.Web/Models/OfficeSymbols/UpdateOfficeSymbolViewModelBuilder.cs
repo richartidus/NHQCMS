@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -108,7 +109,7 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         {
             if (_viewModel == null && _domainModel == null)
             {
-                throw new BuilderException($"{nameof(SetDomainModel)} not called or set to null.", nameof(SetDomainModel));
+                throw new BuilderException($"{nameof(SetViewModel)} or {nameof(SetDomainModel)} not called or set to null.", $"{nameof(SetViewModel)}/{nameof(SetDomainModel)}");
             }
         }
     }

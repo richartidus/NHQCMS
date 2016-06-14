@@ -31,5 +31,49 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
                 Assert.AreEqual("unitOfWork", exception.ParamName);
             }
         }
+
+        /// <summary>
+        /// Ensures that <see cref="UpdateOfficeSymbolViewModelBuilder.Build"/> throws
+        /// if <see cref="UpdateOfficeSymbolViewModelBuilder.SetViewModel"/> or
+        /// <see cref="UpdateOfficeSymbolViewModelBuilder.SetDomainModel"/> is not called.
+        /// </summary>
+        [TestMethod]
+        public void Build_SetViewModelOrSetDomainModelNotCalled_Throws()
+        {
+            var builder = new UpdateOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject());
+
+            try
+            {
+                builder.Build();
+                Assert.Fail($"{nameof(BuilderException)} not thrown.");
+            }
+            catch (BuilderException exception)
+            {
+                Assert.IsTrue(exception.Message.Contains(nameof(UpdateOfficeSymbolViewModelBuilder.SetViewModel)));
+                Assert.IsTrue(exception.Message.Contains(nameof(UpdateOfficeSymbolViewModelBuilder.SetDomainModel)));
+            }
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="UpdateOfficeSymbolViewModelBuilder.Build"/> throws
+        /// if <see cref="UpdateOfficeSymbolViewModelBuilder.SetViewModel"/> or
+        /// <see cref="UpdateOfficeSymbolViewModelBuilder.SetDomainModel"/>  is null.
+        /// </summary>
+        [TestMethod]
+        public void Build_SetViewModelOrSetDomainModelNull_Throws()
+        {
+            var builder = new UpdateOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject());
+            builder.SetViewModel(null);
+
+            try
+            {
+                builder.Build();
+                Assert.Fail($"{nameof(BuilderException)} not thrown.");
+            }
+            catch (BuilderException exception)
+            {
+                Assert.IsTrue(exception.Message.Contains(nameof(UpdateOfficeSymbolViewModelBuilder.SetViewModel)));
+            }
+        }
     }
 }
