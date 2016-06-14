@@ -4,6 +4,11 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Models.Extensions;
+using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
+using Nato.Cms.Domain.Services;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 {
@@ -36,7 +41,30 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
         public override void Activate(User invoker, Role? actualRole = default(Role?))
         {
-            throw new NotImplementedException();
+            CheckInvokerCanPerformAction(invoker, Role.GroupManager);
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
+
+            ManagerUpdateAccountUserType(actualRole);
+            var accountIsFirstHod = AccountIsFirstHeadOfDelegation();
+
+            Account.Activated = true;
+
+            if (UserHasMembershipAccount() == false)
+            {
+                CreateCreationToken();
+            }
+            else
+            {
+                ActivateAccount();
+            }
+
+            UnitOfWork.GetRepository<User>().Save(User);
+            UnitOfWork.GetRepository<Account>().Save(Account);
+
+            if (accountIsFirstHod)
+            {
+                UpdateExistingHeadOfDelegationRequests();
+            }
         }
 
         /// <summary>
@@ -98,6 +126,87 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
             throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Returns a boolean value indicating whether the account to be activated is the first <see cref="Role.NatoHeadOfDelegation"/> or
+        /// <see cref="Role.LimitedHeadOfDelegation"/> for that <see cref="Nation"/>.
+        /// </summary>
+        /// <returns>
+        /// Boolean value indicating whether the account to be activated is the first <see cref="Role.NatoHeadOfDelegation"/> or
+        /// <see cref="Role.LimitedHeadOfDelegation"/> for that <see cref="Nation"/>.
+        /// </returns>
+        private bool AccountIsFirstHeadOfDelegation()
+        {
+            var group = Account.Group;
+            var natoBody = Account.User.GetParticipatingEntity();
+
+            return group.HasActiveHod(natoBody) == false
+                && Account.Role.IsHeadOfDelegation();
+        }
+
+        /// <summary>
+        /// Update the existing requests for the <see cref="Role.LimitedHeadOfDelegation"/> and <see cref="Role.NatoHeadOfDelegation"/>
+        /// users.
+        /// </summary>
+        private void UpdateExistingHeadOfDelegationRequests()
+        {
+            var accountsToUpdate = UnitOfWork.GetRepository<Account>()
+                .Get(account => account.Status == Account.AccountStatus.AwaitingActivation
+                    && account.Group.Equals(Account.Group)
+                    && account.User.GetParticipatingEntity().Id == account.User.GetParticipatingEntity().Id
+                    && account.Role.IsHeadOfDelegation());
+
+            foreach (var account in accountsToUpdate)
+            {
+                account.Status = Account.AccountStatus.AwaitingApproval;
+                UnitOfWork.GetRepository<Account>().Save(account);
+                NotifySubmission(account);
+            }
+        }
+
+        /// <summary>
+        /// Notifies relevant users of a new access request submission.
+        /// </summary>
+        /// <param name="account">Account to notify submission for.</param>
+        private void NotifySubmission(Account account)
+        {
+            var usersToNotify = default(IEnumerable<User>);
+
+            switch (account.Status)
+            {
+                case Account.AccountStatus.AwaitingApproval:
+                    usersToNotify =
+                        GetApprovalAccounts(
+                            GetNatoOrLimitedHod(account.Role),
+                            account.Group,
+                            User.GetParticipatingEntity().Id)
+                            .Select(approvalAccount => approvalAccount.User);
+                    break;
+                case Account.AccountStatus.AwaitingActivation:
+                    usersToNotify = GetApprovalAccounts(Role.GroupManager, account.Group)
+                        .Select(approvalAccount => approvalAccount.User);
+                    break;
+                default:
+                    throw new InvalidAccountStatusException("Account is not in the required state.");
+            }
+
+            if (!usersToNotify.Any())
+            {
+                throw new NoNotificationUsersException("No users to notify.");
+            }
+
+            foreach (var user in usersToNotify)
+            {
+                var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
+                notificationService.SendNotification(
+                    user,
+                    account.Group,
+                    Notification.Categories.Action,
+                    $"A new access request for the group {account.Group.Name} has been submitted by {account.User.FullName}.",
+                    "User",
+                    "Pending");
+            }
         }
     }
 }
