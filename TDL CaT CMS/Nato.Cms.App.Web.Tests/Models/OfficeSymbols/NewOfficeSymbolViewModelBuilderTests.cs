@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.Common.Exceptions;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
@@ -69,6 +71,22 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
             {
                 Assert.IsTrue(exception.Message.Contains(nameof(NewOfficeSymbolViewModelBuilder.SetViewModel)));
             }
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="NewOfficeSymbolViewModelBuilder.Build"/> correctly
+        /// populates <see cref="NewOfficeSymbolViewModel.NatoAgencies"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_PopulatedUnitOfWork_SetsNatoAgencies()
+        {
+            var builder = new NewOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWork());
+            builder.SetViewModel(new NewOfficeSymbolViewModel());
+
+            var populatedViewModel = builder.Build();
+
+            var listItems = populatedViewModel.NatoAgencies.AvailableChoices.Select(selectListItem => selectListItem.Text).ToList();
+            CollectionAssert.Contains(listItems, NatoAgencyModels.GetValidNatoAgency().Name);
         }
     }
 }
