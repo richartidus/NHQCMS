@@ -2,7 +2,6 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -54,11 +53,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            var viewModel = new NewOfficeSymbolViewModelBuilder(UnitOfWork)
+            return View(new NewOfficeSymbolViewModelBuilder(UnitOfWork)
                 .SetViewModel(new NewOfficeSymbolViewModel())
-                .Build();
-
-            return View(viewModel);
+                .Build());
         }
 
         /// <summary>
@@ -70,35 +67,24 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New(NewOfficeSymbolViewModel viewModel)
         {
-            var result = default(ActionResult);
+            ActionResult result = View(new NewOfficeSymbolViewModelBuilder(UnitOfWork)
+                .SetViewModel(viewModel)
+                .Build());
 
-            try
+            if (ModelState.IsValid)
             {
-                if (ModelState.IsValid == false)
+                try
                 {
-                    throw new ModelStateException();
+                    var domainModel = new NewOfficeSymbolDomainModelBuilder(UnitOfWork)
+                        .SetViewModel(viewModel)
+                        .Build();
+                    _officeSymbolService.Save(domainModel);
+                    result = RedirectToAction("Index");
                 }
-
-                var domainModel = new NewOfficeSymbolDomainModelBuilder(UnitOfWork)
-                    .SetViewModel(viewModel)
-                    .Build();
-                _officeSymbolService.Save(domainModel);
-                result = RedirectToAction("Index");
-            }
-            catch (ModelStateException)
-            {
-                viewModel = new NewOfficeSymbolViewModelBuilder(UnitOfWork)
-                    .SetViewModel(viewModel)
-                    .Build();
-                result = View(viewModel);
-            }
-            catch (ModelInvalidException modelInvalidException)
-            {
-                ModelState.AddModelErrors(modelInvalidException.ModelErrors);
-                viewModel = new NewOfficeSymbolViewModelBuilder(UnitOfWork)
-                    .SetViewModel(viewModel)
-                    .Build();
-                result = View(viewModel);
+                catch (ModelInvalidException modelInvalidException)
+                {
+                    ModelState.AddModelErrors(modelInvalidException.ModelErrors);
+                }
             }
 
             return result;
