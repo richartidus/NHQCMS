@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models.Tests.MockModels
+﻿using System.Collections.Generic;
+
+namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
     /// <summary>
     /// Sample <see cref="OfficeSymbol"/> models for use in tests.
@@ -12,7 +14,10 @@
         /// <returns>Object that is considered valid in tests.</returns>
         public static OfficeSymbol GetValidOfficeSymbol(int id = 1)
         {
-            return new OfficeSymbol("ISB", id);
+            return new OfficeSymbol("ISB", id)
+            {
+                NatoAgencies = new List<NatoAgency> { NatoAgencyModels.GetValidNatoAgency() }
+            };
         }
     }
 }
