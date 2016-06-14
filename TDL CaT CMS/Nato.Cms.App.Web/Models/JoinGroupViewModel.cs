@@ -11,11 +11,11 @@ namespace Nato.Cms.App.Web.Models
         /// Initializes a new instance of the <see cref="JoinGroupViewModel"/> class.
         /// </summary>
         /// <param name="groupViewModels">The view models for the groups that are available.</param>
-        /// <param name="isNhq3csUser">Boolean value indicating whether the current user is an NHQC3s user.</param>
-        public JoinGroupViewModel(IEnumerable<JoinGroupListViewModel> groupViewModels, bool isNhq3csUser = false)
+        /// <param name="isNhqc3sUser">Boolean value indicating whether the current user is an NHQC3S user.</param>
+        public JoinGroupViewModel(IEnumerable<JoinGroupListViewModel> groupViewModels, bool isNhqc3sUser = false)
         {
             Groups = groupViewModels;
-            IsNhq3csUser = isNhq3csUser;
+            IsNhqc3SUser = isNhqc3sUser;
         }
 
         /// <summary>
@@ -26,6 +26,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets a value indicating whether the current user is an NHQC3S user.
         /// </summary>
-        public bool IsNhq3csUser { get; set; }
+        public bool IsNhqc3SUser { get; set; }
     }
 }
