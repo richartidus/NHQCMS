@@ -10,6 +10,9 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.SupportStaffServices;
@@ -17,10 +20,8 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
+using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Logging;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.SharePoint;
 using Nato.Cms.Domain.Services.GroupServices;
 
@@ -57,6 +58,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly GroupService _groupService;
 
         /// <summary>
+        /// Factory for generating work flows for an <see cref="IAccessRequest"/>.
+        /// </summary>
+        private readonly AccessRequestWorkflowFactory _accessRequestWorkflowFactory;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="GroupController"/> class.
         /// </summary>
         /// <param name="logger">Service for adding log entries.</param>
@@ -77,6 +83,7 @@ namespace Nato.Cms.App.Web.Controllers
             _notificationService = notificationService;
             _supportStaffService = new SupportStaffService(unitOfWork);
             _groupService = new GroupService(unitOfWork);
+            _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
         }
 
         /// <summary>
@@ -865,7 +872,7 @@ namespace Nato.Cms.App.Web.Controllers
                             accessRequest.Reason = model.Reason;
                             accessRequest.UserType = model.UserType;
 
-                            var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(accessRequest, UnitOfWork, _urlService, _mailHandler);
+                            var workflow = _accessRequestWorkflowFactory.GetWorkflowFromAccessRequest(accessRequest);
 
                             workflow.CreateRequestForExistingUser(accessRequest, GetCurrentUser());
                             workflow.NotifySubmission();

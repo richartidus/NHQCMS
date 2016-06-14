@@ -143,6 +143,11 @@
     <Compile Include="Models\AccessRequestViewModelBuilderTests.cs" />
     <Compile Include="Models\MilitaryServiceViewModelTests.cs" />
     <Compile Include="JsonResultModels\CollaboratorsJsonResult.cs" />
+    <Compile Include="Models\OfficeSymbols\NewOfficeSymbolDomainModelBuilderTests.cs" />
+    <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModelBuilderTests.cs" />
+    <Compile Include="Models\OfficeSymbols\OfficeSymbolBuilderTestShared.cs" />
+    <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModelBuilderTests.cs" />
+    <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolDomainModelBuilderTests.cs" />
     <Compile Include="NatoAgencyControllerTests.cs" />
     <Compile Include="MainViewControllerTests.cs" />
     <Compile Include="PlatformDetailsViewTests.cs" />

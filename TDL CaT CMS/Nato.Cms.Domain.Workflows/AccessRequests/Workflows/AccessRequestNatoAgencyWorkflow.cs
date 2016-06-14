@@ -1,0 +1,254 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
+
+namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
+{
+    /// <summary>
+    /// Work flow for dealing with access requests for <see cref="Statuses.NATO"/> users, who have selected a
+    /// <see cref="NatoAgency"/>.
+    /// </summary>
+    public class AccessRequestNatoAgencyWorkflow : AccessRequestBaseWorkflow
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AccessRequestNatoAgencyWorkflow"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of Work to use for repository access.</param>
+        /// <param name="urlService">Service for working with URLs.</param>
+        /// <param name="mailHandler">Handler to use to send email.</param>
+        /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
+        public AccessRequestNatoAgencyWorkflow(
+            UnitOfWork unitOfWork,
+            IUrlService urlService,
+            IMailHandler mailHandler,
+            Account account = null)
+            : base(unitOfWork, urlService, mailHandler, account)
+        {
+        }
+
+        /// <summary>
+        /// Returns the roles available for requesting for the work flow.
+        /// </summary>
+        /// <returns>The roles that a user can request access for.</returns>
+        public static IEnumerable<Role> GetAvailableRoles()
+        {
+            return new Role[] { Role.NatoUser };
+        }
+
+        /// <summary>
+        /// Stores a new <see cref="Account"/> for a new user in the database, ready for approval.
+        /// </summary>
+        /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
+        public override void CreateRequest(IAccessRequest request)
+        {
+            var user = GetUserFromRequest(request);
+            UnitOfWork.GetRepository<User>().Save(user);
+
+            CreateRequestForExistingUser(request, user);
+        }
+
+        /// <summary>
+        /// Stores a new <see cref="Account"/> for an existing user in the database, ready for approval.
+        /// </summary>
+        /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
+        /// <param name="user">The user to create the <see cref="Account"/> for.</param>
+        public override void CreateRequestForExistingUser(IAccessRequest request, User user)
+        {
+            User = user;
+
+            Account = GetAccountFromRequestAndUser(request);
+            UnitOfWork.GetRepository<Account>().Save(Account);
+        }
+
+        /// <summary>
+        /// Notifies relevant users of a new access request submission.
+        /// </summary>
+        public override void NotifySubmission()
+        {
+            var usersToNotify = RetrieveUsersForNotification();
+
+            if (!usersToNotify.Any())
+            {
+                NotifyGroupManagerIfNoHod(Account.Group, User.GetParticipatingEntity());
+            }
+
+            foreach (var user in usersToNotify)
+            {
+                _notificationService.SendNotification(
+                     user,
+                     Account.Group,
+                     Notification.Categories.Action,
+                     $"A new access request for the group {Account.Group.Name} has been submitted by {User.FullName}.",
+                     "User",
+                     "Pending");
+            }
+        }
+
+        /// <summary>
+        /// Marks an account as approved by heads of delegation, sets status to <see cref="Account.AccountStatus.AwaitingActivation"/>
+        /// and notifies Group Manager users.
+        /// </summary>
+        /// <param name="invoker">The user performing the approval.</param>
+        /// <param name="actualRole">The actual role of the access request.</param>
+        public override void Approve(User invoker, Role actualRole)
+        {
+            CheckInvokerCanPerformAction(invoker, GetNatoOrLimitedHod(Account.Role));
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
+
+            Account.Role = GetNatoOrLimitedRole(User.Nationality, actualRole);
+            Account.Approved = true;
+            Account.Status = Account.AccountStatus.AwaitingActivation;
+            UnitOfWork.GetRepository<Account>().Save(Account);
+
+            var usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group)
+                .Select(account => account.User);
+            foreach (var userToNotify in usersToNotify)
+            {
+                _notificationService.SendNotification(
+                    userToNotify,
+                    Account.Group,
+                    Notification.Categories.Action,
+                    $"A Head of Delegation has approved {User.FullName}'s access request for the group {Account.Group.Name}. A manager must now activate or reject the access request.",
+                    "User",
+                    "Pending");
+            }
+        }
+
+        /// <summary>
+        /// Activates a user account.
+        /// </summary>
+        /// <param name="invoker">The user performing the activation.</param>
+        /// <param name="actualRole">The actual role of the access request.</param>
+        public override void Activate(User invoker, Role? actualRole = default(Role?))
+        {
+            CheckInvokerCanPerformAction(invoker, Role.GroupManager);
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
+
+            ManagerUpdateAccountUserType(actualRole);
+            Account.Activated = true;
+
+            if (!UserHasMembershipAccount())
+            {
+                CreateCreationToken();
+            }
+            else
+            {
+                ActivateAccount();
+            }
+
+            UnitOfWork.GetRepository<User>().Save(User);
+            UnitOfWork.GetRepository<Account>().Save(Account);
+        }
+
+        /// <summary>
+        /// Retrieves an Account object for a standard user using data in the work flows access request.
+        /// </summary>
+        /// <param name="request">Request to create <see cref="Account"/> object for.</param>
+        /// <returns>Account with the <see cref="Role.LimitedUser"/> or <see cref="Role.NatoUser"/> role.</returns>
+        protected override Account GetAccountFromRequestAndUser(IAccessRequest request)
+        {
+            var requestedGroup = default(Group);
+
+            if (request.GroupId.HasValue)
+            {
+                requestedGroup = UnitOfWork.GetRepository<Group>().Get(request.GroupId.Value);
+            }
+            else
+            {
+                throw new ArgumentException("Could not obtain the requested group.");
+            }
+
+            var account = new Account
+            {
+                User = User,
+                Group = requestedGroup,
+                Role = GetNatoOrLimitedRole(request),
+                Status = GetPendingStatus(request, requestedGroup),
+                RequestReason = request.Reason,
+                RecieveEmailNotifications = true
+            };
+
+            return account;
+        }
+
+        /// <summary>
+        /// Gets the pending status to use for the group and access request.
+        /// </summary>
+        /// <param name="request">The access request to determine the pending status for.</param>
+        /// <param name="group">The group the account is for.</param>
+        /// <returns><see cref="Account.AccountStatus.AwaitingApproval"/>, as only HoD users can approve NATO Agency users.</returns>
+        protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
+        {
+            return Account.AccountStatus.AwaitingApproval;
+        }
+
+        /// <summary>
+        /// Checks if a manager needs to set an actual user type and updates it if necessary.
+        /// </summary>
+        /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
+        private void ManagerUpdateAccountUserType(Role? actualUserType)
+        {
+            if (Account.Approved == false)
+            {
+                if (actualUserType == null)
+                {
+                    throw new ArgumentException("Actual role needs to be defined.");
+                }
+
+                Account.Role = GetNatoOrLimitedRole(User.Nationality, actualUserType.Value);
+            }
+        }
+
+        /// <summary>
+        /// Retrieve the users that are to be sent notifications.
+        /// </summary>
+        /// <returns>The users that are to be sent notification in regards to the access request.</returns>
+        private IEnumerable<User> RetrieveUsersForNotification()
+        {
+            var users = default(IEnumerable<User>);
+            switch (Account.Status)
+            {
+                case Account.AccountStatus.AwaitingApproval:
+                    users = Account.Group.GetHeadOfDelegations(Account.User.GetParticipatingEntity());
+                    break;
+                case Account.AccountStatus.AwaitingActivation:
+                    users = Account.Group.GetGroupManagers();
+                    break;
+                default:
+                    throw new InvalidAccountStatusException("Account is not in the required state.");
+            }
+
+            return users;
+        }
+
+        /// <summary>
+        /// Notify the Group Manager for a group that a user exists that cannot currently be approved.
+        /// </summary>
+        /// <param name="group">Group to notify group managers for.</param>
+        /// <param name="documentOwner">Document Owner entity that the user is a member of.</param>
+        private void NotifyGroupManagerIfNoHod(Group group, DocumentOwner documentOwner)
+        {
+            if (!group.HasActiveHod(documentOwner))
+            {
+                var groupManagers = group.GetGroupManagers();
+                foreach (var groupManager in groupManagers)
+                {
+                    _notificationService.SendNotification(
+                        groupManager,
+                        group,
+                        Notification.Categories.Action,
+                        $"{User.FullName}, of the '{User.NatoAgency}' agency, has requested access for the group '{group.Name}'. No Head of Delegation users exists for the '{User.GetParticipatingEntity()}' body to approve the user. To approve the user, please add a suitable Head of Delegation.",
+                        "User",
+                        "Pending");
+                }
+            }
+        }
+    }
+}

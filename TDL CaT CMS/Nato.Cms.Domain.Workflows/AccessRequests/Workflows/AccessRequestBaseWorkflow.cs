@@ -10,7 +10,7 @@ using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 
-namespace Nato.Cms.Domain.Workflows.AccessRequests
+namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 {
     /// <summary>
     /// Base work flow that contains common logic to all work flows.
@@ -185,7 +185,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             var accounts = UnitOfWork.GetRepository<Account>().Get(
                 account =>
-                    account.Group.Equals(group)
+                    account.Group.Id == group.Id
                     && account.Role == userType
                     && account.Status == Account.AccountStatus.Activated);
 
