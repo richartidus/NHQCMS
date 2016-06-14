@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.OfficeSymbols
@@ -21,12 +23,10 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         public string Name { get; set; }
 
         /// <summary>
-        /// Converts the view model to a <see cref="OfficeSymbol"/> domain model.
+        /// Gets or sets the <see cref="OfficeSymbol.NatoAgencies"/> associated with the symbol.
         /// </summary>
-        /// <returns>View model as a domain model.</returns>
-        public OfficeSymbol ToDomainModel()
-        {
-            return new OfficeSymbol(Name);
-        }
+        [DisplayName("Associated NATO Organisations")]
+        public MultipleChoiceSelectListModel NatoAgencies { get; set; }
+            = new MultipleChoiceSelectListModel();
     }
 }

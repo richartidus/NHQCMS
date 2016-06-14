@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Nato.Cms.Domain.Models.OfficeSymbol>
+﻿@model IEnumerable<Nato.Cms.App.Web.Models.OfficeSymbols.OfficeSymbolViewModel>
 @{
     ViewBag.Title = "NATO Office Symbol Management";
 }
@@ -18,6 +18,7 @@
         <thead>
             <tr>
                 <th>@Html.DisplayNameFor(model => model.Name)</th>
+                <th>@Html.DisplayNameFor(model => model.NatoAgencies)</th>
                 <th class="dt-no-sort"></th>
             </tr>
         </thead>
@@ -34,6 +35,14 @@
             {
                 <tr>
                     <td>@Html.ActionLink(officeSymbol.Name, "Update", new { id = officeSymbol.Id })</td>
+                    <td>
+                        <ul class="list-unstyled">
+                            @foreach (var natoAgency in officeSymbol.NatoAgencies)
+                            {
+                                <li>@natoAgency</li>
+                            }
+                        </ul>
+                    </td>
                     <td class="text-right">
                         @Html.ActionLink(
                             "Archive",

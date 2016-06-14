@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -63,5 +64,10 @@ namespace Nato.Cms.Domain.Models
         /// Used by EF for SeniorBodyProperty
         /// </summary>
         public int SeniorNatoBodyId { get; private set; }
+
+        /// <summary>
+        /// Gets or sets the associated <see cref="OfficeSymbol"/>s.
+        /// </summary>
+        public virtual ICollection<OfficeSymbol> OfficeSymbols { get; set; }
     }
 }
