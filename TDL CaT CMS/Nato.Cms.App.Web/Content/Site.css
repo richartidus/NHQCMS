@@ -542,3 +542,7 @@ input[type="checkbox"].input-validation-error {
 div.checkbox label {
     margin-right: 1em;
 }
+
+.inline-block {
+    display: inline-block;
+}
