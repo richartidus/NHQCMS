@@ -69,7 +69,9 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New(NewOfficeSymbolViewModel viewModel)
         {
-            ActionResult result = default(ActionResult);
+            ActionResult result = View(new NewOfficeSymbolViewModelBuilder(UnitOfWork)
+                .SetViewModel(viewModel)
+                .Build());
 
             if (ModelState.IsValid)
             {
@@ -84,11 +86,6 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (ModelInvalidException modelInvalidException)
                 {
                     ModelState.AddModelErrors(modelInvalidException.ModelErrors);
-                    var returnViewModel = new NewOfficeSymbolViewModelBuilder(UnitOfWork)
-                        .SetViewModel(viewModel)
-                        .Build();
-
-                    result = View(returnViewModel);
                 }
             }
 
@@ -120,7 +117,9 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Update(UpdateOfficeSymbolViewModel viewModel)
         {
-            ActionResult result = default(ActionResult);
+            ActionResult result = View(new UpdateOfficeSymbolViewModelBuilder(UnitOfWork)
+                .SetViewModel(viewModel)
+                .Build());
 
             if (ModelState.IsValid)
             {
@@ -135,11 +134,6 @@ namespace Nato.Cms.App.Web.Controllers
                 catch (ModelInvalidException modelInvalidException)
                 {
                     ModelState.AddModelErrors(modelInvalidException.ModelErrors);
-                    var returnViewModel = new UpdateOfficeSymbolViewModelBuilder(UnitOfWork)
-                        .SetViewModel(viewModel)
-                        .Build();
-
-                    result = View(returnViewModel);
                 }
             }
 
