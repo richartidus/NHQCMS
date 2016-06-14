@@ -75,5 +75,40 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
                 Assert.IsTrue(exception.Message.Contains(nameof(UpdateOfficeSymbolViewModelBuilder.SetViewModel)));
             }
         }
+
+        /// <summary>
+        /// Ensures that <see cref="UpdateOfficeSymbolViewModelBuilder.Build"/> correctly
+        /// creates a view model when using <see cref="UpdateOfficeSymbolViewModelBuilder.SetDomainModel"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_DomainModel_CreatesViewModel()
+        {
+            var domainModel = OfficeSymbolModels.GetValidOfficeSymbol();
+
+            var builder = new UpdateOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject());
+            builder.SetDomainModel(domainModel);
+
+            var populatedViewModel = builder.Build();
+
+            Assert.AreEqual(domainModel.Id, populatedViewModel.Id);
+            Assert.AreEqual(domainModel.Name, populatedViewModel.Name);
+            CollectionAssert.Contains(populatedViewModel.NatoAgencies.SelectedValues.ToList(), domainModel.NatoAgencies.First().Id);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="UpdateOfficeSymbolViewModelBuilder.Build"/> correctly
+        /// populates <see cref="UpdateOfficeSymbolViewModel.NatoAgencies"/>.
+        /// </summary>
+        [TestMethod]
+        public void Build_PopulatedUnitOfWork_SetsNatoAgencies()
+        {
+            var builder = new UpdateOfficeSymbolViewModelBuilder(OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkObject());
+            builder.SetViewModel(new UpdateOfficeSymbolViewModel());
+
+            var populatedViewModel = builder.Build();
+
+            var listItems = populatedViewModel.NatoAgencies.AvailableChoices.Select(selectListItem => selectListItem.Text).ToList();
+            CollectionAssert.Contains(listItems, NatoAgencyModels.GetValidNatoAgency().Name);
+        }
     }
 }
