@@ -1,10 +1,13 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
 {
@@ -102,6 +105,37 @@ namespace Nato.Cms.App.Web.Tests.Models.OfficeSymbols
             var updatedOfficeSymbol = builder.Build();
 
             Assert.AreEqual(viewModel.Name, updatedOfficeSymbol.Name);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="UpdateOfficeSymbolDomainModelBuilder.Build"/> updates the
+        /// <see cref="OfficeSymbol.NatoAgencies"/> property.
+        /// </summary>
+        [TestMethod]
+        public void Build_ValidViewModel_UpdatesAgencies()
+        {
+            // Create a new agency that the symbol will be updated to use.
+            var newNatoAgency = NatoAgencyModels.GetValidNatoAgency(2);
+            newNatoAgency.Name = "New Agency";
+
+            // Create repository with new agency and add update mock unit of work to use it.
+            var newNatoAgencyRepository = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(new[] { newNatoAgency });
+            var unitOfWorkMock = OfficeSymbolBuilderTestShared.GetPreparedUnitOfWorkMock();
+            unitOfWorkMock.RegisterMockRepository(newNatoAgencyRepository.Object);
+
+            // Update the view model to use the agency created above.
+            var viewModel = GetValidViewModel();
+            viewModel.NatoAgencies.SelectedValuesString = $"{newNatoAgency.Id}";
+
+            // Build the updated domain model.
+            var builder = new UpdateOfficeSymbolDomainModelBuilder(unitOfWorkMock.Object);
+            builder.SetViewModel(viewModel);
+            var updatedOfficeSymbol = builder.Build();
+
+            // Assert that there is only the new agency (existing agencies should be removed).
+            Assert.AreEqual(1, updatedOfficeSymbol.NatoAgencies.Count);
+            CollectionAssert.Contains(updatedOfficeSymbol.NatoAgencies.ToList(), newNatoAgency);
         }
 
         /// <summary>
