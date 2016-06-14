@@ -19,25 +19,26 @@
 {
     @Html.AntiForgeryToken()
     <input type="hidden" name="id" id="selectedGroup" />
-        <table class="table sortable-table table-middle">
-            <thead>
+    
+    <table class="table sortable-table table-middle table-hover">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th style="width: 300px;" class="dt-no-sort"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var group in Model)
+            {
                 <tr>
-                    <th>Name</th>
-                    <th style="width: 300px;" class="dt-no-sort"></th>
+                    <td>@Html.DisplayName(group.Name)</td>
+                    <td class="text-right">
+                        <button type="button" value="@group.Id" data-toggle="modal" data-target="#confirm-submit" data-group-name="@group.Name" class="btn btn-sm btn-primary activateGroup">Activate</button>
+                    </td>
                 </tr>
-            </thead>
-            <tbody>
-                @foreach (var group in Model)
-                {
-                    <tr>
-                        <td>@Html.DisplayName(group.Name)</td>
-                        <td style="text-align: right;">
-                            <button type="button" value="@group.Id" data-toggle="modal" data-target="#confirm-submit" data-group-name="@group.Name" class="btn btn-primary activateGroup">Activate</button>
-                        </td>
-                    </tr>
-                }
-            </tbody>
-        </table>
+            }
+        </tbody>
+    </table>
 }
 
 <div class="modal fade" id="confirm-submit" tabindex="-1" role="dialog" aria-hidden="true">
