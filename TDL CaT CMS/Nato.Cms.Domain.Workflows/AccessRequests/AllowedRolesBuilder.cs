@@ -6,6 +6,8 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -80,14 +82,38 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>Allowed roles for the access request.</returns>
         private IEnumerable<Role> GetNatoRoles()
         {
-            IEnumerable<Role> allowedRoles = new[] { Role.NatoUser };
+            IEnumerable<Role> allowedRoles = new List<Role>();
 
-            if (_accessRequest.OrganisationId == (int)NatoOrganisations.NHQC3S)
+            if (_accessRequest.OrganisationId.HasValue)
             {
-                allowedRoles = GetNhqc3sRoles();
+                if (_accessRequest.OrganisationId == (int)NatoOrganisations.NHQC3S)
+                {
+                    allowedRoles = GetNhqc3sRoles();
+                }
+                else
+                {
+                    var organisation = GetNatoAgency(_accessRequest.OrganisationId.Value);
+                    if (organisation != null)
+                    {
+                        allowedRoles = AccessRequestNatoAgencyWorkflow.GetAvailableRoles();
+                    }
+                }
             }
 
             return allowedRoles;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="NatoAgency"/>, using the unique identifier provided.
+        /// </summary>
+        /// <param name="organisationId">Id of the organisation to retrieve.</param>
+        /// <returns><see cref="NatoAgency"/> of the unique identifier provided, or null if it does not exist.</returns>
+        private NatoAgency GetNatoAgency(int organisationId)
+        {
+            return _unitOfWork
+                .GetRepository<NatoAgency>()
+                .Get()
+                .SingleOrDefault(agency => agency.Id == organisationId);
         }
 
         /// <summary>

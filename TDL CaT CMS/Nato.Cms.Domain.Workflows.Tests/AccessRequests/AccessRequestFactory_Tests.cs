@@ -5,6 +5,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
@@ -101,7 +102,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
         /// <summary>
         /// Ensures that an access request for a user returns the <see cref="AccessRequestIndustryWorkflow"/> work flow when passed to
-        /// <see cref="AccessRequestFactory.GetWorkflowFromAccessRequest(IAccessRequest, Repositories.UnitOfWork, IUrlService, IMailHandler)"/>.
+        /// <see cref="AccessRequestWorkflowFactory.GetWorkflowFromAccessRequest(IAccessRequest, Repositories.UnitOfWork, IUrlService, IMailHandler)"/>.
         /// </summary>
         [TestMethod]
         public void GetWorkflowFromAccessRequest_GivenIndustryAccessRequest_ReturnsIndustryWorflow()
@@ -117,7 +118,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
         /// <summary>
         /// Ensures that a pending account for an <see cref="Statuses.Industry"/> request returns the <see cref="AccessRequestIndustryWorkflow"/> work flow when
-        /// passed to <see cref="AccessRequestFactory.GetWorkflowForAccount(Account, Repositories.UnitOfWork, IUrlService, IMailHandler)"/>.
+        /// passed to <see cref="AccessRequestWorkflowFactory.GetWorkflowForAccount(Account, Repositories.UnitOfWork, IUrlService, IMailHandler)"/>.
         /// </summary>
         [TestMethod]
         public void GetWorkflowForAccount_GivenIndustryAccount_ReturnsIndustryWorfklow()
@@ -156,8 +157,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork().Object;
             var mockUrlService = new Mock<IUrlService>().Object;
             var mailHandler = new Mock<IMailHandler>().Object;
+            var workflowFactory = new AccessRequestWorkflowFactory(
+                mockUnitOfWork,
+                mockUrlService,
+                mailHandler);
 
-            return AccessRequestFactory.GetWorkflowFromAccessRequest(model, mockUnitOfWork, mockUrlService, mailHandler);
+            return workflowFactory.GetWorkflowFromAccessRequest(model);
         }
 
         /// <summary>
@@ -169,12 +174,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var mockUrlService = new Mock<IUrlService>().Object;
             var mailHandler = new Mock<IMailHandler>().Object;
-
-            return AccessRequestFactory.GetWorkflowForAccount(
-                account,
+            var workflowFactory = new AccessRequestWorkflowFactory(
                 UnitOfWorkMocker.MockUnitOfWork().Object,
                 mockUrlService,
                 mailHandler);
+
+            return workflowFactory.GetWorkflowForAccount(account);
         }
 
         /// <summary>

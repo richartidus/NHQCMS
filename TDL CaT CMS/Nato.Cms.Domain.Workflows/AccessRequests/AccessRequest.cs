@@ -243,7 +243,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             State = user.State;
             ZipCode = user.ZipCode;
             CountryId = user.Country.Id;
-            OrganisationId = (int?)user.NatoOrganisation;
+            OrganisationId = user.OrganisationId;
             OfficeSymbolId = user.OfficeSymbol?.Id;
             AssociatedBodyId = user.AssociatedBody?.Id;
             NatoAgencyId = user.NatoAgency?.Id;
