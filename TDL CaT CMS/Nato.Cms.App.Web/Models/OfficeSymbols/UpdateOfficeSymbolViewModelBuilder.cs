@@ -32,6 +32,11 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         public UpdateOfficeSymbolViewModelBuilder(UnitOfWork unitOfWork)
         {
+            if (unitOfWork == null)
+            {
+                throw new ArgumentNullException(nameof(unitOfWork));
+            }
+
             _unitOfWork = unitOfWork;
         }
 
