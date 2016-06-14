@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Filters
             var currentUser = unitOfWork.GetRepository<User>()
                 .GetByUsername(filterContext.HttpContext.User.Identity.Name);
 
-            if (currentUser == null | !currentUser.IsNatoHqStaff())
+            if (currentUser == null || !currentUser.IsNatoHqStaff())
             {
                 var errorAlert = new ErrorAlertView
                 {
