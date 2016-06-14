@@ -7,19 +7,14 @@
 @section Styles{
     @Styles.Render("~/Content/DataTables-Bootstrap")
 }
-<div class="row-fluid">
-    <div class="col-md-12">
-        <h2>@ViewBag.Title</h2>
-    </div>
+
+<h2>@ViewBag.Title</h2>
+
+<div class="alert alert-info" role="alert">
+    <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+    <span>Activating a group will make you the Group Manager of the group.</span>
 </div>
-<div class="row-fluid">
-    <div class="col-md-12">
-        <div class="alert alert-info" role="alert">
-            <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-            <span>Activating a group will make you the Group Manager of the group.</span>
-        </div>
-    </div>
-</div>
+
 @using (Html.BeginForm("Activate", "Group", null, FormMethod.Post, new { Id = "activateForm" }))
 {
     @Html.AntiForgeryToken()
