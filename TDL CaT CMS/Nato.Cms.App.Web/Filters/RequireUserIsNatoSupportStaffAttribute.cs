@@ -9,7 +9,7 @@ using Ninject;
 namespace Nato.Cms.App.Web.Filters
 {
     /// <summary>
-    /// Atribute for verifying that the current user is a Support Staff user.
+    /// Attribute for verifying that the current user is a Support Staff user.
     /// </summary>
     public class RequireUserIsNatoSupportStaffAttribute : AuthorizeAttribute
     {
