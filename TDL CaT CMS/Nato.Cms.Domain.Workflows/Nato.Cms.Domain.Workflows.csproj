@@ -62,6 +62,7 @@
     <Compile Include="AccessRequests\Workflows\AccessRequestBaseWorkflow.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestIndustryWorkflow.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestNatoAgencyWorkflow.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestNatoBodyWorkflow.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestNhqc3sWorkflow.cs" />
     <Compile Include="AccessRequests\AllowedRolesBuilder.cs" />
     <Compile Include="AccessRequests\Exceptions\InvalidRoleException.cs" />
