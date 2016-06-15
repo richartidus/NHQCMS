@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Tests
             var result = controller.JoinList() as ViewResult;
 
             Assert.AreEqual("JoinList", result.ViewName);
-            Assert.IsInstanceOfType(result.Model, typeof(IEnumerable<JoinGroupListViewModel>));
+            Assert.IsInstanceOfType(result.Model, typeof(JoinGroupViewModel));
         }
 
         /// <summary>

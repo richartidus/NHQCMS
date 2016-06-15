@@ -5,13 +5,24 @@ using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.DgwmDocumentMappers
 {
+    /// <summary>
+    /// SharePoint mapper for the <see cref="ImstamDocumentContentType"/>.
+    /// </summary>
     public class ImstamDocumentMetadataMapper : BaseDgwmDocumentMetadataMapper<ImstamDocumentContentType>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ImstamDocumentMetadataMapper"/> class.
+        /// </summary>
+        /// <param name="revision">Revision to get data from.</param>
+        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
         public ImstamDocumentMetadataMapper(Revision revision, File sharePointFile)
             : base(revision, new ImstamDocumentContentType(sharePointFile))
         {
         }
 
+        /// <summary>
+        /// Updates metadata that is not included in the base mapper.
+        /// </summary>
         protected override void UpdateAdditionalMetadata()
         {
             var imstamDocument = Revision.Document as ImstamDocument;
@@ -23,12 +34,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             }
 
             ContentTypeInstance.DocumentNumber = imstamDocument.DocumentNumber;
-            ContentTypeInstance.ActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}",
-                imstamDocument.ActionOfficer.NatoRankTitle.Name,
-                imstamDocument.ActionOfficer.FirstName[0],
-                imstamDocument.ActionOfficer.LastName,
-                imstamDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
+            ContentTypeInstance.ActionOfficerName = imstamDocument.FormattedActionOfficers();
             ContentTypeInstance.Addressee = imstamDocument.Addressee;
             ContentTypeInstance.DocumentReferences = "Insert references here...";
             ContentTypeInstance.SignatureBlock = "Insert signature here...";

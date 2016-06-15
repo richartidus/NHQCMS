@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.NewDocument
@@ -23,16 +24,10 @@ namespace Nato.Cms.App.Web.Models.NewDocument
         public SelectList ValidYears { get; set; }
 
         /// <summary>
-        /// Id of the action officer
+        /// Gets the database ID of the selected action officers.
         /// </summary>
-        [Required]
-        [DisplayName("Action Officer")]
-        public int? ActionOfficerId { get; set; }
-
-        /// <summary>
-        /// Available action officers
-        /// </summary>
-        public SelectList ActionOfficers { get; set; }
+        [DisplayName("Action Officers")]
+        public MultipleChoiceSelectListModel ActionOfficers { get; set; } = new MultipleChoiceSelectListModel();
 
         /// <summary>
         /// Date when comment or silence is due

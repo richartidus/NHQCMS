@@ -1,12 +1,13 @@
-﻿using System.Web.Mvc;
+﻿using System.Linq;
+using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
-using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.Exceptions;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -41,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var symbols = GetRepository<OfficeSymbol>().Get();
+            var symbols = GetRepository<OfficeSymbol>().Get().Select(symbol => new OfficeSymbolViewModel(symbol));
             return View(symbols);
         }
 
@@ -52,7 +53,11 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            return View();
+            var viewModel = new NewOfficeSymbolViewModelBuilder(UnitOfWork)
+                .SetViewModel(new NewOfficeSymbolViewModel())
+                .Build();
+
+            return View(viewModel);
         }
 
         /// <summary>
@@ -64,13 +69,66 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New(NewOfficeSymbolViewModel viewModel)
         {
-            ActionResult result = View(viewModel);
+            ActionResult result = View(new NewOfficeSymbolViewModelBuilder(UnitOfWork)
+                .SetViewModel(viewModel)
+                .Build());
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    _officeSymbolService.Save(viewModel.ToDomainModel());
+                    var domainModel = new NewOfficeSymbolDomainModelBuilder(UnitOfWork)
+                        .SetViewModel(viewModel)
+                        .Build();
+                    _officeSymbolService.Save(domainModel);
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException modelInvalidException)
+                {
+                    ModelState.AddModelErrors(modelInvalidException.ModelErrors);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the view to update an <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="id">Database ID of the office symbol to update.</param>
+        /// <returns>Form to update the symbol.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var officeSymbol = _officeSymbolService.GetActiveSymbol(id);
+            var updateViewModel = new UpdateOfficeSymbolViewModelBuilder(UnitOfWork)
+                .SetDomainModel(officeSymbol)
+                .Build();
+
+            return View(updateViewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="viewModel">Details to update the symbol with.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(UpdateOfficeSymbolViewModel viewModel)
+        {
+            ActionResult result = View(new UpdateOfficeSymbolViewModelBuilder(UnitOfWork)
+                .SetViewModel(viewModel)
+                .Build());
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var domainModel = new UpdateOfficeSymbolDomainModelBuilder(UnitOfWork)
+                        .SetViewModel(viewModel)
+                        .Build();
+                    _officeSymbolService.Save(domainModel);
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException modelInvalidException)
@@ -110,52 +168,17 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the view to update an <see cref="OfficeSymbol"/>.
-        /// </summary>
-        /// <param name="id">Database ID of the office symbol to update.</param>
-        /// <returns>Form to update the symbol.</returns>
-        [HttpGet]
-        public ActionResult Update(int id)
-        {
-            var officeSymbol = _officeSymbolService.GetActiveSymbol(id);
-            return View(new UpdateOfficeSymbolViewModel(officeSymbol));
-        }
-
-        /// <summary>
-        /// Processes a request to update an <see cref="OfficeSymbol"/>.
-        /// </summary>
-        /// <param name="viewModel">Details to update the symbol with.</param>
-        /// <returns>Redirect to index on success, view with errors on failure.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Update(UpdateOfficeSymbolViewModel viewModel)
-        {
-            ActionResult result = View(viewModel);
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _officeSymbolService.Save(viewModel.ToDomainModel());
-                    result = RedirectToAction("Index");
-                }
-                catch (ModelInvalidException modelInvalidException)
-                {
-                    ModelState.AddModelErrors(modelInvalidException.ModelErrors);
-                }
-            }
-
-            return result;
-        }
-
-        /// <summary>
         /// Gets a list of all archived <see cref="OfficeSymbol"/>.
         /// </summary>
         /// <returns>View containing table of results.</returns>
         [HttpGet]
         public ActionResult Archived()
         {
-            return View(_officeSymbolService.GetInactiveSymbols());
+            var archivedSymbols = _officeSymbolService
+                .GetInactiveSymbols()
+                .Select(archivedSymbol => new OfficeSymbolViewModel(archivedSymbol));
+
+            return View(archivedSymbols);
         }
 
         /// <summary>

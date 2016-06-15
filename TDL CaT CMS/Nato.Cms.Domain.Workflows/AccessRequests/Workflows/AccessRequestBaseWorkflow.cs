@@ -1,6 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -8,7 +12,7 @@ using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 
-namespace Nato.Cms.Domain.Workflows.AccessRequests
+namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 {
     /// <summary>
     /// Base work flow that contains common logic to all work flows.
@@ -148,6 +152,70 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             };
 
             return userModel;
+        }
+
+        /// <summary>
+        /// Checks if the passed user can approve or activate the request.
+        /// </summary>
+        /// <param name="invoker">
+        /// The user performing the action.
+        /// </param>
+        /// <param name="requiredRole">
+        /// The role the invoker needs to have.
+        /// </param>
+        protected void CheckInvokerCanPerformAction(User invoker, Role requiredRole)
+        {
+            var participatingEntityId = GetInvokerRequiredEntityId(requiredRole);
+
+            var hasValidRole = GetApprovalAccounts(
+                requiredRole,
+                Account.Group,
+                participatingEntityId).Select(account => account.User).Contains(invoker);
+            if (!hasValidRole)
+            {
+                throw new UnauthorizedAccessException("Invoker does not have the required role.");
+            }
+        }
+
+        /// <summary>
+        /// Gets accounts that can approve/activate a request.
+        /// </summary>
+        /// <param name="userType">The role the user needs to be able to approve this request.</param>
+        /// <param name="group">The group the user needs to be in.</param>
+        /// <param name="participatingEntityId">ID of participating entity the user needs to be within (if any).</param>
+        /// <returns>List of accounts that meet the passed criteria.</returns>
+        protected IEnumerable<Account> GetApprovalAccounts(Role userType, Group group, int? participatingEntityId = null)
+        {
+            var accounts = UnitOfWork.GetRepository<Account>().Get(
+                account =>
+                    account.Group.Id == group.Id
+                    && account.Role == userType
+                    && account.Status == Account.AccountStatus.Activated);
+
+            if (userType.IsHeadOfDelegation())
+            {
+                accounts = accounts.Where(account => account.User.GetParticipatingEntity().Id == participatingEntityId);
+            }
+
+            return accounts;
+        }
+
+        /// <summary>
+        /// Gets the participating entity an invoker needs to perform an action.
+        /// </summary>
+        /// <param name="requiredRole">The role that the invoker needs to have.</param>
+        /// <returns>ID of the participating entity the invoker needs or null if the invoker does not require a participating entity.</returns>
+        private int? GetInvokerRequiredEntityId(Role requiredRole)
+        {
+            int? requiredParticipatingEntityId = null;
+
+            // If the required role is a Group Manager, the participating entity is null as any Group Manager can approve a user.
+            if (requiredRole != Role.GroupManager)
+            {
+                requiredParticipatingEntityId = User.GetParticipatingEntity().Id;
+            }
+
+            return requiredParticipatingEntityId;
         }
 
         /// <summary>
@@ -325,6 +393,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         protected abstract Account GetAccountFromRequestAndUser(IAccessRequest request);
 
         /// <summary>
+        /// Gets the pending status to use for the passed group and entity ID.
+        /// </summary>
+        /// <param name="request">The access request to determine the pending status for.</param>
+        /// <param name="group">The group the account is for.</param>
+        /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
+        protected abstract Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group);
+
+        /// <summary>
         /// Gets the role of the new account from the passed request.
         /// </summary>
         /// <param name="request">The request to determine the role from.</param>
@@ -424,16 +500,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             return request.Status == Statuses.NATO && request.OrganisationId == (int)NatoOrganisations.NHQC3S;
         }
-
-        /// <summary>
-        /// Gets the pending status to use for the passed group and entity ID.
-        /// </summary>
-        /// <param name="request">The access request to determine the pending status for.</param>
-        /// <param name="group">The group the account is for.</param>
-        /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
-        protected abstract Account.AccountStatus GetPendingStatus(
-            IAccessRequest request,
-            Group group);
 
         /// <summary>
         /// Checks if the request account has the passed status.

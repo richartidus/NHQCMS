@@ -1,7 +1,7 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Domain.Workflows.AccessRequests
+namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 {
     /// <summary>
     /// Interfaces for access request work flows.

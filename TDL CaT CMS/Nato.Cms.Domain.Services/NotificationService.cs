@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Services
 {
@@ -378,7 +378,7 @@ namespace Nato.Cms.Domain.Services
                 account =>
                     account.Group.Id == associatedGroup.Id
                     && account.Status == Account.AccountStatus.Activated
-                    && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation))
+                    && account.Role.IsHeadOfDelegation())
                 .Select(account => account.User).ToList();
 
             return usersInGroup;

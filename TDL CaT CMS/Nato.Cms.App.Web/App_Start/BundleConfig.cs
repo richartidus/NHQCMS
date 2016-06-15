@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(
                 new StyleBundle("~/Content/css").IncludeWithCssRewriteUrlTransform(
-                    "~/Content/site.css"));
+                    "~/Content/site.css", "~/Content/notifications.css"));
 
             bundles.Add(
                 new ScriptBundle("~/bundles/formatter").Include(

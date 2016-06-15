@@ -1,11 +1,12 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Workflows.AccessRequests;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -16,61 +17,61 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     public class AccessRequestFactory_Tests
     {
         /// <summary>
-        /// Ensures that an access request for a user returns the User/HoD work flow when passed to GetWorkflowFromAccessRequest().
+        /// Ensures that an access request for a user returns <see cref="AccessRequestNationalWorkflow"/> when passed to GetWorkflowFromAccessRequest().
         /// </summary>
         [TestMethod]
-        public void GetWorkflowUserRequestReturnsUserHodWorkflow_Test()
+        public void GetWorkflowUserRequestReturnsNationalWorkflow_Test()
         {
             var model = GetValidUserRequest(Statuses.National);
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
 
-            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestNationalWorkflow));
         }
 
         /// <summary>
-        /// Ensures that a pending account for a user with the <see cref="Statuses.National"/> status returns the User/HoD work flow when passed to GetWorkflowFromAccount().
+        /// Ensures that a pending account for a user with the <see cref="Statuses.National"/> status returns the <see cref="AccessRequestNationalWorkflow"/> when passed to GetWorkflowFromAccount().
         /// </summary>
         [TestMethod]
-        public void GetWorkflowUserAccountReturnsUserHodWorkflow_Test()
+        public void GetWorkflowUserAccountReturnsNationalWorkflow_Test()
         {
             var account = GetValidUserAccount(Statuses.National);
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
 
-            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestNationalWorkflow));
         }
 
         /// <summary>
-        /// Ensures that an access request for a HoD returns the User/HoD work flow when passed to GetWorkflowFromAccessRequest().
+        /// Ensures that an access request for a HoD returns the <see cref="AccessRequestNationalWorkflow"/> when passed to GetWorkflowFromAccessRequest().
         /// </summary>
         [TestMethod]
-        public void GetWorkflowHodRequestReturnsUserHodWorkflow_Test()
+        public void GetWorkflowHodRequestReturnsNationalWorkflow_Test()
         {
             var model = GetValidUserRequest(Statuses.National);
             model.UserType = Role.NatoHeadOfDelegation;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
 
-            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestNationalWorkflow));
         }
 
         /// <summary>
-        /// Ensures that a pending account for a <see cref="Statuses.National"/> status HoD returns the User/HoD work flow when passed to GetWorkflowFromAccount().
+        /// Ensures that a pending account for a <see cref="Statuses.National"/> status HoD returns <see cref="AccessRequestNationalWorkflow"/> when passed to GetWorkflowFromAccount().
         /// </summary>
         [TestMethod]
-        public void GetWorkflowHodAccountReturnsUserHodWorkflow_Test()
+        public void GetWorkflowHodAccountReturnsNationalWorkflow_Test()
         {
             var account = GetValidUserAccount(Statuses.National);
             account.Role = Role.NatoHeadOfDelegation;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
 
-            Assert.IsInstanceOfType(workflow, typeof(AccessRequestUserHodWorkflow));
+            Assert.IsInstanceOfType(workflow, typeof(AccessRequestNationalWorkflow));
         }
 
         /// <summary>
-        /// Ensures that an access request for a HoD returns the User/HoD work flow when passed to GetWorkflowFromAccessRequest().
+        /// Ensures that an access request for a HoD returns the NHQC3S work flow when passed to GetWorkflowFromAccessRequest().
         /// </summary>
         [TestMethod]
         public void GetWorkflowNhqc3sRequestReturnsNhqc3sWorkflow_Test()
@@ -88,7 +89,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Ensures that a pending account for a support staff request returns the NHQC3S work flow when passed to GetWorkflowFromAccount().
         /// </summary>
         [TestMethod]
-        public void GetWorkflowNhqc3sAccountReturnsUserHodWorkflow_Test()
+        public void GetWorkflowNhqc3sAccountReturnsNhqc3sWorkflow_Test()
         {
             var account = GetValidUserAccount(Statuses.National);
             account.Role = Role.GroupManager;
@@ -101,7 +102,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
         /// <summary>
         /// Ensures that an access request for a user returns the <see cref="AccessRequestIndustryWorkflow"/> work flow when passed to
-        /// <see cref="AccessRequestFactory.GetWorkflowFromAccessRequest(IAccessRequest, Repositories.UnitOfWork, IUrlService, IMailHandler)"/>.
+        /// <see cref="AccessRequestWorkflowFactory.GetWorkflowFromAccessRequest(IAccessRequest, Repositories.UnitOfWork, IUrlService, IMailHandler)"/>.
         /// </summary>
         [TestMethod]
         public void GetWorkflowFromAccessRequest_GivenIndustryAccessRequest_ReturnsIndustryWorflow()
@@ -117,7 +118,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
         /// <summary>
         /// Ensures that a pending account for an <see cref="Statuses.Industry"/> request returns the <see cref="AccessRequestIndustryWorkflow"/> work flow when
-        /// passed to <see cref="AccessRequestFactory.GetWorkflowForAccount(Account, Repositories.UnitOfWork, IUrlService, IMailHandler)"/>.
+        /// passed to <see cref="AccessRequestWorkflowFactory.GetWorkflowForAccount(Account, Repositories.UnitOfWork, IUrlService, IMailHandler)"/>.
         /// </summary>
         [TestMethod]
         public void GetWorkflowForAccount_GivenIndustryAccount_ReturnsIndustryWorfklow()
@@ -156,8 +157,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork().Object;
             var mockUrlService = new Mock<IUrlService>().Object;
             var mailHandler = new Mock<IMailHandler>().Object;
+            var workflowFactory = new AccessRequestWorkflowFactory(
+                mockUnitOfWork,
+                mockUrlService,
+                mailHandler);
 
-            return AccessRequestFactory.GetWorkflowFromAccessRequest(model, mockUnitOfWork, mockUrlService, mailHandler);
+            return workflowFactory.GetWorkflowFromAccessRequest(model);
         }
 
         /// <summary>
@@ -169,12 +174,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var mockUrlService = new Mock<IUrlService>().Object;
             var mailHandler = new Mock<IMailHandler>().Object;
-
-            return AccessRequestFactory.GetWorkflowForAccount(
-                account,
+            var workflowFactory = new AccessRequestWorkflowFactory(
                 UnitOfWorkMocker.MockUnitOfWork().Object,
                 mockUrlService,
                 mailHandler);
+
+            return workflowFactory.GetWorkflowForAccount(account);
         }
 
         /// <summary>

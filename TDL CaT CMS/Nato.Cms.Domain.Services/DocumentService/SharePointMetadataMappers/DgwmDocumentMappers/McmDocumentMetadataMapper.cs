@@ -5,13 +5,24 @@ using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.DgwmDocumentMappers
 {
+    /// <summary>
+    /// SharePoint mapper for the <see cref="McmDocumentContentType"/>.
+    /// </summary>
     public class McmDocumentMetadataMapper : BaseDgwmDocumentMetadataMapper<McmDocumentContentType>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="McmDocumentMetadataMapper"/> class.
+        /// </summary>
+        /// <param name="revision">Revision to get data from.</param>
+        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
         public McmDocumentMetadataMapper(Revision revision, File sharePointFile)
             : base(revision, new McmDocumentContentType(sharePointFile))
         {
         }
 
+        /// <summary>
+        /// Updates metadata that is not included in the base mapper.
+        /// </summary>
         protected override void UpdateAdditionalMetadata()
         {
             var mcmDocument = Revision.Document as McmDocument;
@@ -28,12 +39,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             ContentTypeInstance.DocumentAnnexes = "Insert annexes here...";
             ContentTypeInstance.DocumentEnclosures = "Insert enclosures here...";
             ContentTypeInstance.CopyTo = "Insert copy to here...";
-            ContentTypeInstance.ActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}",
-                mcmDocument.ActionOfficer.NatoRankTitle.Name,
-                mcmDocument.ActionOfficer.FirstName[0],
-                mcmDocument.ActionOfficer.LastName,
-                mcmDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
+            ContentTypeInstance.ActionOfficerName = mcmDocument.FormattedActionOfficers();
         }
     }
 }

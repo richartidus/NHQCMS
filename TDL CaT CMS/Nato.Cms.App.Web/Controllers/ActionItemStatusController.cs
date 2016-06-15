@@ -465,6 +465,10 @@ namespace Nato.Cms.App.Web.Controllers
             actionItemsForMeeting = actionItemsForMeeting.Where(ai => (ai.AgendaItemId == null) == meetingHasRecord);
 
             var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting, currentMeeting);
+            var userParticipatingEntity = GetCurrentUser().GetParticipatingEntity();
+            actionItemListViewModel.ActionItems = actionItemListViewModel.ActionItems
+                .Where(actionItem => actionItem.IncludedActionees.Any(actionee => actionee.Id == userParticipatingEntity.Id)
+                || actionItem.ExemptActionees.Any(actionee => actionee.Id == userParticipatingEntity.Id));
 
             if (currentMeeting != null)
             {

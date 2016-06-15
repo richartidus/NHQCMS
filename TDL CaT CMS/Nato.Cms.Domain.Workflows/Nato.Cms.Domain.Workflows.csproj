@@ -59,9 +59,10 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="AccessRequests\AccessRequestBaseWorkflow.cs" />
-    <Compile Include="AccessRequests\AccessRequestIndustryWorkflow.cs" />
-    <Compile Include="AccessRequests\AccessRequestNhqc3sWorkflow.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestBaseWorkflow.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestIndustryWorkflow.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestNatoAgencyWorkflow.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestNhqc3sWorkflow.cs" />
     <Compile Include="AccessRequests\AllowedRolesBuilder.cs" />
     <Compile Include="AccessRequests\Exceptions\InvalidRoleException.cs" />
     <Compile Include="AccessRequests\Exceptions\InvalidAccountStatusException.cs" />
@@ -74,9 +75,9 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="AccessRequests\AccessRequest.cs" />
     <Compile Include="AccessRequests\IAccessRequest.cs" />
-    <Compile Include="AccessRequests\IAccessRequestWorkflow.cs" />
-    <Compile Include="AccessRequests\AccessRequestFactory.cs" />
-    <Compile Include="AccessRequests\AccessRequestUserHodWorkflow.cs" />
+    <Compile Include="AccessRequests\Workflows\IAccessRequestWorkflow.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestWorkflowFactory.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestNationalWorkflow.cs" />
     <Compile Include="AccessRequests\AccessRequestValidator.cs" />
     <Compile Include="AccessRequests\AccessRequestValidationResult.cs" />
   </ItemGroup>

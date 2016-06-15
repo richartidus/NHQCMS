@@ -1,13 +1,15 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Workflows.AccessRequests;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -17,6 +19,20 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     [TestClass]
     public class AllowedRolesBuilderTests
     {
+        /// <summary>
+        /// Unit of work for accessing the database.
+        /// </summary>
+        private Mock<UnitOfWork> _unitOfWork;
+
+        /// <summary>
+        /// Ran on test initialization.
+        /// </summary>
+        [TestInitialize]
+        public void OnTestInitialize()
+        {
+            _unitOfWork = new Mock<UnitOfWork>();
+        }
+
         /// <summary>
         /// Ensures that <see cref="AllowedRolesBuilder.Build"/> returns no
         /// roles if a blank or new request object is provided.
@@ -110,15 +126,20 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
         /// <summary>
         /// Ensures that <see cref="AllowedRolesBuilder.Build"/> returns the
-        /// User role if the request is for NATO (not NHQC3S).
+        /// User role if the request is for a NATO Agency organisation (not NHQC3S).
         /// </summary>
         [TestMethod]
-        public void Build_NatoRequest_OnlyUser()
+        public void Build_NatoRequestForNatoAgency_OnlyUser()
         {
+            var natoAgency = NatoAgencyModels.GetValidNatoAgency();
+            var natoRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(new NatoAgency[] { natoAgency });
+            _unitOfWork.RegisterMockRepository(natoRepo.Object);
             var request = new AccessRequest
             {
-                Status = Statuses.NATO
+                Status = Statuses.NATO,
+                OrganisationId = natoAgency.Id
             };
+
             var builder = GetBuilderWithRepositories();
 
             var allowedRoles = builder
@@ -238,7 +259,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <param name="nationRepository">Repository to use as the mock nation repository.</param>
         /// <param name="supportStaffRepository">Repository to use as the mock support staff repository.</param>
         /// <returns>Builder with sample repositories.</returns>
-        private static AllowedRolesBuilder GetBuilderWithRepositories(
+        private AllowedRolesBuilder GetBuilderWithRepositories(
             GenericRepository<Group> groupRepository = null,
             GenericRepository<Nation> nationRepository = null,
             GenericRepository<SupportStaff> supportStaffRepository = null)
@@ -261,7 +282,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                     new[] { DocumentOwnerModels.GetValidSupportStaff() }).Object;
             }
 
-            return new AllowedRolesBuilder(groupRepository, nationRepository, supportStaffRepository);
+            _unitOfWork.RegisterMockRepository(groupRepository);
+            _unitOfWork.RegisterMockRepository(nationRepository);
+            _unitOfWork.RegisterMockRepository(supportStaffRepository);
+
+            return new AllowedRolesBuilder(_unitOfWork.Object);
         }
     }
 }

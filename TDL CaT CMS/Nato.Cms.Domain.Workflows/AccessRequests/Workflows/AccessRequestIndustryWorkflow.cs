@@ -9,7 +9,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 
-namespace Nato.Cms.Domain.Workflows.AccessRequests
+namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 {
     /// <summary>
     /// Work flow for dealing with access requests for <see cref="Statuses.Industry"/> users.
@@ -84,11 +84,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                      user,
                      Account.Group,
                      Notification.Categories.Action,
-                     string.Format(
-                         "A new access request for the group {0} has been submitted by {1} {2}.",
-                         Account.Group.Name,
-                         User.FirstName,
-                         User.LastName),
+                     $"A new access request for the group {Account.Group.Name} has been submitted by {User.FullName}.",
                      "User",
                      "Pending");
             }
@@ -117,7 +113,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     userToNotify,
                     Account.Group,
                     Notification.Categories.Action,
-                    $"A Head of Delegation has approved {User.FirstName} {User.LastName}'s access request for the group {Account.Group.Name}. A manager must now activate or reject the access request.",
+                    $"A Head of Delegation has approved {User.FullName}'s access request for the group {Account.Group.Name}. A manager must now activate or reject the access request.",
                     "User",
                     "Pending");
             }
@@ -157,9 +153,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         protected override Account GetAccountFromRequestAndUser(IAccessRequest request)
         {
             var requestedGroup = default(Group);
-            if (request.GroupId != null)
+
+            if (request.GroupId.HasValue)
             {
-                requestedGroup = UnitOfWork.GetRepository<Group>().Get((int)request.GroupId);
+                requestedGroup = UnitOfWork.GetRepository<Group>().Get(request.GroupId.Value);
             }
             else
             {
@@ -185,7 +182,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="request">The access request to determine the pending status for.</param>
         /// <param name="group">The group the account is for.</param>
         /// <returns><see cref="Account.AccountStatus.AwaitingApproval"/>, as only HoD users can approve Industry users.</returns>
-        /// <remarks>If no HoD exists in the group, the Group Manager is notified.</remarks>
         protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
             return Account.AccountStatus.AwaitingApproval;
@@ -197,24 +193,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
         private void ManagerUpdateAccountUserType(Role? actualUserType)
         {
-            if (ManagerNeedsToSetActualUserType())
+            if (Account.Approved == false)
             {
                 if (actualUserType == null)
                 {
                     throw new ArgumentException("Actual role needs to be defined.");
                 }
 
-                Account.Role = GetNatoOrLimitedRole(User.Nationality, (Role)actualUserType);
+                Account.Role = GetNatoOrLimitedRole(User.Nationality, actualUserType.Value);
             }
-        }
-
-        /// <summary>
-        /// Checks to see if a HoD approved the request to verify that they were able to set an actual user type.
-        /// </summary>
-        /// <returns>True if a manager needs to set a user type, false if a HoD set a user type.</returns>
-        private bool ManagerNeedsToSetActualUserType()
-        {
-            return Account.Approved == false;
         }
 
         /// <summary>
@@ -255,58 +242,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                         groupManager,
                         group,
                         Notification.Categories.Action,
-                        $"{User.FirstName} {User.LastName}, of the participating entity {User.GetParticipatingEntity()}, has requested access for the group {group.Name}. No Head of Delegation users exists to approve the user. To " +
-                            $"approve the user, please add a suitable Head of Delegation.",
+                        $"{User.FullName}, of the participating entity {User.GetParticipatingEntity()}, has requested access for the group {group.Name}. No Head of Delegation users exists to approve the user. To approve the user, please add a suitable Head of Delegation.",
                         "User",
                         "Pending");
                 }
             }
-        }
-
-        /// <summary>
-        /// Checks if the passed user can approve or activate the request.
-        /// </summary>
-        /// <param name="invoker">
-        /// The user performing the action.
-        /// </param>
-        /// <param name="requiredRole">
-        /// The role the invoker needs to have.
-        /// </param>
-        private void CheckInvokerCanPerformAction(User invoker, Role requiredRole)
-        {
-            var participatingEntityId = invoker.GetParticipatingEntity().Id;
-
-            var hasValidRole = GetApprovalAccounts(
-                requiredRole,
-                Account.Group,
-                participatingEntityId).Select(account => account.User).Contains(invoker);
-            if (!hasValidRole)
-            {
-                throw new UnauthorizedAccessException("Invoker does not have the required role.");
-            }
-        }
-
-        /// <summary>
-        /// Gets accounts that can approve/activate a request.
-        /// </summary>
-        /// <param name="userType">The role the user needs to be able to approve this request.</param>
-        /// <param name="group">Group the user needs to be in.</param>
-        /// <param name="participatingEntityId">ID of participating entity the user needs to be within (if any).</param>
-        /// <returns>List of accounts that meet the passed criteria.</returns>
-        private IEnumerable<Account> GetApprovalAccounts(Role userType, Group group, int? participatingEntityId = null)
-        {
-            var accounts = UnitOfWork.GetRepository<Account>().Get(
-                account =>
-                    account.Group.Id == group.Id
-                    && account.Role == userType
-                    && account.Status == Account.AccountStatus.Activated);
-
-            if (userType == Role.NatoHeadOfDelegation || userType == Role.LimitedHeadOfDelegation)
-            {
-                accounts = accounts.Where(account => account.User.GetParticipatingEntity().Id == participatingEntityId);
-            }
-
-            return accounts;
         }
     }
 }

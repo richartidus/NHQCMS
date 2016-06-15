@@ -1,12 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -16,19 +17,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     public class AllowedRolesBuilder
     {
         /// <summary>
-        /// Repository to use for accessing <see cref="Group"/> models.
+        /// Unit of work for interaction with the database.
         /// </summary>
-        private readonly GenericRepository<Group> _groupRepository;
-
-        /// <summary>
-        /// Repository to use for accessing <see cref="Nation"/> models.
-        /// </summary>
-        private readonly GenericRepository<Nation> _nationRepository;
-
-        /// <summary>
-        /// Repository to use for accessing <see cref="SupportStaff"/> models.
-        /// </summary>
-        private readonly GenericRepository<SupportStaff> _supportStaffRepository;
+        private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
         /// The access request to get roles for.
@@ -38,17 +29,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Initializes a new instance of the <see cref="AllowedRolesBuilder"/> class.
         /// </summary>
-        /// <param name="groupRepository">Repository to use for accessing <see cref="Group"/> models.</param>
-        /// <param name="nationRepository">Repository to use for accessing <see cref="Nation"/> models.</param>
-        /// <param name="supportStaffRepository">Repository to use for accessing <see cref="SupportStaff"/> models.</param>
-        public AllowedRolesBuilder(
-            GenericRepository<Group> groupRepository,
-            GenericRepository<Nation> nationRepository,
-            GenericRepository<SupportStaff> supportStaffRepository)
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        public AllowedRolesBuilder(UnitOfWork unitOfWork)
         {
-            _groupRepository = groupRepository;
-            _nationRepository = nationRepository;
-            _supportStaffRepository = supportStaffRepository;
+            _unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -78,7 +62,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     allowedRoles = AccessRequestIndustryWorkflow.GetAvailableRoles();
                     break;
                 case Statuses.National:
-                    allowedRoles = GetNonNatoRoles();
+                    allowedRoles = AccessRequestNationalWorkflow.GetAvailableRoles(_unitOfWork, _accessRequest);
                     break;
                 case Statuses.NATO:
                     allowedRoles = GetNatoRoles();
@@ -98,14 +82,38 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>Allowed roles for the access request.</returns>
         private IEnumerable<Role> GetNatoRoles()
         {
-            IEnumerable<Role> allowedRoles = new[] { Role.NatoUser };
+            IEnumerable<Role> allowedRoles = new List<Role>();
 
-            if (_accessRequest.OrganisationId == (int)NatoOrganisations.NHQC3S)
+            if (_accessRequest.OrganisationId.HasValue)
             {
-                allowedRoles = GetNhqc3sRoles();
+                if (_accessRequest.OrganisationId == (int)NatoOrganisations.NHQC3S)
+                {
+                    allowedRoles = GetNhqc3sRoles();
+                }
+                else
+                {
+                    var organisation = GetNatoAgency(_accessRequest.OrganisationId.Value);
+                    if (organisation != null)
+                    {
+                        allowedRoles = AccessRequestNatoAgencyWorkflow.GetAvailableRoles();
+                    }
+                }
             }
 
             return allowedRoles;
+        }
+
+        /// <summary>
+        /// Retrieve the <see cref="NatoAgency"/>, using the unique identifier provided.
+        /// </summary>
+        /// <param name="organisationId">Id of the organisation to retrieve.</param>
+        /// <returns><see cref="NatoAgency"/> of the unique identifier provided, or null if it does not exist.</returns>
+        private NatoAgency GetNatoAgency(int organisationId)
+        {
+            return _unitOfWork
+                .GetRepository<NatoAgency>()
+                .Get()
+                .SingleOrDefault(agency => agency.Id == organisationId);
         }
 
         /// <summary>
@@ -119,8 +127,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
             if (_accessRequest.AssociatedBodyId.HasValue)
             {
-                var targetSupportStaffTeam = _supportStaffRepository.Get(_accessRequest.AssociatedBodyId.Value);
-                var targetGroup = _groupRepository.GetBySupportStaff(targetSupportStaffTeam);
+                var targetSupportStaffTeam = _unitOfWork.GetRepository<SupportStaff>().Get(_accessRequest.AssociatedBodyId.Value);
+                var targetGroup = _unitOfWork.GetRepository<Group>().GetBySupportStaff(targetSupportStaffTeam);
 
                 if (targetGroup.SupportStaffHasManager())
                 {
@@ -129,32 +137,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 else
                 {
                     allowedRoles = new[] { Role.GroupManager };
-                }
-            }
-
-            return allowedRoles;
-        }
-
-        /// <summary>
-        /// Gets roles for access requests where <see cref="IAccessRequest.Status"/> is non-NATO.
-        /// </summary>
-        /// <returns>Allowed roles for the access request.</returns>
-        private IEnumerable<Role> GetNonNatoRoles()
-        {
-            IEnumerable<Role> allowedRoles = new List<Role>();
-
-            if (_accessRequest.GroupId.HasValue)
-            {
-                var targetGroup = _groupRepository.Get(_accessRequest.GroupId.Value);
-                var targetNation = _nationRepository.Get(_accessRequest.NationId);
-
-                if (targetGroup.GetDocumentOwnersWithActiveHods().Contains(targetNation))
-                {
-                    allowedRoles = new[] { Role.NatoHeadOfDelegation, Role.NatoUser };
-                }
-                else
-                {
-                    allowedRoles = new[] { Role.NatoHeadOfDelegation };
                 }
             }
 

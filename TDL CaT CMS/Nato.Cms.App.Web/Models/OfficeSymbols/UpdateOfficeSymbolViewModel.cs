@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.OfficeSymbols
@@ -8,26 +10,6 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
     /// </summary>
     public class UpdateOfficeSymbolViewModel
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="UpdateOfficeSymbolViewModel"/> class.
-        /// </summary>
-        /// <param name="officeSymbol">Domain model being updated.</param>
-        public UpdateOfficeSymbolViewModel(OfficeSymbol officeSymbol)
-        {
-            Id = officeSymbol.Id;
-            Name = officeSymbol.Name;
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="UpdateOfficeSymbolViewModel"/> class.
-        /// </summary>
-        /// <remarks>
-        /// Parameterless constructor for MVC model binding.
-        /// </remarks>
-        public UpdateOfficeSymbolViewModel()
-        {
-        }
-
         /// <summary>
         /// Gets or sets database ID of the symbol to update.
         /// </summary>
@@ -47,12 +29,10 @@ namespace Nato.Cms.App.Web.Models.OfficeSymbols
         public string Name { get; set; }
 
         /// <summary>
-        /// Converts the view model to a domain model.
+        /// Gets or sets the <see cref="OfficeSymbol.NatoAgencies"/> associated with the symbol.
         /// </summary>
-        /// <returns>Domain model for the view model.</returns>
-        public OfficeSymbol ToDomainModel()
-        {
-            return new OfficeSymbol(Name, Id);
-        }
+        [DisplayName("Associated NATO Organisations")]
+        public MultipleChoiceSelectListModel NatoAgencies { get; set; }
+            = new MultipleChoiceSelectListModel();
     }
 }

@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -40,6 +41,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly RequestAccessService _requestAccessService;
 
         /// <summary>
+        /// Access request factory for generating access requests workflows.
+        /// </summary>
+        private readonly AccessRequestWorkflowFactory _accessRequestFactory;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="RequestAccessController"/> class.
         /// </summary>
         /// <param name="logger">Service for adding log entries.</param>
@@ -53,6 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
             IMailHandler mailHandler)
             : base(logger, unitOfWork)
         {
+            _accessRequestFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
             _requestAccessService = new RequestAccessService(unitOfWork);
             _urlService = urlService;
             _mailHandler = mailHandler;
@@ -96,11 +103,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(
-                            model,
-                            UnitOfWork,
-                            _urlService,
-                            _mailHandler);
+                        var workflow = _accessRequestFactory.GetWorkflowFromAccessRequest(model);
 
                         workflow.CreateRequest(model);
                         workflow.NotifySubmission();
@@ -144,10 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
             var result = default(JsonContainer);
             try
             {
-                var allowedRolesBuilder = new AllowedRolesBuilder(
-                    GetRepository<Group>(),
-                    GetRepository<Nation>(),
-                    GetRepository<SupportStaff>());
+                var allowedRolesBuilder = new AllowedRolesBuilder(UnitOfWork);
 
                 var allowedRoles = allowedRolesBuilder
                     .SetAccessRequest(accessRequest)

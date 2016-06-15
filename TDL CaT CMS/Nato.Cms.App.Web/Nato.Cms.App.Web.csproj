@@ -196,6 +196,7 @@
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalResolver.cs" />
     <Compile Include="Filters\RequireUserInCollaborationAttribute.cs" />
     <Compile Include="Filters\RequireUserInCollaborationFilter.cs" />
+    <Compile Include="Filters\RequireUserIsNatoSupportStaffAttribute.cs" />
     <Compile Include="Helpers\MeetingListHelper.cs" />
     <Compile Include="Helpers\SharePointDocumentHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
@@ -213,9 +214,11 @@
     <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\DraftSubmissions\DraftSubmissionsViewModel.cs" />
     <Compile Include="Models\Editors\DataSelectListItem.cs" />
+    <Compile Include="Models\Editors\MultipleChoiceSelectListModel.cs" />
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\Interfaces\INewMeetingDateViewModel.cs" />
+    <Compile Include="Models\JoinGroupViewModel.cs" />
     <Compile Include="Models\Logs\LogsFilterViewModel.cs" />
     <Compile Include="Models\McmDocumentViewModel.cs" />
     <Compile Include="Models\MilitaryServiceViewModel.cs" />
@@ -241,6 +244,11 @@
     <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
+    <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolDomainModelBuilder.cs" />
+    <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModelBuilder.cs" />
+    <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModelBuilder.cs" />
+    <Compile Include="Models\OfficeSymbols\NewOfficeSymbolDomainModelBuilder.cs" />
+    <Compile Include="Models\OfficeSymbols\OfficeSymbolViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\ArchiveOfficeSymbolViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModel.cs" />
@@ -371,6 +379,7 @@
     <Content Include="Content\DataTables\swf\flashExport.swf" />
     <Content Include="Content\font-awesome.css" />
     <Content Include="Content\font-awesome.min.css" />
+    <Content Include="Content\notifications.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
     <Content Include="Content\themes\base\autocomplete.css" />
@@ -486,6 +495,7 @@
     <Content Include="Scripts\DataTables\responsive.foundation.min.js" />
     <Content Include="Scripts\DataTables\responsive.jqueryui.js" />
     <Content Include="Scripts\DataTables\responsive.jqueryui.min.js" />
+    <Content Include="Scripts\Editors\MultipleChoiceSelectListEditor.js" />
     <Content Include="Scripts\es5-shim-4.5.8\es5-sham.js" />
     <Content Include="Scripts\es5-shim-4.5.8\es5-sham.min.js" />
     <Content Include="Scripts\es5-shim-4.5.8\es5-shim.js" />
@@ -843,6 +853,8 @@
     <Content Include="Views\Community\Update.cshtml" />
     <Content Include="Views\Classification\Update.cshtml" />
     <Content Include="Views\Classification\Delete.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\MultipleChoiceSelectListModel.cshtml" />
+    <Content Include="Views\Group\Activate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

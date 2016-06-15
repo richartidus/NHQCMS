@@ -10,6 +10,9 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.SupportStaffServices;
@@ -17,11 +20,10 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
+using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Logging;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.SharePoint;
+using Nato.Cms.Domain.Services.GroupServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -51,6 +53,16 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly SupportStaffService _supportStaffService;
 
         /// <summary>
+        /// Service for working with <see cref="Group"/> entities.
+        /// </summary>
+        private readonly GroupService _groupService;
+
+        /// <summary>
+        /// Factory for generating work flows for an <see cref="IAccessRequest"/>.
+        /// </summary>
+        private readonly AccessRequestWorkflowFactory _accessRequestWorkflowFactory;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="GroupController"/> class.
         /// </summary>
         /// <param name="logger">Service for adding log entries.</param>
@@ -70,6 +82,45 @@ namespace Nato.Cms.App.Web.Controllers
             _mailHandler = mailHandler;
             _notificationService = notificationService;
             _supportStaffService = new SupportStaffService(unitOfWork);
+            _groupService = new GroupService(unitOfWork);
+            _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
+        }
+
+        /// <summary>
+        /// Returns the view for activating a group.
+        /// </summary>
+        /// <returns>View for activating a group.</returns>
+        [RequireUserIsNatoSupportStaff]
+        [HttpGet]
+        public ActionResult Activate()
+        {
+            var groups = GetRepository<Group>()
+                .Get()
+                .Where(group => group.HasActiveGroupManager() == false)
+                .Select(group => new GroupViewModel
+                {
+                    Id = group.Id,
+                    Name = group.Name
+                });
+
+            return View(groups);
+        }
+
+        /// <summary>
+        /// Activates a group.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="Group"/> to activate.</param>
+        /// <returns>View containing errors, or the index page for available groups. </returns>
+        [ValidateAntiForgeryToken]
+        [RequireUserIsNatoSupportStaff]
+        [HttpPost]
+        public ActionResult Activate(int id)
+        {
+            var group = GetRepository<Group>().Get(id);
+
+            _groupService.ActivateGroup(GetCurrentUser(), group);
+
+            return RedirectToAction("JoinList");
         }
 
         /// <summary>
@@ -730,7 +781,9 @@ namespace Nato.Cms.App.Web.Controllers
                                 group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser)))
                     });
 
-            return View("JoinList", groupViewModels);
+            var joinGroupViewModel = new JoinGroupViewModel(groupViewModels, GetCurrentUser().IsNatoHqStaff());
+
+            return View("JoinList", joinGroupViewModel);
         }
 
         /// <summary>
@@ -819,7 +872,7 @@ namespace Nato.Cms.App.Web.Controllers
                             accessRequest.Reason = model.Reason;
                             accessRequest.UserType = model.UserType;
 
-                            var workflow = AccessRequestFactory.GetWorkflowFromAccessRequest(accessRequest, UnitOfWork, _urlService, _mailHandler);
+                            var workflow = _accessRequestWorkflowFactory.GetWorkflowFromAccessRequest(accessRequest);
 
                             workflow.CreateRequestForExistingUser(accessRequest, GetCurrentUser());
                             workflow.NotifySubmission();
@@ -987,10 +1040,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Select list containing the correct user types within a select list for an access request.</returns>
         private SelectList GetUserTypesForRequest(Group targetGroup)
         {
-            var allowedRolesBuilder = new AllowedRolesBuilder(
-                GetRepository<Group>(),
-                GetRepository<Nation>(),
-                GetRepository<SupportStaff>());
+            var allowedRolesBuilder = new AllowedRolesBuilder(UnitOfWork);
 
             var allowedRoles = allowedRolesBuilder
                 .SetAccessRequest(AccessRequest.CreateAccessRequestForExistingUser(GetCurrentUser(), targetGroup))
@@ -1008,10 +1058,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <exception cref="InvalidRoleException">Thrown if role is invalid.</exception>
         private void ValidateUserType(User user, Group targetGroup, Role requestedRole)
         {
-            var allowedRolesBuilder = new AllowedRolesBuilder(
-                GetRepository<Group>(),
-                GetRepository<Nation>(),
-                GetRepository<SupportStaff>());
+            var allowedRolesBuilder = new AllowedRolesBuilder(UnitOfWork);
 
             var allowedRoles = allowedRolesBuilder
                 .SetAccessRequest(AccessRequest.CreateAccessRequestForExistingUser(user, targetGroup))

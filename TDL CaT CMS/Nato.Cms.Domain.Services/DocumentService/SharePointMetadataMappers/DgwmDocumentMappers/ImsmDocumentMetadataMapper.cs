@@ -5,13 +5,24 @@ using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.DgwmDocumentMappers
 {
+    /// <summary>
+    /// SharePoint mapper for the <see cref="ImsmDocumentContentType"/>.
+    /// </summary>
     public class ImsmDocumentMetadataMapper : BaseDgwmDocumentMetadataMapper<ImsmDocumentContentType>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ImsmDocumentMetadataMapper"/> class.
+        /// </summary>
+        /// <param name="revision">Revision to get data from.</param>
+        /// <param name="sharePointFile">The File within SharePoint that uses the content type.</param>
         public ImsmDocumentMetadataMapper(Revision revision, File sharePointFile)
             : base(revision, new ImsmDocumentContentType(sharePointFile))
         {
         }
 
+        /// <summary>
+        /// Updates metadata that is not included in the base mapper.
+        /// </summary>
         protected override void UpdateAdditionalMetadata()
         {
             var imswmDocument = Revision.Document as ImsmDocument;
@@ -23,12 +34,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.Dgw
             }
 
             ContentTypeInstance.DocumentNumber = imswmDocument.DocumentNumber;
-            ContentTypeInstance.ActionOfficerName = string.Format(
-                "{0} {1}. {2}, {3}",
-                imswmDocument.ActionOfficer.NatoRankTitle.Name,
-                imswmDocument.ActionOfficer.FirstName[0],
-                imswmDocument.ActionOfficer.LastName,
-                imswmDocument.ActionOfficer.GetParticipatingEntity().Abbreviation);
+            ContentTypeInstance.ActionOfficerName = imswmDocument.FormattedActionOfficers();
             ContentTypeInstance.Addressee = string.IsNullOrWhiteSpace(imswmDocument.Addressee)
                 ? "Insert addressee here..."
                 : imswmDocument.Addressee;

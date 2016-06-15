@@ -1,4 +1,5 @@
 ﻿using System;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -88,6 +89,37 @@ namespace Nato.Cms.Domain.Models
         public override bool CanStartCollaborationOnDocument(User user)
         {
             return OriginatingUser.Id == user.Id;
+        }
+
+        /// <summary>
+        /// Generates a formatted action officer.
+        /// </summary>
+        /// <param name="actionOfficer">Action officer to format.</param>
+        /// <returns>Formatted action officer string.</returns>
+        protected override string FormattedActionOfficer(User actionOfficer)
+        {
+            if (actionOfficer.SubStatus == SubStatuses.Military)
+            {
+                // Rank Initial. Surname, NATION-ABREV SERVICE-ABREV (ext last 4 of phone number)
+                return string.Format(
+                    "{0} {1}. {2}, {3} {4} (ext {5})",
+                    actionOfficer.NatoRankTitle.Name,
+                    actionOfficer.FirstName[0],
+                    actionOfficer.LastName,
+                    actionOfficer.GetParticipatingEntity().Abbreviation,
+                    actionOfficer.MilitaryService.Abbreviation,
+                    actionOfficer.Phone.Substring(Math.Max(0, actionOfficer.Phone.Length - 4)));
+            }
+            else
+            {
+                // Initial. Surname, NATION-ABREV CIV (ext last 4 of phone number)
+                return string.Format(
+                    "{0}. {1}, {2} CIV (ext {3})",
+                    actionOfficer.FirstName[0],
+                    actionOfficer.LastName,
+                    actionOfficer.GetParticipatingEntity().Abbreviation,
+                    actionOfficer.Phone.Substring(Math.Max(0, actionOfficer.Phone.Length - 4)));
+            }
         }
     }
 }

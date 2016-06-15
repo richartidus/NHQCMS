@@ -35,15 +35,14 @@
                 </div>
             </div>
             <div class="form-group">
-                @Html.LabelFor(m => m.ActionOfficer, new { @class = "col-sm-2 control-label" })
+                @Html.LabelFor(m => m.ActionOfficers, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
-                    <p class="form-control-static">@Html.DisplayFor(m => m.ActionOfficer)</p>
-                </div>
-            </div>
-            <div class="form-group">
-                @Html.LabelFor(m => m.ActionSheetRequired, new { @class = "col-sm-2 control-label" })
-                <div class="col-sm-10">
-                    <p class="form-control-static">@(Model.ActionSheetRequired ? "Required" : "Not Required")</p>
+                    <ul class="form-control-static list-unstyled">
+                        @foreach (var actionOfficer in Model.ActionOfficers)
+                        {
+                            <li>@actionOfficer</li>
+                        }
+                    </ul>
                 </div>
             </div>
             <div class="form-group">
@@ -53,34 +52,11 @@
                 </div>
             </div>
             <div class="form-group">
-                @Html.LabelFor(m => m.ActionType, new { @class = "col-sm-2 control-label" })
-                <div class="col-sm-10">
-                    <p class="form-control-static">@Html.DisplayFor(m => m.ActionType)</p>
-                </div>
-            </div>
-            @if (Model.ActionType != ImsDocumentActionType.None)
-            {
-                <div class="form-group">
-                    @Html.LabelFor(m => m.EndOfCommentOrSilence, new { @class = "col-sm-2 control-label" })
-                    <div class="col-sm-10">
-                        <p class="form-control-static">@Html.DisplayFor(m => m.EndOfCommentOrSilence)</p>
-                    </div>
-                </div>
-            }
-            <div class="form-group">
-                @Html.LabelFor(m => m.Addressee, new { @class = "col-sm-2 control-label" })
-                <div class="col-sm-10">
-                    <p class="form-control-static">@Html.DisplayFor(m => m.Addressee)</p>
-                </div>
-            </div>
-
-            <div class="form-group">
                 @Html.LabelFor(m => m.TteNumber, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">
                     <p class="form-control-static">@Html.DisplayFor(m => m.TteNumber)</p>
                 </div>
             </div>
-
             <div class="form-group">
                 @Html.LabelFor(m => m.Remarks, new { @class = "col-sm-2 control-label" })
                 <div class="col-sm-10">

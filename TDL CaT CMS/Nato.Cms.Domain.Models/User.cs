@@ -148,6 +148,33 @@ namespace Nato.Cms.Domain.Models
         public Guid? AspNetMembershipId { get; set; }
 
         /// <summary>
+        /// Gets the Id of the organisation that the user is associated with.
+        /// </summary>
+        /// <remarks>This is exclusively used for Request Access operations.</remarks>
+        public int? OrganisationId
+        {
+            get
+            {
+                int? natoOrganisationId = null;
+
+                if (NatoAgency != null)
+                {
+                    natoOrganisationId = NatoAgency.Id;
+                }
+                else if (AssociatedBody != null && AssociatedBody is SupportStaff)
+                {
+                    natoOrganisationId = (int)NatoOrganisations.NHQC3S;
+                }
+                else if (AssociatedBody != null)
+                {
+                    natoOrganisationId = AssociatedBody.Id;
+                }
+
+                return natoOrganisationId;
+            }
+        }
+
+        /// <summary>
         /// Gets or sets the last name of the user.
         /// </summary>
         [DisplayName("Last Name")]
@@ -640,29 +667,6 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets the token used when creating a user account.
         /// </summary>
         public string CreationToken { get; set; }
-
-        /// <summary>
-        /// Gets the NATO organisation the user is associated with (if any).
-        /// </summary>
-        public NatoOrganisations? NatoOrganisation
-        {
-            get
-            {
-                NatoOrganisations? natoOrganisation = null;
-
-                if (AssociatedBody != null)
-                {
-                    natoOrganisation = NatoOrganisations.Other;
-                }
-
-                if (AssociatedBody is SupportStaff)
-                {
-                    natoOrganisation = NatoOrganisations.NHQC3S;
-                }
-
-                return natoOrganisation;
-            }
-        }
 
         /// <summary>
         /// Gets or sets the NATO rank (or title) the user has.

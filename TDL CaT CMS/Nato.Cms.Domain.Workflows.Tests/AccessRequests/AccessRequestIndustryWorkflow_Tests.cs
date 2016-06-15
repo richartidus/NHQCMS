@@ -14,6 +14,7 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -171,7 +172,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that properties correctly map from the access request to teh user object, upon saving by creating
+        /// Ensures that properties correctly map from the access request to the user object, upon saving by creating
         /// a new request.
         /// </summary>
         [TestMethod]
@@ -223,7 +224,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.AreEqual(savedUser, savedAccount.User);
             Assert.AreEqual(accessRequest.GroupId, savedAccount.Group.Id);
-            Assert.AreEqual(Role.NatoHeadOfDelegation, savedAccount.Role);
+            Assert.AreEqual(Role.NatoUser, savedAccount.Role);
             Assert.AreEqual(false, savedAccount.Approved);
             Assert.AreEqual(false, savedAccount.Activated);
         }

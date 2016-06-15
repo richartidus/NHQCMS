@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.PermissionService;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -39,6 +40,27 @@ namespace Nato.Cms.App.Web.Models.Documents
             {
                 AddMultiDocumentGroupInformationToViewModel();
             }
+            else
+            {
+                m_changeProposalView.CanConvertToMultiDocument = UserCanConvertToMultiDocument();
+            }
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether the current user can add the Change Proposal to a <see cref="MultiDocumentGroup"/>.
+        /// </summary>
+        /// <returns>Boolean value as to whether the current user can add the Change Proposal to a <see cref="MultiDocumentGroup"/>.</returns>
+        private bool UserCanConvertToMultiDocument()
+        {
+            bool canConvertDocument = false;
+            var accountForUser = m_User.Accounts.SingleOrDefault(account => account.Group.Id == m_Document.SubmittedTo().Id);
+            if (accountForUser != null)
+            {
+                var permissionChecker = new PermissionChecker(m_unitOfWork.GetRepository<GlobalPermission>(), m_unitOfWork.GetRepository<AccountPermission>());
+                canConvertDocument = permissionChecker.HasPermission(accountForUser, Domain.Models.Enums.Permission.GroupsManage);
+            }
+
+            return canConvertDocument;
         }
 
         private void AddMultiDocumentGroupInformationToViewModel()

@@ -91,7 +91,7 @@ namespace Nato.Cms.Domain.Models.Extensions
             var documentOwners = group.Accounts
                 .Where(account =>
                     account.Status == Account.AccountStatus.Activated
-                    && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation))
+                    && account.Role.IsHeadOfDelegation())
                 .Select(account => account.User.GetParticipatingEntity())
                 .Distinct();
 
@@ -109,7 +109,7 @@ namespace Nato.Cms.Domain.Models.Extensions
             var headOfDelegationAccounts = group.Accounts
                 .Where(account =>
                     account.Status == Account.AccountStatus.Activated
-                    && (account.Role == Role.NatoHeadOfDelegation || account.Role == Role.LimitedHeadOfDelegation)
+                    && account.Role.IsHeadOfDelegation()
                     && account.User.GetParticipatingEntity().Equals(participatingEntity))
                 .Select(account => account.User);
 
@@ -132,6 +132,17 @@ namespace Nato.Cms.Domain.Models.Extensions
                 .ToList();
 
             return groupManagerAccounts;
+        }
+
+        /// <summary>
+        /// Returns a boolean value indicating whether the provided group has active <see cref="Role.GroupManager"/>
+        /// accounts.
+        /// </summary>
+        /// <param name="group">Group to determine whether active <see cref="Role.GroupManager"/> accounts exist for.</param>
+        /// <returns>Boolean value indicating whether the provided group has active <see cref="Role.GroupManager"/>.</returns>
+        public static bool HasActiveGroupManager(this Group group)
+        {
+            return GetGroupManagers(group).Any();
         }
 
         /// <summary>
