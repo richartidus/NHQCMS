@@ -131,7 +131,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </returns>
         protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
-            throw new NotImplementedException();
+            var status = Account.AccountStatus.AwaitingApproval;
+            var body = User.GetParticipatingEntity();
+            if (group.HasActiveHod(body) == false)
+            {
+                // If no Head of Delegations exist, the account request will go to Group Manager.
+                status = Account.AccountStatus.AwaitingActivation;
+            }
+
+            return status;
         }
 
         /// <summary>
