@@ -35,6 +35,32 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
+        /// Gets the available roles for the work flow.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        /// <param name="accessRequest">The current access request that is being used to request roles.</param>
+        /// <returns>Available roles for the work flow.</returns>
+        public static IEnumerable<Role> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequest accessRequest)
+        {
+            var allowedRoles = new List<Role>();
+
+            if (accessRequest.GroupId.HasValue && accessRequest.OrganisationId.HasValue)
+            {
+                allowedRoles.Add(Role.NatoHeadOfDelegation);
+
+                var group = unitOfWork.GetRepository<Group>().Get(accessRequest.GroupId.Value);
+                var natoBody = unitOfWork.GetRepository<NatoBody>().Get(accessRequest.OrganisationId.Value);
+
+                if (group.HasActiveHod(natoBody))
+                {
+                    allowedRoles.Add(Role.NatoUser);
+                }
+            }
+
+            return allowedRoles;
+        }
+
+        /// <summary>
         /// Activates a user's account.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
@@ -74,7 +100,27 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="actualRole">The actual role of the access request.</param>
         public override void Approve(User invoker, Role actualRole)
         {
-            throw new NotImplementedException();
+            CheckInvokerCanPerformAction(invoker, GetNatoOrLimitedHod(Account.Role));
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
+
+            Account.Role = GetNatoOrLimitedRole(User.Nationality, actualRole);
+            Account.Approved = true;
+            Account.Status = Account.AccountStatus.AwaitingActivation;
+            UnitOfWork.GetRepository<Account>().Save(Account);
+
+            var usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group)
+                .Select(account => account.User);
+            foreach (var userToNotify in usersToNotify)
+            {
+                var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
+                notificationService.SendNotification(
+                    userToNotify,
+                    Account.Group,
+                    Notification.Categories.Action,
+                    $"A Head of Delegation has approved {User.FullName}'s access request for the group {Account.Group.Name}. A manager must now activate or reject the access request.",
+                    "User",
+                    "Pending");
+            }
         }
 
         /// <summary>
@@ -107,7 +153,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         public override void NotifySubmission()
         {
-            throw new NotImplementedException();
+            NotifySubmission(Account);
         }
 
         /// <summary>
@@ -117,7 +163,28 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <returns>Account with User role created from access request data.</returns>
         protected override Account GetAccountFromRequestAndUser(IAccessRequest request)
         {
-            throw new NotImplementedException();
+            var requestedGroup = default(Group);
+
+            if (request.GroupId.HasValue)
+            {
+                requestedGroup = UnitOfWork.GetRepository<Group>().Get(request.GroupId.Value);
+            }
+            else
+            {
+                throw new ArgumentException("Could not obtain the requested group.");
+            }
+
+            var account = new Account
+            {
+                User = User,
+                Group = requestedGroup,
+                Role = GetNatoOrLimitedRole(request),
+                Status = GetPendingStatus(request, requestedGroup),
+                RequestReason = request.Reason,
+                RecieveEmailNotifications = true
+            };
+
+            return account;
         }
 
         /// <summary>
