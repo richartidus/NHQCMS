@@ -83,7 +83,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="request">Access request to store within the database.</param>
         public override void CreateRequest(IAccessRequest request)
         {
-            throw new NotImplementedException();
+            var user = GetUserFromRequest(request);
+            UnitOfWork.GetRepository<User>().Save(user);
+
+            CreateRequestForExistingUser(request, user);
         }
 
         /// <summary>
@@ -93,7 +96,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="user">User to create account for.</param>
         public override void CreateRequestForExistingUser(IAccessRequest request, User user)
         {
-            throw new NotImplementedException();
+            User = user;
+
+            Account = GetAccountFromRequestAndUser(request);
+            UnitOfWork.GetRepository<Account>().Save(Account);
         }
 
         /// <summary>
