@@ -10,10 +10,10 @@ namespace Nato.Cms.Domain.Repositories.Extensions
     public static class NatoRankTitleRepository
     {
         /// <summary>
-        /// Gets only ranks or only titles.
+        /// Gets only models with a matching <see cref="RankTitle"/>.
         /// </summary>
         /// <param name="repository">The repository this extension will be applied to.</param>
-        /// <param name="rankOrTitle">Whether to return only ranks or only titles.</param>
+        /// <param name="rankOrTitle">Type of <see cref="NatoRankTitle.RankOrTitle"/> to return.</param>
         /// <returns>Filtered <see cref="NatoRankTitle"/> based on passed argument.</returns>
         public static IEnumerable<NatoRankTitle> GetByRankOrTitle(
             this GenericRepository<NatoRankTitle> repository, RankTitle rankOrTitle)
