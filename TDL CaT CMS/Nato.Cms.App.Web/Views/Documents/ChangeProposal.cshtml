@@ -96,7 +96,7 @@
                     </div>
                 </div>
             }
-            else if (Model.Draft == null)
+            else if (Model.Draft == null && Model.CanConvertToMultiDocument)
             {
                 <div class="form-group">
                     <div class="col-sm-10 col-md-offset-2">
@@ -303,7 +303,7 @@
     Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessages.cshtml", Model.CollaborationSummary);
 }
 
-@if (Model.MultiDocumentGroup == null)
+@if (Model.MultiDocumentGroup == null && Model.CanConvertToMultiDocument)
 {
     <div class="modal fade" tabindex="-1" role="dialog" id="convertToMultiLinkModal">
         <div class="modal-dialog">
@@ -363,7 +363,7 @@
     </script>
 }
 
-@if (Model.IsGroupManager)
+@if (Model.CanConvertToMultiDocument)
 {
     <script>
         $(document).ready(function () {

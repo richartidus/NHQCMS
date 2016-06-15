@@ -36,8 +36,14 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
-        /// Whether the user requesting the page has access to a draft comment sheet for the CP.
+        /// Gets or sets a value indicating whether the user requesting the page has access to a draft comment sheet for the CP.
         /// </summary>
         public bool HasDraftCommentSheet { get; set; }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the current user has permissions to convert the
+        /// Change Proposal to a Multi Document.
+        /// </summary>
+        public bool CanConvertToMultiDocument { get; set; }
     }
 }
