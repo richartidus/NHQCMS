@@ -41,7 +41,6 @@
 
 .notificationItems li:hover {
     background-color: whitesmoke;
-    cursor: pointer;
 }
 
 .notificationItems li.empty {
