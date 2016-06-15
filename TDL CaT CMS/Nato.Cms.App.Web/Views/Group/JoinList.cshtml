@@ -1,4 +1,4 @@
-﻿@model IEnumerable<Nato.Cms.App.Web.Models.JoinGroupListViewModel>
+﻿@model Nato.Cms.App.Web.Models.JoinGroupViewModel
 
 @{
     ViewBag.Title = "Add Group";
@@ -7,49 +7,56 @@
 @section styles{
     @Styles.Render("~/Content/DataTables-Bootstrap")
 }
-
-<h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    @if (TempData["AccountRemoved"] != null)
+
+    <h2 class="inline-block">@ViewBag.Title</h2>
+
+    @if (Model.IsNhqc3SUser)
     {
-        <div class="alert alert-success" role="alert">
-            <strong>Your account has been removed.</strong><br/>
-            Your access to the @TempData["AccountRemoved"] group has been removed. You will need to submit an access request to add it again.
+        <div class="pull-right">
+            @Html.ActionLink("Activate Group", "Activate", null, new { @class = "btn btn-primary" })
         </div>
     }
 
-    <table class="table sortable-table table-middle">
+    @if (TempData["AccountRemoved"] != null)
+    {
+        <div class="alert alert-success" role="alert">
+            <strong>Your account has been removed.</strong><br />
+            Your access to the @TempData["AccountRemoved"] group has been removed. You will need to submit an access request to add it again.
+        </div>
+    }
+    <table class="table sortable-table table-middle table-hover">
         <thead>
-        <tr>
-            <th>@Html.DisplayNameFor(model => model.Name)</th>
-            <th style="width: 300px;" class="dt-no-sort"></th>
-        </tr>
+            <tr>
+                <th>Name</th>
+                <th style="width: 300px;" class="dt-no-sort"></th>
+            </tr>
         </thead>
 
         <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@Html.DisplayName(item.Name)</td>
-                <td style="text-align: right;">
-                    @switch (item.UserStatusInGroup)
-                    {
-                        case Nato.Cms.Domain.Models.Account.AccountStatus.Activated:
-                            <button class="btn btn-success btn-sm" disabled>Active</button>
-                            break;
-                        case Nato.Cms.Domain.Models.Account.AccountStatus.AwaitingApproval:
-                            <button class="btn btn-warning btn-sm" disabled>Awaiting Head of Delegation Approval</button>
-                            break;
-                        case Nato.Cms.Domain.Models.Account.AccountStatus.AwaitingActivation:
-                            <button class="btn btn-warning btn-sm" disabled>Awaiting Manager Activation</button>
-                            break;
-                        default:
-                            <a href="@Url.Action("Join", new { id = item.Id })" class="btn btn-primary btn-sm">Request Access</a>
-                            break;
-                    }
-                </td>
-            </tr>
-        }
+            @foreach (var item in Model.Groups)
+            {
+                <tr>
+                    <td>@Html.DisplayName(item.Name)</td>
+                    <td style="text-align: right;">
+                        @switch (item.UserStatusInGroup)
+                        {
+                            case Nato.Cms.Domain.Models.Account.AccountStatus.Activated:
+                                <button class="btn btn-success btn-sm" disabled>Active</button>
+                                break;
+                            case Nato.Cms.Domain.Models.Account.AccountStatus.AwaitingApproval:
+                                <button class="btn btn-warning btn-sm" disabled>Awaiting Head of Delegation Approval</button>
+                                break;
+                            case Nato.Cms.Domain.Models.Account.AccountStatus.AwaitingActivation:
+                                <button class="btn btn-warning btn-sm" disabled>Awaiting Manager Activation</button>
+                                break;
+                            default:
+                                <a href="@Url.Action("Join", new { id = item.Id })" class="btn btn-primary btn-sm">Request Access</a>
+                                break;
+                        }
+                    </td>
+                </tr>
+            }
         </tbody>
     </table>
 </div>

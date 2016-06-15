@@ -196,6 +196,7 @@
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalResolver.cs" />
     <Compile Include="Filters\RequireUserInCollaborationAttribute.cs" />
     <Compile Include="Filters\RequireUserInCollaborationFilter.cs" />
+    <Compile Include="Filters\RequireUserIsNatoSupportStaffAttribute.cs" />
     <Compile Include="Helpers\MeetingListHelper.cs" />
     <Compile Include="Helpers\SharePointDocumentHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
@@ -217,6 +218,7 @@
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
     <Compile Include="Models\ImsHeaderLogoViewModel.cs" />
     <Compile Include="Models\Interfaces\INewMeetingDateViewModel.cs" />
+    <Compile Include="Models\JoinGroupViewModel.cs" />
     <Compile Include="Models\Logs\LogsFilterViewModel.cs" />
     <Compile Include="Models\McmDocumentViewModel.cs" />
     <Compile Include="Models\MilitaryServiceViewModel.cs" />
@@ -851,6 +853,7 @@
     <Content Include="Views\Classification\Update.cshtml" />
     <Content Include="Views\Classification\Delete.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MultipleChoiceSelectListModel.cshtml" />
+    <Content Include="Views\Group\Activate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
