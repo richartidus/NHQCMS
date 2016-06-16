@@ -19,15 +19,15 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         }
 
         /// <summary>
-        /// Gets an account mock which is consdered to be valid in tests.
+        /// Gets an account mock which is considered to be valid in tests.
         /// </summary>
         /// <param name="role">Role that is to be associated to the user.</param>
         /// <returns>Mock account that is considered valid in tests.</returns>
         public static Mock<Account> GetValidAccountMock(Role role = Role.Administrator)
         {
-            const int VALID_ACCOUNT_ID = 1;
+            const int validAccountId = 1;
 
-            var mockAccount = new Mock<Account>(VALID_ACCOUNT_ID);
+            var mockAccount = new Mock<Account>(validAccountId);
             mockAccount.SetupAllProperties();
             mockAccount.Object.Role = role;
             mockAccount.Object.Status = Account.AccountStatus.Activated;
