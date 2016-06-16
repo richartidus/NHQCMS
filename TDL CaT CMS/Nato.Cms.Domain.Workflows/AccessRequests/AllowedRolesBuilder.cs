@@ -97,6 +97,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     {
                         allowedRoles = AccessRequestNatoAgencyWorkflow.GetAvailableRoles();
                     }
+                    else
+                    {
+                        allowedRoles = AccessRequestNatoBodyWorkflow.GetAvailableRoles(_unitOfWork, _accessRequest);
+                    }
                 }
             }
 
