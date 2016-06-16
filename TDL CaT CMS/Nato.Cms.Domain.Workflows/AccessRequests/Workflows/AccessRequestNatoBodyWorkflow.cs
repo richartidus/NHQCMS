@@ -233,9 +233,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         private void UpdateExistingHeadOfDelegationRequests()
         {
             var accountsToUpdate = UnitOfWork.GetRepository<Account>()
-                .Get(account => account.Status == Account.AccountStatus.AwaitingActivation
-                    && account.Group.Equals(Account.Group)
-                    && account.User.GetParticipatingEntity().Id == account.User.GetParticipatingEntity().Id
+                .Get()
+                .Where(account => account.Status == Account.AccountStatus.AwaitingActivation
+                    && account.Group.Id == Account.Group.Id
+                    && account.User.GetParticipatingEntity().Id == User.GetParticipatingEntity().Id
                     && account.Role.IsHeadOfDelegation());
 
             foreach (var account in accountsToUpdate)

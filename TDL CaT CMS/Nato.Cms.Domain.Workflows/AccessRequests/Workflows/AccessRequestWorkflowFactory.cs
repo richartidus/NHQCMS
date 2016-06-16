@@ -128,10 +128,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             }
             else
             {
+                // Retrieve the NATO Agency.
                 var organisation = _unitOfWork.GetRepository<NatoAgency>().Get().SingleOrDefault(agency => agency.Id == organisationId.Value);
                 if (organisation != null)
                 {
                     workflow = new AccessRequestNatoAgencyWorkflow(_unitOfWork, _urlService, _mailHandler, account);
+                }
+                else
+                {
+                    // If not NATO Agency exists.
+                    workflow = new AccessRequestNatoBodyWorkflow(_unitOfWork, _urlService, _mailHandler, account);
                 }
             }
 

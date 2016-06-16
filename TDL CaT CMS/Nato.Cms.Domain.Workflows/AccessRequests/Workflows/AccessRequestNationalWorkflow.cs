@@ -231,7 +231,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             var accountsToUpdate = UnitOfWork.GetRepository<Account>()
                 .Get(account => account.Status == Account.AccountStatus.AwaitingActivation
                     && account.Group.Id == Account.Group.Id
-                    && account.User.Nationality.Equals(Account.User.Nationality)
+                    && account.User.Nationality.Id == Account.User.Nationality.Id
                     && account.Role.IsHeadOfDelegation());
 
             foreach (var account in accountsToUpdate)

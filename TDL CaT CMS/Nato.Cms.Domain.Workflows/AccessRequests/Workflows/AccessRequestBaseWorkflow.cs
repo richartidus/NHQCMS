@@ -260,10 +260,17 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 
             if (request.OrganisationId != null && request.OrganisationId != (int)NatoOrganisations.NHQC3S)
             {
+                // Attempt to retrieve an Agency
                 var agency = GetNatoAgency(request.OrganisationId);
                 if (agency != null)
                 {
+                    // If an Agency is found, use the Body for that Agency.
                     associatedBody = UnitOfWork.GetRepository<NatoBody>().Get(agency.SeniorNatoBodyId);
+                }
+                else
+                {
+                    // If no Agency is found, attempt to retrieve the Body.
+                    associatedBody = UnitOfWork.GetRepository<NatoBody>().Get(request.OrganisationId.Value);
                 }
             }
             else if (request.AssociatedBodyId != null && request.OrganisationId == (int)NatoOrganisations.NHQC3S)
@@ -285,7 +292,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 
             if (natoAgencyId != null && natoAgencyId != (int)NatoOrganisations.NHQC3S)
             {
-                natoAgency = UnitOfWork.GetRepository<NatoAgency>().Get((int)natoAgencyId);
+                natoAgency = UnitOfWork.GetRepository<NatoAgency>()
+                .Get()
+                .SingleOrDefault(agency => agency.Id == natoAgencyId);
             }
 
             return natoAgency;
@@ -338,16 +347,24 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Retrieve the organisation name for an agency.
         /// </summary>
-        /// <param name="agencyId">Id of the agency to retrieve organisation name for.</param>
+        /// <param name="organisationId">Id of the organisation to retrieve a name for.</param>
         /// <returns>Organisation name for an agency.</returns>
-        private string GetOrganisationNameForAgency(int? agencyId)
+        private string GetOrganisationNameForAgency(int? organisationId)
         {
             var organisationName = string.Empty;
-            if (agencyId.HasValue)
+            if (organisationId.HasValue)
             {
-                var body = UnitOfWork.GetRepository<NatoAgency>()
-                   .Get(agencyId.Value);
-                organisationName = body?.Name;
+                var agency = GetNatoAgency(organisationId);
+                if (agency != null)
+                {
+                    organisationName = agency.Name;
+                }
+                else
+                {
+                    organisationName = UnitOfWork.GetRepository<NatoBody>()
+                        .Get(organisationId.Value)
+                        .Name;
+                }
             }
 
             return organisationName;
