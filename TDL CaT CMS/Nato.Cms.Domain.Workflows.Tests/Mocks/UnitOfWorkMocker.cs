@@ -411,6 +411,16 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         }
 
         /// <summary>
+        /// Creates a mock <see cref="GenericRepository{NatoBody}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<NatoBody>> MockNatoBodySetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoBody>, NatoBody>(
+                new List<NatoBody> { NatoBodyModels.GetValidNatoBody() });
+        }
+
+        /// <summary>
         /// Creates a mock <see cref="GenericRepository{NatoAgency}"/> repository with samples.
         /// </summary>
         /// <returns><see cref="Mock"/> for the mocked repository.</returns>
