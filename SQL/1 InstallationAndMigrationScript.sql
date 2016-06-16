@@ -1076,7 +1076,7 @@ BEGIN
     INSERT INTO [cms].[dbo].[Movement](ChangeProposal_Id,Section_Id,MovedTime,Meeting_Id,Archived)
         SELECT cp.Id,m.SectionID,m.MovementDate,m.MeetingID,0
         FROM [DLWGCMDB].[dbo].[DLCPMovement] m
-            LEFT JOIN [CMS].[dbo].[ChangeProposal] cp on m.DLCPID = cp.cmdbid
+            LEFT JOIN [cms].[dbo].[ChangeProposal] cp on m.DLCPID = cp.cmdbid
             WHERE m.Active = 1
             AND m.MeetingID IN (SELECT Id FROM [cms].[dbo].[Meeting])
             AND m.DLCPID IN (SELECT cmdbid FROM [cms].[dbo].[ChangeProposal])
