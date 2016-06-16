@@ -107,26 +107,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that the organisation stored in the User object is the selected NATO organisation when a non NHQC3S organisation is selected.
-        /// </summary>
-        [TestMethod]
-        public void OrganisationOnNonNhqc3s_Test()
-        {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            accessRequest.OrganisationId = AccessRequestTestShared.GetSampleNatoAgency().Id;
-            accessRequest.AssociatedBodyId = null;
-            accessRequest.Organisation = null;
-            var workflowWithMocks = GetWorkflowWithMocks();
-            var passedUser = default(User);
-            workflowWithMocks.MockUserRepo.Setup(repo => repo.Save(It.IsAny<User>()))
-                .Callback<User>(user => { passedUser = user; });
-
-            workflowWithMocks.Workflow.CreateRequest(accessRequest);
-
-            Assert.AreEqual(AccessRequestTestShared.GetSampleNatoAgency().Name, passedUser.Organisation);
-        }
-
-        /// <summary>
         /// Ensures that the associated body is set to null when a NATO organisation has not been selected.
         /// </summary>
         [TestMethod]
