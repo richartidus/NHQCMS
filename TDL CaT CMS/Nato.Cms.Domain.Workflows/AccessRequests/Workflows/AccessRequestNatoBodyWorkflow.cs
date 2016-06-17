@@ -1,14 +1,14 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Models.Extensions;
-using System.Collections.Generic;
-using System.Linq;
-using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 {
@@ -61,36 +61,36 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Activates a user's account.
+        /// Stores an <see cref="IAccessRequest"/> in the database ready for approval.
         /// </summary>
-        /// <param name="invoker">The user performing the activation.</param>
-        /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
-        public override void Activate(User invoker, Role? actualRole = default(Role?))
+        /// <param name="request">Access request to store within the database.</param>
+        public override void CreateRequest(IAccessRequest request)
         {
-            CheckInvokerCanPerformAction(invoker, Role.GroupManager);
-            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
+            var user = GetUserFromRequest(request);
+            UnitOfWork.GetRepository<User>().Save(user);
 
-            ManagerUpdateAccountUserType(actualRole);
-            var accountIsFirstHod = AccountIsFirstHeadOfDelegation();
+            CreateRequestForExistingUser(request, user);
+        }
 
-            Account.Activated = true;
+        /// <summary>
+        /// Stores a new <see cref="Account"/> for an existing user in the database ready for approval.
+        /// </summary>
+        /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
+        /// <param name="user">User to create account for.</param>
+        public override void CreateRequestForExistingUser(IAccessRequest request, User user)
+        {
+            User = user;
 
-            if (UserHasMembershipAccount() == false)
-            {
-                CreateCreationToken();
-            }
-            else
-            {
-                ActivateAccount();
-            }
-
-            UnitOfWork.GetRepository<User>().Save(User);
+            Account = GetAccountFromRequestAndUser(request);
             UnitOfWork.GetRepository<Account>().Save(Account);
+        }
 
-            if (accountIsFirstHod)
-            {
-                UpdateExistingHeadOfDelegationRequests();
-            }
+        /// <summary>
+        /// Notifies relevant users of a new access request submission.
+        /// </summary>
+        public override void NotifySubmission()
+        {
+            NotifySubmission(Account);
         }
 
         /// <summary>
@@ -124,36 +124,36 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Stores an <see cref="IAccessRequest"/> in the database ready for approval.
+        /// Activates a user's account.
         /// </summary>
-        /// <param name="request">Access request to store within the database.</param>
-        public override void CreateRequest(IAccessRequest request)
+        /// <param name="invoker">The user performing the activation.</param>
+        /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
+        public override void Activate(User invoker, Role? actualRole = default(Role?))
         {
-            var user = GetUserFromRequest(request);
-            UnitOfWork.GetRepository<User>().Save(user);
+            CheckInvokerCanPerformAction(invoker, Role.GroupManager);
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
 
-            CreateRequestForExistingUser(request, user);
-        }
+            ManagerUpdateAccountUserType(actualRole);
+            var accountIsFirstHod = AccountIsFirstHeadOfDelegation();
 
-        /// <summary>
-        /// Stores a new <see cref="Account"/> for an existing user in the database ready for approval.
-        /// </summary>
-        /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
-        /// <param name="user">User to create account for.</param>
-        public override void CreateRequestForExistingUser(IAccessRequest request, User user)
-        {
-            User = user;
+            Account.Activated = true;
 
-            Account = GetAccountFromRequestAndUser(request);
+            if (UserHasMembershipAccount() == false)
+            {
+                CreateCreationToken();
+            }
+            else
+            {
+                ActivateAccount();
+            }
+
+            UnitOfWork.GetRepository<User>().Save(User);
             UnitOfWork.GetRepository<Account>().Save(Account);
-        }
 
-        /// <summary>
-        /// Notifies relevant users of a new access request submission.
-        /// </summary>
-        public override void NotifySubmission()
-        {
-            NotifySubmission(Account);
+            if (accountIsFirstHod)
+            {
+                UpdateExistingHeadOfDelegationRequests();
+            }
         }
 
         /// <summary>
