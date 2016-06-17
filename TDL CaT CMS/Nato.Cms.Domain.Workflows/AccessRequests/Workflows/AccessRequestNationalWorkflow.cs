@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Stores an access request in the database ready for approval.
+        /// Stores an <see cref="IAccessRequest"/> in the database ready for approval.
         /// </summary>
         /// <param name="request">Access request to store within the database.</param>
         public override void CreateRequest(IAccessRequest request)
@@ -123,7 +123,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Activates a users account.
+        /// Activates a user's account.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>

@@ -126,7 +126,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request.</param>
-        public override void Activate(User invoker, Role? actualRole = default(Role?))
+        public override void Activate(User invoker, Role? actualRole = null)
         {
             CheckInvokerCanPerformAction(invoker, Role.GroupManager);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
