@@ -7,23 +7,24 @@ using System.Web.Mvc;
 using System.Web.Security;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Builders;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
-using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Logging;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
 using User = Nato.Cms.Domain.Models.User;
@@ -830,18 +831,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>AccessRequestViewModel with populated SelectLists.</returns>
         private UserDetailsViewModel GetModelWithPopulatedSelectLists(UserDetailsViewModel model)
         {
-            model.Titles = new SelectList(
-                GetRepository<NatoRankTitle>().Get()
-                    .Where(titleRank => titleRank.RankOrTitle == RankTitle.Title)
-                    .OrderBy(title => title.Name),
-                "Id",
-                "Name");
-            model.Ranks = new SelectList(
-                GetRepository<NatoRankTitle>().Get()
-                    .Where(titleRank => titleRank.RankOrTitle == RankTitle.Rank)
-                    .OrderBy(title => title.Name),
-                "Id",
-                "Name");
+            model.Titles = GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.Title).ToSelectList();
+            model.Ranks = GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.Rank).ToSelectList();
+            model.NatoGrades = GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.NatoGrade).ToSelectList();
 
             model.Countries = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
@@ -949,6 +941,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var rankOrTitle = GetRepository<NatoRankTitle>().Get(GetRankTitleId(model));
 
+            var natoGrade = default(NatoRankTitle);
+            if (model.NatoGradeId.HasValue)
+            {
+                natoGrade = GetRepository<NatoRankTitle>().Get(model.NatoGradeId.Value);
+            }
+
             if (model.SubStatus == SubStatuses.Military)
             {
                 var militaryService = model.MilitaryServiceId != null
@@ -967,6 +965,7 @@ namespace Nato.Cms.App.Web.Controllers
             user.SubStatus = model.SubStatus;
 
             user.NatoRankTitle = rankOrTitle;
+            user.NatoGrade = natoGrade;
             user.LastName = model.LastName;
             user.FirstName = model.FirstName;
 

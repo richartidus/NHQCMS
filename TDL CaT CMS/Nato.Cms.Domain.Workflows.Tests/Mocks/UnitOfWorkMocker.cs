@@ -155,7 +155,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         public static Mock<GenericRepository<NatoRankTitle>> MockNatoRankTitleSetup()
         {
             return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoRankTitle>, NatoRankTitle>(
-                new List<NatoRankTitle> { NatoRankTitleModels.GetValidRank(), NatoRankTitleModels.GetValidTitle() });
+                new List<NatoRankTitle>
+                {
+                    NatoRankTitleModels.GetValidRank(),
+                    NatoRankTitleModels.GetValidTitle(),
+                    NatoRankTitleModels.GetValidNatoGrade()
+                });
         }
 
         public static Mock<GenericRepository<User>> MockUserSetup(Account associatedAccount = null)

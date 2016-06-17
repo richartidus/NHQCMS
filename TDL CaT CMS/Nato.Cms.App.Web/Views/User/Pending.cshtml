@@ -75,6 +75,13 @@ else
                                     <td>Rank / Title</td>
                                     <td>@approvalRequest.Account.User.NatoRankTitle</td>
                                 </tr>
+                                @if (approvalRequest.Account.User.NatoGrade != null)
+                                {
+                                    <tr>
+                                        <td>NATO Grade</td>
+                                        <td>@approvalRequest.Account.User.NatoGrade.Name</td>
+                                    </tr>
+                                }
                                 @if (approvalRequest.Account.User.MilitaryService != null)
                                 {
                                     <tr>
@@ -231,6 +238,13 @@ else
                                     <td>Rank / Title</td>
                                     <td>@approvalRequest.Account.User.NatoRankTitle</td>
                                 </tr>
+                                @if (approvalRequest.Account.User.NatoGrade != null)
+                                {
+                                    <tr>
+                                        <td>NATO Grade</td>
+                                        <td>@approvalRequest.Account.User.NatoGrade.Name</td>
+                                    </tr>
+                                }
                                 @if (approvalRequest.Account.User.MilitaryService != null)
                                 {
                                     <tr>
@@ -395,6 +409,13 @@ else
                                     <td>Rank / Title</td>
                                     <td>@approvalRequest.Account.User.NatoRankTitle</td>
                                 </tr>
+                                @if (approvalRequest.Account.User.NatoGrade != null)
+                                {
+                                    <tr>
+                                        <td>NATO Grade</td>
+                                        <td>@approvalRequest.Account.User.NatoGrade.Name</td>
+                                    </tr>
+                                }
                                 @if (approvalRequest.Account.User.MilitaryService != null)
                                 {
                                     <tr>

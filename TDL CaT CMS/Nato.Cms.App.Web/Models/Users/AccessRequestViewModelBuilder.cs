@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Editors;
 using Nato.Cms.Common.Exceptions;
@@ -85,8 +86,9 @@ namespace Nato.Cms.App.Web.Models.Users
         {
             _viewModel.Groups = GetGroupSelectList();
             _viewModel.UserTypes = GetUserTypesSelectList();
-            _viewModel.Titles = GetTitleOrRankSelectLists(RankTitle.Title);
-            _viewModel.Ranks = GetTitleOrRankSelectLists(RankTitle.Rank);
+            _viewModel.Titles = _unitOfWork.GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.Title).ToSelectList();
+            _viewModel.Ranks = _unitOfWork.GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.Rank).ToSelectList();
+            _viewModel.NatoGrades = _unitOfWork.GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.NatoGrade).ToSelectList();
             _viewModel.Countries = GetCountriesSelectList();
             _viewModel.OfficeSymbols = GetOfficeSymbolSelectList();
             _viewModel.Organisations = GetOrganisationsSelectList();
@@ -124,20 +126,6 @@ namespace Nato.Cms.App.Web.Models.Users
                 .Build();
 
             return WebEnumHelper.GetSelectListFromEnumList(allowedRoles);
-        }
-
-        /// <summary>
-        /// Gets the correct select list for the <see cref="CommonUserViewModelProperties.Titles"/> or
-        /// <see cref="CommonUserViewModelProperties.Ranks"/> properties.
-        /// </summary>
-        /// <param name="rankOrTitle">Whether select list is rank or title.</param>
-        /// <returns>Filtered SelectList for property.</returns>
-        private SelectList GetTitleOrRankSelectLists(RankTitle rankOrTitle)
-        {
-            return new SelectList(
-                _unitOfWork.GetRepository<NatoRankTitle>().GetByRankOrTitle(rankOrTitle).OrderBy(title => title.Name),
-                "Id",
-                "Name");
         }
 
         /// <summary>

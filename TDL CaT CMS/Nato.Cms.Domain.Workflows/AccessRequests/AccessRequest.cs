@@ -1,6 +1,6 @@
-﻿using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
-using Nato.Cms.Domain.Models;
+﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -51,15 +51,27 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
 
         /// <summary>
         /// Gets or sets the users NATO Rank.
-        /// Only used for views; controllers need to bind this to the RankTitleId property.
         /// </summary>
+        /// <remarks>
+        /// Only used for views; controllers need to bind this to the <see cref="User.NatoRankTitle"/> property.
+        /// </remarks>
         public int? RankId { get; set; }
 
         /// <summary>
         /// Gets or sets the users title.
-        /// Only used for views; controllers need to bind this to the RankTitleId property.
         /// </summary>
+        /// <remarks>
+        /// Only used for views; controllers need to bind this to the <see cref="User.NatoRankTitle"/> property.
+        /// </remarks>
         public int? TitleId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the users NATO Grade.
+        /// </summary>
+        /// <remarks>
+        /// Only used for views; controllers need to bind this to the <see cref="User.NatoRankTitle"/> property.
+        /// </remarks>
+        public int? NatoGradeId { get; set; }
 
         /// <summary>
         /// Gets or sets the last name of the user.

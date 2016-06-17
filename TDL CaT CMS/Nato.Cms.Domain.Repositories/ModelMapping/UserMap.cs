@@ -79,6 +79,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
 
             Property(user => user.SuperUser)
                 .IsRequired();
+
+            HasOptional(user => user.NatoGrade);
         }
     }
 }

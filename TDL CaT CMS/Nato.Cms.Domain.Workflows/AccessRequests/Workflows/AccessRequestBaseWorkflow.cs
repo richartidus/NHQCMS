@@ -6,6 +6,8 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
@@ -125,6 +127,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 Status = (Statuses)request.Status,
                 SubStatus = GetSubStatus(request),
                 NatoRankTitle = rankOrTitle,
+                NatoGrade = GetNatoGrade(request),
                 LastName = request.LastName,
                 FirstName = request.FirstName,
                 Nationality = nationality,
@@ -292,6 +295,23 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             }
 
             return rankTitleId;
+        }
+
+        /// <summary>
+        /// Gets the NATO Grade for the access request.
+        /// </summary>
+        /// <param name="request">Request to get the value from.</param>
+        /// <returns>NATO grade if one is specified.</returns>
+        private NatoRankTitle GetNatoGrade(IAccessRequest request)
+        {
+            var natoGrade = default(NatoRankTitle);
+
+            if (request.NatoGradeId.HasValue)
+            {
+                natoGrade = UnitOfWork.GetRepository<NatoRankTitle>().Get(request.NatoGradeId.Value);
+            }
+
+            return natoGrade;
         }
 
         /// <summary>

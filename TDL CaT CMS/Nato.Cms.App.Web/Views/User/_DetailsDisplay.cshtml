@@ -11,6 +11,13 @@
                 <td>@Html.DisplayNameFor(model => model.RankTitle)</td>
                 <td>@Html.DisplayFor(model => model.RankTitle)</td>
             </tr>
+            @if (Model.NatoGrade != null)
+            {
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.NatoGrade)</td>
+                    <td>@Html.DisplayFor(model => model.NatoGrade)</td>
+                </tr>
+            }
             <tr>
                 <td>@Html.DisplayNameFor(model => model.MilitaryService)</td>
                 <td>@Html.DisplayFor(model => model.MilitaryService)</td>

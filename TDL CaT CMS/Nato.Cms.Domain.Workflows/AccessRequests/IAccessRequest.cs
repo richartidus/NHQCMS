@@ -59,6 +59,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         int? TitleId { get; set; }
 
         /// <summary>
+        /// Gets or sets the NATO Grade ID of the users NATO grade.
+        /// </summary>
+        int? NatoGradeId { get; set; }
+
+        /// <summary>
         /// Gets or sets the Users last name.
         /// </summary>
         string LastName { get; set; }

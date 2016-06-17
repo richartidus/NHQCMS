@@ -193,6 +193,7 @@
     <Compile Include="Controllers\ResetPasswordController.cs" />
     <Compile Include="Extensions\HtmlHelperExtensions.cs" />
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
+    <Compile Include="Extensions\NatoRankTitleExtensions.cs" />
     <Compile Include="Filters\Authorization\GroupResolver\ChangeProposalResolver.cs" />
     <Compile Include="Filters\RequireUserInCollaborationAttribute.cs" />
     <Compile Include="Filters\RequireUserInCollaborationFilter.cs" />

@@ -722,5 +722,54 @@ namespace Nato.Cms.Domain.Models.Tests
 
             Assert.IsNull(user.OrganisationId);
         }
+
+        /// <summary>
+        /// Ensures that <see cref="User.NatoGrade"/> throws if a non-NATO grade is set.
+        /// </summary>
+        [TestMethod]
+        public void NatoGrade_NonNatoGrade_Throws()
+        {
+            var user = new User();
+
+            try
+            {
+                user.NatoGrade = NatoRankTitleModels.GetValidTitle();
+                Assert.Fail($"{nameof(User.NatoGrade)} did not throw {nameof(ArgumentException)}.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual(nameof(User.NatoGrade), exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="User.NatoGrade"/> allows null to be set.
+        /// </summary>
+        [TestMethod]
+        public void NatoGrade_Null_Stores()
+        {
+            var user = new User
+            {
+                NatoGrade = null
+            };
+
+            Assert.IsNull(user.NatoGrade);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="User.NatoGrade"/> allows valid values to be set.
+        /// </summary>
+        [TestMethod]
+        public void NatoGrade_Valid_Stores()
+        {
+            var natoGrade = NatoRankTitleModels.GetValidNatoGrade();
+
+            var user = new User
+            {
+                NatoGrade = natoGrade
+            };
+
+            Assert.AreEqual(natoGrade, user.NatoGrade);
+        }
     }
 }
