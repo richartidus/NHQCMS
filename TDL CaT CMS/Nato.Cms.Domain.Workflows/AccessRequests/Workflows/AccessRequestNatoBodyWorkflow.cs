@@ -211,11 +211,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 
         /// <summary>
         /// Returns a boolean value indicating whether the account to be activated is the first <see cref="Role.NatoHeadOfDelegation"/> or
-        /// <see cref="Role.LimitedHeadOfDelegation"/> for that <see cref="Nation"/>.
+        /// <see cref="Role.LimitedHeadOfDelegation"/> for that <see cref="NatoBody"/>.
         /// </summary>
         /// <returns>
         /// Boolean value indicating whether the account to be activated is the first <see cref="Role.NatoHeadOfDelegation"/> or
-        /// <see cref="Role.LimitedHeadOfDelegation"/> for that <see cref="Nation"/>.
+        /// <see cref="Role.LimitedHeadOfDelegation"/> for that <see cref="NatoBody"/>.
         /// </returns>
         private bool AccountIsFirstHeadOfDelegation()
         {
