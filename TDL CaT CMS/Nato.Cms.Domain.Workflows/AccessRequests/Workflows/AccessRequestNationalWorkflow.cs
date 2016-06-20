@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Stores an access request in the database ready for approval.
+        /// Stores an <see cref="IAccessRequest"/> in the database ready for approval.
         /// </summary>
         /// <param name="request">Access request to store within the database.</param>
         public override void CreateRequest(IAccessRequest request)
@@ -123,7 +123,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Activates a users account.
+        /// Activates a user's account.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
@@ -206,23 +206,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Checks if a manager needs to set an actual user type and updates it if necessary.
-        /// </summary>
-        /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
-        private void ManagerUpdateAccountUserType(Role? actualUserType)
-        {
-            if (Account.Approved == false)
-            {
-                if (actualUserType == null)
-                {
-                    throw new ArgumentException("Actual role needs to be defined.");
-                }
-
-                Account.Role = GetNatoOrLimitedRole(User.Nationality, actualUserType.Value);
-            }
-        }
-
-        /// <summary>
         /// Returns a boolean value indicating whether the account to be activated is the first <see cref="Role.NatoHeadOfDelegation"/> or
         /// <see cref="Role.LimitedHeadOfDelegation"/> for that <see cref="Nation"/>.
         /// </summary>
@@ -247,8 +230,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         {
             var accountsToUpdate = UnitOfWork.GetRepository<Account>()
                 .Get(account => account.Status == Account.AccountStatus.AwaitingActivation
-                    && account.Group.Equals(Account.Group)
-                    && account.User.Nationality.Equals(Account.User.Nationality)
+                    && account.Group.Id == Account.Group.Id
+                    && account.User.Nationality.Id == Account.User.Nationality.Id
                     && account.Role.IsHeadOfDelegation());
 
             foreach (var account in accountsToUpdate)

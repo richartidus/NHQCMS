@@ -75,7 +75,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Stores an access request in the database ready for approval.
+        /// Stores an <see cref="IAccessRequest"/> in the database ready for approval.
         /// </summary>
         /// <param name="request">The access request to be stored.</param>
         public abstract void CreateRequest(IAccessRequest request);
@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         public abstract void Approve(User invoker, Role actualRole);
 
         /// <summary>
-        /// Activates a users account.
+        /// Activates a user's account.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
@@ -201,6 +201,23 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
+        /// Checks if a manager needs to set an actual user type and updates it if necessary.
+        /// </summary>
+        /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
+        protected void ManagerUpdateAccountUserType(Role? actualUserType)
+        {
+            if (Account.Approved == false)
+            {
+                if (actualUserType == null)
+                {
+                    throw new ArgumentException("Actual role needs to be defined.");
+                }
+
+                Account.Role = GetNatoOrLimitedRole(User.Nationality, actualUserType.Value);
+            }
+        }
+
+        /// <summary>
         /// Gets the participating entity an invoker needs to perform an action.
         /// </summary>
         /// <param name="requiredRole">The role that the invoker needs to have.</param>
@@ -246,10 +263,17 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 
             if (request.OrganisationId != null && request.OrganisationId != (int)NatoOrganisations.NHQC3S)
             {
+                // Attempt to retrieve an Agency
                 var agency = GetNatoAgency(request.OrganisationId);
                 if (agency != null)
                 {
+                    // If an Agency is found, use the Body for that Agency.
                     associatedBody = UnitOfWork.GetRepository<NatoBody>().Get(agency.SeniorNatoBodyId);
+                }
+                else
+                {
+                    // If no Agency is found, attempt to retrieve the Body.
+                    associatedBody = UnitOfWork.GetRepository<NatoBody>().Get(request.OrganisationId.Value);
                 }
             }
             else if (request.AssociatedBodyId != null && request.OrganisationId == (int)NatoOrganisations.NHQC3S)
@@ -271,7 +295,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 
             if (natoAgencyId != null && natoAgencyId != (int)NatoOrganisations.NHQC3S)
             {
-                natoAgency = UnitOfWork.GetRepository<NatoAgency>().Get((int)natoAgencyId);
+                natoAgency = UnitOfWork.GetRepository<NatoAgency>()
+                .Get()
+                .SingleOrDefault(agency => agency.Id == natoAgencyId);
             }
 
             return natoAgency;
@@ -341,16 +367,24 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Retrieve the organisation name for an agency.
         /// </summary>
-        /// <param name="agencyId">Id of the agency to retrieve organisation name for.</param>
+        /// <param name="organisationId">Id of the organisation to retrieve a name for.</param>
         /// <returns>Organisation name for an agency.</returns>
-        private string GetOrganisationNameForAgency(int? agencyId)
+        private string GetOrganisationNameForAgency(int? organisationId)
         {
             var organisationName = string.Empty;
-            if (agencyId.HasValue)
+            if (organisationId.HasValue)
             {
-                var body = UnitOfWork.GetRepository<NatoAgency>()
-                   .Get(agencyId.Value);
-                organisationName = body?.Name;
+                var agency = GetNatoAgency(organisationId);
+                if (agency != null)
+                {
+                    organisationName = agency.Name;
+                }
+                else
+                {
+                    organisationName = UnitOfWork.GetRepository<NatoBody>()
+                        .Get(organisationId.Value)
+                        .Name;
+                }
             }
 
             return organisationName;

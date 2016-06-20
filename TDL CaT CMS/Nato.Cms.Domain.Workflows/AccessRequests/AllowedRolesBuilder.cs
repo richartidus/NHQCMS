@@ -92,10 +92,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 }
                 else
                 {
+                    // Try to retrieve the NATO Agency
                     var organisation = GetNatoAgency(_accessRequest.OrganisationId.Value);
                     if (organisation != null)
                     {
                         allowedRoles = AccessRequestNatoAgencyWorkflow.GetAvailableRoles();
+                    }
+                    else
+                    {
+                        // If no Agency exists, the request is for a NATO Body.
+                        allowedRoles = AccessRequestNatoBodyWorkflow.GetAvailableRoles(_unitOfWork, _accessRequest);
                     }
                 }
             }

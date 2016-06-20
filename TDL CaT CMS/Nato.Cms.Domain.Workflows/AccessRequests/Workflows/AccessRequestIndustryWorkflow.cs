@@ -120,7 +120,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Activates a users account.
+        /// Activates a user's account.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
@@ -185,23 +185,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
             return Account.AccountStatus.AwaitingApproval;
-        }
-
-        /// <summary>
-        /// Checks if a manager needs to set an actual user type and updates it if necessary.
-        /// </summary>
-        /// <param name="actualUserType">The actual role for the request if the manager needs to define it.</param>
-        private void ManagerUpdateAccountUserType(Role? actualUserType)
-        {
-            if (Account.Approved == false)
-            {
-                if (actualUserType == null)
-                {
-                    throw new ArgumentException("Actual role needs to be defined.");
-                }
-
-                Account.Role = GetNatoOrLimitedRole(User.Nationality, actualUserType.Value);
-            }
         }
 
         /// <summary>
