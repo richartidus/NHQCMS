@@ -19,7 +19,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
     public class AccessRequestNhqc3sWorkflow : AccessRequestBaseWorkflow
     {
         /// <summary>
-        /// Creates a new work flow to handle access requests for NHQC3S users.
+        /// Initializes a new instance of the <see cref="AccessRequestNhqc3sWorkflow"/> class.
+        /// Handles access requests for NHQC3S users.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="urlService">Service for working with URLs.</param>
@@ -50,6 +51,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// Stores a new <see cref="Account"/> for an existing user in the database ready for approval.
         /// </summary>
         /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
+        /// <param name="user">User to create account for.</param>
         public override void CreateRequestForExistingUser(IAccessRequest request, User user)
         {
             User = user;
@@ -93,7 +95,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Activates the request to a NHQC3S support staff group.
+        /// Activates the request.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role the users account should have.</param>
