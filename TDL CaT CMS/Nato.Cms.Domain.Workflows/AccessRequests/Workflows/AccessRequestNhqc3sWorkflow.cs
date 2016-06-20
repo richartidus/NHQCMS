@@ -59,24 +59,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Notifies support staff members that a request has been sent to join their support group.
-        /// Notifies super users if a support staff group has no members.
+        /// Notifies users that can handle the access request.
         /// </summary>
+        /// <remarks>
+        /// Notifies group managers that a request has been sent to join their group.
+        /// Notifies super users if there are no group managers.
+        /// </remarks>
         public override void NotifySubmission()
         {
-            var usersToNotify = GetSupportStaffAccounts(Account.Group.SupportStaff)
-                .Select(account => account.User).ToList();
-
-            if (!usersToNotify.Any())
-            {
-                usersToNotify = GetActiveSuperUserAccounts()
-                    .Select(account => account.User).Distinct().ToList();
-            }
-
-            if (!usersToNotify.Any())
-            {
-                throw new NoNotificationUsersException("No users to notify.");
-            }
+            var usersToNotify = GetUsersThatCanAdvanceRequest();
 
             foreach (var user in usersToNotify)
             {
@@ -269,28 +260,30 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Checks if the passed user can activate the request.
         /// </summary>
-        /// <param name="invoker">
-        /// The user performing the action.
-        /// </param>
+        /// <param name="invoker">The user performing the action.</param>
         private void CheckInvokerCanPerformAction(User invoker)
         {
-            var hasValidRole = false;
-            var supportStaffUsers =
-                GetSupportStaffAccounts(Account.Group.SupportStaff).Select(account => account.User).ToList();
-
-            if (!supportStaffUsers.Any())
-            {
-                hasValidRole = true;
-            }
-            else if (supportStaffUsers.Contains(invoker))
-            {
-                hasValidRole = true;
-            }
-
-            if (!hasValidRole)
+            if (GetUsersThatCanAdvanceRequest().Contains(invoker) == false)
             {
                 throw new UnauthorizedAccessException("Invoker does not have the required role.");
             }
+        }
+
+        /// <summary>
+        /// Gets users that can advance the access request this work flow is for.
+        /// </summary>
+        /// <returns>List of Group Managers for the account's group, or a list of Super Users if there are no group managers.</returns>
+        private IEnumerable<User> GetUsersThatCanAdvanceRequest()
+        {
+            var usersThatCanAdvance = Account.Group.GetGroupManagers().ToList();
+
+            if (usersThatCanAdvance.Any() == false)
+            {
+                // No existing group managers to perform action; use super users instead.
+                usersThatCanAdvance = UnitOfWork.GetRepository<User>().GetSuperUsers().ToList();
+            }
+
+            return usersThatCanAdvance;
         }
     }
 }
