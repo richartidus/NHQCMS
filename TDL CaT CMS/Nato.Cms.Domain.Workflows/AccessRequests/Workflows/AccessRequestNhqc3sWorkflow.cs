@@ -174,35 +174,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets active accounts that belong to a support staff group.
-        /// </summary>
-        /// <param name="supportStaff">The support staff group to get the accounts for.</param>
-        /// <returns>List of accounts for the support staff group.</returns>
-        private IEnumerable<Account> GetSupportStaffAccounts(SupportStaff supportStaff)
-        {
-            var group = GetGroupForSupportStaff(supportStaff);
-
-            var accounts = UnitOfWork.GetRepository<Account>().Get(
-                account =>
-                    account.Group.Id == group.Id
-                    && account.User.AssociatedBody.Id == supportStaff.Id
-                    && account.Role == Role.GroupManager
-                    && account.Status == Account.AccountStatus.Activated);
-
-            return accounts;
-        }
-
-        /// <summary>
-        /// Gets the group a support staff group works for.
-        /// </summary>
-        /// <param name="supportStaff">The support staff group to get the group of.</param>
-        /// <returns>The support staffs group.</returns>
-        private Group GetGroupForSupportStaff(SupportStaff supportStaff)
-        {
-            return UnitOfWork.GetRepository<Group>().GetBySupportStaff(supportStaff);
-        }
-
-        /// <summary>
         /// Checks if the passed user can activate the request.
         /// </summary>
         /// <param name="invoker">The user performing the action.</param>
