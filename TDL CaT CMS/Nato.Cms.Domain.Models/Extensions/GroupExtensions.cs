@@ -126,7 +126,6 @@ namespace Nato.Cms.Domain.Models.Extensions
             var groupManagerAccounts = group.Accounts
                 .Where(account =>
                     account.Role == Role.GroupManager
-                    && Equals(account.Group, group)
                     && account.Status == Account.AccountStatus.Activated)
                 .Select(account => account.User)
                 .ToList();
