@@ -98,8 +98,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Throws an exception (NHQC3S accounts can only be activated).
         /// </summary>
-        /// <param name="invoker">Only here to match signature of overridden method.</param>
-        /// <param name="actualRole">Only here to match signature of overridden method.</param>
+        /// <param name="invoker">The user performing the activation.</param>
+        /// <param name="actualRole">The actual role the users account should have.</param>
         public override void Approve(User invoker, Role actualRole)
         {
             throw new InvalidOperationException("Requests to NHQC3S cannot be approved, only activated.");
