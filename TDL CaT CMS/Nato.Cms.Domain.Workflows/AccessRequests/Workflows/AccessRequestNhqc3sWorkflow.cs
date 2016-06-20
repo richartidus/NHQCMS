@@ -110,22 +110,17 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 
             Account.Activated = true;
 
-            var supportStaffGroupAccounts = new List<Account>();
-            supportStaffGroupAccounts.Add(Account);
-
             if (!UserHasMembershipAccount())
             {
                 CreateCreationToken();
-                SetStatusOfAccounts(supportStaffGroupAccounts, Account.AccountStatus.AwaitingUserCreation);
             }
             else
             {
                 ActivateAccount();
-                SetStatusOfAccounts(supportStaffGroupAccounts, Account.AccountStatus.Activated);
             }
 
             UnitOfWork.GetRepository<User>().Save(User);
-            SaveAccounts(supportStaffGroupAccounts);
+            UnitOfWork.GetRepository<Account>().Save(Account);
         }
 
         /// <summary>
@@ -211,33 +206,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         private Group GetGroupForSupportStaff(SupportStaff supportStaff)
         {
             return UnitOfWork.GetRepository<Group>().GetBySupportStaff(supportStaff);
-        }
-
-        /// <summary>
-        /// Saves the accounts in the database
-        /// </summary>
-        /// <param name="accounts">Accounts to save</param>
-        private void SaveAccounts(List<Account> accounts)
-        {
-            var accountRepository = UnitOfWork.GetRepository<Account>();
-
-            foreach (var account in accounts)
-            {
-                accountRepository.Save(account);
-            }
-        }
-
-        /// <summary>
-        /// Helper method that sets all the accounts in the list to given status
-        /// </summary>
-        /// <param name="accounts">Accounts to change status of</param>
-        /// <param name="status">Status to change to</param>
-        private static void SetStatusOfAccounts(List<Account> accounts, Account.AccountStatus status)
-        {
-            foreach (var account in accounts)
-            {
-                account.Status = status;
-            }
         }
 
         /// <summary>
