@@ -128,17 +128,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="request">The access request to determine the pending status for.</param>
         /// <param name="group">The group the account is for.</param>
-        /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
+        /// <returns>Awaiting Activation.</returns>
+        /// <remarks>NHQC3S can only be awaiting activation.</remarks>
         protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
-            var nation = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
-            var status = Account.AccountStatus.AwaitingApproval;
-            if (RequestIsForSupportStaff(request) || !group.HasActiveHod(nation))
-            {
-                status = Account.AccountStatus.AwaitingActivation;
-            }
-
-            return status;
+            return Account.AccountStatus.AwaitingActivation;
         }
 
         /// <summary>
