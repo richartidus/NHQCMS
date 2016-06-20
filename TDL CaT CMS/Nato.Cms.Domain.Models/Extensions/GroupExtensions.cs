@@ -121,16 +121,13 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// </summary>
         /// <param name="group">The group to get managers for.</param>
         /// <returns>List of Users for group managers.</returns>
-        public static List<User> GetGroupManagers(this Group group)
+        public static IEnumerable<User> GetGroupManagers(this Group group)
         {
-            var groupManagerAccounts = group.Accounts
+            return group.Accounts
                 .Where(account =>
                     account.Role == Role.GroupManager
                     && account.Status == Account.AccountStatus.Activated)
-                .Select(account => account.User)
-                .ToList();
-
-            return groupManagerAccounts;
+                .Select(account => account.User);
         }
 
         /// <summary>
