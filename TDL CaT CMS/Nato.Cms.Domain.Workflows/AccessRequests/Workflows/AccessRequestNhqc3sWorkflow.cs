@@ -35,6 +35,33 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
+        /// Gets roles for access requests where <see cref="IAccessRequest.Status"/> is NATO
+        /// and <see cref="IAccessRequest.OrganisationId"/> is for NHQC3S.
+        /// </summary>
+        /// <returns>Allowed roles for the access request.</returns>
+        public static IEnumerable<Role> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequest request)
+        {
+            IEnumerable<Role> allowedRoles = new List<Role>();
+
+            if (request.AssociatedBodyId.HasValue)
+            {
+                var targetSupportStaffTeam = unitOfWork.GetRepository<SupportStaff>().Get(request.AssociatedBodyId.Value);
+                var targetGroup = unitOfWork.GetRepository<Group>().GetBySupportStaff(targetSupportStaffTeam);
+
+                if (targetGroup.HasActiveGroupManager())
+                {
+                    allowedRoles = new[] { Role.GroupManager, Role.NatoUser };
+                }
+                else
+                {
+                    allowedRoles = new[] { Role.GroupManager };
+                }
+            }
+
+            return allowedRoles;
+        }
+
+        /// <summary>
         /// Stores an access request to a support staff group in the system.
         /// </summary>
         /// <param name="request">The access request to store.</param>

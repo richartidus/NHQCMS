@@ -1,13 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
-using System.Linq;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -88,7 +86,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 if (_accessRequest.OrganisationId == (int)NatoOrganisations.NHQC3S)
                 {
-                    allowedRoles = GetNhqc3sRoles();
+                    allowedRoles = AccessRequestNhqc3sWorkflow.GetAvailableRoles(_unitOfWork, _accessRequest);
                 }
                 else
                 {
@@ -120,33 +118,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 .GetRepository<NatoAgency>()
                 .Get()
                 .SingleOrDefault(agency => agency.Id == organisationId);
-        }
-
-        /// <summary>
-        /// Gets roles for access requests where <see cref="IAccessRequest.Status"/> is NATO
-        /// and <see cref="IAccessRequest.OrganisationId"/> is for NHQC3S.
-        /// </summary>
-        /// <returns>Allowed roles for the access request.</returns>
-        private IEnumerable<Role> GetNhqc3sRoles()
-        {
-            IEnumerable<Role> allowedRoles = new List<Role>();
-
-            if (_accessRequest.AssociatedBodyId.HasValue)
-            {
-                var targetSupportStaffTeam = _unitOfWork.GetRepository<SupportStaff>().Get(_accessRequest.AssociatedBodyId.Value);
-                var targetGroup = _unitOfWork.GetRepository<Group>().GetBySupportStaff(targetSupportStaffTeam);
-
-                if (targetGroup.SupportStaffHasManager())
-                {
-                    allowedRoles = new[] { Role.GroupManager, Role.NatoUser };
-                }
-                else
-                {
-                    allowedRoles = new[] { Role.GroupManager };
-                }
-            }
-
-            return allowedRoles;
         }
 
         /// <summary>
