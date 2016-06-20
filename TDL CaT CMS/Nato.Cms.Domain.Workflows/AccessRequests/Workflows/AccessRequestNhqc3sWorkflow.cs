@@ -9,6 +9,7 @@ using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 {
@@ -134,7 +135,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <returns>The support staffs group.</returns>
         private Group GetGroupForSupportStaff(SupportStaff supportStaff)
         {
-            return UnitOfWork.GetRepository<Group>().Get(group => group.SupportStaff.Id == supportStaff.Id).First();
+            return UnitOfWork.GetRepository<Group>().GetBySupportStaff(supportStaff);
         }
 
         /// <summary>
