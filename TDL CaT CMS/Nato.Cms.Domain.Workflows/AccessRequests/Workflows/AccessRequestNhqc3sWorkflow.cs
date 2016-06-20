@@ -2,14 +2,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 {
@@ -96,6 +96,109 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
+        /// Throws an exception (NHQC3S accounts can only be activated).
+        /// </summary>
+        /// <param name="invoker">Only here to match signature of overridden method.</param>
+        /// <param name="actualRole">Only here to match signature of overridden method.</param>
+        public override void Approve(User invoker, Role actualRole)
+        {
+            throw new InvalidOperationException("Requests to NHQC3S cannot be approved, only activated.");
+        }
+
+        /// <summary>
+        /// Activates the request to a NHQC3S support staff group.
+        /// </summary>
+        /// <param name="invoker">The user performing the activation.</param>
+        /// <param name="actualRole">The actual role the users account should have.</param>
+        public override void Activate(User invoker, Role? actualRole = null)
+        {
+            CheckInvokerCanPerformAction(invoker);
+            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
+
+            if (actualRole.HasValue)
+            {
+                Account.Role = actualRole.Value;
+            }
+
+            Account.Activated = true;
+
+            var supportStaffGroupAccounts = new List<Account>();
+            supportStaffGroupAccounts.Add(Account);
+
+            CreateAccountsForOtherGroupsManagedBySupportStaff(supportStaffGroupAccounts);
+
+            if (!UserHasMembershipAccount())
+            {
+                CreateCreationToken();
+                SetStatusOfAccounts(supportStaffGroupAccounts, Account.AccountStatus.AwaitingUserCreation);
+            }
+            else
+            {
+                ActivateAccount();
+                SetStatusOfAccounts(supportStaffGroupAccounts, Account.AccountStatus.Activated);
+            }
+
+            UnitOfWork.GetRepository<User>().Save(User);
+            SaveAccounts(supportStaffGroupAccounts);
+        }
+
+        /// <summary>
+        /// Gets the pending status to use for the passed group and entity ID.
+        /// </summary>
+        /// <param name="request">The access request to determine the pending status for.</param>
+        /// <param name="group">The group the account is for.</param>
+        /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
+        protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
+        {
+            var nation = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
+            var status = Account.AccountStatus.AwaitingApproval;
+            if (RequestIsForSupportStaff(request) || !group.HasActiveHod(nation))
+            {
+                status = Account.AccountStatus.AwaitingActivation;
+            }
+
+            return status;
+        }
+
+        /// <summary>
+        /// Creates a Account object for a standard user using data in the work flows access request.
+        /// </summary>
+        /// <param name="request">Request to create <see cref="Account"/> object for.</param>
+        /// <returns>Account with User role created from access request data.</returns>
+        protected override Account GetAccountFromRequestAndUser(IAccessRequest request)
+        {
+            var requestedGroup = default(Group);
+
+            if (RequestIsForSupportStaff(request))
+            {
+                requestedGroup =
+                    UnitOfWork.GetRepository<Group>()
+                        .Get(group => group.SupportStaff.Id == request.AssociatedBodyId)
+                        .First();
+            }
+            else if (request.GroupId.HasValue)
+            {
+                requestedGroup = UnitOfWork.GetRepository<Group>().Get(request.GroupId.Value);
+            }
+            else
+            {
+                throw new ArgumentException("Could not obtain the requested group.");
+            }
+
+            var account = new Account
+            {
+                User = User,
+                Group = requestedGroup,
+                Role = GetRole(request),
+                Status = GetPendingStatus(request, requestedGroup),
+                RequestReason = request.Reason,
+                RecieveEmailNotifications = true
+            };
+
+            return account;
+        }
+
+        /// <summary>
         /// Gets a list of accounts where the user is a super user.
         /// </summary>
         /// <returns>List of accounts with a super user.</returns>
@@ -136,71 +239,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         private Group GetGroupForSupportStaff(SupportStaff supportStaff)
         {
             return UnitOfWork.GetRepository<Group>().GetBySupportStaff(supportStaff);
-        }
-
-        /// <summary>
-        /// Throws an exception (NHQC3S accounts can only be activated).
-        /// </summary>
-        /// <param name="invoker">Only here to match signature of overridden method.</param>
-        /// <param name="actualRole">Only here to match signature of overridden method.</param>
-        public override void Approve(User invoker, Role actualRole)
-        {
-            throw new InvalidOperationException("Requests to NHQC3S cannot be approved, only activated.");
-        }
-
-        /// <summary>
-        /// Gets the pending status to use for the passed group and entity ID.
-        /// </summary>
-        /// <param name="request">The access request to determine the pending status for.</param>
-        /// <param name="group">The group the account is for.</param>
-        /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
-        protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
-        {
-            var nation = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
-            var status = Account.AccountStatus.AwaitingApproval;
-            if (RequestIsForSupportStaff(request) || !group.HasActiveHod(nation))
-            {
-                status = Account.AccountStatus.AwaitingActivation;
-            }
-
-            return status;
-        }
-
-        /// <summary>
-        /// Activates the request to a NHQC3S support staff group.
-        /// </summary>
-        /// <param name="invoker">The user performing the activation.</param>
-        /// <param name="actualRole">The actual role the users account should have.</param>
-        public override void Activate(User invoker, Role? actualRole = null)
-        {
-            CheckInvokerCanPerformAction(invoker);
-            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
-
-            if (actualRole.HasValue)
-            {
-                Account.Role = actualRole.Value;
-            }
-
-            Account.Activated = true;
-
-            var supportStaffGroupAccounts = new List<Account>();
-            supportStaffGroupAccounts.Add(Account);
-
-            CreateAccountsForOtherGroupsManagedBySupportStaff(supportStaffGroupAccounts);
-
-            if (!UserHasMembershipAccount())
-            {
-                CreateCreationToken();
-                SetStatusOfAccounts(supportStaffGroupAccounts, Account.AccountStatus.AwaitingUserCreation);
-            }
-            else
-            {
-                ActivateAccount();
-                SetStatusOfAccounts(supportStaffGroupAccounts, Account.AccountStatus.Activated);
-            }
-
-            UnitOfWork.GetRepository<User>().Save(User);
-            SaveAccounts(supportStaffGroupAccounts);
         }
 
         /// <summary>
@@ -280,44 +318,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             {
                 throw new UnauthorizedAccessException("Invoker does not have the required role.");
             }
-        }
-
-        /// <summary>
-        /// Creates a Account object for a standard user using data in the work flows access request.
-        /// </summary>
-        /// <param name="request">Request to create <see cref="Account"/> object for.</param>
-        /// <returns>Account with User role created from access request data.</returns>
-        protected override Account GetAccountFromRequestAndUser(IAccessRequest request)
-        {
-            var requestedGroup = default(Group);
-
-            if (RequestIsForSupportStaff(request))
-            {
-                requestedGroup =
-                    UnitOfWork.GetRepository<Group>()
-                        .Get(group => group.SupportStaff.Id == request.AssociatedBodyId)
-                        .First();
-            }
-            else if (request.GroupId.HasValue)
-            {
-                requestedGroup = UnitOfWork.GetRepository<Group>().Get(request.GroupId.Value);
-            }
-            else
-            {
-                throw new ArgumentException("Could not obtain the requested group.");
-            }
-
-            var account = new Account
-            {
-                User = User,
-                Group = requestedGroup,
-                Role = GetRole(request),
-                Status = GetPendingStatus(request, requestedGroup),
-                RequestReason = request.Reason,
-                RecieveEmailNotifications = true
-            };
-
-            return account;
         }
     }
 }
