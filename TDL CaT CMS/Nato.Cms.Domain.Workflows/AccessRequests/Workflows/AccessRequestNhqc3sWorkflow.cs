@@ -185,20 +185,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets a list of accounts where the user is a super user.
-        /// </summary>
-        /// <returns>List of accounts with a super user.</returns>
-        private IEnumerable<Account> GetActiveSuperUserAccounts()
-        {
-            var accounts = UnitOfWork.GetRepository<Account>().Get(
-                account =>
-                    account.User.SuperUser
-                    && account.Status == Account.AccountStatus.Activated);
-
-            return accounts;
-        }
-
-        /// <summary>
         /// Gets active accounts that belong to a support staff group.
         /// </summary>
         /// <param name="supportStaff">The support staff group to get the accounts for.</param>
