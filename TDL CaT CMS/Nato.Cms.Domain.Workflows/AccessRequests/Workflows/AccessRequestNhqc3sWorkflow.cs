@@ -125,8 +125,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             var supportStaffGroupAccounts = new List<Account>();
             supportStaffGroupAccounts.Add(Account);
 
-            CreateAccountsForOtherGroupsManagedBySupportStaff(supportStaffGroupAccounts);
-
             if (!UserHasMembershipAccount())
             {
                 CreateCreationToken();
@@ -265,31 +263,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             foreach (var account in accounts)
             {
                 account.Status = status;
-            }
-        }
-
-        /// <summary>
-        /// Creates accounts for other groups that our managed by the support staff the user is joining
-        /// </summary>
-        /// <param name="supportStaffGroupAccounts"></param>
-        private void CreateAccountsForOtherGroupsManagedBySupportStaff(List<Account> supportStaffGroupAccounts)
-        {
-            var groupsManagedBySupportStaff =
-                UnitOfWork.GetRepository<Group>().Get(g => g.SupportStaff.Id == Account.Group.SupportStaff.Id).ToList();
-            groupsManagedBySupportStaff.Remove(Account.Group);
-
-            foreach (var group in groupsManagedBySupportStaff)
-            {
-                var account = new Account
-                {
-                    User = User,
-                    Group = group,
-                    Role = Role.GroupManager,
-                    Status = Account.AccountStatus.AwaitingSupportStaffActivation,
-                    RecieveEmailNotifications = true,
-                    Approved = true
-                };
-                supportStaffGroupAccounts.Add(account);
             }
         }
 
