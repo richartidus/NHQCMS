@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         {
             var groupAccount = group.Accounts.Where(
                 account => account.User.Id == user.Id
-                && account.Status == Account.AccountStatus.Activated)
+                && account.Activated)
                 .Select(account => account.Role).FirstOrDefault();
 
             return groupAccount == role;
@@ -76,7 +76,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         {
             var accountExists = group.Accounts.Any(
                 account => account.User.Id == user.Id
-                && account.Status == Account.AccountStatus.Activated);
+                && account.Activated);
 
             return accountExists;
         }
@@ -90,7 +90,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         {
             var documentOwners = group.Accounts
                 .Where(account =>
-                    account.Status == Account.AccountStatus.Activated
+                    account.Activated
                     && account.Role.IsHeadOfDelegation())
                 .Select(account => account.User.GetParticipatingEntity())
                 .Distinct();
@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         {
             var headOfDelegationAccounts = group.Accounts
                 .Where(account =>
-                    account.Status == Account.AccountStatus.Activated
+                    account.Activated
                     && account.Role.IsHeadOfDelegation()
                     && account.User.GetParticipatingEntity().Equals(participatingEntity))
                 .Select(account => account.User);
@@ -126,7 +126,7 @@ namespace Nato.Cms.Domain.Models.Extensions
             return group.Accounts
                 .Where(account =>
                     account.Role == Role.GroupManager
-                    && account.Status == Account.AccountStatus.Activated)
+                    && account.Activated)
                 .Select(account => account.User);
         }
 
@@ -164,7 +164,7 @@ namespace Nato.Cms.Domain.Models.Extensions
             return group.Accounts.Any(account =>
                 account.User.AssociatedBody != null
                 && account.User.AssociatedBody.Equals(group.SupportStaff)
-                && account.Status == Account.AccountStatus.Activated
+                && account.Activated
                 && account.Role == Role.GroupManager);
         }
     }

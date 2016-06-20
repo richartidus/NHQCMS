@@ -103,7 +103,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 Role = Role.GroupManager,
                 User = MockUserSetup().Object.Get(1),
                 Approved = true,
-                Activated = true,
                 Status = Account.AccountStatus.Activated
             };
 

@@ -136,8 +136,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             ManagerUpdateAccountUserType(actualRole);
             var accountIsFirstHod = AccountIsFirstHeadOfDelegation();
 
-            Account.Activated = true;
-
             if (UserHasMembershipAccount() == false)
             {
                 CreateCreationToken();

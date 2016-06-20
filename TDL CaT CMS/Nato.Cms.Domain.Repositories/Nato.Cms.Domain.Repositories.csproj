@@ -953,6 +953,10 @@
     <Compile Include="Migrations\201606091029573_LinkOfficeSymbolToNatoAgency.Designer.cs">
       <DependentUpon>201606091029573_LinkOfficeSymbolToNatoAgency.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201606201524095_RemoveActivatedFromUser.cs" />
+    <Compile Include="Migrations\201606201524095_RemoveActivatedFromUser.Designer.cs">
+      <DependentUpon>201606201524095_RemoveActivatedFromUser.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1824,6 +1828,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201606091029573_LinkOfficeSymbolToNatoAgency.resx">
       <DependentUpon>201606091029573_LinkOfficeSymbolToNatoAgency.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201606201524095_RemoveActivatedFromUser.resx">
+      <DependentUpon>201606201524095_RemoveActivatedFromUser.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>

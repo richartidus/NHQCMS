@@ -272,7 +272,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var workflowWithMocks = GetWorkflowWithMocks();
             var sampleExistingHodAccount = GetSampleAccountAwaitingHodApproval();
             sampleExistingHodAccount.Status = Account.AccountStatus.Activated;
-            sampleExistingHodAccount.Activated = true;
             sampleExistingHodAccount.Role = Role.NatoHeadOfDelegation;
             var sampleGroup = new CapabilityTeam("Group Name", 1)
             {
