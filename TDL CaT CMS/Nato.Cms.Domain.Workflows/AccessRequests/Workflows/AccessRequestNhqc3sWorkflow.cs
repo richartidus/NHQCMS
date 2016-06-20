@@ -110,7 +110,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 
             Account.Activated = true;
 
-            if (!UserHasMembershipAccount())
+            if (UserHasMembershipAccount() == false)
             {
                 CreateCreationToken();
             }
