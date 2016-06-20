@@ -39,11 +39,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="request">The access request to store.</param>
         public override void CreateRequest(IAccessRequest request)
         {
-            User = GetUserFromRequest(request);
-            UnitOfWork.GetRepository<User>().Save(User);
+            var user = GetUserFromRequest(request);
+            UnitOfWork.GetRepository<User>().Save(user);
 
-            Account = GetAccountFromRequestAndUser(request);
-            UnitOfWork.GetRepository<Account>().Save(Account);
+            CreateRequestForExistingUser(request, user);
         }
 
         /// <summary>
@@ -52,7 +51,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
         public override void CreateRequestForExistingUser(IAccessRequest request, User user)
         {
-            throw new NotImplementedException();
+            User = user;
+
+            Account = GetAccountFromRequestAndUser(request);
+            UnitOfWork.GetRepository<Account>().Save(Account);
         }
 
         /// <summary>
