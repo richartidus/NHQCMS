@@ -29,7 +29,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var validRequest = new AccessRequest
             {
-                TitleId = GetSampleRankTitles()[0].Id,
+                TitleId = NatoRankTitleModels.GetValidTitle().Id,
                 LastName = "Newman",
                 FirstName = "Ben",
                 NationId = GetSampleNation().Id,
@@ -161,18 +161,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Gets a valid test Rank/Title.
-        /// </summary>
-        /// <returns>Valid Rank/Title.</returns>
-        public static List<NatoRankTitle> GetSampleRankTitles()
-        {
-            return new List<NatoRankTitle>
-            {
-                NatoRankTitleModels.GetValidTitle()
-            };
-        }
-
-        /// <summary>
         /// Gets a valid test Support Staff.
         /// </summary>
         /// <returns>Valid Support Staff.</returns>
@@ -184,42 +172,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             };
 
             return supportStaff;
-        }
-
-        /// <summary>
-        /// Gets a valid test NATO Organisation.
-        /// </summary>
-        /// <returns>Valid NATO Organisation.</returns>
-        public static NatoBody GetSampleNatoOrganisation()
-        {
-            var natoOrganisation = new NatoBody("Allied Command Operations", 2)
-            {
-                Abbreviation = "ACO"
-            };
-
-            return natoOrganisation;
-        }
-
-        /// <summary>
-        /// Gets a valid test NATO agency.
-        /// </summary>
-        /// <returns>Valid NATO agency.</returns>
-        public static NatoAgency GetSampleNatoAgency()
-        {
-            var natoAgency = new NatoAgency("Test Agency", GetSampleNatoOrganisation(), 4);
-            return natoAgency;
-        }
-
-        /// <summary>
-        /// Gets a mocked rank/title repository which contains test objects for certain IDs.
-        /// </summary>
-        /// <returns>Mocked NatoRankTitle repository with test data.</returns>
-        public static Mock<GenericRepository<NatoRankTitle>> GetPreparedMockNatoRankTitleRepository()
-        {
-            var mockRankTitleRepo =
-                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoRankTitle>, NatoRankTitle>(
-                    GetSampleRankTitles());
-            return mockRankTitleRepo;
         }
 
         /// <summary>
@@ -245,50 +197,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var testNation = GetSampleNation();
             mockRepo.Setup(repo => repo.Get(testNation.Id)).Returns(testNation);
-
-            return mockRepo;
-        }
-
-        /// <summary>
-        /// Gets a mocked repository which contains test objects for certain IDs.
-        /// Doesn't use GetMockedRepositoryWithSamples because it contains multiple data types.
-        /// </summary>
-        /// <returns>Mocked repository with test data.</returns>
-        public static Mock<GenericRepository<SupportStaff>> GetPreparedMockSupportStaffRepo()
-        {
-            var mockRepo = new Mock<GenericRepository<SupportStaff>>();
-
-            var testSupportStaff = GetSampleSupportStaff();
-            mockRepo.Setup(repo => repo.Get(testSupportStaff.Id)).Returns(testSupportStaff);
-
-            return mockRepo;
-        }
-
-        /// <summary>
-        /// Gets a mocked repository which contains test objects for certain IDs.
-        /// Doesn't use GetMockedRepositoryWithSamples because it contains multiple data types.
-        /// </summary>
-        /// <returns>Mocked repository with test data.</returns>
-        public static Mock<GenericRepository<NatoBody>> GetPreparedMockNatoBodyRepo()
-        {
-            var mockRepo = new Mock<GenericRepository<NatoBody>>();
-
-            var testNatoOrganisation = GetSampleNatoOrganisation();
-            mockRepo.Setup(repo => repo.Get(testNatoOrganisation.Id)).Returns(testNatoOrganisation);
-
-            return mockRepo;
-        }
-
-        /// <summary>
-        /// Gets a mocked repository which contains test objects for certain IDs.
-        /// Doesn't use GetMockedRepositoryWithSamples because it contains multiple data types.
-        /// </summary>
-        /// <returns>Mocked repository with test data.</returns>
-        public static Mock<GenericRepository<NatoAgency>> GetPreparedMockNatoAgencyRepo()
-        {
-            var mockRepo = new Mock<GenericRepository<NatoAgency>>();
-            var agency = GetSampleNatoAgency();
-            mockRepo.Setup(repo => repo.Get(It.IsAny<int>())).Returns(agency);
 
             return mockRepo;
         }
@@ -357,40 +265,35 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Object containing mocked repositories to use in a work flow.</returns>
         public static WorkflowWithMockedRepos GetPreparedReposForMockWorkflow()
         {
-            var mockUrlService = GetMockedUrlService();
             var mockMailHandler = GetMockedMailHandler();
+            var mockUrlService = GetMockedUrlService();
 
-            var mockRankTitleRepo = GetPreparedMockNatoRankTitleRepository();
-            var mockNationRepo = GetPreparedMockNationRepo();
-            var mockSupportStaffRepo = GetPreparedMockSupportStaffRepo();
-            var mockNatoOrganisationRepo = GetPreparedMockNatoBodyRepo();
-            var mockNatoAgencyRepo = GetPreparedMockNatoAgencyRepo();
             var mockAccountRepo = GetPreparedMockAccountRepository();
             var mockGroupRepo = GetPreparedMockGroupRepository();
+            var mockNationRepo = UnitOfWorkMocker.MockNationSetup();
+            var mockRankTitleRepo = UnitOfWorkMocker.MockNatoRankTitleSetup();
             var mockUserRepo = new Mock<GenericRepository<User>>();
-            var mockNotificationRepo = new Mock<GenericRepository<Notification>>();
 
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            mockUnitOfWork.RegisterMockRepository(mockRankTitleRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockNationRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockSupportStaffRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockNatoOrganisationRepo.Object);
             mockUnitOfWork.RegisterMockRepository(mockAccountRepo.Object);
             mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNationRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoAgencySetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoBodySetup().Object);
+            mockUnitOfWork.RegisterMockRepository(mockRankTitleRepo.Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
             mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockNotificationRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockNatoAgencyRepo.Object);
 
             var workflowTestObject = new WorkflowWithMockedRepos
             {
+                MockMailHandler = mockMailHandler,
+                MockUrlService = mockUrlService,
                 MockUnitOfWork = mockUnitOfWork,
-                MockRankTitleRepo = mockRankTitleRepo,
-                MockNationRepo = mockNationRepo,
-                MockUserRepo = mockUserRepo,
                 MockAccountRepo = mockAccountRepo,
                 MockGroupRepo = mockGroupRepo,
-                MockUrlService = mockUrlService,
-                MockMailHandler = mockMailHandler
+                MockNationRepo = mockNationRepo,
+                MockRankTitleRepo = mockRankTitleRepo,
+                MockUserRepo = mockUserRepo
             };
 
             return workflowTestObject;
