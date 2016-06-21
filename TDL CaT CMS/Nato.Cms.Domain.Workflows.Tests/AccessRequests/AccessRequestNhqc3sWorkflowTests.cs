@@ -20,14 +20,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     [TestClass]
     public class AccessRequestNhqc3sWorkflowTests
     {
-
         /// <summary>
-        /// Ensures that <see cref="AllowedRolesBuilder.Build"/> returns the
-        /// Group Manager role if the request is for an NHQC3S team that has no
-        /// existing managers.
+        /// Ensures that <see cref="AccessRequestNhqc3sWorkflow.GetAvailableRoles"/> returns the
+        /// Group Manager role if the request is for an NHQC3S team that has no existing managers.
         /// </summary>
         [TestMethod]
-        public void Build_Nhqc3sRequestWithNoManager_OnlyManager()
+        public void GetAvailableRoles_Nhqc3sRequestWithNoManager_OnlyManager()
         {
             var request = new AccessRequest
             {
@@ -45,12 +43,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that <see cref="AllowedRolesBuilder.Build"/> returns the
-        /// Group Manager and User roles if the request is for an NHQC3S team that
-        /// has existing managers.
+        /// Ensures that <see cref="AccessRequestNhqc3sWorkflow.GetAvailableRoles"/> returns the
+        /// Group Manager and User roles if the request is for an NHQC3S team that has existing managers.
         /// </summary>
         [TestMethod]
-        public void Build_Nhqc3sRequestWithExistingManager_ManagerAndUser()
+        public void GetAvailableRoles_Nhqc3sRequestWithExistingManager_ManagerAndUser()
         {
             var expectedRoles = new List<Role>
             {
