@@ -137,18 +137,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return nationRepo;
         }
 
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{SupportStaff}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
         public static Mock<GenericRepository<SupportStaff>> MockSupportStaffSetup()
         {
-            var supportStaff = new SupportStaff("Data Link Support Staff", 1)
-            {
-                Abbreviation = "DLSS"
-            };
-
-            var participatingEntityRepo = new Mock<GenericRepository<SupportStaff>>();
-
-            participatingEntityRepo.Setup(n => n.Get(supportStaff.Id)).Returns(supportStaff);
-
-            return participatingEntityRepo;
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<SupportStaff>, SupportStaff>(
+                new[] { DocumentOwnerModels.GetValidSupportStaff() });
         }
 
         public static Mock<GenericRepository<NatoRankTitle>> MockNatoRankTitleSetup()

@@ -161,20 +161,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Gets a valid test Support Staff.
-        /// </summary>
-        /// <returns>Valid Support Staff.</returns>
-        public static SupportStaff GetSampleSupportStaff()
-        {
-            var supportStaff = new SupportStaff("Data Link Support Staff", 1)
-            {
-                Abbreviation = "DLSS"
-            };
-
-            return supportStaff;
-        }
-
-        /// <summary>
         /// Gets a mocked group repository which contains test objects for certain IDs.
         /// </summary>
         /// <returns>Mocked Group repository with test data.</returns>

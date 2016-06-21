@@ -94,7 +94,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
-            accessRequest.AssociatedBodyId = AccessRequestTestShared.GetSampleSupportStaff().Id;
+            accessRequest.AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id;
             accessRequest.Organisation = null;
             var workflowWithMocks = GetWorkflowWithMocks();
             var passedUser = default(User);
@@ -103,7 +103,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
-            Assert.AreEqual(AccessRequestTestShared.GetSampleSupportStaff().Name, passedUser.Organisation);
+            Assert.AreEqual(DocumentOwnerModels.GetValidSupportStaff().Name, passedUser.Organisation);
         }
 
         /// <summary>
