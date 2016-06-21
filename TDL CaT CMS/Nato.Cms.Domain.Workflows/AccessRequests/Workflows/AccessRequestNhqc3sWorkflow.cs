@@ -241,7 +241,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </remarks>
         private bool CheckIfAccountIsFirstManager()
         {
-            return Account.Group.GetGroupManagers().Any() == false;
+            return Account.Group.HasActiveGroupManager() == false;
         }
 
         /// <summary>
