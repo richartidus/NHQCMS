@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 TitleId = NatoRankTitleModels.GetValidTitle().Id,
                 LastName = "Newman",
                 FirstName = "Ben",
-                NationId = GetSampleNation().Id,
+                NationId = NationModels.GetValidNation().Id,
                 Status = status,
                 Organisation = "borwell Ltd.",
                 Position = "Software Engineer",
@@ -41,7 +41,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 City = "Malvern",
                 State = "Worcestershire",
                 ZipCode = "WR14 3SZ",
-                CountryId = GetSampleNation().Id,
+                CountryId = NationModels.GetValidNation().Id,
                 UserType = Role.NatoUser,
                 GroupId = GetSampleGroups()[0].Id,
                 Email = "Ben.Newman@borwell.com",
@@ -78,17 +78,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 new User(1)
                 {
                     Email = "SampleUser1@borwell.com",
-                    Nationality = GetSampleNation()
+                    Nationality = NationModels.GetValidNation()
                 },
                 new User(2)
                 {
                     Email = "SampleUser2@borwell.com",
-                    Nationality = GetSampleNation()
+                    Nationality = NationModels.GetValidNation()
                 },
                 new User(3)
                 {
                     Email = "SampleUser3@borwell.com",
-                    Nationality = GetSampleNation()
+                    Nationality = NationModels.GetValidNation()
                 }
             };
 
@@ -145,22 +145,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Gets a valid test Nation.
-        /// </summary>
-        /// <returns>Valid Nation.</returns>
-        public static Nation GetSampleNation()
-        {
-            var nation = new Nation("United Kingdom", 1)
-            {
-                Communities = new List<Community>()
-                {
-                    new Community("North Atlantic Treaty Organisation", "NATO") { IsNatoCommunity = true }
-                }
-            };
-            return nation;
-        }
-
-        /// <summary>
         /// Gets a mocked group repository which contains test objects for certain IDs.
         /// </summary>
         /// <returns>Mocked Group repository with test data.</returns>
@@ -170,21 +154,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
                     GetSampleGroups());
             return mockGroupRepo;
-        }
-
-        /// <summary>
-        /// Gets a mocked repository which contains test objects for certain IDs.
-        /// Doesn't use GetMockedRepositoryWithSamples because it contains multiple data types.
-        /// </summary>
-        /// <returns>Mocked repository with test data.</returns>
-        public static Mock<GenericRepository<Nation>> GetPreparedMockNationRepo()
-        {
-            var mockRepo = new Mock<GenericRepository<Nation>>();
-
-            var testNation = GetSampleNation();
-            mockRepo.Setup(repo => repo.Get(testNation.Id)).Returns(testNation);
-
-            return mockRepo;
         }
 
         /// <summary>
