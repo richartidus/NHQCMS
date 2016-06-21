@@ -101,10 +101,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Mocked account repository with test data.</returns>
         private static Mock<GenericRepository<Account>> GetPreparedMockAccountRepository()
         {
-            var mockAccountRepo =
-                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(
-                    GetSampleAccounts());
-            return mockAccountRepo;
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(
+                GetSampleAccounts());
         }
 
         /// <summary>
@@ -150,10 +148,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Mocked Group repository with test data.</returns>
         private static Mock<GenericRepository<Group>> GetPreparedMockGroupRepository()
         {
-            var mockGroupRepo =
-                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
-                    GetSampleGroups());
-            return mockGroupRepo;
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                GetSampleGroups());
         }
 
         /// <summary>
