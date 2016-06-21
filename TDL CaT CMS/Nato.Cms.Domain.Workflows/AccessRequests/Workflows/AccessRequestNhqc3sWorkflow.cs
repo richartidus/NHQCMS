@@ -38,6 +38,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// Gets roles for access requests where <see cref="IAccessRequest.Status"/> is NATO
         /// and <see cref="IAccessRequest.OrganisationId"/> is for NHQC3S.
         /// </summary>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        /// <param name="request">Access request that roles are required for.</param>
         /// <returns>Allowed roles for the access request.</returns>
         public static IEnumerable<Role> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequest request)
         {
