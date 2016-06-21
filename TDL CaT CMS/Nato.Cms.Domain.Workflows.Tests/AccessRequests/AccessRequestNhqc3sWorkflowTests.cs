@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System.Net.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
@@ -123,6 +124,81 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             workflowMocks.Workflow.CreateRequest(supportStaffRequest);
 
             Assert.AreEqual(validNhqc3sRole, createdAccount.Role);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="AccessRequestNhqc3sWorkflow.NotifySubmission"/> notifies super users
+        /// if there are no group managers in the target group.
+        /// </summary>
+        [TestMethod]
+        public void NotifySubmission_NoGroupManagers_NotifiesSuperUsers()
+        {
+            var workflowMocks = GetNhqc3sWorkflowWithMocks();
+
+            var superUser = UserModels.GetValidUser();
+            superUser.SuperUser = true;
+
+            var userRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new[] { superUser });
+            workflowMocks.MockUnitOfWork.RegisterMockRepository(userRepository.Object);
+
+            var groupWithNoManagers = GroupModels.GetValidCapabilityTeam();
+            groupWithNoManagers.Accounts = new List<Account>();
+            var groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { groupWithNoManagers });
+            workflowMocks.MockUnitOfWork.RegisterMockRepository(groupRepository.Object);
+
+            var notifiedEmails = default(MailAddressCollection);
+            workflowMocks.MockMailHandler
+                .Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
+                .Callback<MailMessage>(sentMessage => notifiedEmails = sentMessage.To);
+
+            var nhqc3sRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
+            nhqc3sRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
+            nhqc3sRequest.AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id;
+
+            workflowMocks.Workflow.CreateRequest(nhqc3sRequest);
+            workflowMocks.Workflow.NotifySubmission();
+
+            CollectionAssert.Contains(notifiedEmails, superUser.Email);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="AccessRequestNhqc3sWorkflow.NotifySubmission"/> notifies group managers
+        /// if there are group managers in the target group.
+        /// </summary>
+        [TestMethod]
+        public void NotifySubmission_GroupManagers_Notifies()
+        {
+            var workflowMocks = GetNhqc3sWorkflowWithMocks();
+
+            var managerUser = UserModels.GetValidUser();
+            var userRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new[] { managerUser });
+            workflowMocks.MockUnitOfWork.RegisterMockRepository(userRepository.Object);
+
+            var managerAccount = AccountModels.GetValidAccountMock(Role.GroupManager);
+            managerAccount.Setup(account => account.User).Returns(managerUser);
+
+            var groupWithManager = GroupModels.GetValidCapabilityTeam();
+            groupWithManager.Accounts = new[] { managerAccount.Object };
+            var groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { groupWithManager });
+            workflowMocks.MockUnitOfWork.RegisterMockRepository(groupRepository.Object);
+
+            var notifiedEmails = default(MailAddressCollection);
+            workflowMocks.MockMailHandler
+                .Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
+                .Callback<MailMessage>(sentMessage => notifiedEmails = sentMessage.To);
+
+            var nhqc3sRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
+            nhqc3sRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
+            nhqc3sRequest.AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id;
+
+            workflowMocks.Workflow.CreateRequest(nhqc3sRequest);
+            workflowMocks.Workflow.NotifySubmission();
+
+            CollectionAssert.Contains(notifiedEmails, managerUser.Email);
         }
 
         /// <summary>
