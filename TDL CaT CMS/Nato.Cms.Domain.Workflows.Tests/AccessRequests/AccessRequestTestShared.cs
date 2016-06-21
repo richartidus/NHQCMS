@@ -239,7 +239,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
                         queryValues = queryValues.TrimEnd('&');
 
-                        return string.Format("http://testdomain.local/{0}/{1}?{2}", controller, action, queryValues);
+                        return $"http://testdomain.local/{controller}/{action}?{queryValues}";
                     });
 
             return mockUrlService;
