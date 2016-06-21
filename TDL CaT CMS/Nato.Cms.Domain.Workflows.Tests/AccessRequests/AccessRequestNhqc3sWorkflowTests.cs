@@ -286,6 +286,27 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             }
         }
 
+        /// <summary>
+        /// Ensure <see cref="AccessRequestNhqc3sWorkflow.Activate"/> updates the account role.
+        /// </summary>
+        [TestMethod]
+        public void Activate_ValidActualRole_UpdatesAccount()
+        {
+            var nhqc3sUser = UserModels.GetValidUser();
+            nhqc3sUser.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
+
+            var requestedAccount = AccountModels.GetValidAccountMock(Role.GroupManager);
+            requestedAccount.Setup(account => account.User).Returns(nhqc3sUser);
+            requestedAccount.Object.Status = Account.AccountStatus.AwaitingActivation;
+
+            var workflowMocks = GetNhqc3sWorkflowWithMocks(requestedAccount.Object);
+
+            workflowMocks.Workflow.Activate(UserModels.GetValidUser(), Role.GroupManager);
+
+            Assert.AreEqual(Role.GroupManager, requestedAccount.Object.Role);
+        }
+
+        /// <summary>
         /// Gets an access request which is considered a valid NHQC3S request.
         /// </summary>
         /// <returns>Access request for an NHQC3S work flow.</returns>
