@@ -138,7 +138,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// <returns>Boolean value indicating whether the provided group has active <see cref="Role.GroupManager"/>.</returns>
         public static bool HasActiveGroupManager(this Group group)
         {
-            return GetGroupManagers(group).Any();
+            return group.GetGroupManagers().Any();
         }
 
         /// <summary>
