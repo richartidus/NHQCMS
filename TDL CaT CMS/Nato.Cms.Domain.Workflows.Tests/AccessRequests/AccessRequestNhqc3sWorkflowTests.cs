@@ -198,6 +198,28 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures <see cref="AccessRequestNhqc3sWorkflow.Activate"/> throws if the invoker
+        /// is not allowed to perform the action.
+        /// </summary>
+        [TestMethod]
+        public void Activate_InvalidInvoker_Throws()
+        {
+            var invalidInvoker = UserModels.GetValidUser();
+            var workflow = GetNhqc3sWorkflowWithMocks().Workflow;
+
+            try
+            {
+                workflow.CreateRequest(GetValidNhqc3sAccessRequest());
+                workflow.Activate(invalidInvoker);
+                Assert.Fail($"{nameof(UnauthorizedAccessException)} not thrown.");
+            }
+            catch (UnauthorizedAccessException)
+            {
+                // Expected.
+            }
+        }
+
+        /// <summary>
         /// Gets an access request which is considered a valid NHQC3S request.
         /// </summary>
         /// <returns>Access request for an NHQC3S work flow.</returns>
