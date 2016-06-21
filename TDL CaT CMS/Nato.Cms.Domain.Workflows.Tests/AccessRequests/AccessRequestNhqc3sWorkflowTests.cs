@@ -1,9 +1,16 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -13,6 +20,59 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     [TestClass]
     public class AccessRequestNhqc3sWorkflowTests
     {
+
+        /// <summary>
+        /// Ensures that <see cref="AllowedRolesBuilder.Build"/> returns the
+        /// Group Manager role if the request is for an NHQC3S team that has no
+        /// existing managers.
+        /// </summary>
+        [TestMethod]
+        public void Build_Nhqc3sRequestWithNoManager_OnlyManager()
+        {
+            var request = new AccessRequest
+            {
+                Status = Statuses.NATO,
+                OrganisationId = (int)NatoOrganisations.NHQC3S,
+                AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id
+            };
+
+            var allowedRoles = AccessRequestNhqc3sWorkflow.GetAvailableRoles(
+                AccessRequestTestShared.GetMockUnitOfWorkForAvailableRolesTests().Object,
+                request);
+
+            var singleRole = allowedRoles.Single();
+            Assert.AreEqual(Role.GroupManager, singleRole);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="AllowedRolesBuilder.Build"/> returns the
+        /// Group Manager and User roles if the request is for an NHQC3S team that
+        /// has existing managers.
+        /// </summary>
+        [TestMethod]
+        public void Build_Nhqc3sRequestWithExistingManager_ManagerAndUser()
+        {
+            var expectedRoles = new List<Role>
+            {
+                Role.GroupManager,
+                Role.NatoUser
+            };
+            var request = new AccessRequest
+            {
+                Status = Statuses.NATO,
+                OrganisationId = (int)NatoOrganisations.NHQC3S,
+                AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id
+            };
+            var mockUnitOfWork = AccessRequestTestShared.GetMockUnitOfWorkForAvailableRolesTests();
+            mockUnitOfWork.RegisterMockRepository(GetGroupRepositoryWithManagerAccount());
+
+            var allowedRoles = AccessRequestNhqc3sWorkflow.GetAvailableRoles(
+                mockUnitOfWork.Object,
+                request);
+
+            CollectionAssert.AreEquivalent(expectedRoles, allowedRoles.ToList());
+        }
+
         /// <summary>
         /// Ensures that <see cref="AccessRequestNhqc3sWorkflow.CreateRequest"/> throws
         /// if an invalid role is specified for a support staff request.
@@ -83,6 +143,32 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 account);
 
             return workflowTestObject;
+        }
+
+        /// <summary>
+        /// Gets a repository with a support staff associated with a group containing a Group
+        /// Manager user account in it.
+        /// </summary>
+        /// <returns>Support Staff repository.</returns>
+        private static GenericRepository<Group> GetGroupRepositoryWithManagerAccount()
+        {
+            var groupWithManager = GroupModels.GetValidCapabilityTeam();
+            var managerUser = UserModels.GetValidUser();
+            managerUser.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
+            groupWithManager.Accounts = new List<Account>
+            {
+                new Account
+                {
+                    Role = Role.GroupManager,
+                    Status = Account.AccountStatus.Activated,
+                    User = managerUser
+                }
+            };
+
+            var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { groupWithManager });
+
+            return mockGroupRepository.Object;
         }
     }
 }
