@@ -132,15 +132,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void Build_NatoRequestForNatoAgency_OnlyUser()
         {
             var natoAgency = NatoAgencyModels.GetValidNatoAgency();
-            var natoRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(new NatoAgency[] { natoAgency });
-            _unitOfWork.RegisterMockRepository(natoRepo.Object);
             var request = new AccessRequest
             {
                 Status = Statuses.NATO,
                 OrganisationId = natoAgency.Id
             };
 
-            var builder = GetBuilderWithRepositories();
+            var natoRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(new NatoAgency[] { natoAgency });
+            var builder = GetBuilderWithRepositories(null, natoRepo.Object);
 
             var allowedRoles = builder
                 .SetAccessRequest(request)
@@ -256,39 +255,23 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets a builder with mocked repositories.
         /// </summary>
         /// <param name="groupRepository">Repository to use as the mock group repository.</param>
-        /// <param name="nationRepository">Repository to use as the mock nation repository.</param>
-        /// <param name="supportStaffRepository">Repository to use as the mock support staff repository.</param>
+        /// <param name="natoAgencyRepository">Repository to use as the mock agency repository.</param>
         /// <returns>Builder with sample repositories.</returns>
         private AllowedRolesBuilder GetBuilderWithRepositories(
             GenericRepository<Group> groupRepository = null,
-            GenericRepository<Nation> nationRepository = null,
-            GenericRepository<SupportStaff> supportStaffRepository = null)
+            GenericRepository<NatoAgency> natoAgencyRepository = null)
         {
-            if (groupRepository == null)
-            {
-                // Change sample group to have no accounts in it so we can add them when required.
-                var groupModel = GroupModels.GetValidCapabilityTeam();
-                groupModel.Accounts = new List<Account>();
+            _unitOfWork = AccessRequestTestShared.GetMockUnitOfWorkForAvailableRolesTests();
 
-                groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
-                    new[] { groupModel }).Object;
+            if (groupRepository != null)
+            {
+                _unitOfWork.RegisterMockRepository(groupRepository);
             }
 
-            if (nationRepository == null)
+            if (natoAgencyRepository != null)
             {
-                nationRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(
-                    new[] { NationModels.GetValidNation() }).Object;
+                _unitOfWork.RegisterMockRepository(natoAgencyRepository);
             }
-
-            if (supportStaffRepository == null)
-            {
-                supportStaffRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<SupportStaff>, SupportStaff>(
-                    new[] { DocumentOwnerModels.GetValidSupportStaff() }).Object;
-            }
-
-            _unitOfWork.RegisterMockRepository(groupRepository);
-            _unitOfWork.RegisterMockRepository(nationRepository);
-            _unitOfWork.RegisterMockRepository(supportStaffRepository);
 
             return new AllowedRolesBuilder(_unitOfWork.Object);
         }

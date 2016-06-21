@@ -136,6 +136,33 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Gets a mock <see cref="UnitOfWork"/> prepared for tests that involve getting available roles.
+        /// </summary>
+        /// <returns>Mock with sample repositories.</returns>
+        public static Mock<UnitOfWork> GetMockUnitOfWorkForAvailableRolesTests()
+        {
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+
+            // Change sample group to have no accounts in it so we can add them when required.
+            var groupModel = GroupModels.GetValidCapabilityTeam();
+            groupModel.Accounts = new List<Account>();
+            var groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { groupModel }).Object;
+
+            var nationRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(
+                new[] { NationModels.GetValidNation() }).Object;
+
+            var supportStaffRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<SupportStaff>, SupportStaff>(
+                new[] { DocumentOwnerModels.GetValidSupportStaff() }).Object;
+
+            mockUnitOfWork.RegisterMockRepository(groupRepository);
+            mockUnitOfWork.RegisterMockRepository(nationRepository);
+            mockUnitOfWork.RegisterMockRepository(supportStaffRepository);
+
+            return mockUnitOfWork;
+        }
+
+        /// <summary>
         /// Gets a mocked URL service that returns URLs.
         /// </summary>
         /// <returns>Mocked URL service.</returns>
