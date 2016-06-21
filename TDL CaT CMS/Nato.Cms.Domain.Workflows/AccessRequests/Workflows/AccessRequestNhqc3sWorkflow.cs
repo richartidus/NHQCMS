@@ -101,31 +101,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Notifies users that can handle the access request.
-        /// </summary>
-        /// <param name="account">Account to notify the submission of.</param>
-        /// <remarks>
-        /// Notifies group managers that a request has been sent to join their group.
-        /// Notifies super users if there are no group managers.
-        /// </remarks>
-        private void NotifySubmission(Account account)
-        {
-            var usersToNotify = GetUsersThatCanAdvanceRequest();
-
-            foreach (var user in usersToNotify)
-            {
-                var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
-                notificationService.SendNotification(
-                    user,
-                    account.Group,
-                    Notification.Categories.Action,
-                    $"A new access request to {account.Group.Name} has been submitted by {account.User.FullName}.",
-                    "User",
-                    "Pending");
-            }
-        }
-
-        /// <summary>
         /// Throws an exception (NHQC3S accounts can only be activated).
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
@@ -291,6 +266,31 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             foreach (var account in accountsToUpdate)
             {
                 NotifySubmission(account);
+            }
+        }
+
+        /// <summary>
+        /// Notifies users that can handle the access request.
+        /// </summary>
+        /// <param name="account">Account to notify the submission of.</param>
+        /// <remarks>
+        /// Notifies group managers that a request has been sent to join their group.
+        /// Notifies super users if there are no group managers.
+        /// </remarks>
+        private void NotifySubmission(Account account)
+        {
+            var usersToNotify = GetUsersThatCanAdvanceRequest();
+
+            foreach (var user in usersToNotify)
+            {
+                var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
+                notificationService.SendNotification(
+                    user,
+                    account.Group,
+                    Notification.Categories.Action,
+                    $"A new access request to {account.Group.Name} has been submitted by {account.User.FullName}.",
+                    "User",
+                    "Pending");
             }
         }
     }
