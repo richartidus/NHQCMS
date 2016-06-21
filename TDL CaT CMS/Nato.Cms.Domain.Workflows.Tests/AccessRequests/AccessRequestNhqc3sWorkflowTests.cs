@@ -75,7 +75,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// if an invalid role is specified for a support staff request.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenInvalidRoleForSupportStaff_Throws()
+        public void CreateRequest_InvalidRoleForSupportStaff_Throws()
         {
             const Role invalidNhqc3sRole = Role.NatoHeadOfDelegation;
 
@@ -102,7 +102,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// the role if valid.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenValidRoleForSupportStaff_UsesRole()
+        public void CreateRequest_ValidRoleForSupportStaff_UsesRole()
         {
             const Role validNhqc3sRole = Role.NatoUser;
 
