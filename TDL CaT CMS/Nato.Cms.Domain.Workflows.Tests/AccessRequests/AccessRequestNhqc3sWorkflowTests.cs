@@ -220,6 +220,29 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensure <see cref="AccessRequestNhqc3sWorkflow.Activate"/> throws if an account
+        /// does not have the correct status.
+        /// </summary>
+        [TestMethod]
+        public void Activate_InvalidStatus_Throws()
+        {
+            var accountToActivate = AccountModels.GetValidAccount(Role.GroupManager);
+            accountToActivate.Status = Account.AccountStatus.Activated;
+
+            var workflowMocks = GetNhqc3sWorkflowWithMocks(accountToActivate);
+
+            try
+            {
+                workflowMocks.Workflow.Activate(UserModels.GetValidUser());
+                Assert.Fail($"{nameof(InvalidAccountStatusException)} not thrown.");
+            }
+            catch (InvalidAccountStatusException)
+            {
+                // Expected.
+            }
+        }
+
+        /// <summary>
         /// Gets an access request which is considered a valid NHQC3S request.
         /// </summary>
         /// <returns>Access request for an NHQC3S work flow.</returns>
