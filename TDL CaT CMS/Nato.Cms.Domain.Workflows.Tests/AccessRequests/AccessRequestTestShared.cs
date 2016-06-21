@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets a mocked accounts repository which contains test objects for certain IDs.
         /// </summary>
         /// <returns>Mocked account repository with test data.</returns>
-        public static Mock<GenericRepository<Account>> GetPreparedMockAccountRepository()
+        private static Mock<GenericRepository<Account>> GetPreparedMockAccountRepository()
         {
             var mockAccountRepo =
                 RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(
@@ -111,7 +111,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets a list of sample accounts using the sample users and groups.
         /// </summary>
         /// <returns>List of sample accounts.</returns>
-        public static List<Account> GetSampleAccounts()
+        private static IEnumerable<Account> GetSampleAccounts()
         {
             var accounts = new List<Account>
             {
@@ -148,7 +148,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets a mocked group repository which contains test objects for certain IDs.
         /// </summary>
         /// <returns>Mocked Group repository with test data.</returns>
-        public static Mock<GenericRepository<Group>> GetPreparedMockGroupRepository()
+        private static Mock<GenericRepository<Group>> GetPreparedMockGroupRepository()
         {
             var mockGroupRepo =
                 RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
@@ -160,7 +160,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets a mocked mail handler which mocks NewMailMessageFromSystem().
         /// </summary>
         /// <returns>Mocked mail handler.</returns>
-        public static Mock<IMailHandler> GetMockedMailHandler()
+        private static Mock<IMailHandler> GetMockedMailHandler()
         {
             const string noReplyAddress = "cms-support@borwell.com";
 
@@ -187,7 +187,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets a mocked URL service that returns URLs.
         /// </summary>
         /// <returns>Mocked URL service.</returns>
-        public static Mock<IUrlService> GetMockedUrlService()
+        private static Mock<IUrlService> GetMockedUrlService()
         {
             var mockUrlService = new Mock<IUrlService>();
             mockUrlService.Setup(
