@@ -193,7 +193,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Mocked mail handler.</returns>
         public static Mock<IMailHandler> GetMockedMailHandler()
         {
-            const string NO_REPLY_ADDRESS = "cms-support@borwell.com";
+            const string noReplyAddress = "cms-support@borwell.com";
 
             var mockMailHandler = new Mock<IMailHandler>();
 
@@ -201,7 +201,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Returns(
                     (string primaryAddress, string additionalAddress) =>
                     {
-                        var mailMessage = new MailMessage(NO_REPLY_ADDRESS, primaryAddress);
+                        var mailMessage = new MailMessage(noReplyAddress, primaryAddress);
 
                         if (additionalAddress != null)
                         {
