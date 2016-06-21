@@ -148,7 +148,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             ValidateActualRole(actualRole);
             Account.Role = actualRole.Value;
 
-            var isFirstManager = Account.Group.GetGroupManagers().Any() == false;
+            var isFirstManager = CheckIfAccountIsFirstManager();
 
             if (UserHasMembershipAccount() == false)
             {
@@ -229,6 +229,19 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             {
                 throw new ArgumentException($"{nameof(actualRole)} must be provided for NHQC3S requests.", nameof(actualRole));
             }
+        }
+
+        /// <summary>
+        /// Checks if the account is the first manager to be created in the target group.
+        /// </summary>
+        /// <returns>True if the account is the first manager, false otherwise.</returns>
+        /// <remarks>
+        /// Must be called before the account is activated and saved in the database, otherwise
+        /// this will return an incorrect value.
+        /// </remarks>
+        private bool CheckIfAccountIsFirstManager()
+        {
+            return Account.Group.GetGroupManagers().Any() == false;
         }
 
         /// <summary>
