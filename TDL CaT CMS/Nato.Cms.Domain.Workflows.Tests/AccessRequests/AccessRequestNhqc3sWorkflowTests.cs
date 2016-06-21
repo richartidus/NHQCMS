@@ -29,16 +29,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void GetAvailableRoles_Nhqc3sRequestWithNoManager_OnlyManager()
         {
-            var request = new AccessRequest
-            {
-                Status = Statuses.NATO,
-                OrganisationId = (int)NatoOrganisations.NHQC3S,
-                AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id
-            };
-
             var allowedRoles = AccessRequestNhqc3sWorkflow.GetAvailableRoles(
                 AccessRequestTestShared.GetMockUnitOfWorkForAvailableRolesTests().Object,
-                request);
+                GetValidNhqc3sAccessRequest());
 
             var singleRole = allowedRoles.Single();
             Assert.AreEqual(Role.GroupManager, singleRole);
@@ -56,18 +49,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 Role.GroupManager,
                 Role.NatoUser
             };
-            var request = new AccessRequest
-            {
-                Status = Statuses.NATO,
-                OrganisationId = (int)NatoOrganisations.NHQC3S,
-                AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id
-            };
             var mockUnitOfWork = AccessRequestTestShared.GetMockUnitOfWorkForAvailableRolesTests();
             mockUnitOfWork.RegisterMockRepository(GetGroupRepositoryWithManagerAccount());
 
             var allowedRoles = AccessRequestNhqc3sWorkflow.GetAvailableRoles(
                 mockUnitOfWork.Object,
-                request);
+                GetValidNhqc3sAccessRequest());
 
             CollectionAssert.AreEquivalent(expectedRoles, allowedRoles.ToList());
         }
@@ -82,15 +69,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             const Role invalidNhqc3sRole = Role.NatoHeadOfDelegation;
 
             var workflow = GetNhqc3sWorkflowWithMocks().Workflow;
-            var supportStaffRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            supportStaffRequest.Status = Statuses.NATO;
-            supportStaffRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
-            supportStaffRequest.AssociatedBodyId = 1;
-            supportStaffRequest.UserType = invalidNhqc3sRole;
+            var nhqc3sRequest = GetValidNhqc3sAccessRequest();
+            nhqc3sRequest.UserType = invalidNhqc3sRole;
 
             try
             {
-                workflow.CreateRequest(supportStaffRequest);
+                workflow.CreateRequest(nhqc3sRequest);
                 Assert.Fail("Argument exception not thrown.");
             }
             catch (InvalidRoleException)
@@ -116,13 +100,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Setup(accountRepository => accountRepository.Save(It.IsAny<Account>()))
                 .Callback<Account>(account => createdAccount = account);
 
-            var supportStaffRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
-            supportStaffRequest.Status = Statuses.NATO;
-            supportStaffRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
-            supportStaffRequest.AssociatedBodyId = 1;
-            supportStaffRequest.UserType = validNhqc3sRole;
+            var nhqc3sRequest = GetValidNhqc3sAccessRequest();
+            nhqc3sRequest.UserType = validNhqc3sRole;
 
-            workflowMocks.Workflow.CreateRequest(supportStaffRequest);
+            workflowMocks.Workflow.CreateRequest(nhqc3sRequest);
 
             Assert.AreEqual(validNhqc3sRole, createdAccount.Role);
         }
@@ -154,11 +135,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
                 .Callback<MailMessage>(sentMessage => notifiedEmails = sentMessage.To);
 
-            var nhqc3sRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
-            nhqc3sRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
-            nhqc3sRequest.AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id;
-
-            workflowMocks.Workflow.CreateRequest(nhqc3sRequest);
+            workflowMocks.Workflow.CreateRequest(GetValidNhqc3sAccessRequest());
             workflowMocks.Workflow.NotifySubmission();
 
             CollectionAssert.Contains(notifiedEmails, superUser.Email);
@@ -192,11 +169,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
                 .Callback<MailMessage>(sentMessage => notifiedEmails = sentMessage.To);
 
-            var nhqc3sRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
-            nhqc3sRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
-            nhqc3sRequest.AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id;
-
-            workflowMocks.Workflow.CreateRequest(nhqc3sRequest);
+            workflowMocks.Workflow.CreateRequest(GetValidNhqc3sAccessRequest());
             workflowMocks.Workflow.NotifySubmission();
 
             CollectionAssert.Contains(notifiedEmails, managerUser.Email);
@@ -222,6 +195,19 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             {
                 // Expected.
             }
+        }
+
+        /// <summary>
+        /// Gets an access request which is considered a valid NHQC3S request.
+        /// </summary>
+        /// <returns>Access request for an NHQC3S work flow.</returns>
+        private static IAccessRequest GetValidNhqc3sAccessRequest()
+        {
+            var nhqc3sRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
+            nhqc3sRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
+            nhqc3sRequest.AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id;
+
+            return nhqc3sRequest;
         }
 
         /// <summary>
