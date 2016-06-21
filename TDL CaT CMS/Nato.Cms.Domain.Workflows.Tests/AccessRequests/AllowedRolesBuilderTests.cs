@@ -266,8 +266,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             if (groupRepository == null)
             {
+                // Change sample group to have no accounts in it so we can add them when required.
+                var groupModel = GroupModels.GetValidCapabilityTeam();
+                groupModel.Accounts = new List<Account>();
+
                 groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
-                    new[] { GroupModels.GetValidCapabilityTeam() }).Object;
+                    new[] { groupModel }).Object;
             }
 
             if (nationRepository == null)
