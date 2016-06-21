@@ -60,8 +60,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var groups = new List<Group>
             {
-                new CapabilityTeam("Test Group 1", 1) { SupportStaff = DocumentOwnerModels.GetValidSupportStaff() },
-                new CapabilityTeam("Test Group 2", 2) { SupportStaff = DocumentOwnerModels.GetValidSupportStaff() }
+                new CapabilityTeam("Test Group 1", 1) { SupportStaff = DocumentOwnerModels.GetValidSupportStaff(1) },
+                new CapabilityTeam("Test Group 2", 2) { SupportStaff = DocumentOwnerModels.GetValidSupportStaff(2) }
             };
 
             return groups;
