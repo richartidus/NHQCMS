@@ -229,6 +229,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             {
                 throw new ArgumentException($"{nameof(actualRole)} must be provided for NHQC3S requests.", nameof(actualRole));
             }
+
+            var allowedRoles = GetAvailableRoles(UnitOfWork, (AccessRequest)Account);
+            if (allowedRoles.Contains(actualRole.Value) == false)
+            {
+                throw new ArgumentException($"{nameof(actualRole)} is invalid.", nameof(actualRole));
+            }
         }
 
         /// <summary>

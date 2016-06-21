@@ -265,6 +265,27 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensure <see cref="AccessRequestNhqc3sWorkflow.Activate"/> throws if actual role
+        /// is invalid for an NHQC3S request.
+        /// </summary>
+        [TestMethod]
+        public void Activate_InvalidActualRole_Throws()
+        {
+            var account = AccountModels.GetValidAccount(Role.GroupManager);
+            account.Status = Account.AccountStatus.AwaitingActivation;
+            var workflowMocks = GetNhqc3sWorkflowWithMocks(account);
+
+            try
+            {
+                workflowMocks.Workflow.Activate(UserModels.GetValidUser(), Role.Administrator);
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException argumentException)
+            {
+                Assert.AreEqual("actualRole", argumentException.ParamName);
+            }
+        }
+
         /// Gets an access request which is considered a valid NHQC3S request.
         /// </summary>
         /// <returns>Access request for an NHQC3S work flow.</returns>
