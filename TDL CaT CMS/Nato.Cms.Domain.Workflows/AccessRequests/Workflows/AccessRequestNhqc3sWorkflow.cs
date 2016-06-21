@@ -145,10 +145,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             CheckInvokerCanPerformAction(invoker);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
 
-            if (actualRole.HasValue)
-            {
-                Account.Role = actualRole.Value;
-            }
+            ValidateActualRole(actualRole);
+            Account.Role = actualRole.Value;
 
             var isFirstManager = Account.Group.GetGroupManagers().Any() == false;
 
@@ -218,6 +216,19 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             };
 
             return account;
+        }
+
+        /// <summary>
+        /// Ensures that the actual role passed to <see cref="Activate"/> is a valid value.
+        /// </summary>
+        /// <param name="actualRole">The role passed to the <see cref="Activate"/> method.</param>
+        /// <exception cref="ArgumentException">Thrown if role is invalid.</exception>
+        private void ValidateActualRole(Role? actualRole)
+        {
+            if (actualRole.HasValue == false)
+            {
+                throw new ArgumentException($"{nameof(actualRole)} must be provided for NHQC3S requests.", nameof(actualRole));
+            }
         }
 
         /// <summary>
