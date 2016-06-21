@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -199,6 +200,28 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             workflowMocks.Workflow.NotifySubmission();
 
             CollectionAssert.Contains(notifiedEmails, managerUser.Email);
+        }
+
+        /// <summary>
+        /// Ensure that <see cref="AccessRequestNhqc3sWorkflow.Approve"/> throws.
+        /// </summary>
+        /// <remarks>
+        /// NHQC3S requests cannot be approved, so the method should throw <see cref="InvalidOperationException"/>.
+        /// </remarks>
+        [TestMethod]
+        public void Approve_Nhqc3sRequest_Throws()
+        {
+            var workflow = GetNhqc3sWorkflowWithMocks().Workflow;
+
+            try
+            {
+                workflow.Approve(UserModels.GetValidUser(), Role.GroupManager);
+                Assert.Fail($"{nameof(InvalidOperationException)} not thrown.");
+            }
+            catch (InvalidOperationException)
+            {
+                // Expected.
+            }
         }
 
         /// <summary>
