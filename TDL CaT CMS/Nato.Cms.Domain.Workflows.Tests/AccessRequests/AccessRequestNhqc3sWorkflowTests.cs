@@ -307,6 +307,58 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensure <see cref="AccessRequestNhqc3sWorkflow.Activate"/> updates existing requests to
+        /// notify the activated account.
+        /// </summary>
+        [TestMethod]
+        public void Activate_ExistingRequests_RedirectToNewManager()
+        {
+            // Create an existing account which will be redirected to the newly activated manager later on.
+            var existingRequestedAccount = AccountModels.GetValidAccount(Role.GroupManager);
+            existingRequestedAccount.Status = Account.AccountStatus.AwaitingActivation;
+
+            // Create a group and add the account above to it.
+            var targetGroup = GroupModels.GetValidCapabilityTeam();
+            targetGroup.Accounts = new List<Account> { existingRequestedAccount };
+            var groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { targetGroup });
+
+            // Create the user who will be activated and will receive notification to activate the account above.
+            var nhqc3sUser = UserModels.GetValidUser();
+            nhqc3sUser.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
+            nhqc3sUser.Email = "test.email.address@example.com";
+
+            // Create an account awaiting activation for the user above.
+            var requestedAccount = AccountModels.GetValidAccountMock(Role.GroupManager);
+            requestedAccount.Setup(account => account.User).Returns(nhqc3sUser);
+            requestedAccount.Setup(account => account.Group).Returns(targetGroup);
+            requestedAccount.Object.Status = Account.AccountStatus.AwaitingActivation;
+
+            // Create the super user that will activate the account.
+            var invoker = UserModels.GetValidUser();
+            invoker.SuperUser = true;
+            var userRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new[] { invoker });
+
+            // Assign repositories created above to work flow.
+            var workflowMocks = GetNhqc3sWorkflowWithMocks(requestedAccount.Object);
+            workflowMocks.MockUnitOfWork.RegisterMockRepository(groupRepository.Object);
+            workflowMocks.MockUnitOfWork.RegisterMockRepository(userRepository.Object);
+
+            // Setup callback to capture email addresses notifications are sent to.
+            var notifiedEmails = default(MailAddressCollection);
+            workflowMocks.MockMailHandler
+                .Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
+                .Callback<MailMessage>(sentMessage => notifiedEmails = sentMessage.To);
+
+            // Activate the created user.
+            workflowMocks.Workflow.Activate(invoker, Role.GroupManager);
+
+            // Ensure newly activated user is notified about the pending account at the start of the test.
+            CollectionAssert.Contains(notifiedEmails, nhqc3sUser.Email);
+        }
+
+        /// <summary>
         /// Gets an access request which is considered a valid NHQC3S request.
         /// </summary>
         /// <returns>Access request for an NHQC3S work flow.</returns>
