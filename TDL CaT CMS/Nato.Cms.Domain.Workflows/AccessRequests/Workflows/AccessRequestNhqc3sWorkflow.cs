@@ -107,7 +107,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="actualRole">The actual role the users account should have.</param>
         public override void Approve(User invoker, Role actualRole)
         {
-            throw new InvalidOperationException("Requests to NHQC3S cannot be approved, only activated.");
+            throw new NotSupportedException("Requests to NHQC3S cannot be approved, only activated.");
         }
 
         /// <summary>

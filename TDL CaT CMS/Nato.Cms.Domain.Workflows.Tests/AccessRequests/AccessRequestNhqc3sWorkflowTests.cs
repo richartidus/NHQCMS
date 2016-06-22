@@ -179,7 +179,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Ensure that <see cref="AccessRequestNhqc3sWorkflow.Approve"/> throws.
         /// </summary>
         /// <remarks>
-        /// NHQC3S requests cannot be approved, so the method should throw <see cref="InvalidOperationException"/>.
+        /// NHQC3S requests cannot be approved, so the method should throw <see cref="NotSupportedException"/>.
         /// </remarks>
         [TestMethod]
         public void Approve_Nhqc3sRequest_Throws()
@@ -189,9 +189,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             try
             {
                 workflow.Approve(UserModels.GetValidUser(), Role.GroupManager);
-                Assert.Fail($"{nameof(InvalidOperationException)} not thrown.");
+                Assert.Fail($"{nameof(NotSupportedException)} not thrown.");
             }
-            catch (InvalidOperationException)
+            catch (NotSupportedException)
             {
                 // Expected.
             }
