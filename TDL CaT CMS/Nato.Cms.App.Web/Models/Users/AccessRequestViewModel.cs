@@ -97,6 +97,6 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the list of <see cref="OfficeSymbol"/> for the Office Symbol drop-down.
         /// </summary>
-        public SelectList OfficeSymbols { get; set; }
+        public IEnumerable<DataSelectListItem> OfficeSymbols { get; set; }
     }
 }

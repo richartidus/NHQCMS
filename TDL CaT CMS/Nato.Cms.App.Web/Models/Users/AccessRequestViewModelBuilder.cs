@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.Models.Users
             _viewModel.Ranks = _unitOfWork.GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.Rank).ToSelectList();
             _viewModel.NatoGrades = _unitOfWork.GetRepository<NatoRankTitle>().GetByRankOrTitle(RankTitle.NatoGrade).ToSelectList();
             _viewModel.Countries = GetCountriesSelectList();
-            _viewModel.OfficeSymbols = GetOfficeSymbolSelectList();
+            _viewModel.OfficeSymbols = GetOfficeSymbolList();
             _viewModel.Organisations = GetOrganisationsSelectList();
             _viewModel.SupportStaffs = GetSupportStaffSelectList();
             _viewModel.MilitaryServices = GetMilitaryServiceSelectList();
@@ -144,12 +144,31 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets an ordered list of NATO <see cref="OfficeSymbol"/>.
         /// </summary>
         /// <returns>List of symbols ordered by alpha.</returns>
-        private SelectList GetOfficeSymbolSelectList()
+        private IEnumerable<DataSelectListItem> GetOfficeSymbolList()
         {
-            return new SelectList(
-                _unitOfWork.GetRepository<OfficeSymbol>().Get().OrderBy(officeSymbol => officeSymbol.Name),
-                "Id",
-                "Name");
+            return _unitOfWork.GetRepository<OfficeSymbol>()
+                .Get()
+                .OrderBy(officeSymbol => officeSymbol.Name)
+                .Select(officeSymbol =>
+                    new DataSelectListItem
+                    {
+                        Value = officeSymbol.Id.ToString(),
+                        Text = officeSymbol.Name,
+                        DataAttributes = GetOfficeSymbolDataAttributes(officeSymbol)
+                    });
+        }
+
+        /// <summary>
+        /// Gets the <see cref="DataSelectListItem.DataAttributes"/> property for a list of <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="officeSymbol">Symbol to populate from.</param>
+        /// <returns>Populated dictionary to be assigned to property.</returns>
+        private Dictionary<string, string> GetOfficeSymbolDataAttributes(OfficeSymbol officeSymbol)
+        {
+            return new Dictionary<string, string>
+            {
+                { "Nato-Agencies", string.Join(";", officeSymbol.NatoAgencies.Select(agency => agency.Id)) }
+            };
         }
 
         /// <summary>

@@ -78,7 +78,7 @@
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.OfficeSymbolId)
-                @Html.DropDownListFor(model => model.OfficeSymbolId, Model.OfficeSymbols, string.Empty, new { @class = "form-control" })
+                @Html.DataDropDownListFor(model => model.OfficeSymbolId, Model.OfficeSymbols, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.OfficeSymbolId)
             </div>
 
