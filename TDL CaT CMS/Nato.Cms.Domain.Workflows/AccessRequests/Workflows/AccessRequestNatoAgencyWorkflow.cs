@@ -132,7 +132,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
 
             ManagerUpdateAccountUserType(actualRole);
-            Account.Activated = true;
 
             if (!UserHasMembershipAccount())
             {

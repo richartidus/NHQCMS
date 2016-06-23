@@ -18,10 +18,11 @@
         /// <summary>
         /// Gets a <see cref="SupportStaff"/> which is considered to be valid in tests.
         /// </summary>
+        /// <param name="id">Id for the sample model to use.</param>
         /// <returns>Support staff that is considered valid in tests.</returns>
-        public static SupportStaff GetValidSupportStaff()
+        public static SupportStaff GetValidSupportStaff(int id = 1)
         {
-            return new SupportStaff("A Support Staff", 1);
+            return new SupportStaff("A Support Staff", id);
         }
     }
 }

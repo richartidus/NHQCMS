@@ -877,10 +877,11 @@ namespace Nato.Cms.App.Web.Controllers
                                 && !GetRepository<Account>().Get()
                                     .Where(
                                         acc =>
-                                            acc.Status == Account.AccountStatus.Activated
+                                            acc.Activated
                                             && acc.User.AssociatedBody != null
                                             && account.User.AssociatedBody != null
-                                            && acc.User.AssociatedBody.Id == account.User.AssociatedBody.Id)
+                                            && acc.User.AssociatedBody.Id == account.User.AssociatedBody.Id
+                                            && acc.Role == Role.GroupManager)
                                     .Select(acc => acc.User.AssociatedBody.Id)
                                     .Any()));
             }

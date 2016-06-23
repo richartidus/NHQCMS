@@ -80,7 +80,6 @@ namespace Nato.Cms.App.Web.Tests
                 Role = Role.GroupManager,
                 User = UnitOfWorkMocker.MockUserSetup().Object.Get(1),
                 Approved = true,
-                Activated = true,
                 Status = Account.AccountStatus.Activated
             };
             var accRepo =

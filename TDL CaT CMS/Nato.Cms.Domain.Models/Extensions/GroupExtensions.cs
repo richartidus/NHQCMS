@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         {
             var groupAccount = group.Accounts.Where(
                 account => account.User.Id == user.Id
-                && account.Status == Account.AccountStatus.Activated)
+                && account.Activated)
                 .Select(account => account.Role).FirstOrDefault();
 
             return groupAccount == role;
@@ -76,7 +76,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         {
             var accountExists = group.Accounts.Any(
                 account => account.User.Id == user.Id
-                && account.Status == Account.AccountStatus.Activated);
+                && account.Activated);
 
             return accountExists;
         }
@@ -90,7 +90,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         {
             var documentOwners = group.Accounts
                 .Where(account =>
-                    account.Status == Account.AccountStatus.Activated
+                    account.Activated
                     && account.Role.IsHeadOfDelegation())
                 .Select(account => account.User.GetParticipatingEntity())
                 .Distinct();
@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         {
             var headOfDelegationAccounts = group.Accounts
                 .Where(account =>
-                    account.Status == Account.AccountStatus.Activated
+                    account.Activated
                     && account.Role.IsHeadOfDelegation()
                     && account.User.GetParticipatingEntity().Equals(participatingEntity))
                 .Select(account => account.User);
@@ -121,17 +121,13 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// </summary>
         /// <param name="group">The group to get managers for.</param>
         /// <returns>List of Users for group managers.</returns>
-        public static List<User> GetGroupManagers(this Group group)
+        public static IEnumerable<User> GetGroupManagers(this Group group)
         {
-            var groupManagerAccounts = group.Accounts
+            return group.Accounts
                 .Where(account =>
                     account.Role == Role.GroupManager
-                    && Equals(account.Group, group)
-                    && account.Status == Account.AccountStatus.Activated)
-                .Select(account => account.User)
-                .ToList();
-
-            return groupManagerAccounts;
+                    && account.Activated)
+                .Select(account => account.User);
         }
 
         /// <summary>
@@ -142,7 +138,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// <returns>Boolean value indicating whether the provided group has active <see cref="Role.GroupManager"/>.</returns>
         public static bool HasActiveGroupManager(this Group group)
         {
-            return GetGroupManagers(group).Any();
+            return group.GetGroupManagers().Any();
         }
 
         /// <summary>
@@ -168,7 +164,7 @@ namespace Nato.Cms.Domain.Models.Extensions
             return group.Accounts.Any(account =>
                 account.User.AssociatedBody != null
                 && account.User.AssociatedBody.Equals(group.SupportStaff)
-                && account.Status == Account.AccountStatus.Activated
+                && account.Activated
                 && account.Role == Role.GroupManager);
         }
     }

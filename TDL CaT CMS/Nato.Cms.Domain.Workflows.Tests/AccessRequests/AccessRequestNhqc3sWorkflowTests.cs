@@ -1,9 +1,18 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Net.Mail;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -14,24 +23,58 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     public class AccessRequestNhqc3sWorkflowTests
     {
         /// <summary>
+        /// Ensures that <see cref="AccessRequestNhqc3sWorkflow.GetAvailableRoles"/> returns the
+        /// Group Manager role if the request is for an NHQC3S team that has no existing managers.
+        /// </summary>
+        [TestMethod]
+        public void GetAvailableRoles_Nhqc3sRequestWithNoManager_OnlyManager()
+        {
+            var allowedRoles = AccessRequestNhqc3sWorkflow.GetAvailableRoles(
+                AccessRequestTestShared.GetMockUnitOfWorkForAvailableRolesTests().Object,
+                GetValidNhqc3sAccessRequest());
+
+            var singleRole = allowedRoles.Single();
+            Assert.AreEqual(Role.GroupManager, singleRole);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="AccessRequestNhqc3sWorkflow.GetAvailableRoles"/> returns the
+        /// Group Manager and User roles if the request is for an NHQC3S team that has existing managers.
+        /// </summary>
+        [TestMethod]
+        public void GetAvailableRoles_Nhqc3sRequestWithExistingManager_ManagerAndUser()
+        {
+            var expectedRoles = new List<Role>
+            {
+                Role.GroupManager,
+                Role.NatoUser
+            };
+            var mockUnitOfWork = AccessRequestTestShared.GetMockUnitOfWorkForAvailableRolesTests();
+            mockUnitOfWork.RegisterMockRepository(GetGroupRepositoryWithManagerAccount());
+
+            var allowedRoles = AccessRequestNhqc3sWorkflow.GetAvailableRoles(
+                mockUnitOfWork.Object,
+                GetValidNhqc3sAccessRequest());
+
+            CollectionAssert.AreEquivalent(expectedRoles, allowedRoles.ToList());
+        }
+
+        /// <summary>
         /// Ensures that <see cref="AccessRequestNhqc3sWorkflow.CreateRequest"/> throws
         /// if an invalid role is specified for a support staff request.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenInvalidRoleForSupportStaff_Throws()
+        public void CreateRequest_InvalidRoleForSupportStaff_Throws()
         {
-            const Role InvalidNhqc3sRole = Role.NatoHeadOfDelegation;
+            const Role invalidNhqc3sRole = Role.NatoHeadOfDelegation;
 
             var workflow = GetNhqc3sWorkflowWithMocks().Workflow;
-            var supportStaffRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            supportStaffRequest.Status = Statuses.NATO;
-            supportStaffRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
-            supportStaffRequest.AssociatedBodyId = 1;
-            supportStaffRequest.UserType = InvalidNhqc3sRole;
+            var nhqc3sRequest = GetValidNhqc3sAccessRequest();
+            nhqc3sRequest.UserType = invalidNhqc3sRole;
 
             try
             {
-                workflow.CreateRequest(supportStaffRequest);
+                workflow.CreateRequest(nhqc3sRequest);
                 Assert.Fail("Argument exception not thrown.");
             }
             catch (InvalidRoleException)
@@ -45,9 +88,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// the role if valid.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenValidRoleForSupportStaff_UsesRole()
+        public void CreateRequest_ValidRoleForSupportStaff_UsesRole()
         {
-            const Role ValidNhqc3sRole = Role.NatoUser;
+            const Role validNhqc3sRole = Role.NatoUser;
 
             var workflowMocks = GetNhqc3sWorkflowWithMocks();
 
@@ -57,15 +100,275 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Setup(accountRepository => accountRepository.Save(It.IsAny<Account>()))
                 .Callback<Account>(account => createdAccount = account);
 
-            var supportStaffRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
-            supportStaffRequest.Status = Statuses.NATO;
-            supportStaffRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
-            supportStaffRequest.AssociatedBodyId = 1;
-            supportStaffRequest.UserType = ValidNhqc3sRole;
+            var nhqc3sRequest = GetValidNhqc3sAccessRequest();
+            nhqc3sRequest.UserType = validNhqc3sRole;
 
-            workflowMocks.Workflow.CreateRequest(supportStaffRequest);
+            workflowMocks.Workflow.CreateRequest(nhqc3sRequest);
 
-            Assert.AreEqual(ValidNhqc3sRole, createdAccount.Role);
+            Assert.AreEqual(validNhqc3sRole, createdAccount.Role);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="AccessRequestNhqc3sWorkflow.NotifySubmission"/> notifies super users
+        /// if there are no group managers in the target group.
+        /// </summary>
+        [TestMethod]
+        public void NotifySubmission_NoGroupManagers_NotifiesSuperUsers()
+        {
+            var workflowMocks = GetNhqc3sWorkflowWithMocks();
+
+            var superUser = UserModels.GetValidUser();
+            superUser.SuperUser = true;
+
+            var userRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new[] { superUser });
+            workflowMocks.MockUnitOfWork.RegisterMockRepository(userRepository.Object);
+
+            var groupWithNoManagers = GroupModels.GetValidCapabilityTeam();
+            groupWithNoManagers.Accounts = new List<Account>();
+            var groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { groupWithNoManagers });
+            workflowMocks.MockUnitOfWork.RegisterMockRepository(groupRepository.Object);
+
+            var notifiedEmails = default(MailAddressCollection);
+            workflowMocks.MockMailHandler
+                .Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
+                .Callback<MailMessage>(sentMessage => notifiedEmails = sentMessage.To);
+
+            workflowMocks.Workflow.CreateRequest(GetValidNhqc3sAccessRequest());
+            workflowMocks.Workflow.NotifySubmission();
+
+            CollectionAssert.Contains(notifiedEmails, superUser.Email);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="AccessRequestNhqc3sWorkflow.NotifySubmission"/> notifies group managers
+        /// if there are group managers in the target group.
+        /// </summary>
+        [TestMethod]
+        public void NotifySubmission_GroupManagers_Notifies()
+        {
+            var workflowMocks = GetNhqc3sWorkflowWithMocks();
+
+            var managerUser = UserModels.GetValidUser();
+            var userRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new[] { managerUser });
+            workflowMocks.MockUnitOfWork.RegisterMockRepository(userRepository.Object);
+
+            var managerAccount = AccountModels.GetValidAccountMock(Role.GroupManager);
+            managerAccount.Setup(account => account.User).Returns(managerUser);
+
+            var groupWithManager = GroupModels.GetValidCapabilityTeam();
+            groupWithManager.Accounts = new[] { managerAccount.Object };
+            var groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { groupWithManager });
+            workflowMocks.MockUnitOfWork.RegisterMockRepository(groupRepository.Object);
+
+            var notifiedEmails = default(MailAddressCollection);
+            workflowMocks.MockMailHandler
+                .Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
+                .Callback<MailMessage>(sentMessage => notifiedEmails = sentMessage.To);
+
+            workflowMocks.Workflow.CreateRequest(GetValidNhqc3sAccessRequest());
+            workflowMocks.Workflow.NotifySubmission();
+
+            CollectionAssert.Contains(notifiedEmails, managerUser.Email);
+        }
+
+        /// <summary>
+        /// Ensure that <see cref="AccessRequestNhqc3sWorkflow.Approve"/> throws.
+        /// </summary>
+        /// <remarks>
+        /// NHQC3S requests cannot be approved, so the method should throw <see cref="NotSupportedException"/>.
+        /// </remarks>
+        [TestMethod]
+        public void Approve_Nhqc3sRequest_Throws()
+        {
+            var workflow = GetNhqc3sWorkflowWithMocks().Workflow;
+
+            try
+            {
+                workflow.Approve(UserModels.GetValidUser(), Role.GroupManager);
+                Assert.Fail($"{nameof(NotSupportedException)} not thrown.");
+            }
+            catch (NotSupportedException)
+            {
+                // Expected.
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="AccessRequestNhqc3sWorkflow.Activate"/> throws if the invoker
+        /// is not allowed to perform the action.
+        /// </summary>
+        [TestMethod]
+        public void Activate_InvalidInvoker_Throws()
+        {
+            var invalidInvoker = UserModels.GetValidUser();
+            var workflow = GetNhqc3sWorkflowWithMocks().Workflow;
+
+            try
+            {
+                workflow.CreateRequest(GetValidNhqc3sAccessRequest());
+                workflow.Activate(invalidInvoker);
+                Assert.Fail($"{nameof(UnauthorizedAccessException)} not thrown.");
+            }
+            catch (UnauthorizedAccessException)
+            {
+                // Expected.
+            }
+        }
+
+        /// <summary>
+        /// Ensure <see cref="AccessRequestNhqc3sWorkflow.Activate"/> throws if an account
+        /// does not have the correct status.
+        /// </summary>
+        [TestMethod]
+        public void Activate_InvalidStatus_Throws()
+        {
+            var accountToActivate = AccountModels.GetValidAccount(Role.GroupManager);
+            accountToActivate.Status = Account.AccountStatus.Activated;
+
+            var workflowMocks = GetNhqc3sWorkflowWithMocks(accountToActivate);
+
+            try
+            {
+                workflowMocks.Workflow.Activate(UserModels.GetValidUser());
+                Assert.Fail($"{nameof(InvalidAccountStatusException)} not thrown.");
+            }
+            catch (InvalidAccountStatusException)
+            {
+                // Expected.
+            }
+        }
+
+        /// <summary>
+        /// Ensure <see cref="AccessRequestNhqc3sWorkflow.Activate"/> throws if actual role
+        /// is null.
+        /// </summary>
+        [TestMethod]
+        public void Activate_NullActualRole_Throws()
+        {
+            var account = AccountModels.GetValidAccount(Role.GroupManager);
+            account.Status = Account.AccountStatus.AwaitingActivation;
+            var workflowMocks = GetNhqc3sWorkflowWithMocks(account);
+
+            try
+            {
+                workflowMocks.Workflow.Activate(UserModels.GetValidUser(), null);
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException argumentException)
+            {
+                Assert.AreEqual("actualRole", argumentException.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensure <see cref="AccessRequestNhqc3sWorkflow.Activate"/> throws if actual role
+        /// is invalid for an NHQC3S request.
+        /// </summary>
+        [TestMethod]
+        public void Activate_InvalidActualRole_Throws()
+        {
+            var account = AccountModels.GetValidAccount(Role.GroupManager);
+            account.Status = Account.AccountStatus.AwaitingActivation;
+            var workflowMocks = GetNhqc3sWorkflowWithMocks(account);
+
+            try
+            {
+                workflowMocks.Workflow.Activate(UserModels.GetValidUser(), Role.Administrator);
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException argumentException)
+            {
+                Assert.AreEqual("actualRole", argumentException.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensure <see cref="AccessRequestNhqc3sWorkflow.Activate"/> updates the account role.
+        /// </summary>
+        [TestMethod]
+        public void Activate_ValidActualRole_UpdatesAccount()
+        {
+            var nhqc3sUser = UserModels.GetValidUser();
+            nhqc3sUser.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
+
+            var requestedAccount = AccountModels.GetValidAccountMock(Role.GroupManager);
+            requestedAccount.Setup(account => account.User).Returns(nhqc3sUser);
+            requestedAccount.Object.Status = Account.AccountStatus.AwaitingActivation;
+
+            var workflowMocks = GetNhqc3sWorkflowWithMocks(requestedAccount.Object);
+
+            workflowMocks.Workflow.Activate(UserModels.GetValidUser(), Role.GroupManager);
+
+            Assert.AreEqual(Role.GroupManager, requestedAccount.Object.Role);
+        }
+
+        /// <summary>
+        /// Ensure <see cref="AccessRequestNhqc3sWorkflow.Activate"/> updates existing requests to
+        /// notify the activated account.
+        /// </summary>
+        [TestMethod]
+        public void Activate_ExistingRequests_RedirectToNewManager()
+        {
+            // Create an existing account which will be redirected to the newly activated manager later on.
+            var existingRequestedAccount = AccountModels.GetValidAccount(Role.GroupManager);
+            existingRequestedAccount.Status = Account.AccountStatus.AwaitingActivation;
+
+            // Create a group and add the account above to it.
+            var targetGroup = GroupModels.GetValidCapabilityTeam();
+            targetGroup.Accounts = new List<Account> { existingRequestedAccount };
+            var groupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { targetGroup });
+
+            // Create the user who will be activated and will receive notification to activate the account above.
+            var nhqc3sUser = UserModels.GetValidUser();
+            nhqc3sUser.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
+            nhqc3sUser.Email = "test.email.address@example.com";
+
+            // Create an account awaiting activation for the user above.
+            var requestedAccount = AccountModels.GetValidAccountMock(Role.GroupManager);
+            requestedAccount.Setup(account => account.User).Returns(nhqc3sUser);
+            requestedAccount.Setup(account => account.Group).Returns(targetGroup);
+            requestedAccount.Object.Status = Account.AccountStatus.AwaitingActivation;
+
+            // Create the super user that will activate the account.
+            var invoker = UserModels.GetValidUser();
+            invoker.SuperUser = true;
+            var userRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new[] { invoker });
+
+            // Assign repositories created above to work flow.
+            var workflowMocks = GetNhqc3sWorkflowWithMocks(requestedAccount.Object);
+            workflowMocks.MockUnitOfWork.RegisterMockRepository(groupRepository.Object);
+            workflowMocks.MockUnitOfWork.RegisterMockRepository(userRepository.Object);
+
+            // Setup callback to capture email addresses notifications are sent to.
+            var notifiedEmails = default(MailAddressCollection);
+            workflowMocks.MockMailHandler
+                .Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
+                .Callback<MailMessage>(sentMessage => notifiedEmails = sentMessage.To);
+
+            // Activate the created user.
+            workflowMocks.Workflow.Activate(invoker, Role.GroupManager);
+
+            // Ensure newly activated user is notified about the pending account at the start of the test.
+            CollectionAssert.Contains(notifiedEmails, nhqc3sUser.Email);
+        }
+
+        /// <summary>
+        /// Gets an access request which is considered a valid NHQC3S request.
+        /// </summary>
+        /// <returns>Access request for an NHQC3S work flow.</returns>
+        private static IAccessRequest GetValidNhqc3sAccessRequest()
+        {
+            var nhqc3sRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
+            nhqc3sRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
+            nhqc3sRequest.AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id;
+
+            return nhqc3sRequest;
         }
 
         /// <summary>
@@ -83,6 +386,32 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 account);
 
             return workflowTestObject;
+        }
+
+        /// <summary>
+        /// Gets a repository with a support staff associated with a group containing a Group
+        /// Manager user account in it.
+        /// </summary>
+        /// <returns>Support Staff repository.</returns>
+        private static GenericRepository<Group> GetGroupRepositoryWithManagerAccount()
+        {
+            var groupWithManager = GroupModels.GetValidCapabilityTeam();
+            var managerUser = UserModels.GetValidUser();
+            managerUser.AssociatedBody = DocumentOwnerModels.GetValidSupportStaff();
+            groupWithManager.Accounts = new List<Account>
+            {
+                new Account
+                {
+                    Role = Role.GroupManager,
+                    Status = Account.AccountStatus.Activated,
+                    User = managerUser
+                }
+            };
+
+            var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { groupWithManager });
+
+            return mockGroupRepository.Object;
         }
     }
 }

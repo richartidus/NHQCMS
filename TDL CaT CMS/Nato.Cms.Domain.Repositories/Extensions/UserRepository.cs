@@ -32,5 +32,15 @@ namespace Nato.Cms.Domain.Repositories.Extensions
 
             return currentUser;
         }
+
+        /// <summary>
+        /// Retrieves all super users within the system.
+        /// </summary>
+        /// <param name="repository">Repository containing user entities.</param>
+        /// <returns>All super users.</returns>
+        public static IEnumerable<User> GetSuperUsers(this GenericRepository<User> repository)
+        {
+            return repository.Get(user => user.SuperUser);
+        }
     }
 }

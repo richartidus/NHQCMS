@@ -89,6 +89,7 @@
     </Compile>
     <Compile Include="Extensions\GroupRepositoryTests.cs" />
     <Compile Include="Extensions\NatoRankTitleRepositoryTests.cs" />
+    <Compile Include="Extensions\UserRepositoryTests.cs" />
     <Compile Include="SpecificationBuilder_Tests.cs" />
     <Compile Include="Specification_Tests.cs" />
     <Compile Include="SqlServerObjectIdentifierBracketer_Tests.cs" />

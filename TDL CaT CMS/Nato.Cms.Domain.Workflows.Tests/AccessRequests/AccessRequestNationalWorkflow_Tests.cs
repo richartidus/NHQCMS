@@ -94,7 +94,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;
-            accessRequest.AssociatedBodyId = AccessRequestTestShared.GetSampleSupportStaff().Id;
+            accessRequest.AssociatedBodyId = DocumentOwnerModels.GetValidSupportStaff().Id;
             accessRequest.Organisation = null;
             var workflowWithMocks = GetWorkflowWithMocks();
             var passedUser = default(User);
@@ -103,7 +103,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
-            Assert.AreEqual(AccessRequestTestShared.GetSampleSupportStaff().Name, passedUser.Organisation);
+            Assert.AreEqual(DocumentOwnerModels.GetValidSupportStaff().Name, passedUser.Organisation);
         }
 
         /// <summary>
@@ -272,7 +272,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var workflowWithMocks = GetWorkflowWithMocks();
             var sampleExistingHodAccount = GetSampleAccountAwaitingHodApproval();
             sampleExistingHodAccount.Status = Account.AccountStatus.Activated;
-            sampleExistingHodAccount.Activated = true;
             sampleExistingHodAccount.Role = Role.NatoHeadOfDelegation;
             var sampleGroup = new CapabilityTeam("Group Name", 1)
             {
@@ -687,7 +686,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var account = new Account(10)
             {
-                User = new User { Nationality = AccessRequestTestShared.GetSampleNation() },
+                User = new User { Nationality = NationModels.GetValidNation() },
                 Group = AccessRequestTestShared.GetSampleGroups()[0],
                 Status = Account.AccountStatus.AwaitingApproval,
                 Approved = false,
@@ -707,7 +706,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             {
                 User = new User
                 {
-                    Nationality = AccessRequestTestShared.GetSampleNation(),
+                    Nationality = NationModels.GetValidNation(),
                     Email = "test@email.com"
                 },
                 Group = AccessRequestTestShared.GetSampleGroups()[0],

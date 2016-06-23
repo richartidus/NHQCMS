@@ -135,13 +135,10 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Whether this account has been approved by a group manager.
+        /// Gets a value indicating whether this account has been activated.
         /// </summary>
-        public bool Activated
-        {
-            get { return m_activated; }
-            set { m_activated = value; }
-        }
+        public bool Activated => Status == AccountStatus.Activated
+            || Status == AccountStatus.AwaitingUserCreation;
 
         /// <summary>
         /// The users reason for requesting access to the group.

@@ -228,7 +228,7 @@ namespace Nato.Cms.App.Web.Tests
 
             var account = new Account(1)
             {
-                Activated = true,
+                Status = Account.AccountStatus.Activated,
                 Group = new CapabilityTeam("Test Capability Team")
             };
 
