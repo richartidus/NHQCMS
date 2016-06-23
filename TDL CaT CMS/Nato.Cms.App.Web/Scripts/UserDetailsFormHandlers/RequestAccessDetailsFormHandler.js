@@ -24,7 +24,7 @@ RequestAccessDetailsFormHandler.prototype.initialiseEditor = function () {
     CoreUserDetailsFormHandler.prototype.initialiseEditor.call(this);
 
     // Initialise requset access logic.
-    this.storeNationalityInitialState();
+    this.storeDropDownInitialState();
 }
 
 RequestAccessDetailsFormHandler.prototype.validateInputFields = function () {
@@ -45,10 +45,11 @@ RequestAccessDetailsFormHandler.prototype.validateInputFields = function () {
     jQuery.each(expectedInputs, $.proxy(CoreUserDetailsFormHandler.validateInput, this));
 }
 
-RequestAccessDetailsFormHandler.prototype.storeNationalityInitialState = function () {
-    /// <summary>Stores the current HTML of the Nationality input into the intialNationalities variable.</summary>
+RequestAccessDetailsFormHandler.prototype.storeDropDownInitialState = function () {
+    /// <summary>Stores the current HTML of drop down inputs into variables.</summary>
 
     this.initialNationalities = this.inputFields.nationality.html();
+    this.initialOfficeSymbols = this.inputFields.officeSymbol.html();
 }
 
 RequestAccessDetailsFormHandler.prototype.showInputsWithValues = function () {
@@ -95,6 +96,23 @@ RequestAccessDetailsFormHandler.prototype.updateNationalityDropdown = function (
             .not("option[data-natomember='True']") // To keep NATO nations only.
             .remove();
     }
+}
+
+RequestAccessDetailsFormHandler.prototype.updateOfficeSymbolDropdown = function (selectedAgencyId) {
+    /// <summary>Restores the initial state of the Office Symbol input and then removes symbols depending on selected agency.</summary>
+    /// <param name="selectedAgencyId" type="Number">The ID of the selected NATO agency.</param>
+
+    this.inputFields.officeSymbol.html(this.initialOfficeSymbols);
+
+    this.inputFields.officeSymbol
+        .children("option")
+        .not("option[value='']") // To keep blank first option.
+        .not(function () {
+            // To keep options associated with the selected agency.
+            var natoAgencyIds = $(this).data('nato-agencies').split(';');
+            return $.inArray(selectedAgencyId.toString(), natoAgencyIds) !== -1;
+        })
+        .remove();
 }
 
 // =======================================
@@ -187,6 +205,7 @@ RequestAccessDetailsFormHandler.prototype.onNatoOrganisationChange = function ()
     }
 
     inputHelpers.hideInputs(inputsToHide);
+    this.updateOfficeSymbolDropdown(selectedOrganisation);
 }
 
 RequestAccessDetailsFormHandler.prototype.onAssociatedBodyChange = function () {
