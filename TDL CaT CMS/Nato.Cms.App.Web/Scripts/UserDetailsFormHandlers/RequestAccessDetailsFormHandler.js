@@ -145,9 +145,9 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
             break;
         case Enum.Statuses.NATO:
             inputsToRequire = [
-                this.inputFields.natoOrganisation,
-                this.inputFields.officeSymbol
+                this.inputFields.natoOrganisation
             ];
+            inputHelpers.showInput(this.inputFields.officeSymbol, false);
             break;
         case Enum.Statuses.Industry:
             inputsToRequire = [

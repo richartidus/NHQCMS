@@ -107,11 +107,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorIncorrectUserType = "User Type is incorrect.";
 
         /// <summary>
-        /// Error shown when Office Symbol is required but missing.
-        /// </summary>
-        public const string ErrorOfficeSymbolRequired = "Office Symbol is required.";
-
-        /// <summary>
         /// Error shown when Office Symbol is provided but is invalid.
         /// </summary>
         public const string ErrorOfficeSymbolInvalid = "Office Symbol is invalid.";
@@ -318,11 +313,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateOfficeSymbolField()
         {
-            if (!_accessRequest.OfficeSymbolId.HasValue)
-            {
-                _result.AddFieldError(nameof(IAccessRequest.OfficeSymbolId), ErrorOfficeSymbolRequired);
-            }
-            else
+            if (_accessRequest.OfficeSymbolId.HasValue)
             {
                 var officeSymbolExists = _unitOfWork
                     .GetRepository<OfficeSymbol>()
