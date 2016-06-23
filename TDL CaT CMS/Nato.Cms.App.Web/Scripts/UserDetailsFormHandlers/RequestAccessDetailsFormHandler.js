@@ -1,4 +1,4 @@
-﻿"use strict";
+﻿'use strict';
 
 // =======================================
 // CONSTRUCTOR
@@ -35,12 +35,12 @@ RequestAccessDetailsFormHandler.prototype.validateInputFields = function () {
 
     // Validate request access inputs.
     var expectedInputs = [
-        "nationality",
-        "natoOrganisation",
-        "officeSymbol",
-        "associatedBody",
-        "group",
-        "userType"
+        'nationality',
+        'natoOrganisation',
+        'officeSymbol',
+        'associatedBody',
+        'group',
+        'userType'
     ];
     jQuery.each(expectedInputs, $.proxy(CoreUserDetailsFormHandler.validateInput, this));
 }
@@ -91,9 +91,9 @@ RequestAccessDetailsFormHandler.prototype.updateNationalityDropdown = function (
 
     if (selectedStatus === Enum.Statuses.NATO) {
         this.inputFields.nationality
-            .children("option")
-            .not("option[value='']") // To keep blank first option.
-            .not("option[data-natomember='True']") // To keep NATO nations only.
+            .children('option')
+            .not('option[value=""]') // To keep blank first option.
+            .not('option[data-natomember="True"]') // To keep NATO nations only.
             .remove();
     }
 }
@@ -105,8 +105,8 @@ RequestAccessDetailsFormHandler.prototype.updateOfficeSymbolDropdown = function 
     this.inputFields.officeSymbol.html(this.initialOfficeSymbols);
 
     this.inputFields.officeSymbol
-        .children("option")
-        .not("option[value='']") // To keep blank first option.
+        .children('option')
+        .not('option[value=""]') // To keep blank first option.
         .not(function () {
             // To keep options associated with the selected agency.
             var natoAgencyIds = $(this).data('nato-agencies').split(';');
@@ -230,12 +230,12 @@ RequestAccessDetailsFormHandler.prototype.onAssociatedBodyHide = function () {
 RequestAccessDetailsFormHandler.prototype.getValidUserTypes = function () {
     /// <summary>Retrieve the valid user types for the request via AJAX.</summary>
 
-    var containingForm = this.inputFields.userType.closest("form");
+    var containingForm = this.inputFields.userType.closest('form');
 
     $.ajax({
-        method: "POST",
-        url: this.inputFields.userType.data("usertype-endpoint"),
-        dataType: "json",
+        method: 'POST',
+        url: this.inputFields.userType.data('usertype-endpoint'),
+        dataType: 'json',
         data: containingForm.serialize()
     }).done($.proxy(this.getValidUserTypesDoneCallback, this));
 }
@@ -248,7 +248,7 @@ RequestAccessDetailsFormHandler.prototype.getValidUserTypesDoneCallback = functi
         this.repopulateSelectList(this.inputFields.userType, json.Values);
         inputHelpers.showInput(this.inputFields.userType);
     } else {
-        alert("An error has occurred. Please refresh the page and try again.");
+        alert('An error has occurred. Please refresh the page and try again.');
     }
 }
 
@@ -257,7 +257,7 @@ RequestAccessDetailsFormHandler.prototype.repopulateSelectList = function (selec
     /// <param name="selectList" type="Object">The jQuery select list object to refresh.</param>
     /// <param name="values" type="Object">The values to replace the select list with. All values must have a property named 'Value' and 'Text'.</param>
 
-    selectList.append($("<option/>"));
+    selectList.append($('<option/>'));
     $.each(values, function (key, value) {
         RequestAccessDetailsFormHandler.appendSelectListItem(selectList, value.Value, value.Text);
     });
