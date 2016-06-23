@@ -113,6 +113,11 @@ RequestAccessDetailsFormHandler.prototype.updateOfficeSymbolDropdown = function 
             return $.inArray(selectedAgencyId.toString(), natoAgencyIds) !== -1;
         })
         .remove();
+
+    // Check if only option is the placeholder, if it is hide the input.
+    if (this.inputFields.officeSymbol.children('option').length <= 1) {
+        inputHelpers.hideInput(this.inputFields.officeSymbol);
+    }
 }
 
 // =======================================
@@ -147,7 +152,6 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
             inputsToRequire = [
                 this.inputFields.natoOrganisation
             ];
-            inputHelpers.showInput(this.inputFields.officeSymbol, false);
             break;
         case Enum.Statuses.Industry:
             inputsToRequire = [
@@ -187,6 +191,7 @@ RequestAccessDetailsFormHandler.prototype.onNatoOrganisationChange = function ()
     var inputsToHide = [];
     if (selectedOrganisation === Enum.NatoOrganisations.NHQC3S) {
         inputsToHide = [
+            this.inputFields.officeSymbol,
             this.inputFields.group,
             this.inputFields.userType
         ];
@@ -194,17 +199,20 @@ RequestAccessDetailsFormHandler.prototype.onNatoOrganisationChange = function ()
         inputHelpers.showAndRequireInput(this.inputFields.position);
     } else if (!isNaN(selectedOrganisation)) {
         inputsToHide = [this.inputFields.associatedBody];
+        inputHelpers.showInput(this.inputFields.officeSymbol, false);
         inputHelpers.showAndRequireInput(this.inputFields.group);
         inputHelpers.showAndRequireInput(this.inputFields.userType);
     } else {
         inputsToHide = [
             this.inputFields.associatedBody,
+            this.inputFields.officeSymbol,
             this.inputFields.group,
             this.inputFields.userType
         ];
     }
 
     inputHelpers.hideInputs(inputsToHide);
+
     this.updateOfficeSymbolDropdown(selectedOrganisation);
 }
 
