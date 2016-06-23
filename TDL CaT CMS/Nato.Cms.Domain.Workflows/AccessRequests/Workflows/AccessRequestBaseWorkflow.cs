@@ -117,6 +117,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             var nationality = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
             var country = UnitOfWork.GetRepository<Nation>().Get(request.CountryId);
 
+            var natoAgency = GetNatoAgency(request.OrganisationId);
+
             var militaryService =
                 (request.SubStatus == SubStatuses.Military)
                 ? UnitOfWork.GetRepository<MilitaryService>().Get(request.MilitaryServiceId.Value)
@@ -131,9 +133,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 LastName = request.LastName,
                 FirstName = request.FirstName,
                 Nationality = nationality,
-                OfficeSymbol = GetOfficeSymbol(request.OfficeSymbolId),
                 AssociatedBody = GetAssociatedBodyFromRequest(request),
-                NatoAgency = GetNatoAgency(request.OrganisationId),
+                NatoAgency = natoAgency,
+                OfficeSymbol = GetOfficeSymbol(natoAgency, request.OfficeSymbolId),
                 MilitaryService = militaryService,
                 Organisation = GetOrganisation(request),
                 Position = request.Position,
@@ -238,15 +240,22 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Gets the office symbol for the passed ID.
         /// </summary>
+        /// <param name="natoAgency">The NATO agency the user selected (if any).</param>
         /// <param name="officeSymbolId">Database ID of the office symbol to retrieve.</param>
         /// <returns>Associated office symbol or null if ID is null.</returns>
-        private OfficeSymbol GetOfficeSymbol(int? officeSymbolId)
+        private OfficeSymbol GetOfficeSymbol(NatoAgency natoAgency, int? officeSymbolId)
         {
             var officeSymbol = default(OfficeSymbol);
 
-            if (officeSymbolId.HasValue)
+            if (natoAgency != null && officeSymbolId.HasValue)
             {
                 officeSymbol = UnitOfWork.GetRepository<OfficeSymbol>().Get(officeSymbolId.Value);
+                if (officeSymbol.NatoAgencies.Contains(natoAgency) == false)
+                {
+                    throw new ArgumentException(
+                        $"The {nameof(OfficeSymbol)} {officeSymbol.Name} ({officeSymbol.Id}) is not assigned to the {nameof(NatoAgency)} {natoAgency.Name} ({natoAgency.Id}).",
+                        nameof(officeSymbolId));
+                }
             }
 
             return officeSymbol;

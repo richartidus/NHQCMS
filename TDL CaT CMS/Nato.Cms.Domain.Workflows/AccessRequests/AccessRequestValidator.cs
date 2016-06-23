@@ -315,13 +315,24 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             if (_accessRequest.OfficeSymbolId.HasValue)
             {
-                var officeSymbolExists = _unitOfWork
-                    .GetRepository<OfficeSymbol>()
-                    .Get(officeSymbol => officeSymbol.Id == _accessRequest.OfficeSymbolId.Value)
-                    .Any();
-                if (!officeSymbolExists)
+                // An office symbol cannot be selected if an agency has not been chosen.
+                if (_accessRequest.OrganisationId.HasValue == false
+                    || _accessRequest.OrganisationId.Value == (int)NatoOrganisations.NHQC3S)
                 {
                     _result.AddFieldError(nameof(IAccessRequest.OfficeSymbolId), ErrorOfficeSymbolInvalid);
+                }
+                else
+                {
+                    var officeSymbol = _unitOfWork
+                        .GetRepository<OfficeSymbol>()
+                        .Get()
+                        .SingleOrDefault(symbol => symbol.Id == _accessRequest.OfficeSymbolId.Value);
+
+                    if (officeSymbol == null
+                        || officeSymbol.NatoAgencies.Select(natoAgency => natoAgency.Id).Contains(_accessRequest.OrganisationId.Value) == false)
+                    {
+                        _result.AddFieldError(nameof(IAccessRequest.OfficeSymbolId), ErrorOfficeSymbolInvalid);
+                    }
                 }
             }
         }
