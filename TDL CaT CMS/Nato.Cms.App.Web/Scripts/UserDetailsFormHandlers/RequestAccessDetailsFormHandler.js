@@ -23,7 +23,7 @@ RequestAccessDetailsFormHandler.prototype.initialiseEditor = function () {
     // Initialise base logic.
     CoreUserDetailsFormHandler.prototype.initialiseEditor.call(this);
 
-    // Initialise requset access logic.
+    // Initialise request access logic.
     this.storeDropDownInitialState();
 }
 
