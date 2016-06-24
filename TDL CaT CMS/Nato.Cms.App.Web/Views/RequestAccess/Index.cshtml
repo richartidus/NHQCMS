@@ -71,15 +71,15 @@
             </div>
 
             <div class="form-group hide">
-                @Html.LabelFor(model => model.OfficeSymbolId)
-                @Html.DropDownListFor(model => model.OfficeSymbolId, Model.OfficeSymbols, string.Empty, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.OfficeSymbolId)
-            </div>
-
-            <div class="form-group hide">
                 @Html.LabelFor(model => model.OrganisationId)
                 @Html.DropDownListFor(model => model.OrganisationId, Model.Organisations, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.OrganisationId)
+            </div>
+
+            <div class="form-group hide">
+                @Html.LabelFor(model => model.OfficeSymbolId) <small class="optional-tag">Optional</small>
+                @Html.DataDropDownListFor(model => model.OfficeSymbolId, Model.OfficeSymbols, string.Empty, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.OfficeSymbolId)
             </div>
 
             <div class="form-group hide">
@@ -234,8 +234,8 @@
                 title: $("#@Html.IdFor(model => model.TitleId)"),
                 natoGrade: $("#@Html.IdFor(model => model.NatoGradeId)"),
                 nationality: $("#@Html.IdFor(model => model.NationId)"),
-                officeSymbol: $("#@Html.IdFor(model => model.OfficeSymbolId)"),
                 natoOrganisation: $("#@Html.IdFor(model => model.OrganisationId)"),
+                officeSymbol: $("#@Html.IdFor(model => model.OfficeSymbolId)"),
                 associatedBody: $("#@Html.IdFor(model => model.AssociatedBodyId)"),
                 organisation: $("#@Html.IdFor(model => model.Organisation)"),
                 position: $("#@Html.IdFor(model => model.Position)"),

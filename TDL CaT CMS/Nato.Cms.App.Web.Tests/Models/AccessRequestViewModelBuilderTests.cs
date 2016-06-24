@@ -3,10 +3,10 @@ using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Exceptions;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests.Models
 {
@@ -170,12 +170,20 @@ namespace Nato.Cms.App.Web.Tests.Models
             builder.SetViewModel(new AccessRequestViewModel());
             var viewModel = builder.Build();
 
+            // Ensure value is set to ID.
             CollectionAssert.Contains(
                 viewModel.OfficeSymbols.Select(item => item.Value).ToList(),
                 OfficeSymbolModels.GetValidOfficeSymbol().Id.ToString());
+
+            // Ensure text is set to name.
             CollectionAssert.Contains(
                 viewModel.OfficeSymbols.Select(selectListItem => selectListItem.Text).ToList(),
                 OfficeSymbolModels.GetValidOfficeSymbol().Name);
+
+            // Ensure HTML data attributes contains a list of associated agency IDs.
+            var expectedDataAttribute = string.Join(";", OfficeSymbolModels.GetValidOfficeSymbol().NatoAgencies.Select(agency => agency.Id));
+            Assert.IsTrue(viewModel.OfficeSymbols.Any(dataSelectListItem => dataSelectListItem.DataAttributes.ContainsKey("Nato-Agencies")));
+            Assert.IsTrue(viewModel.OfficeSymbols.Any(dataSelectListItem => dataSelectListItem.DataAttributes.Values.Contains(expectedDataAttribute)));
         }
 
         /// <summary>

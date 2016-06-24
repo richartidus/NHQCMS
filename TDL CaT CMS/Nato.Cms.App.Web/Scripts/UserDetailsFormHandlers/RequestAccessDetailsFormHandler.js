@@ -1,4 +1,4 @@
-﻿"use strict";
+﻿'use strict';
 
 // =======================================
 // CONSTRUCTOR
@@ -23,8 +23,8 @@ RequestAccessDetailsFormHandler.prototype.initialiseEditor = function () {
     // Initialise base logic.
     CoreUserDetailsFormHandler.prototype.initialiseEditor.call(this);
 
-    // Initialise requset access logic.
-    this.storeNationalityInitialState();
+    // Initialise request access logic.
+    this.storeDropDownInitialState();
 }
 
 RequestAccessDetailsFormHandler.prototype.validateInputFields = function () {
@@ -35,20 +35,21 @@ RequestAccessDetailsFormHandler.prototype.validateInputFields = function () {
 
     // Validate request access inputs.
     var expectedInputs = [
-        "nationality",
-        "officeSymbol",
-        "natoOrganisation",
-        "associatedBody",
-        "group",
-        "userType"
+        'nationality',
+        'natoOrganisation',
+        'officeSymbol',
+        'associatedBody',
+        'group',
+        'userType'
     ];
     jQuery.each(expectedInputs, $.proxy(CoreUserDetailsFormHandler.validateInput, this));
 }
 
-RequestAccessDetailsFormHandler.prototype.storeNationalityInitialState = function () {
-    /// <summary>Stores the current HTML of the Nationality input into the intialNationalities variable.</summary>
+RequestAccessDetailsFormHandler.prototype.storeDropDownInitialState = function () {
+    /// <summary>Stores the current HTML of drop down inputs into variables.</summary>
 
     this.initialNationalities = this.inputFields.nationality.html();
+    this.initialOfficeSymbols = this.inputFields.officeSymbol.html();
 }
 
 RequestAccessDetailsFormHandler.prototype.showInputsWithValues = function () {
@@ -59,8 +60,8 @@ RequestAccessDetailsFormHandler.prototype.showInputsWithValues = function () {
 
     // Check request access specific inputs.
     var inputsToCheck = [
-        this.inputFields.officeSymbol,
         this.inputFields.natoOrganisation,
+        this.inputFields.officeSymbol,
         this.inputFields.associatedBody,
         this.inputFields.group,
         this.inputFields.userType
@@ -90,10 +91,32 @@ RequestAccessDetailsFormHandler.prototype.updateNationalityDropdown = function (
 
     if (selectedStatus === Enum.Statuses.NATO) {
         this.inputFields.nationality
-            .children("option")
-            .not("option[value='']") // To keep blank first option.
-            .not("option[data-natomember='True']") // To keep NATO nations only.
+            .children('option')
+            .not('option[value=""]') // To keep blank first option.
+            .not('option[data-natomember="True"]') // To keep NATO nations only.
             .remove();
+    }
+}
+
+RequestAccessDetailsFormHandler.prototype.updateOfficeSymbolDropdown = function (selectedAgencyId) {
+    /// <summary>Restores the initial state of the Office Symbol input and then removes symbols depending on selected agency.</summary>
+    /// <param name="selectedAgencyId" type="Number">The ID of the selected NATO agency.</param>
+
+    this.inputFields.officeSymbol.html(this.initialOfficeSymbols);
+
+    this.inputFields.officeSymbol
+        .children('option')
+        .not('option[value=""]') // To keep blank first option.
+        .not(function () {
+            // To keep options associated with the selected agency.
+            var natoAgencyIds = $(this).data('nato-agencies').split(';');
+            return $.inArray(selectedAgencyId.toString(), natoAgencyIds) !== -1;
+        })
+        .remove();
+
+    // Check if only option is the placeholder, if it is hide the input.
+    if (this.inputFields.officeSymbol.children('option').length <= 1) {
+        inputHelpers.hideInput(this.inputFields.officeSymbol);
     }
 }
 
@@ -109,8 +132,8 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
     var selectedStatus = inputHelpers.getValueAsInt(this.inputFields.status);
 
     var inputsToHide = [
-        this.inputFields.officeSymbol,
         this.inputFields.natoOrganisation,
+        this.inputFields.officeSymbol,
         this.inputFields.associatedBody,
         this.inputFields.group,
         this.inputFields.userType
@@ -127,7 +150,6 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
             break;
         case Enum.Statuses.NATO:
             inputsToRequire = [
-                this.inputFields.officeSymbol,
                 this.inputFields.natoOrganisation
             ];
             break;
@@ -169,6 +191,7 @@ RequestAccessDetailsFormHandler.prototype.onNatoOrganisationChange = function ()
     var inputsToHide = [];
     if (selectedOrganisation === Enum.NatoOrganisations.NHQC3S) {
         inputsToHide = [
+            this.inputFields.officeSymbol,
             this.inputFields.group,
             this.inputFields.userType
         ];
@@ -176,17 +199,21 @@ RequestAccessDetailsFormHandler.prototype.onNatoOrganisationChange = function ()
         inputHelpers.showAndRequireInput(this.inputFields.position);
     } else if (!isNaN(selectedOrganisation)) {
         inputsToHide = [this.inputFields.associatedBody];
+        inputHelpers.showInput(this.inputFields.officeSymbol, false);
         inputHelpers.showAndRequireInput(this.inputFields.group);
         inputHelpers.showAndRequireInput(this.inputFields.userType);
     } else {
         inputsToHide = [
             this.inputFields.associatedBody,
+            this.inputFields.officeSymbol,
             this.inputFields.group,
             this.inputFields.userType
         ];
     }
 
     inputHelpers.hideInputs(inputsToHide);
+
+    this.updateOfficeSymbolDropdown(selectedOrganisation);
 }
 
 RequestAccessDetailsFormHandler.prototype.onAssociatedBodyChange = function () {
@@ -211,12 +238,12 @@ RequestAccessDetailsFormHandler.prototype.onAssociatedBodyHide = function () {
 RequestAccessDetailsFormHandler.prototype.getValidUserTypes = function () {
     /// <summary>Retrieve the valid user types for the request via AJAX.</summary>
 
-    var containingForm = this.inputFields.userType.closest("form");
+    var containingForm = this.inputFields.userType.closest('form');
 
     $.ajax({
-        method: "POST",
-        url: this.inputFields.userType.data("usertype-endpoint"),
-        dataType: "json",
+        method: 'POST',
+        url: this.inputFields.userType.data('usertype-endpoint'),
+        dataType: 'json',
         data: containingForm.serialize()
     }).done($.proxy(this.getValidUserTypesDoneCallback, this));
 }
@@ -229,7 +256,7 @@ RequestAccessDetailsFormHandler.prototype.getValidUserTypesDoneCallback = functi
         this.repopulateSelectList(this.inputFields.userType, json.Values);
         inputHelpers.showInput(this.inputFields.userType);
     } else {
-        alert("An error has occurred. Please refresh the page and try again.");
+        alert('An error has occurred. Please refresh the page and try again.');
     }
 }
 
@@ -238,7 +265,7 @@ RequestAccessDetailsFormHandler.prototype.repopulateSelectList = function (selec
     /// <param name="selectList" type="Object">The jQuery select list object to refresh.</param>
     /// <param name="values" type="Object">The values to replace the select list with. All values must have a property named 'Value' and 'Text'.</param>
 
-    selectList.append($("<option/>"));
+    selectList.append($('<option/>'));
     $.each(values, function (key, value) {
         RequestAccessDetailsFormHandler.appendSelectListItem(selectList, value.Value, value.Text);
     });

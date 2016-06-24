@@ -278,7 +278,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = SubStatuses.Civilian;
             invalidModel.NatoGradeId = NatoRankTitleModels.GetValidNatoGrade().Id;
-            invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = null;
             var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
 
@@ -299,7 +298,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             invalidModel.Status = Statuses.NATO;
             invalidModel.SubStatus = SubStatuses.Civilian;
             invalidModel.NatoGradeId = NatoRankTitleModels.GetValidNatoGrade().Id;
-            invalidModel.OfficeSymbolId = 1;
             invalidModel.OrganisationId = (int)NatoOrganisations.NHQC3S;
             invalidModel.AssociatedBodyId = null;
             var validator = new AccessRequestValidator(invalidModel, MockUnitOfWorkObject);
@@ -441,41 +439,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var result = validator.Validate();
 
             Assert.IsFalse(result.InvalidFields.ContainsValue(AccessRequestValidator.ErrorNonNatoCommunity));
-        }
-
-        /// <summary>
-        /// Ensures that validation fails if <see cref="IAccessRequest.Status"/> is set to NATO
-        /// and <see cref="IAccessRequest.OfficeSymbolId"/> is null.
-        /// </summary>
-        [TestMethod]
-        public void Validate_NatoRequestMissingOfficeSymbol_Fails()
-        {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            accessRequest.Status = Statuses.NATO;
-            accessRequest.OfficeSymbolId = null;
-
-            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
-            var result = validator.Validate();
-
-            Assert.IsFalse(result.IsValid);
-            CollectionAssert.Contains(result.InvalidFields.Values, AccessRequestValidator.ErrorOfficeSymbolRequired);
-        }
-
-        /// <summary>
-        /// Ensures that validation does not occur on <see cref="IAccessRequest.OfficeSymbolId"/> if
-        /// <see cref="IAccessRequest.Status"/> is not set to NATO.
-        /// </summary>
-        [TestMethod]
-        public void Validate_NonNatoRequest_IgnoresOfficeSymbol()
-        {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            accessRequest.Status = Statuses.Industry;
-            accessRequest.OfficeSymbolId = null;
-
-            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
-            var result = validator.Validate();
-
-            CollectionAssert.DoesNotContain(result.InvalidFields.Values, AccessRequestValidator.ErrorOfficeSymbolRequired);
         }
 
         /// <summary>
