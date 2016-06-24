@@ -670,19 +670,19 @@ User 7 |  |  | NHQC3S (NATO) | N/A | N/A | Group Manager | N/A
 User 8 |  |  | Industry | User | N/A | User | N/A
 User 9 |  |  | NHQC3S (NATO) | N/A | N/A | N/A | Group Manager
 
-#### 2.1.1 Request Access as a Support Staff Group Manager
+#### 2.1.1 Request Access as a Support Staff Group Manager with no existing Group Manager
 
-Ensure a new user can request access to the system as a Group Manager of a Support Staff.
+Ensure a new user can request access to the system as a Group Manager of a Support Staff, when joining a group with no existing Group Managers to activate the request.
 
 > Prerequisites:
-> - User must be logged out of the system.
-> - A new support staff must be created (see test 1.11.2) (note the created `Support Staff` for `Group 1`).
+> - A new Support Staff must be created (see test 1.11.2) (note the created `Support Staff` for `Group 1`).
 > - A new group must be created using the support staff created above (see test 1.12.2) (note the created `Group Name` for `Group 1`).
+> - User must be logged out of the system.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the Log In screen. Click the `Request Access` button. | The Request Access form is displayed. |
-2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: NHQC3S<br>- Support Staff Group: (Support Staff for `Group 1`) (Note this group as the `Support Staff` for `User 1`)<br>- User Type: Group Manager<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.1<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user1.example) (Note this address as the `Username` for `User 1`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by all super user's. |
+2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- NATO Grade: (Your NATO grade (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: NHQC3S<br>- Support Staff Group: (Support Staff for `Group 1`)<br>- User Type: Group Manager<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.1<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user1.example) (Note this address as the `Username` for `User 1`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by all super user's. |
 3 | Click `Close`. | System redirects to the log in page. |
 4 | Open the email sent to the super user accounts at the end of step 2. Open the notification link in the email. | System shows the log in page. |
 5 | Log in using the super user credentials provided at the start of the test. | System shows the Pending user's page. The request made in step 2 is shown. |
@@ -698,28 +698,125 @@ Step | Action | Expected Results | Success (Y/N)
 15 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
 16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.2 Request Access as a Support Staff User
+#### 2.1.2 Request Access as a Support Staff Group Manager with existing Group Managers
 
-Ensure a new user can request access to the system as a User of a Support Staff.
+Ensure a new user can request access to the system as a Group Manager of a Support Staff, when joining a group with existing Group Managers to activate the request.
 
 > Prerequisites:
-> - User must be logged out of the system.
 > - Test 2.1.1 must be completed.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Navigate to the Log In screen. Click the `Request Access` button. | The Request Access form is displayed. |
-2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: NHQC3S<br>- Support Staff Group: (Support Staff for `Group 1`) (Note this group as the `Support Staff` for `User 2`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.2<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user2.example) (Note this address as the `Username` for `User 2`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 1`. |
+2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- NATO Grade: (Your NATO grade (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: NHQC3S<br>- Support Staff Group: (Support Staff for `Group 1`)<br>- User Type: Group Manager<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.2<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user2.example) (Note this address as the `Username` for `User 2`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by Group Managers of `Group 1`. |
 3 | Click `Close`. | System redirects to the log in page. |
-4 | Open the email sent to `User 1` at the end of step 2. Open the notification link in the email. | System shows the log in page. |
-5 | Log in using the username and password for `User 1`. | System shows the Pending user's page. The request made in step 2 is shown. |
+4 | Open the email sent to the users of `Group 1` at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the credentials for the user the email was sent to. | System shows the Pending user's page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for activating the request. Click `Activate`. | Error is displayed stating `Actual User Type` is required. |
+7 | Set `Actual User Type` to `Group Manager`. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
+8 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+9 | Open the email sent to the email addresses at the end of step 7. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 2`. |
+10 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 2`). Click `Create Account`. | Log in page is shown with an account created message. |
+11 | Enter the `Username` and `Password` for `User 2`. Click `Log In`. | System logs in. The `Username` for `User 2` is shown in the top-right corner. |
+12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
+13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.3 Request Access as a Support Staff User
+
+Ensure a new user can request access to the system as a User of a Support Staff.
+
+> Prerequisites:
+> - Test 2.1.1 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Log In screen. Click the `Request Access` button. | The Request Access form is displayed. |
+2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- NATO Grade: (Your NATO Grade (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: NHQC3S<br>- Support Staff Group: (Support Staff for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.3<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user3.example) (Note this address as the `Username` for `User 3`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by Group Managers of `Group 1`. |
+3 | Click `Close`. | System redirects to the log in page. |
+4 | Open the email sent to the users of `Group 1` at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request made in step 2 is shown. |
 6 | At the bottom of the request made in step 2 are controls for activating the request. Set `Actual User Type` to `User`. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
 7 | Log out of the system (see test 1.1.2). | Log in page is shown. |
-8 | Open the email sent to the email addresses at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 2`. |
-9 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 2`). Click `Create Account`. | Log in page is shown with an account created message. |
-10 | Enter the `Username` and `Password` for `User 2`. Click `Log In`. | System logs in. The `Username` for `User 2` is shown in the top-right corner. |
+8 | Open the email sent to the email addresses at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 3`. |
+9 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 3`). Click `Create Account`. | Log in page is shown with an account created message. |
+10 | Enter the `Username` and `Password` for `User 3`. Click `Log In`. | System logs in. The `Username` for `User 3` is shown in the top-right corner. |
 11 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
 12 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.4 Request Access as a NATO Body Head of Delegation with no existing Head of Delegation
+
+Ensure a new user can request access to the system as a Head of Delegation of a NATO Body, when joining a group / body with no existing Head of Delegation to approve the request.
+
+> Prerequisites:
+> - A new NATO Body must be created (see test 1.6.2) (note the created `NATO Body`).
+> - Test 2.1.1 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Log In screen. Click the `Request Access` button. | The Request Access form is displayed. |
+2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- NATO Grade: (Your NATO Grade (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: (Name for `NATO Body`)<br>- Group: (Name for `Group 1`)<br>- User Type: Head of Delegation<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.4<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user4.example) (Note this address as the `Username` for `User 4`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by Group Managers of `Group 1`. |
+3 | Click `Close`. | System redirects to the log in page. |
+4 | Open the email sent to the users of `Group 1` at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for activating the request. Set `Actual User Type` to `Head of Delegation`. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+8 | Open the email sent to the email addresses at the end of step 6. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 4`. |
+9 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 4`). Click `Create Account`. | Log in page is shown with an account created message. |
+10 | Enter the `Username` and `Password` for `User 4`. Click `Log In`. | System logs in. The `Username` for `User 4` is shown in the top-right corner. |
+11 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
+12 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.5 Request Access as a NATO Body Head of Delegation with existing Head of Delegations
+
+Ensure a new user can request access to the system as a Head of Delegation of a NATO Body, when joining a group / body with existing Head of Delegations to approve the request.
+
+> Prerequisites:
+> - Test 2.1.4 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Log In screen. Click the `Request Access` button. | The Request Access form is displayed. |
+2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- NATO Grade: (Your NATO Grade (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: (Name for `NATO Body`)<br>- Group: (Name for `Group 1`)<br>- User Type: Head of Delegation<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.5<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user5.example) (Note this address as the `Username` for `User 5`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by Head of Delegations of `Group 1` with their NATO Body set to the created `NATO Body`. |
+3 | Click `Close`. | System redirects to the log in page. |
+4 | Open the email sent to the users at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for approving the request. Set `Actual User Type` to `Head of Delegation`. Click `Approve`. | Success message is shown. An email is received at the addresses of Group Managers for `Group 1`. |
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+8 | Open the email sent to the users at the end of step 6. Open the notification link in the email. | System shows the log in page. |
+9 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request made in step 2 is shown. |
+10 | At the bottom of the request made in step 2 are controls for activating the request. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
+11 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+12 | Open the email sent to the email addresses at the end of step 10. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 5`. |
+13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 5`). Click `Create Account`. | Log in page is shown with an account created message. |
+14 | Enter the `Username` and `Password` for `User 5`. Click `Log In`. | System logs in. The `Username` for `User 5` is shown in the top-right corner. |
+15 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
+16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.6 Request Access as a NATO Body User
+
+Ensure a new user can request access to the system as a User of a NATO Body.
+
+> Prerequisites:
+> - Test 2.1.5 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Log In screen. Click the `Request Access` button. | The Request Access form is displayed. |
+2 | Enter the following values:<br>- Working Entity: NATO<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- NATO Grade: (Your NATO Grade (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- NATO Organisation: (Name for `NATO Body`)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.6<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user6.example) (Note this address as the `Username` for `User 6`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by Head of Delegations of `Group 1` with their NATO Body set to the created `NATO Body`. |
+3 | Click `Close`. | System redirects to the log in page. |
+4 | Open the email sent to the users at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for approving the request. Set `Actual User Type` to `User`. Click `Approve`. | Success message is shown. An email is received at the addresses of Group Managers for `Group 1`. |
+7 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+8 | Open the email sent to the users at the end of step 6. Open the notification link in the email. | System shows the log in page. |
+9 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request made in step 2 is shown. |
+10 | At the bottom of the request made in step 2 are controls for activating the request. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
+11 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+12 | Open the email sent to the email addresses at the end of step 10. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 6`. |
+13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 6`). Click `Create Account`. | Log in page is shown with an account created message. |
+14 | Enter the `Username` and `Password` for `User 6`. Click `Log In`. | System logs in. The `Username` for `User 6` is shown in the top-right corner. |
+15 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
+16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
 #### 2.1.3 Request Access as a NATO User (non-NHQC3S)
 
