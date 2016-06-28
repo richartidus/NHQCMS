@@ -1115,7 +1115,11 @@ A-->|Choose Working Entity|AC
 AC-->|Choose Group|ACA
 ```
 
-#### 2.1.8 Add Group as Support Staff Group Manager joining as Group Manager
+### 2.2 Existing User Add Group
+
+These tests ensure that a logged in user can add additional groups to their credentials.
+
+#### 2.2.1 Add Group as Support Staff Group Manager joining as Group Manager
 
 This test ensures existing support staff managers of the system can add an additional group to their account with a user type of group manager.
 
@@ -1143,7 +1147,7 @@ Step | Action | Expected Results | Success (Y/N)
 13 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 2` appears in the list of `Authorised Groups`. |
 14 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.9 Add Group as Support Staff Group Manager joining as User
+#### 2.2.2 Add Group as Support Staff Group Manager joining as User
 
 This test ensures existing support staff managers of the system can add an additional group to their account with a user type of user.
 
@@ -1170,7 +1174,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 3` appears in the list of `Authorised Groups`. |
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.10 Add Group as Support Staff User joining as Group Manager
+#### 2.2.3 Add Group as Support Staff User joining as Group Manager
 
 This test ensures existing support staff users of the system can add an additional group to their account with a user type of group manager.
 
@@ -1194,7 +1198,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 2` appears in the list of `Authorised Groups`. |
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.11 Add Group as Support Staff User joining as User
+#### 2.2.4 Add Group as Support Staff User joining as User
 
 This test ensures existing support staff users of the system can add an additional group to their account with a user type of User.
 
@@ -1218,7 +1222,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 3` appears in the list of `Authorised Groups`. |
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.12 Add Group as a NATO (non-NHQC3S) User
+#### 2.2.5 Add Group as a NATO (non-NHQC3S) User
 
 This test ensures existing NATO users of the system can add an additional group to their account.
 
@@ -1242,7 +1246,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 2` appears in the list of `Authorised Groups`. |
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.13 Add Group as Head of Delegation joining as a Head of Delegation
+#### 2.2.6 Add Group as Head of Delegation joining as a Head of Delegation
 
 This test ensures existing Head of Delegation users of the system can add an additional group to their account with a user type of Head of Delegation.
 
@@ -1266,7 +1270,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 2` appears in the list of `Authorised Groups`. |
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.14 Add Group as User joining as a Head of Delegation
+#### 2.2.7 Add Group as User joining as a Head of Delegation
 
 This test ensures existing User of the system can add an additional group to their account with a user type of Head of Delegation.
 
@@ -1290,7 +1294,7 @@ Step | Action | Expected Results | Success (Y/N)
 12 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 3` appears in the list of `Authorised Groups`. |
 13 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.15 Add Group as Head of Delegation joining as a User
+#### 2.2.8 Add Group as Head of Delegation joining as a User
 
 This test ensures existing Head of Delegation users of the system can add an additional group to their account with a user type of User.
 
@@ -1318,7 +1322,7 @@ Step | Action | Expected Results | Success (Y/N)
 16 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 3` appears in the list of `Authorised Groups`. |
 17 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.16 Add Group as User joining as a User
+#### 2.2.9 Add Group as User joining as a User
 
 This test ensures existing User of the system can add an additional group to their account with a user type of User.
 
@@ -1346,7 +1350,7 @@ Step | Action | Expected Results | Success (Y/N)
 16 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 2` appears in the list of `Authorised Groups`. |
 17 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.17 Add Group as Industry User
+#### 2.2.10 Add Group as Industry User
 
 This test ensures that an Industry user can join other groups.
 
@@ -1374,7 +1378,7 @@ Step | Action | Expected Results | Success (Y/N)
 16 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 3` appears in the list of `Authorised Groups`. |
 17 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.18 Rejecting Request
+#### 2.2.11 Rejecting Request
 
 This test ensures that an access request can be rejected.
 
@@ -1391,7 +1395,7 @@ Step | Action | Expected Results | Success (Y/N)
 7 | Click `Reject`. | Error message is shown stating a reason is required. |
 8 | Enter any value into the rejection reason field. Click `Reject`. | Pending page is displayed. A message is shown stating the account has been rejected. An email is received by the rejected account. |
 
-#### 2.1.19 Industry User request without Head of Delegation
+#### 2.2.12 Industry User request without Head of Delegation
 
 This test ensures that group managers are notified if an industry user requests access and there are no head of delegations to approve the request.
 
@@ -1406,7 +1410,7 @@ Step | Action | Expected Results | Success (Y/N)
 1 | Click the `Request Access` button. | The Request Access form should be displayed. |
 2 | Enter the following values:<br>- Working Entity: Industry<br>Title: (Your title)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 4`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.19<br>- Email: (A unique address for this test run, e.g. [surname].[date]@rejecting.example)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 9` stating that there is no Head of Delegation to approve the request. |
 
-#### 2.1.20 National Head of Delegation Approval Updates Existing Requests
+#### 2.2.13 National Head of Delegation Approval Updates Existing Requests
 
 This test ensures that when a National Head of Delegation is approved, any existing Head of Delegation requests for the same Nationality are updated to require approval by the newly activated account.
 
@@ -1421,11 +1425,11 @@ Step | Action | Expected Results | Success (Y/N)
 3 | Log in to the system as `User 9`. Click `My Groups` followed by the name of `Group 4`. Within the side bar click `Pending Access Requests`. | A list of pending access requests are shown. The requests from step 1 and 2 are both shown. |
 4 | Activate the request created in step 1 for `User 4`. | Request is successfully activated and the request for `User 5` is no longer shown. `User 4` recieves 2 emails, one stating that they have been added to the group, and one stating that `User 5` has created an access request. |
 
-### 2.2 Current User Management
+### 2.3 Current User Management
 
 These tests ensure that a logged in user can manage their account.
 
-#### 2.2.1 My Account View
+#### 2.3.1 My Account View
 
 This test ensures that a user can navigate to the view with their account details.
 
@@ -1435,7 +1439,7 @@ Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
 1 | Click the username shown in the top-right corner of the screen. Click `My Account`. | User Details page is displayed. The information displayed matches the details of the logged in user. |
 
-#### 2.2.2 Update User Details
+#### 2.3.2 Update User Details
 
 This test ensures that a user can update their own details.
 
@@ -1491,7 +1495,7 @@ ZIP Code | Required |
 &nbsp; | Maximum length: 200 characters |
 Country | Required |
 
-#### 2.2.3 Change Password
+#### 2.3.3 Change Password
 
 This test ensures that a user can change their own password.
 
