@@ -8,10 +8,10 @@ INSERT INTO [cms].[dbo].[User] ("Id", "LastName",  "FirstName", "Organisation", 
 SET IDENTITY_INSERT [cms].[dbo].[User] OFF;
 
 SET IDENTITY_INSERT [cms].[dbo].[Account] ON;
-INSERT INTO [cms].[dbo].[Account] ("Id", "Role", "GroupId", "UserId", "Status", "Approved", "Activated", "RecieveEmailNotifications") VALUES
-                                  (   1,      1,         3,        1,        3,          0,           1,                           1),
-                                  (   2,      1,         3,        2,        3,          0,           1,                           1),
-                                  (   4,      1,         3,        4,        3,          0,           1,                           1),
-                                  (   5,      1,         3,        5,        3,          0,           1,                           1),
-                                  (   6,      1,         3,        6,        3,          0,           1,                           1);
+INSERT INTO [cms].[dbo].[Account] ("Id", "Role", "GroupId", "UserId", "Status", "Approved", "RecieveEmailNotifications") VALUES
+                                  (   1,      1,         3,        1,        3,          0,                           1),
+                                  (   2,      1,         3,        2,        3,          0,                           1),
+                                  (   4,      1,         3,        4,        3,          0,                           1),
+                                  (   5,      1,         3,        5,        3,          0,                           1),
+                                  (   6,      1,         3,        6,        3,          0,                           1);
 SET IDENTITY_INSERT [cms].[dbo].[Account] OFF;
