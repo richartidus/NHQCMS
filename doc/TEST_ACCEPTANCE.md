@@ -922,57 +922,83 @@ Step | Action | Expected Results | Success (Y/N)
 15 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
 16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.5 Request Access as a National User
+#### 2.1.11 Request Access as a National User
 
-Ensure a new user can request access to the system as a national user.
+Ensure a new user can request access to the system as a User of a nation.
 
 > Prerequisites:
-> - User must be logged out of the system.
-> - Test 2.1.4 must be completed.
+> - Test 2.1.9 must be completed.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Click the `Request Access` button. | The Request Access form should be displayed. |
-2 | Enter the following values:<br>- Working Entity: National<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.5<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user5.example) (Note this address as the `Username` for `User 5`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 4`. |
+1 | Navigate to the Log In screen. Click the `Request Access` button. | The Request Access form is displayed. |
+2 | Enter the following values:<br>- Working Entity: National<br>- Mil / Civ: (Your military / civilian status)<br>- Title or Rank: (Your title / rank)<br>- Military Service: (Your military service (if required))<br>- NATO Grade: (Your NATO Grade (if required))<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Your organisation or company)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.11<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user12.example) (Note this address as the `Username` for `User 12`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by Head of Delegations of `Group 1` with the same nationality as your nationality. |
 3 | Click `Close`. | System redirects to the log in page. |
-4 | Open the email sent to `User 4` at the end of step 2. Open the notification link in the email. | System shows the log in page. |
-5 | Log in using the username and password for `User 4`. | System shows the Pending user's page. The request made in step 2 is shown. |
-6 | At the bottom of the request made in step 2 are controls for approving the request. Set `Actual User Type` to `Head of Delegation`. Click `Approve`. | Success message is shown. An email is received at the addresses specified for `User 1`. |
+4 | Open the email sent to the users at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for approving the request. Set `Actual User Type` to `Head of Delegation`. Click `Approve`. | Success message is shown. An email is received at the addresses of Group Managers for `Group 1`. |
 7 | Log out of the system (see test 1.1.2). | Log in page is shown. |
-8 | Open the email sent to `User 1` at the end of step 6. Open the notification link in the email. | System shows the log in page. |
-9 | Log in using the username and password for `User 1`. | System shows the Pending user's page. The request approved in step 6 is shown. |
-10 | At the bottom of the request from step 6 are controls for activating the request. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
+8 | Open the email sent to the users at the end of step 6. Open the notification link in the email. | System shows the log in page. |
+9 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request made in step 2 is shown. |
+10 | At the bottom of the request made in step 2 are controls for activating the request. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
 11 | Log out of the system (see test 1.1.2). | Log in page is shown. |
-12 | Open the email sent to the email addresses at the end of step 10. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 5`. |
-13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 5`). Click `Create Account`. | Log in page is shown with an account created message. |
-14 | Enter the `Username` and `Password` for `User 5`. Click `Log In`. | System logs in. The `Username` for `User 5` is shown in the top-right corner. |
+12 | Open the email sent to the email addresses at the end of step 10. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 12`. |
+13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 12`). Click `Create Account`. | Log in page is shown with an account created message. |
+14 | Enter the `Username` and `Password` for `User 12`. Click `Log In`. | System logs in. The `Username` for `User 12` is shown in the top-right corner. |
 15 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
 16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.6 Request Access as an Industry User
+#### 2.1.12 Request Access as an Industry User with existing Head of Delegation for the Nationality
 
-Ensure a new user can request access to the system as an industry user.
+Ensure a new user can request access to the system as a User from Industry, when there is a Head of Delegation assigned to the nation.
 
 > Prerequisites:
-> - User must be logged out of the system.
-> - Test 2.1.4 must be completed.
+> - Test 2.1.9 must be completed.
 
 Step | Action | Expected Results | Success (Y/N)
 :----|:-------|:-----------------|:------------:
-1 | Click the `Request Access` button. | The Request Access form should be displayed. |
-2 | Enter the following values:<br>- Working Entity: Industry<br>- Title: (Your title)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Any value)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.6<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user6.example) (Note this address as the `Username` for `User 8`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by `User 4`. |
+1 | Navigate to the Log In screen. Click the `Request Access` button. | The Request Access form is displayed. |
+2 | Enter the following values:<br>- Working Entity: Industry<br>- Title: (Your title)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Your nationality)<br>- Organisation / Company: (Your organisation or company)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.12<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user13.example) (Note this address as the `Username` for `User 13`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by Head of Delegations of `Group 1` with the same nationality as your nationality. |
 3 | Click `Close`. | System redirects to the log in page. |
-4 | Open the email sent to `User 4` at the end of step 2. Open the notification link in the email. | System shows the log in page. |
-5 | Log in using the username and password for `User 4`. | System shows the Pending user's page. The request made in step 2 is shown. |
-6 | At the bottom of the request made in step 2 are controls for approving the request. Set `Actual User Type` to `User`. Click `Approve`. | Success message is shown. An email is received at the addresses specified for `User 1`. |
+4 | Open the email sent to the users at the end of step 2. Open the notification link in the email. | System shows the log in page. |
+5 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request made in step 2 is shown. |
+6 | At the bottom of the request made in step 2 are controls for approving the request. Set `Actual User Type` to `User`. Click `Approve`. | Success message is shown. An email is received at the addresses of Group Managers for `Group 1`. |
 7 | Log out of the system (see test 1.1.2). | Log in page is shown. |
-8 | Open the email sent to `User 1` at the end of step 6. Open the notification link in the email. | System shows the log in page. |
-9 | Log in using the username and password for `User 1`. | System shows the Pending user's page. The request approved in step 6 is shown. |
-10 | At the bottom of the request from step 6 are controls for activating the request. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
+8 | Open the email sent to the users at the end of step 6. Open the notification link in the email. | System shows the log in page. |
+9 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request made in step 2 is shown. |
+10 | At the bottom of the request made in step 2 are controls for activating the request. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
 11 | Log out of the system (see test 1.1.2). | Log in page is shown. |
-12 | Open the email sent to the email addresses at the end of step 10. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 8`. |
-13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 8`). Click `Create Account`. | Log in page is shown with an account created message. |
-14 | Enter the `Username` and `Password` for `User 8`. Click `Log In`. | System logs in. The `Username` for `User 8` is shown in the top-right corner. |
+12 | Open the email sent to the email addresses at the end of step 10. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 13`. |
+13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 13`). Click `Create Account`. | Log in page is shown with an account created message. |
+14 | Enter the `Username` and `Password` for `User 13`. Click `Log In`. | System logs in. The `Username` for `User 13` is shown in the top-right corner. |
+15 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
+16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+
+#### 2.1.13 Request Access as an Industry User with no existing Head of Delegation for the Nationality
+
+Ensure a new user can request access to the system as a User from Industry, when there is no Head of Delegation assigned to the nation.
+
+> Prerequisites:
+> - A new nation must be created (see test 1.9.2) (note the created `Nation`).
+> - Test 2.1.1 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the Log In screen. Click the `Request Access` button. | The Request Access form is displayed. |
+2 | Enter the following values:<br>- Working Entity: Industry<br>- Title: (Your title)<br>- Last Name: (Your last name)<br>- First Name: (Your first name)<br>- Nationality: (Name for created `Nation`)<br>- Organisation / Company: (Your organisation or company)<br>- Group: (Name for `Group 1`)<br>- User Type: User<br>- Position / Job Title: (Your position / job title)<br>- Reason for Request: Test 2.1.13<br>- Email: (A unique address for this test run, e.g. [surname].[date]@user14.example) (Note this address as the `Username` for `User 14`)<br>- Additional Email: (Your email address)<br>- Phone: (Your phone number)<br>- Address fields: (Your address)<br>Click `Send Request`. | A message is displayed stating the request has been received. An email is received by Group Managers of `Group 1` stating that there is no Head of Delegation to approve the request. |
+3 | Click `Close`. | System redirects to the log in page. |
+4 | Request access to the system as a Head of Delegation of the created `Nation` (see test 2.1.9) (note the created user as `User 15`). | A Head of Delegation is activated for the created `Nation`. The activated Head of Delegation recieves an email to approve the access request from step 2. |
+5 | Open the email sent to the user at the end of step 4. Open the notification link in the email. | System shows the log in page. |
+6 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request made in step 2 is shown. |
+7 | At the bottom of the request made in step 2 are controls for approving the request. Set `Actual User Type` to `User`. Click `Approve`. | Success message is shown. An email is received at the addresses of Group Managers for `Group 1`. |
+8 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+9 | Open the email sent to the users at the end of step 7. Open the notification link in the email. | System shows the log in page. |
+10 | Log in using the username and password for the user the email was sent to. | System shows the Pending user's page. The request made in step 2 is shown. |
+11 | At the bottom of the request made in step 2 are controls for activating the request. Click `Activate`. | Success message is shown. An email is received at the addresses specified in step 2. |
+12 | Log out of the system (see test 1.1.2). | Log in page is shown. |
+13 | Open the email sent to the email addresses at the end of step 11. Open the account creation link in the email. | Create Account page is shown. `Username` contains the `Username` for `User 14`. |
+13 | Enter a valid password in `New Password`. Enter the same password in `Confirm Password` (Note this password as the `Password` for `User 14`). Click `Create Account`. | Log in page is shown with an account created message. |
+14 | Enter the `Username` and `Password` for `User 14`. Click `Log In`. | System logs in. The `Username` for `User 14` is shown in the top-right corner. |
 15 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
 16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
