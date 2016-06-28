@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <returns>All users that have been activated within the system.</returns>
         public static IEnumerable<User> GetAllActiveUsers(this GenericRepository<User> repository)
         {
-            return repository.Get(u => u.Accounts.Any(a => a.Activated));
+            return repository.Get().Where(user => user.Accounts.Any(account => account.Activated));
         }
 
         /// <summary>
