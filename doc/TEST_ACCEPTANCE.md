@@ -1002,7 +1002,7 @@ Step | Action | Expected Results | Success (Y/N)
 15 | Click the username in the top-right corner of the screen. Click `My Account`. | The user's details are displayed. `Group 1` appears in the list of `Authorised Groups`. |
 16 | Log out of the system (see test 1.1.2). | Log in page is shown. |
 
-#### 2.1.7 Request Access Form Validation
+#### 2.1.14 Request Access Form Validation
 
 This test ensures that validation of input fields on the Request Access form behave correctly.
 
@@ -1067,26 +1067,52 @@ Country | Required |
 
 ```
 graph TB
-A{Working Entity}
-B{Does selected Group have an<br>existing Head of Delegation<br>for selected Nationality?}
-C{NATO Organisation}
-D[Allowed User Types:<br>- Head of Delegation<br>- User]
-E[Allowed User Types:<br>- Group Manager<br>- User]
-F[Allowed User Types:<br>- User]
-G{Does selected Support Staff<br>have an existing Manager?}
-I[Allowed User Types:<br>- Group Manager]
-J[Allowed User Types:<br>- Head of Delegation]
-K[Allowed User Types:<br>- User]
 
-A-->|Industry|K
-A-->|National|B
-A-->|NATO|C
-B-->|Yes|D
-B-->|No|J
-C-->|NHQC3S|G
-G-->|Yes|E
-G-->|No|I
-C-->|Other|F
+A(Start)
+
+AA[NATO]
+A-->|Choose Working Entity|AA
+
+AAA[NHQC3S]
+AAAA{Support Staff's Group<br>Manager Exists?}
+AAAB[<u>Available User Types</u><br>Group Manager<br>User]
+AAAC[<u>Available User Types</u><br>Group Manager]
+AA-->|Choose NATO Organisation|AAA
+AAA-->|Choose Support Staff|AAAA
+AAAA-->|Yes|AAAB
+AAAA-->|No|AAAC
+
+
+AAB[NATO Body]
+AABA{Body HoD for<br>Group Exists?}
+AABB[<u>Available User Types</u><br>Head of Delegation<br>User]
+AABC[<u>Available User Types</u><br>Head of Delegation]
+AA-->|Choose NATO Organisation|AAB
+AAB-->|Choose Group|AABA
+AABA-->|Yes|AABB
+AABA-->|No|AABC
+
+
+AAC[NATO Agency]
+AACA[<u>Available User Types</u><br>User]
+AA-->|Choose NATO Organisation|AAC
+AAC-->|Choose Group|AACA
+
+
+AB[National]
+ABA{National HoD for<br>Group Exists?}
+ABB[<u>Available User Types</u><br>Head of Delegation<br>User]
+ABC[<u>Available User Types</u><br>Head of Delegation]
+A-->|Choose Working Entity|AB
+AB-->|Choose Group|ABA
+ABA-->|Yes|ABB
+ABA-->|No|ABC
+
+
+AC[Industry]
+ACA[<u>Available User Types</u><br>User]
+A-->|Choose Working Entity|AC
+AC-->|Choose Group|ACA
 ```
 
 #### 2.1.8 Add Group as Support Staff Group Manager joining as Group Manager
