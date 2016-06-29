@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Common.Extensions;
+﻿using System.Collections.Generic;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
@@ -45,6 +46,18 @@ namespace Nato.Cms.Domain.Services.GroupServices
             };
 
             _unitOfWork.GetRepository<Account>().Save(account);
+        }
+
+        /// <summary>
+        /// Get all <see cref="Group"/> entities that have their <see cref="DataStoreEntityBase.Archived"/>
+        /// property set to true.
+        /// </summary>
+        /// <returns>All archived groups.</returns>
+        public IEnumerable<Group> GetInactiveGroups()
+        {
+            return _unitOfWork
+                .GetRepository<Group>()
+                .Get(group => group.Archived, true);
         }
     }
 }

@@ -1,10 +1,12 @@
 ﻿using System;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.GroupServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
@@ -97,6 +99,30 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices
             Assert.AreEqual(user, savedAccount.User);
             Assert.AreEqual(Account.AccountStatus.Activated, savedAccount.Status);
             Assert.IsTrue(savedAccount.RecieveEmailNotifications);
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="GroupService.GetInactiveGroups"/> method
+        /// only returns archived entities.
+        /// </summary>
+        [TestMethod]
+        public void GetInactiveGroups_ReturnsArchivedOnly()
+        {
+            var expectedGroup = GroupModels.GetValidCapabilityTeam(2);
+            expectedGroup.Archived = true;
+            var sampleGroups = new[]
+            {
+                GroupModels.GetValidCapabilityTeam(),
+                expectedGroup
+            };
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(sampleGroups);
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+            var groupService = new GroupService(mockUnitOfWork.Object);
+
+            var inactiveGroups = groupService.GetInactiveGroups();
+
+            Assert.IsNotNull(inactiveGroups.Single(inactiveGroup => inactiveGroup.Id == expectedGroup.Id));
         }
     }
 }
