@@ -290,6 +290,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a list of all archived <see cref="Group"/>.
+        /// </summary>
+        /// <returns>View containing table of results.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedGroups = _groupService
+                .GetInactiveGroups()
+                .Select(ConvertToViewModel);
+
+            return View(archivedGroups);
+        }
+
+        /// <summary>
         /// Updates the group properties with values from model
         /// </summary>
         /// <param name="group">Group to update</param>
