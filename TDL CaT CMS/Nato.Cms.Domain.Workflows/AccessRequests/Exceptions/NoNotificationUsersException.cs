@@ -8,8 +8,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Exceptions
     public class NoNotificationUsersException : Exception
     {
         /// <summary>
-        /// Exception thrown if there are no users to notify.
+        /// Initializes a new instance of the <see cref="NoNotificationUsersException"/> class.
         /// </summary>
+        /// <param name="message">Details of the exception message.</param>
         public NoNotificationUsersException(string message)
             : base(message)
         {

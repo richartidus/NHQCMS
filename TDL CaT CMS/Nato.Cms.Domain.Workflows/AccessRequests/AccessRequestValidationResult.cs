@@ -10,50 +10,50 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Member variable for <see cref="GlobalErrors"/>.
         /// </summary>
-        private List<string> m_globalErrors;
+        private List<string> _globalErrors;
 
         /// <summary>
         /// Member variable for <see cref="InvalidFields"/>.
         /// </summary>
-        private Dictionary<string, string> m_invalidFields;
+        private Dictionary<string, string> _invalidFields;
 
         /// <summary>
         /// Member variable for <see cref="IsValid"/>.
         /// </summary>
-        private bool m_isValid;
+        private bool _isValid;
 
         /// <summary>
-        /// Creates a new request validation result. Object is created assuming the result was valid.
+        /// Initializes a new instance of the <see cref="AccessRequestValidationResult"/> class.
         /// </summary>
         public AccessRequestValidationResult()
         {
-            m_isValid = true;
-            m_globalErrors = new List<string>();
-            m_invalidFields = new Dictionary<string, string>();
+            _isValid = true;
+            _globalErrors = new List<string>();
+            _invalidFields = new Dictionary<string, string>();
         }
 
         /// <summary>
-        /// Whether the result of the validation is valid or invalid.
+        /// Gets a value indicating whether whether the result of the validation is valid or invalid.
         /// </summary>
         public bool IsValid
         {
-            get { return m_isValid; }
+            get { return _isValid; }
         }
 
         /// <summary>
-        /// Errors that apply to all fields.
+        /// Gets errors that apply to all fields.
         /// </summary>
         public List<string> GlobalErrors
         {
-            get { return m_globalErrors; }
+            get { return _globalErrors; }
         }
 
         /// <summary>
-        /// Errors that apply to a particular field.
+        /// Gets errors that apply to a particular field.
         /// </summary>
         public Dictionary<string, string> InvalidFields
         {
-            get { return m_invalidFields; }
+            get { return _invalidFields; }
         }
 
         /// <summary>
@@ -63,8 +63,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="error">The error message for the field.</param>
         public void AddFieldError(string field, string error)
         {
-            m_isValid = false;
-            m_invalidFields.Add(field, error);
+            _isValid = false;
+            _invalidFields.Add(field, error);
         }
 
         /// <summary>
@@ -73,8 +73,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <param name="error">Error message to add to the result.</param>
         public void AddGlobalError(string error)
         {
-            m_isValid = false;
-            m_globalErrors.Add(error);
+            _isValid = false;
+            _globalErrors.Add(error);
         }
     }
 }

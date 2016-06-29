@@ -48,10 +48,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <returns>Work flow for the passed accessRequest.</returns>
         public IAccessRequestWorkflow GetWorkflowFromAccessRequest(IAccessRequest request)
         {
-            return GetWorkflow(
-                request.Status,
-                request.UserType,
-                request.OrganisationId);
+            return GetWorkflow(request.Status, request.UserType, request.OrganisationId);
         }
 
         /// <summary>
@@ -63,17 +60,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         {
             var organisationId = account.User.OrganisationId;
 
-            if (account.Role == Role.GroupManager
-                && account.Group.SupportStaff != null)
+            if (account.Role == Role.GroupManager && account.Group.SupportStaff != null)
             {
                 organisationId = (int)NatoOrganisations.NHQC3S;
             }
 
-            return GetWorkflow(
-                account.User.Status,
-                account.Role,
-                organisationId,
-                account);
+            return GetWorkflow(account.User.Status, account.Role, organisationId, account);
         }
 
         /// <summary>
@@ -84,11 +76,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="organisationId">The ID of the NATO organisation the request is for (or null for a non-NATO status).</param>
         /// <param name="account">The account to get the work flow for. Null for a new access request work flow.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
-        private IAccessRequestWorkflow GetWorkflow(
-            Statuses? status,
-            Role? requestedRole,
-            int? organisationId,
-            Account account = null)
+        private IAccessRequestWorkflow GetWorkflow(Statuses? status, Role? requestedRole, int? organisationId, Account account = null)
         {
             var workflow = default(IAccessRequestWorkflow);
 
@@ -117,6 +105,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         private IAccessRequestWorkflow GetNatoWorkflow(Account account, int? organisationId)
         {
             var workflow = default(IAccessRequestWorkflow);
+
             if (organisationId.HasValue == false)
             {
                 throw new ArgumentNullException(nameof(organisationId), $"{nameof(organisationId)} is required for NATO requests.");

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Linq.Expressions;
 using System.Net.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -10,10 +9,9 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -331,8 +329,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var workflowWithMocks = GetWorkflowWithMocks();
             workflowWithMocks.MockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(
                 account => { account.Group = AccessRequestTestShared.GetSampleGroups()[0]; });
-            workflowWithMocks.MockAccountRepo.Setup(
-                repo => repo.Get(It.IsAny<Expression<Func<Account, bool>>>(), false, false))
+            workflowWithMocks.MockAccountRepo.Setup(repo => repo.Get(false))
                 .Returns(new List<Account>());
 
             workflowWithMocks.Workflow.CreateRequest(accessRequest);
