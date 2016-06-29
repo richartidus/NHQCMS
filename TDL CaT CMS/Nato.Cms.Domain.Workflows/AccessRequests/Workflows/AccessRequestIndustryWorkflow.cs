@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
@@ -42,51 +41,27 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Stores a new <see cref="Account"/> for a new user in the database ready for approval.
-        /// </summary>
-        /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
-        public override void CreateRequest(IAccessRequest request)
-        {
-            var user = GetUserFromRequest(request);
-            UnitOfWork.GetRepository<User>().Save(user);
-
-            CreateRequestForExistingUser(request, user);
-        }
-
-        /// <summary>
-        /// Stores a new <see cref="Account"/> for an existing user in the database ready for approval.
-        /// </summary>
-        /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
-        /// <param name="user">The user to create the <see cref="Account"/> for.</param>
-        public override void CreateRequestForExistingUser(IAccessRequest request, User user)
-        {
-            User = user;
-
-            Account = GetAccountFromRequestAndUser(request);
-            UnitOfWork.GetRepository<Account>().Save(Account);
-        }
-
-        /// <summary>
         /// Notifies relevant users of a new access request submission.
         /// </summary>
         public override void NotifySubmission()
         {
             var usersToNotify = RetrieveUsersForNotification();
-
-            if (!usersToNotify.Any())
+            if (usersToNotify.Any() == false)
             {
-                NotifyGroupManagerIfNoHod(Account.Group, User.Nationality);
+                NotifyGroupManagerIfNoHoD(Account.Group, User.Nationality);
             }
-
-            foreach (var user in usersToNotify)
+            else
             {
-                _notificationService.SendNotification(
-                     user,
-                     Account.Group,
-                     Notification.Categories.Action,
-                     $"A new access request for the group {Account.Group.Name} has been submitted by {User.FullName}.",
-                     "User",
-                     "Pending");
+                foreach (var user in usersToNotify)
+                {
+                    NotificationService.SendNotification(
+                         user,
+                         Account.Group,
+                         Notification.Categories.Action,
+                         $"A new access request for the group {Account.Group.Name} has been submitted by {User.FullName}.",
+                         "User",
+                         "Pending");
+                }
             }
         }
 
@@ -97,19 +72,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="actualRole">The actual role of the access request.</param>
         public override void Approve(User invoker, Role actualRole)
         {
-            CheckInvokerCanPerformAction(invoker, GetNatoOrLimitedHod(Account.Role));
+            CheckInvokerCanPerformAction(invoker, GetHodForRequestedRole(Account.Role));
             CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
 
-            Account.Role = GetNatoOrLimitedRole(User.Nationality, actualRole);
-            Account.Approved = true;
-            Account.Status = Account.AccountStatus.AwaitingActivation;
-            UnitOfWork.GetRepository<Account>().Save(Account);
+            ApproveAccount(actualRole);
 
-            var usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group)
-                .Select(account => account.User);
+            var usersToNotify = GetApprovalAccounts(Account.Group, Role.GroupManager).Select(account => account.User);
             foreach (var userToNotify in usersToNotify)
             {
-                _notificationService.SendNotification(
+                NotificationService.SendNotification(
                     userToNotify,
                     Account.Group,
                     Notification.Categories.Action,
@@ -129,50 +100,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             CheckInvokerCanPerformAction(invoker, Role.GroupManager);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
 
-            ManagerUpdateAccountUserType(actualRole);
+            // Ensure group manager has set the actual role required if not already set by the HoD.
+            GroupManagerUpdateAccountRole(actualRole);
 
-            if (!UserHasMembershipAccount())
-            {
-                CreateCreationToken();
-            }
-            else
-            {
-                ActivateAccount();
-            }
-
-            UnitOfWork.GetRepository<User>().Save(User);
-            UnitOfWork.GetRepository<Account>().Save(Account);
-        }
-
-        /// <summary>
-        /// Creates a Account object for a standard user using data in the work flows access request.
-        /// </summary>
-        /// <param name="request">Request to create <see cref="Account"/> object for.</param>
-        /// <returns>Account with User role created from access request data.</returns>
-        protected override Account GetAccountFromRequestAndUser(IAccessRequest request)
-        {
-            var requestedGroup = default(Group);
-
-            if (request.GroupId.HasValue)
-            {
-                requestedGroup = UnitOfWork.GetRepository<Group>().Get(request.GroupId.Value);
-            }
-            else
-            {
-                throw new ArgumentException("Could not obtain the requested group.");
-            }
-
-            var account = new Account
-            {
-                User = User,
-                Group = requestedGroup,
-                Role = GetNatoOrLimitedRole(request),
-                Status = GetPendingStatus(request, requestedGroup),
-                RequestReason = request.Reason,
-                RecieveEmailNotifications = true
-            };
-
-            return account;
+            ActivateAccount();
         }
 
         /// <summary>
@@ -213,14 +144,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="group">Group to notify group managers for.</param>
         /// <param name="documentOwner">Document Owner entity that the user is a member of.</param>
-        private void NotifyGroupManagerIfNoHod(Group group, DocumentOwner documentOwner)
+        private void NotifyGroupManagerIfNoHoD(Group group, DocumentOwner documentOwner)
         {
-            if (!group.HasActiveHod(documentOwner))
+            if (group.HasActiveHod(documentOwner) == false)
             {
                 var groupManagers = group.GetGroupManagers();
                 foreach (var groupManager in groupManagers)
                 {
-                    _notificationService.SendNotification(
+                    NotificationService.SendNotification(
                         groupManager,
                         group,
                         Notification.Categories.Action,

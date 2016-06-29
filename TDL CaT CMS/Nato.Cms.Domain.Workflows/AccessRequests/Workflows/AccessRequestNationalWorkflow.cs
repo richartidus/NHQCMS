@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
@@ -60,31 +59,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Stores an <see cref="IAccessRequest"/> in the database ready for approval.
-        /// </summary>
-        /// <param name="request">Access request to store within the database.</param>
-        public override void CreateRequest(IAccessRequest request)
-        {
-            var user = GetUserFromRequest(request);
-            UnitOfWork.GetRepository<User>().Save(user);
-
-            CreateRequestForExistingUser(request, user);
-        }
-
-        /// <summary>
-        /// Stores a new <see cref="Account"/> for an existing user in the database ready for approval.
-        /// </summary>
-        /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
-        /// <param name="user">User to create account for.</param>
-        public override void CreateRequestForExistingUser(IAccessRequest request, User user)
-        {
-            User = user;
-
-            Account = GetAccountFromRequestAndUser(request);
-            UnitOfWork.GetRepository<Account>().Save(Account);
-        }
-
-        /// <summary>
         /// Notifies relevant users of a new access request submission.
         /// </summary>
         public override void NotifySubmission()
@@ -99,16 +73,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="actualRole">The actual role of the access request.</param>
         public override void Approve(User invoker, Role actualRole)
         {
-            CheckInvokerCanPerformAction(invoker, GetNatoOrLimitedHod(Account.Role));
+            CheckInvokerCanPerformAction(invoker, GetHodForRequestedRole(Account.Role));
             CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
 
-            Account.Role = GetNatoOrLimitedRole(User.Nationality, actualRole);
-            Account.Approved = true;
-            Account.Status = Account.AccountStatus.AwaitingActivation;
-            UnitOfWork.GetRepository<Account>().Save(Account);
+            ApproveAccount(actualRole);
 
-            var usersToNotify = GetApprovalAccounts(Role.GroupManager, Account.Group)
-                .Select(account => account.User);
+            var usersToNotify = GetApprovalAccounts(Account.Group, Role.GroupManager).Select(account => account.User);
             foreach (var userToNotify in usersToNotify)
             {
                 var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
@@ -132,56 +102,19 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             CheckInvokerCanPerformAction(invoker, Role.GroupManager);
             CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
 
-            ManagerUpdateAccountUserType(actualRole);
+            // Ensure group manager has set the actual role required if not already set by the HoD.
+            GroupManagerUpdateAccountRole(actualRole);
+
+            // Capture whether this is the first HoD account.
             var accountIsFirstHod = AccountIsFirstHeadOfDelegation();
 
-            if (UserHasMembershipAccount() == false)
-            {
-                CreateCreationToken();
-            }
-            else
-            {
-                ActivateAccount();
-            }
+            ActivateAccount();
 
-            UnitOfWork.GetRepository<User>().Save(User);
-            UnitOfWork.GetRepository<Account>().Save(Account);
-
+            // If this is the first HoD account, ensure any other requests are updated.
             if (accountIsFirstHod)
             {
                 UpdateExistingHeadOfDelegationRequests();
             }
-        }
-
-        /// <summary>
-        /// Creates a Account object for a standard user using data in the work flows access request.
-        /// </summary>
-        /// <param name="request">Request to create <see cref="Account"/> object for.</param>
-        /// <returns>Account with User role created from access request data.</returns>
-        protected override Account GetAccountFromRequestAndUser(IAccessRequest request)
-        {
-            var requestedGroup = default(Group);
-
-            if (request.GroupId.HasValue)
-            {
-                requestedGroup = UnitOfWork.GetRepository<Group>().Get(request.GroupId.Value);
-            }
-            else
-            {
-                throw new ArgumentException("Could not obtain the requested group.");
-            }
-
-            var account = new Account
-            {
-                User = User,
-                Group = requestedGroup,
-                Role = GetNatoOrLimitedRole(request),
-                Status = GetPendingStatus(request, requestedGroup),
-                RequestReason = request.Reason,
-                RecieveEmailNotifications = true
-            };
-
-            return account;
         }
 
         /// <summary>
@@ -193,6 +126,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
             var status = Account.AccountStatus.AwaitingApproval;
+
             var nation = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
             if (group.HasActiveHod(nation) == false)
             {
@@ -213,11 +147,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </returns>
         private bool AccountIsFirstHeadOfDelegation()
         {
-            var group = Account.Group;
-            var nationality = Account.User.Nationality;
-
-            return group.HasActiveHod(nationality) == false
-                && Account.Role.IsHeadOfDelegation();
+            return Account.Group.HasActiveHod(Account.User.Nationality) == false && Account.Role.IsHeadOfDelegation();
         }
 
         /// <summary>
@@ -254,21 +184,18 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             {
                 case Account.AccountStatus.AwaitingApproval:
                     usersToNotify =
-                        GetApprovalAccounts(
-                            GetNatoOrLimitedHod(account.Role),
-                            account.Group,
-                            User.GetParticipatingEntity().Id)
+                        GetApprovalAccounts(account.Group, GetHodForRequestedRole(account.Role), User.GetParticipatingEntity().Id)
                             .Select(approvalAccount => approvalAccount.User);
                     break;
                 case Account.AccountStatus.AwaitingActivation:
-                    usersToNotify = GetApprovalAccounts(Role.GroupManager, account.Group)
+                    usersToNotify = GetApprovalAccounts(account.Group, Role.GroupManager)
                         .Select(approvalAccount => approvalAccount.User);
                     break;
                 default:
                     throw new InvalidAccountStatusException("Account is not in the required state.");
             }
 
-            if (!usersToNotify.Any())
+            if (usersToNotify.Any() == false)
             {
                 throw new NoNotificationUsersException("No users to notify.");
             }
