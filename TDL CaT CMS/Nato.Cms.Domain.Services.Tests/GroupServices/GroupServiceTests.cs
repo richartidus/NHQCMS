@@ -102,6 +102,42 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices
         }
 
         /// <summary>
+        /// Ensure that the <see cref="GroupService.Archive"/> method can archive models.
+        /// </summary>
+        [TestMethod]
+        public void Archive_GivenTrueArchive_Archives()
+        {
+            var unarchivedGroup = GroupModels.GetValidCapabilityTeam();
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { unarchivedGroup });
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+            var groupService = new GroupService(mockUnitOfWork.Object);
+
+            groupService.Archive(unarchivedGroup);
+
+            mockRepository.Verify(repository => repository.Archive(unarchivedGroup, true), Times.Once);
+        }
+
+        /// <summary>
+        /// Ensure that the <see cref="GroupService.Archive"/> method can unarchive models.
+        /// </summary>
+        [TestMethod]
+        public void Archive_GivenFalseArchive_Unarchives()
+        {
+            var group = GroupModels.GetValidCapabilityTeam();
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { group });
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+            var groupService = new GroupService(mockUnitOfWork.Object);
+
+            groupService.Archive(group, false);
+
+            mockRepository.Verify(repository => repository.Archive(group, false), Times.Once);
+        }
+
+        /// <summary>
         /// Ensures that the <see cref="GroupService.GetInactiveGroups"/> method
         /// only returns archived entities.
         /// </summary>

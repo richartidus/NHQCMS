@@ -59,5 +59,15 @@ namespace Nato.Cms.Domain.Services.GroupServices
                 .GetRepository<Group>()
                 .Get(group => group.Archived, true);
         }
+
+        /// <summary>
+        /// Archives a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group">The group to archive.</param>
+        /// <param name="archive">True to archive, false to unarchive.</param>
+        public void Archive(Group group, bool archive = true)
+        {
+            _unitOfWork.GetRepository<Group>().Archive(group, archive);
+        }
     }
 }
