@@ -13,9 +13,21 @@
             @Html.ActionLink("View Archived", "Archived", null, new { @class = "btn btn-default" })
         </div>
     </div>
+</div>
 
-    <table class="table table-hover table-middle sortable-table">
-        <thead>
+<div class="row-fluid">
+    @if (Model.Any() == false)
+    {
+        <div class="alert alert-info" role="alert">
+            <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+            <span class="sr-only">Information:</span>
+            No active groups exist.
+        </div>
+    }
+    else
+    {
+        <table class="table table-hover table-middle sortable-table">
+            <thead>
             <tr>
                 <th>@Html.DisplayNameFor(model => model.Name)</th>
                 <th>@Html.DisplayNameFor(model => model.ParentName)</th>
@@ -24,35 +36,28 @@
                 <th>@Html.DisplayNameFor(model => model.SupportStaffName)</th>
                 <th class="dt-no-sort"></th>
             </tr>
-        </thead>
-        <tbody>
-            @if (!Model.Any())
-            {
-                <tr>
-                    <td>No Groups found.</td>
-                    <td></td>
-                </tr>
-            }
-
-            @foreach (var group in Model)
-            {
-                <tr>
-                    <td>@Html.ActionLink(group.Name, "Update", new { id = group.Id })</td>
-                    <td>@Html.DisplayName(group.ParentName)</td>
-                    <td>@Html.DisplayName(group.DocumentPrefix)</td>
-                    <td>@Html.DisplayFor(m => group.GroupType)</td>
-                    <td>@Html.DisplayName(group.SupportStaffName)</td>
-                    <td class="text-right">
-                        @Html.ActionLink(
-                            "Archive",
-                            "Archive",
-                            new { group.Id },
-                            new { @class = "btn btn-sm btn-default" })
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach (var group in Model)
+                {
+                    <tr>
+                        <td>@Html.ActionLink(group.Name, "Update", new { id = group.Id })</td>
+                        <td>@Html.DisplayName(group.ParentName)</td>
+                        <td>@Html.DisplayName(group.DocumentPrefix)</td>
+                        <td>@Html.DisplayFor(m => group.GroupType)</td>
+                        <td>@Html.DisplayName(group.SupportStaffName)</td>
+                        <td class="text-right">
+                            @Html.ActionLink(
+                                "Archive",
+                                "Archive",
+                                new { group.Id },
+                                new { @class = "btn btn-sm btn-default" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
 </div>
 
 @section styles{
