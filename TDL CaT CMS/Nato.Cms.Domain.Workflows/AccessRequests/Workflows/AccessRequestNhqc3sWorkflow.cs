@@ -64,31 +64,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Stores an access request to a support staff group in the system.
-        /// </summary>
-        /// <param name="request">The access request to store.</param>
-        public override void CreateRequest(IAccessRequest request)
-        {
-            var user = GetUserFromRequest(request);
-            UnitOfWork.GetRepository<User>().Save(user);
-
-            CreateRequestForExistingUser(request, user);
-        }
-
-        /// <summary>
-        /// Stores a new <see cref="Account"/> for an existing user in the database ready for approval.
-        /// </summary>
-        /// <param name="request">Request to create a new <see cref="Account"/> for.</param>
-        /// <param name="user">User to create account for.</param>
-        public override void CreateRequestForExistingUser(IAccessRequest request, User user)
-        {
-            User = user;
-
-            Account = GetAccountFromRequestAndUser(request);
-            UnitOfWork.GetRepository<Account>().Save(Account);
-        }
-
-        /// <summary>
         /// Notifies users that can handle the access request.
         /// </summary>
         /// <remarks>
@@ -123,23 +98,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             ValidateActualRole(actualRole);
             Account.Role = actualRole.Value;
 
-            var isFirstManager = CheckIfAccountIsFirstManager();
+            // Capture whether this is the first Group Manager account.
+            var accountIsFirstGroupManager = AccountIsFirstGroupManager();
 
-            if (UserHasMembershipAccount() == false)
-            {
-                CreateCreationToken();
-            }
-            else
-            {
-                ActivateAccount();
-            }
+            ActivateAccount();
 
-            UnitOfWork.GetRepository<User>().Save(User);
-            UnitOfWork.GetRepository<Account>().Save(Account);
-
-            if (isFirstManager)
+            // If this is the first Group Manager account, ensure any other requests are updated.
+            if (accountIsFirstGroupManager)
             {
-                UpdateExistingManagerRequests();
+                UpdateExistingGroupManagerRequests();
             }
         }
 
@@ -153,44 +120,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
             return Account.AccountStatus.AwaitingActivation;
-        }
-
-        /// <summary>
-        /// Creates a Account object for a standard user using data in the work flows access request.
-        /// </summary>
-        /// <param name="request">Request to create <see cref="Account"/> object for.</param>
-        /// <returns>Account with User role created from access request data.</returns>
-        protected override Account GetAccountFromRequestAndUser(IAccessRequest request)
-        {
-            var requestedGroup = default(Group);
-
-            if (request.GroupId.HasValue)
-            {
-                // Adding additional group to existing user, use group ID directly.
-                requestedGroup = UnitOfWork.GetRepository<Group>().Get(request.GroupId.Value);
-            }
-            else if (RequestIsForSupportStaff(request))
-            {
-                // Initial access request (for support staff, not group), get group from support staff.
-                requestedGroup = UnitOfWork.GetRepository<Group>().Get().First(group =>
-                    group.SupportStaff.Id == request.AssociatedBodyId);
-            }
-            else
-            {
-                throw new ArgumentException("Could not obtain the requested group.");
-            }
-
-            var account = new Account
-            {
-                User = User,
-                Group = requestedGroup,
-                Role = GetRole(request),
-                Status = GetPendingStatus(request, requestedGroup),
-                RequestReason = request.Reason,
-                RecieveEmailNotifications = true
-            };
-
-            return account;
         }
 
         /// <summary>
@@ -220,7 +149,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// Must be called before the account is activated and saved in the database, otherwise
         /// this will return an incorrect value.
         /// </remarks>
-        private bool CheckIfAccountIsFirstManager()
+        private bool AccountIsFirstGroupManager()
         {
             return Account.Group.HasActiveGroupManager() == false;
         }
@@ -243,8 +172,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <returns>List of Group Managers for the account's group, or a list of Super Users if there are no group managers.</returns>
         private IEnumerable<User> GetUsersThatCanAdvanceRequest()
         {
-            var usersThatCanAdvance = Account.Group.GetGroupManagers().ToList();
-
+            var usersThatCanAdvance = Account.Group.GetGroupManagers();
             if (usersThatCanAdvance.Any() == false)
             {
                 // No existing group managers to perform action; use super users instead.
@@ -257,11 +185,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Update the existing requests for <see cref="Role.GroupManager"/> users to notify newly activated accounts.
         /// </summary>
-        private void UpdateExistingManagerRequests()
+        private void UpdateExistingGroupManagerRequests()
         {
-            var accountsToUpdate = UnitOfWork.GetRepository<Account>().Get(account =>
-                account.Status == Account.AccountStatus.AwaitingActivation
-                && account.Group.Id == Account.Group.Id);
+            var accountsToUpdate = UnitOfWork.GetRepository<Account>().Get(
+                account =>
+                    account.Status == Account.AccountStatus.AwaitingActivation
+                    && account.Group.Id == Account.Group.Id);
 
             foreach (var account in accountsToUpdate)
             {
@@ -280,7 +209,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         private void NotifySubmission(Account account)
         {
             var usersToNotify = GetUsersThatCanAdvanceRequest();
-
             foreach (var user in usersToNotify)
             {
                 var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
