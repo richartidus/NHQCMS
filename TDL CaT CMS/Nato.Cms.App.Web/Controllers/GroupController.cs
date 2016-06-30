@@ -319,6 +319,33 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Reinstate an existing <see cref="Group"/>.
+        /// </summary>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the entity to reinstate.</param>
+        /// <returns>Confirmation view to reinstate.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedGroup = GetRepository<Group>().Get(id);
+            return View(ConvertToViewModel(archivedGroup));
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="model">Details of the group to reinstate.</param>
+        /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(GroupViewModel model)
+        {
+            var group = GetRepository<Group>().Get(model.Id);
+            _groupService.Archive(group, false);
+
+            return RedirectToAction("Archived");
+        }
+
+        /// <summary>
         /// Returns the landing page of a specific group
         /// </summary>
         /// <param name="id">Id of the group</param>
