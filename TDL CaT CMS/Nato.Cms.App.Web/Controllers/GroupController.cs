@@ -33,19 +33,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class GroupController : CmsController
     {
         /// <summary>
-        /// Mail handler to use to send emails.
-        /// </summary>
-        private readonly IMailHandler _mailHandler;
-
-        /// <summary>
         /// Notification service to be used by the controller
         /// </summary>
         private readonly INotificationService _notificationService;
-
-        /// <summary>
-        /// Service for generating URLs.
-        /// </summary>
-        private readonly IUrlService _urlService;
 
         /// <summary>
         /// Service for working with <see cref="SupportStaff"/> entities.
@@ -78,8 +68,6 @@ namespace Nato.Cms.App.Web.Controllers
             INotificationService notificationService)
             : base(logger, unitOfWork)
         {
-            _urlService = urlService;
-            _mailHandler = mailHandler;
             _notificationService = notificationService;
             _supportStaffService = new SupportStaffService(unitOfWork);
             _groupService = new GroupService(unitOfWork);
