@@ -38,7 +38,7 @@
                 @foreach (var group in Model)
                 {
                     <tr>
-                        <td>@Html.ActionLink(group.Name, "Update", new { id = group.Id })</td>
+                        <td>@Html.DisplayName(group.Name)</td>
                         <td>@Html.DisplayName(group.ParentName)</td>
                         <td>@Html.DisplayName(group.DocumentPrefix)</td>
                         <td>@Html.DisplayFor(m => group.GroupType)</td>
