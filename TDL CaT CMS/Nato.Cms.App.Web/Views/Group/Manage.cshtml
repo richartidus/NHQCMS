@@ -44,7 +44,7 @@
                         <td>@Html.ActionLink(group.Name, "Update", new { id = group.Id })</td>
                         <td>@Html.DisplayName(group.ParentName)</td>
                         <td>@Html.DisplayName(group.DocumentPrefix)</td>
-                        <td>@Html.DisplayFor(m => group.GroupType)</td>
+                        <td>@Html.DisplayFor(model => group.GroupType)</td>
                         <td>@Html.DisplayName(group.SupportStaffName)</td>
                         <td class="text-right">
                             @Html.ActionLink(
