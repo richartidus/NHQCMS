@@ -50,7 +50,7 @@ else
         <div class="row-fluid">
             <h3>Awaiting Head of Delegation Approval</h3>
             <p>
-                The following accounts are awaiting your approval as the head of delegation of a nation within a group.
+                The following accounts are awaiting your approval as the head of delegation within a group.
                 Approving these accounts will send a request to the group managers for approval.
             </p>
             @foreach (var approvalRequest in Model.PendingHoDApprovals)
@@ -210,10 +210,10 @@ else
     if (Model.PendingManagerApprovals.Any())
     {
         <div class="row-fluid">
-            <h3>Awaiting Manager Approval</h3>
+            <h3>Awaiting Manager Activation</h3>
             <p>
-                The following accounts are awaiting your approval as a group manager.
-                Approving these accounts will grant the user access with the displayed role.
+                The following accounts are awaiting your activation as a group manager.
+                Activating these accounts will grant the user access with the displayed role.
                 If the user does not have login credentials yet they will be created.
             </p>
             @foreach (var approvalRequest in Model.PendingManagerApprovals)
