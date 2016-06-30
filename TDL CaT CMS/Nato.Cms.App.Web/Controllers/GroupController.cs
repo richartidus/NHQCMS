@@ -220,7 +220,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Updates the model in the database
         /// </summary>
-        /// <param name="model"></param>
+        /// <param name="model">View model to update from.</param>
         /// <returns>View depends on success</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -328,8 +328,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Returns a view for editing the landing page of a specific group
         /// </summary>
-        /// <param name="groupid"></param>
-        /// <returns></returns>
+        /// <param name="groupid">Database ID of the <see cref="Group"/> being edited.</param>
+        /// <returns>View to update landing page.</returns>
         [HttpGet]
         [RequireGroupPermission(Permission.GroupsManage, "groupid")]
         [GroupSideBar("groupId")]
@@ -367,11 +367,12 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Add a link to the Home Group Model
+        /// Add a link to the <see cref="HomeGroupModel"/>.
         /// </summary>
-        /// <param name="linkText"></param>
-        /// <param name="linkUrl"></param>
-        /// <returns></returns>
+        /// <param name="linkText">Text to display for the link.</param>
+        /// <param name="linkUrl">URL the link will target.</param>
+        /// <param name="groupID">Database ID of the <see cref="Group"/>.</param>
+        /// <returns>View containing updated links.</returns>
         [HttpGet]
         [RequireGroupPermission(Permission.GroupsManage, "groupID")]
         public PartialViewResult AddLink(string linkText, string linkUrl, int? groupID)
@@ -392,6 +393,12 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
 
+        /// <summary>
+        /// Remove a link from the <see cref="HomeGroupModel"/>.
+        /// </summary>
+        /// <param name="linkID">Database ID of the <see cref="HomeGroupLinkModel"/> to remove.</param>
+        /// <param name="groupID">Database ID of the <see cref="Group"/>.</param>
+        /// <returns>View containing updated links.</returns>
         [HttpGet]
         [RequireGroupPermission(Permission.GroupsManage, "groupID")]
         public PartialViewResult RemoveLink(int linkID, int? groupID)
@@ -423,7 +430,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns a view to remove the participant from a group
         /// </summary>
         /// <param name="id">Id of the account associating the user with the group</param>
-        /// <returns></returns>
+        /// <returns>View to remove participant from group.</returns>
         [HttpPost]
         [RequireGroupPermission(Permission.GroupsManage, "id", GroupIdSource.AccountId)]
         public PartialViewResult GetRemoveParticipantModal(int id)
@@ -680,6 +687,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Shows a view to confirm that the user wants to be removed from the passed group.
         /// </summary>
+        /// <param name="id">Database ID of the <see cref="Group"/> the user is attempting to leave.</param>
         /// <returns>View containing confirmation message.</returns>
         [HttpGet]
         [RequireUserInGroup("id")]
@@ -952,7 +960,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Validates the users choice of algorithm for document number generation. Adds error to the model state
         /// </summary>
-        /// <param name="model"></param>
+        /// <param name="model">View model to validate.</param>
         /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
         private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
         {
@@ -1003,7 +1011,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Converts a group domain object into a group view model
         /// </summary>
         /// <param name="group">Group to change</param>
-        /// <returns></returns>
+        /// <returns>View model for group.</returns>
         private GroupViewModel ConvertToViewModel(Group group)
         {
             var viewGroup = new GroupViewModel
@@ -1142,6 +1150,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Converts a User domain model to a Participant view model.
         /// </summary>
+        /// <param name="account"><see cref="Account"/> to convert from.</param>
         /// <returns>Participant view model with passed users data in it.</returns>
         private ParticipantsViewModel GetParticipantViewModelFromUser(Account account)
         {
