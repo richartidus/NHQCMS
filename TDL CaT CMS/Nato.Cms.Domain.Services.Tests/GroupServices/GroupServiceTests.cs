@@ -138,6 +138,77 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices
         }
 
         /// <summary>
+        /// Ensure that the <see cref="GroupService.GetActiveGroup"/> method returns
+        /// the group when an unarchived ID is provided.
+        /// </summary>
+        [TestMethod]
+        public void GetActiveGroup_ActiveId_Returns()
+        {
+            var expectedGroup = GroupModels.GetValidCapabilityTeam();
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { expectedGroup });
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+            var groupService = new GroupService(mockUnitOfWork.Object);
+
+            var group = groupService.GetActiveGroup(expectedGroup.Id);
+
+            Assert.AreEqual(expectedGroup, group);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="GroupService.GetActiveGroup"/> throws if
+        /// the ID of an archived group is provided.
+        /// </summary>
+        [TestMethod]
+        public void GetActiveGroup_InactiveId_Throws()
+        {
+            var inactiveGroup = GroupModels.GetValidCapabilityTeam();
+            inactiveGroup.Archived = true;
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
+                new[] { inactiveGroup });
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+            var groupService = new GroupService(mockUnitOfWork.Object);
+
+            try
+            {
+                groupService.GetActiveGroup(inactiveGroup.Id);
+                Assert.Fail($"{nameof(EntityNotFoundException)} not thrown.");
+            }
+            catch (EntityNotFoundException entityNotFoundException)
+            {
+                Assert.AreEqual(
+                    $"Unable to find an unarchived {nameof(Group)} with the ID {inactiveGroup.Id}.",
+                    entityNotFoundException.Message);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="GroupService.GetActiveGroup"/> throws if
+        /// a non-existent ID is provided.
+        /// </summary>
+        [TestMethod]
+        public void GetActiveGroup_NonExistentId_Throws()
+        {
+            const int nonExistentId = 1234;
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            var mockRepository = RepositoryMockingHelpers.GetEmptyMockedRepository<GenericRepository<Group>, Group>();
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+            var groupService = new GroupService(mockUnitOfWork.Object);
+
+            try
+            {
+                groupService.GetActiveGroup(nonExistentId);
+                Assert.Fail($"{nameof(EntityNotFoundException)} not thrown.");
+            }
+            catch (EntityNotFoundException)
+            {
+                // Expected.
+            }
+        }
+
+        /// <summary>
         /// Ensures that the <see cref="GroupService.GetInactiveGroups"/> method
         /// only returns archived entities.
         /// </summary>

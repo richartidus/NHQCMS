@@ -49,6 +49,24 @@ namespace Nato.Cms.Domain.Services.GroupServices
         }
 
         /// <summary>
+        /// Gets an active (unarchived) <see cref="Group"/> from the repository.
+        /// </summary>
+        /// <param name="id">Data store ID of the entity to retrieve.</param>
+        /// <returns>Retrieved entity.</returns>
+        public Group GetActiveGroup(int id)
+        {
+            var activeEntity = _unitOfWork.GetRepository<Group>().Get(id);
+
+            if (activeEntity.Archived)
+            {
+                throw new EntityNotFoundException(
+                    $"Unable to find an unarchived {nameof(Group)} with the ID {id}.");
+            }
+
+            return activeEntity;
+        }
+
+        /// <summary>
         /// Get all <see cref="Group"/> entities that have their <see cref="DataStoreEntityBase.Archived"/>
         /// property set to true.
         /// </summary>
