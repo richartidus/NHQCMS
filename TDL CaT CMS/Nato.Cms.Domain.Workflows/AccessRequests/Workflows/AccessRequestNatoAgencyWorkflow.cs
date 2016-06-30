@@ -38,7 +38,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <returns>The roles that a user can request access for.</returns>
         public static IEnumerable<Role> GetAvailableRoles()
         {
-            return new Role[] { Role.NatoUser };
+            return new[] { Role.NatoUser };
         }
 
         /// <summary>
