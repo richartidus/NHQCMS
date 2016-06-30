@@ -2,11 +2,11 @@
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -53,7 +53,7 @@ namespace Nato.Cms.App.Web.Controllers
                     UnreadNotifications =
                         GetRepository<Notification>()
                             .Get()
-                            .Where(x => x.User.Email.ToLower() == currentUser.Email && x.Read == false)
+                            .Where(x => x.User.Id == currentUser.Id && x.Read == false)
                             .OrderByDescending(x => x.Time),
                     CurrentUserIsSuperUser = currentUser.SuperUser,
                     CurrentUserIsNatoHqStaff = currentUser.IsNatoHqStaff(),
