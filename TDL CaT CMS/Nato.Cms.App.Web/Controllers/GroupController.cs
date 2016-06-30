@@ -452,7 +452,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 HandleRemoveParticipantExceptionHelper(
                     entityNotFoundException,
-                    "Participant not found. They may have already been removed.  Refresh the list and try again.");
+                    "Participant not found. They may have already been removed. Refresh the list and try again.");
             }
             catch (Exception exception)
             {
@@ -506,13 +506,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 HandleRemoveParticipantExceptionHelper(
                     smtpException,
-                    "Unable to send email to participant.  If the problem persists contact system support.");
+                    "Unable to send email to participant. If the problem persists contact system support.");
             }
             catch (EntityNotFoundException entityNotFoundException)
             {
                 HandleRemoveParticipantExceptionHelper(
                     entityNotFoundException,
-                    "Participant not found. They may already have been removed.  Refresh the page and try again.  If the problem persists please contact system support with the error reference:");
+                    "Participant not found. They may already have been removed. Refresh the page and try again. If the problem persists please contact system support with the error reference:");
             }
             catch (Exception exception)
             {
