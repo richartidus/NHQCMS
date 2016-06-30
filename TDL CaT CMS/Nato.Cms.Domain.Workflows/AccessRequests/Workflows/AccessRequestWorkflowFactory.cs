@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <returns>Work flow for the passed accessRequest.</returns>
         public IAccessRequestWorkflow GetWorkflowFromAccessRequest(IAccessRequest request)
         {
-            return GetWorkflow(request.Status, request.UserType, request.OrganisationId);
+            return GetWorkflow(request.Status, request.OrganisationId);
         }
 
         /// <summary>
@@ -65,18 +65,17 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 organisationId = (int)NatoOrganisations.NHQC3S;
             }
 
-            return GetWorkflow(account.User.Status, account.Role, organisationId, account);
+            return GetWorkflow(account.User.Status, organisationId, account);
         }
 
         /// <summary>
         /// Returns an appropriate work flow for the passed user type. Optionally gets a work flow for an account.
         /// </summary>
         /// <param name="status">The status the user belongs to (e.g. NATO, Industry, National etc.).</param>
-        /// <param name="requestedRole">The role that has been requested by the user.</param>
         /// <param name="organisationId">The ID of the NATO organisation the request is for (or null for a non-NATO status).</param>
         /// <param name="account">The account to get the work flow for. Null for a new access request work flow.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
-        private IAccessRequestWorkflow GetWorkflow(Statuses? status, Role? requestedRole, int? organisationId, Account account = null)
+        private IAccessRequestWorkflow GetWorkflow(Statuses? status, int? organisationId, Account account = null)
         {
             var workflow = default(IAccessRequestWorkflow);
 
