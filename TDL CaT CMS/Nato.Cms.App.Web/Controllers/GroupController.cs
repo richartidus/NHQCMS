@@ -116,7 +116,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult Activate(int id)
         {
-            var group = GetRepository<Group>().Get(id);
+            var group = _groupService.GetActiveGroup(id);
 
             _groupService.ActivateGroup(GetCurrentUser(), group);
 
@@ -217,7 +217,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = GetRepository<Group>().Get(id);
+                var group = _groupService.GetActiveGroup(id);
                 var viewModel = ConvertToViewModel(group);
                 view = View("Update", viewModel);
             }
@@ -242,7 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
             ValidateAlgorithmAndPrefixChoice(model);
             ValidateGroupChoiceSelection(model);
 
-            var group = GetRepository<Group>().Get(model.Id);
+            var group = _groupService.GetActiveGroup(model.Id);
             model.AvailableParentGroups = GetAvailableParentsSelectList();
             model.AvailableSupportStaffs = GetAvailableSupportStaffSelectList(group.SupportStaff);
 
@@ -467,7 +467,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             HomeGroupModel homeModel;
             var homeGroupRepo = GetRepository<HomeGroupModel>();
-            var group = GetRepository<Group>().Get(id);
+            var group = _groupService.GetActiveGroup(id);
             var groupView = ConvertToViewModel(group);
 
             // groupView.DocumentTypes= _repositoryFacade.DocumentTypeRepository.Get().Select(dt => dt).ToList();
@@ -812,7 +812,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = GetRepository<Group>().Get(id);
+                var group = _groupService.GetActiveGroup(id);
 
                 if (CurrentUserHasGroupAccount(group))
                 {
@@ -865,7 +865,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var group = GetRepository<Group>().Get(model.GroupId);
+                    var group = _groupService.GetActiveGroup(model.GroupId);
 
                     if (CurrentUserHasGroupAccount(group))
                     {
