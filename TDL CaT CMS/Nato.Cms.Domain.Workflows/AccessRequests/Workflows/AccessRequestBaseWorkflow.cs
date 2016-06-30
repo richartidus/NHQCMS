@@ -164,7 +164,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                     && account.Role == groupRole
                     && account.Activated);
 
-            // If they are HoD, then we need to also filter by the Participating Entity (ie: nationality or NATO body).
+            // If they are HoD, then we need to also filter by the Participating Entity (i.e.: nationality or NATO body).
             if (groupRole.IsHeadOfDelegation())
             {
                 accounts = accounts.Where(account => account.User.GetParticipatingEntity().Id == participatingEntityId);
@@ -250,7 +250,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         protected void ActivateAccount()
         {
-            // Does the user have a Membership mlogin?
+            // Does the user have a Membership login?
             if (User.AspNetMembershipId == null)
             {
                 // Create user creation token.
@@ -268,7 +268,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                     creationLink);
                 MailHandler.SendMessage(email);
 
-                // Set acccount to awaiting user creation.
+                // Set account to awaiting user creation.
                 Account.Status = Account.AccountStatus.AwaitingUserCreation;
             }
             else
@@ -488,10 +488,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets the Nato or Limited <see cref="Role"/> for the access request.
+        /// Gets the NATO or Limited <see cref="Role"/> for the access request.
         /// </summary>
         /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
-        /// <returns>The Nato or Limited <see cref="Role"/> if one is specified.</returns>
+        /// <returns>The NATO or Limited <see cref="Role"/> if one is specified.</returns>
         private Role GetNatoOrLimitedRole(IAccessRequest request)
         {
             var role = default(Role);

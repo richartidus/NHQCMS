@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Returns the roles available for requesting for the workflow.
+        /// Returns the roles available for requesting for the work flow.
         /// </summary>
         /// <returns>The roles that a user can request access for.</returns>
         public static IEnumerable<Role> GetAvailableRoles()

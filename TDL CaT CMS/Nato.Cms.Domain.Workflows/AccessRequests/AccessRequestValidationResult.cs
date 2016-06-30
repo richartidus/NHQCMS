@@ -33,7 +33,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Gets a value indicating whether whether the result of the validation is valid or invalid.
+        /// Gets a value indicating whether the result of the validation is valid or invalid.
         /// </summary>
         public bool IsValid
         {
