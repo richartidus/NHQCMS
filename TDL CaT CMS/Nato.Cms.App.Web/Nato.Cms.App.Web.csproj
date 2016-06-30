@@ -857,6 +857,7 @@
     <Content Include="Views\Shared\EditorTemplates\MultipleChoiceSelectListModel.cshtml" />
     <Content Include="Views\Group\Activate.cshtml" />
     <Content Include="Views\Group\Archived.cshtml" />
+    <Content Include="Views\Group\Archive.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

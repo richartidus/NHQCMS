@@ -278,6 +278,33 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Archives an existing <see cref="Group"/>.
+        /// </summary>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the entity to archive.</param>
+        /// <returns>Confirmation view to archive entity.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
+        {
+            var unarchivedGroup = _groupService.GetActiveGroup(id);
+            return View(ConvertToViewModel(unarchivedGroup));
+        }
+
+        /// <summary>
+        /// Processes a request to archive a <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="model">Details of the symbol to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(GroupViewModel model)
+        {
+            var group = _groupService.GetActiveGroup(model.Id);
+            _groupService.Archive(group);
+
+            return RedirectToAction("Manage");
+        }
+
+        /// <summary>
         /// Gets a list of all archived <see cref="Group"/>.
         /// </summary>
         /// <returns>View containing table of results.</returns>
