@@ -109,7 +109,12 @@ RequestAccessDetailsFormHandler.prototype.updateOfficeSymbolDropdown = function 
         .not('option[value=""]') // To keep blank first option.
         .not(function () {
             // To keep options associated with the selected agency.
-            var natoAgencyIds = $(this).data('nato-agencies').split(';');
+            var natoAgencyIds = [];
+            var natoAgenciesData = $(this).data('nato-agencies');
+            if (natoAgenciesData) {
+                natoAgencyIds = String(natoAgenciesData).split(';');
+            }
+
             return $.inArray(selectedAgencyId.toString(), natoAgencyIds) !== -1;
         })
         .remove();
