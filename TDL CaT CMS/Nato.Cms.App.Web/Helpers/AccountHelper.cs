@@ -2,12 +2,12 @@
 using System.Linq;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Mail;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
-using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.UrlService;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -133,7 +133,7 @@ namespace Nato.Cms.App.Web.Helpers
                     account.Role == Role.NatoHeadOfDelegation
                     && Equals(account.Group, group)
                     && Equals(account.User.Nationality, nation)
-                    && account.Status == Account.AccountStatus.Activated)
+                    && account.Activated)
                 .Select(account => account.User)
                 .ToList();
 
@@ -152,7 +152,7 @@ namespace Nato.Cms.App.Web.Helpers
             var accountsToNotify = unitOfWork.GetRepository<Account>().Get()
                 .Where(
                     account =>
-                        account.Status == Account.AccountStatus.Activated
+                        account.Activated
                         && account.User.AssociatedBody != null
                         && account.User.AssociatedBody.Id == group.SupportStaff.Id)
                 .Select(account => account.User)
@@ -163,7 +163,7 @@ namespace Nato.Cms.App.Web.Helpers
                 accountsToNotify = unitOfWork.GetRepository<Account>().Get()
                     .Where(
                         account =>
-                            account.Status == Account.AccountStatus.Activated
+                            account.Activated
                             && account.User.SuperUser)
                     .Select(account => account.User)
                     .Distinct();
@@ -218,7 +218,7 @@ namespace Nato.Cms.App.Web.Helpers
                     account.Role == Role.NatoHeadOfDelegation
                     && Equals(account.Group, group)
                     && Equals(account.User.Nationality, nation)
-                    && account.Status == Account.AccountStatus.Activated).Any();
+                    && account.Activated).Any();
 
             return nationHasHodInGroup;
         }

@@ -1,8 +1,7 @@
-﻿using Nato.Cms.Domain.Services.UserService.Exceptions;
-using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Services.UserService.Exceptions;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -21,7 +20,7 @@ namespace Nato.Cms.Domain.Models
         {
             var groupAccount = user.Accounts.FirstOrDefault(account =>
                 account.Group.Id == group.Id
-                && account.Status == Account.AccountStatus.Activated);
+                && account.Activated);
 
             if (groupAccount == null)
             {
@@ -42,7 +41,7 @@ namespace Nato.Cms.Domain.Models
             var groupResults = user.Accounts.Where(
                 account =>
                     account.Role == role
-                    && account.Status == Account.AccountStatus.Activated)
+                    && account.Activated)
                 .Select(account => account.Group);
 
             return groupResults;
@@ -56,7 +55,7 @@ namespace Nato.Cms.Domain.Models
         public static IEnumerable<Group> GetActiveGroups(this User user)
         {
             var userActivatedAccounts = user.Accounts
-                .Where(account => account.Status == Account.AccountStatus.Activated);
+                .Where(account => account.Activated);
 
             var activeGroups = userActivatedAccounts.Select(account => account.Group);
 

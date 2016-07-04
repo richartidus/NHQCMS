@@ -241,7 +241,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var activeGroups = GetRepository<Account>().Get(
                     account =>
                         account.User.Id == user.Id
-                        && account.Status == Account.AccountStatus.Activated);
+                        && account.Activated);
                 viewModel.Accounts = activeGroups.ToList();
 
                 var currentUser = GetCurrentUser();
@@ -781,14 +781,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             var currentUserAdminGroups = GetRepository<Account>().Get(
                 account =>
-                    account.Status == Account.AccountStatus.Activated
+                    account.Activated
                     && account.User.Id == currentUser.Id
                     && (account.Role == Role.GroupManager || account.Role == Role.Administrator));
 
             var requestedUser = GetRepository<User>().Get(requestedId);
             var requestedUsersAccounts = GetRepository<Account>().Get(
                 account =>
-                    account.Status == Account.AccountStatus.Activated
+                    account.Activated
                     && account.User.Id == requestedUser.Id);
 
             if (!currentUserAdminGroups.Any(cu => requestedUsersAccounts.Any(ru => ru.Group.Id == cu.Group.Id)))

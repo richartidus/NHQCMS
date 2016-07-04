@@ -1,10 +1,10 @@
 ﻿using System;
 using System.Linq;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.Domain.Services.RequestAccessService
 {
@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
                     .Get(account =>
                         account.Group.Id == group.Id
                         && account.User.Nationality.Id == nation.Id
-                        && account.Status == Account.AccountStatus.Activated
+                        && account.Activated
                         && account.Role != Role.GroupManager)
                     .Any();
             }

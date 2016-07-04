@@ -137,8 +137,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets a value indicating whether this account has been activated.
         /// </summary>
-        public bool Activated => Status == AccountStatus.Activated
-            || Status == AccountStatus.AwaitingUserCreation;
+        public bool Activated => Status == AccountStatus.Activated || Status == AccountStatus.AwaitingUserCreation;
 
         /// <summary>
         /// The users reason for requesting access to the group.

@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.GroupServices;
 using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
@@ -23,7 +24,6 @@ using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
-using Nato.Cms.Domain.Services.GroupServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -600,7 +600,7 @@ namespace Nato.Cms.App.Web.Controllers
             var roleInGroup = GetRepository<Account>().Get(
                 account =>
                     account.User.Id == user.Id
-                    && account.Status == Account.AccountStatus.Activated
+                    && account.Activated
                     && account.Group.Id == groupId).Select(account => account.Role).First();
 
             return roleInGroup;
@@ -619,7 +619,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(
                     account =>
                         account.Group.Id == groupId
-                        && account.Status == Account.AccountStatus.Activated)
+                        && account.Activated)
                 .OrderBy(
                     account =>
                         account.User.LastName);
@@ -969,7 +969,7 @@ namespace Nato.Cms.App.Web.Controllers
                             account =>
                                 account.User.Id == currentUser.Id
                                 && account.Group.Id == model.Id
-                                && account.Status == Account.AccountStatus.Activated)
+                                && account.Activated)
                             .Select(account => account.Id).First();
 
                         GetRepository<Account>().Delete(accountId);

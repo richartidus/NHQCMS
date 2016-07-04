@@ -377,7 +377,7 @@ namespace Nato.Cms.Domain.Services
             var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(
                 account =>
                     account.Group.Id == associatedGroup.Id
-                    && account.Status == Account.AccountStatus.Activated
+                    && account.Activated
                     && account.Role.IsHeadOfDelegation())
                 .Select(account => account.User).ToList();
 
@@ -392,7 +392,7 @@ namespace Nato.Cms.Domain.Services
             var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(
                 account =>
                     account.Group.Id == associatedGroup.Id
-                    && account.Status == Account.AccountStatus.Activated)
+                    && account.Activated)
                 .Select(account => account.User).ToList();
 
             return usersInGroup;

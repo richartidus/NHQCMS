@@ -422,7 +422,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var workflow = NewNatoAgencyWorfklow(existingAccount.Object);
             workflow.Activate(activatedAccount.User, Role.NatoUser);
 
-            Assert.IsTrue(activatedAccount.Status == Account.AccountStatus.Activated);
+            Assert.AreEqual(activatedAccount.Status, Account.AccountStatus.Activated);
             Assert.IsTrue(activatedAccount.Activated);
         }
 

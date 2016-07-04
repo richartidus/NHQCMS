@@ -13,8 +13,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 {
@@ -444,7 +444,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var workflow = NewIndustryWorfklow(existingAccount.Object);
             workflow.Activate(activatedAccount.User, Role.NatoUser);
 
-            Assert.IsTrue(activatedAccount.Status == Account.AccountStatus.Activated);
+            Assert.AreEqual(activatedAccount.Status, Account.AccountStatus.Activated);
             Assert.IsTrue(activatedAccount.Activated);
         }
 

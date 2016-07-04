@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
             return repository.Get(group =>
                 group.Accounts.Any(account =>
                     account.Role == Role.GroupManager &&
-                    account.Status == Account.AccountStatus.Activated));
+                    account.Activated));
         }
     }
 }
