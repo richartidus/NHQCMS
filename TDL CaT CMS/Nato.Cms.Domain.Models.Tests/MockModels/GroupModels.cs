@@ -21,10 +21,11 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// <summary>
         /// Gets a group that is considered to be valid for use in tests.
         /// </summary>
+        /// <param name="id">ID for the sample group.</param>
         /// <returns>Valid group model.</returns>
-        public static CapabilityTeam GetValidCapabilityTeam()
+        public static CapabilityTeam GetValidCapabilityTeam(int id)
         {
-            return new CapabilityTeam("Valid Group", ValidGroupId)
+            return new CapabilityTeam("Valid Group", id)
             {
                 FullName = "Valid Group Full Name",
                 DocumentPrefix = "VGF",
@@ -33,6 +34,18 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 SupportStaff = DocumentOwnerModels.GetValidSupportStaff(),
                 Meetings = new List<Meeting>() { MeetingModels.GetValidMeeting() }
             };
+        }
+
+        /// <summary>
+        /// Gets a group that is considered to be valid for use in tests.
+        /// </summary>
+        /// <returns>Valid group model.</returns>
+        /// <remarks>
+        /// Parameterless overload so sample capability teams can be lazy loaded and not cause.
+        /// </remarks>
+        public static CapabilityTeam GetValidCapabilityTeam()
+        {
+            return GetValidCapabilityTeam(ValidGroupId);
         }
 
         /// <summary>

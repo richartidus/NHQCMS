@@ -533,6 +533,32 @@ Step | Action | Expected Results | Success (Y/N)
 1| Click on the `New` link. | The `New Group` page is shown, with a form for creating new groups. |
 2| Click on the `Create` button. | Error messages are shown stating that the `Name` and `Support Staff Group` fields are required. |
 
+#### 1.12.3 Group Management - Archive
+
+Ensure that a Super User can archive an existing group entity.
+
+> Prerequisite: Test 1.12.2 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Click the `Archive` button next to the group created in test 1.12.2. | Archive Group screen is shown. |
+2 | Click `Cancel`. | The `Group Management` screen is shown. The group has not been archived. |
+3 | Repeat step 1. Click `Archive`. | `Group Management` screen is shown, with the group removed from the list. |
+
+#### 1.12.4 Group Management - Reinstate
+
+Ensure that a Super User can archive an existing group entity.
+
+> Prerequisite: Test 1.12.2 must be completed.
+
+Step | Action | Expected Results | Success (Y/N)
+:----|:-------|:-----------------|:------------:
+1 | Navigate to the `Group Management` screen (see test 1.12.1). Click `View Archived`. | `Archived Group Management` screen is shown. |
+2 | Click the `Reinstate` button next to the group that was archived in test 1.12.3. | `Reinstate Group` screen is shown. |
+3 | Click `Cancel`. | `Archived Group Management` screen is shown. The group has not been reinstated. |
+4 | Repeat step 2. Click `Reinstate`. | `Archived Group Management` screen is shown, with the group no longer shown. |
+5 | Click `View Active`. | `Group Management` screen is shown. The group reinstated in step 4 is shown in the list. |
+
 ### 1.13 Log Management
 
 Log viewing is supported in the CMS, via a panel accessible to Super User users.

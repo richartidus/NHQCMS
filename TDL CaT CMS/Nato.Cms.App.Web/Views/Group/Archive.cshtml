@@ -1,0 +1,50 @@
+﻿@model Nato.Cms.App.Web.Models.GroupViewModel
+@{
+    ViewBag.Title = "Archive Group";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="row-fluid">
+    <p>Are you sure you want to archive this group?</p>
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true)
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.Id)
+
+        <table class="table table-bordered table-striped">
+            <colgroup>
+                <col class="col-xs-2"/>
+                <col class="col-xs-6"/>
+            </colgroup>
+            <tbody>
+            <tr>
+                <td>@Html.DisplayNameFor(item => item.Name)</td>
+                <td>@Html.DisplayFor(item => item.Name)</td>
+            </tr>
+            <tr>
+                <td>@Html.DisplayNameFor(item => item.ParentName)</td>
+                <td>@Html.DisplayFor(item => item.ParentName)</td>
+            </tr>
+            <tr>
+                <td>@Html.DisplayNameFor(item => item.DocumentPrefix)</td>
+                <td>@Html.DisplayFor(item => item.DocumentPrefix)</td>
+            </tr>
+            <tr>
+                <td>@Html.DisplayNameFor(item => item.GroupType)</td>
+                <td>@Html.DisplayFor(item => item.GroupType)</td>
+            </tr>
+            <tr>
+                <td>@Html.DisplayNameFor(item => item.SupportStaffName)</td>
+                <td>@Html.DisplayFor(item => item.SupportStaffName)</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="pull-right">
+            @Html.ActionLink("Cancel", "Manage", null, new { @class = "btn btn-default" })
+            <button type="submit" class="btn btn-warning">Archive</button>
+        </div>
+    }
+</div>

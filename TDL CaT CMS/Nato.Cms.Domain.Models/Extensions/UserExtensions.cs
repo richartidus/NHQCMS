@@ -54,12 +54,9 @@ namespace Nato.Cms.Domain.Models
         /// <returns>IEnumerable of Groups which the user belongs to and has an activated account.</returns>
         public static IEnumerable<Group> GetActiveGroups(this User user)
         {
-            var userActivatedAccounts = user.Accounts
-                .Where(account => account.Activated);
-
-            var activeGroups = userActivatedAccounts.Select(account => account.Group);
-
-            return activeGroups;
+            return user.Accounts
+                .Where(account => account.Activated && account.Group.Archived == false)
+                .Select(account => account.Group);
         }
 
         /// <summary>
