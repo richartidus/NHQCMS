@@ -15,6 +15,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.GroupServices;
 using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
@@ -23,7 +24,6 @@ using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
-using Nato.Cms.Domain.Services.GroupServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -33,19 +33,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class GroupController : CmsController
     {
         /// <summary>
-        /// Mail handler to use to send emails.
-        /// </summary>
-        private readonly IMailHandler _mailHandler;
-
-        /// <summary>
         /// Notification service to be used by the controller
         /// </summary>
         private readonly INotificationService _notificationService;
-
-        /// <summary>
-        /// Service for generating URLs.
-        /// </summary>
-        private readonly IUrlService _urlService;
 
         /// <summary>
         /// Service for working with <see cref="SupportStaff"/> entities.
@@ -78,8 +68,6 @@ namespace Nato.Cms.App.Web.Controllers
             INotificationService notificationService)
             : base(logger, unitOfWork)
         {
-            _urlService = urlService;
-            _mailHandler = mailHandler;
             _notificationService = notificationService;
             _supportStaffService = new SupportStaffService(unitOfWork);
             _groupService = new GroupService(unitOfWork);
@@ -116,7 +104,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         public ActionResult Activate(int id)
         {
-            var group = GetRepository<Group>().Get(id);
+            var group = _groupService.GetActiveGroup(id);
 
             _groupService.ActivateGroup(GetCurrentUser(), group);
 
@@ -217,7 +205,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = GetRepository<Group>().Get(id);
+                var group = _groupService.GetActiveGroup(id);
                 var viewModel = ConvertToViewModel(group);
                 view = View("Update", viewModel);
             }
@@ -232,7 +220,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Updates the model in the database
         /// </summary>
-        /// <param name="model"></param>
+        /// <param name="model">View model to update from.</param>
         /// <returns>View depends on success</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -242,7 +230,7 @@ namespace Nato.Cms.App.Web.Controllers
             ValidateAlgorithmAndPrefixChoice(model);
             ValidateGroupChoiceSelection(model);
 
-            var group = GetRepository<Group>().Get(model.Id);
+            var group = _groupService.GetActiveGroup(model.Id);
             model.AvailableParentGroups = GetAvailableParentsSelectList();
             model.AvailableSupportStaffs = GetAvailableSupportStaffSelectList(group.SupportStaff);
 
@@ -290,156 +278,71 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Updates the group properties with values from model
+        /// Archives an existing <see cref="Group"/>.
         /// </summary>
-        /// <param name="group">Group to update</param>
-        /// <param name="model">Model containing updated values</param>
-        private void UpdateGroupWithNewProperties(Group group, GroupViewModel model)
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the entity to archive.</param>
+        /// <returns>Confirmation view to archive entity.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
         {
-            group.GroupType = model.GroupType.HasValue ? model.GroupType.Value : GroupType.None;
-            group.DocumentPrefix = model.DocumentPrefix ?? string.Empty;
-            group.Name = model.Name;
-            if (model.ParentId != null)
-            {
-                group.ChangeParent(GetRepository<Group>().Get(model.ParentId.Value));
-            }
-            else
-            {
-                group.ChangeParent(null);
-            }
-
-            group.FullName = model.FullName != string.Empty ? model.FullName : null;
-
-            var supportStaff = GetRepository<SupportStaff>().Get(model.SupportStaffId);
-
-            group.SupportStaff = supportStaff;
+            var unarchivedGroup = _groupService.GetActiveGroup(id);
+            return View(ConvertToViewModel(unarchivedGroup));
         }
 
         /// <summary>
-        /// Validates the users choice of algorithm for document number generation. Adds error to the model state
+        /// Processes a request to archive a <see cref="OfficeSymbol"/>.
         /// </summary>
-        /// <param name="model"></param>
-        /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
-        private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
+        /// <param name="model">Details of the symbol to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(GroupViewModel model)
         {
-            if (model.GroupType != GroupType.None && string.IsNullOrEmpty(model.DocumentPrefix))
-            {
-                AddErrorToModelState<GroupViewModel>(
-                    m => m.DocumentPrefix,
-                    "Only groups with no group type can have no document prefix.");
-            }
+            var group = _groupService.GetActiveGroup(model.Id);
+            _groupService.Archive(group);
 
-            var targetGroup = GetRepository<Group>().Get().SingleOrDefault(group => group.Id == model.Id);
-            var targetSupportStaff = GetRepository<SupportStaff>().Get(model.SupportStaffId);
-            if (!_supportStaffService.SupportStaffIsAssignedToGroup(targetGroup, targetSupportStaff)
-                && !_supportStaffService.GetSupportStaffWithoutGroups().Any(supportStaff => supportStaff.Id == model.SupportStaffId))
-            {
-                ModelState.AddModelError(
-                    nameof(model.SupportStaffId),
-                    "Cannot select a Support Staff that has an associated group.");
-            }
+            return RedirectToAction("Manage");
         }
 
         /// <summary>
-        /// Checks that the group type selected by the user is valid
+        /// Gets a list of all archived <see cref="Group"/>.
         /// </summary>
-        /// <param name="model">Model to check</param>
-        private void ValidateGroupChoiceSelection(GroupViewModel model)
+        /// <returns>View containing table of results.</returns>
+        [HttpGet]
+        public ActionResult Archived()
         {
-            var currentModelType = GetRepository<Group>().Get(model.Id).GroupType;
-            if (model.GroupType != currentModelType)
-            {
-                if (model.GroupType == GroupType.CATLevel)
-                {
-                    AddErrorToModelState<GroupViewModel, GroupType?>(
-                        m => m.GroupType,
-                        "System does not support conversion to Capability Team");
-                }
+            var archivedGroups = _groupService
+                .GetInactiveGroups()
+                .Select(ConvertToViewModel);
 
-                if (currentModelType == GroupType.CATLevel)
-                {
-                    AddErrorToModelState<GroupViewModel, GroupType?>(
-                        m => m.GroupType,
-                        "System does not support conversion from Capability Team to another type");
-                }
-            }
+            return View(archivedGroups);
         }
 
         /// <summary>
-        /// Converts a group domain object into a group view model
+        /// Reinstate an existing <see cref="Group"/>.
         /// </summary>
-        /// <param name="group">Group to change</param>
-        /// <returns></returns>
-        private GroupViewModel ConvertToViewModel(Group group)
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the entity to reinstate.</param>
+        /// <returns>Confirmation view to reinstate.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
         {
-            var viewGroup = new GroupViewModel
-            {
-                Id = group.Id,
-                Name = group.Name,
-                ParentId = group.Parent != null ? (int?)group.Parent.Id : null,
-                ParentName = group.Parent != null ? group.Parent.Name : string.Empty,
-                DocumentPrefix = @group.DocumentPrefix ?? string.Empty,
-                GroupType = group.GroupType,
-                ExistingName = group.Name,
-                SupportStaffName = group.SupportStaff.Name,
-                SupportStaffId = group.SupportStaff.Id,
-                FullName = group.FullName ?? string.Empty,
-                AvailableParentGroups = GetAvailableParentsSelectList(),
-                AvailableSupportStaffs = GetAvailableSupportStaffSelectList(group.SupportStaff)
-            };
-
-            return viewGroup;
+            var archivedGroup = GetRepository<Group>().Get(id);
+            return View(ConvertToViewModel(archivedGroup));
         }
 
         /// <summary>
-        /// Converts from the group view model to the domain model
+        /// Processes a request to reinstate a <see cref="Group"/>.
         /// </summary>
-        /// <param name="viewModel">View model to convert</param>
-        /// <returns>Convert domain object</returns>
-        private Group ConvertToDomainModel(GroupViewModel viewModel)
+        /// <param name="model">Details of the group to reinstate.</param>
+        /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(GroupViewModel model)
         {
-            var group = ConstructGroupObject(viewModel);
+            var group = GetRepository<Group>().Get(model.Id);
+            _groupService.Archive(group, false);
 
-            if (viewModel.ParentId != null)
-            {
-                group.ChangeParent(GetRepository<Group>().Get(viewModel.ParentId.Value));
-            }
-
-            var supportStaff = GetRepository<SupportStaff>().Get(viewModel.SupportStaffId);
-
-            group.FullName = viewModel.FullName != string.Empty ? viewModel.FullName : null;
-            group.SupportStaff = supportStaff;
-
-            return group;
-        }
-
-        /// <summary>
-        /// Creates the group object from the view model data
-        /// </summary>
-        /// <param name="viewModel">View model with data</param>
-        /// <returns>Constructed group</returns>
-        private Group ConstructGroupObject(GroupViewModel viewModel)
-        {
-            var group = default(Group);
-
-            if (viewModel.GroupType == GroupType.CATLevel)
-            {
-                group = new CapabilityTeam(viewModel.Name, viewModel.Id)
-                {
-                    GroupType = viewModel.GroupType.HasValue ? viewModel.GroupType.Value : GroupType.None,
-                    DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
-                };
-            }
-            else
-            {
-                group = new NhqGroup(viewModel.Name, viewModel.Id)
-                {
-                    GroupType = viewModel.GroupType.HasValue ? viewModel.GroupType.Value : GroupType.None,
-                    DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
-                };
-            }
-
-            return group;
+            return RedirectToAction("Archived");
         }
 
         /// <summary>
@@ -453,10 +356,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             HomeGroupModel homeModel;
             var homeGroupRepo = GetRepository<HomeGroupModel>();
-            var group = GetRepository<Group>().Get(id);
+            var group = _groupService.GetActiveGroup(id);
             var groupView = ConvertToViewModel(group);
 
-            // groupView.DocumentTypes= _repositoryFacade.DocumentTypeRepository.Get().Select(dt => dt).ToList();
             var currentUser = GetCurrentUser();
             groupView.CurrentUserIsManager = group.UserHasRoleInGroup(currentUser, Role.GroupManager);
 
@@ -480,8 +382,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Returns a view for editing the landing page of a specific group
         /// </summary>
-        /// <param name="groupid"></param>
-        /// <returns></returns>
+        /// <param name="groupid">Database ID of the <see cref="Group"/> being edited.</param>
+        /// <returns>View to update landing page.</returns>
         [HttpGet]
         [RequireGroupPermission(Permission.GroupsManage, "groupid")]
         [GroupSideBar("groupId")]
@@ -519,11 +421,12 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Add a link to the Home Group Model
+        /// Add a link to the <see cref="HomeGroupModel"/>.
         /// </summary>
-        /// <param name="linkText"></param>
-        /// <param name="linkUrl"></param>
-        /// <returns></returns>
+        /// <param name="linkText">Text to display for the link.</param>
+        /// <param name="linkUrl">URL the link will target.</param>
+        /// <param name="groupID">Database ID of the <see cref="Group"/>.</param>
+        /// <returns>View containing updated links.</returns>
         [HttpGet]
         [RequireGroupPermission(Permission.GroupsManage, "groupID")]
         public PartialViewResult AddLink(string linkText, string linkUrl, int? groupID)
@@ -544,6 +447,12 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView(@"~/Views/Shared/DisplayTemplates/_HomeGroupLinksPartial.cshtml", viewModel);
         }
 
+        /// <summary>
+        /// Remove a link from the <see cref="HomeGroupModel"/>.
+        /// </summary>
+        /// <param name="linkID">Database ID of the <see cref="HomeGroupLinkModel"/> to remove.</param>
+        /// <param name="groupID">Database ID of the <see cref="Group"/>.</param>
+        /// <returns>View containing updated links.</returns>
         [HttpGet]
         [RequireGroupPermission(Permission.GroupsManage, "groupID")]
         public PartialViewResult RemoveLink(int linkID, int? groupID)
@@ -572,99 +481,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Determines if the current user should be able to view more details for a user from the participants list.
-        /// </summary>
-        /// <param name="groupId">ID of the group the participants list is for.</param>
-        /// <returns>True if the current user can view more details, false otherwise.</returns>
-        private bool AllowMoreUserDetails(int groupId)
-        {
-            var moreUserDetailsAllowed = false;
-            var currentUser = GetCurrentUser();
-
-            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser, groupId) == Role.GroupManager)
-            {
-                moreUserDetailsAllowed = true;
-            }
-
-            return moreUserDetailsAllowed;
-        }
-
-        /// <summary>
-        /// Gets the passed users role within the passed group.
-        /// </summary>
-        /// <param name="user">The user to check the role of.</param>
-        /// <param name="groupId">Database ID of the group the role is for.</param>
-        /// <returns>The users role within the group.</returns>
-        private Role GetUserRoleInGroup(User user, int groupId)
-        {
-            var roleInGroup = GetRepository<Account>().Get(
-                account =>
-                    account.User.Id == user.Id
-                    && account.Status == Account.AccountStatus.Activated
-                    && account.Group.Id == groupId).Select(account => account.Role).First();
-
-            return roleInGroup;
-        }
-
-        /// <summary>
-        /// Gets a list of active participants for the passed group.
-        /// </summary>
-        /// <param name="groupId">The ID of the group to get the participants for.</param>
-        /// <returns>List of ParticipantViewModel.</returns>
-        private IEnumerable<ParticipantsViewModel> GetParticipantsForGroup(int groupId)
-        {
-            var participantsList = new List<ParticipantsViewModel>();
-
-            var accounts = GetRepository<Account>().Get()
-                .Where(
-                    account =>
-                        account.Group.Id == groupId
-                        && account.Status == Account.AccountStatus.Activated)
-                .OrderBy(
-                    account =>
-                        account.User.LastName);
-
-            foreach (var account in accounts)
-            {
-                var participantViewModel = GetParticipantViewModelFromUser(account);
-                participantsList.Add(participantViewModel);
-            }
-
-            ViewBag.GroupName = GetRepository<Group>().Get(groupId).Name;
-            return participantsList;
-        }
-
-        /// <summary>
-        /// Converts a User domain model to a Participant view model.
-        /// </summary>
-        /// <returns>Participant view model with passed users data in it.</returns>
-        private ParticipantsViewModel GetParticipantViewModelFromUser(Account account)
-        {
-            var groupPosition = account.Role;
-            var user = account.User;
-
-            var participantViewModel = new ParticipantsViewModel
-            {
-                UserId = user.Id,
-                Nation = user.Nationality.Name,
-                Status = user.Status.ToString(),
-                Name = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName),
-                GroupPosition = EnumHelper.GetValueDisplayName<Role>(groupPosition),
-                Email = user.Email,
-                Phone = user.Phone,
-                Organisation = user.Organisation,
-                Position = user.Position,
-                AccountId = account.Id
-            };
-
-            return participantViewModel;
-        }
-
-        /// <summary>
         /// Returns a view to remove the participant from a group
         /// </summary>
         /// <param name="id">Id of the account associating the user with the group</param>
-        /// <returns></returns>
+        /// <returns>View to remove participant from group.</returns>
         [HttpPost]
         [RequireGroupPermission(Permission.GroupsManage, "id", GroupIdSource.AccountId)]
         public PartialViewResult GetRemoveParticipantModal(int id)
@@ -686,7 +506,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 HandleRemoveParticipantExceptionHelper(
                     entityNotFoundException,
-                    "Participant not found. They may have already been removed.  Refresh the list and try again.");
+                    "Participant not found. They may have already been removed. Refresh the list and try again.");
             }
             catch (Exception exception)
             {
@@ -740,13 +560,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 HandleRemoveParticipantExceptionHelper(
                     smtpException,
-                    "Unable to send email to participant.  If the problem persists contact system support.");
+                    "Unable to send email to participant. If the problem persists contact system support.");
             }
             catch (EntityNotFoundException entityNotFoundException)
             {
                 HandleRemoveParticipantExceptionHelper(
                     entityNotFoundException,
-                    "Participant not found. They may already have been removed.  Refresh the page and try again.  If the problem persists please contact system support with the error reference:");
+                    "Participant not found. They may already have been removed. Refresh the page and try again. If the problem persists please contact system support with the error reference:");
             }
             catch (Exception exception)
             {
@@ -798,7 +618,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var group = GetRepository<Group>().Get(id);
+                var group = _groupService.GetActiveGroup(id);
 
                 if (CurrentUserHasGroupAccount(group))
                 {
@@ -851,7 +671,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var group = GetRepository<Group>().Get(model.GroupId);
+                    var group = _groupService.GetActiveGroup(model.GroupId);
 
                     if (CurrentUserHasGroupAccount(group))
                     {
@@ -921,6 +741,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Shows a view to confirm that the user wants to be removed from the passed group.
         /// </summary>
+        /// <param name="id">Database ID of the <see cref="Group"/> the user is attempting to leave.</param>
         /// <returns>View containing confirmation message.</returns>
         [HttpGet]
         [RequireUserInGroup("id")]
@@ -1162,6 +983,249 @@ namespace Nato.Cms.App.Web.Controllers
             };
 
             return error.ErrorViewResult;
+        }
+
+        /// <summary>
+        /// Updates the group properties with values from model
+        /// </summary>
+        /// <param name="group">Group to update</param>
+        /// <param name="model">Model containing updated values</param>
+        private void UpdateGroupWithNewProperties(Group group, GroupViewModel model)
+        {
+            group.GroupType = model.GroupType.HasValue ? model.GroupType.Value : GroupType.None;
+            group.DocumentPrefix = model.DocumentPrefix ?? string.Empty;
+            group.Name = model.Name;
+            if (model.ParentId != null)
+            {
+                group.ChangeParent(GetRepository<Group>().Get(model.ParentId.Value));
+            }
+            else
+            {
+                group.ChangeParent(null);
+            }
+
+            group.FullName = model.FullName != string.Empty ? model.FullName : null;
+
+            var supportStaff = GetRepository<SupportStaff>().Get(model.SupportStaffId);
+
+            group.SupportStaff = supportStaff;
+        }
+
+        /// <summary>
+        /// Validates the users choice of algorithm for document number generation. Adds error to the model state
+        /// </summary>
+        /// <param name="model">View model to validate.</param>
+        /// <remarks>Currently only CaT and User Supplied are currently supported</remarks>
+        private void ValidateAlgorithmAndPrefixChoice(GroupViewModel model)
+        {
+            if (model.GroupType != GroupType.None && string.IsNullOrEmpty(model.DocumentPrefix))
+            {
+                AddErrorToModelState<GroupViewModel>(
+                    m => m.DocumentPrefix,
+                    "Only groups with no group type can have no document prefix.");
+            }
+
+            var targetGroup = GetRepository<Group>().Get().SingleOrDefault(group => group.Id == model.Id);
+            var targetSupportStaff = GetRepository<SupportStaff>().Get(model.SupportStaffId);
+            if (!_supportStaffService.SupportStaffIsAssignedToGroup(targetGroup, targetSupportStaff)
+                && !_supportStaffService.GetSupportStaffWithoutGroups().Any(supportStaff => supportStaff.Id == model.SupportStaffId))
+            {
+                ModelState.AddModelError(
+                    nameof(model.SupportStaffId),
+                    "Cannot select a Support Staff that has an associated group.");
+            }
+        }
+
+        /// <summary>
+        /// Checks that the group type selected by the user is valid
+        /// </summary>
+        /// <param name="model">Model to check</param>
+        private void ValidateGroupChoiceSelection(GroupViewModel model)
+        {
+            var currentModelType = GetRepository<Group>().Get(model.Id).GroupType;
+            if (model.GroupType != currentModelType)
+            {
+                if (model.GroupType == GroupType.CATLevel)
+                {
+                    AddErrorToModelState<GroupViewModel, GroupType?>(
+                        m => m.GroupType,
+                        "System does not support conversion to Capability Team");
+                }
+
+                if (currentModelType == GroupType.CATLevel)
+                {
+                    AddErrorToModelState<GroupViewModel, GroupType?>(
+                        m => m.GroupType,
+                        "System does not support conversion from Capability Team to another type");
+                }
+            }
+        }
+
+        /// <summary>
+        /// Converts a group domain object into a group view model
+        /// </summary>
+        /// <param name="group">Group to change</param>
+        /// <returns>View model for group.</returns>
+        private GroupViewModel ConvertToViewModel(Group group)
+        {
+            var viewGroup = new GroupViewModel
+            {
+                Id = group.Id,
+                Name = group.Name,
+                ParentId = group.Parent != null ? (int?)group.Parent.Id : null,
+                ParentName = group.Parent != null ? group.Parent.Name : string.Empty,
+                DocumentPrefix = @group.DocumentPrefix ?? string.Empty,
+                GroupType = group.GroupType,
+                ExistingName = group.Name,
+                SupportStaffName = group.SupportStaff.Name,
+                SupportStaffId = group.SupportStaff.Id,
+                FullName = group.FullName ?? string.Empty,
+                AvailableParentGroups = GetAvailableParentsSelectList(),
+                AvailableSupportStaffs = GetAvailableSupportStaffSelectList(group.SupportStaff)
+            };
+
+            return viewGroup;
+        }
+
+        /// <summary>
+        /// Converts from the group view model to the domain model
+        /// </summary>
+        /// <param name="viewModel">View model to convert</param>
+        /// <returns>Convert domain object</returns>
+        private Group ConvertToDomainModel(GroupViewModel viewModel)
+        {
+            var group = ConstructGroupObject(viewModel);
+
+            if (viewModel.ParentId != null)
+            {
+                group.ChangeParent(GetRepository<Group>().Get(viewModel.ParentId.Value));
+            }
+
+            var supportStaff = GetRepository<SupportStaff>().Get(viewModel.SupportStaffId);
+
+            group.FullName = viewModel.FullName != string.Empty ? viewModel.FullName : null;
+            group.SupportStaff = supportStaff;
+
+            return group;
+        }
+
+        /// <summary>
+        /// Creates the group object from the view model data
+        /// </summary>
+        /// <param name="viewModel">View model with data</param>
+        /// <returns>Constructed group</returns>
+        private Group ConstructGroupObject(GroupViewModel viewModel)
+        {
+            var group = default(Group);
+
+            if (viewModel.GroupType == GroupType.CATLevel)
+            {
+                group = new CapabilityTeam(viewModel.Name, viewModel.Id)
+                {
+                    GroupType = viewModel.GroupType.HasValue ? viewModel.GroupType.Value : GroupType.None,
+                    DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
+                };
+            }
+            else
+            {
+                group = new NhqGroup(viewModel.Name, viewModel.Id)
+                {
+                    GroupType = viewModel.GroupType.HasValue ? viewModel.GroupType.Value : GroupType.None,
+                    DocumentPrefix = viewModel.DocumentPrefix ?? string.Empty
+                };
+            }
+
+            return group;
+        }
+
+        /// <summary>
+        /// Determines if the current user should be able to view more details for a user from the participants list.
+        /// </summary>
+        /// <param name="groupId">ID of the group the participants list is for.</param>
+        /// <returns>True if the current user can view more details, false otherwise.</returns>
+        private bool AllowMoreUserDetails(int groupId)
+        {
+            var moreUserDetailsAllowed = false;
+            var currentUser = GetCurrentUser();
+
+            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser, groupId) == Role.GroupManager)
+            {
+                moreUserDetailsAllowed = true;
+            }
+
+            return moreUserDetailsAllowed;
+        }
+
+        /// <summary>
+        /// Gets the passed users role within the passed group.
+        /// </summary>
+        /// <param name="user">The user to check the role of.</param>
+        /// <param name="groupId">Database ID of the group the role is for.</param>
+        /// <returns>The users role within the group.</returns>
+        private Role GetUserRoleInGroup(User user, int groupId)
+        {
+            var roleInGroup = GetRepository<Account>().Get(
+                account =>
+                    account.User.Id == user.Id
+                    && account.Status == Account.AccountStatus.Activated
+                    && account.Group.Id == groupId).Select(account => account.Role).First();
+
+            return roleInGroup;
+        }
+
+        /// <summary>
+        /// Gets a list of active participants for the passed group.
+        /// </summary>
+        /// <param name="groupId">The ID of the group to get the participants for.</param>
+        /// <returns>List of ParticipantViewModel.</returns>
+        private IEnumerable<ParticipantsViewModel> GetParticipantsForGroup(int groupId)
+        {
+            var participantsList = new List<ParticipantsViewModel>();
+
+            var accounts = GetRepository<Account>().Get()
+                .Where(
+                    account =>
+                        account.Group.Id == groupId
+                        && account.Status == Account.AccountStatus.Activated)
+                .OrderBy(
+                    account =>
+                        account.User.LastName);
+
+            foreach (var account in accounts)
+            {
+                var participantViewModel = GetParticipantViewModelFromUser(account);
+                participantsList.Add(participantViewModel);
+            }
+
+            ViewBag.GroupName = GetRepository<Group>().Get(groupId).Name;
+            return participantsList;
+        }
+
+        /// <summary>
+        /// Converts a User domain model to a Participant view model.
+        /// </summary>
+        /// <param name="account"><see cref="Account"/> to convert from.</param>
+        /// <returns>Participant view model with passed users data in it.</returns>
+        private ParticipantsViewModel GetParticipantViewModelFromUser(Account account)
+        {
+            var groupPosition = account.Role;
+            var user = account.User;
+
+            var participantViewModel = new ParticipantsViewModel
+            {
+                UserId = user.Id,
+                Nation = user.Nationality.Name,
+                Status = user.Status.ToString(),
+                Name = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName),
+                GroupPosition = EnumHelper.GetValueDisplayName<Role>(groupPosition),
+                Email = user.Email,
+                Phone = user.Phone,
+                Organisation = user.Organisation,
+                Position = user.Position,
+                AccountId = account.Id
+            };
+
+            return participantViewModel;
         }
     }
 }

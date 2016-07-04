@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Common.Extensions;
+﻿using System.Collections.Generic;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
@@ -45,6 +46,46 @@ namespace Nato.Cms.Domain.Services.GroupServices
             };
 
             _unitOfWork.GetRepository<Account>().Save(account);
+        }
+
+        /// <summary>
+        /// Gets an active (unarchived) <see cref="Group"/> from the repository.
+        /// </summary>
+        /// <param name="id">Data store ID of the entity to retrieve.</param>
+        /// <returns>Retrieved entity.</returns>
+        public Group GetActiveGroup(int id)
+        {
+            var activeEntity = _unitOfWork.GetRepository<Group>().Get(id);
+
+            if (activeEntity.Archived)
+            {
+                throw new EntityNotFoundException(
+                    $"Unable to find an unarchived {nameof(Group)} with the ID {id}.");
+            }
+
+            return activeEntity;
+        }
+
+        /// <summary>
+        /// Get all <see cref="Group"/> entities that have their <see cref="DataStoreEntityBase.Archived"/>
+        /// property set to true.
+        /// </summary>
+        /// <returns>All archived groups.</returns>
+        public IEnumerable<Group> GetInactiveGroups()
+        {
+            return _unitOfWork
+                .GetRepository<Group>()
+                .Get(group => group.Archived, true);
+        }
+
+        /// <summary>
+        /// Archives a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group">The group to archive.</param>
+        /// <param name="archive">True to archive, false to unarchive.</param>
+        public void Archive(Group group, bool archive = true)
+        {
+            _unitOfWork.GetRepository<Group>().Archive(group, archive);
         }
     }
 }
