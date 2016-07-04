@@ -2,12 +2,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using Moq;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
 
 namespace Nato.Cms.Domain.Workflows.Tests.Mocks
 {
@@ -103,7 +103,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 Role = Role.GroupManager,
                 User = MockUserSetup().Object.Get(1),
                 Approved = true,
-                Status = Account.AccountStatus.Activated
+                Status = AccountStatus.Activated
             };
 
             accRepo.Setup(a => a.Get(1)).Returns(account);

@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using Moq;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Tests.TestShared
 {
@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
             {
                 User = GetMockUser(),
                 Approved = true,
-                Status = Account.AccountStatus.Activated,
+                Status = AccountStatus.Activated,
                 Role = mockRole
             };
 

@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Models
         {
             var groupAccount = user.Accounts.FirstOrDefault(account =>
                 account.Group.Id == group.Id
-                && account.Activated);
+                && account.Status == AccountStatus.Activated);
 
             if (groupAccount == null)
             {
@@ -41,7 +41,7 @@ namespace Nato.Cms.Domain.Models
             var groupResults = user.Accounts.Where(
                 account =>
                     account.Role == role
-                    && account.Activated)
+                    && account.Status == AccountStatus.Activated)
                 .Select(account => account.Group);
 
             return groupResults;
@@ -55,7 +55,7 @@ namespace Nato.Cms.Domain.Models
         public static IEnumerable<Group> GetActiveGroups(this User user)
         {
             return user.Accounts
-                .Where(account => account.Activated && account.Group.Archived == false)
+                .Where(account => account.Status == AccountStatus.Activated && account.Group.Archived == false)
                 .Select(account => account.Group);
         }
 
@@ -65,10 +65,9 @@ namespace Nato.Cms.Domain.Models
         /// <param name="user">The user to get accounts for.</param>
         /// <param name="status">The status to find.</param>
         /// <returns>Enumerable of accounts where this user has the passed status.</returns>
-        public static IEnumerable<Account> GetAccountsWithStatus(this User user, Account.AccountStatus status)
+        public static IEnumerable<Account> GetAccountsWithStatus(this User user, AccountStatus status)
         {
-            return user.Accounts.Where(account =>
-                account.Status == status);
+            return user.Accounts.Where(account => account.Status == status);
         }
     }
 }

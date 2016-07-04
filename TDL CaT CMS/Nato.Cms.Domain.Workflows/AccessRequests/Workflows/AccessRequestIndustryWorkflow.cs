@@ -73,7 +73,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         public override void Approve(User invoker, Role actualRole)
         {
             CheckInvokerCanPerformAction(invoker, GetHodForRequestedRole(Account.Role));
-            CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
+            CheckAccountHasStatus(AccountStatus.AwaitingApproval);
 
             ApproveAccount(actualRole);
 
@@ -98,7 +98,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         public override void Activate(User invoker, Role? actualRole = null)
         {
             CheckInvokerCanPerformAction(invoker, Role.GroupManager);
-            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
+            CheckAccountHasStatus(AccountStatus.AwaitingActivation);
 
             // Ensure group manager has set the actual role required if not already set by the HoD.
             GroupManagerUpdateAccountRole(actualRole);
@@ -111,10 +111,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="request">The access request to determine the pending status for.</param>
         /// <param name="group">The group the account is for.</param>
-        /// <returns><see cref="Account.AccountStatus.AwaitingApproval"/>, as only HoD users can approve Industry users.</returns>
-        protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
+        /// <returns><see cref="AccountStatus.AwaitingApproval"/>, as only HoD users can approve Industry users.</returns>
+        protected override AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
-            return Account.AccountStatus.AwaitingApproval;
+            return AccountStatus.AwaitingApproval;
         }
 
         /// <summary>
@@ -126,10 +126,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             var users = default(IEnumerable<User>);
             switch (Account.Status)
             {
-                case Account.AccountStatus.AwaitingApproval:
+                case AccountStatus.AwaitingApproval:
                     users = Account.Group.GetHeadOfDelegations(Account.User.GetParticipatingEntity());
                     break;
-                case Account.AccountStatus.AwaitingActivation:
+                case AccountStatus.AwaitingActivation:
                     users = Account.Group.GetGroupManagers();
                     break;
                 default:

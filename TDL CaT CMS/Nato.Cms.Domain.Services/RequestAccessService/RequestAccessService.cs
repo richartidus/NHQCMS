@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
                     .Get(account =>
                         account.Group.Id == group.Id
                         && account.User.Nationality.Id == nation.Id
-                        && account.Activated
+                        && account.Status == AccountStatus.Activated
                         && account.Role != Role.GroupManager)
                     .Any();
             }

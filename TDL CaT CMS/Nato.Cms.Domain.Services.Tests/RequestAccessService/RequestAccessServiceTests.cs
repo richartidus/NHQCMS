@@ -1,13 +1,13 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using System;
-using System.Collections.Generic;
-using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 {
@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 
             var accounts = new List<Account>
             {
-               GetTestAccount(group, user, Account.AccountStatus.Activated)
+               GetTestAccount(group, user, AccountStatus.Activated)
             };
 
             var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts).Object;
@@ -92,7 +92,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 
             var accounts = new List<Account>
             {
-               GetTestAccount(new NhqGroup("Another Test Group", 6), user, Account.AccountStatus.Activated)
+               GetTestAccount(new NhqGroup("Another Test Group", 6), user, AccountStatus.Activated)
             };
 
             var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts).Object;
@@ -121,7 +121,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 
             var accounts = new List<Account>
             {
-               GetTestAccount(group, user, Account.AccountStatus.Activated, Role.GroupManager)
+               GetTestAccount(group, user, AccountStatus.Activated, Role.GroupManager)
             };
 
             var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts).Object;
@@ -151,7 +151,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             userInSupportStaffGroup.AssociatedBody = supportStaff;
             var accounts = new List<Account>
             {
-                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.GroupManager, User = userInSupportStaffGroup }
+                new Account(1) { Group = group, Status = AccountStatus.Activated, Role = Role.GroupManager, User = userInSupportStaffGroup }
             };
 
             group.Accounts = accounts;
@@ -184,8 +184,8 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 
             var accounts = new List<Account>
             {
-                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.Administrator, User = UserModels.GetValidUser() },
-                new Account(1) { Group = group, Status = Account.AccountStatus.Activated, Role = Role.NatoHeadOfDelegation, User = UserModels.GetValidUser() }
+                new Account(1) { Group = group, Status = AccountStatus.Activated, Role = Role.Administrator, User = UserModels.GetValidUser() },
+                new Account(1) { Group = group, Status = AccountStatus.Activated, Role = Role.NatoHeadOfDelegation, User = UserModels.GetValidUser() }
             };
 
             group.Accounts = accounts;
@@ -241,7 +241,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
         /// <param name="accountStatus">The current status of the account.</param>
         /// <param name="accountRole">Role that the account is linked to.</param>
         /// <returns>A test <see cref="Account"/> class.</returns>
-        private Account GetTestAccount(Group group, User user, Account.AccountStatus accountStatus, Role accountRole = default(Role))
+        private Account GetTestAccount(Group group, User user, AccountStatus accountStatus, Role accountRole = default(Role))
         {
             return new Account
             {

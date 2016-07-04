@@ -790,7 +790,7 @@ namespace Nato.Cms.App.Web.Controllers
                             account =>
                                 account.User.Id == currentUser.Id
                                 && account.Group.Id == model.Id
-                                && account.Activated)
+                                && account.Status == AccountStatus.Activated)
                             .Select(account => account.Id).First();
 
                         GetRepository<Account>().Delete(accountId);
@@ -831,9 +831,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="account">The account to get the status from.</param>
         /// <returns>Account status if the user has an account, null otherwise.</returns>
-        private Account.AccountStatus? GetAccountStatus(Account account)
+        private AccountStatus? GetAccountStatus(Account account)
         {
-            Account.AccountStatus? status = null;
+            AccountStatus? status = null;
 
             if (account != null)
             {
@@ -1167,7 +1167,7 @@ namespace Nato.Cms.App.Web.Controllers
             var roleInGroup = GetRepository<Account>().Get(
                 account =>
                     account.User.Id == user.Id
-                    && account.Activated
+                    && account.Status == AccountStatus.Activated
                     && account.Group.Id == groupId).Select(account => account.Role).First();
 
             return roleInGroup;
@@ -1186,7 +1186,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(
                     account =>
                         account.Group.Id == groupId
-                        && account.Activated)
+                        && account.Status == AccountStatus.Activated)
                 .OrderBy(
                     account =>
                         account.User.LastName);

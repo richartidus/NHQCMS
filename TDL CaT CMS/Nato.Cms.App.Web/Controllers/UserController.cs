@@ -241,7 +241,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var activeGroups = GetRepository<Account>().Get(
                     account =>
                         account.User.Id == user.Id
-                        && account.Activated);
+                        && account.Status == AccountStatus.Activated);
                 viewModel.Accounts = activeGroups.ToList();
 
                 var currentUser = GetCurrentUser();
@@ -398,13 +398,13 @@ namespace Nato.Cms.App.Web.Controllers
             groupsWithHoDRole.AddRange(currentUser.GetGroupsWithRole(Role.LimitedHeadOfDelegation));
             var pendingHoDAccounts = GetAccountsInGroupsWithStatus(
                 groupsWithHoDRole,
-                Account.AccountStatus.AwaitingApproval,
+                AccountStatus.AwaitingApproval,
                 currentUser.GetParticipatingEntity());
 
             var groupsWithManagerRole = currentUser.GetGroupsWithRole(Role.GroupManager);
             var pendingManagerAccounts = GetAccountsInGroupsWithStatus(
                 groupsWithManagerRole,
-                Account.AccountStatus.AwaitingActivation);
+                AccountStatus.AwaitingActivation);
 
             var pendingSuperUserActivations = GetPendingSuperUserActivations(currentUser);
 
@@ -752,9 +752,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             switch (account.Status)
             {
-                case Account.AccountStatus.AwaitingApproval:
-                case Account.AccountStatus.AwaitingActivation:
-                case Account.AccountStatus.AwaitingSupportStaffActivation:
+                case AccountStatus.AwaitingApproval:
+                case AccountStatus.AwaitingActivation:
                     awaitingApproval = true;
                     break;
                 default:
@@ -781,14 +780,14 @@ namespace Nato.Cms.App.Web.Controllers
 
             var currentUserAdminGroups = GetRepository<Account>().Get(
                 account =>
-                    account.Activated
+                    account.Status == AccountStatus.Activated
                     && account.User.Id == currentUser.Id
                     && (account.Role == Role.GroupManager || account.Role == Role.Administrator));
 
             var requestedUser = GetRepository<User>().Get(requestedId);
             var requestedUsersAccounts = GetRepository<Account>().Get(
                 account =>
-                    account.Activated
+                    account.Status == AccountStatus.Activated
                     && account.User.Id == requestedUser.Id);
 
             if (!currentUserAdminGroups.Any(cu => requestedUsersAccounts.Any(ru => ru.Group.Id == cu.Group.Id)))
@@ -806,7 +805,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>List of accounts matching passed parameters.</returns>
         private List<Account> GetAccountsInGroupsWithStatus(
             IEnumerable<Group> group,
-            Account.AccountStatus status,
+            AccountStatus status,
             DocumentOwner participatingEntity = null)
         {
             var accounts = GetRepository<Account>().Get().Where(
@@ -861,7 +860,7 @@ namespace Nato.Cms.App.Web.Controllers
                             account =>
                                 account.User.AssociatedBody is SupportStaff
                                 && account.Role == Role.GroupManager
-                                && account.Status == Account.AccountStatus.AwaitingActivation
+                                && account.Status == AccountStatus.AwaitingActivation
                                 && account.Group.HasActiveGroupManager() == false));
             }
 
@@ -986,12 +985,12 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var canApproveRejectAccount = false;
 
-            if (account.Status == Account.AccountStatus.AwaitingApproval &&
+            if (account.Status == AccountStatus.AwaitingApproval &&
                 account.Group.UserHasRoleInGroup(userRejecting, Role.NatoHeadOfDelegation))
             {
                 canApproveRejectAccount = true;
             }
-            else if (account.Status == Account.AccountStatus.AwaitingActivation &&
+            else if (account.Status == AccountStatus.AwaitingActivation &&
                      account.Group.UserHasRoleInGroup(userRejecting, Role.GroupManager))
             {
                 canApproveRejectAccount = true;

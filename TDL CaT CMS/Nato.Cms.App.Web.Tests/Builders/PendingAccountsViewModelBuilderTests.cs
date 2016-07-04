@@ -3,10 +3,11 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Builders
 {
@@ -25,7 +26,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var account = new Account
             {
                 User = UserModels.GetValidUser(),
-                Status = Account.AccountStatus.AwaitingApproval
+                Status = AccountStatus.AwaitingApproval
             };
             var hodAccounts = new List<Account>
             {
@@ -89,7 +90,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var account = new Account
             {
                 User = UserModels.GetValidUser(),
-                Status = Account.AccountStatus.AwaitingApproval
+                Status = AccountStatus.AwaitingApproval
             };
             var managerAccounts = new List<Account>
             {
@@ -153,7 +154,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var account = new Account
             {
                 User = UserModels.GetValidUser(),
-                Status = Account.AccountStatus.AwaitingApproval
+                Status = AccountStatus.AwaitingApproval
             };
             var supportStaffAccounts = new List<Account>
             {

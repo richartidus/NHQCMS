@@ -11,11 +11,12 @@ using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models.GroupsLogo;
 using Nato.Cms.App.Web.Tests.Helpers;
-using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -86,7 +87,7 @@ namespace Nato.Cms.App.Web.Tests
                         {
                             User = new User(1),
                             Group = group,
-                            Status = Account.AccountStatus.Activated
+                            Status = AccountStatus.Activated
                         }
                     });
 
