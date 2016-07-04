@@ -1,18 +1,22 @@
 ﻿using System.Linq;
 using System.Net;
 using System.Web.Mvc;
-using System.Web.Security;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
-    /// Controller for Notifications
+    /// Controller for Notifications.
     /// </summary>
     public class NotificationController : CmsController
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NotificationController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger to write log messages to.</param>
+        /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         public NotificationController(
             ILogger logger,
             UnitOfWork unitOfWork)
