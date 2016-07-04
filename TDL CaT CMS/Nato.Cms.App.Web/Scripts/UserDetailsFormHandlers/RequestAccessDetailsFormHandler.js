@@ -169,22 +169,7 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
 RequestAccessDetailsFormHandler.prototype.onGroupNationalityChange = function () {
     /// <summary>Event handler for when the Group or Nationality fields are changed. Reloads User Types field from server.</summary>
 
-    var selectedStatus = inputHelpers.getValueAsInt(this.inputFields.status);
-
-    // Only update fields for non-NATO requests (selected nationality does not affect other inputs for NATO users).
-    if (selectedStatus !== Enum.Statuses.NATO) {
-        var selectedGroup = inputHelpers.getValueAsInt(this.inputFields.group);
-        var selectedNationality = inputHelpers.getValueAsInt(this.inputFields.nationality);
-
-        this.inputFields.userType.empty();
-
-        if (selectedGroup && selectedNationality) {
-            this.getValidUserTypes();
-        }
-        else {
-            inputHelpers.hideInput(this.inputFields.userType);
-        }
-    }
+    this.getValidUserTypes();
 }
 
 RequestAccessDetailsFormHandler.prototype.onNatoOrganisationChange = function () {
@@ -196,8 +181,7 @@ RequestAccessDetailsFormHandler.prototype.onNatoOrganisationChange = function ()
     if (selectedOrganisation === Enum.NatoOrganisations.NHQC3S) {
         inputsToHide = [
             this.inputFields.officeSymbol,
-            this.inputFields.group,
-            this.inputFields.userType
+            this.inputFields.group
         ];
         inputHelpers.showAndRequireInput(this.inputFields.associatedBody);
         inputHelpers.showAndRequireInput(this.inputFields.position);
@@ -205,29 +189,24 @@ RequestAccessDetailsFormHandler.prototype.onNatoOrganisationChange = function ()
         inputsToHide = [this.inputFields.associatedBody];
         inputHelpers.showInput(this.inputFields.officeSymbol, false);
         inputHelpers.showAndRequireInput(this.inputFields.group);
-        inputHelpers.showAndRequireInput(this.inputFields.userType);
     } else {
         inputsToHide = [
             this.inputFields.associatedBody,
             this.inputFields.officeSymbol,
-            this.inputFields.group,
-            this.inputFields.userType
+            this.inputFields.group
         ];
     }
 
     inputHelpers.hideInputs(inputsToHide);
 
     this.updateOfficeSymbolDropdown(selectedOrganisation);
+    this.getValidUserTypes();
 }
 
 RequestAccessDetailsFormHandler.prototype.onAssociatedBodyChange = function () {
     /// <summary>Event handler for when the Support Staff field is changed. Shows other inputs depending on selection.</summary>
 
-    var selectedSupportStaff = inputHelpers.getValueAsInt(this.inputFields.associatedBody);
-    this.inputFields.userType.empty();
-    if (!isNaN(selectedSupportStaff)) {
-        this.getValidUserTypes();
-    }
+    this.getValidUserTypes();
 }
 
 RequestAccessDetailsFormHandler.prototype.onAssociatedBodyHide = function () {
