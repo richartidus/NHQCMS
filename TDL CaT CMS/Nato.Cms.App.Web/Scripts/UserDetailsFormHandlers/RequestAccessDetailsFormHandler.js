@@ -144,8 +144,7 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
     switch (selectedStatus) {
         case Enum.Statuses.National:
             inputsToRequire = [
-                this.inputFields.group,
-                this.inputFields.userType
+                this.inputFields.group
             ];
             break;
         case Enum.Statuses.NATO:
@@ -155,8 +154,7 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
             break;
         case Enum.Statuses.Industry:
             inputsToRequire = [
-                this.inputFields.group,
-                this.inputFields.userType
+                this.inputFields.group
             ];
             break;
     }
