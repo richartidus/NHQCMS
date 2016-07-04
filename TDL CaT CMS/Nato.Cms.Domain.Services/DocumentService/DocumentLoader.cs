@@ -117,7 +117,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             switch (role)
             {
-                case Role.Administrator:
                 case Role.GroupManager:
 
                     // Group administrators / managers can see all draft documents for the group, no filtering needed.

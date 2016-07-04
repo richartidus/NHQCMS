@@ -184,7 +184,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 
             var accounts = new List<Account>
             {
-                new Account(1) { Group = group, Status = AccountStatus.Activated, Role = Role.Administrator, User = UserModels.GetValidUser() },
+                new Account(1) { Group = group, Status = AccountStatus.Activated, Role = Role.GroupManager, User = UserModels.GetValidUser() },
                 new Account(1) { Group = group, Status = AccountStatus.Activated, Role = Role.NatoHeadOfDelegation, User = UserModels.GetValidUser() }
             };
 

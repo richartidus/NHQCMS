@@ -782,7 +782,7 @@ namespace Nato.Cms.App.Web.Controllers
                 account =>
                     account.Status == AccountStatus.Activated
                     && account.User.Id == currentUser.Id
-                    && (account.Role == Role.GroupManager || account.Role == Role.Administrator));
+                    && account.Role == Role.GroupManager);
 
             var requestedUser = GetRepository<User>().Get(requestedId);
             var requestedUsersAccounts = GetRepository<Account>().Get(

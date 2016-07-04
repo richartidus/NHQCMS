@@ -277,7 +277,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             try
             {
-                workflowMocks.Workflow.Activate(UserModels.GetValidUser(), Role.Administrator);
+                workflowMocks.Workflow.Activate(UserModels.GetValidUser(), Role.GroupManager);
                 Assert.Fail($"{nameof(ArgumentException)} not thrown.");
             }
             catch (ArgumentException argumentException)

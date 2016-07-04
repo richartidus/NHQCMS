@@ -17,11 +17,6 @@ namespace Nato.Cms.Domain.Models.Enums
         None = -1,
 
         /// <summary>
-        /// Indicates that the user is an Administrator.
-        /// </summary>
-        Administrator = 0,
-
-        /// <summary>
         /// Indicates that the user is a Group Manager for their group.
         /// </summary>
         [Display(Name = "Group Manager")]
@@ -51,12 +46,6 @@ namespace Nato.Cms.Domain.Models.Enums
         /// Indicates that the user is a Limited User for their group.
         /// </summary>
         [Display(Name = "Limited User")]
-        LimitedUser = 5,
-
-        /// <summary>
-        /// Indicates that the user is an Industry User for their group.
-        /// </summary>
-        [Display(Name = "Industry")]
-        Industry = 6
+        LimitedUser = 5
     }
 }

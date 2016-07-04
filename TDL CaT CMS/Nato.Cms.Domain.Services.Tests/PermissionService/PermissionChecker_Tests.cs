@@ -1,11 +1,11 @@
 ﻿using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Services.Tests.PermissionService
 {
@@ -21,7 +21,9 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         [TestMethod]
         public void RequirePermission_MissingPermission_ThrowsPermissionException()
         {
-            var testAccount = new Account();
+            const Role TEST_ROLE = Role.NatoUser;
+
+            var testAccount = new Account { Role = TEST_ROLE };
             var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>());
             var mockAccountPermissionRepository = MockAccountPermissionRepository(new List<AccountPermission>());
 
