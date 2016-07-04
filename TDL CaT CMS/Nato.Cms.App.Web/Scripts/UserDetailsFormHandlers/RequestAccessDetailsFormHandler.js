@@ -242,6 +242,9 @@ RequestAccessDetailsFormHandler.prototype.onAssociatedBodyHide = function () {
 RequestAccessDetailsFormHandler.prototype.getValidUserTypes = function () {
     /// <summary>Retrieve the valid user types for the request via AJAX.</summary>
 
+    inputHelpers.hideInput(this.inputFields.userType);
+    this.inputFields.userType.empty();
+
     var containingForm = this.inputFields.userType.closest('form');
 
     $.ajax({
@@ -257,8 +260,11 @@ RequestAccessDetailsFormHandler.prototype.getValidUserTypesDoneCallback = functi
     /// <param name="json">Data returned from the server.</param>
 
     if (json.Success) {
-        this.repopulateSelectList(this.inputFields.userType, json.Values);
-        inputHelpers.showInput(this.inputFields.userType);
+        // Only repopulate / show if some user types are returned.
+        if (json.Values.length !== 0) {
+            this.repopulateSelectList(this.inputFields.userType, json.Values);
+            inputHelpers.showAndRequireInput(this.inputFields.userType);
+        }
     } else {
         alert('An error has occurred. Please refresh the page and try again.');
     }
