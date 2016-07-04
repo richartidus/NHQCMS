@@ -35,7 +35,7 @@
 
 @Html.ValidationSummary(true, null, new { @class = "alert alert-danger" })
 
-@if (!Model.PendingHoDApprovals.Any() && !Model.PendingManagerApprovals.Any() && !Model.PendingSupportStaffApprovals.Any())
+@if (!Model.PendingHoDApprovals.Any() && !Model.PendingManagerActivations.Any() && !Model.PendingSuperUserActivations.Any())
 {
     <div class="row-fluid">
         <div class="alert alert-info" role="alert">
@@ -207,7 +207,7 @@ else
         </div>
     }
 
-    if (Model.PendingManagerApprovals.Any())
+    if (Model.PendingManagerActivations.Any())
     {
         <div class="row-fluid">
             <h3>Awaiting Manager Activation</h3>
@@ -216,7 +216,7 @@ else
                 Activating these accounts will grant the user access with the displayed role.
                 If the user does not have login credentials yet they will be created.
             </p>
-            @foreach (var approvalRequest in Model.PendingManagerApprovals)
+            @foreach (var approvalRequest in Model.PendingManagerActivations)
             {
                 var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Role>(approvalRequest.Account.Role);
                 using (Html.BeginForm())
@@ -380,14 +380,14 @@ else
         </div>
     }
 
-    if (Model.PendingSupportStaffApprovals.Any())
+    if (Model.PendingSuperUserActivations.Any())
     {
         <div class="row-fluid">
-            <h3>Awaiting Support Staff Activation</h3>
+            <h3>Awaiting Super User Activation</h3>
             <p>
-                The following accounts are awaiting your activation as a member of the same support staff group.
+                The following accounts are awaiting your activation as a super user.
             </p>
-            @foreach (var approvalRequest in Model.PendingSupportStaffApprovals)
+            @foreach (var approvalRequest in Model.PendingSuperUserActivations)
             {
                 var requestedRole = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Role>(approvalRequest.Account.Role);
                 using (Html.BeginForm())

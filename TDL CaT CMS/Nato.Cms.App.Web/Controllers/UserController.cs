@@ -406,13 +406,13 @@ namespace Nato.Cms.App.Web.Controllers
                 groupsWithManagerRole,
                 Account.AccountStatus.AwaitingActivation);
 
-            var pendingSupportStaffApprovals = GetPendingSupportStaff(currentUser);
+            var pendingSuperUserActivations = GetPendingSuperUserActivations(currentUser);
 
             var viewModelBuilder = new PendingAccountsViewModelBuilder(UnitOfWork);
             var model = viewModelBuilder
                 .WithHodAccounts(pendingHoDAccounts)
                 .WithManagerAccounts(pendingManagerAccounts)
-                .WithSupportStaffAccounts(pendingSupportStaffApprovals)
+                .WithSuperUserAccounts(pendingSuperUserActivations)
                 .Build();
 
             return View("Pending", model);
@@ -843,50 +843,29 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a list of pending support staff that the passed user can activate.
+        /// Gets a list of pending accounts that the passed super user can activate.
         /// </summary>
-        /// <param name="currentUser">The user who can activate the requests.</param>
-        /// <returns>List of Support Staff manager accounts that are pending activation.</returns>
-        private List<Account> GetPendingSupportStaff(User currentUser)
+        /// <param name="currentUser">The supper user who can activate the requests.</param>
+        /// <returns>List of accounts that are pending activation.</returns>
+        private List<Account> GetPendingSuperUserActivations(User currentUser)
         {
-            var pendingSupportStaffApprovals = new List<Account>();
-
-            // If user has AssociatedBody, get pending users with same associated body.
-            if (currentUser.AssociatedBody != null)
-            {
-                pendingSupportStaffApprovals.AddRange(
-                    GetRepository<Account>().Get()
-                        .Where(
-                            account =>
-                                account.Role == Role.GroupManager
-                                && account.Status == Account.AccountStatus.AwaitingActivation
-                                && currentUser.AssociatedBody.Id == account.Group.SupportStaff.Id)
-                        .ToList());
-            }
+            var pendingSuperUserActivations = new List<Account>();
 
             // If user is super user, get any users applying for groups that do not
             // have an existing group manager to activate them.
             if (currentUser.SuperUser)
             {
-                pendingSupportStaffApprovals.AddRange(
+                pendingSuperUserActivations.AddRange(
                     GetRepository<Account>().Get()
                         .Where(
                             account =>
-                                account.Role == Role.GroupManager
+                                account.User.AssociatedBody is SupportStaff
+                                && account.Role == Role.GroupManager
                                 && account.Status == Account.AccountStatus.AwaitingActivation
-                                && !GetRepository<Account>().Get()
-                                    .Where(
-                                        acc =>
-                                            acc.Activated
-                                            && acc.User.AssociatedBody != null
-                                            && account.User.AssociatedBody != null
-                                            && acc.User.AssociatedBody.Id == account.User.AssociatedBody.Id
-                                            && acc.Role == Role.GroupManager)
-                                    .Select(acc => acc.User.AssociatedBody.Id)
-                                    .Any()));
+                                && account.Group.HasActiveGroupManager() == false));
             }
 
-            return pendingSupportStaffApprovals;
+            return pendingSuperUserActivations;
         }
 
         /// <summary>
@@ -1017,7 +996,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 canApproveRejectAccount = true;
             }
-            else if (GetPendingSupportStaff(userRejecting).Contains(account))
+            else if (GetPendingSuperUserActivations(userRejecting).Contains(account))
             {
                 canApproveRejectAccount = true;
             }
