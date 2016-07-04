@@ -74,7 +74,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         public override void Approve(User invoker, Role actualRole)
         {
             CheckInvokerCanPerformAction(invoker, GetHodForRequestedRole(Account.Role));
-            CheckAccountHasStatus(Account.AccountStatus.AwaitingApproval);
+            CheckAccountHasStatus(AccountStatus.AwaitingApproval);
 
             ApproveAccount(actualRole);
 
@@ -100,7 +100,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         public override void Activate(User invoker, Role? actualRole = null)
         {
             CheckInvokerCanPerformAction(invoker, Role.GroupManager);
-            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
+            CheckAccountHasStatus(AccountStatus.AwaitingActivation);
 
             // Ensure group manager has set the actual role required if not already set by the HoD.
             GroupManagerUpdateAccountRole(actualRole);
@@ -123,15 +123,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="request">The access request to determine the pending status for.</param>
         /// <param name="group">The group the account is for.</param>
         /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
-        protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
+        protected override AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
-            var status = Account.AccountStatus.AwaitingApproval;
+            var status = AccountStatus.AwaitingApproval;
 
             var nation = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
             if (group.HasActiveHod(nation) == false)
             {
                 // If no Head of Delegations exist, the account request will go to Group Manager.
-                status = Account.AccountStatus.AwaitingActivation;
+                status = AccountStatus.AwaitingActivation;
             }
 
             return status;
@@ -159,14 +159,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             var accountsToUpdate = UnitOfWork.GetRepository<Account>()
                 .Get()
                 .Where(account =>
-                    account.Status == Account.AccountStatus.AwaitingActivation
+                    account.Status == AccountStatus.AwaitingActivation
                     && account.Group.Id == Account.Group.Id
                     && account.User.Nationality.Id == Account.User.Nationality.Id
                     && account.Role.IsHeadOfDelegation());
 
             foreach (var account in accountsToUpdate)
             {
-                account.Status = Account.AccountStatus.AwaitingApproval;
+                account.Status = AccountStatus.AwaitingApproval;
                 UnitOfWork.GetRepository<Account>().Save(account);
                 NotifySubmission(account);
             }
@@ -182,12 +182,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 
             switch (account.Status)
             {
-                case Account.AccountStatus.AwaitingApproval:
+                case AccountStatus.AwaitingApproval:
                     usersToNotify =
                         GetApprovalAccounts(account.Group, GetHodForRequestedRole(account.Role), User.GetParticipatingEntity().Id)
                             .Select(approvalAccount => approvalAccount.User);
                     break;
-                case Account.AccountStatus.AwaitingActivation:
+                case AccountStatus.AwaitingActivation:
                     usersToNotify = GetApprovalAccounts(account.Group, Role.GroupManager)
                         .Select(approvalAccount => approvalAccount.User);
                     break;

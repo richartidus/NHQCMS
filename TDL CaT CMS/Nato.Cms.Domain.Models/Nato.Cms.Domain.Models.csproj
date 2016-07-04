@@ -66,6 +66,7 @@
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
+    <Compile Include="Enums\AccountStatus.cs" />
     <Compile Include="Enums\NatoOrganisations.cs" />
     <Compile Include="Enums\RankTitle.cs" />
     <Compile Include="Enums\Statuses.cs" />

@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -11,6 +12,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the users status in the group. Null for no account in group.
         /// </summary>
-        public Account.AccountStatus? UserStatusInGroup { get; set; }
+        public AccountStatus? UserStatusInGroup { get; set; }
     }
 }

@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Repositories.Extensions
 {
@@ -16,7 +17,7 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         /// <returns>All users that have been activated within the system.</returns>
         public static IEnumerable<User> GetAllActiveUsers(this GenericRepository<User> repository)
         {
-            return repository.Get().Where(user => user.Accounts.Any(account => account.Activated));
+            return repository.Get().Where(user => user.Accounts.Any(account => account.Status == AccountStatus.Activated));
         }
 
         /// <summary>

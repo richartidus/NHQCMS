@@ -204,7 +204,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             Assert.AreEqual(accessRequest.GroupId, savedAccount.Group.Id);
             Assert.AreEqual(Role.NatoUser, savedAccount.Role);
             Assert.AreEqual(false, savedAccount.Approved);
-            Assert.AreEqual(false, savedAccount.Activated);
+            Assert.AreEqual(false, savedAccount.Status == AccountStatus.Activated);
         }
 
         /// <summary>
@@ -231,7 +231,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             Assert.AreEqual(accessRequest.GroupId, savedAccount.Group.Id);
             Assert.AreEqual(Role.NatoUser, savedAccount.Role);
             Assert.AreEqual(false, savedAccount.Approved);
-            Assert.AreEqual(false, savedAccount.Activated);
+            Assert.AreEqual(false, savedAccount.Status == AccountStatus.Activated);
         }
 
         /// <summary>
@@ -295,7 +295,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
         /// <summary>
         /// Ensures that calling the <see cref="AccessRequestIndustryWorkflow.Approve(User, Role)"/> method sets the account to
-        /// <see cref="Account.AccountStatus.AwaitingActivation"/>.
+        /// <see cref="AccountStatus.AwaitingActivation"/>.
         /// </summary>
         [TestMethod]
         public void Approve_UponCall_SetsAccountToAwaitingActivation()
@@ -315,7 +315,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             workflow.CreateRequest(accessRequest);
             workflow.Approve(approvingAccount.User, Role.NatoUser);
 
-            Assert.IsTrue(savedAccount.Status == Account.AccountStatus.AwaitingActivation);
+            Assert.IsTrue(savedAccount.Status == AccountStatus.AwaitingActivation);
             Assert.IsTrue(savedAccount.Approved);
         }
 
@@ -408,7 +408,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var user = UserModels.GetValidUser();
             user.AspNetMembershipId = Guid.NewGuid();
             var existingAccount = AccountModels.GetValidAccountMock(Role.NatoUser);
-            existingAccount.Object.Status = Account.AccountStatus.AwaitingActivation;
+            existingAccount.Object.Status = AccountStatus.AwaitingActivation;
             existingAccount.Setup(account => account.User).Returns(user);
 
             AttachToMailSenderEmail(new List<string>());
@@ -422,8 +422,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var workflow = NewNatoAgencyWorfklow(existingAccount.Object);
             workflow.Activate(activatedAccount.User, Role.NatoUser);
 
-            Assert.IsTrue(activatedAccount.Status == Account.AccountStatus.Activated);
-            Assert.IsTrue(activatedAccount.Activated);
+            Assert.AreEqual(activatedAccount.Status, AccountStatus.Activated);
         }
 
         /// <summary>
@@ -439,7 +438,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             user.AspNetMembershipId = Guid.NewGuid();
 
             var existingAccount = AccountModels.GetValidAccountMock(Role.NatoUser);
-            existingAccount.Object.Status = Account.AccountStatus.AwaitingActivation;
+            existingAccount.Object.Status = AccountStatus.AwaitingActivation;
             existingAccount.Setup(account => account.User).Returns(user);
 
             AttachToMailSenderEmail(usersEmailed);

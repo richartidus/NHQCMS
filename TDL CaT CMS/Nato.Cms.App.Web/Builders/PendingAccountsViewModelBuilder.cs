@@ -2,9 +2,9 @@
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.AccessRequests;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Builders
 {
@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Builders
         /// <summary>
         /// The pending accounts for Support Staff requested users.
         /// </summary>
-        private IEnumerable<Account> _supportStaffAccounts = new List<Account>();
+        private IEnumerable<Account> _superUserAccounts = new List<Account>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="PendingAccountsViewModelBuilder"/> class.
@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Builders
         /// <summary>
         /// Define the manager accounts to use in the process of building the view model.
         /// </summary>
-        /// <param name="accounts">Accounts to compose Manager approval requests from.</param>
+        /// <param name="accounts">Accounts to compose Manager activation requests from.</param>
         /// <returns>Builder with the Manager accounts set.</returns>
         public PendingAccountsViewModelBuilder WithManagerAccounts(IEnumerable<Account> accounts)
         {
@@ -65,13 +65,13 @@ namespace Nato.Cms.App.Web.Builders
         }
 
         /// <summary>
-        /// Define the Support Staff accounts to use in the process of building the view model.
+        /// Define the Super User accounts to use in the process of building the view model.
         /// </summary>
-        /// <param name="accounts">Accounts to compose Support Staff approval requests from.</param>
-        /// <returns>Builder with the Support Staff accounts set.</returns>
-        public PendingAccountsViewModelBuilder WithSupportStaffAccounts(IEnumerable<Account> accounts)
+        /// <param name="accounts">Accounts to compose Super User activation requests from.</param>
+        /// <returns>Builder with the Super User accounts set.</returns>
+        public PendingAccountsViewModelBuilder WithSuperUserAccounts(IEnumerable<Account> accounts)
         {
-            _supportStaffAccounts = accounts;
+            _superUserAccounts = accounts;
             return this;
         }
 
@@ -83,8 +83,8 @@ namespace Nato.Cms.App.Web.Builders
         {
             var hodAccountsViewModels = GetAccountsViewModel(_hodAccounts);
             var managerAccountsViewModels = GetAccountsViewModel(_managerAccounts);
-            var supportAccountsViewModels = GetAccountsViewModel(_supportStaffAccounts);
-            return new PendingAccountsViewModel(hodAccountsViewModels, managerAccountsViewModels, supportAccountsViewModels);
+            var superUserAccountsViewModels = GetAccountsViewModel(_superUserAccounts);
+            return new PendingAccountsViewModel(hodAccountsViewModels, managerAccountsViewModels, superUserAccountsViewModels);
         }
 
         /// <summary>

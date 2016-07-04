@@ -236,7 +236,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             Assert.AreEqual(accessRequest.GroupId, passedAccount.Group.Id);
             Assert.AreEqual(Role.NatoUser, passedAccount.Role);
             Assert.AreEqual(false, passedAccount.Approved);
-            Assert.AreEqual(false, passedAccount.Activated);
+            Assert.AreEqual(false, passedAccount.Status == AccountStatus.Activated);
         }
 
         /// <summary>
@@ -269,7 +269,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
             var workflowWithMocks = GetWorkflowWithMocks();
             var sampleExistingHodAccount = GetSampleAccountAwaitingHodApproval();
-            sampleExistingHodAccount.Status = Account.AccountStatus.Activated;
+            sampleExistingHodAccount.Status = AccountStatus.Activated;
             sampleExistingHodAccount.Role = Role.NatoHeadOfDelegation;
             var sampleGroup = new CapabilityTeam("Group Name", 1)
             {
@@ -352,7 +352,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             var workflowWithMocks = GetWorkflowWithMocks();
             workflowWithMocks.MockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(
-                account => { account.Status = Account.AccountStatus.Deactivated; });
+                account => { account.Status = AccountStatus.Activated; });
 
             workflowWithMocks.Workflow.CreateRequest(accessRequest);
             try
@@ -376,7 +376,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Role.NatoUser);
 
-            Assert.AreEqual(Account.AccountStatus.AwaitingActivation, account.Status);
+            Assert.AreEqual(AccountStatus.AwaitingActivation, account.Status);
         }
 
         /// <summary>
@@ -426,7 +426,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void ApproveAccountThrowsOnInvalidStatus_Test()
         {
             var account = GetSampleAccountAwaitingHodApproval();
-            account.Status = Account.AccountStatus.AwaitingActivation;
+            account.Status = AccountStatus.AwaitingActivation;
             var workflowWithMocks = GetWorkflowWithMocks(account);
 
             try
@@ -440,7 +440,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that activating an account without a membership user updates the status to awaiting user creation.
+        /// Ensures that activating an account without a membership user updates the status to activated.
         /// </summary>
         [TestMethod]
         public void ActivateAccountSetsStatus_Test()
@@ -450,7 +450,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             workflowWithMocks.Workflow.Activate(AccessRequestTestShared.GetSampleUsers()[1]);
 
-            Assert.AreEqual(Account.AccountStatus.AwaitingUserCreation, account.Status);
+            Assert.AreEqual(AccountStatus.Activated, account.Status);
         }
 
         /// <summary>
@@ -635,12 +635,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             // Account that is being activated.
             var accountBeingActivated = AccountModels.GetValidAccountMock(Role.NatoHeadOfDelegation);
-            accountBeingActivated.Object.Status = Account.AccountStatus.AwaitingActivation;
+            accountBeingActivated.Object.Status = AccountStatus.AwaitingActivation;
             accountBeingActivated.SetupGet(account => account.User).Returns(userBeingActivated);
 
             // Account that will be updated to need HoD approval.
             var accountBeingUpdated = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
-            accountBeingUpdated.Status = Account.AccountStatus.AwaitingActivation;
+            accountBeingUpdated.Status = AccountStatus.AwaitingActivation;
 
             // Place samples in mocked repository.
             var samples = new List<Account>
@@ -655,7 +655,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             workflowWithMocks.MockUnitOfWork.RegisterMockRepository(mockAccountRepository.Object);
             workflowWithMocks.Workflow.Activate(invoker, Role.NatoHeadOfDelegation);
 
-            Assert.AreEqual(accountBeingUpdated.Status, Account.AccountStatus.AwaitingApproval);
+            Assert.AreEqual(accountBeingUpdated.Status, AccountStatus.AwaitingApproval);
         }
 
         /// <summary>
@@ -685,7 +685,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             {
                 User = new User { Nationality = NationModels.GetValidNation() },
                 Group = AccessRequestTestShared.GetSampleGroups()[0],
-                Status = Account.AccountStatus.AwaitingApproval,
+                Status = AccountStatus.AwaitingApproval,
                 Approved = false,
                 Role = Role.NatoUser
             };
@@ -707,7 +707,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                     Email = "test@email.com"
                 },
                 Group = AccessRequestTestShared.GetSampleGroups()[0],
-                Status = Account.AccountStatus.AwaitingActivation,
+                Status = AccountStatus.AwaitingActivation,
                 Approved = true
             };
 

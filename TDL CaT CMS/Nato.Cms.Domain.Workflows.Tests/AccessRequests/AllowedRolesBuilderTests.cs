@@ -161,7 +161,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 new Account
                 {
                     Role = Role.NatoHeadOfDelegation,
-                    Status = Account.AccountStatus.Activated,
+                    Status = AccountStatus.Activated,
                     User = UserModels.GetValidUser()
                 }
             };

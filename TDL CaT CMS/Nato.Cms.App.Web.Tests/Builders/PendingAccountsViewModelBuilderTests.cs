@@ -3,10 +3,11 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Builders;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Builders
 {
@@ -25,7 +26,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var account = new Account
             {
                 User = UserModels.GetValidUser(),
-                Status = Account.AccountStatus.AwaitingApproval
+                Status = AccountStatus.AwaitingApproval
             };
             var hodAccounts = new List<Account>
             {
@@ -89,7 +90,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var account = new Account
             {
                 User = UserModels.GetValidUser(),
-                Status = Account.AccountStatus.AwaitingApproval
+                Status = AccountStatus.AwaitingApproval
             };
             var managerAccounts = new List<Account>
             {
@@ -106,7 +107,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 .WithManagerAccounts(managerAccounts)
                 .Build();
 
-            foreach (var approvalRequest in viewModel.PendingManagerApprovals)
+            foreach (var approvalRequest in viewModel.PendingManagerActivations)
             {
                 Assert.IsTrue(managerAccounts.Contains(approvalRequest.Account));
             }
@@ -125,7 +126,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
                 .WithManagerAccounts(new List<Account>())
                 .Build();
 
-            CollectionAssert.AreEqual(viewModel.PendingManagerApprovals, new List<Account>());
+            CollectionAssert.AreEqual(viewModel.PendingManagerActivations, new List<Account>());
         }
 
         /// <summary>
@@ -141,7 +142,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var viewModel = builder
                 .Build();
 
-            CollectionAssert.AreEqual(viewModel.PendingManagerApprovals, new List<Account>());
+            CollectionAssert.AreEqual(viewModel.PendingManagerActivations, new List<Account>());
         }
 
         /// <summary>
@@ -153,7 +154,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var account = new Account
             {
                 User = UserModels.GetValidUser(),
-                Status = Account.AccountStatus.AwaitingApproval
+                Status = AccountStatus.AwaitingApproval
             };
             var supportStaffAccounts = new List<Account>
             {
@@ -167,10 +168,10 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
 
             var viewModel = builder
-                .WithSupportStaffAccounts(supportStaffAccounts)
+                .WithSuperUserAccounts(supportStaffAccounts)
                 .Build();
 
-            foreach (var approvalRequest in viewModel.PendingSupportStaffApprovals)
+            foreach (var approvalRequest in viewModel.PendingSuperUserActivations)
             {
                 Assert.IsTrue(supportStaffAccounts.Contains(approvalRequest.Account));
             }
@@ -186,14 +187,14 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var builder = new PendingAccountsViewModelBuilder(mockUnitOfWork.Object);
 
             var viewModel = builder
-                .WithSupportStaffAccounts(new List<Account>())
+                .WithSuperUserAccounts(new List<Account>())
                 .Build();
 
-            CollectionAssert.AreEqual(viewModel.PendingSupportStaffApprovals, new List<Account>());
+            CollectionAssert.AreEqual(viewModel.PendingSuperUserActivations, new List<Account>());
         }
 
         /// <summary>
-        /// Test that not  calling the <see cref="PendingAccountsViewModelBuilder.WithSupportStaffAccounts(IEnumerable{Account})"/> before the
+        /// Test that not  calling the <see cref="PendingAccountsViewModelBuilder.WithSuperUserAccounts(IEnumerable{Account})"/> before the
         /// <see cref="PendingAccountsViewModelBuilder.Build"/> method returns an empty list of <see cref="PendingAccountsViewModel"/>.
         /// </summary>
         [TestMethod]
@@ -205,7 +206,7 @@ namespace Nato.Cms.App.Web.Tests.Builders
             var viewModel = builder
                 .Build();
 
-            CollectionAssert.AreEqual(viewModel.PendingSupportStaffApprovals, new List<Account>());
+            CollectionAssert.AreEqual(viewModel.PendingSuperUserActivations, new List<Account>());
         }
     }
 }

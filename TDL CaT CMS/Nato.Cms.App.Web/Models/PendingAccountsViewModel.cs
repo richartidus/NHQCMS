@@ -1,6 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.Web.Mvc;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.App.Web.Models
@@ -14,16 +12,16 @@ namespace Nato.Cms.App.Web.Models
         /// Initializes a new instance of the <see cref="PendingAccountsViewModel"/> class.
         /// </summary>
         /// <param name="pendingHoDApprovals">Account requests awaiting Head of Delegation approval.</param>
-        /// <param name="pendingManagerApprovals">Account requests awaiting Group Manager approval.</param>
-        /// <param name="pendingSupportStaffApprovals">Account requests awaiting Support Staff approval.</param>
+        /// <param name="pendingManagerActivations">Account requests awaiting Group Manager activations.</param>
+        /// <param name="pendingSuperUserActivations">Account requests awaiting Super User activations.</param>
         public PendingAccountsViewModel(
             List<PendingAccountApprovalViewModel> pendingHoDApprovals,
-            List<PendingAccountApprovalViewModel> pendingManagerApprovals,
-            List<PendingAccountApprovalViewModel> pendingSupportStaffApprovals)
+            List<PendingAccountApprovalViewModel> pendingManagerActivations,
+            List<PendingAccountApprovalViewModel> pendingSuperUserActivations)
         {
             PendingHoDApprovals = pendingHoDApprovals;
-            PendingManagerApprovals = pendingManagerApprovals;
-            PendingSupportStaffApprovals = pendingSupportStaffApprovals;
+            PendingManagerActivations = pendingManagerActivations;
+            PendingSuperUserActivations = pendingSuperUserActivations;
         }
 
         /// <summary>
@@ -34,12 +32,12 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets Pending requests for a Group Manager.
         /// </summary>
-        public List<PendingAccountApprovalViewModel> PendingManagerApprovals { get; set; }
+        public List<PendingAccountApprovalViewModel> PendingManagerActivations { get; set; }
 
         /// <summary>
-        /// Gets or sets pending requests for a Support Staff.
+        /// Gets or sets pending requests for a Super User.
         /// </summary>
-        public List<PendingAccountApprovalViewModel> PendingSupportStaffApprovals { get; set; }
+        public List<PendingAccountApprovalViewModel> PendingSuperUserActivations { get; set; }
 
         /// <summary>
         /// Gets or sets the role that has been selected by the approver.

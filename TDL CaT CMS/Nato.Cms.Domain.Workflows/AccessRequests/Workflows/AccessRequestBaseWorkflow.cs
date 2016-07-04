@@ -119,7 +119,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="request">The access request to determine the pending status for.</param>
         /// <param name="group">The group the account is for.</param>
         /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
-        protected abstract Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group);
+        protected abstract AccountStatus GetPendingStatus(IAccessRequest request, Group group);
 
         /// <summary>
         /// Checks if the passed <see cref="Models.User"/> can perform the action required.
@@ -162,7 +162,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 .Where(account =>
                     account.Group.Id == group.Id
                     && account.Role == groupRole
-                    && account.Activated);
+                    && account.Status == AccountStatus.Activated);
 
             // If they are HoD, then we need to also filter by the Participating Entity (i.e.: nationality or NATO body).
             if (groupRole.IsHeadOfDelegation())
@@ -225,7 +225,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="requiredStatus">
         /// The status the account needs to have.
         /// </param>
-        protected void CheckAccountHasStatus(Account.AccountStatus requiredStatus)
+        protected void CheckAccountHasStatus(AccountStatus requiredStatus)
         {
             if (Account.Status != requiredStatus)
             {
@@ -241,7 +241,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         {
             Account.Role = GetNatoOrLimitedRole(User.Nationality, actualRole);
             Account.Approved = true;
-            Account.Status = Account.AccountStatus.AwaitingActivation;
+            Account.Status = AccountStatus.AwaitingActivation;
             UnitOfWork.GetRepository<Account>().Save(Account);
         }
 
@@ -267,9 +267,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                     Account.Group.Name,
                     creationLink);
                 MailHandler.SendMessage(email);
-
-                // Set account to awaiting user creation.
-                Account.Status = Account.AccountStatus.AwaitingUserCreation;
             }
             else
             {
@@ -284,11 +281,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                         "You can now access the group in the CMS.",
                         Account.Group.Name),
                     "Group",
-                    "Index/" + Account.GroupId);
-
-                // Set account to active.
-                Account.Status = Account.AccountStatus.Activated;
+                    "Index/" + Account.Group.Id);
             }
+
+            // Set account to activated.
+            Account.Status = AccountStatus.Activated;
 
             // Save the user and account.
             UnitOfWork.GetRepository<User>().Save(User);

@@ -93,7 +93,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         public override void Activate(User invoker, Role? actualRole = null)
         {
             CheckInvokerCanPerformAction(invoker);
-            CheckAccountHasStatus(Account.AccountStatus.AwaitingActivation);
+            CheckAccountHasStatus(AccountStatus.AwaitingActivation);
 
             ValidateActualRole(actualRole);
             Account.Role = actualRole.Value;
@@ -117,9 +117,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="group">The group the account is for.</param>
         /// <returns>Awaiting Activation.</returns>
         /// <remarks>NHQC3S can only be awaiting activation.</remarks>
-        protected override Account.AccountStatus GetPendingStatus(IAccessRequest request, Group group)
+        protected override AccountStatus GetPendingStatus(IAccessRequest request, Group group)
         {
-            return Account.AccountStatus.AwaitingActivation;
+            return AccountStatus.AwaitingActivation;
         }
 
         /// <summary>
@@ -189,7 +189,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         {
             var accountsToUpdate = UnitOfWork.GetRepository<Account>().Get(
                 account =>
-                    account.Status == Account.AccountStatus.AwaitingActivation
+                    account.Status == AccountStatus.AwaitingActivation
                     && account.Group.Id == Account.Group.Id);
 
             foreach (var account in accountsToUpdate)
