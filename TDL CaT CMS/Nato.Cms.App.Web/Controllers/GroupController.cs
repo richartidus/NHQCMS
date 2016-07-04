@@ -1167,7 +1167,7 @@ namespace Nato.Cms.App.Web.Controllers
             var roleInGroup = GetRepository<Account>().Get(
                 account =>
                     account.User.Id == user.Id
-                    && account.Status == Account.AccountStatus.Activated
+                    && account.Activated
                     && account.Group.Id == groupId).Select(account => account.Role).First();
 
             return roleInGroup;
@@ -1186,7 +1186,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(
                     account =>
                         account.Group.Id == groupId
-                        && account.Status == Account.AccountStatus.Activated)
+                        && account.Activated)
                 .OrderBy(
                     account =>
                         account.User.LastName);
