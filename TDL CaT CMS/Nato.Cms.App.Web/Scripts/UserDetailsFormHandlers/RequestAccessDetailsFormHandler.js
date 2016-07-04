@@ -171,15 +171,21 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
 RequestAccessDetailsFormHandler.prototype.onGroupNationalityChange = function () {
     /// <summary>Event handler for when the Group or Nationality fields are changed. Reloads User Types field from server.</summary>
 
-    var selectedGroup = inputHelpers.getValueAsInt(this.inputFields.group);
-    var selectedNationality = inputHelpers.getValueAsInt(this.inputFields.nationality);
-    this.inputFields.userType.empty();
+    var selectedStatus = inputHelpers.getValueAsInt(this.inputFields.status);
 
-    if (selectedGroup && selectedNationality) {
-        this.getValidUserTypes();
-    }
-    else {
-        inputHelpers.hideInput(this.inputFields.userType);
+    // Only update fields for non-NATO requests (selected nationality does not affect other inputs for NATO users).
+    if (selectedStatus !== Enum.Statuses.NATO) {
+        var selectedGroup = inputHelpers.getValueAsInt(this.inputFields.group);
+        var selectedNationality = inputHelpers.getValueAsInt(this.inputFields.nationality);
+
+        this.inputFields.userType.empty();
+
+        if (selectedGroup && selectedNationality) {
+            this.getValidUserTypes();
+        }
+        else {
+            inputHelpers.hideInput(this.inputFields.userType);
+        }
     }
 }
 
