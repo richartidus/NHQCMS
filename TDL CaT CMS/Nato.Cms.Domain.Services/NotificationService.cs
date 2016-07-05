@@ -272,6 +272,21 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Deletes all notifications for a <see cref="User"/>.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to delete all notifications for.</param>
+        public void DeleteAllNotifications(User user)
+        {
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user));
+            }
+
+            user.Notifications.Clear();
+            _unitOfWork.GetRepository<User>().Save(user);
+        }
+
+        /// <summary>
         /// Gets the collaborators associated with a revision if there is an active collaboration.
         /// </summary>
         /// <param name="draftRevision">The draft revision to get collaborators of.</param>

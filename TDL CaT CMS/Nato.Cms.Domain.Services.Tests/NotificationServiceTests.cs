@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net.Mail;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -165,6 +166,78 @@ namespace Nato.Cms.Domain.Services.Tests
             notificationService.NotifyDraftRejection(document, user, reason);
 
             Assert.IsTrue(_sentMessage.Body.Contains(expectedMessage.Trim()));
+        }
+
+        /// <summary>
+        /// Ensures <see cref="NotificationService.DeleteAllNotifications"/> throws if a null
+        /// <see cref="User"/> is provided.
+        /// </summary>
+        [TestMethod]
+        public void DeleteAllNotifications_NullUser_Throws()
+        {
+            var notificationService = GetNotificationServiceWithMocks();
+
+            try
+            {
+                notificationService.DeleteAllNotifications(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("user", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensure <see cref="NotificationService.DeleteAllNotifications"/> deletes all notifications
+        /// for the passed user.
+        /// </summary>
+        [TestMethod]
+        public void DeleteAllNotifications_UserWithNotifications_DeletesNotifications()
+        {
+            // Create a user which has notifications to delete.
+            var userWithNotifications = UserModels.GetValidUser();
+            userWithNotifications.Notifications = new List<Notification> { NotificationModels.GetValidNotification() };
+
+            // Create the user repository and set-up a callback so we can make sure the user is saved.
+            var mockUserRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
+                new[] { userWithNotifications });
+            var userPassedToSaveMethod = default(User);
+            mockUserRepository
+                .Setup(repository => repository.Save(It.IsAny<User>()))
+                .Callback<User>(passedUser => userPassedToSaveMethod = passedUser);
+
+            // Create unit of work and assign the repository to it.
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(mockUserRepository.Object);
+
+            // Create notification service using unit of work.
+            var notificationService = GetNotificationServiceWithMocks(mockUnitOfWork.Object);
+
+            notificationService.DeleteAllNotifications(userWithNotifications);
+
+            Assert.IsFalse(userPassedToSaveMethod.Notifications.Any());
+        }
+
+        /// <summary>
+        /// Creates a <see cref="NotificationService"/> with mocked services.
+        /// </summary>
+        /// <param name="unitOfWork">
+        /// <see cref="UnitOfWork"/> to use in the service.
+        /// Setting to null will create repositories containing no data.
+        /// </param>
+        /// <returns>Created service.</returns>
+        private static NotificationService GetNotificationServiceWithMocks(UnitOfWork unitOfWork = null)
+        {
+            if (unitOfWork == null)
+            {
+                unitOfWork = UnitOfWorkMocker.MockUnitOfWork().Object;
+            }
+
+            var mailHandler = new Mock<IMailHandler>().Object;
+            var urlService = new Mock<IUrlService>().Object;
+
+            return new NotificationService(unitOfWork, mailHandler, urlService);
         }
 
         /// <summary>
