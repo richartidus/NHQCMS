@@ -11,7 +11,7 @@ using Nato.Cms.Domain.Services.UrlService;
 namespace Nato.Cms.Domain.Services
 {
     /// <summary>
-    /// Helpers for working with notifications.
+    /// Service for working with notifications.
     /// </summary>
     public class NotificationService : INotificationService
     {
@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Services
         private readonly IUrlService m_urlService;
 
         /// <summary>
-        /// Create a service for sending notifications.
+        /// Initializes a new instance of the <see cref="NotificationService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use for database access.</param>
         /// <param name="mailHandler">Mail handler to use when sending emails.</param>
@@ -52,6 +52,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="message">The content of the notification.</param>
         /// <param name="controller">The controller the notification is related to. Used in links.</param>
         /// <param name="action">The action the notification is related to. Used in links.</param>
+        /// <param name="actionId">ID parameter to pass to the action.</param>
         public void SendNotification(
             User user,
             Group source,
@@ -241,6 +242,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="document">The document containing the draft that the user is rejecting.</param>
         /// <param name="userRejectingDraft">The user that is rejecting the draft.</param>
+        /// <param name="reason">Reason the draft was rejected.</param>
         public void NotifyDraftRejection(Document document, User userRejectingDraft, string reason)
         {
             var draftRevision = document.GetUnpublishedRevision();
