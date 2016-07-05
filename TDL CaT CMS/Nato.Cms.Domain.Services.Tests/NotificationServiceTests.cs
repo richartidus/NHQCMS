@@ -195,28 +195,25 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void DeleteAllNotifications_UserWithNotifications_DeletesNotifications()
         {
-            // Create a user which has notifications to delete.
+            // Create a notification to delete and assign to a user.
+            var sampleNotification = NotificationModels.GetValidNotification();
             var userWithNotifications = UserModels.GetValidUser();
-            userWithNotifications.Notifications = new List<Notification> { NotificationModels.GetValidNotification() };
+            userWithNotifications.Notifications = new[] { sampleNotification };
 
-            // Create the user repository and set-up a callback so we can make sure the user is saved.
-            var mockUserRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<User>, User>(
-                new[] { userWithNotifications });
-            var userPassedToSaveMethod = default(User);
-            mockUserRepository
-                .Setup(repository => repository.Save(It.IsAny<User>()))
-                .Callback<User>(passedUser => userPassedToSaveMethod = passedUser);
+            // Create the notification repository so we can call Verify later on.
+            var mockNotificationRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Notification>, Notification>(
+                new[] { sampleNotification });
 
             // Create unit of work and assign the repository to it.
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            mockUnitOfWork.RegisterMockRepository(mockUserRepository.Object);
+            mockUnitOfWork.RegisterMockRepository(mockNotificationRepository.Object);
 
-            // Create notification service using unit of work.
+            // Create notification service and delete the notification.
             var notificationService = GetNotificationServiceWithMocks(mockUnitOfWork.Object);
-
             notificationService.DeleteAllNotifications(userWithNotifications);
 
-            Assert.IsFalse(userPassedToSaveMethod.Notifications.Any());
+            // Make sure the notification was passed to the repository for deletion.
+            mockNotificationRepository.Verify(repository => repository.Delete(sampleNotification.Id));
         }
 
         /// <summary>

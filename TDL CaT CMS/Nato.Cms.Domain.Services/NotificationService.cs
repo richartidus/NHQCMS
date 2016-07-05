@@ -282,8 +282,10 @@ namespace Nato.Cms.Domain.Services
                 throw new ArgumentNullException(nameof(user));
             }
 
-            user.Notifications.Clear();
-            _unitOfWork.GetRepository<User>().Save(user);
+            foreach (var userNotification in user.Notifications.ToList())
+            {
+                _unitOfWork.GetRepository<Notification>().Delete(userNotification.Id);
+            }
         }
 
         /// <summary>
