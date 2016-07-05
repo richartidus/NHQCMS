@@ -18,17 +18,17 @@ namespace Nato.Cms.Domain.Services
         /// <summary>
         /// Mail handler to use when working with mail messages.
         /// </summary>
-        private readonly IMailHandler m_mailHandler;
+        private readonly IMailHandler _mailHandler;
 
         /// <summary>
         /// Unit of Work to use for database operations.
         /// </summary>
-        private readonly UnitOfWork m_unitOfWork;
+        private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
         /// Service to use for generating system URLs.
         /// </summary>
-        private readonly IUrlService m_urlService;
+        private readonly IUrlService _urlService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NotificationService"/> class.
@@ -38,9 +38,9 @@ namespace Nato.Cms.Domain.Services
         /// <param name="urlService">Service for generating system URLs.</param>
         public NotificationService(UnitOfWork unitOfWork, IMailHandler mailHandler, IUrlService urlService)
         {
-            m_unitOfWork = unitOfWork;
-            m_mailHandler = mailHandler;
-            m_urlService = urlService;
+            _unitOfWork = unitOfWork;
+            _mailHandler = mailHandler;
+            _urlService = urlService;
         }
 
         /// <summary>
@@ -73,7 +73,7 @@ namespace Nato.Cms.Domain.Services
                 ActionId = actionId
             };
 
-            m_unitOfWork.GetRepository<Notification>().Save(notification);
+            _unitOfWork.GetRepository<Notification>().Save(notification);
             if (IsRecieveEmailNotificationsOn(user, source))
             {
                 SendNotificationEmail(notification);
@@ -86,7 +86,7 @@ namespace Nato.Cms.Domain.Services
         /// <returns>Returns a <see cref="IMailHandler"/> for sending emails directly to a user</returns>
         public IMailHandler GetEmailHandler()
         {
-            return m_mailHandler;
+            return _mailHandler;
         }
 
         /// <summary>
@@ -377,7 +377,7 @@ namespace Nato.Cms.Domain.Services
             var associatedGroup = draftRevision.Meeting.Group;
 
             // Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
-            var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(
+            var usersInGroup = _unitOfWork.GetRepository<Account>().Get(
                 account =>
                     account.Group.Id == associatedGroup.Id
                     && account.Status == AccountStatus.Activated
@@ -392,7 +392,7 @@ namespace Nato.Cms.Domain.Services
             var associatedGroup = draftRevision.Meeting.Group;
 
             // Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
-            var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(
+            var usersInGroup = _unitOfWork.GetRepository<Account>().Get(
                 account =>
                     account.Group.Id == associatedGroup.Id
                     && account.Status == AccountStatus.Activated)
@@ -413,7 +413,7 @@ namespace Nato.Cms.Domain.Services
             var emailNotificationOn = true;
 
             var groupAccountMatches =
-                m_unitOfWork.GetRepository<Account>()
+                _unitOfWork.GetRepository<Account>()
                     .Get(account => account.User.Id == user.Id && account.Group.Id == group.Id);
 
             if (groupAccountMatches.Any())
@@ -430,16 +430,16 @@ namespace Nato.Cms.Domain.Services
         /// <param name="notification">The notification to email.</param>
         private void SendNotificationEmail(Notification notification)
         {
-            var email = m_mailHandler.NewMailMessageFromSystem(
+            var email = _mailHandler.NewMailMessageFromSystem(
                 notification.User.Email,
                 notification.User.AdditionalEmail);
             email.Subject = "New CMS Notification";
             email.Body = notification.Message
                          + Environment.NewLine + Environment.NewLine
                          + "Use the following link to open this notification in the CMS:  "
-                         + m_urlService.GetAbsoluteUrl("Notification", "Open", new { id = notification.Id });
+                         + _urlService.GetAbsoluteUrl("Notification", "Open", new { id = notification.Id });
 
-            m_mailHandler.SendMessage(email);
+            _mailHandler.SendMessage(email);
         }
     }
 }
