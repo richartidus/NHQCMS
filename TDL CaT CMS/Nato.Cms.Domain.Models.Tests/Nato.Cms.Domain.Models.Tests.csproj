@@ -108,6 +108,7 @@
     <Compile Include="MockModels\NationModels.cs" />
     <Compile Include="MockModels\NatoBodyModels.cs" />
     <Compile Include="MockModels\NatoRankTitleModels.cs" />
+    <Compile Include="MockModels\NotificationModels.cs" />
     <Compile Include="MockModels\OfficeSymbolModels.cs" />
     <Compile Include="MockModels\ReleasabilityModels.cs" />
     <Compile Include="MockModels\RevisionModels.cs" />
