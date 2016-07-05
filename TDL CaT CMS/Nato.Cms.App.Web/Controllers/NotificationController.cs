@@ -1,8 +1,11 @@
 ﻿using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -13,15 +16,25 @@ namespace Nato.Cms.App.Web.Controllers
     public class NotificationController : CmsController
     {
         /// <summary>
+        /// Service to use when working with <see cref="Notification"/> entities.
+        /// </summary>
+        private readonly NotificationService _notificationService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="NotificationController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
+        /// <param name="mailHandler">Handler to send mail messages with.</param>
+        /// <param name="urlService">Service for resolving URLs to the application.</param>
         public NotificationController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            IMailHandler mailHandler,
+            IUrlService urlService)
             : base(logger, unitOfWork)
         {
+            _notificationService = new NotificationService(unitOfWork, mailHandler, urlService);
         }
 
         /// <summary>
@@ -109,6 +122,18 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return action;
+        }
+
+        /// <summary>
+        /// Deletes all notifications for the currently logged in user.
+        /// </summary>
+        /// <returns>Redirect to the index page.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult DeleteAll()
+        {
+            _notificationService.DeleteAllNotifications(GetCurrentUser());
+            return RedirectToAction("Index");
         }
     }
 }
