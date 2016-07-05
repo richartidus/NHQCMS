@@ -272,6 +272,24 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Gets the collaborators associated with a revision if there is an active collaboration.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to get collaborators of.</param>
+        /// <returns>Enumerable of users that are collaborators, or empty enumerable if there is no active collaboration.</returns>
+        private static IEnumerable<User> GetDraftCollaborators(Revision draftRevision)
+        {
+            IEnumerable<User> collaborators = new List<User>();
+
+            if (draftRevision.ActiveCollaboration != null)
+            {
+                collaborators = draftRevision.ActiveCollaboration.Collaborators.Select(
+                    collaborator => collaborator.User);
+            }
+
+            return collaborators;
+        }
+
+        /// <summary>
         /// Gets an enumerable of users that need to be notified about changes to the passed draft.
         /// </summary>
         /// <param name="draftRevision">The draft revision to notify users about.</param>
@@ -347,24 +365,6 @@ namespace Nato.Cms.Domain.Services
             draftUsers.AddRange(GetDraftCollaborators(draftRevision));
 
             return draftUsers;
-        }
-
-        /// <summary>
-        /// Gets the collaborators associated with a revision if there is an active collaboration.
-        /// </summary>
-        /// <param name="draftRevision">The draft revision to get collaborators of.</param>
-        /// <returns>Enumerable of users that are collaborators, or empty enumerable if there is no active collaboration.</returns>
-        private static IEnumerable<User> GetDraftCollaborators(Revision draftRevision)
-        {
-            IEnumerable<User> collaborators = new List<User>();
-
-            if (draftRevision.ActiveCollaboration != null)
-            {
-                collaborators = draftRevision.ActiveCollaboration.Collaborators.Select(
-                    collaborator => collaborator.User);
-            }
-
-            return collaborators;
         }
 
         /// <summary>
