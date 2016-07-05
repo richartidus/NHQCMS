@@ -6,16 +6,16 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.App.Web.Tests.TestShared;
-using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -140,7 +140,7 @@ namespace Nato.Cms.App.Web.Tests
             sampleAccount.SetupGet(account => account.Group).Returns(sampleGroup);
             sampleAccount.Object.Role = Role.NatoHeadOfDelegation;
             sampleAccount.SetupGet(account => account.User).Returns(new User(2));
-            sampleAccount.Object.Status = Account.AccountStatus.Activated;
+            sampleAccount.Object.Status = AccountStatus.Activated;
             sampleAccount.Object.User.Nationality = mockNationRepo.Object.Get(1);
             sampleAccount.Object.RecieveEmailNotifications = false;
             sampleGroup.Accounts = new List<Account> { sampleAccount.Object };

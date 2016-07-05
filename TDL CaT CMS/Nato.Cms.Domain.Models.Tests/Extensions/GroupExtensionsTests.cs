@@ -88,7 +88,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
                 mockUser.SetupGet(user => user.Nationality).Returns(expectedNationality);
                 var sampleHodAccount = new Account
                 {
-                    Status = Account.AccountStatus.Activated,
+                    Status = AccountStatus.Activated,
                     Role = Role.NatoHeadOfDelegation,
                     User = mockUser.Object
                 };
@@ -102,14 +102,14 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
 
         /// <summary>
         /// Ensures that <see cref="GroupExtensions.GetDocumentOwnersWithActiveHods"/> returns an
-        /// empty list when the Head of Delegations are deactivated.
+        /// empty list when the Head of Delegations are awaiting approval.
         /// </summary>
         [TestMethod]
         public void GetNationsWithActiveHod_GivenGroupWithInactiveHods_IgnoresInactive()
         {
             var sampleHodAccount = AccountModels.GetValidAccount();
             sampleHodAccount.Role = Role.NatoHeadOfDelegation;
-            sampleHodAccount.Status = Account.AccountStatus.Deactivated;
+            sampleHodAccount.Status = AccountStatus.AwaitingApproval;
             var sampleGroup = GroupModels.GetValidCapabilityTeam();
             sampleGroup.Accounts = new[] { sampleHodAccount };
 
@@ -131,7 +131,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             {
                 new Account
                 {
-                    Status = Account.AccountStatus.Activated,
+                    Status = AccountStatus.Activated,
                     Role = Role.GroupManager,
                     User = groupManagerUser
                 }
@@ -240,7 +240,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         {
             var group = GroupModels.GetValidCapabilityTeam();
             var account = AccountModels.GetValidAccount(Role.GroupManager);
-            account.Status = Account.AccountStatus.AwaitingActivation;
+            account.Status = AccountStatus.AwaitingActivation;
             group.Accounts = new List<Account> { account };
 
             Assert.IsFalse(group.HasActiveGroupManager());

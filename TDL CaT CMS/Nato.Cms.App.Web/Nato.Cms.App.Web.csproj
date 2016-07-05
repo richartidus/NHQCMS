@@ -665,7 +665,6 @@
     <Compile Include="Controllers\MovementsController.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute.cs" />
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute.cs" />
-    <Compile Include="Helpers\AccountHelper.cs" />
     <Compile Include="Helpers\WebEnumHelper.cs" />
     <Compile Include="Helpers\HomeViewHelper.cs" />
     <Compile Include="Models\AddResponseViewModel.cs" />

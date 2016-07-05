@@ -227,7 +227,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void Activate_InvalidStatus_Throws()
         {
             var accountToActivate = AccountModels.GetValidAccount(Role.GroupManager);
-            accountToActivate.Status = Account.AccountStatus.Activated;
+            accountToActivate.Status = AccountStatus.Activated;
 
             var workflowMocks = GetNhqc3sWorkflowWithMocks(accountToActivate);
 
@@ -250,7 +250,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void Activate_NullActualRole_Throws()
         {
             var account = AccountModels.GetValidAccount(Role.GroupManager);
-            account.Status = Account.AccountStatus.AwaitingActivation;
+            account.Status = AccountStatus.AwaitingActivation;
             var workflowMocks = GetNhqc3sWorkflowWithMocks(account);
 
             try
@@ -272,12 +272,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void Activate_InvalidActualRole_Throws()
         {
             var account = AccountModels.GetValidAccount(Role.GroupManager);
-            account.Status = Account.AccountStatus.AwaitingActivation;
+            account.Status = AccountStatus.AwaitingActivation;
             var workflowMocks = GetNhqc3sWorkflowWithMocks(account);
 
             try
             {
-                workflowMocks.Workflow.Activate(UserModels.GetValidUser(), Role.Administrator);
+                workflowMocks.Workflow.Activate(UserModels.GetValidUser(), Role.GroupManager);
                 Assert.Fail($"{nameof(ArgumentException)} not thrown.");
             }
             catch (ArgumentException argumentException)
@@ -297,7 +297,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var requestedAccount = AccountModels.GetValidAccountMock(Role.GroupManager);
             requestedAccount.Setup(account => account.User).Returns(nhqc3sUser);
-            requestedAccount.Object.Status = Account.AccountStatus.AwaitingActivation;
+            requestedAccount.Object.Status = AccountStatus.AwaitingActivation;
 
             var workflowMocks = GetNhqc3sWorkflowWithMocks(requestedAccount.Object);
 
@@ -315,7 +315,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             // Create an existing account which will be redirected to the newly activated manager later on.
             var existingRequestedAccount = AccountModels.GetValidAccount(Role.GroupManager);
-            existingRequestedAccount.Status = Account.AccountStatus.AwaitingActivation;
+            existingRequestedAccount.Status = AccountStatus.AwaitingActivation;
 
             // Create a group and add the account above to it.
             var targetGroup = GroupModels.GetValidCapabilityTeam();
@@ -332,7 +332,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var requestedAccount = AccountModels.GetValidAccountMock(Role.GroupManager);
             requestedAccount.Setup(account => account.User).Returns(nhqc3sUser);
             requestedAccount.Setup(account => account.Group).Returns(targetGroup);
-            requestedAccount.Object.Status = Account.AccountStatus.AwaitingActivation;
+            requestedAccount.Object.Status = AccountStatus.AwaitingActivation;
 
             // Create the super user that will activate the account.
             var invoker = UserModels.GetValidUser();
@@ -403,7 +403,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 new Account
                 {
                     Role = Role.GroupManager,
-                    Status = Account.AccountStatus.Activated,
+                    Status = AccountStatus.Activated,
                     User = managerUser
                 }
             };

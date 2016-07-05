@@ -1,11 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Moq;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.App.Web.Tests.Helpers
 {
@@ -112,11 +112,9 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         {
             return new Account
             {
-                UserId = GetSampleLoggedInUser().Id,
-                GroupId = GetSampleTdlCatGroup().Id,
                 User = GetSampleLoggedInUser(),
                 Group = GetSampleTdlCatGroup(),
-                Status = Account.AccountStatus.Activated
+                Status = AccountStatus.Activated
             };
         }
     }

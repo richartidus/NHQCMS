@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Web.Security;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.UserService.AspNet
 {
@@ -56,7 +56,6 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
                 _cmsUser.AspNetMembershipId = new Guid(membershipUser.ProviderUserKey.ToString());
                 _userRepository.Save(_cmsUser);
                 ClearCreationToken();
-                ActivateAccountsAwaitingUserCreation();
             }
             else
             {
@@ -65,21 +64,6 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet
             }
 
             return membershipUser;
-        }
-
-        /// <summary>
-        /// Sets all accounts for the user with the status AwaitingUserCreation to Activated.
-        /// </summary>
-        private void ActivateAccountsAwaitingUserCreation()
-        {
-            var accountsToBeActivated = _cmsUser.GetAccountsWithStatus(Account.AccountStatus.AwaitingUserCreation);
-
-            foreach (var account in accountsToBeActivated)
-            {
-                account.Status = Account.AccountStatus.Activated;
-            }
-
-            _userRepository.Save(_cmsUser);
         }
 
         /// <summary>

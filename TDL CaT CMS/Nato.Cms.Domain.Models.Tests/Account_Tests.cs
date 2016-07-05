@@ -115,7 +115,7 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <returns>An account that is awaiting approval.</returns>
         private static Account GetAccountAwaitingApproval()
         {
-            return new Account { Status = Account.AccountStatus.AwaitingApproval };
+            return new Account { Status = AccountStatus.AwaitingApproval };
         }
     }
 }

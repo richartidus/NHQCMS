@@ -109,7 +109,12 @@ RequestAccessDetailsFormHandler.prototype.updateOfficeSymbolDropdown = function 
         .not('option[value=""]') // To keep blank first option.
         .not(function () {
             // To keep options associated with the selected agency.
-            var natoAgencyIds = $(this).data('nato-agencies').split(';');
+            var natoAgencyIds = [];
+            var natoAgenciesData = $(this).data('nato-agencies');
+            if (natoAgenciesData) {
+                natoAgencyIds = String(natoAgenciesData).split(';');
+            }
+
             return $.inArray(selectedAgencyId.toString(), natoAgencyIds) !== -1;
         })
         .remove();
@@ -144,8 +149,7 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
     switch (selectedStatus) {
         case Enum.Statuses.National:
             inputsToRequire = [
-                this.inputFields.group,
-                this.inputFields.userType
+                this.inputFields.group
             ];
             break;
         case Enum.Statuses.NATO:
@@ -155,8 +159,7 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
             break;
         case Enum.Statuses.Industry:
             inputsToRequire = [
-                this.inputFields.group,
-                this.inputFields.userType
+                this.inputFields.group
             ];
             break;
     }
@@ -171,16 +174,7 @@ RequestAccessDetailsFormHandler.prototype.onStatusChange = function () {
 RequestAccessDetailsFormHandler.prototype.onGroupNationalityChange = function () {
     /// <summary>Event handler for when the Group or Nationality fields are changed. Reloads User Types field from server.</summary>
 
-    var selectedGroup = inputHelpers.getValueAsInt(this.inputFields.group);
-    var selectedNationality = inputHelpers.getValueAsInt(this.inputFields.nationality);
-    this.inputFields.userType.empty();
-
-    if (selectedGroup && selectedNationality) {
-        this.getValidUserTypes();
-    }
-    else {
-        inputHelpers.hideInput(this.inputFields.userType);
-    }
+    this.getValidUserTypes();
 }
 
 RequestAccessDetailsFormHandler.prototype.onNatoOrganisationChange = function () {
@@ -192,8 +186,7 @@ RequestAccessDetailsFormHandler.prototype.onNatoOrganisationChange = function ()
     if (selectedOrganisation === Enum.NatoOrganisations.NHQC3S) {
         inputsToHide = [
             this.inputFields.officeSymbol,
-            this.inputFields.group,
-            this.inputFields.userType
+            this.inputFields.group
         ];
         inputHelpers.showAndRequireInput(this.inputFields.associatedBody);
         inputHelpers.showAndRequireInput(this.inputFields.position);
@@ -201,29 +194,24 @@ RequestAccessDetailsFormHandler.prototype.onNatoOrganisationChange = function ()
         inputsToHide = [this.inputFields.associatedBody];
         inputHelpers.showInput(this.inputFields.officeSymbol, false);
         inputHelpers.showAndRequireInput(this.inputFields.group);
-        inputHelpers.showAndRequireInput(this.inputFields.userType);
     } else {
         inputsToHide = [
             this.inputFields.associatedBody,
             this.inputFields.officeSymbol,
-            this.inputFields.group,
-            this.inputFields.userType
+            this.inputFields.group
         ];
     }
 
     inputHelpers.hideInputs(inputsToHide);
 
     this.updateOfficeSymbolDropdown(selectedOrganisation);
+    this.getValidUserTypes();
 }
 
 RequestAccessDetailsFormHandler.prototype.onAssociatedBodyChange = function () {
     /// <summary>Event handler for when the Support Staff field is changed. Shows other inputs depending on selection.</summary>
 
-    var selectedSupportStaff = inputHelpers.getValueAsInt(this.inputFields.associatedBody);
-    this.inputFields.userType.empty();
-    if (!isNaN(selectedSupportStaff)) {
-        this.getValidUserTypes();
-    }
+    this.getValidUserTypes();
 }
 
 RequestAccessDetailsFormHandler.prototype.onAssociatedBodyHide = function () {
@@ -237,6 +225,9 @@ RequestAccessDetailsFormHandler.prototype.onAssociatedBodyHide = function () {
 // =======================================
 RequestAccessDetailsFormHandler.prototype.getValidUserTypes = function () {
     /// <summary>Retrieve the valid user types for the request via AJAX.</summary>
+
+    inputHelpers.hideInput(this.inputFields.userType);
+    this.inputFields.userType.empty();
 
     var containingForm = this.inputFields.userType.closest('form');
 
@@ -253,8 +244,11 @@ RequestAccessDetailsFormHandler.prototype.getValidUserTypesDoneCallback = functi
     /// <param name="json">Data returned from the server.</param>
 
     if (json.Success) {
-        this.repopulateSelectList(this.inputFields.userType, json.Values);
-        inputHelpers.showInput(this.inputFields.userType);
+        // Only repopulate / show if some user types are returned.
+        if (json.Values.length !== 0) {
+            this.repopulateSelectList(this.inputFields.userType, json.Values);
+            inputHelpers.showAndRequireInput(this.inputFields.userType);
+        }
     } else {
         alert('An error has occurred. Please refresh the page and try again.');
     }

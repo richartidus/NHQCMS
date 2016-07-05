@@ -41,7 +41,7 @@ namespace Nato.Cms.Domain.Services.GroupServices
                 User = user,
                 Group = group,
                 Role = Role.GroupManager,
-                Status = Account.AccountStatus.Activated,
+                Status = AccountStatus.Activated,
                 RecieveEmailNotifications = true
             };
 

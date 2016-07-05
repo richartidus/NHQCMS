@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -13,147 +12,99 @@ namespace Nato.Cms.Domain.Models
     public class Account : DataStoreEntityBase
     {
         /// <summary>
-        /// Possible account statuses.
-        /// </summary>
-        public enum AccountStatus
-        {
-            [Display(Name = "Awaiting Head of Delegation Approval")]
-            AwaitingApproval = 0,
-
-            [Display(Name = "Awaiting Manager Activation")]
-            AwaitingActivation = 1,
-
-            [Display(Name = "Awaiting User Registration")]
-            AwaitingUserCreation = 2, // Used when user needs to create/verify their account via email link
-
-            Activated = 3,
-
-            Deactivated = 4,
-
-            [Display(Name = "Awaiting Support Staff Activation")]
-            AwaitingSupportStaffActivation = 6,
-        }
-
-        /// <summary>
-        /// Member variable for <see cref="Activated"/> property.
-        /// </summary>
-        private bool m_activated = false;
-
-        /// <summary>
-        /// Member variable for <see cref="Approved"/> property.
-        /// </summary>
-        private bool m_approved = false;
-
-        /// <summary>
         /// Member variable for <see cref="RequestReason"/> property.
         /// </summary>
-        private string m_requestReason = null;
-
-        /// <summary>
-        /// Member variable for <see cref="Role"/> property.
-        /// </summary>
-        private Role m_Role = default(Role);
+        private string _requestReason = null;
 
         /// <summary>
         /// Member variable for <see cref="Status"/> property.
         /// </summary>
-        private AccountStatus m_Status = AccountStatus.Deactivated;
+        private AccountStatus _status = AccountStatus.AwaitingApproval;
 
         /// <summary>
-        /// Creates a new Account.
+        /// Initializes a new instance of the <see cref="Account"/> class.
         /// </summary>
         public Account()
         {
         }
 
         /// <summary>
-        /// Creates a new Account using the passed database id.
+        /// Initializes a new instance of the <see cref="Account"/> class.
         /// </summary>
-        /// <param name="id">The database ID for the account.</param>
+        /// <param name="id">The database identifier for the account.</param>
         public Account(int id)
             : base(id)
         {
         }
 
         /// <summary>
-        /// Id of the user the account is for. Used by EF for navigation.
+        /// Gets or sets the <see cref="User"/> identifier this <see cref="Account"/> belongs to.
         /// </summary>
-        public int UserId { get; set; }
+        /// <remarks>Used for column annotations only.</remarks>
+        public int UserId { get; protected set; }
 
         /// <summary>
-        /// The user this account belongs to.
+        /// Gets or sets the navigation property of the <see cref="User"/> this <see cref="Account"/> belongs to.
         /// </summary>
         public virtual User User { get; set; }
 
         /// <summary>
-        /// Id of the group the account is for. Used by EF for navigation.
+        /// Gets or sets the <see cref="Group"/> identifier this <see cref="Account"/> belongs to.
         /// </summary>
-        public int GroupId { get; set; }
+        /// <remarks>Used for column annotations only.</remarks>
+        public int GroupId { get; protected set; }
 
         /// <summary>
-        /// The group this account belongs to.
+        /// Gets or sets the navigation property of the <see cref="Group"/> this <see cref="Account"/> belongs to.
         /// </summary>
         public virtual Group Group { get; set; }
 
         /// <summary>
-        /// The status of the users account for this group.
-        /// When changing to a status that is not a request the RequestReason property will be set to null.
+        /// Gets or sets the status of the <see cref="Account"/> for this group.
+        /// When changing to a status that is not a request the <see cref="RequestReason"/> property will be set to null.
         /// </summary>
         public AccountStatus Status
         {
             get
             {
-                return m_Status;
+                return _status;
             }
 
             set
             {
-                m_Status = value;
-                if (!AccountIsRequest())
+                _status = value;
+
+                if (AccountIsRequest() == false)
                 {
-                    m_requestReason = null;
+                    _requestReason = null;
                 }
             }
         }
 
         /// <summary>
-        /// The role of the user within the group.
+        /// Gets or sets the role of the <see cref="Account"/> within the group.
         /// </summary>
-        public Role Role
-        {
-            get { return m_Role; }
-            set { m_Role = value; }
-        }
+        public Role Role { get; set; }
 
         /// <summary>
-        /// Whether this account has been approved by the group Head of Delegation.
+        /// Gets or sets a value indicating whether this <see cref="Account"/> has been approved by the group's Head of Delegation.
         /// </summary>
-        public bool Approved
-        {
-            get { return m_approved; }
-            set { m_approved = value; }
-        }
+        public bool Approved { get; set; }
 
         /// <summary>
-        /// Gets a value indicating whether this account has been activated.
-        /// </summary>
-        public bool Activated => Status == AccountStatus.Activated
-            || Status == AccountStatus.AwaitingUserCreation;
-
-        /// <summary>
-        /// The users reason for requesting access to the group.
+        /// Gets or sets the <see cref="Account"/> reason for requesting access to the group.
         /// Set to null if account has been activated.
         /// </summary>
         public string RequestReason
         {
             get
             {
-                return m_requestReason;
+                return _requestReason;
             }
 
             set
             {
-                if (!AccountIsRequest() && value != null)
+                if (AccountIsRequest() == false && value != null)
                 {
                     throw new InvalidStatusException(
                         "Request reason can only be set on accounts that are pending approval/activation.");
@@ -165,17 +116,17 @@ namespace Nato.Cms.Domain.Models
                         "Request reason cannot be null/whitespace for accounts pending approval/activation.");
                 }
 
-                m_requestReason = value.TrimIfNotNull();
+                _requestReason = value.TrimIfNotNull();
             }
         }
 
         /// <summary>
-        /// Whether user wants to receive notifications from this
+        /// Gets or sets a value indicating whether <see cref="Account"/> wants to receive notifications.
         /// </summary>
         public bool RecieveEmailNotifications { get; set; }
 
         /// <summary>
-        /// Account specific permissions that are granted in addition to permissions from the account's Role.
+        /// Gets or sets <see cref="Account"/> specific permissions that are granted in addition to permissions from the <see cref="Account"/>'s <see cref="Role"/>.
         /// </summary>
         public virtual ICollection<AccountPermission> AccountPermissions { get; set; }
 
@@ -185,9 +136,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>True if the account is non-active and a request, false otherwise.</returns>
         public bool AccountIsRequest()
         {
-            return Status == AccountStatus.AwaitingApproval ||
-                   Status == AccountStatus.AwaitingActivation ||
-                   Status == AccountStatus.AwaitingSupportStaffActivation;
+            return Status == AccountStatus.AwaitingApproval || Status == AccountStatus.AwaitingActivation;
         }
     }
 }

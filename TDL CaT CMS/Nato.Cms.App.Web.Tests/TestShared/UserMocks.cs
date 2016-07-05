@@ -2,10 +2,10 @@
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using Moq;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Tests.TestShared
 {
@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// <returns>Mock group repository containing a mocked group.</returns>
         public static Mock<GenericRepository<Group>> GetMockGroupRepoWithGroup(
             bool includeUserInGroup,
-            Role accountRole = Role.Administrator)
+            Role accountRole = Role.GroupManager)
         {
             var mockGroup = GetMockGroup();
             if (includeUserInGroup)
@@ -109,13 +109,13 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// Gets a mock account.
         /// </summary>
         /// <returns>Mock account for a mock user.</returns>
-        public static Account GetMockAccount(Role mockRole = Role.Administrator)
+        public static Account GetMockAccount(Role mockRole = Role.GroupManager)
         {
             var mockAccount = new Account(1)
             {
                 User = GetMockUser(),
                 Approved = true,
-                Status = Account.AccountStatus.Activated,
+                Status = AccountStatus.Activated,
                 Role = mockRole
             };
 
