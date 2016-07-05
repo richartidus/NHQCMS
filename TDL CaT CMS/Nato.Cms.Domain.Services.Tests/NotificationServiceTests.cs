@@ -1,17 +1,16 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
-using Nato.Cms.Common.Mail;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Tests.MockModels;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Net.Mail;
-using Nato.Cms.Domain.Repositories.Tests;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
+using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.UrlService;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
