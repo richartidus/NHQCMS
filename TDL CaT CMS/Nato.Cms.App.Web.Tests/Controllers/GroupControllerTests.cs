@@ -23,7 +23,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Tests for the Group controller.
     /// </summary>
     [TestClass]
-    public class GroupController_Tests
+    public class GroupControllerTests
     {
         /// <summary>
         /// Makes sure the JoinList action returns the correct view and model.

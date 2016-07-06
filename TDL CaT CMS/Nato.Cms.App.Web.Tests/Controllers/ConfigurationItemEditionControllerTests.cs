@@ -13,7 +13,7 @@ using Nato.Cms.Logging;
 namespace Nato.Cms.App.Web.Tests.Controllers
 {
     [TestClass]
-    public class ConfigurationItemEditionController_Tests
+    public class ConfigurationItemEditionControllerTests
     {
         /// <summary>
         /// Sample custodian unit tests can utilise

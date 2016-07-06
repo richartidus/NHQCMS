@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Tests for the Navigation controller.
     /// </summary>
     [TestClass]
-    public class NavigationController_Tests
+    public class NavigationControllerTests
     {
         /// <summary>
         /// Ensures the SideBar action returns a partial view containing the sidebar.

@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Tests for <see cref="ReleasabilityController"/>
     /// </summary>
     [TestClass]
-    public class ReleasabilityController_Tests
+    public class ReleasabilityControllerTests
     {
         /// <summary>
         /// Ensure the correct view is loaded for Index

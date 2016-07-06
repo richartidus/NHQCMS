@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Each new unit of functionality should be in it's own region.
     /// </summary>
     [TestClass]
-    public class AgendaController_Tests
+    public class AgendaControllerTests
     {
         /// <summary>
         /// We expect the Agenda to display the number of the meeting. This is not

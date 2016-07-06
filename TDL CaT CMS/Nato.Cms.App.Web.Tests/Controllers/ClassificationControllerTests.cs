@@ -14,7 +14,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Tests for <see cref="ClassificationController"/>
     /// </summary>
     [TestClass]
-    public class ClassificationController_Tests
+    public class ClassificationControllerTests
     {
         /// <summary>
         /// Ensure the correct view is loaded for Index

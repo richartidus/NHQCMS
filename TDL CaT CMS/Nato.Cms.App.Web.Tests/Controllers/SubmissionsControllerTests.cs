@@ -16,7 +16,7 @@ using Nato.Cms.Logging;
 namespace Nato.Cms.App.Web.Tests.Controllers
 {
     [TestClass]
-    public class SubmissionsController_Tests
+    public class SubmissionsControllerTests
     {
         /// <summary>
         /// A Mocked user to return <see cref="ImsDocument"/> for

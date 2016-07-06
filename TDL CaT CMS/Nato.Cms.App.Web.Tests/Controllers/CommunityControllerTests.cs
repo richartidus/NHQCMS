@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Tests for <see cref="CommunityController"/>
     /// </summary>
     [TestClass]
-    public class CommunityController_Tests
+    public class CommunityControllerTests
     {
         /// <summary>
         /// Ensure the correct view is loaded for Index

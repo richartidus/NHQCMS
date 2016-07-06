@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Unit tests for the <see cref="ConfigurationItemController"/>
     /// </summary>
     [TestClass]
-    public class ConfigurationItemController_Tests
+    public class ConfigurationItemControllerTests
     {
         /// <summary>
         /// Number of times the save method of the sample nation repository has been called

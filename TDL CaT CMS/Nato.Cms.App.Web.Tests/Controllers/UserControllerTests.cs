@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Tests for the user controller class.
     /// </summary>
     [TestClass]
-    public class UserController_Tests
+    public class UserControllerTests
     {
         /// <summary>
         /// The name of the Update view.

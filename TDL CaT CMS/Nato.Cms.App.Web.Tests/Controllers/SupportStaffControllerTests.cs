@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Tests for the SupportStaff controller.
     /// </summary>
     [TestClass]
-    public class SupportStaffController_Tests
+    public class SupportStaffControllerTests
     {
         /// <summary>
         /// Make sure the index view is correctly loaded.

@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Unit tests for <see cref="CollaborationController"/>.
     /// </summary>
     [TestClass]
-    public class CollaborationController_Tests : DocumentsServiceBase
+    public class CollaborationControllerTests : DocumentsServiceBase
     {
         private bool callback;
 

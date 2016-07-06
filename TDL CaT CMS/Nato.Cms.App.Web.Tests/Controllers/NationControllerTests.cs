@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Tests for the <see cref="NationController"/>
     /// </summary>
     [TestClass]
-    public class NationController_Tests
+    public class NationControllerTests
     {
         /// <summary>
         /// Number of times the save method of the sample nation repository has been called

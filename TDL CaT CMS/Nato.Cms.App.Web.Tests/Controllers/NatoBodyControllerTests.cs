@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Tests for the <see cref="NatoBodyController"/>
     /// </summary>
     [TestClass]
-    public class NatoBodyController_Tests
+    public class NatoBodyControllerTests
     {
         /// <summary>
         /// View model used within tests

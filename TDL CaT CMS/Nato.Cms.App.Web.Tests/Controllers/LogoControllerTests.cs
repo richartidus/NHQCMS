@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Unit Tests for <see cref="LogoController"/>
     /// </summary>
     [TestClass]
-    public class LogoController_Tests
+    public class LogoControllerTests
     {
         /// <summary>
         /// Get an image as a byte array

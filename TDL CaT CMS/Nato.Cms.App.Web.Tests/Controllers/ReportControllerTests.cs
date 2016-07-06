@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Unit tests for the <see cref="ReportController"/>.
     /// </summary>
     [TestClass]
-    public class ReportController_Tests
+    public class ReportControllerTests
     {
         /// <summary>
         /// There should be a method that returns a JSON representation of all the

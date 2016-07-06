@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
     /// Tests for the Request Access controller.
     /// </summary>
     [TestClass]
-    public class RequestAccessController_Tests
+    public class RequestAccessControllerTests
     {
         /// <summary>
         /// Makes sure that the Index Get action returns the request access form.
