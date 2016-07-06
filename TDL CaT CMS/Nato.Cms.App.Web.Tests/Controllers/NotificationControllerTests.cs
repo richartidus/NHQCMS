@@ -1,6 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
+using Nato.Cms.App.Web.Models.Notifications;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
@@ -50,7 +51,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Ensure <see cref="NotificationController.Delete(Notification)"/> throws if the current <see cref="User"/>
+        /// Ensure <see cref="NotificationController.Delete(DeleteNotificationViewModel)"/> throws if the current <see cref="User"/>
         /// is attempting to delete a <see cref="Notification"/> for a different <see cref="User"/>.
         /// </summary>
         [TestMethod]
@@ -69,7 +70,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             try
             {
-                notificationController.Delete(NotificationModels.GetValidNotification());
+                notificationController.Delete(new DeleteNotificationViewModel(NotificationModels.GetValidNotification()));
                 Assert.Fail($"{nameof(BasePermissionException)} not thrown.");
             }
             catch (BasePermissionException)
