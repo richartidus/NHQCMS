@@ -13,7 +13,10 @@
         {
             const int validNotificationId = 1;
 
-            return new Notification(validNotificationId);
+            return new Notification(validNotificationId)
+            {
+                User = UserModels.GetValidUser()
+            };
         }
     }
 }
