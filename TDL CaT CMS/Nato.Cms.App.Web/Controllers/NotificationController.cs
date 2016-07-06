@@ -121,7 +121,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(DeleteNotificationViewModel model)
+        public RedirectToRouteResult Delete(DeleteNotificationViewModel model)
         {
             var notificationToDelete = UnitOfWork.GetRepository<Notification>().Get(model.Id);
             RequireNotificationIsForCurrentUser(notificationToDelete);
@@ -137,7 +137,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to the index page.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult DeleteAll()
+        public RedirectToRouteResult DeleteAll()
         {
             _notificationService.DeleteAllForUser(GetCurrentUser());
             return RedirectToAction("Index");
