@@ -9,12 +9,12 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.NTDLIP.Models;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.NTDLIP;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.NTDLIP.Controllers
 {
@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
     /// Controller responsible NTDLIP main view
     /// </summary>
     [OutputCache(NoStore = true, Duration = 0, VaryByParam = "None")]
-    [RequireTdlCatPermission(Permission.NtdlipViewExport)]
+    [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
     public class PlatformController : CmsController
     {
         public PlatformController(
@@ -96,7 +96,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Model with data</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         [ValidateAjaxAntiForgeryToken]
         public ActionResult Edit(PlatformDetailsViewModel model)
         {
@@ -285,7 +285,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         [HttpPost]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         [ValidateAjaxAntiForgeryToken]
         public void Delete(PlatformDetailsViewModel model)
         {
@@ -323,7 +323,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="modelId">Model to add the data link to</param>
         /// <returns>View for the new data link</returns>
         [HttpPost]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         [ValidateAjaxAntiForgeryToken]
         [TdlCatGroupSideBar]
         public PartialViewResult AddLink(PlatformDetailsViewModel model)
@@ -417,7 +417,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">Model containing the data link implementation id</param>
         /// <param name="dataLinkId">Data link Id of the data link to delete</param>
         /// <returns>View of Platform Details</returns>
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         [HttpPost]
         [TdlCatGroupSideBar]
         [ValidateAjaxAntiForgeryToken]
@@ -457,7 +457,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>View for creating a new platform</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         public ActionResult New()
         {
             var viewModel = NewPlatformDetailsViewModel();
@@ -485,7 +485,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>View after saving</returns>
         [HttpPost]
         [TdlCatGroupSideBar]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         [ValidateAntiForgeryToken]
         public ActionResult New(PlatformDetailsViewModel model)
         {
@@ -537,7 +537,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="dataLinkRef">A guid of a data link</param>
         /// <returns>Partial view result containing new model data</returns>
         [HttpPost]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         [ValidateAjaxAntiForgeryToken]
         public PartialViewResult SaveLink(PlatformDetailsViewModel model, string linkId)
         {
@@ -589,7 +589,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="platformId">Platform ID to retrieve platform</param>
         /// <returns>Partial View or HTTP Not Found</returns>
         [HttpGet]
-        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
         [TdlCatGroupSideBar]
         public ActionResult ViewDetails(int platformId)
         {
@@ -647,18 +647,6 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         }
 
         /// <summary>
-        /// Return a boolean value as to whether the System User is a Head of Delegation within a certain group
-        /// </summary>
-        /// <param name="user">System User to check for role</param>
-        /// <param name="group">Group to check for role in</param>
-        /// <returns>Boolean value as to whehter the System User is a Head of Delegatation within the provided group</returns>
-        private bool UserHasRoleInGroup(User user, Group group, Role role)
-        {
-            var userRole = user.GetRoleInGroup(group);
-            return userRole == role;
-        }
-
-        /// <summary>
         /// Retrieve the nation to whom the platform belongs to
         /// </summary>
         /// <param name="platform">Platform to find owner for</param>
@@ -679,7 +667,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
         [TdlCatGroupSideBar]
         public ActionResult Index(SearchBarViewModel model)
         {
@@ -897,7 +885,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="model">View model, provided by the view</param>
         /// <param name="dataLinkRef">Guid refence of the object to get model data for</param>
         /// <returns>JSON object containing the Data Link object</returns>
-        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
         [ValidateAjaxAntiForgeryToken]
         public JsonResult GetModelDataLink(PlatformDetailsViewModel model, string dataLinkRef)
         {
@@ -923,7 +911,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="platformId">Platform to link Data Link object to</param>
         /// <param name="dataLinkId">Data Link object to find</param>
         /// <returns>JSON object containing the Data Link object</returns>
-        [RequireTdlCatPermission(Permission.NtdlipViewExport)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipViewExport)]
         [ValidateAjaxAntiForgeryToken]
         public JsonResult GetModelDataLinkReadOnly(int platformId, int dataLinkId)
         {

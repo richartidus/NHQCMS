@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// <param name="user">The user to check for an account for.</param>
         /// <param name="role">The role the user needs to have.</param>
         /// <returns>True if the user is in the group with an active account and the specified role, false otherwise.</returns>
-        public static bool IsActiveInGroupWithRole(this Group group, User user, Role role)
+        public static bool IsActiveInGroupWithRole(this Group group, User user, AccountRole role)
         {
             var groupAccount = group.Accounts.Any(
                 account => group.IsActiveInGroup(user)
@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// <param name="user">The user to check whether has a role in the group.</param>
         /// <param name="role">The role to check for.</param>
         /// <returns>True if the user has the role in the group, false otherwise.</returns>
-        public static bool UserHasRoleInGroup(this Group group, User user, Role role)
+        public static bool UserHasRoleInGroup(this Group group, User user, AccountRole role)
         {
             var groupAccount = group.Accounts.Where(
                 account => account.User.Id == user.Id
@@ -125,29 +125,29 @@ namespace Nato.Cms.Domain.Models.Extensions
         {
             return group.Accounts
                 .Where(account =>
-                    account.Role == Role.GroupManager
+                    account.Role == AccountRole.GroupManager
                     && account.Status == AccountStatus.Activated)
                 .Select(account => account.User);
         }
 
         /// <summary>
-        /// Returns a boolean value indicating whether the provided group has active <see cref="Role.GroupManager"/>
+        /// Returns a boolean value indicating whether the provided group has active <see cref="AccountRole.GroupManager"/>
         /// accounts.
         /// </summary>
-        /// <param name="group">Group to determine whether active <see cref="Role.GroupManager"/> accounts exist for.</param>
-        /// <returns>Boolean value indicating whether the provided group has active <see cref="Role.GroupManager"/>.</returns>
+        /// <param name="group">Group to determine whether active <see cref="AccountRole.GroupManager"/> accounts exist for.</param>
+        /// <returns>Boolean value indicating whether the provided group has active <see cref="AccountRole.GroupManager"/>.</returns>
         public static bool HasActiveGroupManager(this Group group)
         {
             return group.GetGroupManagers().Any();
         }
 
         /// <summary>
-        /// Returns a boolean value indicating whether the group has an Active <see cref="Role.NatoHeadOfDelegation"/> of a specified
+        /// Returns a boolean value indicating whether the group has an Active <see cref="AccountRole.HeadOfDelegation"/> of a specified
         /// document owner.
         /// </summary>
         /// <param name="group">The group to get document owners with HoDs.</param>
         /// <param name="documentOwner">The Document Owner that the HoDs must be for.</param>
-        /// <returns>Boolean value indicating whether the group has an Active <see cref="Role.NatoHeadOfDelegation"/> of a specified
+        /// <returns>Boolean value indicating whether the group has an Active <see cref="AccountRole.HeadOfDelegation"/> of a specified
         /// document owner.</returns>
         public static bool HasActiveHod(this Group group, DocumentOwner documentOwner)
         {
@@ -165,7 +165,7 @@ namespace Nato.Cms.Domain.Models.Extensions
                 account.User.AssociatedBody != null
                 && account.User.AssociatedBody.Equals(group.SupportStaff)
                 && account.Status == AccountStatus.Activated
-                && account.Role == Role.GroupManager);
+                && account.Role == AccountRole.GroupManager);
         }
     }
 }

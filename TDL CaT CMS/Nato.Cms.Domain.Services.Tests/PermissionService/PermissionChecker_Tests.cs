@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         [TestMethod]
         public void RequirePermission_MissingPermission_ThrowsPermissionException()
         {
-            const Role TEST_ROLE = Role.NatoUser;
+            const AccountRole TEST_ROLE = AccountRole.GroupManager;
 
             var testAccount = new Account { Role = TEST_ROLE };
             var mockGlobalPermissionRepository = MockGlobalPermissionRepository(new List<GlobalPermission>());
@@ -48,14 +48,15 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         [TestMethod]
         public void RequirePermission_RoleHasPermission_NoPermissionException()
         {
-            const Role TEST_ROLE = Role.NatoUser;
+            const AccountRole TEST_ACCOUNT_ROLE = AccountRole.GroupManager;
+            const PermissionRole TEST_PERMISSION_ROLE = PermissionRole.GroupManager;
             const Permission TEST_PERMISSION = Permission.ChangeProposalSearch;
 
-            var testAccount = new Account { Role = TEST_ROLE };
+            var testAccount = new Account { Role = TEST_ACCOUNT_ROLE };
             var mockGlobalPermissionRepository = MockGlobalPermissionRepository(
                 new List<GlobalPermission>
                 {
-                    new GlobalPermission(TEST_ROLE, TEST_PERMISSION)
+                    new GlobalPermission(TEST_PERMISSION_ROLE, TEST_PERMISSION)
                 });
             var mockAccountPermissionRepository = MockAccountPermissionRepository(new List<AccountPermission>());
 
@@ -93,16 +94,17 @@ namespace Nato.Cms.Domain.Services.Tests.PermissionService
         [TestMethod]
         public void HasPermission_AccountHasPermissions_ReturnsTrue()
         {
-            const Role TEST_ROLE = Role.NatoUser;
+            const AccountRole TEST_ACCOUNT_ROLE = AccountRole.GroupManager;
+            const PermissionRole TEST_PERMISSION_ROLE = PermissionRole.GroupManager;
             const Permission TEST_PERMISSION = Permission.ChangeProposalSearch;
 
             var mockGlobalPermissionRepository = MockGlobalPermissionRepository(
                 new List<GlobalPermission>
                 {
-                    new GlobalPermission(TEST_ROLE, TEST_PERMISSION)
+                    new GlobalPermission(TEST_PERMISSION_ROLE, TEST_PERMISSION)
                 });
             var mockAccountPermissionRepository = MockAccountPermissionRepository(new List<AccountPermission>());
-            var testAccount = new Account { Role = TEST_ROLE };
+            var testAccount = new Account { Role = TEST_ACCOUNT_ROLE };
 
             var permissionChecker = new PermissionChecker(
                 mockGlobalPermissionRepository,

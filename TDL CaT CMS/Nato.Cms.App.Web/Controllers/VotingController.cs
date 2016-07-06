@@ -5,12 +5,13 @@ using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -25,7 +26,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
         }
 
-        [RequireGroupPermission(Permission.VotingManagePeriods, "groupId")]
+        [RequireInGroupWithPermission(Permission.VotingManagePeriods, "groupId")]
         public ActionResult EditDocumentVotingEndDate(int revisionId, int groupId)
         {
             var documentVotingLink =
@@ -41,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [ValidateAntiForgeryToken]
-        [RequireGroupPermission(Permission.VotingManagePeriods, "GroupId")]
+        [RequireInGroupWithPermission(Permission.VotingManagePeriods, "GroupId")]
         public ActionResult SaveDocumentVotingEndDate(EditVotingRevisionViewModel viewModel)
         {
             if (ModelState.IsValid)
@@ -76,7 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
         }
 
-        [RequireGroupPermission(Permission.VotingManagePeriods, "groupId")]
+        [RequireInGroupWithPermission(Permission.VotingManagePeriods, "groupId")]
         [GroupSideBar("groupId")]
         public ActionResult VotingPeriodDocumentsIndex(int groupId)
         {
@@ -99,7 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// If the group does not exist, a HttpNotFound is delivered
         /// </summary>
         /// <param name="groupId">Group to show voting results for</param>
-        [RequireGroupPermission(Permission.VotingViewResults, "groupId")]
+        [RequireInGroupWithPermission(Permission.VotingViewResults, "groupId")]
         [GroupSideBar("groupId")]
         public ActionResult VotingResults(int groupId)
         {
@@ -143,7 +144,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// create the View for Editing a Voting Period
         /// </summary>
         [HttpGet]
-        [RequireGroupPermission(Permission.VotingManagePeriods, "id", GroupIdSource.VotingPeriodId)]
+        [RequireInGroupWithPermission(Permission.VotingManagePeriods, "id", GroupIdSource.VotingPeriodId)]
         [GroupSideBar("id", GroupIdSource.VotingPeriodId)]
         public ActionResult EditPeriod(int id)
         {
@@ -153,7 +154,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
-        [RequireGroupPermission(Permission.VotingVoteOnChangeProposals, "GroupId")]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "GroupId")]
         [GroupSideBar("groupId")]
         public ActionResult ActiveVotingPeriodIndex(ActiveVotingPeriodViewModel viewModel)
         {
@@ -246,7 +247,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
-        [RequireGroupPermission(Permission.VotingVoteOnChangeProposals, "groupId")]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "groupId")]
         [GroupSideBar("groupId")]
         public ActionResult ConfirmVotes(int groupId)
         {
@@ -265,7 +266,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Display all documents that can be voted on that arent in the current active voting period
         /// </summary>
         [HttpGet]
-        [RequireGroupPermission(Permission.VotingVoteOnChangeProposals, "groupId")]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "groupId")]
         [GroupSideBar("groupId")]
         public ActionResult SuggestedVotingItems(int groupId)
         {
@@ -287,10 +288,10 @@ namespace Nato.Cms.App.Web.Controllers
                 List<int> latestRevisions = GetRepository<Revision>().Get().OrderByDescending(fr => fr.RevisionNumber)
                     .DistinctBy(fr => fr.Document.Id).Select(fr => fr.Id).ToList();
                 List<int> nonVotableDocs = (from mh in GetRepository<Movement>().Get()
-                    join fr in GetRepository<Revision>().Get() on mh.ChangeProposal.Id equals fr.Document.Id
-                    where latestRevisions.Contains(fr.Id)
-                    where !mh.Section.VoteFrom
-                    select mh.ChangeProposal.Id).Distinct().ToList();
+                                            join fr in GetRepository<Revision>().Get() on mh.ChangeProposal.Id equals fr.Document.Id
+                                            where latestRevisions.Contains(fr.Id)
+                                            where !mh.Section.VoteFrom
+                                            select mh.ChangeProposal.Id).Distinct().ToList();
                 var votableDocs =
                     GetRepository<Revision>().Get(fr => latestRevisions.Contains(fr.Id) && !docList.Contains(fr.Id))
                         .Where(
@@ -311,7 +312,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Update the Voting Period with the data from the View
         /// </summary>
         [HttpPost]
-        [RequireGroupPermission(Permission.VotingVoteOnChangeProposals, "Id", GroupIdSource.VotingPeriodId)]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "Id", GroupIdSource.VotingPeriodId)]
         [ValidateAntiForgeryToken]
         [GroupSideBar("id", GroupIdSource.VotingPeriodId)]
         public ActionResult EditPeriod(VotingPeriodViewModel model)
@@ -349,7 +350,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [GroupSideBar("groupId")]
         [ValidateAntiForgeryToken]
-        [RequireGroupPermission(Permission.VotingVoteOnChangeProposals, "GroupId")]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "GroupId")]
         public ActionResult SubmitActiveVotingPeriodIndex(ActiveVotingPeriodViewModel model)
         {
             var returnValue = default(ActionResult);
@@ -453,7 +454,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireGroupPermission(Permission.VotingVoteOnChangeProposals, "GroupId")]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "GroupId")]
         public ActionResult ConfirmVotes(ActiveVotingPeriodViewModel model)
         {
             List<int> confirmedDLCPs = model.ConfirmedVotes.Where(v => v.Value.Equals(true)).Select(v => v.Key).ToList();
@@ -477,7 +478,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Partial View for Voting Periods filtered by Meeting
         /// </summary>
         [HttpPost]
-        [RequireGroupPermission(Permission.VotingVoteOnChangeProposals, "meetingId", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "meetingId", GroupIdSource.MeetingId)]
         public PartialViewResult VotingPeriodByMeeting(int meetingId)
         {
             List<VotingPeriodViewModel> votingPeriods =
@@ -494,7 +495,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Partial View for Voting Periods and Documents within those periods filtered by Meeting
         /// </summary>
         [HttpPost]
-        [RequireGroupPermission(Permission.VotingVoteOnChangeProposals, "meetingId", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "meetingId", GroupIdSource.MeetingId)]
         public PartialViewResult DocumentsByVotingPeriodByMeeting(int meetingId)
         {
             List<VotingPeriod> votingPeriods =
@@ -532,7 +533,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireGroupPermission(Permission.VotingManagePeriods, "groupId")]
+        [RequireInGroupWithPermission(Permission.VotingManagePeriods, "groupId")]
         [ValidateAntiForgeryToken]
         [GroupSideBar("groupId")]
         public ActionResult SuggestedVotingItems(List<SuggestedVotingItemsViewModel> model, int groupId)
@@ -560,7 +561,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireGroupPermission(Permission.VotingViewResults, "periodId", GroupIdSource.VotingPeriodId)]
+        [RequireInGroupWithPermission(Permission.VotingViewResults, "periodId", GroupIdSource.VotingPeriodId)]
         public PartialViewResult VotingResultsCollector(int periodId)
         {
             List<VoteResultsViewModel> model = new List<VoteResultsViewModel>();

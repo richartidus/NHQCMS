@@ -2,18 +2,17 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.PermissionService;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
-using CmsUser = Nato.Cms.Domain.Models.User;
 using CmsGroup = Nato.Cms.Domain.Models.Group;
+using CmsUser = Nato.Cms.Domain.Models.User;
 using File = Microsoft.SharePoint.Client.File;
-using Nato.Cms.Domain.Models.Extensions;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -112,19 +111,17 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>Filtered list depending on the users role in the group and the participating entity they belong to.</returns>
         private IEnumerable<Revision> FilterUnpublishedRevisionsForRole(
             IEnumerable<Revision> unfilteredRevisions,
-            Role role,
+            AccountRole role,
             int participatingEntityId)
         {
             switch (role)
             {
-                case Role.GroupManager:
+                case AccountRole.GroupManager:
 
                     // Group administrators / managers can see all draft documents for the group, no filtering needed.
                     return unfilteredRevisions;
-                case Role.NatoHeadOfDelegation:
-                case Role.LimitedHeadOfDelegation:
-                case Role.NatoUser:
-                case Role.LimitedUser:
+                case AccountRole.HeadOfDelegation:
+                case AccountRole.User:
 
                     // HoDs and users can only see drafts for their own nationality; filter results here.
                     return

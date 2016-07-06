@@ -4,11 +4,12 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -39,7 +40,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// If this is not null, return the Log, else return the error page.
         /// </summary>
         /// <param name="id">The Id of the group that the user has selected.</param>
-        [RequireGroupPermission(Permission.SubmissionsViewLog, "id")]
+        [RequireInGroupWithPermission(Permission.SubmissionsViewLog, "id")]
         public ActionResult Index(int id)
         {
             var latestMeetingForGroup = GetRepository<Meeting>()
@@ -64,7 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Displays the error page for no open or closed meetings.
         /// </summary>
         [GroupSideBar("id", GroupIdSource.GroupId)]
-        [RequireGroupPermission(Permission.SubmissionsViewLog, "id")]
+        [RequireInGroupWithPermission(Permission.SubmissionsViewLog, "id")]
         public ActionResult Error(int id)
         {
             return View("Error");
@@ -76,7 +77,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the Meeting that the log should be generated for.</param>
         /// <returns>Populated view-model for Meeting.</returns>
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireGroupPermission(Permission.SubmissionsViewLog, "id", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.SubmissionsViewLog, "id", GroupIdSource.MeetingId)]
         public ActionResult Log(int id)
         {
             // get meeting

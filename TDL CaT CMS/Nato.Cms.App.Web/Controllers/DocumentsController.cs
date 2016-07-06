@@ -6,13 +6,16 @@ using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
 using Nato.Cms.App.Web.Models.NewDocument;
 using Nato.Cms.App.Web.Models.Releasabilities;
-using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
@@ -24,9 +27,7 @@ using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.Documents;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Exceptions;
+using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
 
@@ -869,7 +870,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">ID of the document containing the draft to be published.</param>
         /// <returns>Redirect to document page on success.</returns>
-        [RequireUserInGroup("id", GroupIdSource.DocumentId)]
+        [RequireInGroup("id", GroupIdSource.DocumentId)]
         public ActionResult RequestPublish(int id)
         {
             var draftRevision = GetRepository<Document>().Get(id).GetUnpublishedRevision();
@@ -896,7 +897,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the group to get the drafts for.</param>
         /// <returns>View containing a table of draft documents the current user can view.</returns>
         [HttpGet]
-        [RequireUserInGroup("id")]
+        [RequireInGroup("id")]
         [GroupSideBar("id")]
         public ActionResult Unpublished(int id)
         {

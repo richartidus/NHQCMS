@@ -104,14 +104,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="invoker">The user performing the approval.</param>
         /// <param name="actualRole">The actual role of the access request.</param>
-        public abstract void Approve(User invoker, Role actualRole);
+        public abstract void Approve(User invoker, AccountRole actualRole);
 
         /// <summary>
         /// Activates a user's account.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
-        public abstract void Activate(User invoker, Role? actualRole = null);
+        public abstract void Activate(User invoker, AccountRole? actualRole = null);
 
         /// <summary>
         /// Gets the pending status to use for the passed group and entity ID.
@@ -125,12 +125,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// Checks if the passed <see cref="Models.User"/> can perform the action required.
         /// </summary>
         /// <param name="invoker">The <see cref="Models.User"/> performing the action.</param>
-        /// <param name="requiredRole">The <see cref="Role"/> the invoker needs to have.</param>
-        protected void CheckInvokerCanPerformAction(User invoker, Role requiredRole)
+        /// <param name="requiredRole">The <see cref="AccountRole"/> the invoker needs to have.</param>
+        protected void CheckInvokerCanPerformAction(User invoker, AccountRole requiredRole)
         {
             // If the required role is a Group Manager, the participating entity is null as any Group Manager can approve a user.
             int? participatingEntityId = null;
-            if (requiredRole != Role.GroupManager)
+            if (requiredRole != AccountRole.GroupManager)
             {
                 participatingEntityId = User.GetParticipatingEntity().Id;
             }
@@ -154,7 +154,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="groupRole">The role the user needs to be able to approve this request.</param>
         /// <param name="participatingEntityId">ID of participating entity the user needs to be within (if any).</param>
         /// <returns>List of accounts that meet the passed criteria.</returns>
-        protected IEnumerable<Account> GetApprovalAccounts(Group group, Role groupRole, int? participatingEntityId = null)
+        protected IEnumerable<Account> GetApprovalAccounts(Group group, AccountRole groupRole, int? participatingEntityId = null)
         {
             // Fetch accounts that have the required role for the group.
             var accounts = UnitOfWork.GetRepository<Account>()
@@ -174,10 +174,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Checks if a group manager needs to set an actual account <see cref="Role"/> and updates it if necessary.
+        /// Checks if a group manager needs to set an actual account <see cref="AccountRole"/> and updates it if necessary.
         /// </summary>
-        /// <param name="actualRole">The actual <see cref="Role"/> for the request if the group manager needs to define it.</param>
-        protected void GroupManagerUpdateAccountRole(Role? actualRole)
+        /// <param name="actualRole">The actual <see cref="AccountRole"/> for the request if the group manager needs to define it.</param>
+        protected void GroupManagerUpdateAccountRole(AccountRole? actualRole)
         {
             // Has the account not been approved by a HoD?
             if (Account.Approved == false)
@@ -189,28 +189,24 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 }
 
                 // Set the account role.
-                Account.Role = GetNatoOrLimitedRole(User.Nationality, actualRole.Value);
+                Account.Role = actualRole.Value;
             }
         }
 
         /// <summary>
-        /// Gets the HoD role for the requested <see cref="Role"/>.
+        /// Gets the HoD role for the requested <see cref="AccountRole"/>.
         /// </summary>
-        /// <param name="requestRole">The <see cref="Role"/> the access request is for.</param>
-        /// <returns>The HoD role for the requested <see cref="Role"/>.</returns>
-        protected Role GetHodForRequestedRole(Role requestRole)
+        /// <param name="requestRole">The <see cref="AccountRole"/> the access request is for.</param>
+        /// <returns>The HoD role for the requested <see cref="AccountRole"/>.</returns>
+        protected AccountRole GetHodForRequestedRole(AccountRole requestRole)
         {
-            var associatedHod = default(Role);
+            var associatedHod = default(AccountRole);
 
             switch (requestRole)
             {
-                case Role.NatoHeadOfDelegation:
-                case Role.NatoUser:
-                    associatedHod = Role.NatoHeadOfDelegation;
-                    break;
-                case Role.LimitedHeadOfDelegation:
-                case Role.LimitedUser:
-                    associatedHod = Role.LimitedHeadOfDelegation;
+                case AccountRole.HeadOfDelegation:
+                case AccountRole.User:
+                    associatedHod = AccountRole.HeadOfDelegation;
                     break;
                 default:
                     throw new ArgumentException("The role in the request is not a NATO or Limited role.");
@@ -236,10 +232,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Approves an account.
         /// </summary>
-        /// <param name="actualRole">The actual <see cref="Role"/> required.</param>
-        protected void ApproveAccount(Role actualRole)
+        /// <param name="actualRole">The actual <see cref="AccountRole"/> required.</param>
+        protected void ApproveAccount(AccountRole actualRole)
         {
-            Account.Role = GetNatoOrLimitedRole(User.Nationality, actualRole);
+            Account.Role = actualRole;
             Account.Approved = true;
             Account.Status = AccountStatus.AwaitingActivation;
             UnitOfWork.GetRepository<Account>().Save(Account);
@@ -485,20 +481,20 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets the NATO or Limited <see cref="Role"/> for the access request.
+        /// Gets the NATO or Limited <see cref="AccountRole"/> for the access request.
         /// </summary>
         /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
-        /// <returns>The NATO or Limited <see cref="Role"/> if one is specified.</returns>
-        private Role GetNatoOrLimitedRole(IAccessRequest request)
+        /// <returns>The NATO or Limited <see cref="AccountRole"/> if one is specified.</returns>
+        private AccountRole GetRole(IAccessRequest request)
         {
-            var role = default(Role);
+            var role = default(AccountRole);
 
             if (RequestIsForNHQC3S(request))
             {
                 switch (request.UserType)
                 {
-                    case Role.GroupManager:
-                    case Role.NatoUser:
+                    case AccountRole.GroupManager:
+                    case AccountRole.User:
                         role = request.UserType.Value;
                         break;
                     default:
@@ -507,39 +503,18 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             }
             else
             {
-                var nationality = UnitOfWork.GetRepository<Nation>().Get(request.NationId);
-                role = GetNatoOrLimitedRole(nationality, request.UserType.Value);
-            }
-
-            return role;
-        }
-
-        /// <summary>
-        /// Gets the correct NATO or Limited role for a nationality and target role.
-        /// </summary>
-        /// <param name="nationality">The nationality of the user the request is for.</param>
-        /// <param name="targetRole">The role that has been requested/selected for the users account.</param>
-        /// <returns>The correct role for the request.</returns>
-        private Role GetNatoOrLimitedRole(Nation nationality, Role targetRole)
-        {
-            var returnRole = targetRole;
-
-            if (nationality.Communities.Any(community => community.IsNatoCommunity) == false)
-            {
-                switch (targetRole)
+                switch (request.UserType)
                 {
-                    case Role.NatoHeadOfDelegation:
-                        returnRole = Role.LimitedHeadOfDelegation;
-                        break;
-                    case Role.NatoUser:
-                        returnRole = Role.LimitedUser;
+                    case AccountRole.HeadOfDelegation:
+                    case AccountRole.User:
+                        role = request.UserType.Value;
                         break;
                     default:
-                        throw new ArgumentException("The passed role does not have a limited equivalent.");
+                        throw new InvalidRoleException("Invalid user type for a request.");
                 }
             }
 
-            return returnRole;
+            return role;
         }
 
         /// <summary>
@@ -620,7 +595,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             {
                 User = User,
                 Group = requestedGroup,
-                Role = GetNatoOrLimitedRole(request),
+                Role = GetRole(request),
                 Status = GetPendingStatus(request, requestedGroup),
                 RequestReason = request.Reason,
                 RecieveEmailNotifications = true

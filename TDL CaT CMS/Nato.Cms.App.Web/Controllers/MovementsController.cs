@@ -3,11 +3,12 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -22,8 +23,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpGet]
         [GroupSideBar("id", GroupIdSource.DocumentId)]
-        [RequireGroupPermission(Permission.ChangeProposalManageMovements, "id", GroupIdSource.DocumentId)]
-        [RequireUserInGroup("id", GroupIdSource.DocumentId, Role.GroupManager)]
+        [RequireInGroupWithPermission(Permission.ChangeProposalManageMovements, "id", GroupIdSource.DocumentId)]
         public PartialViewResult UpdateMovementHistory(int id)
         {
             ChangeProposal changeProposal = GetRepository<ChangeProposal>().Get(id);
@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpGet]
         [GroupSideBar("id", GroupIdSource.MovementId)]
-        [RequireGroupPermission(Permission.ChangeProposalManageMovements, "id", GroupIdSource.MovementId)]
+        [RequireInGroupWithPermission(Permission.ChangeProposalManageMovements, "id", GroupIdSource.MovementId)]
         public ActionResult Delete(int id)
         {
             var viewModel = default(MovementViewModel);
@@ -93,7 +93,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpPost]
         [ValidateAntiForgeryToken]
         [GroupSideBar("ChangeProposalId", GroupIdSource.DocumentId)]
-        [RequireGroupPermission(Permission.ChangeProposalManageMovements, "ChangeProposalId", GroupIdSource.DocumentId)]
+        [RequireInGroupWithPermission(Permission.ChangeProposalManageMovements, "ChangeProposalId", GroupIdSource.DocumentId)]
         public ActionResult Delete(MovementViewModel model)
         {
             var viewResult = default(ActionResult);
@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireGroupPermission(Permission.ChangeProposalManageMovements, "ChangeProposalId", GroupIdSource.DocumentId)]
+        [RequireInGroupWithPermission(Permission.ChangeProposalManageMovements, "ChangeProposalId", GroupIdSource.DocumentId)]
         public JsonResult UpdateMovementHistory(MovementHistoryViewModel model)
         {
             var success = true;

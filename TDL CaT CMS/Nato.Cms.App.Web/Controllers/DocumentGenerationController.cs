@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.NewDocument;
@@ -93,7 +93,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the group to get document types for.</param>
         /// <returns>JSON of supported document types for a group and user.</returns>
-        [RequireUserInGroup("id")]
+        [RequireInGroup("id")]
         public JsonResult GetSupportedDocumentTypesForGroup(int id)
         {
             var group = GetRepository<Group>().Get(id);
@@ -177,7 +177,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="request">The details of the new Change Proposal being generated.</param>
         /// <returns>JSON containing the number for a new Change Proposal.</returns>
-        [RequireGroupPermission(
+        [RequireInGroupWithPermission(
             Permission.ChangeProposalCreate,
             "ConfigurationItemId",
             GroupIdSource.ConfigurationItemId)]
@@ -277,7 +277,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details to use when generating the change proposal.</param>
         /// <returns>View containing a form to generate a new change proposal.</returns>
         [HttpPost]
-        [RequireGroupPermission(
+        [RequireInGroupWithPermission(
             Permission.ChangeProposalCreate,
             "ConfigurationItemId",
             GroupIdSource.ConfigurationItemId)]
@@ -546,7 +546,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON container containing information about the multi document group.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireGroupPermission(Permission.ChangeProposalCreate, "id", GroupIdSource.ChangeProposalGroupId)]
+        [RequireInGroupWithPermission(Permission.ChangeProposalCreate, "id", GroupIdSource.ChangeProposalGroupId)]
         public JsonResult GetMultiDocumentGroupDetails(int id)
         {
             var multiDocumentGroup = GetRepository<MultiDocumentGroup>().Get(id);
@@ -571,7 +571,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON object with results stored in the Values parameter.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireGroupPermission(
+        [RequireInGroupWithPermission(
             Permission.ChangeProposalCreate,
             "configurationItemId",
             GroupIdSource.ConfigurationItemId)]
@@ -593,7 +593,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="request">Details of the type of document to generate.</param>
         /// <returns>Partial view containing for to generate a document.</returns>
-        [RequireUserInGroup("GroupId")]
+        [RequireInGroup("GroupId")]
         public ActionResult NewDocumentPartial(NewDocumentPartialViewRequest request)
         {
             var result = default(ActionResult);

@@ -121,7 +121,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 
             var accounts = new List<Account>
             {
-               GetTestAccount(group, user, AccountStatus.Activated, Role.GroupManager)
+               GetTestAccount(group, user, AccountStatus.Activated, AccountRole.GroupManager)
             };
 
             var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts).Object;
@@ -151,7 +151,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
             userInSupportStaffGroup.AssociatedBody = supportStaff;
             var accounts = new List<Account>
             {
-                new Account(1) { Group = group, Status = AccountStatus.Activated, Role = Role.GroupManager, User = userInSupportStaffGroup }
+                new Account(1) { Group = group, Status = AccountStatus.Activated, Role = AccountRole.GroupManager, User = userInSupportStaffGroup }
             };
 
             group.Accounts = accounts;
@@ -184,8 +184,8 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
 
             var accounts = new List<Account>
             {
-                new Account(1) { Group = group, Status = AccountStatus.Activated, Role = Role.GroupManager, User = UserModels.GetValidUser() },
-                new Account(1) { Group = group, Status = AccountStatus.Activated, Role = Role.NatoHeadOfDelegation, User = UserModels.GetValidUser() }
+                new Account(1) { Group = group, Status = AccountStatus.Activated, Role = AccountRole.GroupManager, User = UserModels.GetValidUser() },
+                new Account(1) { Group = group, Status = AccountStatus.Activated, Role = AccountRole.HeadOfDelegation, User = UserModels.GetValidUser() }
             };
 
             group.Accounts = accounts;
@@ -241,7 +241,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
         /// <param name="accountStatus">The current status of the account.</param>
         /// <param name="accountRole">Role that the account is linked to.</param>
         /// <returns>A test <see cref="Account"/> class.</returns>
-        private Account GetTestAccount(Group group, User user, AccountStatus accountStatus, Role accountRole = default(Role))
+        private Account GetTestAccount(Group group, User user, AccountStatus accountStatus, AccountRole accountRole = default(AccountRole))
         {
             return new Account
             {

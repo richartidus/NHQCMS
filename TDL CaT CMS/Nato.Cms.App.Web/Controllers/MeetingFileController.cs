@@ -4,20 +4,20 @@ using System.IO;
 using System.Linq;
 using System.Web.Mvc;
 using System.Xml.Linq;
-using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common;
-using Nato.Cms.Logging;
 using Nato.Cms.Common.WordAutomation.Archiving;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -46,8 +46,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">A Meeting Id.</param>
         /// <returns>The MemoryStream zip file which is directly downloaded to the user.</returns>
-        [RequireGroupPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
-        [EnforceManageMeetingReleasability("id")]
+        [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
+        [RequireMeetingAgendaReleasability("id")]
         public ActionResult GenerateMeetingZipFolder(int id)
         {
             var memoryStream = new MemoryStream();
@@ -71,8 +71,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">A meeting Id</param>
         /// <returns>The Meeting Action Item status list Word document for the given meeting.</returns>
-        [RequireGroupPermission(Permission.DocumentsViewActionItemStatusList, "id", GroupIdSource.MeetingId)]
-        [EnforceManageMeetingReleasability("id")]
+        [RequireInGroupWithPermission(Permission.DocumentsViewActionItemStatusList, "id", GroupIdSource.MeetingId)]
+        [RequireMeetingAgendaReleasability("id")]
         public ActionResult GetActionItemStatusWordDocument(int id)
         {
             AiStatusListWordDocument wordDoc = GenerateActionItemStatusWordDocument(id);

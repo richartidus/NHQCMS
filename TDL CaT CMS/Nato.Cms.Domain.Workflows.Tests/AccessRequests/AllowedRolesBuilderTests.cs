@@ -92,7 +92,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Build();
 
             var singleRole = allowedRoles.Single();
-            Assert.AreEqual(Role.NatoHeadOfDelegation, singleRole);
+            Assert.AreEqual(AccountRole.HeadOfDelegation, singleRole);
         }
 
         /// <summary>
@@ -103,10 +103,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Build_NonNatoRequestWithExistingHod_HodAndUser()
         {
-            var expectedRoles = new List<Role>
+            var expectedRoles = new List<AccountRole>
             {
-                Role.NatoHeadOfDelegation,
-                Role.NatoUser
+                AccountRole.HeadOfDelegation,
+                AccountRole.User
             };
 
             var builder = GetBuilderWithRepositories(GetGroupRepositoryWithHodAccount());
@@ -146,7 +146,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Build();
 
             var singleRole = allowedRoles.Single();
-            Assert.AreEqual(Role.NatoUser, singleRole);
+            Assert.AreEqual(AccountRole.User, singleRole);
         }
 
         /// <summary>
@@ -160,7 +160,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             {
                 new Account
                 {
-                    Role = Role.NatoHeadOfDelegation,
+                    Role = AccountRole.HeadOfDelegation,
                     Status = AccountStatus.Activated,
                     User = UserModels.GetValidUser()
                 }

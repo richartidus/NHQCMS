@@ -527,7 +527,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_ViewModel.CollaborationSummary = GetCollaborationSummaryViewModel();
             m_ViewModel.IsFromOriginator = m_User.GetParticipatingEntity().Id == m_Document.Originator.Id;
             m_ViewModel.IsGroupManager =
-                m_User.GetGroupsWithRole(Role.GroupManager).Contains(m_latestRevision.Document.SubmittedTo());
+                m_User.GetGroupsWithRole(AccountRole.GroupManager).Contains(m_latestRevision.Document.SubmittedTo());
         }
 
         /// <summary>

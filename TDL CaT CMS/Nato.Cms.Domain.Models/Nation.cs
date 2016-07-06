@@ -109,6 +109,11 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<Releasability> Releasabilities { get; set; }
 
         /// <summary>
+        /// Gets whether the nation is part of the NATO community.
+        /// </summary>
+        public bool IsNatoNation => Communities.Any(community => community.IsNatoCommunity);
+
+        /// <summary>
         /// Checks to see if this nationality belongs to the passed releasability.
         /// </summary>
         /// <param name="releasability">The releasability to check if this nation is a part of.</param>

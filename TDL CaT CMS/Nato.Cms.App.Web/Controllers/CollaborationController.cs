@@ -3,17 +3,17 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Logging;
 using User = Nato.Cms.Domain.Models.User;
-using Nato.Cms.App.Web.Filters;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -428,7 +428,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">View model containing information that will construct the message.</param>
         /// <returns>View or JSON data containing the success or failures of the request.</returns>
-        [RequireUserInCollaboration("CollaborationId")]
+        [RequireInCollaboration("CollaborationId")]
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult AddMessage(NewCollaborationMessageViewModel viewModel)

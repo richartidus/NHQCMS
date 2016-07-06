@@ -5,15 +5,16 @@ using System.Web.Mvc;
 using System.Xml.Linq;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common;
-using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -31,7 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId">The group Id to filter for.</param>
         /// <returns>Returns the Movement Record for the given meeting via the <see cref="MovementRecord"/> action.</returns>
-        [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "groupId")]
+        [RequireInGroupWithPermission(Permission.DocumentsViewChangeProposalMovementRecord, "groupId")]
         public ActionResult Index(int groupId)
         {
             var group = GetRepository<Group>().Get(groupId);
@@ -42,18 +43,18 @@ namespace Nato.Cms.App.Web.Controllers
             return RedirectToAction("MovementRecord", new { id = newestMeetingForGroup.Id });
         }
 
-        [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "id", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.DocumentsViewChangeProposalMovementRecord, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [EnforceManageMeetingReleasability("id")]
+        [RequireMeetingAgendaReleasability("id")]
         public ActionResult MovementRecord(int id)
         {
             var viewModel = PopulateViewModel(id);
             return View(viewModel);
         }
 
-        [RequireGroupPermission(Permission.DocumentsViewChangeProposalMovementRecord, "id", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.DocumentsViewChangeProposalMovementRecord, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [EnforceManageMeetingReleasability("id")]
+        [RequireMeetingAgendaReleasability("id")]
         public ActionResult MovementRecordWordDocument(int id, bool withLinks = false)
         {
             var wordDoc = GenerateMovementRecordWordDocument(id, withLinks);

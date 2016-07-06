@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the group to get meetings for.</param>
         /// <returns>View containing a list of meetings for the group.</returns>
         [GroupSideBar("id")]
-        [RequireUserInGroup("id")]
+        [RequireInGroup("id")]
         public ActionResult MeetingList(int id)
         {
             var model = new MeetingListViewModel();

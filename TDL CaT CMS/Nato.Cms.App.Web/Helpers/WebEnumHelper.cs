@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// Gets a SelectList of the passed enum but only includes values which have the passed attribute.
         /// </summary>
         /// <typeparam name="enumeratingEnum">The enum to enumerate for the SelectList.</typeparam>
-        /// <param name="attributeType">The type of the attribute to find on enum values (e.g. typeof(ShowOnRequestAccessPageAttribute)).</param>
+        /// <param name="attributeType">The type of the attribute to find on enum values (e.g. typeof(Attribute)).</param>
         /// <returns>SelectList with the passed attribute included.</returns>
         public static SelectList GetSelectListWithOnlyAttributes<enumeratingEnum>(Type attributeType)
         {
@@ -45,10 +45,10 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         /// <param name="role">Role to include within the select list.</param>
         /// <returns>Select list containing the role provided.</returns>
-        public static SelectList GetSelectListWithRole(Role role)
+        public static SelectList GetSelectListWithRole(AccountRole role)
         {
             var items = new Dictionary<int, string>();
-            items.Add((int)role, EnumHelper.GetValueDisplayName<Role>(role));
+            items.Add((int)role, EnumHelper.GetValueDisplayName<AccountRole>(role));
             return new SelectList(items, "key", "value");
         }
 

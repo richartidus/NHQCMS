@@ -54,12 +54,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensure that retrieving the available roles returns the <see cref="Role.NatoUser"/> role.
+        /// Ensure that retrieving the available roles returns the <see cref="AccountRole.User"/> role.
         /// </summary>
         [TestMethod]
         public void GetAvailableRoles_GivenWorkflow_ReturnsRoles()
         {
-            var expectedRole = Role.NatoUser;
+            var expectedRole = AccountRole.User;
             var workflowRoles = AccessRequestNatoAgencyWorkflow.GetAvailableRoles();
 
             Assert.IsTrue(workflowRoles.Count() == 1);
@@ -192,7 +192,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var workflow = NewNatoAgencyWorfklow();
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
-            accessRequest.UserType = Role.NatoUser;
+            accessRequest.UserType = AccountRole.User;
             _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
                 .Callback<User>(user => { savedUser = user; });
             _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
@@ -202,7 +202,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.AreEqual(savedUser, savedAccount.User);
             Assert.AreEqual(accessRequest.GroupId, savedAccount.Group.Id);
-            Assert.AreEqual(Role.NatoUser, savedAccount.Role);
+            Assert.AreEqual(AccountRole.User, savedAccount.Role);
             Assert.AreEqual(false, savedAccount.Approved);
             Assert.AreEqual(false, savedAccount.Status == AccountStatus.Activated);
         }
@@ -219,7 +219,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var group = GroupModels.GetValidCapabilityTeam();
 
             var accessRequest = AccessRequest.CreateAccessRequestForExistingUser(user, group);
-            accessRequest.UserType = Role.NatoUser;
+            accessRequest.UserType = AccountRole.User;
             accessRequest.Reason = "I wish to have access.";
 
             _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
@@ -229,13 +229,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.AreEqual(user, savedAccount.User);
             Assert.AreEqual(accessRequest.GroupId, savedAccount.Group.Id);
-            Assert.AreEqual(Role.NatoUser, savedAccount.Role);
+            Assert.AreEqual(AccountRole.User, savedAccount.Role);
             Assert.AreEqual(false, savedAccount.Approved);
             Assert.AreEqual(false, savedAccount.Status == AccountStatus.Activated);
         }
 
         /// <summary>
-        /// Ensures that <see cref="Role.GroupManager"/> users are notified when <see cref="Role.NatoHeadOfDelegation"/> users
+        /// Ensures that <see cref="AccountRole.GroupManager"/> users are notified when <see cref="AccountRole.HeadOfDelegation"/> users
         /// do not exist to notify.
         /// </summary>
         [TestMethod]
@@ -262,8 +262,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that the <see cref="AccessRequestIndustryWorkflow.NotifySubmission"/> method notifies <see cref="Role.LimitedHeadOfDelegation"/>
-        /// and <see cref="Role.NatoHeadOfDelegation"/> users that a new access request has been created.
+        /// Ensures that the <see cref="AccessRequestIndustryWorkflow.NotifySubmission"/> method notifies <see cref="AccountRole.LimitedHeadOfDelegation"/>
+        /// and <see cref="AccountRole.HeadOfDelegation"/> users that a new access request has been created.
         /// </summary>
         [TestMethod]
         public void NotifySubmission_IfHodUsersExist_NotifyHod()
@@ -294,7 +294,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that calling the <see cref="AccessRequestIndustryWorkflow.Approve(User, Role)"/> method sets the account to
+        /// Ensures that calling the <see cref="AccessRequestIndustryWorkflow.Approve(User, AccountRole)"/> method sets the account to
         /// <see cref="AccountStatus.AwaitingActivation"/>.
         /// </summary>
         [TestMethod]
@@ -308,25 +308,25 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Callback<Account>(account => { savedAccount = account; });
             _mockUnitOfWork.RegisterMockRepository(accountRepo.Object);
 
-            var approvingAccount = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
+            var approvingAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
 
             var workflow = NewNatoAgencyWorfklow();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
             workflow.CreateRequest(accessRequest);
-            workflow.Approve(approvingAccount.User, Role.NatoUser);
+            workflow.Approve(approvingAccount.User, AccountRole.User);
 
             Assert.IsTrue(savedAccount.Status == AccountStatus.AwaitingActivation);
             Assert.IsTrue(savedAccount.Approved);
         }
 
         /// <summary>
-        /// Ensures that when an account has been approved, the <see cref="Role.GroupManager"/> users within the
+        /// Ensures that when an account has been approved, the <see cref="AccountRole.GroupManager"/> users within the
         /// group are informed.
         /// </summary>
         [TestMethod]
         public void Approve_UponCall_NotifiesGroupManagers()
         {
-            var approvingAccount = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
+            var approvingAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
             var accounts = GetHeadOfDelegationAccounts().ToList();
             accounts.AddRange(GetGroupManagerAccounts().ToList());
 
@@ -339,7 +339,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var workflow = NewNatoAgencyWorfklow();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
             workflow.CreateRequest(accessRequest);
-            workflow.Approve(approvingAccount.User, Role.NatoUser);
+            workflow.Approve(approvingAccount.User, AccountRole.User);
 
             if (groupManagersNotifiedEmails.Any() == false)
             {
@@ -359,14 +359,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Approve_UponIncorrectApprovingUser_ThrowsUnauthorisedException()
         {
-            var approvingAccount = AccountModels.GetValidAccount(Role.GroupManager);
+            var approvingAccount = AccountModels.GetValidAccount(AccountRole.GroupManager);
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
             var workflow = NewNatoAgencyWorfklow();
             workflow.CreateRequest(accessRequest);
 
             try
             {
-                workflow.Approve(approvingAccount.User, Role.NatoUser);
+                workflow.Approve(approvingAccount.User, AccountRole.User);
                 Assert.Fail($"{nameof(UnauthorizedAccessException)} not thrown.");
             }
             catch (UnauthorizedAccessException exception)
@@ -382,14 +382,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Activate_UponIncorrectApprovingUser_ThrowsUnauthorisedException()
         {
-            var approvingAccount = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
+            var approvingAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
             var workflow = NewNatoAgencyWorfklow();
             workflow.CreateRequest(accessRequest);
 
             try
             {
-                workflow.Activate(approvingAccount.User, Role.NatoUser);
+                workflow.Activate(approvingAccount.User, AccountRole.User);
                 Assert.Fail($"{nameof(UnauthorizedAccessException)} not thrown.");
             }
             catch (UnauthorizedAccessException exception)
@@ -399,7 +399,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that when the <see cref="AccessRequestIndustryWorkflow.Activate(User, Role?)"/> method
+        /// Ensures that when the <see cref="AccessRequestIndustryWorkflow.Activate(User, AccountRole?)"/> method
         /// is called, the account is activated.
         /// </summary>
         [TestMethod]
@@ -407,12 +407,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var user = UserModels.GetValidUser();
             user.AspNetMembershipId = Guid.NewGuid();
-            var existingAccount = AccountModels.GetValidAccountMock(Role.NatoUser);
+            var existingAccount = AccountModels.GetValidAccountMock(AccountRole.User);
             existingAccount.Object.Status = AccountStatus.AwaitingActivation;
             existingAccount.Setup(account => account.User).Returns(user);
 
             AttachToMailSenderEmail(new List<string>());
-            var activatedAccount = AccountModels.GetValidAccount(Role.GroupManager);
+            var activatedAccount = AccountModels.GetValidAccount(AccountRole.GroupManager);
             var approvingAccounts = GetGroupManagerAccounts();
             var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(approvingAccounts);
             accountRepo.Setup(repository => repository.Save(It.IsAny<Account>()))
@@ -420,24 +420,24 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             _mockUnitOfWork.RegisterMockRepository(accountRepo.Object);
 
             var workflow = NewNatoAgencyWorfklow(existingAccount.Object);
-            workflow.Activate(activatedAccount.User, Role.NatoUser);
+            workflow.Activate(activatedAccount.User, AccountRole.User);
 
             Assert.AreEqual(activatedAccount.Status, AccountStatus.Activated);
         }
 
         /// <summary>
-        /// Ensures that when the <see cref="AccessRequestIndustryWorkflow.Activate(User, Role?)"/> method
+        /// Ensures that when the <see cref="AccessRequestIndustryWorkflow.Activate(User, AccountRole?)"/> method
         /// is called, the user is notified.
         /// </summary>
         [TestMethod]
         public void Activate_UponCall_NotifiesUser()
         {
-            var activatingAccount = AccountModels.GetValidAccount(Role.NatoUser);
+            var activatingAccount = AccountModels.GetValidAccount(AccountRole.User);
             var usersEmailed = new List<string>();
             var user = UserModels.GetValidUser();
             user.AspNetMembershipId = Guid.NewGuid();
 
-            var existingAccount = AccountModels.GetValidAccountMock(Role.NatoUser);
+            var existingAccount = AccountModels.GetValidAccountMock(AccountRole.User);
             existingAccount.Object.Status = AccountStatus.AwaitingActivation;
             existingAccount.Setup(account => account.User).Returns(user);
 
@@ -448,7 +448,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             _mockUnitOfWork.RegisterMockRepository(accountRepo.Object);
 
             var workflow = NewNatoAgencyWorfklow(existingAccount.Object);
-            workflow.Activate(activatingAccount.User, Role.NatoUser);
+            workflow.Activate(activatingAccount.User, AccountRole.User);
 
             if (usersEmailed.Any() == false)
             {
@@ -464,16 +464,16 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Return a list of <see cref="Role.GroupManager"/> accounts.
+        /// Return a list of <see cref="AccountRole.GroupManager"/> accounts.
         /// </summary>
-        /// <returns>List of <see cref="Role.GroupManager"/> accounts.</returns>
+        /// <returns>List of <see cref="AccountRole.GroupManager"/> accounts.</returns>
         private IEnumerable<Account> GetGroupManagerAccounts()
         {
             var groupManagers = new List<Account>()
             {
-                AccountModels.GetValidAccount(Role.GroupManager),
-                AccountModels.GetValidAccount(Role.GroupManager),
-                AccountModels.GetValidAccount(Role.GroupManager)
+                AccountModels.GetValidAccount(AccountRole.GroupManager),
+                AccountModels.GetValidAccount(AccountRole.GroupManager),
+                AccountModels.GetValidAccount(AccountRole.GroupManager)
             };
 
             foreach (var groupManager in groupManagers)
@@ -514,15 +514,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Retrieve a list of <see cref="Role.GroupManager"/> accounts.
+        /// Retrieve a list of <see cref="AccountRole.GroupManager"/> accounts.
         /// </summary>
         /// <returns>Head of delegation accounts</returns>
         private IEnumerable<Account> GetHeadOfDelegationAccounts()
         {
             var headOfDelegations = new List<Account>()
             {
-                AccountModels.GetValidAccount(Role.LimitedHeadOfDelegation),
-                AccountModels.GetValidAccount(Role.NatoHeadOfDelegation)
+                AccountModels.GetValidAccount(AccountRole.HeadOfDelegation),
+                AccountModels.GetValidAccount(AccountRole.HeadOfDelegation)
             };
 
             foreach (var headOfDelegation in headOfDelegations)

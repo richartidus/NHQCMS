@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void GetNationsWithActiveHod_GivenGroupWithHod_ReturnsHodsNationality()
         {
             var sampleHodAccount = AccountModels.GetValidAccount();
-            sampleHodAccount.Role = Role.NatoHeadOfDelegation;
+            sampleHodAccount.Role = AccountRole.HeadOfDelegation;
             var expectedNationality = sampleHodAccount.User.Nationality;
             var sampleGroup = GroupModels.GetValidCapabilityTeam();
             sampleGroup.Accounts = new[] { sampleHodAccount };
@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void GetNationsWithActiveHod_GivenGroupWithMultipleHodsForSameNationality_ReturnsNationalityOnce()
         {
             var sampleHodAccount = AccountModels.GetValidAccount();
-            sampleHodAccount.Role = Role.NatoHeadOfDelegation;
+            sampleHodAccount.Role = AccountRole.HeadOfDelegation;
             var expectedNationality = sampleHodAccount.User.Nationality;
             var sampleGroup = GroupModels.GetValidCapabilityTeam();
             sampleGroup.Accounts = new[] { sampleHodAccount, sampleHodAccount };
@@ -89,7 +89,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
                 var sampleHodAccount = new Account
                 {
                     Status = AccountStatus.Activated,
-                    Role = Role.NatoHeadOfDelegation,
+                    Role = AccountRole.HeadOfDelegation,
                     User = mockUser.Object
                 };
                 sampleGroup.Accounts.Add(sampleHodAccount);
@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void GetNationsWithActiveHod_GivenGroupWithInactiveHods_IgnoresInactive()
         {
             var sampleHodAccount = AccountModels.GetValidAccount();
-            sampleHodAccount.Role = Role.NatoHeadOfDelegation;
+            sampleHodAccount.Role = AccountRole.HeadOfDelegation;
             sampleHodAccount.Status = AccountStatus.AwaitingApproval;
             var sampleGroup = GroupModels.GetValidCapabilityTeam();
             sampleGroup.Accounts = new[] { sampleHodAccount };
@@ -132,7 +132,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
                 new Account
                 {
                     Status = AccountStatus.Activated,
-                    Role = Role.GroupManager,
+                    Role = AccountRole.GroupManager,
                     User = groupManagerUser
                 }
             };
@@ -149,7 +149,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         {
             var nation = NationModels.GetValidNation();
             var group = GroupModels.GetValidCapabilityTeam();
-            var sampleHodAccount = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
+            var sampleHodAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
             sampleHodAccount.User.Nationality = nation;
             group.Accounts = new[] { sampleHodAccount };
 
@@ -166,7 +166,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         {
             var nation = NationModels.GetValidNation();
             var group = GroupModels.GetValidCapabilityTeam();
-            var sampleGroupManagerAccount = AccountModels.GetValidAccount(Role.GroupManager);
+            var sampleGroupManagerAccount = AccountModels.GetValidAccount(AccountRole.GroupManager);
             sampleGroupManagerAccount.User.Nationality = nation;
             group.Accounts = new[] { sampleGroupManagerAccount };
 
@@ -183,7 +183,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         {
             var nation = NationModels.GetValidNation();
             var group = GroupModels.GetValidCapabilityTeam();
-            var sampleHodAccount = AccountModels.GetValidAccountMock(Role.NatoHeadOfDelegation);
+            var sampleHodAccount = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation);
             sampleHodAccount.Setup(account => account.User.Nationality).Returns(new Nation("Example Nationality", 66));
             group.Accounts = new[] { sampleHodAccount.Object };
 
@@ -225,7 +225,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
             var group = GroupModels.GetValidCapabilityTeam();
             group.Accounts = new List<Account>
             {
-                AccountModels.GetValidAccount(Role.GroupManager)
+                AccountModels.GetValidAccount(AccountRole.GroupManager)
             };
 
             Assert.IsTrue(group.HasActiveGroupManager());
@@ -239,7 +239,7 @@ namespace Nato.Cms.Domain.Models.Tests.Extensions
         public void HasActiveManager_HasManagerNotActivated_ReturnsFalse()
         {
             var group = GroupModels.GetValidCapabilityTeam();
-            var account = AccountModels.GetValidAccount(Role.GroupManager);
+            var account = AccountModels.GetValidAccount(AccountRole.GroupManager);
             account.Status = AccountStatus.AwaitingActivation;
             group.Accounts = new List<Account> { account };
 

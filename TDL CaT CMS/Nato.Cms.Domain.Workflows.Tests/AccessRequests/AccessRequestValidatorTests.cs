@@ -351,8 +351,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
         /// <summary>
         /// Ensure that an access request which requests access to a group that has users, provides an
-        /// error if the user attempts to choose a role other than <see cref="Role.NatoHeadOfDelegation"/> or
-        /// <see cref="Role.NatoUser"/>.
+        /// error if the user attempts to choose a role other than <see cref="AccountRole.HeadOfDelegation"/> or
+        /// <see cref="AccountRole.User"/>.
         /// </summary>
         [TestMethod]
         public void Validate_GivenIncorrectUserTypeForNonNhqc3sThatHasUsers_ReturnsError()
@@ -361,7 +361,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var sampleNation = NationModels.GetValidNation();
             var sampleUser = UserModels.GetValidUser();
             sampleUser.Nationality = sampleNation;
-            var sampleAccount = AccountModels.GetValidAccount(Role.NatoUser);
+            var sampleAccount = AccountModels.GetValidAccount(AccountRole.User);
             sampleAccount.Group = sampleGroup;
 
             var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
@@ -378,7 +378,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.OrganisationId = 3;
             accessRequest.GroupId = 1;
-            accessRequest.UserType = Role.GroupManager;
+            accessRequest.UserType = AccountRole.GroupManager;
             var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
 
             var result = validator.Validate();

@@ -41,7 +41,7 @@
     <tbody>
     @foreach (var item in Model.Accounts)
     {
-        var roleName = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<Role>(item.Role);
+        var roleName = Nato.Cms.Common.Helpers.EnumHelper.GetValueDisplayName<AccountRole>(item.Role);
         <tr>
             <td>@Html.DisplayName(item.Group.Name)</td>
             <td>@roleName</td>

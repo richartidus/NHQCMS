@@ -49,7 +49,7 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
                         account.Group.Id == group.Id
                         && account.User.Nationality.Id == nation.Id
                         && account.Status == AccountStatus.Activated
-                        && account.Role != Role.GroupManager)
+                        && account.Role != AccountRole.GroupManager)
                     .Any();
             }
 

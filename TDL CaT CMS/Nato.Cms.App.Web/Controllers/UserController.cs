@@ -91,14 +91,31 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>JSON with result of operation.</returns>
         [HttpPost]
         [ValidateAjaxAntiForgeryToken]
-        [RequireUserIsCurrentUserFromAccount("id")]
         public JsonResult ChangeEmailNotificationSettingForAccount(int id, bool value)
         {
-            var accountRepository = UnitOfWork.GetRepository<Account>();
-            var account = accountRepository.Get(id);
-            account.RecieveEmailNotifications = value;
-            accountRepository.Save(account);
-            return Json(account.RecieveEmailNotifications);
+            JsonResult result;
+
+            if (GetCurrentUser().Id != id)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "Access Denied",
+                    Message = "You do not have permission to view this page."
+                };
+
+                result = error.ErrorJsonResult;
+            }
+            else
+            {
+
+                var accountRepository = UnitOfWork.GetRepository<Account>();
+                var account = accountRepository.Get(id);
+                account.RecieveEmailNotifications = value;
+                accountRepository.Save(account);
+                result = Json(account.RecieveEmailNotifications);
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -148,7 +165,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with form to create account.</returns>
         [HttpGet]
         [AllowAnonymous]
-        [RequireAnonymous]
+        [RequireNotAuthenticated]
         public ActionResult CreateFromEmailVerification(string token)
         {
             if (!CheckCreationTokenFormat(token))
@@ -181,7 +198,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to LogIn page with message on success. View with errors on failure.</returns>
         [HttpPost]
         [AllowAnonymous]
-        [RequireAnonymous]
+        [RequireNotAuthenticated]
         [ValidateAntiForgeryToken]
         public ActionResult CreateFromEmailVerification(CreateAccountViewModel model)
         {
@@ -293,7 +310,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>A log on view.</returns>
         [AllowAnonymous]
-        [RequireAnonymous]
+        [RequireNotAuthenticated]
         public ActionResult LogIn()
         {
             var model = new LogInViewModel();
@@ -317,9 +334,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">The user details to authenticate with</param>
         /// <param name="returnUrl">The address to redirect to on success</param>
         /// <returns>Log on form on error, redirect otherwise</returns>
-        [AllowAnonymous]
-        [RequireAnonymous]
         [HttpPost]
+        [AllowAnonymous]
+        [RequireNotAuthenticated]
         [ValidateAntiForgeryToken]
         public ActionResult LogIn(LogInViewModel model, string returnUrl)
         {
@@ -393,15 +410,13 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var currentUser = GetCurrentUser();
 
-            var groupsWithHoDRole = new List<Group>();
-            groupsWithHoDRole.AddRange(currentUser.GetGroupsWithRole(Role.NatoHeadOfDelegation));
-            groupsWithHoDRole.AddRange(currentUser.GetGroupsWithRole(Role.LimitedHeadOfDelegation));
+            var groupsWithHoDRole = currentUser.GetGroupsWithRole(AccountRole.HeadOfDelegation);
             var pendingHoDAccounts = GetAccountsInGroupsWithStatus(
                 groupsWithHoDRole,
                 AccountStatus.AwaitingApproval,
                 currentUser.GetParticipatingEntity());
 
-            var groupsWithManagerRole = currentUser.GetGroupsWithRole(Role.GroupManager);
+            var groupsWithManagerRole = currentUser.GetGroupsWithRole(AccountRole.GroupManager);
             var pendingManagerAccounts = GetAccountsInGroupsWithStatus(
                 groupsWithManagerRole,
                 AccountStatus.AwaitingActivation);
@@ -588,7 +603,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">View model containing the data from the form.</param>
         /// <returns>Redirect to the users detail page with message if successful, update form with errors otherwise.</returns>
         [HttpPost]
-        [RequireUserIsCurrent("id")]
         public override ActionResult Update(UserDetailsViewModel model)
         {
             var result = default(ActionResult);
@@ -597,14 +611,28 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var userRepository = GetRepository<User>();
-                    var user = userRepository.Get(model.Id);
+                    // Check the current user is the one modifying their own details, or the super user.
+                    if (GetCurrentUser().Id != model.Id || GetCurrentUser().SuperUser)
+                    {
+                        var errorAlert = new ErrorAlertView
+                        {
+                            Title = "Access Denied",
+                            Message = "You do not have the required permission(s) to view this page."
+                        };
 
-                    user = UpdateUser(user, model);
-                    userRepository.Save(user);
+                        result = errorAlert.ErrorViewResult;
+                    }
+                    else
+                    {
+                        var userRepository = GetRepository<User>();
+                        var user = userRepository.Get(model.Id);
 
-                    TempData["UpdateSuccess"] = true;
-                    result = RedirectToAction("Details", "User", new { id = model.Id });
+                        user = UpdateUser(user, model);
+                        userRepository.Save(user);
+
+                        TempData["UpdateSuccess"] = true;
+                        result = RedirectToAction("Details", "User", new { id = model.Id });
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -627,10 +655,27 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of <see cref="User"/> to update.</param>
         /// <returns>Form to update the user's details.</returns>
         [HttpGet]
-        [RequireUserIsCurrent("id")]
         public override ActionResult Update(int id)
         {
-            return base.Update(id);
+            var result = default(ActionResult);
+
+            // Check the current user is the one modifying their own details, or the super user.
+            if (GetCurrentUser().Id != id || GetCurrentUser().SuperUser)
+            {
+                var errorAlert = new ErrorAlertView
+                {
+                    Title = "Access Denied",
+                    Message = "You do not have the required permission(s) to view this page."
+                };
+
+                result = errorAlert.ErrorViewResult;
+            }
+            else
+            {
+                result = base.Update(id);
+            }
+
+            return result;
         }
 
         /// <summary>
@@ -782,7 +827,7 @@ namespace Nato.Cms.App.Web.Controllers
                 account =>
                     account.Status == AccountStatus.Activated
                     && account.User.Id == currentUser.Id
-                    && account.Role == Role.GroupManager);
+                    && account.Role == AccountRole.GroupManager);
 
             var requestedUser = GetRepository<User>().Get(requestedId);
             var requestedUsersAccounts = GetRepository<Account>().Get(
@@ -859,7 +904,7 @@ namespace Nato.Cms.App.Web.Controllers
                         .Where(
                             account =>
                                 account.User.AssociatedBody is SupportStaff
-                                && account.Role == Role.GroupManager
+                                && account.Role == AccountRole.GroupManager
                                 && account.Status == AccountStatus.AwaitingActivation
                                 && account.Group.HasActiveGroupManager() == false));
             }
@@ -986,12 +1031,12 @@ namespace Nato.Cms.App.Web.Controllers
             var canApproveRejectAccount = false;
 
             if (account.Status == AccountStatus.AwaitingApproval &&
-                account.Group.UserHasRoleInGroup(userRejecting, Role.NatoHeadOfDelegation))
+                account.Group.UserHasRoleInGroup(userRejecting, AccountRole.HeadOfDelegation))
             {
                 canApproveRejectAccount = true;
             }
             else if (account.Status == AccountStatus.AwaitingActivation &&
-                     account.Group.UserHasRoleInGroup(userRejecting, Role.GroupManager))
+                     account.Group.UserHasRoleInGroup(userRejecting, AccountRole.GroupManager))
             {
                 canApproveRejectAccount = true;
             }

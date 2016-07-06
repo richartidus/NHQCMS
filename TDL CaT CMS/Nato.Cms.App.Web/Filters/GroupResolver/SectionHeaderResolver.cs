@@ -1,0 +1,31 @@
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+
+namespace Nato.Cms.App.Web.Filters.GroupResolver
+{
+    /// <summary>
+    /// Gets the <see cref="Group"/> from a <see cref="SectionHeader"/>.
+    /// </summary>
+    internal class SectionHeaderResolver : BaseGroupResolver
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SectionHeaderResolver"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of Work to use when resolving <see cref="Group"/> from database.</param>
+        public SectionHeaderResolver(UnitOfWork unitOfWork)
+            : base(unitOfWork)
+        {
+        }
+
+        /// <summary>
+        /// Resolves the <see cref="Group"/> from the passed domain object ID.
+        /// </summary>
+        /// <param name="sourceObjectId">Database ID of the object to resolve the <see cref="Group"/> from.</param>
+        /// <returns><see cref="Group"/> associated with the object.</returns>
+        public override Group GetGroup(int sourceObjectId)
+        {
+            var sectionHeader = UnitOfWork.GetRepository<SectionHeader>().Get(sourceObjectId);
+            return sectionHeader.Meeting.Group;
+        }
+    }
+}

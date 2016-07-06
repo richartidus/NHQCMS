@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Gets or sets the role the user has requested in the group.
         /// </summary>
-        public Role? UserType { get; set; }
+        public AccountRole? UserType { get; set; }
 
         /// <summary>
         /// Gets or sets the status the user belongs to.

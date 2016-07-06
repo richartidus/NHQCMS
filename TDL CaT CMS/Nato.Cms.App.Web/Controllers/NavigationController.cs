@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
                             .Where(x => x.User.Id == currentUser.Id && x.Read == false)
                             .OrderByDescending(x => x.Time),
                     CurrentUserIsSuperUser = currentUser.SuperUser,
-                    CurrentUserIsNatoHqStaff = currentUser.IsNatoHqStaff(),
+                    CurrentUserIsNatoHqStaff = currentUser.IsNatoSupportStaff(),
                     CurrentUserId = currentUser.Id
                 };
 
@@ -118,7 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
         private SideBarViewModel BuildViewModelForGroup(Group group)
         {
             var currentUser = GetCurrentUser();
-            var currentUserRoleInGroup = default(Role?);
+            var currentUserRoleInGroup = default(AccountRole?);
 
             try
             {

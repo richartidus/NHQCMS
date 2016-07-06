@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Success = true if the action was a success</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireGroupPermission(Permission.GroupsManage, "GroupId")]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "GroupId")]
         public ActionResult Save(LogoViewModel viewModel)
         {
             var errorAlertView = new ErrorAlertView
@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Loads the page for uploading a new image
         /// </summary>
-        [RequireGroupPermission(Permission.GroupsManage, "id")]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "id")]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {

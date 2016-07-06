@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Models.Converters
         public DgwmWorkflowReviewLineViewModel ToViewModel(DgwmWorkflowReviewLine domainModel, bool isActiveReviewer)
         {
             var reviewerUsers = m_unitOfWork.GetRepository<User>().Get()
-                .Where(m => m.IsNatoHqStaff())
+                .Where(m => m.IsNatoSupportStaff())
                 .Select(
                     u => new
                     {

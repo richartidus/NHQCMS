@@ -10,23 +10,30 @@ namespace Nato.Cms.Domain.Repositories.Extensions
     public static class GlobalPermissionRepository
     {
         /// <summary>
-        /// Checks if a role has the passed permission.
+        /// Checks if a <see cref="PermissionRole"/> has the required <see cref="Permission"/>.
         /// </summary>
         /// <param name="globalPermissionRepository">Repository being extended.</param>
-        /// <param name="role">The role to check.</param>
-        /// <param name="permission">The permission to check the role has.</param>
-        /// <returns>True if permission is assigned to role, false otherwise.</returns>
+        /// <param name="permissionRole">The <see cref="PermissionRole"/> to check.</param>
+        /// <param name="permission">The <see cref="Permission"/> to check.</param>
+        /// <returns>True if the <see cref="PermissionRole"/> has the <see cref="Permission"/>, false otherwise.</returns>
         public static bool RolePermissionExists(
             this GenericRepository<GlobalPermission> globalPermissionRepository,
-            Role role,
+            PermissionRole? permissionRole,
             Permission permission)
         {
-            return globalPermissionRepository
-                .Get(
-                    globalPermission =>
-                        globalPermission.Role == role &&
-                        globalPermission.Permission == permission)
-                .Any();
+            var returnValue = false;
+
+            if (permissionRole.HasValue)
+            {
+                returnValue = globalPermissionRepository
+                    .Get(
+                        globalPermission =>
+                            globalPermission.Role == permissionRole.Value &&
+                            globalPermission.Permission == permission)
+                    .Any();
+            }
+
+            return returnValue;
         }
     }
 }

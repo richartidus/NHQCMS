@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Gets or sets the Role the user is requesting within the group.
         /// </summary>
-        Role? UserType { get; set; }
+        AccountRole? UserType { get; set; }
 
         /// <summary>
         /// Gets or sets the Database ID of the users rank.

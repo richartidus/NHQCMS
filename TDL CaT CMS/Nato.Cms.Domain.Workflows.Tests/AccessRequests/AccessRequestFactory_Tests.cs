@@ -49,7 +49,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void GetWorkflowHodRequestReturnsNationalWorkflow_Test()
         {
             var model = GetValidUserRequest(Statuses.National);
-            model.UserType = Role.NatoHeadOfDelegation;
+            model.UserType = AccountRole.HeadOfDelegation;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(model);
 
@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void GetWorkflowHodAccountReturnsNationalWorkflow_Test()
         {
             var account = GetValidUserAccount(Statuses.National);
-            account.Role = Role.NatoHeadOfDelegation;
+            account.Role = AccountRole.HeadOfDelegation;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
 
@@ -92,7 +92,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void GetWorkflowNhqc3sAccountReturnsNhqc3sWorkflow_Test()
         {
             var account = GetValidUserAccount(Statuses.National);
-            account.Role = Role.GroupManager;
+            account.Role = AccountRole.GroupManager;
             account.User.Status = Statuses.NATO;
 
             var workflow = GetAccessRequestWorkflowWithMockedRepos(account);
@@ -139,7 +139,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var account = new Account
             {
-                Role = Role.NatoHeadOfDelegation,
+                Role = AccountRole.HeadOfDelegation,
                 Group = new CapabilityTeam("Test group") { SupportStaff = new SupportStaff("Test Support Staff") },
                 User = new User { Status = userStatus }
             };
@@ -195,7 +195,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             model.TitleId = 1;
             model.Organisation = "borwell Ltd.";
             model.GroupId = 1;
-            model.UserType = Role.NatoUser;
+            model.UserType = AccountRole.User;
 
             return model;
         }

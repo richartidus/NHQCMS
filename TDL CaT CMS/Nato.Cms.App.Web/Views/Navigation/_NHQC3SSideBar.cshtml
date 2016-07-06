@@ -44,7 +44,7 @@ else
 
         switch (Model.GroupUserRole)
         {
-            case Nato.Cms.Domain.Models.Enums.Role.GroupManager:
+            case Nato.Cms.Domain.Models.Enums.AccountRole.GroupManager:
                 <span class="header">@Model.GroupName Manager</span>
                 <ul>
                     <li>
@@ -58,8 +58,7 @@ else
                     </li>
                 </ul>
                 break;
-            case Nato.Cms.Domain.Models.Enums.Role.NatoHeadOfDelegation:
-            case Nato.Cms.Domain.Models.Enums.Role.LimitedHeadOfDelegation:
+            case Nato.Cms.Domain.Models.Enums.AccountRole.HeadOfDelegation:
                 <span class="header">@Model.GroupName HoD</span>
                 <ul>
                     <li>

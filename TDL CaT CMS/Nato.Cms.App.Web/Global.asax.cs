@@ -51,45 +51,9 @@ namespace Nato.Cms.App.Web
                     return log;
                 });
 
-            kernal.BindFilter<SharePointAuthorizeFilter>(FilterScope.Global, 0);
+            kernal.BindFilter<SharePointAuthorizeAttribute>(FilterScope.Global, 0);
             kernal.BindFilter<UnhandledExceptionLogFilterAttribute>(FilterScope.Global, 1);
             kernal.BindFilter<GlobalActionLogFilterAttribute>(FilterScope.Global, 2);
-
-            kernal.BindFilter<RequireUserInGroupFilter>(FilterScope.Action, 0)
-                .WhenActionMethodHas<RequireUserInGroupAttribute>()
-                .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>(
-                    "idProperty",
-                    attribute => attribute.IdProperty)
-                .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>(
-                    "groupIdSource",
-                    attribute => attribute.GroupIdSource)
-                .WithConstructorArgumentFromActionAttribute<RequireUserInGroupAttribute>(
-                    "requiredRole",
-                    attribute => attribute.RequiredRole);
-
-            kernal.BindFilter<RequireGroupPermissionFilter>(FilterScope.Action, 0)
-                .WhenActionMethodHas<RequireGroupPermissionAttribute>()
-                .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>(
-                    "requiredPermission",
-                    attribute => attribute.RequiredPermission)
-                .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>(
-                    "idProperty",
-                    attribute => attribute.IdProperty)
-                .WithConstructorArgumentFromActionAttribute<RequireGroupPermissionAttribute>(
-                    "groupIdSource",
-                    attribute => attribute.GroupIdSource);
-
-            kernal.BindFilter<RequireTdlCatPermissionFilter>(FilterScope.Action, 0)
-                .WhenActionMethodHas<RequireTdlCatPermissionAttribute>()
-                .WithConstructorArgumentFromActionAttribute<RequireTdlCatPermissionAttribute>(
-                    "requiredPermission",
-                    attribute => attribute.RequiredPermission);
-
-            kernal.BindFilter<RequireUserInCollaborationFilter>(FilterScope.Action, 0)
-                .WhenActionMethodHas<RequireUserInCollaborationAttribute>()
-                .WithConstructorArgumentFromActionAttribute<RequireUserInCollaborationAttribute>(
-                "collaborationProperty",
-                attribute => attribute.CollaborationProperty);
 
             return kernal;
         }

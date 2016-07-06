@@ -61,11 +61,10 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="Attributes\HideFromPermissionsMatrixAttribute.cs" />
-    <Compile Include="Attributes\ShowOnRequestAccessPageAttribute.cs" />
     <Compile Include="Branch.cs" />
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
+    <Compile Include="Enums\PermissionRole.cs" />
     <Compile Include="Enums\AccountStatus.cs" />
     <Compile Include="Enums\NatoOrganisations.cs" />
     <Compile Include="Enums\RankTitle.cs" />
@@ -113,7 +112,7 @@
     <Compile Include="Enums\NewAc322DocumentAttribute.cs" />
     <Compile Include="Enums\NewAc322ExtendedAttribute.cs" />
     <Compile Include="Enums\Permission.cs" />
-    <Compile Include="Enums\Role.cs" />
+    <Compile Include="Enums\AccountRole.cs" />
     <Compile Include="Enums\SectionCode.cs" />
     <Compile Include="Exceptions\CannotCommentOnDraftException.cs" />
     <Compile Include="Exceptions\CannotReviseDocumentException.cs" />

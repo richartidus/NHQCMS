@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="user">User to retrieve role within group for.</param>
         /// <param name="group">The group to get the role from.</param>
         /// <returns>Users role in group. Throws <see cref="GroupAccountNotFoundException"/> if the user is not in the group.</returns>
-        public static Role GetRoleInGroup(this User user, Group group)
+        public static AccountRole GetRoleInGroup(this User user, Group group)
         {
             var groupAccount = user.Accounts.FirstOrDefault(account =>
                 account.Group.Id == group.Id
@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="user">The user to retrieve groups with role for.</param>
         /// <param name="role">The role to find.</param>
         /// <returns>Enumerable of groups where this user has the passed role.</returns>
-        public static IEnumerable<Group> GetGroupsWithRole(this User user, Role role)
+        public static IEnumerable<Group> GetGroupsWithRole(this User user, AccountRole role)
         {
             var groupResults = user.Accounts.Where(
                 account =>
