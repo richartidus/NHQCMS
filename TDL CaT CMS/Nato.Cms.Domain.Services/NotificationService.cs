@@ -304,6 +304,25 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Marks all <see cref="Notification"/> for the passed <see cref="User"/> as read.
+        /// </summary>
+        /// <param name="user">User to mark notifications as read for.</param>
+        public void MarkAllAsReadForUser(User user)
+        {
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user));
+            }
+
+            var unreadNotifications = user.Notifications.Where(notification => notification.Read == false);
+            foreach (var unreadNotification in unreadNotifications)
+            {
+                unreadNotification.Read = true;
+                _unitOfWork.GetRepository<Notification>().Save(unreadNotification);
+            }
+        }
+
+        /// <summary>
         /// Gets the collaborators associated with a revision if there is an active collaboration.
         /// </summary>
         /// <param name="draftRevision">The draft revision to get collaborators of.</param>

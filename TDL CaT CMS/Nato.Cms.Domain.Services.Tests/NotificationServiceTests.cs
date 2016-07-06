@@ -260,6 +260,58 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
+        /// Ensures <see cref="NotificationService.MarkAllAsReadForUser"/> throws if a null
+        /// <see cref="User"/> is provided.
+        /// </summary>
+        [TestMethod]
+        public void MarkAllAsReadForUser_NullUser_Throws()
+        {
+            var notificationService = GetNotificationServiceWithMocks();
+
+            try
+            {
+                notificationService.MarkAllAsReadForUser(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("user", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="NotificationService.MarkAllAsReadForUser"/> marks all unread
+        /// <see cref="Notification"/> as read.
+        /// </summary>
+        [TestMethod]
+        public void MarkAllAsReadForUser_HasUnread_SetsRead()
+        {
+            // Create an unread notification and assign to a user.
+            var sampleNotification = NotificationModels.GetValidNotification();
+            sampleNotification.Read = false;
+            var userWithNotifications = UserModels.GetValidUser();
+            userWithNotifications.Notifications = new[] { sampleNotification };
+
+            // Create the notification repository so we can call Verify later on.
+            var mockNotificationRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Notification>, Notification>(
+                new[] { sampleNotification });
+
+            // Create unit of work and assign the repository to it.
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(mockNotificationRepository.Object);
+
+            // Create notification service and delete the notification.
+            var notificationService = GetNotificationServiceWithMocks(mockUnitOfWork.Object);
+            notificationService.MarkAllAsReadForUser(userWithNotifications);
+
+            // Make sure user has no unread notifications.
+            Assert.IsFalse(userWithNotifications.Notifications.Any(notification => notification.Read == false));
+
+            // Make sure the notification was passed to the repository.
+            mockNotificationRepository.Verify(repository => repository.Save(sampleNotification));
+        }
+
+        /// <summary>
         /// Creates a <see cref="NotificationService"/> with mocked services.
         /// </summary>
         /// <param name="unitOfWork">
