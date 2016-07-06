@@ -13,7 +13,7 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
-namespace Nato.Cms.App.Web.Tests
+namespace Nato.Cms.App.Web.Tests.Controllers
 {
     /// <summary>
     /// Tests for the Navigation controller.

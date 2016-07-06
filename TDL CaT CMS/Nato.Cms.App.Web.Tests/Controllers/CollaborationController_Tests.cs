@@ -19,7 +19,7 @@ using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
-namespace Nato.Cms.App.Web.Tests
+namespace Nato.Cms.App.Web.Tests.Controllers
 {
     /// <summary>
     /// Unit tests for <see cref="CollaborationController"/>.
