@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
+using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -18,7 +18,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
         }
 
-        [RequireGroupPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         public JsonResult CanAgendaBeAgreed(int id)
         {
             var returnValue = default(JsonResult);

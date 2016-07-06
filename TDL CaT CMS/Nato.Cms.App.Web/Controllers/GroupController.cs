@@ -6,6 +6,7 @@ using System.Net.Mail;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Helpers;
@@ -78,7 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns the view for activating a group.
         /// </summary>
         /// <returns>View for activating a group.</returns>
-        [RequireUserIsNatoSupportStaff]
+        [RequireIsNatoSupportStaff]
         [HttpGet]
         public ActionResult Activate()
         {
@@ -100,7 +101,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the <see cref="Group"/> to activate.</param>
         /// <returns>View containing errors, or the index page for available groups. </returns>
         [ValidateAntiForgeryToken]
-        [RequireUserIsNatoSupportStaff]
+        [RequireIsNatoSupportStaff]
         [HttpPost]
         public ActionResult Activate(int id)
         {
@@ -350,7 +351,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the group</param>
         /// <returns>Landing page of the group</returns>
-        [RequireUserInGroup("id")]
+        [RequireInGroup("id")]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
@@ -360,7 +361,7 @@ namespace Nato.Cms.App.Web.Controllers
             var groupView = ConvertToViewModel(group);
 
             var currentUser = GetCurrentUser();
-            groupView.CurrentUserIsManager = group.UserHasRoleInGroup(currentUser, Role.GroupManager);
+            groupView.CurrentUserIsManager = group.UserHasRoleInGroup(currentUser, AccountRole.GroupManager);
 
             homeModel = homeGroupRepo.Get(m => m.GroupId == id).FirstOrDefault();
 
@@ -385,7 +386,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupid">Database ID of the <see cref="Group"/> being edited.</param>
         /// <returns>View to update landing page.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.GroupsManage, "groupid")]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "groupid")]
         [GroupSideBar("groupId")]
         public ActionResult Edit(int groupid)
         {
@@ -401,7 +402,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model to save to the database</param>
         /// <returns>View with updated model details</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.GroupsManage, "groupid")]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "groupid")]
         public ActionResult Edit(HomeGroupViewModel model)
         {
             var homeGroupRepo = GetRepository<HomeGroupModel>();
@@ -428,7 +429,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupID">Database ID of the <see cref="Group"/>.</param>
         /// <returns>View containing updated links.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.GroupsManage, "groupID")]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "groupID")]
         public PartialViewResult AddLink(string linkText, string linkUrl, int? groupID)
         {
             var model = GetRepository<HomeGroupModel>().Get(m => m.GroupId == groupID).First();
@@ -454,7 +455,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupID">Database ID of the <see cref="Group"/>.</param>
         /// <returns>View containing updated links.</returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.GroupsManage, "groupID")]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "groupID")]
         public PartialViewResult RemoveLink(int linkID, int? groupID)
         {
             GetRepository<HomeGroupLinkModel>().Delete(linkID);
@@ -469,7 +470,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The ID of the group to get the participants for.</param>
         /// <returns>List of participants.</returns>
         [HttpGet]
-        [RequireUserInGroup("id")]
+        [RequireInGroup("id")]
         [GroupSideBar("id")]
         public ActionResult Participants(int id)
         {
@@ -486,7 +487,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the account associating the user with the group</param>
         /// <returns>View to remove participant from group.</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.GroupsManage, "id", GroupIdSource.AccountId)]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "id", GroupIdSource.AccountId)]
         public PartialViewResult GetRemoveParticipantModal(int id)
         {
             var viewModel = default(RemoveParticipantViewModel);
@@ -524,7 +525,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing data needed to remove </param>
         /// <returns>Result of the action</returns>
         [HttpPost]
-        [RequireGroupPermission(Permission.GroupsManage, "AccountId", GroupIdSource.AccountId)]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "AccountId", GroupIdSource.AccountId)]
         [ValidateAntiForgeryToken]
         public ActionResult RemoveParticipant(RemoveParticipantViewModel model)
         {
@@ -590,7 +591,7 @@ namespace Nato.Cms.App.Web.Controllers
             var groupViewModels = GetRepository<Group>().Get()
 
                 // Where groups have an active manager
-                .Where(group => group.Accounts.Any(account => account.Role == Role.GroupManager))
+                .Where(group => group.Accounts.Any(account => account.Role == AccountRole.GroupManager))
                 .Select(
                     group => new JoinGroupListViewModel
                     {
@@ -601,7 +602,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 group.Accounts.FirstOrDefault(account => account.User.Equals(currentUser)))
                     });
 
-            var joinGroupViewModel = new JoinGroupViewModel(groupViewModels, GetCurrentUser().IsNatoHqStaff());
+            var joinGroupViewModel = new JoinGroupViewModel(groupViewModels, GetCurrentUser().IsNatoSupportStaff());
 
             return View("JoinList", joinGroupViewModel);
         }
@@ -744,7 +745,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the <see cref="Group"/> the user is attempting to leave.</param>
         /// <returns>View containing confirmation message.</returns>
         [HttpGet]
-        [RequireUserInGroup("id")]
+        [RequireInGroup("id")]
         [GroupSideBar("id")]
         public ActionResult Remove(int id)
         {
@@ -772,7 +773,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to group list on success, remove page with error otherwise.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireUserInGroup("id")]
+        [RequireInGroup("id")]
         public ActionResult Remove(RemoveGroupViewModel model)
         {
             var result = default(ActionResult);
@@ -877,7 +878,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="targetGroup">The group the user is attempting to join.</param>
         /// <param name="requestedRole">The role the user is requesting.</param>
         /// <exception cref="InvalidRoleException">Thrown if role is invalid.</exception>
-        private void ValidateUserType(User user, Group targetGroup, Role requestedRole)
+        private void ValidateUserType(User user, Group targetGroup, AccountRole requestedRole)
         {
             var allowedRolesBuilder = new AllowedRolesBuilder(UnitOfWork);
 
@@ -1148,7 +1149,7 @@ namespace Nato.Cms.App.Web.Controllers
             var moreUserDetailsAllowed = false;
             var currentUser = GetCurrentUser();
 
-            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser, groupId) == Role.GroupManager)
+            if (currentUser.SuperUser || GetUserRoleInGroup(currentUser, groupId) == AccountRole.GroupManager)
             {
                 moreUserDetailsAllowed = true;
             }
@@ -1162,7 +1163,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="user">The user to check the role of.</param>
         /// <param name="groupId">Database ID of the group the role is for.</param>
         /// <returns>The users role within the group.</returns>
-        private Role GetUserRoleInGroup(User user, int groupId)
+        private AccountRole GetUserRoleInGroup(User user, int groupId)
         {
             var roleInGroup = GetRepository<Account>().Get(
                 account =>
@@ -1217,7 +1218,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Nation = user.Nationality.Name,
                 Status = user.Status.ToString(),
                 Name = string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName),
-                GroupPosition = EnumHelper.GetValueDisplayName<Role>(groupPosition),
+                GroupPosition = EnumHelper.GetValueDisplayName<AccountRole>(groupPosition),
                 Email = user.Email,
                 Phone = user.Phone,
                 Organisation = user.Organisation,

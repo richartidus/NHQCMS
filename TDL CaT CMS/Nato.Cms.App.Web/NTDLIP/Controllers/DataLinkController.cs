@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>View for managing data links</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         public ActionResult Manage()
         {
             var dataLinkRepository = GetRepository<DataLink>();
@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <param name="dataLinkId">Id of the data link to be edited</param>
         /// <returns></returns>
         [HttpGet]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         [TdlCatGroupSideBar]
         public ActionResult Edit(int dataLinkId)
         {
@@ -68,7 +68,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         [TdlCatGroupSideBar]
         [ValidateAntiForgeryToken]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         public ActionResult Edit(DataLinkViewModel model)
         {
             var returnView = default(ActionResult);
@@ -90,7 +90,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// <returns>Delete view for data link</returns>
         [HttpGet]
         [TdlCatGroupSideBar]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         public ActionResult Delete(int dataLinkId)
         {
             var dataLinkRepo = GetRepository<DataLink>();
@@ -107,7 +107,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         [TdlCatGroupSideBar]
         [ValidateAntiForgeryToken]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         public ActionResult Delete(DataLinkViewModel model)
         {
             var dataLinkRepo = GetRepository<DataLink>();
@@ -120,7 +120,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         /// </summary>
         /// <returns>View for the adding of a new data link</returns>
         [HttpGet]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         [TdlCatGroupSideBar]
         public ActionResult Add()
         {
@@ -136,7 +136,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Controllers
         [HttpPost]
         [TdlCatGroupSideBar]
         [ValidateAntiForgeryToken]
-        [RequireTdlCatPermission(Permission.NtdlipListManagement)]
+        [RequireInTdlCatWithPermission(Permission.NtdlipListManagement)]
         public ActionResult Add(DataLinkViewModel model)
         {
             var returnView = default(ActionResult);

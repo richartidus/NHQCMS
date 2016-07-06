@@ -1,20 +1,22 @@
 ﻿using System;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Logging;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
     /// <summary>
     /// Controller for handling password reset actions.
     /// </summary>
+    [AllowAnonymous]
+    [RequireNotAuthenticated]
     public class ResetPasswordController : CmsController
     {
         /// <summary>
@@ -51,8 +53,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns>Form to reset the password.</returns>
         [HttpGet]
-        [AllowAnonymous]
-        [RequireAnonymous]
         public ActionResult Index()
         {
             return View();
@@ -64,8 +64,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Data from the view including the email address.</param>
         /// <returns>To the success page if successful, else to the password reset form.</returns>
         [HttpPost]
-        [AllowAnonymous]
-        [RequireAnonymous]
         [ValidateAntiForgeryToken]
         public ActionResult Index(RequestResetPasswordViewModel viewModel)
         {
@@ -96,8 +94,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="key">The password reset token.</param>
         /// <returns>Form to reset password.</returns>
         [HttpGet]
-        [AllowAnonymous]
-        [RequireAnonymous]
         public ActionResult Reset(string key)
         {
             ActionResult result = View();
@@ -119,8 +115,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">The users new password.</param>
         /// <returns>Back to the login page.</returns>
         [HttpPost]
-        [AllowAnonymous]
-        [RequireAnonymous]
         [ValidateAntiForgeryToken]
         public ActionResult Reset(ResetPasswordViewModel viewModel)
         {

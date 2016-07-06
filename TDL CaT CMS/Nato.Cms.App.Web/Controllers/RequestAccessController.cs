@@ -3,18 +3,19 @@ using System.Linq;
 using System.Net.Mail;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Helpers;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.RequestAccessService;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.AccessRequests;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -22,7 +23,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for handling actions relating to access requests.
     /// </summary>
     [AllowAnonymous]
-    [RequireAnonymous]
+    [RequireNotAuthenticated]
     public class RequestAccessController : CmsController
     {
         /// <summary>
@@ -159,7 +160,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Values = allowedRoles.Select(role => new
                     {
                         Value = (int)role,
-                        Text = EnumHelper.GetValueDisplayName<Role>(role)
+                        Text = EnumHelper.GetValueDisplayName<AccountRole>(role)
                     })
                 };
             }

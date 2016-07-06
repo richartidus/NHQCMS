@@ -5,16 +5,17 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -61,7 +62,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="groupId">Group Id to retreive action item meetings for</param>
         /// <returns>Partial view result of the action items for the current meeting of a gorup</returns>
         [GroupSideBar("groupId", GroupIdSource.GroupId)]
-        [RequireGroupPermission(Permission.DocumentsViewActionItemStatusList, "groupId")]
+        [RequireInGroupWithPermission(Permission.DocumentsViewActionItemStatusList, "groupId")]
         public PartialViewResult ActionItemsPartial(int groupId)
         {
             var result = default(PartialViewResult);
@@ -95,7 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="groupId">Database ID of <see cref="Group"/> the action items are for.</param>
         /// <returns>View containing list of action item statuses.</returns>
-        [RequireGroupPermission(Permission.DocumentsViewActionItemStatusList, "groupId")]
+        [RequireInGroupWithPermission(Permission.DocumentsViewActionItemStatusList, "groupId")]
         [GroupSideBar("groupId", GroupIdSource.GroupId)]
         public ActionResult ActionItemStatusList(int groupId)
         {
@@ -125,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">Details of the response to add.</param>
         /// <returns>JSON with result of addition.</returns>
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.MeetingActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.MeetingActionItemId)]
         public JsonResult AddResponse(AddResponseViewModel viewModel)
         {
             var response = new SaveResultViewModel();
@@ -172,7 +173,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the action item to exempt from.</param>
         /// <returns>JSON with result of exemption.</returns>
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
         public JsonResult ExemptSelf(int id)
         {
             var response = new SaveResultViewModel();
@@ -216,7 +217,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="filter">A specific group and type.</param>
         /// <returns>List of documents based on the filter.</returns>
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.MeetingActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.MeetingActionItemId)]
         public JsonResult GetDocumentsBasedOnGroupAndType(FilterDocumentsViewModel filter)
         {
             return Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet);
@@ -228,7 +229,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The <see cref="ActionItem"/> Id.</param>
         /// <returns>JSON result of all the document names.</returns>
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
         public JsonResult GetDocumentsForActionItemForRespond(int id)
         {
             return Json(GetDocumentNamesSubmittedForActionItem(id), JsonRequestBehavior.AllowGet);
@@ -239,9 +240,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting Id</param>
         /// <returns>An ActionItemResponse view model.</returns>
-        [RequireGroupPermission(Permission.DocumentsViewActionItemStatusList, "id", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.DocumentsViewActionItemStatusList, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [EnforceManageMeetingReleasability("id")]
+        [RequireMeetingAgendaReleasability("id")]
         public ActionResult Index(int id)
         {
             var actionItemListViewModel = GetActionItems(id);
@@ -253,7 +254,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the meeting action item.</param>
         /// <returns>View to respond to an action item.</returns>
-        [RequireGroupPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
         [GroupSideBar("id", GroupIdSource.MeetingActionItemId)]
         public ActionResult Respond(int id)
         {
@@ -452,8 +453,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The Meeting Id to retrieve action items for</param>
         /// <returns>An ActionItemListView Model of outstanding Action Items </returns>
-        [RequireUserInGroup("id", GroupIdSource.MeetingId)]
-        [EnforceManageMeetingReleasability("id")]
+        [RequireInGroup("id", GroupIdSource.MeetingId)]
+        [RequireMeetingAgendaReleasability("id")]
         private ActionItemListViewModel GetActionItems(int id)
         {
             DetermineUser(id);
@@ -602,7 +603,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="group">Value of <see cref="GetGroupForMeeting"/>.</param>
         private void IsUserHeadOfDelegation(User currentUser, Group group)
         {
-            if (group.UserHasRoleInGroup(currentUser, Role.NatoHeadOfDelegation))
+            if (group.UserHasRoleInGroup(currentUser, AccountRole.HeadOfDelegation))
             {
                 IsHeadOfDelegation = true;
                 DocumentOwner = currentUser.GetParticipatingEntity();

@@ -3,12 +3,13 @@ using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -29,7 +30,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
         /// <param name="id">Id of the group to show configuration items for</param>
-        [RequireGroupPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
+        [RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
         [GroupSideBar("id")]
         public ActionResult Index(int id)
         {
@@ -57,7 +58,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        [RequireGroupPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
+        [RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "id")]
         [GroupSideBar("id")]
         public ActionResult New(int id)
         {
@@ -70,7 +71,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Override the base New action so we can add attributes to it.
         /// </summary>
         [HttpPost]
-        [RequireGroupPermission(Permission.ChangeProposalManageConfigurationItems, "GroupId")]
+        [RequireInGroupWithPermission(Permission.ChangeProposalManageConfigurationItems, "GroupId")]
         [GroupSideBar("id")]
         public override ActionResult New(ConfigurationItemViewModel model)
         {
@@ -83,7 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">ID of the configuration ID to update.</param>
         /// <returns>View with form to update the configuration item.</returns>
         [HttpGet]
-        [RequireGroupPermission(
+        [RequireInGroupWithPermission(
             Permission.ChangeProposalManageConfigurationItems,
             "id",
             GroupIdSource.ConfigurationItemId)]
@@ -94,7 +95,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireGroupPermission(
+        [RequireInGroupWithPermission(
             Permission.ChangeProposalManageConfigurationItems,
             "id",
             GroupIdSource.ConfigurationItemId)]

@@ -16,6 +16,7 @@ using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.DGWMWorkflow;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.App.Web.Filters.Authorization;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -1063,7 +1064,7 @@ namespace Nato.Cms.App.Web.Controllers
         private SelectList GetPossibleReviewers()
         {
             var reviewerUsers = GetRepository<User>().Get()
-                .Where(m => m.IsNatoHqStaff())
+                .Where(m => m.IsNatoSupportStaff())
                 .Select(
                     u => new
                     {

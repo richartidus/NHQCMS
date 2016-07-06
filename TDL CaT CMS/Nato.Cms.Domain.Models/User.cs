@@ -762,7 +762,7 @@ namespace Nato.Cms.Domain.Models
         /// Returns a boolean value as to whether a user's participating entity  matches the id of a support staff
         /// </summary>
         /// <returns>Boolean value indicating whether the participating entity provided is of a support staff entity.</returns>
-        public bool IsNatoHqStaff()
+        public bool IsNatoSupportStaff()
         {
             return GetParticipatingEntity() is SupportStaff;
         }

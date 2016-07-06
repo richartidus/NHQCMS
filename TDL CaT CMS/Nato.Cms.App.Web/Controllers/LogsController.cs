@@ -4,6 +4,7 @@ using System.Web.Script.Serialization;
 using Nato.Cms.App.Web.Builders.BuilderQueries;
 using Nato.Cms.App.Web.Builders.Exceptions;
 using Nato.Cms.App.Web.Filters;
+using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Logs;
 using Nato.Cms.Domain.Models;
