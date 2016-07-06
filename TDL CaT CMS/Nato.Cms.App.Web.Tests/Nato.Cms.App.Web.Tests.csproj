@@ -165,7 +165,6 @@
     <Compile Include="Controllers\NavigationControllerTests.cs" />
     <Compile Include="Controllers\RequestAccessControllerTests.cs" />
     <Compile Include="Controllers\ReportControllerTests.cs" />
-    <Compile Include="Controllers\HomeControllerTests.cs" />
     <Compile Include="TestShared\UserMocks.cs" />
     <Compile Include="RevisionObject_Tests.cs" />
     <Compile Include="MeetingDates_Tests.cs" />
