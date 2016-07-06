@@ -144,6 +144,18 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Marks all notifications as read for the currently logged in user.
+        /// </summary>
+        /// <returns>Redirect to the index page.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public RedirectToRouteResult MarkAllAsRead()
+        {
+            _notificationService.MarkAllAsReadForUser(GetCurrentUser());
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
         /// Requires the currently logged in <see cref="User"/> to be assigned to the provided <see cref="Notification"/>.
         /// </summary>
         /// <param name="notification">Notification current user must be assigned to.</param>
