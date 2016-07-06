@@ -169,6 +169,49 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
+        /// Ensures <see cref="NotificationService.Delete"/> throws if a null <see cref="Notification"/>
+        /// is provided.
+        /// </summary>
+        [TestMethod]
+        public void Delete_NullNotification_Throws()
+        {
+            var notificationService = GetNotificationServiceWithMocks();
+
+            try
+            {
+                notificationService.Delete(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("notification", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensure <see cref="NotificationService.Delete"/> deletes a passed <see cref="Notification"/>.
+        /// </summary>
+        [TestMethod]
+        public void Delete_ValidNotification_Deletes()
+        {
+            // Create a notification to delete and assign it to repository so we can Verify deletion later.
+            var sampleNotification = NotificationModels.GetValidNotification();
+            var mockNotificationRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Notification>, Notification>(
+                new[] { sampleNotification });
+
+            // Create unit of work and assign the repository to it.
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+            mockUnitOfWork.RegisterMockRepository(mockNotificationRepository.Object);
+
+            // Create notification service and delete the notification.
+            var notificationService = GetNotificationServiceWithMocks(mockUnitOfWork.Object);
+            notificationService.Delete(sampleNotification);
+
+            // Make sure the notification was passed to the repository for deletion.
+            mockNotificationRepository.Verify(repository => repository.Delete(sampleNotification.Id));
+        }
+
+        /// <summary>
         /// Ensures <see cref="NotificationService.DeleteAllForUser"/> throws if a null
         /// <see cref="User"/> is provided.
         /// </summary>

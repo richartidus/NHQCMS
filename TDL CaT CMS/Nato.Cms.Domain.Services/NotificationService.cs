@@ -272,6 +272,20 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
+        /// Deletes a <see cref="Notification"/>.
+        /// </summary>
+        /// <param name="notification">Entity to delete.</param>
+        public void Delete(Notification notification)
+        {
+            if (notification == null)
+            {
+                throw new ArgumentNullException(nameof(notification));
+            }
+
+            _unitOfWork.GetRepository<Notification>().Delete(notification.Id);
+        }
+
+        /// <summary>
         /// Deletes all notifications for a <see cref="User"/>.
         /// </summary>
         /// <param name="user"><see cref="User"/> to delete all notifications for.</param>
@@ -282,9 +296,10 @@ namespace Nato.Cms.Domain.Services
                 throw new ArgumentNullException(nameof(user));
             }
 
+            // Iterate over users notifications (need to ToList because the original collection will be modified).
             foreach (var userNotification in user.Notifications.ToList())
             {
-                _unitOfWork.GetRepository<Notification>().Delete(userNotification.Id);
+                Delete(userNotification);
             }
         }
 
