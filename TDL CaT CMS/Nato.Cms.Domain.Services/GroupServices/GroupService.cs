@@ -27,9 +27,9 @@ namespace Nato.Cms.Domain.Services.GroupServices
         }
 
         /// <summary>
-        /// Activate a <see cref="Group"/> and make a user the <see cref="Role.GroupManager"/> for the group.
+        /// Activate a <see cref="Group"/> and make a user the <see cref="AccountRole.GroupManager"/> for the group.
         /// </summary>
-        /// <param name="user">User to make the <see cref="Role.GroupManager"/> for the group.</param>
+        /// <param name="user">User to make the <see cref="AccountRole.GroupManager"/> for the group.</param>
         /// <param name="group">Group to activate.</param>
         public void ActivateGroup(User user, Group group)
         {
@@ -40,7 +40,7 @@ namespace Nato.Cms.Domain.Services.GroupServices
             {
                 User = user,
                 Group = group,
-                Role = Role.GroupManager,
+                Role = AccountRole.GroupManager,
                 Status = AccountStatus.Activated,
                 RecieveEmailNotifications = true
             };

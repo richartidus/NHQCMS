@@ -39,20 +39,20 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="accessRequest">The current access request that is being used to request roles.</param>
         /// <returns>Available roles for the work flow.</returns>
-        public static IEnumerable<Role> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequest accessRequest)
+        public static IEnumerable<AccountRole> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequest accessRequest)
         {
-            var allowedRoles = new List<Role>();
+            var allowedRoles = new List<AccountRole>();
 
             if (accessRequest.GroupId.HasValue && accessRequest.OrganisationId.HasValue)
             {
-                allowedRoles.Add(Role.NatoHeadOfDelegation);
+                allowedRoles.Add(AccountRole.HeadOfDelegation);
 
                 var group = unitOfWork.GetRepository<Group>().Get(accessRequest.GroupId.Value);
                 var natoBody = unitOfWork.GetRepository<NatoBody>().Get(accessRequest.OrganisationId.Value);
 
                 if (group.HasActiveHod(natoBody))
                 {
-                    allowedRoles.Add(Role.NatoUser);
+                    allowedRoles.Add(AccountRole.User);
                 }
             }
 
@@ -72,14 +72,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="invoker">The user performing the approval.</param>
         /// <param name="actualRole">The actual role of the access request.</param>
-        public override void Approve(User invoker, Role actualRole)
+        public override void Approve(User invoker, AccountRole actualRole)
         {
             CheckInvokerCanPerformAction(invoker, GetHodForRequestedRole(Account.Role));
             CheckAccountHasStatus(AccountStatus.AwaitingApproval);
 
             ApproveAccount(actualRole);
 
-            var usersToNotify = GetApprovalAccounts(Account.Group, Role.GroupManager).Select(account => account.User);
+            var usersToNotify = GetApprovalAccounts(Account.Group, AccountRole.GroupManager).Select(account => account.User);
             foreach (var userToNotify in usersToNotify)
             {
                 var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
@@ -98,9 +98,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
-        public override void Activate(User invoker, Role? actualRole = null)
+        public override void Activate(User invoker, AccountRole? actualRole = null)
         {
-            CheckInvokerCanPerformAction(invoker, Role.GroupManager);
+            CheckInvokerCanPerformAction(invoker, AccountRole.GroupManager);
             CheckAccountHasStatus(AccountStatus.AwaitingActivation);
 
             // Ensure group manager has set the actual role required if not already set by the HoD.
@@ -142,12 +142,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Returns a boolean value indicating whether the account to be activated is the first <see cref="Role.NatoHeadOfDelegation"/> or
-        /// <see cref="Role.LimitedHeadOfDelegation"/> for that <see cref="NatoBody"/>.
+        /// Returns a boolean value indicating whether the account to be activated is the first <see cref="AccountRole.HeadOfDelegation"/> or
+        /// <see cref="AccountRole.LimitedHeadOfDelegation"/> for that <see cref="NatoBody"/>.
         /// </summary>
         /// <returns>
-        /// Boolean value indicating whether the account to be activated is the first <see cref="Role.NatoHeadOfDelegation"/> or
-        /// <see cref="Role.LimitedHeadOfDelegation"/> for that <see cref="NatoBody"/>.
+        /// Boolean value indicating whether the account to be activated is the first <see cref="AccountRole.HeadOfDelegation"/> or
+        /// <see cref="AccountRole.LimitedHeadOfDelegation"/> for that <see cref="NatoBody"/>.
         /// </returns>
         private bool AccountIsFirstHeadOfDelegation()
         {
@@ -155,7 +155,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Update the existing requests for the <see cref="Role.LimitedHeadOfDelegation"/> and <see cref="Role.NatoHeadOfDelegation"/>
+        /// Update the existing requests for the <see cref="AccountRole.LimitedHeadOfDelegation"/> and <see cref="AccountRole.HeadOfDelegation"/>
         /// users.
         /// </summary>
         private void UpdateExistingHeadOfDelegationRequests()
@@ -191,7 +191,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                             .Select(approvalAccount => approvalAccount.User);
                     break;
                 case AccountStatus.AwaitingActivation:
-                    usersToNotify = GetApprovalAccounts(account.Group, Role.GroupManager)
+                    usersToNotify = GetApprovalAccounts(account.Group, AccountRole.GroupManager)
                         .Select(approvalAccount => approvalAccount.User);
                     break;
                 default:

@@ -197,7 +197,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var mockUrlService = new Mock<IUrlService>();
             var notificationService = new NotificationService(MockUnitOfWork.Object, mockMailHandler.Object, mockUrlService.Object);
             var account = AccountModels.GetValidAccount();
-            account.Role = Role.NatoHeadOfDelegation;
+            account.Role = AccountRole.HeadOfDelegation;
             var accounts = new List<Account>()
             {
                 account

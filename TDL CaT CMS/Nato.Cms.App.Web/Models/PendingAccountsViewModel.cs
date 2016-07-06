@@ -42,6 +42,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the role that has been selected by the approver.
         /// </summary>
-        public Role? ActualRole { get; set; }
+        public AccountRole? ActualRole { get; set; }
     }
 }

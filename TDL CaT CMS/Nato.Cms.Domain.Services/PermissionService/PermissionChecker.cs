@@ -2,11 +2,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Helpers;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Services.PermissionService
 {
@@ -16,66 +16,63 @@ namespace Nato.Cms.Domain.Services.PermissionService
     public class PermissionChecker : IPermissionChecker
     {
         /// <summary>
-        /// Repository to use for Account Permission data.
+        /// Repository to use for <see cref="GlobalPermission"/> data.
         /// </summary>
-        private readonly GenericRepository<AccountPermission> m_accountPermissionRepository;
+        private readonly GenericRepository<GlobalPermission> _globalPermissionRepository;
 
         /// <summary>
-        /// Repository to use for Global Permission data.
+        /// Repository to use for <see cref="AccountPermission"/>n data.
         /// </summary>
-        private readonly GenericRepository<GlobalPermission> m_globalPermissionRepository;
+        private readonly GenericRepository<AccountPermission> _accountPermissionRepository;
 
         /// <summary>
-        /// Creates a permission checker using data from passed repositories.
+        /// Initializes a new instance of the <see cref="PermissionChecker"/> class.
         /// </summary>
-        /// <param name="globalPermissionRepository">Repository containing GlobalPermission models.</param>
-        /// <param name="accountPermissionRepository">Repository containing AccountPermission models.</param>
+        /// <param name="globalPermissionRepository">Repository containing <see cref="GlobalPermission"/> models.</param>
+        /// <param name="accountPermissionRepository">Repository containing <see cref="AccountPermission"/> models.</param>
         public PermissionChecker(
             GenericRepository<GlobalPermission> globalPermissionRepository,
             GenericRepository<AccountPermission> accountPermissionRepository)
         {
-            m_globalPermissionRepository = globalPermissionRepository;
-            m_accountPermissionRepository = accountPermissionRepository;
+            _globalPermissionRepository = globalPermissionRepository;
+            _accountPermissionRepository = accountPermissionRepository;
         }
 
         /// <summary>
-        /// Checks if the account has the passed permission.
+        /// Checks if an <see cref="Account"/> has the required <see cref="Permission"/>.
         /// </summary>
-        /// <param name="account">The account to check permissions for.</param>
-        /// <param name="permission">The permission to check for.</param>
-        /// <returns>True if the account has permission, false otherwise.</returns>
+        /// <param name="account">The <see cref="Account"/> to check.</param>
+        /// <param name="permission">The <see cref="Permission"/> to check.</param>
+        /// <returns>True if the <see cref="Account"/> has the <see cref="Permission"/>, false otherwise.</returns>
         public bool HasPermission(Account account, Permission permission)
         {
-            return AccountHasPermission(account, permission) || RoleHasPermission(account.Role, permission);
+            return AccountHasPermission(account, permission) || PermissionRoleHasPermission(account, permission);
         }
 
         /// <summary>
-        /// Requires the account to have the passed permission.
+        /// Requires the <see cref="Account"/> to have the required <see cref="Permission"/>.
         /// </summary>
-        /// <param name="account">The account to check permissions for.</param>
-        /// <param name="permission">The permission the account must have.</param>
-        /// <exception cref="MissingPermissionException">Thrown if the accounts role does not have permission.</exception>
-        /// <exception cref="BasePermissionException">
-        /// Thrown if the accounts does not have the permission. All other exceptions inherit from this.
-        /// </exception>
+        /// <param name="account">The <see cref="Account"/> to check.</param>
+        /// <param name="permission">The <see cref="Permission"/> that the <see cref="Account"/> must have.</param>
+        /// <exception cref="MissingPermissionException">Thrown if the <see cref="Account"/> does not have the required <see cref="Permission"/>.</exception>
         public void RequirePermission(Account account, Permission permission)
         {
-            if (!HasPermission(account, permission))
+            if (HasPermission(account, permission) == false)
             {
                 throw new MissingPermissionException(
                     string.Format(
                         "Account ID: {0} (Role '{1}') does not have the required permission '{2}'.",
                         account.Id,
-                        EnumHelper.GetValueDisplayName<Role>(account.Role),
+                        EnumHelper.GetValueDisplayName<PermissionRole>(account.AccountPermissionRole()),
                         EnumHelper.GetValueDisplayName<Permission>(permission)));
             }
         }
 
         /// <summary>
-        /// Gets all permissions associated with an account.
+        /// Gets all <see cref="Permission"/>s associated with an <see cref="Account"/>.
         /// </summary>
-        /// <param name="account">The account to get the permissions of.</param>
-        /// <returns>All permissions that the account has.</returns>
+        /// <param name="account">The <see cref="Account"/> to get the <see cref="Permission"/>s for.</param>
+        /// <returns>All <see cref="Permission"/> that the <see cref="Account"/> has.</returns>
         public IEnumerable<Permission> GetAllAccountPermissions(Account account)
         {
             return Enum.GetValues(typeof(Permission))
@@ -84,25 +81,25 @@ namespace Nato.Cms.Domain.Services.PermissionService
         }
 
         /// <summary>
-        /// Checks if an account has the passed permission.
+        /// Checks if an <see cref="Account"/> has the required <see cref="Permission"/>.
         /// </summary>
-        /// <param name="account">The account to check the permissions of.</param>
-        /// <param name="permission">The permission to check on the account.</param>
-        /// <returns>True if the account has the permission, false otherwise.</returns>
+        /// <param name="account">The <see cref="Account"/> to check.</param>
+        /// <param name="permission">The <see cref="Permission"/> to check.</param>
+        /// <returns>True if the <see cref="Account"/> has the <see cref="Permission"/>, false otherwise.</returns>
         private bool AccountHasPermission(Account account, Permission permission)
         {
-            return m_accountPermissionRepository.AccountPermissionExists(account, permission);
+            return _accountPermissionRepository.AccountPermissionExists(account, permission);
         }
 
         /// <summary>
-        /// Checks if a role has the passed permission.
+        /// Checks if a <see cref="PermissionRole"/> has the required <see cref="Permission"/>.
         /// </summary>
-        /// <param name="role">The role to check the permissions of.</param>
-        /// <param name="permission">The permission to check on the role.</param>
-        /// <returns>True if the role has the permission, false otherwise.</returns>
-        private bool RoleHasPermission(Role role, Permission permission)
+        /// <param name="account">The <see cref="Account"/> to check.</param>
+        /// <param name="permission">The <see cref="Permission"/> to check.</param>
+        /// <returns>True if the <see cref="PermissionRole"/> has the <see cref="Permission"/>, false otherwise.</returns>
+        private bool PermissionRoleHasPermission(Account account, Permission permission)
         {
-            return m_globalPermissionRepository.RolePermissionExists(role, permission);
+            return _globalPermissionRepository.RolePermissionExists(account.AccountPermissionRole(), permission);
         }
     }
 }

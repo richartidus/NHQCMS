@@ -95,7 +95,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices
             var groupService = new GroupService(mockUnitOfWork.Object);
             groupService.ActivateGroup(user, group);
 
-            Assert.AreEqual(Role.GroupManager, savedAccount.Role);
+            Assert.AreEqual(AccountRole.GroupManager, savedAccount.Role);
             Assert.AreEqual(user, savedAccount.User);
             Assert.AreEqual(AccountStatus.Activated, savedAccount.Status);
             Assert.IsTrue(savedAccount.RecieveEmailNotifications);

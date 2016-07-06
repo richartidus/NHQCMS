@@ -10,7 +10,7 @@ using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
     /// <summary>
-    /// Builds a list of <see cref="Role"/> allowed for an <see cref="IAccessRequest"/>.
+    /// Builds a list of <see cref="AccountRole"/> allowed for an <see cref="IAccessRequest"/>.
     /// </summary>
     public class AllowedRolesBuilder
     {
@@ -45,14 +45,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Builds a list of allowed <see cref="Role"/> for the provided request.
+        /// Builds a list of allowed <see cref="AccountRole"/> for the provided request.
         /// </summary>
         /// <returns>List of allowed roles for the request.</returns>
-        public IEnumerable<Role> Build()
+        public IEnumerable<AccountRole> Build()
         {
             Validate();
 
-            IEnumerable<Role> allowedRoles = new List<Role>();
+            IEnumerable<AccountRole> allowedRoles = new List<AccountRole>();
 
             switch (_accessRequest.Status)
             {
@@ -78,9 +78,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets roles for access requests where <see cref="IAccessRequest.Status"/> is NATO.
         /// </summary>
         /// <returns>Allowed roles for the access request.</returns>
-        private IEnumerable<Role> GetNatoRoles()
+        private IEnumerable<AccountRole> GetNatoRoles()
         {
-            IEnumerable<Role> allowedRoles = new List<Role>();
+            IEnumerable<AccountRole> allowedRoles = new List<AccountRole>();
 
             if (_accessRequest.OrganisationId.HasValue)
             {

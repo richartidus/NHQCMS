@@ -41,9 +41,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="request">Access request that roles are required for.</param>
         /// <returns>Allowed roles for the access request.</returns>
-        public static IEnumerable<Role> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequest request)
+        public static IEnumerable<AccountRole> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequest request)
         {
-            IEnumerable<Role> allowedRoles = new List<Role>();
+            IEnumerable<AccountRole> allowedRoles = new List<AccountRole>();
 
             if (request.AssociatedBodyId.HasValue)
             {
@@ -52,11 +52,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 
                 if (targetGroup.HasActiveGroupManager())
                 {
-                    allowedRoles = new[] { Role.GroupManager, Role.NatoUser };
+                    allowedRoles = new[] { AccountRole.GroupManager, AccountRole.User };
                 }
                 else
                 {
-                    allowedRoles = new[] { Role.GroupManager };
+                    allowedRoles = new[] { AccountRole.GroupManager };
                 }
             }
 
@@ -80,7 +80,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role the users account should have.</param>
-        public override void Approve(User invoker, Role actualRole)
+        public override void Approve(User invoker, AccountRole actualRole)
         {
             throw new NotSupportedException("Requests to NHQC3S cannot be approved, only activated.");
         }
@@ -90,7 +90,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role the users account should have.</param>
-        public override void Activate(User invoker, Role? actualRole = null)
+        public override void Activate(User invoker, AccountRole? actualRole = null)
         {
             CheckInvokerCanPerformAction(invoker);
             CheckAccountHasStatus(AccountStatus.AwaitingActivation);
@@ -127,7 +127,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="actualRole">The role passed to the <see cref="Activate"/> method.</param>
         /// <exception cref="ArgumentException">Thrown if role is invalid.</exception>
-        private void ValidateActualRole(Role? actualRole)
+        private void ValidateActualRole(AccountRole? actualRole)
         {
             if (actualRole.HasValue == false)
             {
@@ -183,7 +183,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Update the existing requests for <see cref="Role.GroupManager"/> users to notify newly activated accounts.
+        /// Update the existing requests for <see cref="AccountRole.GroupManager"/> users to notify newly activated accounts.
         /// </summary>
         private void UpdateExistingGroupManagerRequests()
         {

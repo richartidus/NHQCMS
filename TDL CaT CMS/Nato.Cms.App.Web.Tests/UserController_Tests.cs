@@ -1,17 +1,16 @@
-﻿using System.Web.Mvc;
+﻿using System.Collections.Generic;
+using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.Logging;
+using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Models;
-using System.Collections.Generic;
-using Nato.Cms.App.Web.Models.Users;
-using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Tests
 {
@@ -25,18 +24,6 @@ namespace Nato.Cms.App.Web.Tests
         /// The name of the Update view.
         /// </summary>
         private const string UPDATE_VIEW_NAME = "Update";
-
-        /// <summary>
-        /// Make sure the Update get action returns the correct view.
-        /// </summary>
-        [TestMethod]
-        public void UpdateGetAction_Test()
-        {
-            var controller = GetControllerWithMockRepos();
-            var result = controller.Update(2) as ViewResult;
-            Assert.IsNotNull(result);
-            Assert.AreEqual(UPDATE_VIEW_NAME, result.ViewName);
-        }
 
         /// <summary>
         /// Makes sure the Update method returns the Update form if the ModelState contains errors.

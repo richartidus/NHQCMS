@@ -35,9 +35,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// Returns the roles available for requesting for the work flow.
         /// </summary>
         /// <returns>The roles that a user can request access for.</returns>
-        public static IEnumerable<Role> GetAvailableRoles()
+        public static IEnumerable<AccountRole> GetAvailableRoles()
         {
-            return new[] { Role.NatoUser };
+            return new[] { AccountRole.User };
         }
 
         /// <summary>
@@ -70,14 +70,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="invoker">The user performing the approval.</param>
         /// <param name="actualRole">The actual role of the access request.</param>
-        public override void Approve(User invoker, Role actualRole)
+        public override void Approve(User invoker, AccountRole actualRole)
         {
             CheckInvokerCanPerformAction(invoker, GetHodForRequestedRole(Account.Role));
             CheckAccountHasStatus(AccountStatus.AwaitingApproval);
 
             ApproveAccount(actualRole);
 
-            var usersToNotify = GetApprovalAccounts(Account.Group, Role.GroupManager).Select(account => account.User);
+            var usersToNotify = GetApprovalAccounts(Account.Group, AccountRole.GroupManager).Select(account => account.User);
             foreach (var userToNotify in usersToNotify)
             {
                 NotificationService.SendNotification(
@@ -95,9 +95,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
-        public override void Activate(User invoker, Role? actualRole = null)
+        public override void Activate(User invoker, AccountRole? actualRole = null)
         {
-            CheckInvokerCanPerformAction(invoker, Role.GroupManager);
+            CheckInvokerCanPerformAction(invoker, AccountRole.GroupManager);
             CheckAccountHasStatus(AccountStatus.AwaitingActivation);
 
             // Ensure group manager has set the actual role required if not already set by the HoD.

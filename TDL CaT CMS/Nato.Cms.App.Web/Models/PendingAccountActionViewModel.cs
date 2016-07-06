@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models
         /// The role selected by the HoD or group manager for the pending account to have.
         /// </summary>
         [Required]
-        public Role ActualRole { get; set; }
+        public AccountRole ActualRole { get; set; }
 
         /// <summary>
         /// The action to perform on the account.

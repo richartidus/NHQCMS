@@ -97,7 +97,7 @@ namespace Nato.Cms.App.Web.Tests
             var viewModel = new RequestAccountViewModel
             {
                 GroupId = 1,
-                UserType = Role.NatoUser
+                UserType = AccountRole.User
             };
 
             var result = controller.Join(viewModel) as ViewResult;
@@ -115,7 +115,7 @@ namespace Nato.Cms.App.Web.Tests
             var viewModel = new RequestAccountViewModel
             {
                 GroupId = 1,
-                UserType = Role.NatoUser
+                UserType = AccountRole.User
             };
 
             var result = controller.Join(viewModel) as ViewResult;
@@ -138,7 +138,7 @@ namespace Nato.Cms.App.Web.Tests
             var sampleGroup = GroupModels.GetValidCapabilityTeam();
             var sampleAccount = new Mock<Account>();
             sampleAccount.SetupGet(account => account.Group).Returns(sampleGroup);
-            sampleAccount.Object.Role = Role.NatoHeadOfDelegation;
+            sampleAccount.Object.Role = AccountRole.HeadOfDelegation;
             sampleAccount.SetupGet(account => account.User).Returns(new User(2));
             sampleAccount.Object.Status = AccountStatus.Activated;
             sampleAccount.Object.User.Nationality = mockNationRepo.Object.Get(1);
@@ -171,7 +171,7 @@ namespace Nato.Cms.App.Web.Tests
             var viewModel = new RequestAccountViewModel
             {
                 GroupId = 1,
-                UserType = Role.NatoUser,
+                UserType = AccountRole.User,
                 Reason = "I need access to the group."
             };
 
@@ -213,7 +213,7 @@ namespace Nato.Cms.App.Web.Tests
             var viewModel = new RequestAccountViewModel
             {
                 GroupId = 1,
-                UserType = Role.NatoHeadOfDelegation,
+                UserType = AccountRole.HeadOfDelegation,
                 Reason = "I am a HoD. Let me in."
             };
 
@@ -231,7 +231,7 @@ namespace Nato.Cms.App.Web.Tests
         {
             var mockAccounts = new List<Account>()
             {
-                UserMocks.GetMockAccount(Role.GroupManager)
+                UserMocks.GetMockAccount(AccountRole.GroupManager)
             };
             var mockAccountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(mockAccounts);
             mockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback(

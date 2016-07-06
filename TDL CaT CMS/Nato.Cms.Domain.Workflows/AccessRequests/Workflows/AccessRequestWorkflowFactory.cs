@@ -60,7 +60,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         {
             var organisationId = account.User.OrganisationId;
 
-            if (account.Role == Role.GroupManager && account.Group.SupportStaff != null)
+            if (account.Role == AccountRole.GroupManager && account.Group.SupportStaff != null)
             {
                 organisationId = (int)NatoOrganisations.NHQC3S;
             }

@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Repositories.Tests.Extensions
 
             // Add a manager account to the group to make it joinable.
             var managerAccount = AccountModels.GetValidAccount();
-            managerAccount.Role = Role.GroupManager;
+            managerAccount.Role = AccountRole.GroupManager;
             managerAccount.Group = joinableGroup;
             joinableGroup.Accounts = new List<Account> { managerAccount };
 

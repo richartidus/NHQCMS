@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// </summary>
         /// <param name="role">Role that is to be associated to the user.</param>
         /// <returns>Account that is considered valid in tests.</returns>
-        public static Account GetValidAccount(Role role = Role.GroupManager)
+        public static Account GetValidAccount(AccountRole role = AccountRole.GroupManager)
         {
             return GetValidAccountMock(role).Object;
         }
@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// </summary>
         /// <param name="role">Role that is to be associated to the user.</param>
         /// <returns>Mock account that is considered valid in tests.</returns>
-        public static Mock<Account> GetValidAccountMock(Role role = Role.GroupManager)
+        public static Mock<Account> GetValidAccountMock(AccountRole role = AccountRole.GroupManager)
         {
             const int validAccountId = 1;
 

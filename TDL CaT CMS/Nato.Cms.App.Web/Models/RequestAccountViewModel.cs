@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [DisplayName("User Type")]
-        public Role UserType { get; set; }
+        public AccountRole UserType { get; set; }
 
         /// <summary>
         /// The reason the user is requesting access to a group.

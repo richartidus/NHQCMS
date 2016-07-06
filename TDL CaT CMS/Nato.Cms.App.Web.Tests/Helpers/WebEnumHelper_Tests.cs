@@ -50,18 +50,18 @@ namespace Nato.Cms.App.Web.Tests.Helpers
         }
 
         /// <summary>
-        /// Tests that <see cref="WebEnumHelper.GetSelectListWithRole(Role)"/> returns a select list with the provided
+        /// Tests that <see cref="WebEnumHelper.GetSelectListWithRole(AccountRole)"/> returns a select list with the provided
         /// role.
         /// </summary>
         [TestMethod]
         public void GetSelectListWithRole_GivenRole_GivesSelectList()
         {
-            var role = Role.NatoHeadOfDelegation;
+            var role = AccountRole.HeadOfDelegation;
             var selectList = WebEnumHelper.GetSelectListWithRole(role);
             var expectedSelectListItem = new SelectListItem
             {
                 Text = "Head of Delegation",
-                Value = Convert.ToInt32(Role.NatoHeadOfDelegation).ToString()
+                Value = Convert.ToInt32(AccountRole.HeadOfDelegation).ToString()
             };
             var items = selectList.Items.Cast<List<SelectListItem>>();
             Assert.IsTrue(selectList.Count() == 1);

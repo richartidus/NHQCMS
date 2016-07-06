@@ -8,31 +8,31 @@ namespace Nato.Cms.Domain.Models
     public class GlobalPermission : DataStoreEntityBase
     {
         /// <summary>
-        /// Creates a permission for a role.
+        /// Initializes a new instance of the <see cref="GlobalPermission"/> class.
         /// </summary>
         /// <param name="role">The role the permission is for.</param>
         /// <param name="permission">The permission for the role.</param>
-        public GlobalPermission(Role role, Permission permission)
+        public GlobalPermission(PermissionRole role, Permission permission)
         {
             Role = role;
             Permission = permission;
         }
 
         /// <summary>
-        /// Parameterless constructor used be Entity Framework.
+        /// Initializes a new instance of the <see cref="GlobalPermission"/> class.
         /// </summary>
         protected GlobalPermission()
         {
         }
 
         /// <summary>
-        /// The role the permission is for.
+        /// Gets or sets the role the permission is for.
         /// </summary>
-        public Role Role { get; set; }
+        public PermissionRole Role { get; protected set; }
 
         /// <summary>
-        /// The permission the role has.
+        /// Gets or sets the permission the role has.
         /// </summary>
-        public Permission Permission { get; set; }
+        public Permission Permission { get; protected set; }
     }
 }

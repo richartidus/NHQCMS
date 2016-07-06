@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the role the user has requested in the group.
         /// </summary>
         [DisplayName("User Type")]
-        public Role? UserType { get; set; }
+        public AccountRole? UserType { get; set; }
 
         /// <summary>
         /// Gets or sets the users email address.

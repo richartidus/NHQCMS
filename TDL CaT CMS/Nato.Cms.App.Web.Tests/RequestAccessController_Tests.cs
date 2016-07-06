@@ -98,7 +98,7 @@ namespace Nato.Cms.App.Web.Tests
             var controller = GetController();
             controller.ModelState.AddModelError("TestError", "Test Error");
             var model = new AccessRequestViewModel();
-            model.UserType = Role.NatoUser;
+            model.UserType = AccountRole.User;
 
             var result = controller.Index(model) as ViewResult;
 
@@ -137,7 +137,7 @@ namespace Nato.Cms.App.Web.Tests
                 NationId = 1,
                 Organisation = "borwell Ltd.",
                 GroupId = 1,
-                UserType = Role.NatoUser,
+                UserType = AccountRole.User,
                 Position = "Software Engineer",
                 Email = "Ben.Newman@borwell.com",
                 Phone = "441684377980",

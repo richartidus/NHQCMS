@@ -84,7 +84,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the role of the <see cref="Account"/> within the group.
         /// </summary>
-        public Role Role { get; set; }
+        public AccountRole Role { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether this <see cref="Account"/> has been approved by the group's Head of Delegation.
@@ -129,6 +129,60 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets <see cref="Account"/> specific permissions that are granted in addition to permissions from the <see cref="Account"/>'s <see cref="Role"/>.
         /// </summary>
         public virtual ICollection<AccountPermission> AccountPermissions { get; set; }
+
+        /// <summary>
+        /// Gets the <see cref="PermissionRole"/> to use with the <see cref="Account"/>.
+        /// </summary>
+        /// <returns>The <see cref="PermissionRole"/>.</returns>
+        public PermissionRole? AccountPermissionRole()
+        {
+            PermissionRole? returnRole = null;
+
+            switch (Role)
+            {
+                case AccountRole.Administrator:
+
+                    returnRole = PermissionRole.Administrator;
+                    break;
+
+                case AccountRole.GroupManager:
+
+                    returnRole = PermissionRole.GroupManager;
+                    break;
+
+                case AccountRole.HeadOfDelegation:
+
+                    if (User.Nationality.IsNatoNation)
+                    {
+                        returnRole = PermissionRole.HeadOfDelegation;
+                    }
+                    else
+                    {
+                        returnRole = PermissionRole.LimitedHeadOfDelegation;
+                    }
+
+                    break;
+
+                case AccountRole.User:
+
+                    if (User.Status == Statuses.Industry)
+                    {
+                        returnRole = PermissionRole.Industry;
+                    }
+                    else if (User.Nationality.IsNatoNation)
+                    {
+                        returnRole = PermissionRole.User;
+                    }
+                    else
+                    {
+                        returnRole = PermissionRole.LimitedUser;
+                    }
+
+                    break;
+            }
+
+            return returnRole;
+        }
 
         /// <summary>
         /// Checks if the account is a request for access.

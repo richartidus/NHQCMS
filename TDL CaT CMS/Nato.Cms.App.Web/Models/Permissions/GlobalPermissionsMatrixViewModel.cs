@@ -12,7 +12,7 @@ namespace Nato.Cms.App.Web.Models.Permissions
     public class GlobalPermissionsMatrixViewModel
     {
         /// <summary>
-        /// Initialises the properties of the view model.
+        /// Initializes a new instance of the <see cref="GlobalPermissionsMatrixViewModel"/> class.
         /// </summary>
         public GlobalPermissionsMatrixViewModel()
         {
@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Models.Permissions
         }
 
         /// <summary>
-        /// The permissions matrix editor.
+        /// Gets or sets the permissions matrix editor.
         /// </summary>
         public MatrixTableEditorModel PermissionsMatrix { get; set; }
 
@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Models.Permissions
             get
             {
                 return PermissionsMatrix.AllCheckedItems
-                    .Select(item => new GlobalPermission((Role)item.ColumnId, (Permission)item.RowId));
+                    .Select(item => new GlobalPermission((PermissionRole)item.ColumnId, (Permission)item.RowId));
             }
         }
     }

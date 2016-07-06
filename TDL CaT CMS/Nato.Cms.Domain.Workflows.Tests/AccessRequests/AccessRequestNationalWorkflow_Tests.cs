@@ -234,7 +234,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             Assert.AreEqual(passedUser, passedAccount.User);
             Assert.AreEqual(accessRequest.GroupId, passedAccount.Group.Id);
-            Assert.AreEqual(Role.NatoUser, passedAccount.Role);
+            Assert.AreEqual(AccountRole.User, passedAccount.Role);
             Assert.AreEqual(false, passedAccount.Approved);
             Assert.AreEqual(false, passedAccount.Status == AccountStatus.Activated);
         }
@@ -270,7 +270,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var workflowWithMocks = GetWorkflowWithMocks();
             var sampleExistingHodAccount = GetSampleAccountAwaitingHodApproval();
             sampleExistingHodAccount.Status = AccountStatus.Activated;
-            sampleExistingHodAccount.Role = Role.NatoHeadOfDelegation;
+            sampleExistingHodAccount.Role = AccountRole.HeadOfDelegation;
             var sampleGroup = new CapabilityTeam("Group Name", 1)
             {
                 Accounts = new List<Account> { sampleExistingHodAccount }
@@ -374,7 +374,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var account = GetSampleAccountAwaitingHodApproval();
             var workflowWithMocks = GetWorkflowWithMocks(account);
 
-            workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Role.NatoUser);
+            workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], AccountRole.User);
 
             Assert.AreEqual(AccountStatus.AwaitingActivation, account.Status);
         }
@@ -392,7 +392,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Callback<MailMessage>(
                     mailMessage => { passedMessage = mailMessage; });
 
-            workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Role.NatoUser);
+            workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], AccountRole.User);
 
             var expectedUsers = AccessRequestTestShared.GetSampleUsers();
             Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[0].Email)));
@@ -411,7 +411,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             try
             {
-                workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[2], Role.NatoUser);
+                workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[2], AccountRole.User);
                 Assert.Fail("Exception not thrown.");
             }
             catch (UnauthorizedAccessException)
@@ -431,7 +431,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             try
             {
-                workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], Role.NatoUser);
+                workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], AccountRole.User);
                 Assert.Fail("Exception not thrown.");
             }
             catch (InvalidAccountStatusException)
@@ -515,7 +515,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void ActivateSetsUserTypeIfRequired_Test()
         {
-            const Role TARGET_ROLE = Role.NatoHeadOfDelegation;
+            const AccountRole TARGET_ROLE = AccountRole.HeadOfDelegation;
 
             var account = GetSampleAccountAwaitingActivation();
             account.Approved = false;
@@ -527,7 +527,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that retrieving the available roles for the work flow returns only the <see cref="Role.NatoHeadOfDelegation"/>
+        /// Ensures that retrieving the available roles for the work flow returns only the <see cref="AccountRole.HeadOfDelegation"/>
         /// role when no active Head of Delegations exist for the nation.
         /// </summary>
         [TestMethod]
@@ -552,17 +552,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var roles = AccessRequestNationalWorkflow.GetAvailableRoles(mockUnitOfWork.Object, accessRequest);
 
             Assert.IsTrue(roles.Count().Equals(1));
-            Assert.AreEqual(roles.First(), Role.NatoHeadOfDelegation);
+            Assert.AreEqual(roles.First(), AccountRole.HeadOfDelegation);
         }
 
         /// <summary>
-        /// Ensures that retrieving the available roles for the work flow returns the <see cref="Role.NatoHeadOfDelegation"/>
-        /// and <see cref="Role.NatoUser"/> roles when an active Head of Delegation exist for the nation.
+        /// Ensures that retrieving the available roles for the work flow returns the <see cref="AccountRole.HeadOfDelegation"/>
+        /// and <see cref="AccountRole.User"/> roles when an active Head of Delegation exist for the nation.
         /// </summary>
         [TestMethod]
         public void GetAvailableRoles_GivenGroupWithActiveHod_ReturnsHeadOfDelegationAndGroupManager()
         {
-            var headOfDelegationAccount = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
+            var headOfDelegationAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
 
             var mockUnitOfWork = new Mock<UnitOfWork>();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
@@ -580,12 +580,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var roles = AccessRequestNationalWorkflow.GetAvailableRoles(mockUnitOfWork.Object, accessRequest);
 
             Assert.IsTrue(roles.Count().Equals(2));
-            Assert.IsTrue(roles.Contains(Role.NatoHeadOfDelegation));
-            Assert.IsTrue(roles.Contains(Role.NatoUser));
+            Assert.IsTrue(roles.Contains(AccountRole.HeadOfDelegation));
+            Assert.IsTrue(roles.Contains(AccountRole.User));
         }
 
         /// <summary>
-        /// Ensures that retrieving the available roles for the work flow returns the <see cref="Role.NatoHeadOfDelegation"/>
+        /// Ensures that retrieving the available roles for the work flow returns the <see cref="AccountRole.HeadOfDelegation"/>
         /// role when a Head of Delegation exists, but is of a different nation.
         /// </summary>
         [TestMethod]
@@ -597,7 +597,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var nationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(
                 new Nation[] { nation });
 
-            var headOfDelegationAccount = AccountModels.GetValidAccountMock(Role.NatoHeadOfDelegation);
+            var headOfDelegationAccount = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation);
             headOfDelegationAccount.Setup(account => account.User.Nationality).Returns(new Nation("Example Nationality", 66));
             var group = GroupModels.GetValidCapabilityTeam();
             group.Accounts = new List<Account> { headOfDelegationAccount.Object };
@@ -611,11 +611,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var roles = AccessRequestNationalWorkflow.GetAvailableRoles(mockUnitOfWork.Object, accessRequest);
 
             Assert.IsTrue(roles.Count().Equals(1));
-            Assert.IsTrue(roles.Contains(Role.NatoHeadOfDelegation));
+            Assert.IsTrue(roles.Contains(AccountRole.HeadOfDelegation));
         }
 
         /// <summary>
-        /// Ensures that approving a <see cref="Role.LimitedHeadOfDelegation"/> or <see cref="Role.NatoHeadOfDelegation"/> user
+        /// Ensures that approving a <see cref="AccountRole.LimitedHeadOfDelegation"/> or <see cref="AccountRole.HeadOfDelegation"/> user
         /// will update the other accounts, if it is the first to be approved.
         /// </summary>
         [TestMethod]
@@ -623,7 +623,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             // Create user that is invoking the approval request.
             var invoker = UserModels.GetValidUser();
-            var invokerAccount = AccountModels.GetValidAccount(Role.GroupManager);
+            var invokerAccount = AccountModels.GetValidAccount(AccountRole.GroupManager);
             invoker.Accounts = new List<Account>()
             {
                 invokerAccount
@@ -634,12 +634,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             userBeingActivated.AspNetMembershipId = Guid.NewGuid();
 
             // Account that is being activated.
-            var accountBeingActivated = AccountModels.GetValidAccountMock(Role.NatoHeadOfDelegation);
+            var accountBeingActivated = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation);
             accountBeingActivated.Object.Status = AccountStatus.AwaitingActivation;
             accountBeingActivated.SetupGet(account => account.User).Returns(userBeingActivated);
 
             // Account that will be updated to need HoD approval.
-            var accountBeingUpdated = AccountModels.GetValidAccount(Role.NatoHeadOfDelegation);
+            var accountBeingUpdated = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
             accountBeingUpdated.Status = AccountStatus.AwaitingActivation;
 
             // Place samples in mocked repository.
@@ -653,7 +653,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var workflowWithMocks = GetWorkflowWithMocks(accountBeingActivated.Object);
             workflowWithMocks.MockUnitOfWork.RegisterMockRepository(mockAccountRepository.Object);
-            workflowWithMocks.Workflow.Activate(invoker, Role.NatoHeadOfDelegation);
+            workflowWithMocks.Workflow.Activate(invoker, AccountRole.HeadOfDelegation);
 
             Assert.AreEqual(accountBeingUpdated.Status, AccountStatus.AwaitingApproval);
         }
@@ -687,7 +687,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 Group = AccessRequestTestShared.GetSampleGroups()[0],
                 Status = AccountStatus.AwaitingApproval,
                 Approved = false,
-                Role = Role.NatoUser
+                Role = AccountRole.User
             };
 
             return account;

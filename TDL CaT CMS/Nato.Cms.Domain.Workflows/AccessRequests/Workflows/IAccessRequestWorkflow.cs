@@ -31,13 +31,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="invoker">The user performing the approval.</param>
         /// <param name="actualRole">The actual role of the access request.</param>
-        void Approve(User invoker, Role actualRole);
+        void Approve(User invoker, AccountRole actualRole);
 
         /// <summary>
         /// Activates a user's account.
         /// </summary>
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
-        void Activate(User invoker, Role? actualRole = null);
+        void Activate(User invoker, AccountRole? actualRole = null);
     }
 }
