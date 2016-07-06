@@ -30,7 +30,7 @@
         <table class="table table-hover table-middle sortable-table">
             <thead>
                 <tr>
-                    <th></th>
+                    <th class="dt-no-sort"></th>
                     <th>@Html.DisplayNameFor(model => model.Time)</th>
                     <th>@Html.DisplayNameFor(model => model.Message)</th>
                     <th class="dt-no-sort"></th>
@@ -137,5 +137,24 @@
     @Styles.Render("~/Content/DataTables-Bootstrap")
 }
 @section scripts{
-    @Scripts.Render("~/bundles/DataTables-Generic")
+    @Scripts.Render("~/bundles/DataTables-Basic")
+
+    <script>
+        //Initialises a basic DataTable on any tables with the sortable-table class.
+        $(document).ready(function () {
+            ApplyDatatableStyling();
+        });
+
+        function ApplyDatatableStyling() {
+            $.fn.dataTable.moment("DD/MM/YYYY");
+            $(".sortable-table").dataTable({
+                paging: false,
+                searching: false,
+                columnDefs: [
+                    { "targets": "dt-no-sort", "orderable": false }
+                ],
+                order: [[ 1, 'desc' ]]
+            });
+        }
+    </script>
 }
