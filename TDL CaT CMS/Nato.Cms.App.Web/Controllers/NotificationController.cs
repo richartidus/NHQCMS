@@ -132,7 +132,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult DeleteAll()
         {
-            _notificationService.DeleteAllNotifications(GetCurrentUser());
+            _notificationService.DeleteAllForUser(GetCurrentUser());
             return RedirectToAction("Index");
         }
     }

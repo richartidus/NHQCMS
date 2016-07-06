@@ -275,7 +275,7 @@ namespace Nato.Cms.Domain.Services
         /// Deletes all notifications for a <see cref="User"/>.
         /// </summary>
         /// <param name="user"><see cref="User"/> to delete all notifications for.</param>
-        public void DeleteAllNotifications(User user)
+        public void DeleteAllForUser(User user)
         {
             if (user == null)
             {

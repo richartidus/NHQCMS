@@ -169,17 +169,17 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensures <see cref="NotificationService.DeleteAllNotifications"/> throws if a null
+        /// Ensures <see cref="NotificationService.DeleteAllForUser"/> throws if a null
         /// <see cref="User"/> is provided.
         /// </summary>
         [TestMethod]
-        public void DeleteAllNotifications_NullUser_Throws()
+        public void DeleteAllForUser_NullUser_Throws()
         {
             var notificationService = GetNotificationServiceWithMocks();
 
             try
             {
-                notificationService.DeleteAllNotifications(null);
+                notificationService.DeleteAllForUser(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -189,11 +189,11 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensure <see cref="NotificationService.DeleteAllNotifications"/> deletes all notifications
+        /// Ensure <see cref="NotificationService.DeleteAllForUser"/> deletes all notifications
         /// for the passed user.
         /// </summary>
         [TestMethod]
-        public void DeleteAllNotifications_UserWithNotifications_DeletesNotifications()
+        public void DeleteAllForUser_UserWithNotifications_DeletesNotifications()
         {
             // Create a notification to delete and assign to a user.
             var sampleNotification = NotificationModels.GetValidNotification();
@@ -210,7 +210,7 @@ namespace Nato.Cms.Domain.Services.Tests
 
             // Create notification service and delete the notification.
             var notificationService = GetNotificationServiceWithMocks(mockUnitOfWork.Object);
-            notificationService.DeleteAllNotifications(userWithNotifications);
+            notificationService.DeleteAllForUser(userWithNotifications);
 
             // Make sure the notification was passed to the repository for deletion.
             mockNotificationRepository.Verify(repository => repository.Delete(sampleNotification.Id));
