@@ -55,39 +55,6 @@ namespace Nato.Cms.App.Web
             kernal.BindFilter<UnhandledExceptionLogFilterAttribute>(FilterScope.Global, 1);
             kernal.BindFilter<GlobalActionLogFilterAttribute>(FilterScope.Global, 2);
 
-            kernal.BindFilter<RequireInGroupFilter>(FilterScope.Action, 0)
-                .WhenActionMethodHas<RequireInGroupAttribute>()
-                .WithConstructorArgumentFromActionAttribute<RequireInGroupAttribute>(
-                    "idProperty",
-                    attribute => attribute.IdProperty)
-                .WithConstructorArgumentFromActionAttribute<RequireInGroupAttribute>(
-                    "groupIdSource",
-                    attribute => attribute.GroupIdSource);
-
-            kernal.BindFilter<RequireInGroupWithPermissionFilter>(FilterScope.Action, 0)
-                .WhenActionMethodHas<RequireInGroupWithPermissionAttribute>()
-                .WithConstructorArgumentFromActionAttribute<RequireInGroupWithPermissionAttribute>(
-                    "requiredPermission",
-                    attribute => attribute.RequiredPermission)
-                .WithConstructorArgumentFromActionAttribute<RequireInGroupWithPermissionAttribute>(
-                    "idProperty",
-                    attribute => attribute.IdProperty)
-                .WithConstructorArgumentFromActionAttribute<RequireInGroupWithPermissionAttribute>(
-                    "groupIdSource",
-                    attribute => attribute.GroupIdSource);
-
-            kernal.BindFilter<RequireInTdlCatWithPermissionFilter>(FilterScope.Action, 0)
-                .WhenActionMethodHas<RequireInTdlCatWithPermissionAttribute>()
-                .WithConstructorArgumentFromActionAttribute<RequireInTdlCatWithPermissionAttribute>(
-                    "requiredPermission",
-                    attribute => attribute.RequiredPermission);
-
-            kernal.BindFilter<RequireInCollaborationFilter>(FilterScope.Action, 0)
-                .WhenActionMethodHas<RequireInCollaborationAttribute>()
-                .WithConstructorArgumentFromActionAttribute<RequireInCollaborationAttribute>(
-                "idProperty",
-                attribute => attribute.IdProperty);
-
             return kernal;
         }
 

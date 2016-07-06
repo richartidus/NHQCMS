@@ -197,7 +197,6 @@
     <Compile Include="Filters\Authorization\BaseAuthorizeAttribute.cs" />
     <Compile Include="Filters\GroupResolver\ChangeProposalResolver.cs" />
     <Compile Include="Filters\Authorization\RequireInCollaborationAttribute.cs" />
-    <Compile Include="Filters\Authorization\RequireInCollaborationFilter.cs" />
     <Compile Include="Filters\Authorization\RequireIsNatoSupportStaffAttribute.cs" />
     <Compile Include="Helpers\MeetingListHelper.cs" />
     <Compile Include="Helpers\SharePointDocumentHelper.cs" />
@@ -585,10 +584,7 @@
     <Compile Include="Filters\GroupResolver\VotingPeriodResolver.cs" />
     <Compile Include="Filters\Authorization\RequireInTdlCatWithPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireInGroupWithPermissionAttribute.cs" />
-    <Compile Include="Filters\Authorization\RequireInTdlCatWithPermissionFilter.cs" />
-    <Compile Include="Filters\Authorization\RequireInGroupWithPermissionFilter.cs" />
     <Compile Include="Filters\Authorization\RequireInGroupAttribute.cs" />
-    <Compile Include="Filters\Authorization\RequireInGroupFilter.cs" />
     <Compile Include="Filters\GroupResolver\GroupIdSource.cs" />
     <Compile Include="Filters\Authorization\RequireMeetingAgendaReleasabilityAttribute.cs" />
     <Compile Include="Filters\TdlCatGroupSideBarAttribute.cs" />
