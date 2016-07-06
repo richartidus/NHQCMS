@@ -1,10 +1,12 @@
 ﻿using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.Notifications;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Logging;
 
@@ -99,29 +101,34 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Deletes a notification.
+        /// Deletes a <see cref="Notification"/>.
         /// </summary>
-        /// <param name="id">The notification to delete.</param>
-        /// <returns>Redirect to the notifications page on success.</returns>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the <see cref="Notification"/> to delete.</param>
+        /// <returns>Confirmation view to delete <see cref="Notification"/>.</returns>
+        [HttpGet]
         public ActionResult Delete(int id)
         {
-            ActionResult action;
-            var currentUser = GetCurrentUser();
+            var notificationToDelete = UnitOfWork.GetRepository<Notification>().Get(id);
+            RequireNotificationIsForCurrentUser(notificationToDelete);
 
-            var notification = GetRepository<Notification>().Get(id);
+            return View(new DeleteNotificationViewModel(notificationToDelete));
+        }
 
-            if (notification == null || notification.User.Email.ToLower() != currentUser.Email.ToLower())
-            {
-                action = new HttpStatusCodeResult(HttpStatusCode.NotFound);
-            }
-            else
-            {
-                GetRepository<Notification>().Delete(notification.Id);
+        /// <summary>
+        /// Processes a request to delete a <see cref="Notification"/>.
+        /// </summary>
+        /// <param name="model">Details of the notification to delete.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Delete(DeleteNotificationViewModel model)
+        {
+            var notificationToDelete = UnitOfWork.GetRepository<Notification>().Get(model.Id);
+            RequireNotificationIsForCurrentUser(notificationToDelete);
 
-                action = RedirectToAction("Index", "Notification");
-            }
+            _notificationService.Delete(notificationToDelete);
 
-            return action;
+            return RedirectToAction("Index");
         }
 
         /// <summary>
@@ -134,6 +141,20 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _notificationService.DeleteAllForUser(GetCurrentUser());
             return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Requires the currently logged in <see cref="User"/> to be assigned to the provided <see cref="Notification"/>.
+        /// </summary>
+        /// <param name="notification">Notification current user must be assigned to.</param>
+        /// <exception cref="BasePermissionException">Thrown if notification is not for the current user.</exception>
+        private void RequireNotificationIsForCurrentUser(Notification notification)
+        {
+            if (notification.User.Id != GetCurrentUser().Id)
+            {
+                throw new BasePermissionException(
+                    $"{nameof(Notification)} {notification.Id} is not for {nameof(User)} {GetCurrentUser().Id}.");
+            }
         }
     }
 }

@@ -131,6 +131,7 @@
     <Compile Include="Controllers\ConfigurationItemEditionControllerTests.cs" />
     <Compile Include="ConfigurationItemModelConverter_Tests.cs" />
     <Compile Include="AspNetMembership\MembershipUserHelper_Tests.cs" />
+    <Compile Include="Controllers\NotificationControllerTests.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensionsTests.cs" />
     <Compile Include="Filters\GlobalActionLogFilterAttribute_Tests.cs" />
     <Compile Include="Filters\UnhandledExceptionLogFilterAttribute_Tests.cs" />
