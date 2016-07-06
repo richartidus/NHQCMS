@@ -78,7 +78,7 @@ namespace DocumentMigrationTool.Migration
                     Approved = true,
                     User = cmsUser,
                     Group = Repositories.GetRepository<CapabilityTeam>().Get(group => group.Name == "TDL CaT").First(),
-                    Role = Role.GroupManager,
+                    Role = AccountRole.GroupManager,
                     Status = AccountStatus.Activated,
                     RecieveEmailNotifications = true
                 };
