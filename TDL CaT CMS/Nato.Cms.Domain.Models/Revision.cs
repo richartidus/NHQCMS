@@ -211,10 +211,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Checks if the revision is the first revision for a document.
         /// </summary>
-        public bool IsInitialRevision
-        {
-            get { return RevisionNumber == InitialRevisionNumber; }
-        }
+        public bool IsInitialRevision => RevisionNumber == InitialRevisionNumber;
 
         /// <summary>
         /// Meeting Revision was raised
