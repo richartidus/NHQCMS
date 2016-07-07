@@ -57,7 +57,8 @@ namespace Nato.Cms.Domain.Models
             if (document is ImsDocument)
             {
                 throw new ArgumentException(
-                    "Non capability team document revisions must not be submitted against a meeting");
+                    "Non capability team document revisions must not be submitted against a meeting",
+                    nameof(document));
             }
 
             RevisionNumber = revisionNumber;
@@ -93,7 +94,7 @@ namespace Nato.Cms.Domain.Models
             {
                 throw new ArgumentException(
                     "Capability team document revisions must be submitted at a meeting",
-                    "document");
+                    nameof(document));
             }
 
             RevisionNumber = revisionNumber;
@@ -161,7 +162,7 @@ namespace Nato.Cms.Domain.Models
             {
                 if (value == null)
                 {
-                    throw new ArgumentNullException("Classification");
+                    throw new ArgumentNullException(nameof(Classification));
                 }
 
                 _classification = value;
@@ -182,7 +183,7 @@ namespace Nato.Cms.Domain.Models
             {
                 if (value == null)
                 {
-                    throw new ArgumentNullException("Releasability");
+                    throw new ArgumentNullException(nameof(Releasability));
                 }
 
                 _releasability = value;
@@ -239,7 +240,7 @@ namespace Nato.Cms.Domain.Models
             {
                 if (value == null && Document is CapabilityTeamDocument)
                 {
-                    throw new ArgumentNullException("Meeting", "A revision must be submitted to a meeting");
+                    throw new ArgumentNullException(nameof(Meeting), "A revision must be submitted to a meeting");
                 }
 
                 _meeting = value;
@@ -304,7 +305,7 @@ namespace Nato.Cms.Domain.Models
         {
             if (file == null)
             {
-                throw new ArgumentNullException("file");
+                throw new ArgumentNullException(nameof(file));
             }
 
             File = file;
