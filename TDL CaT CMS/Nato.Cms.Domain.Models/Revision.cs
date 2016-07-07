@@ -296,19 +296,5 @@ namespace Nato.Cms.Domain.Models
 
             Status = RevisionStatus.UnderReview;
         }
-
-        /// <summary>
-        /// Attaches a file to the revision
-        /// </summary>
-        /// <param name="file">File to be attached</param>
-        public void AttachFile(File file)
-        {
-            if (file == null)
-            {
-                throw new ArgumentNullException(nameof(file));
-            }
-
-            File = file;
-        }
     }
 }
