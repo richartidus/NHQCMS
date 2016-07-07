@@ -121,7 +121,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets revision number of the document.
         /// </summary>
-        public int RevisionNumber { get; }
+        public int RevisionNumber { get; private set; }
 
         /// <summary>
         /// Gets the document number of the revision.
