@@ -130,7 +130,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_ViewModel.DocumentNumber = GetDocumentNumber();
             m_ViewModel.SecurityClassification = m_latestRevision.Classification.Name;
             m_ViewModel.Releasability = m_latestRevision.Releasability.DisplayName;
-            AddRevisionsToViewModel();
+            AddPublishedRevisionsToViewModel();
             AddDraftsToViewModel();
         }
 
@@ -569,7 +569,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             return isCollaborator;
         }
 
-        private void AddRevisionsToViewModel()
+        private void AddPublishedRevisionsToViewModel()
         {
             var revisions = new List<RevisionViewModel>();
             foreach (var revision in m_Document.GetPublishedRevisions())
