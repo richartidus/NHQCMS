@@ -15,34 +15,46 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         private const int InitialRevisionNumber = 0;
 
+        /// <summary>
+        /// <see cref="Classification"/> of the revision.
+        /// </summary>
         private Classification _classification;
 
+        /// <summary>
+        /// <see cref="Releasability"/> of the revision.
+        /// </summary>
         private Releasability _releasability;
 
         /// <summary>
-        /// Member variable behind property <see cref="Meeting"/>
+        /// Member variable behind property <see cref="Meeting"/>.
         /// </summary>
         private Meeting _meeting;
 
         /// <summary>
-        /// Constructor for EF
+        /// Initializes a new instance of the <see cref="Revision"/> class.
         /// </summary>
+        /// <remarks>
+        /// Constructor for Entity Framework.
+        /// </remarks>
         protected Revision()
         {
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="Revision"/> class.
+        /// </summary>
+        /// <param name="revisionNumber">Number for this revision.</param>
+        /// <param name="meeting">The <see cref="Meeting"/> the <see cref="Revision"/> is raised at.</param>
+        /// <param name="classification">The <see cref="Classification"/> of the <see cref="Revision"/>.</param>
+        /// <param name="releasability">The <see cref="Releasability"/> of the <see cref="Revision"/>.</param>
+        /// <param name="document">Document revision is against.</param>
+        /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
+        /// <remarks>
         /// Called when a new document revision is created (that is not a working paper).
         /// The Revision is set up with the current date as the approved date, the meeting
         /// that the revision belongs to, the Classification, Releasability and the Id which
         /// is passed to the base constructor <see cref="DataStoreEntityBase"/>.
-        /// </summary>
-        /// <param name="revisionNumber">Containing the new revision of the <see cref="Document"/>.</param>
-        /// <param name="meeting">The Meeting object that this Revision of the Document belongs to.</param>
-        /// <param name="classification">The Classification for this Document's revision.</param>
-        /// <param name="releasability">The Releasability of the Document.</param>
-        /// <param name="document">Document </param>
-        /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
+        /// </remarks>
         public Revision(
             int revisionNumber,
             Meeting meeting,
@@ -66,16 +78,19 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="Revision"/> class.
+        /// </summary>
+        /// <param name="revisionNumber">Number for this revision.</param>
+        /// <param name="classification">The <see cref="Classification"/> of the <see cref="Revision"/>.</param>
+        /// <param name="releasability">The <see cref="Releasability"/> of the <see cref="Revision"/>.</param>
+        /// <param name="document">Document revision is against.</param>
+        /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
+        /// <remarks>
         /// Called when a new document revision is created (that is not a working paper).
         /// The Revision is set up with the current date as the approved date, the meeting
         /// that the revision belongs to, the Classification, Releasability and the Id which
         /// is passed to the base constructor <see cref="DataStoreEntityBase"/>.
-        /// </summary>
-        /// <param name="revisionNumber">Containing the new revision of the <see cref="Document"/>.</param>
-        /// <param name="classification">The Classification for this Document's revision.</param>
-        /// <param name="releasability">The Releasability of the Document.</param>
-        /// <param name="document">Document this revision is for</param>
-        /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
+        /// </remarks>
         public Revision(
             int revisionNumber,
             Classification classification,
@@ -98,17 +113,17 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Time the revision was approved for community viewing
+        /// Gets time the revision was approved for community viewing.
         /// </summary>
         public DateTime? ApprovedDate { get; private set; }
 
         /// <summary>
-        /// Revision number of the document
+        /// Gets revision number of the document.
         /// </summary>
         public int RevisionNumber { get; private set; }
 
         /// <summary>
-        /// Returns the document number of the revision
+        /// Gets the document number of the revision.
         /// </summary>
         public string DocumentNumberForRevision
         {
@@ -116,7 +131,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Status of the revision
+        /// Gets the status of the revision.
         /// </summary>
         public RevisionStatus Status { get; private set; }
 
@@ -136,7 +151,7 @@ namespace Nato.Cms.Domain.Models
         public virtual File PublishedOriginalFile { get; set; }
 
         /// <summary>
-        /// Classification of the revision
+        /// Gets or sets the <see cref="Classification"/> of the revision.
         /// </summary>
         public virtual Classification Classification
         {
@@ -157,7 +172,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Releasability of the revision
+        /// Gets or sets the <see cref="Releasability"/> of the revision.
         /// </summary>
         public virtual Releasability Releasability
         {
@@ -178,17 +193,17 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Document this revision belongs to
+        /// Gets the document this revision belongs to.
         /// </summary>
         public virtual Document Document { get; private set; }
 
         /// <summary>
-        /// All collaborations for this revision.
+        /// Gets or sets all collaborations for this revision.
         /// </summary>
         public virtual ICollection<DocumentCollaboration> Collaborations { get; set; }
 
         /// <summary>
-        /// The active collaboration for the revision (or null if one does not exist).
+        /// Gets the active collaboration for the revision (or null if one does not exist).
         /// </summary>
         public DocumentCollaboration ActiveCollaboration
         {
@@ -209,12 +224,12 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Checks if the revision is the first revision for a document.
+        /// Gets a value indicating whether the revision is the first revision for a document.
         /// </summary>
         public bool IsInitialRevision => RevisionNumber == InitialRevisionNumber;
 
         /// <summary>
-        /// Meeting Revision was raised
+        /// Gets or sets the <see cref="Meeting"/> the <see cref="Revision"/> was raised at.
         /// </summary>
         public virtual Meeting Meeting
         {
