@@ -121,9 +121,19 @@ namespace Nato.Cms.Domain.Models
         public RevisionStatus Status { get; private set; }
 
         /// <summary>
-        /// File for the revision
+        /// Gets or sets the draft <see cref="File"/> for the revision.
         /// </summary>
-        public virtual File File { get; set; }
+        public virtual File DraftFile { get; set; }
+
+        /// <summary>
+        /// Gets or sets the published <see cref="File"/> for the revision.
+        /// </summary>
+        public virtual File PublishedFile { get; set; }
+
+        /// <summary>
+        /// Gets or sets the original published <see cref="File"/> (before conversion to PDF) for the revision.
+        /// </summary>
+        public virtual File PublishedOriginalFile { get; set; }
 
         /// <summary>
         /// Classification of the revision
