@@ -121,7 +121,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets revision number of the document.
         /// </summary>
-        public int RevisionNumber { get; private set; }
+        public int RevisionNumber { get; }
 
         /// <summary>
         /// Gets the document number of the revision.
@@ -193,7 +193,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets the document this revision belongs to.
         /// </summary>
-        public virtual Document Document { get; private set; }
+        public virtual Document Document { get; }
 
         /// <summary>
         /// Gets or sets all collaborations for this revision.
