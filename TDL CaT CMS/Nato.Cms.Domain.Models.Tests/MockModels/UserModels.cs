@@ -8,14 +8,18 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
     public static class UserModels
     {
         /// <summary>
+        /// ID to be considered valid in tests.
+        /// </summary>
+        private const int ValidUserId = 1;
+
+        /// <summary>
         /// Gets a user to be considered valid in tests.
         /// </summary>
+        /// <param name="id">Database ID for the sample user.</param>
         /// <returns>Valid user.</returns>
-        public static User GetValidUser()
+        public static User GetValidUser(int id = ValidUserId)
         {
-            const int validUserId = 1;
-
-            return new User(validUserId)
+            return new User(id)
             {
                 Nationality = NationModels.GetValidNation(),
                 FirstName = "Foo",

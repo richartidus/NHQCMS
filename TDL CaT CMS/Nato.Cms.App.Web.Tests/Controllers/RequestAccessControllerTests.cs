@@ -7,22 +7,22 @@ using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Mail;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Tests.MockModels;
 
-namespace Nato.Cms.App.Web.Tests
+namespace Nato.Cms.App.Web.Tests.Controllers
 {
     /// <summary>
     /// Tests for the Request Access controller.
     /// </summary>
     [TestClass]
-    public class RequestAccessController_Tests
+    public class RequestAccessControllerTests
     {
         /// <summary>
         /// Makes sure that the Index Get action returns the request access form.

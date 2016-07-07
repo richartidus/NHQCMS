@@ -5,19 +5,19 @@ using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Releasabilities;
-using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Logging;
 
-namespace Nato.Cms.App.Web.Tests
+namespace Nato.Cms.App.Web.Tests.Controllers
 {
     /// <summary>
     /// Tests for <see cref="ReleasabilityController"/>
     /// </summary>
     [TestClass]
-    public class ReleasabilityController_Tests
+    public class ReleasabilityControllerTests
     {
         /// <summary>
         /// Ensure the correct view is loaded for Index

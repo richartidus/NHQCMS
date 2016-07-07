@@ -730,6 +730,11 @@ namespace Nato.Cms.Domain.Models
         public virtual MilitaryService MilitaryService { get; set; }
 
         /// <summary>
+        /// Gets or sets <see cref="Notification"/> that belong to this <see cref="User"/>.
+        /// </summary>
+        public virtual ICollection<Notification> Notifications { get; set; }
+
+        /// <summary>
         /// Gets the users participating entity.
         /// </summary>
         /// <returns>The associated body if they have one, otherwise returns their nationality.</returns>

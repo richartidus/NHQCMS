@@ -11,36 +11,36 @@ using Nato.Cms.Domain.Services.UrlService;
 namespace Nato.Cms.Domain.Services
 {
     /// <summary>
-    /// Helpers for working with notifications.
+    /// Service for working with notifications.
     /// </summary>
     public class NotificationService : INotificationService
     {
         /// <summary>
         /// Mail handler to use when working with mail messages.
         /// </summary>
-        private readonly IMailHandler m_mailHandler;
+        private readonly IMailHandler _mailHandler;
 
         /// <summary>
         /// Unit of Work to use for database operations.
         /// </summary>
-        private readonly UnitOfWork m_unitOfWork;
+        private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
         /// Service to use for generating system URLs.
         /// </summary>
-        private readonly IUrlService m_urlService;
+        private readonly IUrlService _urlService;
 
         /// <summary>
-        /// Create a service for sending notifications.
+        /// Initializes a new instance of the <see cref="NotificationService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use for database access.</param>
         /// <param name="mailHandler">Mail handler to use when sending emails.</param>
         /// <param name="urlService">Service for generating system URLs.</param>
         public NotificationService(UnitOfWork unitOfWork, IMailHandler mailHandler, IUrlService urlService)
         {
-            m_unitOfWork = unitOfWork;
-            m_mailHandler = mailHandler;
-            m_urlService = urlService;
+            _unitOfWork = unitOfWork;
+            _mailHandler = mailHandler;
+            _urlService = urlService;
         }
 
         /// <summary>
@@ -52,6 +52,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="message">The content of the notification.</param>
         /// <param name="controller">The controller the notification is related to. Used in links.</param>
         /// <param name="action">The action the notification is related to. Used in links.</param>
+        /// <param name="actionId">ID parameter to pass to the action.</param>
         public void SendNotification(
             User user,
             Group source,
@@ -72,7 +73,7 @@ namespace Nato.Cms.Domain.Services
                 ActionId = actionId
             };
 
-            m_unitOfWork.GetRepository<Notification>().Save(notification);
+            _unitOfWork.GetRepository<Notification>().Save(notification);
             if (IsRecieveEmailNotificationsOn(user, source))
             {
                 SendNotificationEmail(notification);
@@ -85,7 +86,7 @@ namespace Nato.Cms.Domain.Services
         /// <returns>Returns a <see cref="IMailHandler"/> for sending emails directly to a user</returns>
         public IMailHandler GetEmailHandler()
         {
-            return m_mailHandler;
+            return _mailHandler;
         }
 
         /// <summary>
@@ -241,6 +242,7 @@ namespace Nato.Cms.Domain.Services
         /// </summary>
         /// <param name="document">The document containing the draft that the user is rejecting.</param>
         /// <param name="userRejectingDraft">The user that is rejecting the draft.</param>
+        /// <param name="reason">Reason the draft was rejected.</param>
         public void NotifyDraftRejection(Document document, User userRejectingDraft, string reason)
         {
             var draftRevision = document.GetUnpublishedRevision();
@@ -267,6 +269,75 @@ namespace Nato.Cms.Domain.Services
                     "Document",
                     document.Id);
             }
+        }
+
+        /// <summary>
+        /// Deletes a <see cref="Notification"/>.
+        /// </summary>
+        /// <param name="notification">Entity to delete.</param>
+        public void Delete(Notification notification)
+        {
+            if (notification == null)
+            {
+                throw new ArgumentNullException(nameof(notification));
+            }
+
+            _unitOfWork.GetRepository<Notification>().Delete(notification.Id);
+        }
+
+        /// <summary>
+        /// Deletes all notifications for a <see cref="User"/>.
+        /// </summary>
+        /// <param name="user"><see cref="User"/> to delete all notifications for.</param>
+        public void DeleteAllForUser(User user)
+        {
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user));
+            }
+
+            // Iterate over users notifications (need to ToList because the original collection will be modified).
+            foreach (var userNotification in user.Notifications.ToList())
+            {
+                Delete(userNotification);
+            }
+        }
+
+        /// <summary>
+        /// Marks all <see cref="Notification"/> for the passed <see cref="User"/> as read.
+        /// </summary>
+        /// <param name="user">User to mark notifications as read for.</param>
+        public void MarkAllAsReadForUser(User user)
+        {
+            if (user == null)
+            {
+                throw new ArgumentNullException(nameof(user));
+            }
+
+            var unreadNotifications = user.Notifications.Where(notification => notification.Read == false);
+            foreach (var unreadNotification in unreadNotifications)
+            {
+                unreadNotification.Read = true;
+                _unitOfWork.GetRepository<Notification>().Save(unreadNotification);
+            }
+        }
+
+        /// <summary>
+        /// Gets the collaborators associated with a revision if there is an active collaboration.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to get collaborators of.</param>
+        /// <returns>Enumerable of users that are collaborators, or empty enumerable if there is no active collaboration.</returns>
+        private static IEnumerable<User> GetDraftCollaborators(Revision draftRevision)
+        {
+            IEnumerable<User> collaborators = new List<User>();
+
+            if (draftRevision.ActiveCollaboration != null)
+            {
+                collaborators = draftRevision.ActiveCollaboration.Collaborators.Select(
+                    collaborator => collaborator.User);
+            }
+
+            return collaborators;
         }
 
         /// <summary>
@@ -348,24 +419,6 @@ namespace Nato.Cms.Domain.Services
         }
 
         /// <summary>
-        /// Gets the collaborators associated with a revision if there is an active collaboration.
-        /// </summary>
-        /// <param name="draftRevision">The draft revision to get collaborators of.</param>
-        /// <returns>Enumerable of users that are collaborators, or empty enumerable if there is no active collaboration.</returns>
-        private static IEnumerable<User> GetDraftCollaborators(Revision draftRevision)
-        {
-            IEnumerable<User> collaborators = new List<User>();
-
-            if (draftRevision.ActiveCollaboration != null)
-            {
-                collaborators = draftRevision.ActiveCollaboration.Collaborators.Select(
-                    collaborator => collaborator.User);
-            }
-
-            return collaborators;
-        }
-
-        /// <summary>
         /// Gets head of delegations associated with a group (regardless of NATO/limited status).
         /// </summary>
         /// <param name="draftRevision">Revision to get the group HoDs for.</param>
@@ -375,7 +428,7 @@ namespace Nato.Cms.Domain.Services
             var associatedGroup = draftRevision.Meeting.Group;
 
             // Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
-            var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(
+            var usersInGroup = _unitOfWork.GetRepository<Account>().Get(
                 account =>
                     account.Group.Id == associatedGroup.Id
                     && account.Status == AccountStatus.Activated
@@ -390,7 +443,7 @@ namespace Nato.Cms.Domain.Services
             var associatedGroup = draftRevision.Meeting.Group;
 
             // Get the users in the group with the correct roles, then ToList so we can use GetParticipatingEntity later.
-            var usersInGroup = m_unitOfWork.GetRepository<Account>().Get(
+            var usersInGroup = _unitOfWork.GetRepository<Account>().Get(
                 account =>
                     account.Group.Id == associatedGroup.Id
                     && account.Status == AccountStatus.Activated)
@@ -411,7 +464,7 @@ namespace Nato.Cms.Domain.Services
             var emailNotificationOn = true;
 
             var groupAccountMatches =
-                m_unitOfWork.GetRepository<Account>()
+                _unitOfWork.GetRepository<Account>()
                     .Get(account => account.User.Id == user.Id && account.Group.Id == group.Id);
 
             if (groupAccountMatches.Any())
@@ -428,16 +481,16 @@ namespace Nato.Cms.Domain.Services
         /// <param name="notification">The notification to email.</param>
         private void SendNotificationEmail(Notification notification)
         {
-            var email = m_mailHandler.NewMailMessageFromSystem(
+            var email = _mailHandler.NewMailMessageFromSystem(
                 notification.User.Email,
                 notification.User.AdditionalEmail);
             email.Subject = "New CMS Notification";
             email.Body = notification.Message
                          + Environment.NewLine + Environment.NewLine
                          + "Use the following link to open this notification in the CMS:  "
-                         + m_urlService.GetAbsoluteUrl("Notification", "Open", new { id = notification.Id });
+                         + _urlService.GetAbsoluteUrl("Notification", "Open", new { id = notification.Id });
 
-            m_mailHandler.SendMessage(email);
+            _mailHandler.SendMessage(email);
         }
     }
 }

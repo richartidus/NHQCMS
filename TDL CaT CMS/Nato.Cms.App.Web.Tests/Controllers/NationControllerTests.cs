@@ -7,20 +7,20 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Logging;
 
-namespace Nato.Cms.App.Web.Tests
+namespace Nato.Cms.App.Web.Tests.Controllers
 {
     /// <summary>
     /// Tests for the <see cref="NationController"/>
     /// </summary>
     [TestClass]
-    public class NationController_Tests
+    public class NationControllerTests
     {
         /// <summary>
         /// Number of times the save method of the sample nation repository has been called

@@ -7,11 +7,11 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Tests
+namespace Nato.Cms.App.Web.Tests.Controllers
 {
     /// <summary>
     /// Contains unit tests for the Nato Agency controller

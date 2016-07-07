@@ -245,6 +245,7 @@
     <Compile Include="Models\NewDocument\NewNhqc3sNumberJsonRequest.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModel.cs" />
     <Compile Include="Models\NewDocument\NewPaperViewModelFactory.cs" />
+    <Compile Include="Models\Notifications\DeleteNotificationViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolDomainModelBuilder.cs" />
     <Compile Include="Models\OfficeSymbols\UpdateOfficeSymbolViewModelBuilder.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModelBuilder.cs" />
@@ -853,6 +854,7 @@
     <Content Include="Views\Group\Archived.cshtml" />
     <Content Include="Views\Group\Archive.cshtml" />
     <Content Include="Views\Group\Reinstate.cshtml" />
+    <Content Include="Views\Notification\Delete.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

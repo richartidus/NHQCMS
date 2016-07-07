@@ -13,13 +13,13 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
-namespace Nato.Cms.App.Web.Tests
+namespace Nato.Cms.App.Web.Tests.Controllers
 {
     /// <summary>
     /// Tests for the Navigation controller.
     /// </summary>
     [TestClass]
-    public class NavigationController_Tests
+    public class NavigationControllerTests
     {
         /// <summary>
         /// Ensures the SideBar action returns a partial view containing the sidebar.

@@ -8,7 +8,7 @@ using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
-namespace Nato.Cms.App.Web.Tests
+namespace Nato.Cms.App.Web.Tests.Controllers
 {
     [TestClass]
     public class MainViewControllerTests

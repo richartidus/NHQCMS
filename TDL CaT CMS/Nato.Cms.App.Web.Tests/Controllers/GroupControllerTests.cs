@@ -17,13 +17,13 @@ using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
-namespace Nato.Cms.App.Web.Tests
+namespace Nato.Cms.App.Web.Tests.Controllers
 {
     /// <summary>
     /// Tests for the Group controller.
     /// </summary>
     [TestClass]
-    public class GroupController_Tests
+    public class GroupControllerTests
     {
         /// <summary>
         /// Makes sure the JoinList action returns the correct view and model.

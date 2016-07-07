@@ -8,10 +8,15 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     /// </summary>
     internal class NotificationMap : EntityTypeConfiguration<Notification>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NotificationMap"/> class.
+        /// </summary>
         public NotificationMap()
         {
             ToTable("Notification");
             HasKey(notification => notification.Id);
+
+            HasRequired(notification => notification.User);
 
             Property(notification => notification.Time)
                 .IsRequired();

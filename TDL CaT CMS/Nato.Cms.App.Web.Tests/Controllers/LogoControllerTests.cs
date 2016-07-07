@@ -18,13 +18,13 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
-namespace Nato.Cms.App.Web.Tests
+namespace Nato.Cms.App.Web.Tests.Controllers
 {
     /// <summary>
     /// Unit Tests for <see cref="LogoController"/>
     /// </summary>
     [TestClass]
-    public class LogoController_Tests
+    public class LogoControllerTests
     {
         /// <summary>
         /// Get an image as a byte array
