@@ -13,16 +13,16 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// The number of the first revision of a document.
         /// </summary>
-        private const int INITIAL_REVISION_NUMBER = 0;
+        private const int InitialRevisionNumber = 0;
 
-        private Classification m_classification;
+        private Classification _classification;
 
         /// <summary>
         /// Member variable behind property <see cref="Meeting"/>
         /// </summary>
-        private Meeting m_meeting;
+        private Meeting _meeting;
 
-        private Releasability m_releasability;
+        private Releasability _releasability;
 
         /// <summary>
         /// Constructor for EF
@@ -142,7 +142,7 @@ namespace Nato.Cms.Domain.Models
         {
             get
             {
-                return m_classification;
+                return _classification;
             }
 
             set
@@ -152,7 +152,7 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentNullException("Classification");
                 }
 
-                m_classification = value;
+                _classification = value;
             }
         }
 
@@ -163,7 +163,7 @@ namespace Nato.Cms.Domain.Models
         {
             get
             {
-                return m_releasability;
+                return _releasability;
             }
 
             set
@@ -173,7 +173,7 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentNullException("Releasability");
                 }
 
-                m_releasability = value;
+                _releasability = value;
             }
         }
 
@@ -213,7 +213,7 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         public bool IsInitialRevision
         {
-            get { return RevisionNumber == INITIAL_REVISION_NUMBER; }
+            get { return RevisionNumber == InitialRevisionNumber; }
         }
 
         /// <summary>
@@ -223,7 +223,7 @@ namespace Nato.Cms.Domain.Models
         {
             get
             {
-                return m_meeting;
+                return _meeting;
             }
 
             set
@@ -233,7 +233,7 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentNullException("Meeting", "A revision must be submitted to a meeting");
                 }
 
-                m_meeting = value;
+                _meeting = value;
             }
         }
 
