@@ -33,16 +33,6 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="Revision"/> class.
         /// </summary>
-        /// <remarks>
-        /// Constructor for Entity Framework.
-        /// </remarks>
-        protected Revision()
-        {
-        }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="Revision"/> class.
-        /// </summary>
         /// <param name="revisionNumber">Number for this revision.</param>
         /// <param name="meeting">The <see cref="Meeting"/> the <see cref="Revision"/> is raised at.</param>
         /// <param name="classification">The <see cref="Classification"/> of the <see cref="Revision"/>.</param>
@@ -110,6 +100,16 @@ namespace Nato.Cms.Domain.Models
             Classification = classification;
             Releasability = releasability;
             Document = document;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Revision"/> class.
+        /// </summary>
+        /// <remarks>
+        /// Constructor for Entity Framework.
+        /// </remarks>
+        protected Revision()
+        {
         }
 
         /// <summary>
