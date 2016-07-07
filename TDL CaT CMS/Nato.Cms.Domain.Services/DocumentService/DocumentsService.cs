@@ -205,7 +205,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var escapedFilename =
                 SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
             var file = new File(escapedFilename, fileType, _documentModel.Author);
-            revision.AttachFile(file);
+            revision.DraftFile = file;
 
             var templateCreatorFactory = new TemplateCreatorFactory(
                 sharePointContext,
@@ -270,7 +270,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var escapedFilename =
                 SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
             var file = new File(escapedFilename, fileType, changeProposalDetails.Author);
-            revision.AttachFile(file);
+            revision.DraftFile = file;
 
             GetRepository<ChangeProposal>().Save(changeProposal);
 
@@ -417,7 +417,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var escapedFilename =
                 SharePointFilenameValidator.GetValidSharePointFilename(commentSheetRevision.DocumentNumberForRevision);
             var file = new File(escapedFilename, docxFileType, raisingUser);
-            commentSheetRevision.AttachFile(file);
+            commentSheetRevision.DraftFile = file;
 
             var documentCreator = new WordprocessingCreator(sharePointContext, contentTypeId, commentSheetRevision);
 
@@ -494,7 +494,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var escapedFilename =
                 SharePointFilenameValidator.GetValidSharePointFilename(commentSheetRevision.DocumentNumberForRevision);
             var file = new File(escapedFilename, docxFileType, raisingUser);
-            commentSheetRevision.AttachFile(file);
+            commentSheetRevision.DraftFile = file;
 
             var documentCreator = new WordprocessingCreator(sharePointContext, contentTypeId, commentSheetRevision);
 
@@ -522,7 +522,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var escapedFilename =
                 SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
             var file = new File(escapedFilename, fileType, details.DocumentCreator);
-            revision.AttachFile(file);
+            revision.DraftFile = file;
 
             var paperCreator = default(TemplateCreatorBase);
             if (details.TemplateType == null || details.TemplateType == TemplateType.Document)
@@ -674,7 +674,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var escapedFilename =
                 SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
             var file = new File(escapedFilename, fileType, details.DocumentCreator);
-            revision.AttachFile(file);
+            revision.DraftFile = file;
 
             var paperCreator = new WordprocessingCreator(
                 sharePointContext,
@@ -750,7 +750,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         escapedFilename,
                         fileType,
                         details.DocumentCreator);
-                    revision.AttachFile(file);
+                    revision.DraftFile = file;
 
                     var result = new GenerateDocumentResult(file, stream);
                     repo.Save(ac322Document);
@@ -800,7 +800,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 var escapedFilename =
                     SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
                 var file = new File(escapedFilename, fileType, details.DocumentCreator);
-                revision.AttachFile(file);
+                revision.DraftFile = file;
                 var paperCreator = default(WordprocessingCreator);
                 if (ac322Document.SubType == Ac322DocumentSubType.ActionSheet)
                 {
@@ -952,7 +952,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var escapedFilename = SharePointFilenameValidator.GetValidSharePointFilename(
                 revision.DocumentNumberForRevision);
             var file = new File(escapedFilename, fileType, details.DocumentCreator);
-            revision.AttachFile(file);
+            revision.DraftFile = file;
 
             var contentTypeId = GetImsContentTypeId(mcmDocument.Type);
             var paperCreator = new WordprocessingCreator(sharePointContext, contentTypeId, revision);
@@ -1021,7 +1021,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var escapedFilename =
                 SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
             var file = new File(escapedFilename, fileType, details.DocumentCreator);
-            revision.AttachFile(file);
+            revision.DraftFile = file;
 
             var contentTypeId = GetImsContentTypeId(imsDocument.Type);
             var paperCreator = new WordprocessingCreator(sharePointContext, contentTypeId, revision);
@@ -1128,7 +1128,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var escapedFilename =
                 SharePointFilenameValidator.GetValidSharePointFilename(revision.DocumentNumberForRevision);
             var file = new File(escapedFilename, fileType, details.DocumentCreator);
-            revision.AttachFile(file);
+            revision.DraftFile = file;
 
             var paperCreator = default(TemplateCreatorBase);
             if (details.TemplateType == null || details.TemplateType == TemplateType.Document)

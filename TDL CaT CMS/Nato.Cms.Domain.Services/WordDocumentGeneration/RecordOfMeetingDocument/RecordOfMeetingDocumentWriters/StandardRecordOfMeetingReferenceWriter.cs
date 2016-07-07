@@ -83,7 +83,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             var fileLocationRelativeToDocument = string.Format(
                 @"../../{0}/{1}",
                 MeetingZipDirectoryStructure.ReferenceDirectory,
-                m_reportReference.Revision.File.FullFileName);
+                m_reportReference.Revision.PublishedFile.FullFileName);
             var fileUri = new Uri(
                 string.Format("{0}#{1}", fileLocationRelativeToDocument, m_reportReference.Id),
                 UriKind.RelativeOrAbsolute);

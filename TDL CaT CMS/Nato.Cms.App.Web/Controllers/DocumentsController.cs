@@ -262,7 +262,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Logger);
             if (requestedDocument is ImsDocument
                 && requestedDocument.GetUnpublishedRevision() != null
-                && requestedDocument.GetUnpublishedRevision().File != null)
+                && requestedDocument.GetUnpublishedRevision().DraftFile != null)
             {
                 var documentHelper = new SharePointDocumentHelper(requestedDocument, UnitOfWork, GetSharePointContext());
                 var model = (ImsDocumentViewModelBase)viewModel;
@@ -956,9 +956,9 @@ namespace Nato.Cms.App.Web.Controllers
                     Logger);
                 var documentStream = documentSharePointConnector.GetDraftStream(revision, GetCurrentUser());
 
-                result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
+                result = new FileStreamResult(documentStream, revision.DraftFile.Type.ContentType)
                 {
-                    FileDownloadName = revision.File.FullFileName
+                    FileDownloadName = revision.DraftFile.FullFileName
                 };
             }
             catch (EntityNotFoundException)
@@ -995,9 +995,9 @@ namespace Nato.Cms.App.Web.Controllers
                     Logger);
                 var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
 
-                result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
+                result = new FileStreamResult(documentStream, revision.PublishedFile.Type.ContentType)
                 {
-                    FileDownloadName = revision.File.FullFileName
+                    FileDownloadName = revision.PublishedFile.FullFileName
                 };
             }
             catch (EntityNotFoundException)

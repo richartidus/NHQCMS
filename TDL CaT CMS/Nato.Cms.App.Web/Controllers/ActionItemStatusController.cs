@@ -518,7 +518,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var revisionItem = new RevisionViewModel
                 {
                     Id = item.Id,
-                    FileName = item.Revision.File.FullFileName,
+                    FileName = item.Revision.PublishedFile.FullFileName,
                     AddedAtThisMeeting = item.ItemWasAddedAtMeeting(meeting)
                 };
 

@@ -582,10 +582,10 @@ namespace Nato.Cms.App.Web.Models.Documents
                     Date = revision.ApprovedDate,
                 };
 
-                if (revision.File != null)
+                if (revision.PublishedFile != null)
                 {
-                    revisionViewModel.FileId = revision.File.Id;
-                    revisionViewModel.FileName = revision.File.Name;
+                    revisionViewModel.FileId = revision.PublishedFile.Id;
+                    revisionViewModel.FileName = revision.PublishedFile.Name;
                 }
 
                 revisions.Add(revisionViewModel);

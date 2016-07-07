@@ -151,7 +151,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.Load(groupWeb, web => web.ServerRelativeUrl);
             m_context.ExecuteQuery();
 
-            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revision.File.FullFileName);
+            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revision.PublishedFile.FullFileName);
 
             var revisionUrl = string.Format(
                 "{0}/{1}/{2}",
@@ -179,7 +179,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var groupDraftLibraryTitle = string.Format("{0} Drafts", revision.Document.SubmittedTo().Name);
             var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(groupDraftLibraryTitle);
 
-            var draftFileName = SharePointFilenameValidator.GetValidSharePointFilename(revision.File.FullFileName);
+            var draftFileName = SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName);
             if (revision.Status == RevisionStatus.Approved)
             {
                 var draftFiles = GetFilesFromLibraryList(documentOwnerWeb, groupDraftLibraryUrl);
@@ -356,7 +356,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 m_logger.Trace("Revision " + revision.Id + " does not have draft status.");
             }
 
-            if (revision.File == null)
+            if (revision.DraftFile == null)
             {
                 m_logger.Trace("Revision " + revision.Id + " does not contain a file in the CMS DB.");
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
@@ -390,7 +390,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>SharePoint file for the revision.</returns>
         public SharePointFile GetPublishedRevisionFile(Revision revision)
         {
-            if (revision.File == null)
+            if (revision.PublishedFile == null)
             {
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
             }
@@ -506,7 +506,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
             var cmsFile = new File(draftRevision.DocumentNumberForRevision, fileType, author);
-            draftRevision.AttachFile(cmsFile);
+            draftRevision.DraftFile = cmsFile;
             m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
         }
 
@@ -718,9 +718,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 secondsSinceFirstCheck = timePassed.TotalSeconds;
             }
             while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT
-                   && revision.File.Type.Id != pdfFileType.Id);
+                   && revision.PublishedFile.Type.Id != pdfFileType.Id);
 
-            if (revision.File.Type.Id != pdfFileType.Id)
+            if (revision.PublishedFile.Type.Id != pdfFileType.Id)
             {
                 var errorMessage = string.Format("PDF conversion timed out for revision ID: {0}.", revision.Id);
                 m_logger.Error(errorMessage);
@@ -740,7 +740,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public SharePointFile EnsurePdfPublished(Revision revision)
         {
             var sharePointConnector = new DocumentSharePointConnector(m_context, m_unitOfWork, m_logger);
-            var pdfFileName = Path.GetFileNameWithoutExtension(revision.File.FullFileName) + ".pdf";
+            var pdfFileName = Path.GetFileNameWithoutExtension(revision.PublishedFile.FullFileName) + ".pdf";
 
             var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
             m_context.Load(publishedList.RootFolder.Files);
@@ -760,7 +760,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         pdfFileName));
             }
 
-            UpdateDatabaseFileToPdf(revision.File);
+            UpdateDatabaseFileToPdf(revision.PublishedFile);
 
             return pdfFile;
         }

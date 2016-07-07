@@ -137,13 +137,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
 
             var shouldCreateHyperlinks = false;
 
-            if (m_withLinks && m_changeProposalRevision != null && m_changeProposalRevision.File != null)
+            if (m_withLinks && m_changeProposalRevision != null && m_changeProposalRevision.PublishedFile != null)
             {
                 runProperties.Append(color);
                 shouldCreateHyperlinks = true;
             }
 
-            if (m_withLinks && m_commentSheetRevision != null && m_commentSheetRevision.File != null)
+            if (m_withLinks && m_commentSheetRevision != null && m_commentSheetRevision.PublishedFile != null)
             {
                 runProperties.Append(color);
                 shouldCreateHyperlinks = true;
@@ -192,7 +192,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
             var returnValue = string.Empty;
 
             // For Change Proposals
-            if (m_changeProposalRevision != null && m_changeProposalRevision.File != null)
+            if (m_changeProposalRevision != null && m_changeProposalRevision.PublishedFile != null)
             {
                 var documentLocation = MeetingZipDirectoryStructure.SubmissionDirectory_SlDlcps;
                 if (m_changeProposal.IsMultiDocumentChangeProposal)
@@ -203,16 +203,16 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.MovementRecord
                 returnValue = string.Format(
                     @"../../{0}/{1}",
                     documentLocation,
-                    m_changeProposalRevision.File.FullFileName);
+                    m_changeProposalRevision.PublishedFile.FullFileName);
             }
 
             // For Comment Sheets relating to Change Proposals
-            if (m_commentSheetRevision != null && m_commentSheetRevision.File != null)
+            if (m_commentSheetRevision != null && m_commentSheetRevision.PublishedFile != null)
             {
                 returnValue = string.Format(
                     @"../../{0}/{1}",
                     MeetingZipDirectoryStructure.SubmissionDirectory_Dcs,
-                    m_commentSheetRevision.File.FullFileName);
+                    m_commentSheetRevision.PublishedFile.FullFileName);
             }
 
             return returnValue;
