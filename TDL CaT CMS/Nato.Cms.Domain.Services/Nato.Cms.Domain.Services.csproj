@@ -213,6 +213,7 @@
     <Compile Include="INotificationService.cs" />
     <Compile Include="PermissionService\Exceptions\MissingPermissionException.cs" />
     <Compile Include="PermissionService\AccountPermissionsService.cs" />
+    <Compile Include="PermissionService\Exceptions\NotificationPermissionException.cs" />
     <Compile Include="PermissionService\GlobalPermissionsService.cs" />
     <Compile Include="PermissionService\IPermissionChecker.cs" />
     <Compile Include="PermissionService\PermissionChecker.cs" />
