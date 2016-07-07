@@ -17,12 +17,12 @@ namespace Nato.Cms.Domain.Models
 
         private Classification _classification;
 
+        private Releasability _releasability;
+
         /// <summary>
         /// Member variable behind property <see cref="Meeting"/>
         /// </summary>
         private Meeting _meeting;
-
-        private Releasability _releasability;
 
         /// <summary>
         /// Constructor for EF
