@@ -56,8 +56,6 @@ namespace Nato.Cms.SharePointIntegration.EventReceivers.PublishedDocumentToPdfEv
 
                 var createdPdfFile = eventProperties.List.RootFolder.Files.Add(pdfUrl, pdfStream);
                 CopyCmsProperties(itemFile, createdPdfFile);
-
-                eventProperties.ListItem.Delete();
             }
         }
 
