@@ -17,8 +17,6 @@ namespace Nato.Cms.Domain.Models
 
         private Classification m_classification;
 
-        private File m_file;
-
         /// <summary>
         /// Member variable behind property <see cref="Meeting"/>
         /// </summary>
@@ -125,11 +123,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// File for the revision
         /// </summary>
-        public virtual File File
-        {
-            get { return m_file; }
-            set { m_file = value; }
-        }
+        public virtual File File { get; set; }
 
         /// <summary>
         /// Classification of the revision
