@@ -74,10 +74,5 @@ namespace Nato.Cms.Domain.Models
                 m_author = value;
             }
         }
-
-        /// <summary>
-        /// The revision this file belongs to.
-        /// </summary>
-        public virtual Revision Revision { get; set; }
     }
 }
