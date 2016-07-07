@@ -42,11 +42,12 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             try
             {
                 notificationController.Delete(NotificationModels.GetValidNotification().Id);
-                Assert.Fail($"{nameof(BasePermissionException)} not thrown.");
+                Assert.Fail($"{nameof(NotificationPermissionException)} not thrown.");
             }
-            catch (BasePermissionException)
+            catch (NotificationPermissionException exception)
             {
-                // Expected.
+                Assert.AreEqual(notificationNotForCurrentUser, exception.Notification);
+                Assert.AreEqual(UserModels.GetValidUser(), exception.User);
             }
         }
 
@@ -71,11 +72,12 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             try
             {
                 notificationController.Delete(new DeleteNotificationViewModel(NotificationModels.GetValidNotification()));
-                Assert.Fail($"{nameof(BasePermissionException)} not thrown.");
+                Assert.Fail($"{nameof(NotificationPermissionException)} not thrown.");
             }
-            catch (BasePermissionException)
+            catch (NotificationPermissionException exception)
             {
-                // Expected.
+                Assert.AreEqual(notificationNotForCurrentUser, exception.Notification);
+                Assert.AreEqual(UserModels.GetValidUser(), exception.User);
             }
         }
 

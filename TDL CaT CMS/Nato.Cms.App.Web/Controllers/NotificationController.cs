@@ -159,13 +159,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// Requires the currently logged in <see cref="User"/> to be assigned to the provided <see cref="Notification"/>.
         /// </summary>
         /// <param name="notification">Notification current user must be assigned to.</param>
-        /// <exception cref="BasePermissionException">Thrown if notification is not for the current user.</exception>
+        /// <exception cref="NotificationPermissionException">Thrown if notification is not for the current user.</exception>
         private void RequireNotificationIsForCurrentUser(Notification notification)
         {
-            if (notification.User.Id != GetCurrentUser().Id)
+            var currentUser = GetCurrentUser();
+
+            if (notification.User.Id != currentUser.Id)
             {
-                throw new BasePermissionException(
-                    $"{nameof(Notification)} {notification.Id} is not for {nameof(User)} {GetCurrentUser().Id}.");
+                throw new NotificationPermissionException(notification, currentUser);
             }
         }
     }
