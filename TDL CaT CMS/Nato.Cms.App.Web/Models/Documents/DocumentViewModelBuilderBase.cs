@@ -109,7 +109,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             try
             {
                 var documentLoader = new DocumentLoader(m_sharePointContext, m_unitOfWork, m_logger);
-                m_draftSharePointFile = documentLoader.GetRevisionSharePointFile(m_Document.GetUnpublishedRevision());
+                m_draftSharePointFile = documentLoader.GetRevisionDraftSharePointFile(m_Document.GetUnpublishedRevision());
             }
             catch (RevisionFileNotFoundException)
             {

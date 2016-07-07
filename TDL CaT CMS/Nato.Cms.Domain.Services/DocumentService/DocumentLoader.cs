@@ -132,14 +132,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
         }
 
-        public File GetRevisionSharePointFile(Revision revision)
+        public File GetRevisionDraftSharePointFile(Revision revision)
         {
-            m_logger.Trace("Entering GetRevisionSharePointFile.");
+            m_logger.Trace("Entering GetRevisionDraftSharePointFile.");
 
             if (revision?.DraftFile == null)
             {
-                m_logger.Trace("Revision does not contain a file.");
-                throw new RevisionFileNotFoundException("Revision does not contain a File.");
+                m_logger.Trace("Revision does not contain a draft file.");
+                throw new RevisionFileNotFoundException($"{nameof(Revision)} does not contain a {nameof(Revision.DraftFile)}.");
             }
 
             m_context.Load(m_context.Web);

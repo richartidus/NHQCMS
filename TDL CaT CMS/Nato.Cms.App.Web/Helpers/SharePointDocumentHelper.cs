@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Helpers
             {
                 if (latestRevision != null)
                 {
-                    var revisionSharePointFile = documentLoader.GetRevisionSharePointFile(latestRevision);
+                    var revisionSharePointFile = documentLoader.GetRevisionDraftSharePointFile(latestRevision);
                     var checkedOutSharePointUser = revisionSharePointFile.CheckedOutByUser;
                     m_sharePointContext.Load(checkedOutSharePointUser);
                     m_sharePointContext.ExecuteQuery();
