@@ -961,6 +961,10 @@
     <Compile Include="Migrations\201607051535312_MakeUserRequiredOnNotification.Designer.cs">
       <DependentUpon>201607051535312_MakeUserRequiredOnNotification.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201607071717119_AddDifferentFilesToRevision.cs" />
+    <Compile Include="Migrations\201607071717119_AddDifferentFilesToRevision.Designer.cs">
+      <DependentUpon>201607071717119_AddDifferentFilesToRevision.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\IdentityChangeMigrationSqlGenerator.cs" />
@@ -1838,6 +1842,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201607051535312_MakeUserRequiredOnNotification.resx">
       <DependentUpon>201607051535312_MakeUserRequiredOnNotification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201607071717119_AddDifferentFilesToRevision.resx">
+      <DependentUpon>201607071717119_AddDifferentFilesToRevision.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
