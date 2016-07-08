@@ -62,7 +62,7 @@ namespace Nato.Cms.Domain.Models
             get
             {
                 return GetPublishedRevisions().Any()
-                    ? GetDocumentNumberForRevision(GetLatestRevision().RevisionNumber)
+                    ? GetDocumentNumberForRevision(GetLatestPublishedRevision().RevisionNumber)
                     : GetDocumentNumberForRevision(0);
             }
         }
@@ -277,7 +277,7 @@ namespace Nato.Cms.Domain.Models
         /// Used to find the latest published version of a Document for displaying in the Reference view.
         /// </summary>
         /// <returns>The latest published revision of a document.</returns>
-        public Revision GetLatestRevision()
+        public Revision GetLatestPublishedRevision()
         {
             Revision latestRevision = default(Revision);
             var publishedRevisions = GetPublishedRevisions();

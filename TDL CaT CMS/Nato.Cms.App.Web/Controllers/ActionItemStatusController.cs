@@ -416,7 +416,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var document in documents)
             {
-                var latestRevision = document.GetLatestRevision();
+                var latestRevision = document.GetLatestPublishedRevision();
                 if (latestRevision != null)
                 {
                     if (latestRevision.Meeting.Group.Id == filter.DocumentGroup &&

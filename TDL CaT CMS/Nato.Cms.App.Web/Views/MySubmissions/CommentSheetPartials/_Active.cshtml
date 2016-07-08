@@ -15,7 +15,7 @@
 
         @foreach (var commentSheet in Model)
         {
-            var recentRevision = commentSheet.GetLatestRevision();
+            var recentRevision = commentSheet.GetLatestPublishedRevision();
             if (recentRevision.Status == RevisionStatus.Approved)
             {
                 <tr>

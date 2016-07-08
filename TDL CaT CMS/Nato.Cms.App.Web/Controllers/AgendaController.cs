@@ -622,12 +622,12 @@ namespace Nato.Cms.App.Web.Controllers
             var publishedGroupDocuments = GetRepository<Document>()
                 .GetAllPublishedDocumentsOfTypeForGroup(viewModel.GroupId, viewModel.TypeId);
             var matchingReferences = publishedGroupDocuments
-                .Where(m => m.GetLatestRevision().PublishedFile != null)
+                .Where(m => m.GetLatestPublishedRevision().PublishedFile != null)
                 .Select(
                     document => new AgendaReferenceViewModel()
                     {
-                        RevisionId = document.GetLatestRevision().Id,
-                        RevisionName = document.GetLatestRevision().PublishedFile.Name
+                        RevisionId = document.GetLatestPublishedRevision().Id,
+                        RevisionName = document.GetLatestPublishedRevision().PublishedFile.Name
                     });
             matchingReferences = matchingReferences.OrderBy(r => r.RevisionName);
             return Json(matchingReferences, JsonRequestBehavior.AllowGet);

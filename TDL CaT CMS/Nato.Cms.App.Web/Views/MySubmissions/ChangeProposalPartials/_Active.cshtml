@@ -19,9 +19,9 @@
             {
                 <tr>
                     <td>
-                        @Html.ActionLink(changeProposal.GetLatestRevision().DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.GetLatestRevision().Document.Id }, null)
+                        @Html.ActionLink(changeProposal.GetLatestPublishedRevision().DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.GetLatestPublishedRevision().Document.Id }, null)
                     </td>
-                    <td>@changeProposal.GetLatestRevision().Document.Title</td>
+                    <td>@changeProposal.GetLatestPublishedRevision().Document.Title</td>
                     <td>@changeProposal.ConfigurationItem.Name</td>
                 </tr>
             }

@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             LoadDraftSharePointFileIfExists();
 
-            m_latestRevision = m_Document.GetLatestRevision() ?? m_Document.GetUnpublishedRevision();
+            m_latestRevision = m_Document.GetLatestPublishedRevision() ?? m_Document.GetUnpublishedRevision();
             if (m_latestRevision == null)
             {
                 throw new NoRevisionsException("Document contains no published or draft revisions.");

@@ -399,7 +399,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (votingPeriod != null)
             {
-                var changeProposalLatestRevisionId = proposal.GetLatestRevision().Id;
+                var changeProposalLatestRevisionId = proposal.GetLatestPublishedRevision().Id;
                 var castVotes =
                     GetRepository<VotingHistory>()
                         .Get(

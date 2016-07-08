@@ -137,7 +137,7 @@ namespace Nato.Cms.Domain.Services.Tests
                     "{0} has published '{1}' to the {2} group.",
                     document.Originator.Name,
                     document.DocumentNumber,
-                    document.GetLatestRevision().Meeting.Group.Name);
+                    document.GetLatestPublishedRevision().Meeting.Group.Name);
 
             notificationService.NotifyDraftPublish(document);
 

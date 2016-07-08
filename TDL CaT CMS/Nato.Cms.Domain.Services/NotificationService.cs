@@ -214,7 +214,7 @@ namespace Nato.Cms.Domain.Services
         /// <param name="document">The document containing the draft that the user is requesting to publish.</param>
         public void NotifyDraftPublish(Document document)
         {
-            var latestRevision = document.GetLatestRevision();
+            var latestRevision = document.GetLatestPublishedRevision();
 
             var usersToNotify = GetUsersInGroup(latestRevision);
 

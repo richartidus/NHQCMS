@@ -728,7 +728,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var ac322Document = ConstructAc322Extension(details, baseDocument);
             var connector = new DocumentSharePointConnector(sharePointContext, _unitOfWork, _logger);
-            var sharePointFile = connector.GetDraftRevisionFile(baseDocument.GetLatestRevision());
+            var sharePointFile = connector.GetDraftRevisionFile(baseDocument.GetLatestPublishedRevision());
             var sharePointStream = sharePointFile.OpenBinaryStream();
             sharePointContext.Load(sharePointFile);
             sharePointContext.ExecuteQuery();

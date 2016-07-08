@@ -454,7 +454,7 @@ namespace Nato.Cms.App.Web.Controllers
                 voteableChangeProposal.Select(
                     cp =>
                         new DocumentVotingLink(
-                            cp.GetLatestRevision().Id,
+                            cp.GetLatestPublishedRevision().Id,
                             votingPeriod.Id,
                             votingPeriod.PeriodStart,
                             votingPeriod.PeriodEnd));

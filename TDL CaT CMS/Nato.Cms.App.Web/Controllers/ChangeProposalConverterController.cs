@@ -87,7 +87,7 @@ namespace Nato.Cms.App.Web.Controllers
         private SingleDocumentConverterViewModel GetSingleDocumentConverterViewModel(int id)
         {
             var changeProposal = GetRepository<ChangeProposal>().Get(id);
-            var group = changeProposal.GetLatestRevision().Meeting.Group;
+            var group = changeProposal.GetLatestPublishedRevision().Meeting.Group;
             var viewModel = new SingleDocumentConverterViewModel()
             {
                 SingleLinkChangeProposalId = id,
