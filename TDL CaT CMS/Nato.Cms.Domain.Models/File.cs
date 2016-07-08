@@ -74,5 +74,7 @@ namespace Nato.Cms.Domain.Models
                 m_author = value;
             }
         }
+
+        public virtual Revision DmtOnlyRevisionDraftFile { get; set; }
     }
 }

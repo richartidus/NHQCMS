@@ -145,13 +145,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The revision to get the file URL of.</param>
         /// <returns>File URL as string.</returns>
-        private string GenerateRevisionPublishedFileUrl(Revision revision)
+        private string GenerateRevisionPublishedFileUrl(Revision revision, File revisionFile)
         {
             var groupWeb = OpenGroupWeb(revision.Document.SubmittedTo());
             m_context.Load(groupWeb, web => web.ServerRelativeUrl);
             m_context.ExecuteQuery();
 
-            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revision.PublishedFile.FullFileName);
+            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName);
 
             var revisionUrl = string.Format(
                 "{0}/{1}/{2}",
@@ -388,15 +388,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The revision to get the published file of.</param>
         /// <returns>SharePoint file for the revision.</returns>
-        public SharePointFile GetPublishedRevisionFile(Revision revision)
+        public SharePointFile GetPublishedRevisionFile(Revision revision, File revisionFile)
         {
-            if (revision.PublishedFile == null)
+            if (revisionFile == null)
             {
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
             }
 
             var groupWeb = OpenGroupWeb(revision.Document.SubmittedTo());
-            var fileUrl = GenerateRevisionPublishedFileUrl(revision);
+            var fileUrl = GenerateRevisionPublishedFileUrl(revision, revisionFile);
 
             m_logger.Debug("Getting SP file at URL: " + fileUrl);
 
@@ -596,7 +596,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>The file requested from SharePoint.</returns>
         /// <exception cref="RevisionFileNotFoundException">File does not exist in SharePoint.</exception>
         /// <exception cref="BasePermissionException">Thrown if requesting user does not have permission to access the file.</exception>
-        public Stream GetRevisionStream(Revision revision, CmsUser userRequesting)
+        public Stream GetRevisionStream(Revision revision, File revisionFile, CmsUser userRequesting)
         {
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
                 m_unitOfWork,
@@ -606,7 +606,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 revision.Document,
                 Permission.DocumentsViewPublishedDocuments);
 
-            var file = GetPublishedRevisionFile(revision);
+            var file = GetPublishedRevisionFile(revision, revisionFile);
 
             var streamResult = file.OpenBinaryStream();
             try

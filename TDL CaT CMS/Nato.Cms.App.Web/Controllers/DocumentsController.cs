@@ -973,15 +973,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// Downloads the requested document revision.
         /// </summary>
         /// <param name="id">Database ID of the revision to download.</param>
+        /// <param name="original">Whether to get the original or converted file.</param>
         /// <returns>File stream of the requested revision document.</returns>
         [HttpGet]
-        public ActionResult ViewRevision(int id)
+        public ActionResult ViewRevision(int id, bool original)
         {
             var result = default(ActionResult);
 
             try
             {
                 var revision = GetRepository<Revision>().Get(id);
+                var revisionFile = revision.PublishedFile;
+                if (original)
+                {
+                    revisionFile = revision.PublishedOriginalFile;
+                }
 
                 var documentPermissionService =
                     _documentPermissionServiceFactory.GetServiceForDocument(revision.Document, GetCurrentUser());
@@ -993,11 +999,11 @@ namespace Nato.Cms.App.Web.Controllers
                     GetSharePointContext(),
                     UnitOfWork,
                     Logger);
-                var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
+                var documentStream = documentSharePointConnector.GetRevisionStream(revision, revisionFile, GetCurrentUser());
 
-                result = new FileStreamResult(documentStream, revision.PublishedFile.Type.ContentType)
+                result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
                 {
-                    FileDownloadName = revision.PublishedFile.FullFileName
+                    FileDownloadName = revisionFile.FullFileName
                 };
             }
             catch (EntityNotFoundException)

@@ -19,6 +19,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             Property(file => file.UploadedDate).IsRequired();
             HasRequired(file => file.Type);
             Ignore(file => file.FullFileName);
+
+            HasOptional(file => file.DmtOnlyRevisionDraftFile).WithOptionalPrincipal(revision => revision.DraftFile);
         }
     }
 }

@@ -3,7 +3,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System;
     using System.Data.Entity.Migrations;
     
-    public partial class AddDifferentFilesToRevision : DbMigration
+    public partial class AddedPublishedFilesToRevision : DbMigration
     {
         public override void Up()
         {

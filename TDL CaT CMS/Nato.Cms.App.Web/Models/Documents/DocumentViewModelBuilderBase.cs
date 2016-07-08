@@ -586,6 +586,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 {
                     revisionViewModel.FileId = revision.PublishedFile.Id;
                     revisionViewModel.FileName = revision.PublishedFile.Name;
+                    revisionViewModel.PublishedOriginalFileId = revision.PublishedOriginalFile?.Id;
                 }
 
                 revisions.Add(revisionViewModel);

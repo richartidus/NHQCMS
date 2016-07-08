@@ -123,7 +123,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
+                        var documentStream = documentSharePointConnector.GetRevisionStream(revision, revision.PublishedFile, GetCurrentUser());
                         var agendaLocationInZip = string.Format(
                             @"{0}\{1}",
                             revisionLocation,
@@ -152,6 +152,7 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             var documentStream = documentSharePointConnector.GetRevisionStream(
                                 revision,
+                                revision.PublishedFile,
                                 GetCurrentUser());
                             var agendaLocationInZip = string.Format(
                                 @"{0}\{1}",
@@ -202,6 +203,7 @@ namespace Nato.Cms.App.Web.Controllers
                         Logger);
                     var documentStream = documentSharePointConnector.GetRevisionStream(
                         response.Revision,
+                        response.Revision.PublishedFile,
                         GetCurrentUser());
 
                     var file = new FileStreamResult(documentStream, response.Revision.PublishedFile.Type.ContentType)
@@ -584,7 +586,7 @@ namespace Nato.Cms.App.Web.Controllers
                     GetSharePointContext(),
                     UnitOfWork,
                     Logger);
-                document = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
+                document = documentSharePointConnector.GetRevisionStream(revision, revision.PublishedFile, GetCurrentUser());
             }
             catch (RevisionFileNotFoundException)
             {
