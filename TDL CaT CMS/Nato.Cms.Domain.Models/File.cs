@@ -75,10 +75,28 @@ namespace Nato.Cms.Domain.Models
             }
         }
 
+        /// <summary>
+        /// Gets or sets navigation property to revision if file is a draft. DO NOT USE.
+        /// </summary>
+        /// <remarks>
+        /// This should be removed after DMT has been ran.
+        /// </remarks>
         public virtual Revision DmtOnlyRevisionDraftFile { get; set; }
 
+        /// <summary>
+        /// Gets or sets navigation property to revision if file is published. DO NOT USE.
+        /// </summary>
+        /// <remarks>
+        /// This should be removed after DMT has been ran.
+        /// </remarks>
         public virtual Revision DmtOnlyRevisionPublishFile { get; set; }
 
+        /// <summary>
+        /// Gets or sets navigation property to revision if file is published original. DO NOT USE.
+        /// </summary>
+        /// <remarks>
+        /// This should be removed after DMT has been ran.
+        /// </remarks>
         public virtual Revision DmtOnlyRevisionPublishOriginalFile { get; set; }
     }
 }
