@@ -766,19 +766,27 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         pdfFileName));
             }
 
-            UpdateDatabaseFileToPdf(revision.PublishedFile);
+            UpdateRevisionPublishedFileToPdf(revision);
 
             return pdfFile;
         }
 
         /// <summary>
-        /// Updates a File database object to use PDF as its extension.
+        /// Updates the <see cref="Revision"/> object so published <see cref="File"/> properties correctly
+        /// reflect the state of the files within SharePoint after a PDF conversion.
         /// </summary>
-        /// <param name="fileConvertedToPdf">The file to change the type of to PDF.</param>
-        private void UpdateDatabaseFileToPdf(File fileConvertedToPdf)
+        /// <param name="revision"><see cref="Revision"/> with published <see cref="File"/> that has been converted to PDF.</param>
+        private void UpdateRevisionPublishedFileToPdf(Revision revision)
         {
-            fileConvertedToPdf.Type = m_unitOfWork.GetRepository<FileType>().GetPdf();
-            m_unitOfWork.GetRepository<File>().Save(fileConvertedToPdf);
+            // Move current published file (non-PDF) to the original property.
+            revision.PublishedOriginalFile = revision.PublishedFile;
+
+            // Set published file to the newly made PDF file.
+            revision.PublishedFile = new File(
+                revision.PublishedOriginalFile.Name,
+                m_unitOfWork.GetRepository<FileType>().GetPdf(),
+                revision.PublishedOriginalFile.Author,
+                DateTimeOffset.UtcNow.DateTime);
         }
     }
 }
