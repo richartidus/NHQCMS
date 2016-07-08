@@ -180,14 +180,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(groupDraftLibraryTitle);
 
             var draftFileName = SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName);
-            if (revision.Status == RevisionStatus.Approved)
-            {
-                var draftFiles = GetFilesFromLibraryList(documentOwnerWeb, groupDraftLibraryUrl);
-                if (!draftFiles.Any(file => file.Name == draftFileName))
-                {
-                    draftFileName = Path.GetFileNameWithoutExtension(draftFileName) + ".docx";
-                }
-            }
 
             var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(draftFileName);
 
