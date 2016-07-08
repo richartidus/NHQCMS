@@ -39,7 +39,17 @@ namespace DocumentMigrationTool.Verification
                     DatabaseFileName = databaseFile.FullFileName
                 };
 
-                if (databaseFile.Revision == null || databaseFile.Revision.Document == null)
+                var databaseFileRevision = databaseFile.DmtOnlyRevisionDraftFile;
+                if (databaseFileRevision == null)
+                {
+                    databaseFileRevision = databaseFile.DmtOnlyRevisionPublishFile;
+                }
+                if (databaseFileRevision == null)
+                {
+                    databaseFileRevision = databaseFile.DmtOnlyRevisionPublishOriginalFile;
+                }
+
+                if (databaseFileRevision == null || databaseFileRevision.Document == null)
                 {
                     ConsoleHelpers.WriteWarningString(
                         "    > File has no associated revision and/or document and was not migrated.");
@@ -47,9 +57,9 @@ namespace DocumentMigrationTool.Verification
                 }
                 else
                 {
-                    result.AssociatedRevisionNumber = databaseFile.Revision.DocumentNumberForRevision;
-                    result.OriginatorName = databaseFile.Revision.Document.Originator.Name;
-                    result.AssociatedRevisionStatus = databaseFile.Revision.Status.ToString();
+                    result.AssociatedRevisionNumber = databaseFileRevision.DocumentNumberForRevision;
+                    result.OriginatorName = databaseFileRevision.Document.Originator.Name;
+                    result.AssociatedRevisionStatus = databaseFileRevision.Status.ToString();
 
                     Output.Write("    > Checking draft migrated... ");
                     var clientContext = new ClientContext(ConfigurationManager.AppSettings["SharePoint_Site_Url"])
@@ -64,7 +74,7 @@ namespace DocumentMigrationTool.Verification
 
                         try
                         {
-                            draftRevisionFile = documentSharePointConnector.GetDraftRevisionFile(databaseFile.Revision);
+                            draftRevisionFile = documentSharePointConnector.GetDraftRevisionFile(databaseFileRevision);
                             draftRevisionFile.Context.Load(draftRevisionFile, file => file.Title, file => file.Name);
                             draftRevisionFile.Context.ExecuteQuery();
                             ConsoleHelpers.WriteSuccessString("Draft was migrated successfully.");
@@ -77,7 +87,7 @@ namespace DocumentMigrationTool.Verification
                             result.MigrationDraftStatus = "Was not migrated";
                         }
 
-                        if (databaseFile.Revision.Status != RevisionStatus.Approved)
+                        if (databaseFileRevision.Status != RevisionStatus.Approved)
                         {
                             Output.Write("    > File not published, skipping published check.");
                             result.ConvertsToPdf = "N/A";
@@ -89,7 +99,7 @@ namespace DocumentMigrationTool.Verification
 
                             try
                             {
-                                var publishedFile = documentSharePointConnector.GetPublishedRevisionFile(databaseFile.Revision);
+                                var publishedFile = documentSharePointConnector.GetPublishedRevisionFile(databaseFileRevision, databaseFileRevision.PublishedFile);
                                 publishedFile.Context.Load(publishedFile, file => file.Title);
                                 publishedFile.Context.ExecuteQuery();
                                 ConsoleHelpers.WriteSuccessString("Draft was published successfully.");
@@ -110,7 +120,7 @@ namespace DocumentMigrationTool.Verification
                                             "    > File type supports PDF conversion, checking for published PDF... ");
                                         try
                                         {
-                                            documentSharePointConnector.EnsurePdfPublished(databaseFile.Revision);
+                                            documentSharePointConnector.EnsurePdfPublished(databaseFileRevision);
                                             ConsoleHelpers.WriteSuccessString("Found, database updated.");
                                             result.MigrationPublishedStatus = "Updated database to PDF";
                                         }
