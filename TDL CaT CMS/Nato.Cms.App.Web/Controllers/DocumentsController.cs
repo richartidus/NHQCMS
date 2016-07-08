@@ -262,7 +262,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Logger);
             if (requestedDocument is ImsDocument
                 && requestedDocument.GetUnpublishedRevision() != null
-                && requestedDocument.GetUnpublishedRevision().File != null)
+                && requestedDocument.GetUnpublishedRevision().DraftFile != null)
             {
                 var documentHelper = new SharePointDocumentHelper(requestedDocument, UnitOfWork, GetSharePointContext());
                 var model = (ImsDocumentViewModelBase)viewModel;
@@ -956,9 +956,9 @@ namespace Nato.Cms.App.Web.Controllers
                     Logger);
                 var documentStream = documentSharePointConnector.GetDraftStream(revision, GetCurrentUser());
 
-                result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
+                result = new FileStreamResult(documentStream, revision.DraftFile.Type.ContentType)
                 {
-                    FileDownloadName = revision.File.FullFileName
+                    FileDownloadName = revision.DraftFile.FullFileName
                 };
             }
             catch (EntityNotFoundException)
@@ -973,15 +973,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// Downloads the requested document revision.
         /// </summary>
         /// <param name="id">Database ID of the revision to download.</param>
+        /// <param name="original">Whether to get the original or converted file.</param>
         /// <returns>File stream of the requested revision document.</returns>
         [HttpGet]
-        public ActionResult ViewRevision(int id)
+        public ActionResult ViewRevision(int id, bool original)
         {
             var result = default(ActionResult);
 
             try
             {
                 var revision = GetRepository<Revision>().Get(id);
+                var revisionFile = revision.PublishedFile;
+                if (original)
+                {
+                    revisionFile = revision.PublishedOriginalFile;
+                }
 
                 var documentPermissionService =
                     _documentPermissionServiceFactory.GetServiceForDocument(revision.Document, GetCurrentUser());
@@ -993,11 +999,11 @@ namespace Nato.Cms.App.Web.Controllers
                     GetSharePointContext(),
                     UnitOfWork,
                     Logger);
-                var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
+                var documentStream = documentSharePointConnector.GetRevisionStream(revision, revisionFile, GetCurrentUser());
 
-                result = new FileStreamResult(documentStream, revision.File.Type.ContentType)
+                result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
                 {
-                    FileDownloadName = revision.File.FullFileName
+                    FileDownloadName = revisionFile.FullFileName
                 };
             }
             catch (EntityNotFoundException)

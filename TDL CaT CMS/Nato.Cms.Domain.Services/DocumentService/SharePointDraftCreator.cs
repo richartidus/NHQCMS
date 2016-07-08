@@ -89,9 +89,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var draftsList = GetDraftDocumentRevisionsList(revision);
 
             var fileName = default(string);
-            if (revision.File != null)
+            if (revision.DraftFile != null)
             {
-                fileName = revision.File.FullFileName;
+                fileName = revision.DraftFile.FullFileName;
             }
             else
             {

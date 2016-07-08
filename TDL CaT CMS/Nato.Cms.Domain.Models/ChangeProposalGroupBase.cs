@@ -133,8 +133,8 @@ namespace Nato.Cms.Domain.Models
                     commentSheet =>
                         commentSheet.Originator.Id == documentOwner.Id
                         &&
-                        ((commentSheet.GetLatestRevision() != null &&
-                          commentSheet.GetLatestRevision().Meeting.Id == meeting.Id)
+                        ((commentSheet.GetLatestPublishedRevision() != null &&
+                          commentSheet.GetLatestPublishedRevision().Meeting.Id == meeting.Id)
                          ||
                          (commentSheet.GetUnpublishedRevision() != null &&
                           commentSheet.GetUnpublishedRevision().Meeting.Id == meeting.Id))

@@ -194,7 +194,7 @@ else
                         @changeProposal.Title
                     </td>
                     <td>
-                        @changeProposal.GetLatestRevision().ApprovedDate.Value.ToShortDateString()
+                        @changeProposal.GetLatestPublishedRevision().ApprovedDate.Value.ToShortDateString()
                     </td>
                     <td>
                         @Html.DisplayFor(m => changeProposal.Originator.Abbreviation)

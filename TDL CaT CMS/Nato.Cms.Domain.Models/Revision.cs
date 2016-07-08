@@ -13,38 +13,38 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// The number of the first revision of a document.
         /// </summary>
-        private const int INITIAL_REVISION_NUMBER = 0;
-
-        private Classification m_classification;
-
-        private File m_file;
+        private const int InitialRevisionNumber = 0;
 
         /// <summary>
-        /// Member variable behind property <see cref="Meeting"/>
+        /// <see cref="Classification"/> of the revision.
         /// </summary>
-        private Meeting m_meeting;
-
-        private Releasability m_releasability;
+        private Classification _classification;
 
         /// <summary>
-        /// Constructor for EF
+        /// <see cref="Releasability"/> of the revision.
         /// </summary>
-        protected Revision()
-        {
-        }
+        private Releasability _releasability;
 
         /// <summary>
+        /// Member variable behind property <see cref="Meeting"/>.
+        /// </summary>
+        private Meeting _meeting;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Revision"/> class.
+        /// </summary>
+        /// <param name="revisionNumber">Number for this revision.</param>
+        /// <param name="meeting">The <see cref="Meeting"/> the <see cref="Revision"/> is raised at.</param>
+        /// <param name="classification">The <see cref="Classification"/> of the <see cref="Revision"/>.</param>
+        /// <param name="releasability">The <see cref="Releasability"/> of the <see cref="Revision"/>.</param>
+        /// <param name="document">Document revision is against.</param>
+        /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
+        /// <remarks>
         /// Called when a new document revision is created (that is not a working paper).
         /// The Revision is set up with the current date as the approved date, the meeting
         /// that the revision belongs to, the Classification, Releasability and the Id which
         /// is passed to the base constructor <see cref="DataStoreEntityBase"/>.
-        /// </summary>
-        /// <param name="revisionNumber">Containing the new revision of the <see cref="Document"/>.</param>
-        /// <param name="meeting">The Meeting object that this Revision of the Document belongs to.</param>
-        /// <param name="classification">The Classification for this Document's revision.</param>
-        /// <param name="releasability">The Releasability of the Document.</param>
-        /// <param name="document">Document </param>
-        /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
+        /// </remarks>
         public Revision(
             int revisionNumber,
             Meeting meeting,
@@ -57,7 +57,8 @@ namespace Nato.Cms.Domain.Models
             if (document is ImsDocument)
             {
                 throw new ArgumentException(
-                    "Non capability team document revisions must not be submitted against a meeting");
+                    "Non capability team document revisions must not be submitted against a meeting",
+                    nameof(document));
             }
 
             RevisionNumber = revisionNumber;
@@ -68,16 +69,19 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="Revision"/> class.
+        /// </summary>
+        /// <param name="revisionNumber">Number for this revision.</param>
+        /// <param name="classification">The <see cref="Classification"/> of the <see cref="Revision"/>.</param>
+        /// <param name="releasability">The <see cref="Releasability"/> of the <see cref="Revision"/>.</param>
+        /// <param name="document">Document revision is against.</param>
+        /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
+        /// <remarks>
         /// Called when a new document revision is created (that is not a working paper).
         /// The Revision is set up with the current date as the approved date, the meeting
         /// that the revision belongs to, the Classification, Releasability and the Id which
         /// is passed to the base constructor <see cref="DataStoreEntityBase"/>.
-        /// </summary>
-        /// <param name="revisionNumber">Containing the new revision of the <see cref="Document"/>.</param>
-        /// <param name="classification">The Classification for this Document's revision.</param>
-        /// <param name="releasability">The Releasability of the Document.</param>
-        /// <param name="document">Document this revision is for</param>
-        /// <param name="id">The Id of the Revision of the document. Set to a default int as this is created by Entity Framework.</param>
+        /// </remarks>
         public Revision(
             int revisionNumber,
             Classification classification,
@@ -90,7 +94,7 @@ namespace Nato.Cms.Domain.Models
             {
                 throw new ArgumentException(
                     "Capability team document revisions must be submitted at a meeting",
-                    "document");
+                    nameof(document));
             }
 
             RevisionNumber = revisionNumber;
@@ -100,91 +104,104 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Time the revision was approved for community viewing
+        /// Initializes a new instance of the <see cref="Revision"/> class.
+        /// </summary>
+        /// <remarks>
+        /// Constructor for Entity Framework.
+        /// </remarks>
+        protected Revision()
+        {
+        }
+
+        /// <summary>
+        /// Gets time the revision was approved for community viewing.
         /// </summary>
         public DateTime? ApprovedDate { get; private set; }
 
         /// <summary>
-        /// Revision number of the document
+        /// Gets revision number of the document.
         /// </summary>
         public int RevisionNumber { get; private set; }
 
         /// <summary>
-        /// Returns the document number of the revision
+        /// Gets the document number of the revision.
         /// </summary>
-        public string DocumentNumberForRevision
-        {
-            get { return Document.DocumentNumberForRevision(RevisionNumber); }
-        }
+        public string DocumentNumberForRevision => Document.DocumentNumberForRevision(RevisionNumber);
 
         /// <summary>
-        /// Status of the revision
+        /// Gets the status of the revision.
         /// </summary>
         public RevisionStatus Status { get; private set; }
 
         /// <summary>
-        /// File for the revision
+        /// Gets or sets the draft <see cref="File"/> for the revision.
         /// </summary>
-        public virtual File File
-        {
-            get { return m_file; }
-            set { m_file = value; }
-        }
+        public virtual File DraftFile { get; set; }
 
         /// <summary>
-        /// Classification of the revision
+        /// Gets or sets the published <see cref="File"/> for the revision.
+        /// </summary>
+        public virtual File PublishedFile { get; set; }
+
+        /// <summary>
+        /// Gets or sets the original published <see cref="File"/> (before conversion to PDF) for the revision.
+        /// </summary>
+        public virtual File PublishedOriginalFile { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="Classification"/> of the revision.
         /// </summary>
         public virtual Classification Classification
         {
             get
             {
-                return m_classification;
+                return _classification;
             }
 
             set
             {
                 if (value == null)
                 {
-                    throw new ArgumentNullException("Classification");
+                    throw new ArgumentNullException(nameof(Classification));
                 }
 
-                m_classification = value;
+                _classification = value;
             }
         }
 
         /// <summary>
-        /// Releasability of the revision
+        /// Gets or sets the <see cref="Releasability"/> of the revision.
         /// </summary>
         public virtual Releasability Releasability
         {
             get
             {
-                return m_releasability;
+                return _releasability;
             }
 
             set
             {
                 if (value == null)
                 {
-                    throw new ArgumentNullException("Releasability");
+                    throw new ArgumentNullException(nameof(Releasability));
                 }
 
-                m_releasability = value;
+                _releasability = value;
             }
         }
 
         /// <summary>
-        /// Document this revision belongs to
+        /// Gets the document this revision belongs to.
         /// </summary>
         public virtual Document Document { get; private set; }
 
         /// <summary>
-        /// All collaborations for this revision.
+        /// Gets or sets all collaborations for this revision.
         /// </summary>
         public virtual ICollection<DocumentCollaboration> Collaborations { get; set; }
 
         /// <summary>
-        /// The active collaboration for the revision (or null if one does not exist).
+        /// Gets the active collaboration for the revision (or null if one does not exist).
         /// </summary>
         public DocumentCollaboration ActiveCollaboration
         {
@@ -205,31 +222,28 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Checks if the revision is the first revision for a document.
+        /// Gets a value indicating whether the revision is the first revision for a document.
         /// </summary>
-        public bool IsInitialRevision
-        {
-            get { return RevisionNumber == INITIAL_REVISION_NUMBER; }
-        }
+        public bool IsInitialRevision => RevisionNumber == InitialRevisionNumber;
 
         /// <summary>
-        /// Meeting Revision was raised
+        /// Gets or sets the <see cref="Meeting"/> the <see cref="Revision"/> was raised at.
         /// </summary>
         public virtual Meeting Meeting
         {
             get
             {
-                return m_meeting;
+                return _meeting;
             }
 
             set
             {
                 if (value == null && Document is CapabilityTeamDocument)
                 {
-                    throw new ArgumentNullException("Meeting", "A revision must be submitted to a meeting");
+                    throw new ArgumentNullException(nameof(Meeting), "A revision must be submitted to a meeting");
                 }
 
-                m_meeting = value;
+                _meeting = value;
             }
         }
 
@@ -281,20 +295,6 @@ namespace Nato.Cms.Domain.Models
             }
 
             Status = RevisionStatus.UnderReview;
-        }
-
-        /// <summary>
-        /// Attaches a file to the revision
-        /// </summary>
-        /// <param name="file">File to be attached</param>
-        public void AttachFile(File file)
-        {
-            if (file == null)
-            {
-                throw new ArgumentNullException("file");
-            }
-
-            File = file;
         }
     }
 }

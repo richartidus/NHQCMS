@@ -123,11 +123,11 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var documentStream = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
+                        var documentStream = documentSharePointConnector.GetRevisionStream(revision, revision.PublishedFile, GetCurrentUser());
                         var agendaLocationInZip = string.Format(
                             @"{0}\{1}",
                             revisionLocation,
-                            revision.File.FullFileName);
+                            revision.PublishedFile.FullFileName);
                         zipFile.AddFile(documentStream, agendaLocationInZip);
                     }
                     catch (EntityNotFoundException)
@@ -152,11 +152,12 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             var documentStream = documentSharePointConnector.GetRevisionStream(
                                 revision,
+                                revision.PublishedFile,
                                 GetCurrentUser());
                             var agendaLocationInZip = string.Format(
                                 @"{0}\{1}",
                                 MeetingZipDirectoryStructure.SubmissionDirectory_Dcs,
-                                revision.File.FullFileName);
+                                revision.PublishedFile.FullFileName);
                             zipFile.AddFile(documentStream, agendaLocationInZip);
                         }
                         catch (EntityNotFoundException)
@@ -202,11 +203,12 @@ namespace Nato.Cms.App.Web.Controllers
                         Logger);
                     var documentStream = documentSharePointConnector.GetRevisionStream(
                         response.Revision,
+                        response.Revision.PublishedFile,
                         GetCurrentUser());
 
-                    var file = new FileStreamResult(documentStream, response.Revision.File.Type.ContentType)
+                    var file = new FileStreamResult(documentStream, response.Revision.PublishedFile.Type.ContentType)
                     {
-                        FileDownloadName = response.Revision.File.FullFileName
+                        FileDownloadName = response.Revision.PublishedFile.FullFileName
                     };
 
                     string agendaLocationInZip = string.Format(@"{0}\{1}", directory, file.FileDownloadName);
@@ -282,7 +284,7 @@ namespace Nato.Cms.App.Web.Controllers
                     string agendaLocationInZip = string.Format(
                         @"{0}\{1}",
                         MeetingZipDirectoryStructure.ReferenceDirectory,
-                        reference.Revision.File.FullFileName);
+                        reference.Revision.PublishedFile.FullFileName);
                     zipFile.AddFile(wordDoc, agendaLocationInZip);
                 }
                 catch (RevisionFileNotFoundException ex)
@@ -492,7 +494,7 @@ namespace Nato.Cms.App.Web.Controllers
                 "Response",
                 new XElement("Ntion", actionItemResponse.User.GetParticipatingEntity().Abbreviation));
             Response.Add(new XElement("DocumentName", actionItemResponse.Revision.DocumentNumberForRevision));
-            Response.Add(new XElement("FileName", actionItemResponse.Revision.File.Name));
+            Response.Add(new XElement("FileName", actionItemResponse.Revision.PublishedFile.Name));
             Response.Add(new XElement("Classification", actionItemResponse.Revision.Document.Classification.Name));
             Response.Add(new XElement("Releasability", actionItemResponse.Revision.Document.Releasability.DisplayName));
             Response.Add(new XElement("MeetingSubmitted", actionItemResponse.IntroducedAtMeeting.Id));
@@ -584,7 +586,7 @@ namespace Nato.Cms.App.Web.Controllers
                     GetSharePointContext(),
                     UnitOfWork,
                     Logger);
-                document = documentSharePointConnector.GetRevisionStream(revision, GetCurrentUser());
+                document = documentSharePointConnector.GetRevisionStream(revision, revision.PublishedFile, GetCurrentUser());
             }
             catch (RevisionFileNotFoundException)
             {

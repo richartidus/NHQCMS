@@ -30,7 +30,7 @@
                     @document.Title
                 </td>
                 <td>
-                    @document.GetLatestRevision().ApprovedDate.Value.ToShortDateString()
+                    @document.GetLatestPublishedRevision().ApprovedDate.Value.ToShortDateString()
                 </td>
                 <td>
                     @if (document.EndOfCommentOrSilence != null)

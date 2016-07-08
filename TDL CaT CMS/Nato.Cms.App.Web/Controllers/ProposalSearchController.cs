@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
         protected override ChangeProposalSearchHitViewModel ConvertToSearchHitViewModel(ChangeProposal document)
         {
             var currentSection = document.CurrentSection();
-            var latestRevision = document.GetLatestRevision();
+            var latestRevision = document.GetLatestPublishedRevision();
 
             return new ChangeProposalSearchHitViewModel()
             {

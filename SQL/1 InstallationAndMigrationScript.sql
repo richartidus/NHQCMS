@@ -1042,7 +1042,7 @@ Print cast(@CMSCPCount as nvarchar(max)) + ' change proposals migrated'
 
 --Add to Revision
 
-   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate,Archived)
+   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[DraftFile_Id],[Status],ApprovedDate,Archived)
         SELECT
             CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
             CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
@@ -1223,7 +1223,7 @@ BEGIN
 
     --Insert Revision
 
-    INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate,Archived)
+    INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[DraftFile_Id],[Status],ApprovedDate,Archived)
         SELECT
             CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
             CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
@@ -1314,7 +1314,7 @@ BEGIN
 
 
 -- A revision
-   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate,Archived)
+   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[DraftFile_Id],[Status],ApprovedDate,Archived)
         SELECT
             CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
             CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,

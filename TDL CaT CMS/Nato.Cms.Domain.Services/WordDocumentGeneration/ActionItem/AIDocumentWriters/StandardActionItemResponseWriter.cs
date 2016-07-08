@@ -130,7 +130,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             var fileLocationRelativeToDocument = string.Format(
                 @"../../{0}/{1}",
                 directory,
-                actionItemResponse.Revision.File.FullFileName);
+                actionItemResponse.Revision.PublishedFile.FullFileName);
             var fileUri = new Uri(
                 string.Format("{0}#{1}", fileLocationRelativeToDocument, actionItemResponse.Id),
                 UriKind.RelativeOrAbsolute);

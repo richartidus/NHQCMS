@@ -23,6 +23,8 @@ namespace Nato.Cms.App.Web.Models
 
         public int? FileId { get; set; }
 
+        public int? PublishedOriginalFileId { get; set; }
+
         public bool AddedAtThisMeeting { get; set; }
     }
 }

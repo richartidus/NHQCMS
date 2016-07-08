@@ -97,14 +97,14 @@
                                 {
                                     <strong>
                                         <s>
-                                            @Html.ActionLink(reference.Revision.File.Name, "ViewRevision", "Documents", new { id = reference.Revision.Id }, null)
+                                            @Html.ActionLink(reference.Revision.PublishedFile.Name, "ViewRevision", "Documents", new { id = reference.Revision.Id }, null)
                                         </s>
                                     </strong>
                                 }
                                 else
                                 {
                                     <s>
-                                        @Html.ActionLink(reference.Revision.File.Name, "ViewRevision", "Documents", new { id = reference.Revision.Id }, null)
+                                        @Html.ActionLink(reference.Revision.PublishedFile.Name, "ViewRevision", "Documents", new { id = reference.Revision.Id }, null)
                                     </s>
                                 }
                             }
@@ -113,12 +113,12 @@
                                 if (reference.ItemWasAddedAtMeeting(Model.Meeting))
                                 {
                                     <strong>
-                                        @Html.ActionLink(reference.Revision.File.Name, "ViewRevision", "Documents", new { id = reference.Revision.Id }, null)
+                                        @Html.ActionLink(reference.Revision.PublishedFile.Name, "ViewRevision", "Documents", new { id = reference.Revision.Id }, null)
                                     </strong>
                                 }
                                 else
                                 {
-                                    @Html.ActionLink(reference.Revision.File.Name, "ViewRevision", "Documents", new { id = reference.Revision.Id }, null)
+                                    @Html.ActionLink(reference.Revision.PublishedFile.Name, "ViewRevision", "Documents", new { id = reference.Revision.Id }, null)
                                 }
                             }
                             @if (!string.IsNullOrEmpty(reference.FreeText))

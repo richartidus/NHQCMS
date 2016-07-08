@@ -501,7 +501,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var documentCollaboration in documentCollaborations)
             {
-                var sharePointFile = documentLoader.GetRevisionSharePointFile(documentCollaboration.Revision);
+                var sharePointFile = documentLoader.GetRevisionDraftSharePointFile(documentCollaboration.Revision);
                 sharePointContext.Load(sharePointFile, file => file.CheckedOutByUser);
                 sharePointContext.ExecuteQuery();
                 var cmsUser = GetRepository<User>()
@@ -533,7 +533,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool IsRevisionCheckedOut(Revision revision)
         {
             var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
-            var sharePointFile = documentLoader.GetRevisionSharePointFile(revision);
+            var sharePointFile = documentLoader.GetRevisionDraftSharePointFile(revision);
             return sharePointFile.CheckOutType != CheckOutType.None;
         }
     }

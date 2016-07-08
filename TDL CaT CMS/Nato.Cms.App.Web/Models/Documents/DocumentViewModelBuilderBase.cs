@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             LoadDraftSharePointFileIfExists();
 
-            m_latestRevision = m_Document.GetLatestRevision() ?? m_Document.GetUnpublishedRevision();
+            m_latestRevision = m_Document.GetLatestPublishedRevision() ?? m_Document.GetUnpublishedRevision();
             if (m_latestRevision == null)
             {
                 throw new NoRevisionsException("Document contains no published or draft revisions.");
@@ -109,7 +109,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             try
             {
                 var documentLoader = new DocumentLoader(m_sharePointContext, m_unitOfWork, m_logger);
-                m_draftSharePointFile = documentLoader.GetRevisionSharePointFile(m_Document.GetUnpublishedRevision());
+                m_draftSharePointFile = documentLoader.GetRevisionDraftSharePointFile(m_Document.GetUnpublishedRevision());
             }
             catch (RevisionFileNotFoundException)
             {
@@ -130,7 +130,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_ViewModel.DocumentNumber = GetDocumentNumber();
             m_ViewModel.SecurityClassification = m_latestRevision.Classification.Name;
             m_ViewModel.Releasability = m_latestRevision.Releasability.DisplayName;
-            AddRevisionsToViewModel();
+            AddPublishedRevisionsToViewModel();
             AddDraftsToViewModel();
         }
 
@@ -569,7 +569,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             return isCollaborator;
         }
 
-        private void AddRevisionsToViewModel()
+        private void AddPublishedRevisionsToViewModel()
         {
             var revisions = new List<RevisionViewModel>();
             foreach (var revision in m_Document.GetPublishedRevisions())
@@ -582,10 +582,11 @@ namespace Nato.Cms.App.Web.Models.Documents
                     Date = revision.ApprovedDate,
                 };
 
-                if (revision.File != null)
+                if (revision.PublishedFile != null)
                 {
-                    revisionViewModel.FileId = revision.File.Id;
-                    revisionViewModel.FileName = revision.File.Name;
+                    revisionViewModel.FileId = revision.PublishedFile.Id;
+                    revisionViewModel.FileName = revision.PublishedFile.Name;
+                    revisionViewModel.PublishedOriginalFileId = revision.PublishedOriginalFile?.Id;
                 }
 
                 revisions.Add(revisionViewModel);
