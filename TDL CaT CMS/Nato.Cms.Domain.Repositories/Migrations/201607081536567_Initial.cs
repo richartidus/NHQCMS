@@ -329,19 +329,25 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Status = c.Byte(nullable: false),
                         Archived = c.Boolean(nullable: false),
                         Classification_Id = c.Int(nullable: false),
-                        File_Id = c.Int(),
+                        DraftFile_Id = c.Int(),
+                        PublishedFile_Id = c.Int(),
+                        PublishedOriginalFile_Id = c.Int(),
                         Meeting_Id = c.Int(),
                         Releasability_Id = c.Int(nullable: false),
                         Document_Id = c.Int(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.Classification", t => t.Classification_Id, cascadeDelete: true)
-                .ForeignKey("dbo.File", t => t.File_Id)
+                .ForeignKey("dbo.File", t => t.DraftFile_Id)
+                .ForeignKey("dbo.File", t => t.PublishedFile_Id)
+                .ForeignKey("dbo.File", t => t.PublishedOriginalFile_Id)
                 .ForeignKey("dbo.Meeting", t => t.Meeting_Id)
                 .ForeignKey("dbo.Releasability", t => t.Releasability_Id, cascadeDelete: true)
                 .ForeignKey("dbo.Document", t => t.Document_Id, cascadeDelete: true)
                 .Index(t => t.Classification_Id)
-                .Index(t => t.File_Id)
+                .Index(t => t.DraftFile_Id)
+                .Index(t => t.PublishedFile_Id)
+                .Index(t => t.PublishedOriginalFile_Id)
                 .Index(t => t.Meeting_Id)
                 .Index(t => t.Releasability_Id)
                 .Index(t => t.Document_Id);
@@ -1398,7 +1404,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.Revision", "Releasability_Id", "dbo.Releasability");
             DropForeignKey("dbo.Revision", "Meeting_Id", "dbo.Meeting");
             DropForeignKey("dbo.File", "Type_Id", "dbo.FileType");
-            DropForeignKey("dbo.Revision", "File_Id", "dbo.File");
+            DropForeignKey("dbo.Revision", "PublishedOriginalFile_Id", "dbo.File");
+            DropForeignKey("dbo.Revision", "PublishedFile_Id", "dbo.File");
+            DropForeignKey("dbo.Revision", "DraftFile_Id", "dbo.File");
             DropForeignKey("dbo.File", "Author_Id", "dbo.User");
             DropForeignKey("dbo.DocumentCollaborations", "Revision_Id", "dbo.Revision");
             DropForeignKey("dbo.DocumentCollaborations", "OriginatorUser_Id", "dbo.User");
@@ -1543,7 +1551,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropIndex("dbo.Revision", new[] { "Document_Id" });
             DropIndex("dbo.Revision", new[] { "Releasability_Id" });
             DropIndex("dbo.Revision", new[] { "Meeting_Id" });
-            DropIndex("dbo.Revision", new[] { "File_Id" });
+            DropIndex("dbo.Revision", new[] { "PublishedOriginalFile_Id" });
+            DropIndex("dbo.Revision", new[] { "PublishedFile_Id" });
+            DropIndex("dbo.Revision", new[] { "DraftFile_Id" });
             DropIndex("dbo.Revision", new[] { "Classification_Id" });
             DropIndex("dbo.Document", new[] { "Type_Id" });
             DropIndex("dbo.Document", new[] { "Originator_Id" });

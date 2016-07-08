@@ -93,13 +93,9 @@
     <Compile Include="EntityNotFoundException.cs" />
     <Compile Include="IRepository.cs" />
     <Compile Include="ITransaction.cs" />
-    <Compile Include="Migrations\201607071335510_Initial.cs" />
-    <Compile Include="Migrations\201607071335510_Initial.Designer.cs">
-      <DependentUpon>201607071335510_Initial.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Migrations\201607081239489_AddedPublishedFilesToRevision.cs" />
-    <Compile Include="Migrations\201607081239489_AddedPublishedFilesToRevision.Designer.cs">
-      <DependentUpon>201607081239489_AddedPublishedFilesToRevision.cs</DependentUpon>
+    <Compile Include="Migrations\201607081536567_Initial.cs" />
+    <Compile Include="Migrations\201607081536567_Initial.Designer.cs">
+      <DependentUpon>201607081536567_Initial.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -203,18 +199,13 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201607081239489_AddedPublishedFilesToRevision.resx">
-      <DependentUpon>201607081239489_AddedPublishedFilesToRevision.cs</DependentUpon>
-    </EmbeddedResource>
-  </ItemGroup>
-  <ItemGroup>
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\Newtonsoft.Json.dll" />
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.CodeFixes.dll" />
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\StyleCop.Analyzers.dll" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\201607071335510_Initial.resx">
-      <DependentUpon>201607071335510_Initial.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201607081536567_Initial.resx">
+      <DependentUpon>201607081536567_Initial.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
