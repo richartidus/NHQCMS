@@ -76,5 +76,9 @@ namespace Nato.Cms.Domain.Models
         }
 
         public virtual Revision DmtOnlyRevisionDraftFile { get; set; }
+
+        public virtual Revision DmtOnlyRevisionPublishFile { get; set; }
+
+        public virtual Revision DmtOnlyRevisionPublishOriginalFile { get; set; }
     }
 }

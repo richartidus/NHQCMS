@@ -21,6 +21,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             Ignore(file => file.FullFileName);
 
             HasOptional(file => file.DmtOnlyRevisionDraftFile).WithOptionalPrincipal(revision => revision.DraftFile);
+            HasOptional(file => file.DmtOnlyRevisionPublishFile).WithOptionalPrincipal(revision => revision.PublishedFile);
+            HasOptional(file => file.DmtOnlyRevisionPublishOriginalFile).WithOptionalPrincipal(revision => revision.PublishedOriginalFile);
         }
     }
 }
