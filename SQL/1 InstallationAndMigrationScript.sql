@@ -34,12 +34,12 @@ BEGIN
 
     SET IDENTITY_INSERT [cms].[dbo].[Community] ON;
     INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (1, N'North Atlantic Treaty Organisation', N'NATO', 0, 1);
-    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (3, N'European Atlantic Partnership Council', N'EAPC', 0);
-    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (4, N'Partnership for Peace', N'PfP', 0);
-    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (5, N'Partners Across the Globe', N'PatG', 0);
-    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (6, N'Mediterranean Dialouge', N'Med D', 0);
-    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (7, N'Contact Countries', N'CC', 0);
-    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived]) VALUES (8, N'Istanbul Cooperation Initiative', N'ICI', 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (3, N'European Atlantic Partnership Council', N'EAPC', 0, 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (4, N'Partnership for Peace', N'PfP', 0, 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (5, N'Partners Across the Globe', N'PatG', 0, 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (6, N'Mediterranean Dialouge', N'Med D', 0, 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (7, N'Contact Countries', N'CC', 0, 0);
+    INSERT [cms].[dbo].[Community] ([Id], [Name], [Abbreviation], [Archived], [IsNatoCommunity]) VALUES (8, N'Istanbul Cooperation Initiative', N'ICI', 0, 0);
     SET IDENTITY_INSERT [cms].[dbo].[Community] OFF;
 
     SET IDENTITY_INSERT [cms].[dbo].[DocumentOwner] ON;
@@ -510,17 +510,17 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
     SET IDENTITY_INSERT [cms].[dbo].[NatoRankTitle] OFF;
 
     SET IDENTITY_INSERT [cms].[dbo].[Releasability] ON;
-    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (1, N'EAPC and Australia', 0);
-    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (2, N'EAPC', 0);
-    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (3, N'PfP', 0);
-    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (4, N'Australia', 0);
-    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (5, N'NATO Only', 0);
-    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (6, N'Contact Countries', 0);
-    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (7, N'ICI', 0);
-    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (8, N'MD', 0);
-    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (9, N'Partners Around the Globe', 0);
-    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (10, N'Originators Choice', 0);
-    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [Archived]) VALUES (11, N'None', 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (1, N'EAPC and Australia', 0, 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (2, N'EAPC', 0, 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (3, N'PfP', 0, 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (4, N'Australia', 0, 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (5, N'NATO Only', 0, 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (6, N'Contact Countries', 0, 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (7, N'ICI', 0, 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (8, N'MD', 0, 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (9, N'Partners Around the Globe', 0, 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (10, N'Originators Choice', 0, 0);
+    INSERT [cms].[dbo].[Releasability] ([Id], [Name], [OriginatorsChoice], [Archived]) VALUES (11, N'None', 0, 0);
     SET IDENTITY_INSERT [cms].[dbo].[Releasability] OFF;
     INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (1, 30);
     INSERT [cms].[dbo].[ReleasabilityNations] ([Releasability_Id], [Nation_Id]) VALUES (4, 30);
@@ -543,20 +543,20 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
     INSERT [cms].[dbo].[ReleasabilityCommunities] ([Releasability_Id], [Community_Id]) VALUES (11, 1);
 
     SET IDENTITY_INSERT [cms].[dbo].[FileType] ON
-    INSERT INTO [cms].[dbo].[FileType] ("Id","Extension","Description","ContentType") VALUES
-    (1,'docx','Modern Word Document','application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
-    (2,'pdf','PDF','application/pdf'),
-    (3,'dotx','Modern Word Document Template','application/vnd.openxmlformats-officedocument.wordprocessingml.template'),
-    (4,'doc','Legacy Word Document','application/msword'),
-    (5,'ppt','Legacy PowerPoint Presentation','application/vnd.ms-powerpoint'),
-    (6,'pptx','Modern PowerPoint Presentation','application/vnd.openxmlformats-officedocument.presentationml.presentation'),
-    (7,'jpg','Image File','image/jpeg'),
-    (8,'rtf','Rich Text File','application/rtf'),
-    (9,'sqm','Unknown','application/octet-stream'),
-    (10,'txt','Text File','text/plain'),
-    (11,'xls','Legacy Excel SpreadSheet','application/vnd.ms-excel'),
-    (12,'xlsx','Modern Excel SpreadSheet','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'),
-    (13,'zip','Compressed Archive','application/zip');
+    INSERT INTO [cms].[dbo].[FileType] ("Id","Extension","Description","ContentType", "Archived") VALUES
+    (1,'docx','Modern Word Document','application/vnd.openxmlformats-officedocument.wordprocessingml.document', 0),
+    (2,'pdf','PDF','application/pdf', 0),
+    (3,'dotx','Modern Word Document Template','application/vnd.openxmlformats-officedocument.wordprocessingml.template', 0),
+    (4,'doc','Legacy Word Document','application/msword', 0),
+    (5,'ppt','Legacy PowerPoint Presentation','application/vnd.ms-powerpoint', 0),
+    (6,'pptx','Modern PowerPoint Presentation','application/vnd.openxmlformats-officedocument.presentationml.presentation', 0),
+    (7,'jpg','Image File','image/jpeg', 0),
+    (8,'rtf','Rich Text File','application/rtf', 0),
+    (9,'sqm','Unknown','application/octet-stream', 0),
+    (10,'txt','Text File','text/plain', 0),
+    (11,'xls','Legacy Excel SpreadSheet','application/vnd.ms-excel', 0),
+    (12,'xlsx','Modern Excel SpreadSheet','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 0),
+    (13,'zip','Compressed Archive','application/zip', 0);
     SET IDENTITY_INSERT [cms].[dbo].[FileType] OFF
 
     SET IDENTITY_INSERT [cms].[dbo].[DocumentType] ON
@@ -573,10 +573,10 @@ INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUE
 
 
     SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] ON;
-    INSERT INTO [cms].[dbo].[DocumentNumberComponentOrdering] ("Id","Order")
-    VALUES (1,'Group|-|Nation|-|Meeting|-|DocType|-|Number|-|Title'),
-    (2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision'),
-    (3,'CPNumber|-|Nation|-|DocType|-|Meeting')
+    INSERT INTO [cms].[dbo].[DocumentNumberComponentOrdering] ("Id","Order", "Archived")
+    VALUES (1,'Group|-|Nation|-|Meeting|-|DocType|-|Number|-|Title', 0),
+    (2,'Group|-|Relevancy|-|Number|-|ConfigurationItem|-|Nation|-|Meeting|-|Revision', 0),
+    (3,'CPNumber|-|Nation|-|DocType|-|Meeting', 0)
     SET IDENTITY_INSERT [cms].[dbo].[DocumentNumberComponentOrdering] OFF;
 
     SET IDENTITY_INSERT [cms].[dbo].[GlobalPermission] ON
@@ -826,8 +826,8 @@ BEGIN
     ON tnm.oldNationId = oci.CustodianNation
 
     SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] ON;
-    INSERT INTO [cms].[dbo].ConfigurationItem ("Id","Name","Abbreviation","Active","CiOrder","Dormant","CustodianId","GroupId")
-    SELECT c.Id,c.Name,c.Abbreviation,c.active,c.CiOrder,c.dormant,c.custodian,c.groupId
+    INSERT INTO [cms].[dbo].ConfigurationItem ("Id","Name","Abbreviation","Active","CiOrder","Dormant","CustodianId","GroupId", "Archived")
+    SELECT c.Id,c.Name,c.Abbreviation,c.active,c.CiOrder,c.dormant,c.custodian,c.groupId, 0
     FROM @TempConfigurationItem c
     SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItem] OFF;
 END
@@ -846,8 +846,8 @@ BEGIN
     ON cie.CIID = ci.Id
 
     SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] ON;
-    INSERT INTO [cms].[dbo].[ConfigurationItemEdition] ("Id","ConfigurationItemId","Name","Active","CurrentBaseline","StatusOrder")
-    SELECT *
+    INSERT INTO [cms].[dbo].[ConfigurationItemEdition] ("Id","ConfigurationItemId","Name","Active","CurrentBaseline","StatusOrder", "Archived")
+    SELECT *, 0
     FROM @TempConfigurationItemEdition
     SET IDENTITY_INSERT [cms].[dbo].[ConfigurationItemEdition] OFF;
 
@@ -913,8 +913,8 @@ BEGIN
     AND m.Active=1
 
     SET IDENTITY_INSERT [cms].[dbo].[Meeting] ON;
-    INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId","Status")
-    SELECT *,0 FROM @TempMeeting
+    INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId","Status", "Archived")
+    SELECT *, 0, 0 FROM @TempMeeting
     SET IDENTITY_INSERT [cms].[dbo].[Meeting] OFF;
 
     UPDATE [cms].[dbo].[Meeting]
@@ -1042,14 +1042,15 @@ Print cast(@CMSCPCount as nvarchar(max)) + ' change proposals migrated'
 
 --Add to Revision
 
-   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate)
+   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate,Archived)
         SELECT
             CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
             CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
             d.revisionNumber,d.meeting
             ,nd.id
             ,f.Id,s.NewStatusId
-            ,CASE WHEN d.acceptedDate is null THEN d.UploadedDate ELSE d.acceptedDate END
+            ,CASE WHEN d.acceptedDate is null THEN d.UploadedDate ELSE d.acceptedDate END,
+            0
             FROM @CMDBChangeProposals d
             LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
             LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
@@ -1222,7 +1223,7 @@ BEGIN
 
     --Insert Revision
 
-    INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate)
+    INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate,Archived)
         SELECT
             CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
             CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
@@ -1230,7 +1231,8 @@ BEGIN
             ,nd.id
             ,f.Id
             ,s.NewStatusId
-            ,d.UploadedDate
+            ,d.UploadedDate,
+            0
             FROM @CommentSheets d
             LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
             LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
@@ -1312,7 +1314,7 @@ BEGIN
 
 
 -- A revision
-   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate)
+   INSERT INTO [cms].[dbo].[Revision](Classification_Id,Releasability_Id,RevisionNumber,Meeting_Id,Document_Id,[File_Id],[Status],ApprovedDate,Archived)
         SELECT
             CASE WHEN cm.NewClassificationId is null THEN 1 ELSE cm.NewClassificationId END,
             CASE WHEN rm.NewReleasabilityId is null THEN 5 ELSE rm.NewReleasabilityId END,
@@ -1320,7 +1322,8 @@ BEGIN
             ,nd.id
             ,f.Id,
             s.NewStatusId,
-            CASE WHEN s.NewStatusId = 0 OR s.NewStatusId = 1 THEN NULL ELSE d.UploadedDate END
+            CASE WHEN s.NewStatusId = 0 OR s.NewStatusId = 1 THEN NULL ELSE d.UploadedDate END,
+            0
             FROM @CMDBDocuments d
             LEFT JOIN @ReleasabilityMatcher rm on d.releasbility = rm.OldReleasabilityId
             LEFT JOIN @ClassificationMatcher cm on d.classification = cm.OldClassificationId
