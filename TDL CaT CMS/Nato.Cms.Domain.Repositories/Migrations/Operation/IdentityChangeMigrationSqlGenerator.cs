@@ -5,20 +5,20 @@ using System.Data.Entity.SqlServer;
 namespace Nato.Cms.Domain.Repositories.Migrations.Operation
 {
     /// <summary>
-    /// Sql generator for the Identity change operation
+    /// SQL generator for the Identity change operation.
     /// </summary>
     /// <remarks>Taken from http://romiller.com/2013/04/30/ef6-switching-identity-onoff-with-a-custom-migration-operation/ </remarks>
     internal class IdentityChangeMigrationSqlGenerator : SqlServerMigrationSqlGenerator
     {
         /// <summary>
-        /// Generate SQL for migration operation
+        /// Generate SQL for migration operation.
         /// </summary>
-        /// <param name="migrationOperation"></param>
+        /// <param name="migrationOperation">The migration operation.</param>
         protected override void Generate(MigrationOperation migrationOperation)
         {
             var operation = migrationOperation as ChangeIdentityOperation;
 
-            // ensure operation is change identity operation
+            // Ensure operation is change identity operation
             if (operation != null)
             {
                 var tempPrincipalColumnName = "old_" + operation.PrincipalColumn;
@@ -67,7 +67,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Operation
                 }
                 else
                 {
-                    // If the new column doesn’t have identity on then we can copy the old
+                    // If the new column doesn't have identity on then we can copy the old
                     // values from the previous identity column
                     Generate(
                         new SqlOperation(
@@ -98,9 +98,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Operation
         }
 
         /// <summary>
-        /// Reinstates the foreign key constraints
+        /// Reinstates the foreign key constraints.
         /// </summary>
-        /// <param name="operation"></param>
+        /// <param name="operation">The change identity operation.</param>
         private void ReinstateForeignKeyContraints(ChangeIdentityOperation operation)
         {
             foreach (var item in operation.DependentColumns)
@@ -123,9 +123,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Operation
         }
 
         /// <summary>
-        /// Drops the foreign constraint of the dependant columns
+        /// Drops the foreign constraint of the dependant columns.
         /// </summary>
-        /// <param name="operation"></param>
+        /// <param name="operation">The change identity operation.</param>
         private void DropDependantForgeignKeys(ChangeIdentityOperation operation)
         {
             foreach (var item in operation.DependentColumns)

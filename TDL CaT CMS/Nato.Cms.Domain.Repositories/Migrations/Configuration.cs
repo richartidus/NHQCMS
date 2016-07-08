@@ -1,11 +1,17 @@
 ﻿using System.Data.Entity.Migrations;
-using Nato.Cms.Domain.Repositories.Migrations.Operation;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories.Migrations.Operation;
 
 namespace Nato.Cms.Domain.Repositories.Migrations
 {
+    /// <summary>
+    /// Configuration relating to the use of migrations for a given model.
+    /// </summary>
     internal sealed class Configuration : DbMigrationsConfiguration<CmsDbContext>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Configuration"/> class.
+        /// </summary>
         public Configuration()
         {
             AutomaticMigrationsEnabled = false;
@@ -13,6 +19,10 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             SetSqlGenerator("System.Data.SqlClient", new IdentityChangeMigrationSqlGenerator());
         }
 
+        /// <summary>
+        /// Seeds the database.
+        /// </summary>
+        /// <param name="context">The databsae context to use.</param>
         protected override void Seed(CmsDbContext context)
         {
             // Add initial Military Services to DB.
@@ -24,6 +34,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 new MilitaryService("Marine", "MA", 4),
                 new MilitaryService("Navy", "NA", 5));
 
+            // Add initial NATO Office Symbols to DB.
             context.Set<OfficeSymbol>().AddOrUpdate(
                 symbol => symbol.Id,
                 new OfficeSymbol("CMC", 1),

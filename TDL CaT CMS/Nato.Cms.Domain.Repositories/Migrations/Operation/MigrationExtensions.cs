@@ -5,18 +5,18 @@ using System.Data.Entity.Migrations.Infrastructure;
 namespace Nato.Cms.Domain.Repositories.Migrations.Operation
 {
     /// <summary>
-    /// Extension class containing extensions to the EF DbMigration class
+    /// Extension class containing extensions to the EF DbMigration class.
     /// </summary>
     /// <remarks>Taken from: http://romiller.com/2013/04/30/ef6-switching-identity-onoff-with-a-custom-migration-operation/ </remarks>
     public static class MigrationExtensions
     {
         /// <summary>
-        /// Change the identity settings for a column
+        /// Change the identity settings for a column.
         /// </summary>
         /// <param name="migration">Migration to carry out operation on</param>
         /// <param name="change">Option to switch on or off the identity</param>
         /// <param name="principalTable">Table of the column</param>
-        /// <param name="principalColumn">Column to modify idenity settingsfor</param>
+        /// <param name="principalColumn">Column to modify identity settings for</param>
         /// <returns>Wrapper containing identity change operation</returns>
         public static IdentityChangeOperationWrapper ChangeIdentity(
             this DbMigration migration,
@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations.Operation
             private ChangeIdentityOperation _operation;
 
             /// <summary>
-            /// Constructor
+            /// Initializes a new instance of the <see cref="IdentityChangeOperationWrapper"/> class.
             /// </summary>
             /// <param name="operation">Operation being wrapped</param>
             public IdentityChangeOperationWrapper(ChangeIdentityOperation operation)
