@@ -193,7 +193,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets the document this revision belongs to.
         /// </summary>
-        public virtual Document Document { get; }
+        public virtual Document Document { get; private set; }
 
         /// <summary>
         /// Gets or sets all collaborations for this revision.
