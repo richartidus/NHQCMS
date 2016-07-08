@@ -11,7 +11,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="Configuration"/> class.
-        ///
         /// </summary>
         public Configuration()
         {
