@@ -132,14 +132,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
         }
 
-        public File GetRevisionSharePointFile(Revision revision)
+        public File GetRevisionDraftSharePointFile(Revision revision)
         {
-            m_logger.Trace("Entering GetRevisionSharePointFile.");
+            m_logger.Trace("Entering GetRevisionDraftSharePointFile.");
 
-            if (revision == null || revision.File == null)
+            if (revision?.DraftFile == null)
             {
-                m_logger.Trace("Revision does not contain a file.");
-                throw new RevisionFileNotFoundException("Revision does not contain a File.");
+                m_logger.Trace("Revision does not contain a draft file.");
+                throw new RevisionFileNotFoundException($"{nameof(Revision)} does not contain a {nameof(Revision.DraftFile)}.");
             }
 
             m_context.Load(m_context.Web);
@@ -154,7 +154,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType())),
                 SharePointHelper.GetUrlOfString(documentOwner.Name),
                 SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetDraftListTitle(revision)),
-                SharePointFilenameValidator.GetValidSharePointFilename(revision.File.FullFileName));
+                SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName));
             m_logger.Trace("File URL is: " + fileUrl);
             var file = m_context.Web.GetFileByServerRelativeUrl(fileUrl);
             m_context.Load(file);

@@ -145,13 +145,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The revision to get the file URL of.</param>
         /// <returns>File URL as string.</returns>
-        private string GenerateRevisionPublishedFileUrl(Revision revision)
+        private string GenerateRevisionPublishedFileUrl(Revision revision, File revisionFile)
         {
             var groupWeb = OpenGroupWeb(revision.Document.SubmittedTo());
             m_context.Load(groupWeb, web => web.ServerRelativeUrl);
             m_context.ExecuteQuery();
 
-            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revision.File.FullFileName);
+            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName);
 
             var revisionUrl = string.Format(
                 "{0}/{1}/{2}",
@@ -179,15 +179,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var groupDraftLibraryTitle = string.Format("{0} Drafts", revision.Document.SubmittedTo().Name);
             var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(groupDraftLibraryTitle);
 
-            var draftFileName = SharePointFilenameValidator.GetValidSharePointFilename(revision.File.FullFileName);
-            if (revision.Status == RevisionStatus.Approved)
-            {
-                var draftFiles = GetFilesFromLibraryList(documentOwnerWeb, groupDraftLibraryUrl);
-                if (!draftFiles.Any(file => file.Name == draftFileName))
-                {
-                    draftFileName = Path.GetFileNameWithoutExtension(draftFileName) + ".docx";
-                }
-            }
+            var draftFileName = SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName);
 
             var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(draftFileName);
 
@@ -356,7 +348,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 m_logger.Trace("Revision " + revision.Id + " does not have draft status.");
             }
 
-            if (revision.File == null)
+            if (revision.DraftFile == null)
             {
                 m_logger.Trace("Revision " + revision.Id + " does not contain a file in the CMS DB.");
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
@@ -388,15 +380,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision">The revision to get the published file of.</param>
         /// <returns>SharePoint file for the revision.</returns>
-        public SharePointFile GetPublishedRevisionFile(Revision revision)
+        public SharePointFile GetPublishedRevisionFile(Revision revision, File revisionFile)
         {
-            if (revision.File == null)
+            if (revisionFile == null)
             {
                 throw new RevisionFileNotFoundException("Revision does not contain a File.");
             }
 
             var groupWeb = OpenGroupWeb(revision.Document.SubmittedTo());
-            var fileUrl = GenerateRevisionPublishedFileUrl(revision);
+            var fileUrl = GenerateRevisionPublishedFileUrl(revision, revisionFile);
 
             m_logger.Debug("Getting SP file at URL: " + fileUrl);
 
@@ -506,7 +498,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
             var cmsFile = new File(draftRevision.DocumentNumberForRevision, fileType, author);
-            draftRevision.AttachFile(cmsFile);
+            draftRevision.DraftFile = cmsFile;
             m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
         }
 
@@ -596,7 +588,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>The file requested from SharePoint.</returns>
         /// <exception cref="RevisionFileNotFoundException">File does not exist in SharePoint.</exception>
         /// <exception cref="BasePermissionException">Thrown if requesting user does not have permission to access the file.</exception>
-        public Stream GetRevisionStream(Revision revision, CmsUser userRequesting)
+        public Stream GetRevisionStream(Revision revision, File revisionFile, CmsUser userRequesting)
         {
             var documentPermissionFactory = new DocumentPermissionServiceFactory(
                 m_unitOfWork,
@@ -606,7 +598,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 revision.Document,
                 Permission.DocumentsViewPublishedDocuments);
 
-            var file = GetPublishedRevisionFile(revision);
+            var file = GetPublishedRevisionFile(revision, revisionFile);
 
             var streamResult = file.OpenBinaryStream();
             try
@@ -650,6 +642,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream);
             m_context.ExecuteQuery();
+
+            draftRevision.PublishedFile = new File(
+                draftRevision.DraftFile.Name,
+                draftRevision.DraftFile.Type,
+                draftRevision.DraftFile.Author,
+                DateTimeOffset.UtcNow.DateTime);
 
             if (publishedFile.ConvertsToPdf())
             {
@@ -718,9 +716,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 secondsSinceFirstCheck = timePassed.TotalSeconds;
             }
             while (secondsSinceFirstCheck <= PDF_CONVERSION_TIMEOUT
-                   && revision.File.Type.Id != pdfFileType.Id);
+                   && revision.PublishedFile.Type.Id != pdfFileType.Id);
 
-            if (revision.File.Type.Id != pdfFileType.Id)
+            if (revision.PublishedFile.Type.Id != pdfFileType.Id)
             {
                 var errorMessage = string.Format("PDF conversion timed out for revision ID: {0}.", revision.Id);
                 m_logger.Error(errorMessage);
@@ -740,7 +738,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public SharePointFile EnsurePdfPublished(Revision revision)
         {
             var sharePointConnector = new DocumentSharePointConnector(m_context, m_unitOfWork, m_logger);
-            var pdfFileName = Path.GetFileNameWithoutExtension(revision.File.FullFileName) + ".pdf";
+            var pdfFileName = Path.GetFileNameWithoutExtension(revision.PublishedFile.FullFileName) + ".pdf";
 
             var publishedList = sharePointConnector.GetPublishedRevisionsList(revision);
             m_context.Load(publishedList.RootFolder.Files);
@@ -760,19 +758,27 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         pdfFileName));
             }
 
-            UpdateDatabaseFileToPdf(revision.File);
+            UpdateRevisionPublishedFileToPdf(revision);
 
             return pdfFile;
         }
 
         /// <summary>
-        /// Updates a File database object to use PDF as its extension.
+        /// Updates the <see cref="Revision"/> object so published <see cref="File"/> properties correctly
+        /// reflect the state of the files within SharePoint after a PDF conversion.
         /// </summary>
-        /// <param name="fileConvertedToPdf">The file to change the type of to PDF.</param>
-        private void UpdateDatabaseFileToPdf(File fileConvertedToPdf)
+        /// <param name="revision"><see cref="Revision"/> with published <see cref="File"/> that has been converted to PDF.</param>
+        private void UpdateRevisionPublishedFileToPdf(Revision revision)
         {
-            fileConvertedToPdf.Type = m_unitOfWork.GetRepository<FileType>().GetPdf();
-            m_unitOfWork.GetRepository<File>().Save(fileConvertedToPdf);
+            // Move current published file (non-PDF) to the original property.
+            revision.PublishedOriginalFile = revision.PublishedFile;
+
+            // Set published file to the newly made PDF file.
+            revision.PublishedFile = new File(
+                revision.PublishedOriginalFile.Name,
+                m_unitOfWork.GetRepository<FileType>().GetPdf(),
+                revision.PublishedOriginalFile.Author,
+                DateTimeOffset.UtcNow.DateTime);
         }
     }
 }

@@ -20,12 +20,12 @@ namespace Nato.Cms.Domain.Models
             return
                 commentSheets.OrderByDescending(
                     c =>
-                        c.GetLatestRevision() != null
-                            ? c.GetLatestRevision().Meeting.End
+                        c.GetLatestPublishedRevision() != null
+                            ? c.GetLatestPublishedRevision().Meeting.End
                             : c.GetUnpublishedRevision().Meeting.End)
                     .ThenByDescending(
-                        c => c.GetLatestRevision() != null
-                            ? c.GetLatestRevision().ApprovedDate
+                        c => c.GetLatestPublishedRevision() != null
+                            ? c.GetLatestPublishedRevision().ApprovedDate
                             : c.GetUnpublishedRevision().ApprovedDate)
                     .ThenBy(c => c.Originator.Abbreviation);
         }

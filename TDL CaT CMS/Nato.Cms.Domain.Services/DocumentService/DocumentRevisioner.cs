@@ -77,7 +77,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     documentRepository.Save(m_document);
 
                     var latestDraftSharePointFile =
-                        m_documentSharePointConnector.GetDraftRevisionFile(m_document.GetLatestRevision());
+                        m_documentSharePointConnector.GetDraftRevisionFile(m_document.GetLatestPublishedRevision());
 
                     m_documentSharePointConnector.CheckInDraft(
                         newRevision,

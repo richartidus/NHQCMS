@@ -209,8 +209,8 @@ namespace Nato.Cms.Domain.Models
                     commentSheet =>
                         commentSheet.Originator.Id == documentOwner.Id
                         &&
-                        ((commentSheet.GetLatestRevision() != null &&
-                          commentSheet.GetLatestRevision().Meeting.Id == meeting.Id)
+                        ((commentSheet.GetLatestPublishedRevision() != null &&
+                          commentSheet.GetLatestPublishedRevision().Meeting.Id == meeting.Id)
                          ||
                          (commentSheet.GetUnpublishedRevision() != null &&
                           commentSheet.GetUnpublishedRevision().Meeting.Id == meeting.Id))
@@ -235,7 +235,7 @@ namespace Nato.Cms.Domain.Models
             Releasability releasability,
             CapabilityTeamDocumentType documentType)
         {
-            var currentPublishedRevision = GetLatestRevision();
+            var currentPublishedRevision = GetLatestPublishedRevision();
             if (currentPublishedRevision == null)
             {
                 throw new CannotCommentOnDraftException(
@@ -291,7 +291,7 @@ namespace Nato.Cms.Domain.Models
         {
             var commentSheetNumber = string.Format(
                 "{0}-{1}-C-M{2}",
-                GetLatestRevision().DocumentNumberForRevision,
+                GetLatestPublishedRevision().DocumentNumberForRevision,
                 originator.Abbreviation,
                 meetingRaisedAt.Number);
 

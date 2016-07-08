@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Services.DocConversionService
             var generator = SetupNumberGenerator(changeProposal);
 
             var nextDocumentGroupNumber = generator.GetNextMultiLinkNumber();
-            var newMlGroup = new MultiDocumentGroup(changeProposal.GetLatestRevision().Meeting.Group, nextDocumentGroupNumber);
+            var newMlGroup = new MultiDocumentGroup(changeProposal.GetLatestPublishedRevision().Meeting.Group, nextDocumentGroupNumber);
             _unitOfWork.GetRepository<MultiDocumentGroup>().Save(newMlGroup);
 
             var newChangeProposalDocumentNumber = generator.GetNumber();
@@ -82,7 +82,7 @@ namespace Nato.Cms.Domain.Services.DocConversionService
             var generator = new ChangeProposalNumberGenerator(_unitOfWork);
             generator.SetChangeProposalType(ChangeProposalType.MultiLink);
             generator.SetConfigurationItem(changeProposal.ConfigurationItem);
-            generator.SetMeeting(changeProposal.GetLatestRevision().Meeting);
+            generator.SetMeeting(changeProposal.GetLatestPublishedRevision().Meeting);
             generator.SetOriginator(changeProposal.Originator);
             return generator;
         }

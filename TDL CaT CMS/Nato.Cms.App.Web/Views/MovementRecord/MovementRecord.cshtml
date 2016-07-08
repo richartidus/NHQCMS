@@ -67,7 +67,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                 <td class="col-md-3">@changeProposal.ChangeProposal.Title</td>
                 <td class="col-md-1 text-center active">@changeProposal.OnlineVotingStatus</td>
                 <td class="col-md-3">
-                    @foreach (var commentSheet in changeProposal.ChangeProposal.CommentSheets.Where(cs => cs.GetLatestRevision() != null).OrderBy(cs => cs.GetLatestRevision().Meeting.End).ThenBy(cs => cs.Originator.Name).ToList())
+                    @foreach (var commentSheet in changeProposal.ChangeProposal.CommentSheets.Where(cs => cs.GetLatestPublishedRevision() != null).OrderBy(cs => cs.GetLatestPublishedRevision().Meeting.End).ThenBy(cs => cs.Originator.Name).ToList())
                     {
                         Revision commentRevision = commentSheet.GetLatestRevisionAvailableAtMeeting(Model.Meeting);
                         if (commentRevision != null && commentRevision.DocumentNumberForRevision != string.Empty)
@@ -147,7 +147,7 @@ Meeting Archive: @Html.DropDownList("currentMeeting", Model.Meetings)
                             }
                         }
 
-                        @foreach (var commentSheet in commentSheets.Where(cs => cs.GetLatestRevision() != null).OrderBy(cs => cs.GetLatestRevision().Meeting.End).ThenBy(cs => cs.Originator.Name).ToList())
+                        @foreach (var commentSheet in commentSheets.Where(cs => cs.GetLatestPublishedRevision() != null).OrderBy(cs => cs.GetLatestPublishedRevision().Meeting.End).ThenBy(cs => cs.Originator.Name).ToList())
                         {
                             var commentRevision = commentSheet.GetLatestRevisionAvailableAtMeeting(Model.Meeting);
                             if (commentRevision != null)

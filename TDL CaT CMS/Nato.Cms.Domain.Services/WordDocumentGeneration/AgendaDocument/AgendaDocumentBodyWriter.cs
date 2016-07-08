@@ -211,7 +211,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                         string.Format(
                             @"../../{0}/{1}",
                             MeetingZipDirectoryStructure.ReferenceDirectory,
-                            reference.Revision.File.FullFileName);
+                            reference.Revision.PublishedFile.FullFileName);
 
                     var fileUri = new Uri(
                         string.Format("{0}#{1}", fileLocationRelativeToDocument, reference.Id),
