@@ -651,6 +651,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream);
             m_context.ExecuteQuery();
 
+            draftRevision.PublishedFile = new File(
+                draftRevision.DraftFile.Name,
+                draftRevision.DraftFile.Type,
+                draftRevision.DraftFile.Author,
+                DateTimeOffset.UtcNow.DateTime);
+
             if (publishedFile.ConvertsToPdf())
             {
                 publishedFile = VerifyPdfConversion(draftRevision);
