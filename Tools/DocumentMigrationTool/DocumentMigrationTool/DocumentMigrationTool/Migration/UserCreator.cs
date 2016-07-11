@@ -20,6 +20,8 @@ namespace DocumentMigrationTool.Migration
             var country = Repositories.GetRepository<Nation>().Get(3);
             var nationality = Repositories.GetRepository<Nation>().Get(10);
             var rankTitle = Repositories.GetRepository<NatoRankTitle>().Get(41);
+            var militaryService = Repositories.GetRepository<MilitaryService>().Get(5);
+            var associatedBody = Repositories.GetRepository<SupportStaff>().Get(308);
 
             var aspUser = Membership.GetUser(username);
 
@@ -58,6 +60,8 @@ namespace DocumentMigrationTool.Migration
                     State = "Flanders",
                     Country = country,
                     Nationality = nationality,
+                    MilitaryService = militaryService,
+                    AssociatedBody = associatedBody,
                     Status = Statuses.NATO,
                     SubStatus = SubStatuses.Military,
                     NatoRankTitle = rankTitle
