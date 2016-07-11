@@ -430,11 +430,22 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         private void ValidateNatoGradeField()
         {
-            if (!_accessRequest.NatoGradeId.HasValue)
+            // NATO Grade should only be set if Status is NATO. Add error if it is set for non-NATO requests.
+            if (_accessRequest.Status != Statuses.NATO
+                && _accessRequest.NatoGradeId.HasValue)
+            {
+                _result.AddFieldError(nameof(IAccessRequest.NatoGradeId), ErrorNatoGradeInvalid);
+            }
+
+            // When Status is NATO the NATO Grade is required. Add error if it is missing.
+            else if (_accessRequest.Status == Statuses.NATO
+                && _accessRequest.NatoGradeId.HasValue == false)
             {
                 _result.AddFieldError(nameof(IAccessRequest.NatoGradeId), ErrorNatoGradeRequired);
             }
-            else
+
+            // NATO Grade is required and has been supplied if this is reached; validate the supplied value.
+            else if (_accessRequest.Status == Statuses.NATO)
             {
                 var natoGrade = _unitOfWork
                     .GetRepository<NatoRankTitle>()
