@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Mail;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -112,6 +113,24 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
         public abstract void Activate(User invoker, AccountRole? actualRole = null);
+
+        /// <summary>
+        /// Rejects an access request <see cref="Account"/>.
+        /// </summary>
+        /// <param name="rejector">The <see cref="User"/> performing the rejection.</param>
+        /// <param name="reason">Description of why the request is being rejected.</param>
+        public void Reject(User rejector, string reason)
+        {
+            CheckInvokerCanPerformAction(rejector, GetRequiredRoleForRejection());
+            CheckAccountIsRejectable();
+
+            // Get email before deleting account since account can't be queried after the delete.
+            var email = GetRejectionEmail(Account, rejector, reason);
+
+            DeletePendingAccount(Account);
+
+            MailHandler.SendMessage(email);
+        }
 
         /// <summary>
         /// Gets the pending status to use for the passed group and entity ID.
@@ -600,6 +619,79 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 RequestReason = request.Reason,
                 RecieveEmailNotifications = true
             };
+        }
+
+        /// <summary>
+        /// Gets the <see cref="AccountRole"/> an invoker needs to reject the <see cref="Account"/> the workflow is for.
+        /// </summary>
+        /// <returns><see cref="AccountRole"/> invoker must have.</returns>
+        private AccountRole GetRequiredRoleForRejection()
+        {
+            var requiredRole = default(AccountRole);
+
+            if (Account.Status == AccountStatus.AwaitingApproval)
+            {
+                requiredRole = AccountRole.HeadOfDelegation;
+            }
+            else
+            {
+                requiredRole = AccountRole.GroupManager;
+            }
+
+            return requiredRole;
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="Account"/> the workflow is for is in a state that can be rejected.
+        /// </summary>
+        private void CheckAccountIsRejectable()
+        {
+            if (Account.Status != AccountStatus.AwaitingApproval
+                && Account.Status != AccountStatus.AwaitingActivation)
+            {
+                throw new InvalidAccountStatusException("Account does not have the correct status to be rejected.");
+            }
+        }
+
+        /// <summary>
+        /// Gets the email message to send to the user who's account has been rejected.
+        /// </summary>
+        /// <param name="rejectedAccount">The account being rejected.</param>
+        /// <param name="userRejecting">The user which is performing the rejection.</param>
+        /// <param name="reason">The reason the account has been rejected.</param>
+        /// <returns>MailMessage to send to the user which owns the rejected account.</returns>
+        private MailMessage GetRejectionEmail(Account rejectedAccount, User userRejecting, string reason)
+        {
+            var email = MailHandler.NewMailMessageFromSystem(
+                rejectedAccount.User.Email,
+                rejectedAccount.User.AdditionalEmail);
+            email.Subject = "CMS Account Rejected";
+            email.Body = string.Format(
+                "Your request for access to the {0} group has been rejected by a group {1}." +
+                " The reason was:" + Environment.NewLine + "{2}",
+                rejectedAccount.Group.Name,
+                userRejecting.GetRoleInGroup(rejectedAccount.Group),
+                reason);
+            return email;
+        }
+
+        /// <summary>
+        /// Deletes (rejects) an <see cref="Account"/> for an access request.
+        /// </summary>
+        /// <param name="account"><see cref="Account"/> to delete (reject).</param>
+        private void DeletePendingAccount(Account account)
+        {
+            // Store user so we still have access after account has been deleted.
+            var rejectedUser = account.User;
+
+            // Delete the pending account itself.
+            UnitOfWork.GetRepository<Account>().Delete(account.Id);
+
+            // If the user did not have login credentials, delete the user as well.
+            if (rejectedUser.AspNetMembershipId == null)
+            {
+                UnitOfWork.GetRepository<User>().Delete(account.Id);
+            }
         }
     }
 }

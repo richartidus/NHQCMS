@@ -544,52 +544,27 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var rejectedAccount = GetRepository<Account>().Get(model.AccountId);
+                        var targetAccount = GetRepository<Account>().Get(model.AccountId);
+                        var workflow = _accessRequestWorkflowFactory.GetWorkflowForAccount(targetAccount);
 
-                        if (rejectedAccount == null)
-                        {
-                            throw new EntityNotFoundException();
-                        }
-
-                        var userRejecting = GetCurrentUser();
-
-                        if (!UserCanApproveOrRejectAccount(userRejecting, rejectedAccount) ||
-                            !AccountIsAwaitingApproval(rejectedAccount))
-                        {
-                            throw new UnauthorizedAccessException("Current user cannot reject this account.");
-                        }
-
-                        var email = GetRejectionEmail(rejectedAccount, userRejecting, model.Reason);
-
-                        var rejectedUser = rejectedAccount.User;
-
-                        GetRepository<Account>().Delete(rejectedAccount.Id);
-
-                        if (rejectedUser.AspNetMembershipId == null)
-                        {
-                            GetRepository<User>().Delete(rejectedUser.Id);
-                        }
-
-                        _mailHandler.SendMessage(email);
-
+                        workflow.Reject(GetCurrentUser(), model.Reason);
                         transaction.Commit();
 
                         TempData["RejectionSuccess"] = true;
                         result = RedirectToAction("Pending");
                     }
-                    catch (SmtpException exception)
+                    catch (Exception exception)
                     {
                         transaction.Rollback();
+                        LogExceptionAndAddToModelStateError(exception);
 
-                        Logger.Fatal(exception.Message);
-
-                        TempData["RejectionFailure"] = true;
-                        result = RedirectToAction("PendingReject", new { id = model.AccountId });
-                    }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                        throw;
+                        var targetAccount = GetRepository<Account>().Get(model.AccountId);
+                        model = new AccountRejectionViewModel
+                        {
+                            Account = targetAccount,
+                            AccountId = targetAccount.Id
+                        };
+                        result = View("PendingReject", model);
                     }
                 }
             }
@@ -931,28 +906,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return rankTitleId;
-        }
-
-        /// <summary>
-        /// Gets the email message to send to the user who's account has been rejected.
-        /// </summary>
-        /// <param name="rejectedAccount">The account being rejected.</param>
-        /// <param name="userRejecting">The user which is performing the rejection.</param>
-        /// <param name="reason">The reason the account has been rejected.</param>
-        /// <returns>MailMessage to send to the user which owns the rejected account.</returns>
-        private MailMessage GetRejectionEmail(Account rejectedAccount, User userRejecting, string reason)
-        {
-            var email = _mailHandler.NewMailMessageFromSystem(
-                rejectedAccount.User.Email,
-                rejectedAccount.User.AdditionalEmail);
-            email.Subject = "CMS Account Rejected";
-            email.Body = string.Format(
-                "Your request for access to the {0} group has been rejected by a group {1}." +
-                " The reason was:" + Environment.NewLine + "{2}",
-                rejectedAccount.Group.Name,
-                userRejecting.GetRoleInGroup(rejectedAccount.Group),
-                reason);
-            return email;
         }
 
         /// <summary>

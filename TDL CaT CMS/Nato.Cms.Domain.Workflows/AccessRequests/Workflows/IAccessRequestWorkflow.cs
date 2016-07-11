@@ -39,5 +39,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
         void Activate(User invoker, AccountRole? actualRole = null);
+
+        /// <summary>
+        /// Rejects an access request <see cref="Account"/>.
+        /// </summary>
+        /// <param name="rejector">The <see cref="User"/> performing the rejection.</param>
+        /// <param name="reason">Description of why the request is being rejected.</param>
+        void Reject(User rejector, string reason);
     }
 }
