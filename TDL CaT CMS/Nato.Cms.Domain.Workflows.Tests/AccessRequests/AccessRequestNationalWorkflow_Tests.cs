@@ -681,9 +681,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Gets a sample account that is awaiting approval from a head of delegation.</returns>
         private Account GetSampleAccountAwaitingHodApproval()
         {
+            var user = UserModels.GetValidUser();
+            user.Nationality = NationModels.GetValidNation();
+
             var account = new Account(10)
             {
-                User = new User { Nationality = NationModels.GetValidNation() },
+                User = user,
                 Group = AccessRequestTestShared.GetSampleGroups()[0],
                 Status = AccountStatus.AwaitingApproval,
                 Approved = false,
