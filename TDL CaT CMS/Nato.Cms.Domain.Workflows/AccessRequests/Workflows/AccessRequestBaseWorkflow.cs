@@ -124,12 +124,22 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             CheckInvokerCanPerformAction(rejector, GetRequiredRoleForRejection());
             CheckAccountIsRejectable();
 
-            // Get email before deleting account since account can't be queried after the delete.
+            // Get values needed for notifications here since account can't be queried after the delete.
             var email = GetRejectionEmail(Account, rejector, reason);
+            var usersToNotify = GetUsersToNotifyOnRejection(rejector);
+            var accountGroup = Account.Group;
 
             DeletePendingAccount(Account);
 
             MailHandler.SendMessage(email);
+            foreach (var userToNotify in usersToNotify)
+            {
+                NotificationService.SendNotification(
+                    userToNotify,
+                    accountGroup,
+                    Notification.Categories.Information,
+                    $"{rejector.FullName} has rejected {User.FullName}'s access request for the group {accountGroup.Name}. The reason was: \"{reason}\".");
+            }
         }
 
         /// <summary>
@@ -673,6 +683,38 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 userRejecting.GetRoleInGroup(rejectedAccount.Group),
                 reason);
             return email;
+        }
+
+        /// <summary>
+        /// Gets a list of <see cref="User"/> that need to be notified that a rejection has occurred.
+        /// </summary>
+        /// <param name="rejector">The <see cref="User"/> that is performing the rejection.</param>
+        /// <returns>List of <see cref="User"/> to notify.</returns>
+        /// <remarks>
+        /// Only notifies if the <see cref="Account"/> being rejected is approved.
+        /// </remarks>
+        private IEnumerable<User> GetUsersToNotifyOnRejection(User rejector)
+        {
+            var usersToNotify = new List<User>();
+
+            // Only notify users if the account has been approved, as per NAT002-73.
+            if (Account.Approved)
+            {
+                // Get all group managers and HoD's for the same participating entity as the account.
+                usersToNotify.AddRange(
+                    GetApprovalAccounts(Account.Group, AccountRole.GroupManager)
+                        .Select(account => account.User)
+                        .ToList());
+                usersToNotify.AddRange(
+                    GetApprovalAccounts(Account.Group, AccountRole.HeadOfDelegation, User.GetParticipatingEntity().Id)
+                        .Select(account => account.User)
+                        .ToList());
+
+                // Remove the user performing the rejection (they already know the account is being rejected, don't need to notify them).
+                usersToNotify.Remove(rejector);
+            }
+
+            return usersToNotify;
         }
 
         /// <summary>
