@@ -42,19 +42,9 @@ namespace Nato.Cms.App.Web.Controllers
         private const int CreationTokenLength = 24;
 
         /// <summary>
-        /// MailHandler to use to send mail messages.
-        /// </summary>
-        private readonly IMailHandler _mailHandler;
-
-        /// <summary>
         /// Service for working with ASP.NET membership.
         /// </summary>
         private readonly IMembershipService _membershipService;
-
-        /// <summary>
-        /// Service for resolving URLs within the application.
-        /// </summary>
-        private readonly IUrlService _urlService;
 
         /// <summary>
         /// Access request factory for generating work flows.
@@ -77,8 +67,6 @@ namespace Nato.Cms.App.Web.Controllers
             IMailHandler mailHandler)
             : base(logger, unitOfWork)
         {
-            _urlService = urlService;
-            _mailHandler = mailHandler;
             _membershipService = membershipService;
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
         }
@@ -107,7 +95,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-
                 var accountRepository = UnitOfWork.GetRepository<Account>();
                 var account = accountRepository.Get(id);
                 account.RecieveEmailNotifications = value;
@@ -501,31 +488,18 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult PendingReject(int id)
         {
-            var result = default(ActionResult);
+            var targetAccount = GetRepository<Account>().Get(id);
 
-            var account = GetRepository<Account>().Get(id);
+            var workflow = _accessRequestWorkflowFactory.GetWorkflowForAccount(targetAccount);
+            workflow.CheckInvokerCanRejectAccount(GetCurrentUser());
 
-            if (account == null)
+            var model = new AccountRejectionViewModel
             {
-                result = HttpNotFound();
-            }
-            else if (!UserCanApproveOrRejectAccount(GetCurrentUser(), account) ||
-                     !AccountIsAwaitingApproval(account))
-            {
-                result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-            else
-            {
-                var model = new AccountRejectionViewModel
-                {
-                    Account = account,
-                    AccountId = account.Id
-                };
+                Account = targetAccount,
+                AccountId = targetAccount.Id
+            };
 
-                result = View("PendingReject", model);
-            }
-
-            return result;
+            return View("PendingReject", model);
         }
 
         /// <summary>

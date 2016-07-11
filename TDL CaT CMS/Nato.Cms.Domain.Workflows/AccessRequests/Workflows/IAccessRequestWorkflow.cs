@@ -41,6 +41,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         void Activate(User invoker, AccountRole? actualRole = null);
 
         /// <summary>
+        /// Ensures that a <see cref="User"/> can reject an <see cref="Account"/>.
+        /// </summary>
+        /// <param name="rejector">The <see cref="User"/> performing the rejection.</param>
+        void CheckInvokerCanRejectAccount(User rejector);
+
+        /// <summary>
         /// Rejects an access request <see cref="Account"/>.
         /// </summary>
         /// <param name="rejector">The <see cref="User"/> performing the rejection.</param>

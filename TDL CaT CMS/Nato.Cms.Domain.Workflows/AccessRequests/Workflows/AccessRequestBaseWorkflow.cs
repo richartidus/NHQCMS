@@ -121,8 +121,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="reason">Description of why the request is being rejected.</param>
         public void Reject(User rejector, string reason)
         {
-            CheckInvokerCanPerformAction(rejector, GetRequiredRoleForRejection());
-            CheckAccountIsRejectable();
+            CheckInvokerCanRejectAccount(rejector);
 
             // Get values needed for notifications here since account can't be queried after the delete.
             var email = GetRejectionEmail(Account, rejector, reason);
@@ -140,6 +139,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                     Notification.Categories.Information,
                     $"{rejector.FullName} has rejected {User.FullName}'s access request for the group {accountGroup.Name}. The reason was: \"{reason}\".");
             }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="User"/> can reject the <see cref="Account"/> this workflow is for.
+        /// </summary>
+        /// <param name="rejector">The <see cref="User"/> performing the rejection.</param>
+        public void CheckInvokerCanRejectAccount(User rejector)
+        {
+            CheckInvokerCanPerformAction(rejector, GetRequiredRoleForRejection());
+            CheckAccountIsRejectable();
         }
 
         /// <summary>
