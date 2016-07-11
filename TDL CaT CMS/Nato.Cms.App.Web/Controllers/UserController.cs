@@ -736,29 +736,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks to see if the passed account is awaiting approval from a HoD or Manager.
-        /// </summary>
-        /// <param name="account">The account to check.</param>
-        /// <returns>True if the account is awaiting approval, false otherwise.</returns>
-        private bool AccountIsAwaitingApproval(Account account)
-        {
-            var awaitingApproval = default(bool);
-
-            switch (account.Status)
-            {
-                case AccountStatus.AwaitingApproval:
-                case AccountStatus.AwaitingActivation:
-                    awaitingApproval = true;
-                    break;
-                default:
-                    awaitingApproval = false;
-                    break;
-            }
-
-            return awaitingApproval;
-        }
-
-        /// <summary>
         /// Checks to see if the current user can view the requested users details.
         /// Throws an exception if the user is unauthorised, otherwise does nothing.
         /// </summary>
@@ -945,34 +922,6 @@ namespace Nato.Cms.App.Web.Controllers
             user.Country = country;
 
             return user;
-        }
-
-        /// <summary>
-        /// Checks to see if the currently logged in user has permission to approve or reject the passed account.
-        /// </summary>
-        /// <param name="userRejecting">The user attempting to reject an account.</param>
-        /// <param name="account">The account to check.</param>
-        /// <returns>True if user can approve/reject account, false otherwise.</returns>
-        private bool UserCanApproveOrRejectAccount(User userRejecting, Account account)
-        {
-            var canApproveRejectAccount = false;
-
-            if (account.Status == AccountStatus.AwaitingApproval &&
-                account.Group.UserHasRoleInGroup(userRejecting, AccountRole.HeadOfDelegation))
-            {
-                canApproveRejectAccount = true;
-            }
-            else if (account.Status == AccountStatus.AwaitingActivation &&
-                     account.Group.UserHasRoleInGroup(userRejecting, AccountRole.GroupManager))
-            {
-                canApproveRejectAccount = true;
-            }
-            else if (GetPendingSuperUserActivations(userRejecting).Contains(account))
-            {
-                canApproveRejectAccount = true;
-            }
-
-            return canApproveRejectAccount;
         }
 
         /// <summary>
