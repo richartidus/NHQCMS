@@ -132,7 +132,12 @@ CoreUserDetailsFormHandler.prototype.onSubStatusChange = function () {
             break;
         case Enum.SubStatuses.Civilian:
             inputHelpers.showAndRequireInput(this.inputFields.title);
-            inputHelpers.showAndRequireInput(this.inputFields.natoGrade);
+
+            // Only show NATO Grade input if Status is NATO.
+            var selectedStatus = inputHelpers.getValueAsInt(this.inputFields.status);
+            if (selectedStatus === Enum.Statuses.NATO) {
+                inputHelpers.showAndRequireInput(this.inputFields.natoGrade);
+            }
             break;
     }
 }

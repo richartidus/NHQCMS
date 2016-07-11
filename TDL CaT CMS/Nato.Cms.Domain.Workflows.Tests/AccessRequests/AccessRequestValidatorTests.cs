@@ -502,10 +502,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
         /// <summary>
         /// Ensures that validation does not occur on <see cref="IAccessRequest.NatoGradeId"/> if
-        /// <see cref="IAccessRequest.Status"/> is not set to NATO and / or <see cref="IAccessRequest.SubStatus"/> is not set to Civilian.
+        /// <see cref="IAccessRequest.Status"/> is set to NATO and <see cref="IAccessRequest.SubStatus"/> is not set to Civilian.
         /// </summary>
         [TestMethod]
-        public void Validate_NonNatoCivilianRequest_IgnoresNatoGrade()
+        public void Validate_NatoNonCivilianRequest_IgnoresNatoGrade()
         {
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             accessRequest.Status = Statuses.NATO;
@@ -555,6 +555,42 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var result = validator.Validate();
 
             Assert.IsTrue(result.IsValid);
+        }
+
+        /// <summary>
+        /// Ensures that validation does not require <see cref="IAccessRequest.NatoGradeId"/> if
+        /// <see cref="IAccessRequest.Status"/> is not set to NATO but <see cref="IAccessRequest.SubStatus"/> is set to Civilian.
+        /// </summary>
+        [TestMethod]
+        public void Validate_NonNatoCivilianRequest_NatoGradeNotRequired()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.Status = Statuses.National;
+            accessRequest.SubStatus = SubStatuses.Civilian;
+            accessRequest.NatoGradeId = null;
+
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
+            var result = validator.Validate();
+
+            CollectionAssert.DoesNotContain(result.InvalidFields.Values, AccessRequestValidator.ErrorNatoGradeRequired);
+        }
+
+        /// <summary>
+        /// Ensures that validation fails if <see cref="IAccessRequest.NatoGradeId"/> is set when
+        /// <see cref="IAccessRequest.Status"/> is not set to NATO but <see cref="IAccessRequest.SubStatus"/> is set to Civilian.
+        /// </summary>
+        [TestMethod]
+        public void Validate_NonNatoCivilianRequest_NatoGradeInvalid()
+        {
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            accessRequest.Status = Statuses.National;
+            accessRequest.SubStatus = SubStatuses.Civilian;
+            accessRequest.NatoGradeId = NatoRankTitleModels.GetValidNatoGrade().Id;
+
+            var validator = new AccessRequestValidator(accessRequest, MockUnitOfWorkObject);
+            var result = validator.Validate();
+
+            CollectionAssert.Contains(result.InvalidFields.Values, AccessRequestValidator.ErrorNatoGradeInvalid);
         }
     }
 }
