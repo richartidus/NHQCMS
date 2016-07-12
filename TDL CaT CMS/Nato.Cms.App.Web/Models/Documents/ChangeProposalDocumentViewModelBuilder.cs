@@ -98,9 +98,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_changeProposalView.Comments =
                 ConvertCommentSheetsToViewModels(m_changePropsal.CommentSheets.OrderCommentSheets());
 
-            if (m_changeProposalView.Comments.Any(comment =>
-                comment.LatestUnpublishedRevision.Status == RevisionStatus.Draft ||
-                comment.LatestUnpublishedRevision.Status == RevisionStatus.ApprovalPending))
+            if (m_changeProposalView.Comments.Any(comment => comment.LatestUnpublishedRevision != null))
             {
                 m_changeProposalView.HasDraftCommentSheet = true;
             }
