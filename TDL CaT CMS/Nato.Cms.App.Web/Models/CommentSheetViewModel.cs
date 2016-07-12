@@ -25,12 +25,12 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the latest revision (including drafts) of the comment sheet.
         /// </summary>
-        public Revision LatestRevision { get; set; }
+        public RevisionViewModel LatestRevision { get; set; }
 
         /// <summary>
         /// Gets or sets the latest published revision of the comment sheet.
         /// </summary>
-        public Revision LatestPublishedRevison { get; set; }
+        public RevisionViewModel LatestPublishedRevison { get; set; }
 
         /// <summary>
         /// Gets or sets the date the latest revision of the comment sheet was approved.
