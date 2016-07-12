@@ -29,7 +29,7 @@
                             {
                                 @Html.ActionLink(revision.FileName, "ViewRevision", new {id = revision.Id, original = false})
                             }
-                            @if (revision.HasPublishedOriginalFile != null)
+                            @if (revision.HasPublishedOriginalFile)
                             {
                                 <small>(@Html.ActionLink("View Original", "ViewRevision", new { id = revision.Id, original = true }))</small>
                             }
