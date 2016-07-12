@@ -1,5 +1,4 @@
-﻿@using Nato.Cms.Domain.Models
-@model Nato.Cms.App.Web.Models.ChangeProposalViewModel
+﻿@model Nato.Cms.App.Web.Models.ChangeProposalViewModel
 
 @using (Html.BeginForm(null, null, FormMethod.Post, new { id = "__AjaxAntiForgeryForm" }))
 {
@@ -152,30 +151,26 @@
                                 <td>
                                     @if (comment.LatestPublishedRevison != null)
                                     {
-                                        @Html.ActionLink(comment.LatestPublishedRevison.PublishedFileName, "ViewRevision", new { id = comment.LatestPublishedRevison.Id, original = false })
+                                        @Html.ActionLink(comment.LatestPublishedRevison.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestPublishedRevison.Id, original = false })
                                         if (comment.LatestPublishedRevison.HasPublishedOriginalFile)
                                         {
                                             <small>(@Html.ActionLink("View Original", "ViewRevision", new { id = comment.LatestPublishedRevison.Id, original = true }))</small>
                                         }
                                     }
-
-                                    @if (comment.LatestUnpublishedRevision != null)
+                                    else if (comment.LatestUnpublishedRevision != null)
                                     {
-                                        @Html.ActionLink(comment.LatestUnpublishedRevision.PublishedFileName, "ViewRevision", new { id = comment.LatestUnpublishedRevision.Id })
+                                        @Html.ActionLink(comment.LatestUnpublishedRevision.DocumentNumberForRevision, "ViewDraft", new { id = comment.Id }) <small>(Draft)</small>
                                     }
                                 </td>
                                 <td>
-                                    @if ((comment.LatestUnpublishedRevision.Status == RevisionStatus.Draft || comment.LatestUnpublishedRevision.Status == RevisionStatus.ApprovalPending) && comment.LatestPublishedRevison != null)
-                                    {
-                                        @:Revising
-                                }
-                                    else
+                                    @if (comment.LatestUnpublishedRevision != null)
                                     {
                                         @Html.DisplayFor(m => comment.LatestUnpublishedRevision.Status)
-                                    }
-                                    @if (comment.LatestUnpublishedRevision.Status == RevisionStatus.Draft || comment.LatestUnpublishedRevision.Status == RevisionStatus.ApprovalPending)
-                                    {
                                         @Html.ActionLink("Details", "Document", new { id = comment.Id }, new { @class = "btn btn-default btn-xs" })
+                                    }
+                                    else
+                                    {
+                                        @Html.DisplayFor(m => comment.LatestPublishedRevison.Status)
                                     }
                                 </td>
                             </tr>
@@ -215,30 +210,26 @@
                                     <td>
                                         @if (comment.LatestPublishedRevison != null)
                                         {
-                                            @Html.ActionLink(comment.LatestPublishedRevison.PublishedFileName, "ViewRevision", new { id = comment.LatestPublishedRevison.Id, original = false })
+                                            @Html.ActionLink(comment.LatestPublishedRevison.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestPublishedRevison.Id, original = false })
                                             if (comment.LatestPublishedRevison.HasPublishedOriginalFile)
                                             {
                                                 <small>(@Html.ActionLink("View Original", "ViewRevision", new { id = comment.LatestPublishedRevison.Id, original = true }))</small>
                                             }
                                         }
-
-                                        @if (comment.LatestUnpublishedRevision != null)
+                                        else if (comment.LatestUnpublishedRevision != null)
                                         {
-                                            @Html.ActionLink(comment.LatestUnpublishedRevision.PublishedFileName, "ViewRevision", new { id = comment.LatestUnpublishedRevision.Id })
+                                            @Html.ActionLink(comment.LatestUnpublishedRevision.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestUnpublishedRevision.Id })
                                         }
                                     </td>
                                     <td>
-                                        @if ((comment.LatestUnpublishedRevision.Status == RevisionStatus.Draft || comment.LatestUnpublishedRevision.Status == RevisionStatus.ApprovalPending) && comment.LatestPublishedRevison != null)
+                                        @if (comment.LatestUnpublishedRevision != null)
                                         {
-                                            @:Revising
+                                            @Html.DisplayFor(m => comment.LatestUnpublishedRevision.Status)
+                                            @Html.ActionLink("Details", "Document", new { id = comment.Id }, new { @class = "btn btn-default btn-xs" })
                                         }
                                         else
                                         {
-                                            @Html.DisplayFor(m => comment.LatestUnpublishedRevision.Status)
-                                        }
-                                        @if (comment.LatestUnpublishedRevision.Status == RevisionStatus.Draft || comment.LatestUnpublishedRevision.Status == RevisionStatus.ApprovalPending)
-                                        {
-                                            @Html.ActionLink("Details", "Document", new { id = comment.Id }, new { @class = "btn btn-default btn-xs" })
+                                            @Html.DisplayFor(m => comment.LatestPublishedRevison.Status)
                                         }
                                     </td>
                                 </tr>
