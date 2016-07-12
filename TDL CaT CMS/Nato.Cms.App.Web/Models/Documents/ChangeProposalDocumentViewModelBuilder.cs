@@ -159,8 +159,8 @@ namespace Nato.Cms.App.Web.Models.Documents
                         Originator = comment.Originator.Abbreviation,
                         AcceptedDate = comment.GetLatestPublishedRevision().ApprovedDate,
                         Title = comment.DocumentNumber,
-                        LatestPublishedRevison = comment.GetLatestPublishedRevision()
                         LatestUnpublishedRevision = new RevisionViewModel(comment.GetUnpublishedRevision()),
+                        LatestPublishedRevison = new RevisionViewModel(comment.GetLatestPublishedRevision())
                     };
 
                     comments.Add(commentViewModel);
