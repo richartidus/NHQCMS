@@ -138,11 +138,6 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model to validate.</param>
         private void ValidateCloseMeetingViewModel(CloseMeetingViewModel viewModel)
         {
-            if (viewModel.VotingPeriodEndDate <= viewModel.VotingPeriodStartDate)
-            {
-                ModelState.AddModelError(nameof(viewModel.VotingPeriodEndDate), "Voting Period End Date must be after the Voting Period Start Date.");
-            }
-
             try
             {
                 var nextMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
