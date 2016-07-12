@@ -741,7 +741,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             // If the user did not have login credentials, delete the user as well.
             if (rejectedUser.AspNetMembershipId == null)
             {
-                UnitOfWork.GetRepository<User>().Delete(account.Id);
+                UnitOfWork.GetRepository<User>().Delete(rejectedUser.Id);
             }
         }
     }
