@@ -571,28 +571,10 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         private void AddPublishedRevisionsToViewModel()
         {
-            var revisions = new List<RevisionViewModel>();
-            foreach (var revision in m_Document.GetPublishedRevisions())
-            {
-                var revisionViewModel = new RevisionViewModel()
-                {
-                    Id = revision.Id,
-                    RevisionNumber = revision.RevisionNumber,
-                    MeetingNumber = m_Document is ImsDocument ? default(int) : revision.Meeting.Number,
-                    Date = revision.ApprovedDate,
-                };
-
-                if (revision.PublishedFile != null)
-                {
-                    revisionViewModel.FileId = revision.PublishedFile.Id;
-                    revisionViewModel.FileName = revision.PublishedFile.Name;
-                    revisionViewModel.PublishedOriginalFileId = revision.PublishedOriginalFile?.Id;
-                }
-
-                revisions.Add(revisionViewModel);
-            }
-
-            m_ViewModel.Revisions = revisions.OrderByDescending(r => r.RevisionNumber);
+            m_ViewModel.Revisions = m_Document
+                .GetPublishedRevisions()
+                .Select(revision => new RevisionViewModel(revision))
+                .OrderByDescending(revision => revision.RevisionNumber);
         }
 
         /// <summary>
