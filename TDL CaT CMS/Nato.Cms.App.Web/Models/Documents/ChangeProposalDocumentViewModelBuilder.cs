@@ -139,13 +139,17 @@ namespace Nato.Cms.App.Web.Models.Documents
                             comment.GetLatestPublishedRevision() != null ? comment.GetLatestPublishedRevision().ApprovedDate : null,
 
                         // should so approved date of latest published revision. However, if a comment that never been published show blank
-                        Title = comment.DocumentNumber,
-                        LatestRevision = comment.GetUnpublishedRevision(),
-                        LatestPublishedRevison = comment.GetLatestPublishedRevision()
+                        Title = comment.DocumentNumber
                     };
 
-                    if (comment.GetUnpublishedRevision().DraftFile != null)
+                    if (comment.GetUnpublishedRevision() != null)
                     {
+                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(comment.GetUnpublishedRevision());
+                    }
+
+                    if (comment.GetLatestPublishedRevision() != null)
+                    {
+                        commentViewModel.LatestPublishedRevison = new RevisionViewModel(comment.GetLatestPublishedRevision());
                     }
 
                     comments.Add(commentViewModel);
