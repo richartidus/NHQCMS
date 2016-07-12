@@ -152,8 +152,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
                     comments.Add(commentViewModel);
                 }
-                else if (comment.GetLatestPublishedRevision() != null
-                         && comment.GetLatestPublishedRevision().Status == RevisionStatus.Approved)
+                else if (comment.GetLatestPublishedRevision() != null)
                 {
                     var commentViewModel = new CommentSheetViewModel()
                     {
