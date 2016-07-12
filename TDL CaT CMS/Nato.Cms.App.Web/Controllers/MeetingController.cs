@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Filters.GroupResolver;
@@ -317,7 +318,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View for editing that meetings Voting Period.</returns>
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
-        public ActionResult CreateVotingPeriodForMeeting(int id, bool error = false)
+        [HttpGet]
+        public ActionResult CreateVotingPeriodForMeeting(int id)
         {
             var returnValue = default(ActionResult);
             var meeting = GetRepository<Meeting>().Get(id);
@@ -343,6 +345,11 @@ namespace Nato.Cms.App.Web.Controllers
                     returnValue = RedirectToAction("Manage", "Agenda", new { id = id });
                 }
             }
+            else
+            {
+                var group = GetRepository<Meeting>().Get(id).Group;
+                returnValue = RedirectToAction("Index", new { id = group.Id });
+            }
 
             return returnValue;
         }
@@ -355,9 +362,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Containing both the Meeting Id and the Voting Period start and end dates.</param>
         /// <returns>Back to the Manage Meeting view if no errors are found, else back to the CreateVotingPeriodForMeeting view.</returns>
         [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
-        public RedirectToRouteResult OpenMeeting(VotingPeriodViewModel viewModel)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult CreateVotingPeriodForMeeting(VotingPeriodViewModel viewModel)
         {
-            var returnValue = default(RedirectToRouteResult);
+            var returnValue = default(ActionResult);
             var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
 
             var meeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
@@ -376,23 +385,21 @@ namespace Nato.Cms.App.Web.Controllers
                         OpenMeeting(viewModel.MeetingId);
                         returnValue = RedirectToAction("Index", new { id = group.Id });
                     }
-                    catch (ModelInvalidException)
+                    catch (ModelInvalidException exception)
                     {
-                        viewModel.MeetingId = group.CurrentMeeting.Id;
+                        ModelState.AddModelErrors(exception.ModelErrors);
                         throw;
                     }
                 }
                 else
                 {
-                    viewModel.MeetingId = group.CurrentMeeting.Id;
                     throw new Exception();
                 }
             }
             catch (Exception)
             {
-                returnValue = RedirectToAction(
-                    "CreateVotingPeriodForMeeting",
-                    new { id = viewModel.MeetingId, error = true });
+                viewModel.VotingPeriodStartDate = DateTime.UtcNow.Date;
+                returnValue = View("CreateVotingPeriodForMeeting", viewModel);
             }
 
             return returnValue;

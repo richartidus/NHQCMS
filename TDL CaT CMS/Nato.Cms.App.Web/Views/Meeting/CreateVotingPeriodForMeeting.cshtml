@@ -1,50 +1,48 @@
 ﻿@model Nato.Cms.App.Web.Models.VotingPeriodViewModel
-
 @{
     ViewBag.Title = "Create Voting Period For Meeting";
 }
 
 <h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    @using (Html.BeginForm("CreateVotingPeriodForMeeting", "Meeting", FormMethod.Post, new { @class = "form-horizontal" }))
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true, "Unable to create Voting Period For Meeting.", new { @class = "alert alert-danger" }, "strong")
 
-@if (ViewBag.Error != null)
-{
-    <div class="alert alert-danger" role="alert">
-        <strong> @ViewBag.Error </strong> <br/>
-        - @ViewBag.VotingError <br/>
-        - @ViewBag.PeriodError
-    </div>
-}
+        @Html.HiddenFor(model => model.MeetingId)
+        @Html.HiddenFor(model => model.VotingPeriodStartDate)
+        @Html.HiddenFor(model => model.GroupId)
 
+        <div class="form-group">
+            @Html.LabelFor(model => model.VotingPeriodStartDate, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <p class="form-control-static">@Html.DisplayFor(model => model.VotingPeriodStartDate)</p>
+            </div>
+        </div>
 
-@using (Html.BeginForm("OpenMeeting", "Meeting", FormMethod.Post))
-{
-    @Html.AntiForgeryToken()
-    @Html.HiddenFor(model => model.MeetingId)
-    @Html.HiddenFor(model => model.VotingPeriodStartDate)
-    @Html.HiddenFor(model => model.GroupId)
+        <div class="form-group">
+            @Html.LabelFor(model => model.VotingAssociationEndDate, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.VotingAssociationEndDate)
+                @Html.ValidationMessageFor(model => model.VotingAssociationEndDate)
+            </div>
+        </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.VotingPeriodStartDate) <br/>
-        @Html.DisplayFor(model => model.VotingPeriodStartDate, new { @Class = "form-control" })
-    </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.VotingPeriodEndDate, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.VotingPeriodEndDate)
+                @Html.ValidationMessageFor(modle => Model.VotingPeriodEndDate)
+            </div>
+        </div>
 
-    <div class="form-group">
-        @Html.LabelFor(model => model.VotingAssociationEndDate)
-        @Html.EditorFor(model => model.VotingAssociationEndDate)
-        @Html.ValidationMessageFor(model => model.VotingAssociationEndDate)
-    </div>
-
-    <div class="form-group">
-        @Html.LabelFor(model => model.VotingPeriodEndDate)
-        @Html.EditorFor(model => model.VotingPeriodEndDate)
-        @Html.ValidationMessageFor(modle => Model.VotingPeriodEndDate)
-    </div>
-
-    <button class="btn btn-primary">Open Meeting</button>
-}
+        <button class="btn btn-primary col-md-offset-2">Open Meeting</button>
+    }
+</div>
 
 <script>
-    (function() {
+    (function () {
         $('#@Html.IdFor(model => model.VotingPeriodEndDate)').datepicker({ dateFormat: "dd/mm/yy" });
         $('#@Html.IdFor(model => model.VotingPeriodEndDate)').addClass("form-control");
 
