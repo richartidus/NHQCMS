@@ -152,23 +152,28 @@
                                 <td>
                                     @if (comment.LatestPublishedRevison != null)
                                     {
-                                        @Html.ActionLink(comment.LatestPublishedRevison.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestPublishedRevison.Id })
+                                        @Html.ActionLink(comment.LatestPublishedRevison.PublishedFileName, "ViewRevision", new { id = comment.LatestPublishedRevison.Id, original = false })
+                                        if (comment.LatestPublishedRevison.HasPublishedOriginalFile)
+                                        {
+                                            <small>(@Html.ActionLink("View Original", "ViewRevision", new { id = comment.LatestPublishedRevison.Id, original = true }))</small>
+                                        }
                                     }
-                                    else
+
+                                    @if (comment.LatestUnpublishedRevision != null)
                                     {
-                                        @Html.ActionLink(comment.LatestRevision.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestRevision.Id })
+                                        @Html.ActionLink(comment.LatestUnpublishedRevision.PublishedFileName, "ViewRevision", new { id = comment.LatestUnpublishedRevision.Id })
                                     }
                                 </td>
                                 <td>
-                                    @if ((comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending) && comment.LatestPublishedRevison != null)
+                                    @if ((comment.LatestUnpublishedRevision.Status == RevisionStatus.Draft || comment.LatestUnpublishedRevision.Status == RevisionStatus.ApprovalPending) && comment.LatestPublishedRevison != null)
                                     {
                                         @:Revising
                                 }
                                     else
                                     {
-                                        @Html.DisplayFor(m => comment.LatestRevision.Status)
+                                        @Html.DisplayFor(m => comment.LatestUnpublishedRevision.Status)
                                     }
-                                    @if (comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending)
+                                    @if (comment.LatestUnpublishedRevision.Status == RevisionStatus.Draft || comment.LatestUnpublishedRevision.Status == RevisionStatus.ApprovalPending)
                                     {
                                         @Html.ActionLink("Details", "Document", new { id = comment.Id }, new { @class = "btn btn-default btn-xs" })
                                     }
@@ -210,23 +215,28 @@
                                     <td>
                                         @if (comment.LatestPublishedRevison != null)
                                         {
-                                            @Html.ActionLink(comment.LatestPublishedRevison.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestPublishedRevison.Id })
+                                            @Html.ActionLink(comment.LatestPublishedRevison.PublishedFileName, "ViewRevision", new { id = comment.LatestPublishedRevison.Id, original = false })
+                                            if (comment.LatestPublishedRevison.HasPublishedOriginalFile)
+                                            {
+                                                <small>(@Html.ActionLink("View Original", "ViewRevision", new { id = comment.LatestPublishedRevison.Id, original = true }))</small>
+                                            }
                                         }
-                                        else
+
+                                        @if (comment.LatestUnpublishedRevision != null)
                                         {
-                                            @Html.ActionLink(comment.LatestRevision.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestRevision.Id })
+                                            @Html.ActionLink(comment.LatestUnpublishedRevision.PublishedFileName, "ViewRevision", new { id = comment.LatestUnpublishedRevision.Id })
                                         }
                                     </td>
                                     <td>
-                                        @if ((comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending) && comment.LatestPublishedRevison != null)
+                                        @if ((comment.LatestUnpublishedRevision.Status == RevisionStatus.Draft || comment.LatestUnpublishedRevision.Status == RevisionStatus.ApprovalPending) && comment.LatestPublishedRevison != null)
                                         {
                                             @:Revising
                                         }
                                         else
                                         {
-                                            @Html.DisplayFor(m => comment.LatestRevision.Status)
+                                            @Html.DisplayFor(m => comment.LatestUnpublishedRevision.Status)
                                         }
-                                        @if (comment.LatestRevision.Status == RevisionStatus.Draft || comment.LatestRevision.Status == RevisionStatus.ApprovalPending)
+                                        @if (comment.LatestUnpublishedRevision.Status == RevisionStatus.Draft || comment.LatestUnpublishedRevision.Status == RevisionStatus.ApprovalPending)
                                         {
                                             @Html.ActionLink("Details", "Document", new { id = comment.Id }, new { @class = "btn btn-default btn-xs" })
                                         }
