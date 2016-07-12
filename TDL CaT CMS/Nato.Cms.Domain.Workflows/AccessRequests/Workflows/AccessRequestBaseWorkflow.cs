@@ -685,12 +685,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 rejectedAccount.User.Email,
                 rejectedAccount.User.AdditionalEmail);
             email.Subject = "CMS Account Rejected";
-            email.Body = string.Format(
-                "Your request for access to the {0} group has been rejected by a group {1}." +
-                " The reason was:" + Environment.NewLine + "{2}",
-                rejectedAccount.Group.Name,
-                userRejecting.GetRoleInGroup(rejectedAccount.Group),
-                reason);
+            email.Body =
+                $"Your request for access to the {rejectedAccount.Group.Name} group has been rejected by a group {userRejecting.GetRoleInGroup(rejectedAccount.Group)}. " +
+                $"The reason was:{Environment.NewLine}{reason}";
             return email;
         }
 
