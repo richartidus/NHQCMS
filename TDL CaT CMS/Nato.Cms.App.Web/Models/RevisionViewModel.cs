@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models
 
             if (revision.PublishedFile != null)
             {
-                FileName = revision.PublishedFile.Name;
+                PublishedFileName = revision.PublishedFile.Name;
             }
 
             HasPublishedOriginalFile = revision.PublishedOriginalFile != null;
@@ -62,10 +62,13 @@ namespace Nato.Cms.App.Web.Models
         public DateTime? ApprovedDate { get; }
 
         /// <summary>
-        /// Gets the name of the published <see cref="File"/>.
+        /// Gets the name of the published <see cref="File"/> (without extension).
         /// </summary>
+        /// <remarks>
+        /// Null if a published file does not exist.
+        /// </remarks>
         [DisplayName("Electronic Copy")]
-        public string FileName { get; }
+        public string PublishedFileName { get; }
 
         /// <summary>
         /// Gets a value indicating whether the <see cref="Revision"/> has a published original file.

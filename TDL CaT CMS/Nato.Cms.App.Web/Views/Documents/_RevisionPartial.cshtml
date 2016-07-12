@@ -25,9 +25,9 @@
                         <td>@Html.DisplayFor(m => revision.MeetingNumber)</td>
                         <td>@Html.DisplayFor(m => revision.ApprovedDate)</td>
                         <td>
-                            @if (revision.FileName != null)
+                            @if (revision.PublishedFileName != null)
                             {
-                                @Html.ActionLink(revision.FileName, "ViewRevision", new {id = revision.Id, original = false})
+                                @Html.ActionLink(revision.PublishedFileName, "ViewRevision", new {id = revision.Id, original = false})
                             }
                             @if (revision.HasPublishedOriginalFile)
                             {
