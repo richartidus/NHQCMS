@@ -16,6 +16,11 @@ namespace Nato.Cms.App.Web.Models
         /// <param name="revision">Domain object to create view model for.</param>
         public RevisionViewModel(Revision revision)
         {
+            if (revision == null)
+            {
+                throw new ArgumentNullException(nameof(revision));
+            }
+
             Id = revision.Id;
             RevisionNumber = revision.RevisionNumber;
             MeetingNumber = revision.Document is ImsDocument ? default(int) : revision.Meeting.Number;
