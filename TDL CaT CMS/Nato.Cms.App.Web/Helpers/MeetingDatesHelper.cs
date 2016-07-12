@@ -28,12 +28,12 @@ namespace Nato.Cms.App.Web.Helpers
         /// <summary>
         /// Results of the calculated Meeting Dates are stored here.
         /// </summary>
-        private readonly MeetingDatesViewModel MeetingDates = new MeetingDatesViewModel();
+        private readonly MeetingDatesViewModel _meetingDates = new MeetingDatesViewModel();
 
         /// <summary>
         /// Local store of the meeting being set.
         /// </summary>
-        private Meeting Meeting;
+        private Meeting _meeting;
 
         /// <summary>
         /// Setting the meeting causes the Meeting Dates to be set.
@@ -43,10 +43,20 @@ namespace Nato.Cms.App.Web.Helpers
         {
             if (meeting != null)
             {
-                Meeting = meeting;
+                _meeting = meeting;
                 SetDates();
                 SetMeetingDatesToEndOfDay();
             }
+        }
+
+        /// <summary>
+        /// Returns the <see cref="MeetingDatesViewModel"/> including the calculated dates
+        /// for both the End Voting and Voting Association.
+        /// </summary>
+        /// <returns>Model containing both End Voting and Voting Association dates.</returns>
+        public MeetingDatesViewModel GetDates()
+        {
+            return _meetingDates;
         }
 
         /// <summary>
@@ -58,13 +68,13 @@ namespace Nato.Cms.App.Web.Helpers
         /// <exception cref="ModelInvalidException">Thrown if the model is invalid.</exception>
         public void Check(INewMeetingDateViewModel model)
         {
-            MeetingDates.EndAssociation = model.VotingAssociationEndDate;
-            MeetingDates.EndVoting = model.VotingPeriodEndDate;
+            _meetingDates.EndAssociation = model.VotingAssociationEndDate;
+            _meetingDates.EndVoting = model.VotingPeriodEndDate;
 
             SetMeetingDatesToEndOfDay();
 
-            model.VotingPeriodEndDate = MeetingDates.EndVoting;
-            model.VotingAssociationEndDate = MeetingDates.EndAssociation;
+            model.VotingPeriodEndDate = _meetingDates.EndVoting;
+            model.VotingAssociationEndDate = _meetingDates.EndAssociation;
 
             AddModelErrors(model);
         }
@@ -98,8 +108,8 @@ namespace Nato.Cms.App.Web.Helpers
         /// </summary>
         private void SetDates()
         {
-            MeetingDates.EndVoting = GetEndVoting();
-            MeetingDates.EndAssociation = MeetingDates.EndVoting.AddDays(VotingAssociationReduction);
+            _meetingDates.EndVoting = GetEndVoting();
+            _meetingDates.EndAssociation = _meetingDates.EndVoting.AddDays(VotingAssociationReduction);
         }
 
         /// <summary>
@@ -108,7 +118,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <returns>First Friday which occurs more than 7 days before the meeting start date.</returns>
         private DateTime GetEndVoting()
         {
-            var votingEndDate = Meeting.Start.AddDays(EndVotingReduction);
+            var votingEndDate = _meeting.Start.AddDays(EndVotingReduction);
             var daysToAlterBy = ((int)DayOfWeek.Friday - (int)votingEndDate.DayOfWeek) % 7;
             if (daysToAlterBy >= 0)
             {
@@ -124,22 +134,12 @@ namespace Nato.Cms.App.Web.Helpers
         private void SetMeetingDatesToEndOfDay()
         {
             // Remove any time element to the dates first.
-            MeetingDates.EndVoting = MeetingDates.EndVoting.Date;
-            MeetingDates.EndAssociation = MeetingDates.EndAssociation.Date;
+            _meetingDates.EndVoting = _meetingDates.EndVoting.Date;
+            _meetingDates.EndAssociation = _meetingDates.EndAssociation.Date;
 
             // Set the time element to the end of the day.
-            MeetingDates.EndVoting = MeetingDates.EndVoting.AddDays(1).AddSeconds(-1);
-            MeetingDates.EndAssociation = MeetingDates.EndAssociation.AddDays(1).AddSeconds(-1);
-        }
-
-        /// <summary>
-        /// Returns the <see cref="MeetingDatesViewModel"/> including the calculated dates
-        /// for both the End Voting and Voting Association.
-        /// </summary>
-        /// <returns>Model containing both End Voting and Voting Association dates.</returns>
-        public MeetingDatesViewModel GetDates()
-        {
-            return MeetingDates;
+            _meetingDates.EndVoting = _meetingDates.EndVoting.AddDays(1).AddSeconds(-1);
+            _meetingDates.EndAssociation = _meetingDates.EndAssociation.AddDays(1).AddSeconds(-1);
         }
     }
 }
