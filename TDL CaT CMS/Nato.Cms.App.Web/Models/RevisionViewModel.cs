@@ -26,6 +26,7 @@ namespace Nato.Cms.App.Web.Models
             MeetingNumber = revision.Document is ImsDocument ? default(int) : revision.Meeting.Number;
             ApprovedDate = revision.ApprovedDate;
             Status = revision.Status;
+            DocumentNumberForRevision = revision.DocumentNumberForRevision;
 
             if (revision.PublishedFile != null)
             {
@@ -65,6 +66,11 @@ namespace Nato.Cms.App.Web.Models
         /// </remarks>
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}")]
         public DateTime? ApprovedDate { get; }
+
+        /// <summary>
+        /// Gets the full document number for this <see cref="Revision"/>.
+        /// </summary>
+        public string DocumentNumberForRevision { get; }
 
         /// <summary>
         /// Gets the name of the published <see cref="File"/> (without extension).
