@@ -76,25 +76,36 @@ namespace Nato.Cms.App.Web.Helpers
             model.VotingPeriodEndDate = _meetingDates.EndVoting;
             model.VotingAssociationEndDate = _meetingDates.EndAssociation;
 
-            AddModelErrors(model);
+            CheckDates(model);
         }
 
         /// <summary>
-        /// Add model errors to a <see cref="ModelInvalidException"/>, and throw the exception if errors exist.
+        /// Check model for errors. Adds errors to the model and throws <see cref="ModelInvalidException"/> if errors exist.
         /// </summary>
         /// <param name="model">Model to validate.</param>
         /// <exception cref="ModelInvalidException">Thrown if the model is invalid.</exception>
-        private void AddModelErrors(INewMeetingDateViewModel model)
+        private void CheckDates(INewMeetingDateViewModel model)
         {
             var modelErrors = new Dictionary<string, string>();
-            if (model.VotingAssociationEndDate >= model.VotingPeriodEndDate)
+
+            if (model.VotingAssociationEndDate <= model.VotingPeriodStartDate)
             {
-                modelErrors.Add(nameof(model.VotingAssociationEndDate), "Voting Association End Date must be before the Period End Date.");
+                modelErrors.Add(nameof(model.VotingAssociationEndDate), "Voting Association End Date must be after the Voting Period Start Date.");
             }
 
-            if (model.VotingPeriodEndDate <= Meeting.Start)
+            if (model.VotingAssociationEndDate >= model.VotingPeriodEndDate)
             {
-                modelErrors.Add(nameof(model.VotingPeriodEndDate), $"Period End Date must be after the next Meeting Start date ({Meeting.Start.ToShortDateString()}).");
+                modelErrors.Add(nameof(model.VotingAssociationEndDate), "Voting Association End Date must be before the Voting Period End Date.");
+            }
+
+            if (model.VotingPeriodEndDate <= model.VotingPeriodStartDate)
+            {
+                modelErrors.Add(nameof(model.VotingPeriodEndDate), "Voting Period End Date must be after the Voting Period Start Date.");
+            }
+
+            if (model.VotingPeriodEndDate >= _meeting.End)
+            {
+                modelErrors.Add(nameof(model.VotingPeriodEndDate), $"Voting Period End Date must be before the Meeting End Date ({_meeting.End.ToShortDateString()}).");
             }
 
             if (modelErrors.Any())
