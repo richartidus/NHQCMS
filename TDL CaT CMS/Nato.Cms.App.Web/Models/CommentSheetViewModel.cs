@@ -39,11 +39,6 @@ namespace Nato.Cms.App.Web.Models
         public DateTime? AcceptedDate { get; set; }
 
         /// <summary>
-        /// Gets or sets the database ID of the file of the comment sheet (if one exists).
-        /// </summary>
-        public int? FileId { get; set; }
-
-        /// <summary>
         /// Gets or sets the Change Proposal the Comment Sheet is for.
         /// </summary>
         [DisplayName("Associated Change Proposal(s)")]

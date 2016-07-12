@@ -147,7 +147,6 @@ namespace Nato.Cms.App.Web.Models.Documents
 
                     if (comment.GetUnpublishedRevision().DraftFile != null)
                     {
-                        commentViewModel.FileId = comment.GetUnpublishedRevision().DraftFile.Id;
                     }
 
                     comments.Add(commentViewModel);
@@ -164,11 +163,6 @@ namespace Nato.Cms.App.Web.Models.Documents
                         LatestRevision = comment.GetLatestPublishedRevision(),
                         LatestPublishedRevison = comment.GetLatestPublishedRevision()
                     };
-
-                    if (comment.GetLatestPublishedRevision().PublishedFile != null)
-                    {
-                        commentViewModel.FileId = comment.GetLatestPublishedRevision().PublishedFile.Id;
-                    }
 
                     comments.Add(commentViewModel);
                 }
