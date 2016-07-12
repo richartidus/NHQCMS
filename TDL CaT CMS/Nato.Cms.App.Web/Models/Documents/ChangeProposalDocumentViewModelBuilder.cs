@@ -98,10 +98,9 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_changeProposalView.Comments =
                 ConvertCommentSheetsToViewModels(m_changePropsal.CommentSheets.OrderCommentSheets());
 
-            if (m_changeProposalView.Comments.Any(
-                comment =>
-                    comment.LatestRevision.Status == RevisionStatus.Draft ||
-                    comment.LatestRevision.Status == RevisionStatus.ApprovalPending))
+            if (m_changeProposalView.Comments.Any(comment =>
+                comment.LatestUnpublishedRevision.Status == RevisionStatus.Draft ||
+                comment.LatestUnpublishedRevision.Status == RevisionStatus.ApprovalPending))
             {
                 m_changeProposalView.HasDraftCommentSheet = true;
             }
@@ -160,8 +159,8 @@ namespace Nato.Cms.App.Web.Models.Documents
                         Originator = comment.Originator.Abbreviation,
                         AcceptedDate = comment.GetLatestPublishedRevision().ApprovedDate,
                         Title = comment.DocumentNumber,
-                        LatestRevision = comment.GetLatestPublishedRevision(),
                         LatestPublishedRevison = comment.GetLatestPublishedRevision()
+                        LatestUnpublishedRevision = new RevisionViewModel(comment.GetUnpublishedRevision()),
                     };
 
                     comments.Add(commentViewModel);

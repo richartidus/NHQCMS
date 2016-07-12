@@ -23,9 +23,9 @@ namespace Nato.Cms.App.Web.Models
         public string Originator { get; set; }
 
         /// <summary>
-        /// Gets or sets the latest revision (including drafts) of the comment sheet.
+        /// Gets or sets the latest draft revision of the comment sheet.
         /// </summary>
-        public RevisionViewModel LatestRevision { get; set; }
+        public RevisionViewModel LatestUnpublishedRevision { get; set; }
 
         /// <summary>
         /// Gets or sets the latest published revision of the comment sheet.
