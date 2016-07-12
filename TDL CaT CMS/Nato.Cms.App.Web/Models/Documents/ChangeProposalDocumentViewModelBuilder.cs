@@ -160,10 +160,18 @@ namespace Nato.Cms.App.Web.Models.Documents
                         MeetingNumber = comment.GetLatestPublishedRevision().Meeting.Number,
                         Originator = comment.Originator.Abbreviation,
                         AcceptedDate = comment.GetLatestPublishedRevision().ApprovedDate,
-                        Title = comment.DocumentNumber,
-                        LatestUnpublishedRevision = new RevisionViewModel(comment.GetUnpublishedRevision()),
-                        LatestPublishedRevison = new RevisionViewModel(comment.GetLatestPublishedRevision())
+                        Title = comment.DocumentNumber
                     };
+
+                    if (comment.GetUnpublishedRevision() != null)
+                    {
+                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(comment.GetUnpublishedRevision());
+                    }
+
+                    if (comment.GetLatestPublishedRevision() != null)
+                    {
+                        commentViewModel.LatestPublishedRevison = new RevisionViewModel(comment.GetLatestPublishedRevision());
+                    }
 
                     comments.Add(commentViewModel);
                 }
