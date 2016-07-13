@@ -218,7 +218,7 @@
                                         }
                                         else if (comment.LatestUnpublishedRevision != null)
                                         {
-                                            @Html.ActionLink(comment.LatestUnpublishedRevision.DocumentNumberForRevision, "ViewRevision", new { id = comment.LatestUnpublishedRevision.Id })
+                                            @Html.ActionLink(comment.LatestUnpublishedRevision.DocumentNumberForRevision, "ViewDraft", new { id = comment.Id }) <small>(Draft)</small>
                                         }
                                     </td>
                                     <td>
