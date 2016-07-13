@@ -1,6 +1,6 @@
 ﻿@model Nato.Cms.App.Web.Models.VotingPeriodViewModel
 @{
-    ViewBag.Title = "Create Voting Period For Meeting";
+    ViewBag.Title = $"Create Voting Period For Meeting {Model.MeetingNumber}";
 }
 
 <h2>@ViewBag.Title</h2>
@@ -11,8 +11,22 @@
         @Html.ValidationSummary(true, "Unable to create Voting Period For Meeting.", new { @class = "alert alert-danger" }, "strong")
 
         @Html.HiddenFor(model => model.MeetingId)
-        @Html.HiddenFor(model => model.VotingPeriodStartDate)
         @Html.HiddenFor(model => model.GroupId)
+        @Html.HiddenFor(model => model.VotingPeriodStartDate)
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MeetingStartDate, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <p class="form-control-static">@Html.DisplayFor(model => model.MeetingStartDate)</p>
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MeetingEndDate, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <p class="form-control-static">@Html.DisplayFor(model => model.MeetingEndDate)</p>
+            </div>
+        </div>
 
         <div class="form-group">
             @Html.LabelFor(model => model.VotingPeriodStartDate, new { @class = "control-label col-md-2" })
