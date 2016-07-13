@@ -30,12 +30,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void EndVoting_MeetingStartsMonday_CorrectDateOnFriday()
         {
-            var meetingDatesHelper = new MeetingDatesHelper();
-            meetingDatesHelper.SetMeeting(GetMeeting(new DateTime(2015, 9, 14)));
+            var meetingDatesHelper = new MeetingDatesHelper(GetMeeting(new DateTime(2015, 9, 14)));
 
-            var meetingDates = meetingDatesHelper.GetDates();
+            var meetingDates = meetingDatesHelper.GetDefaultDates();
 
-            Assert.AreEqual(new DateTime(2015, 9, 4).Date, meetingDates.EndVoting.Date);
+            Assert.AreEqual(new DateTime(2015, 9, 4).Date, meetingDates.VotingPeriodEndDate.Date);
         }
 
         /// <summary>
@@ -44,12 +43,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void EndVoting_MeetingStartsTuesday_CorrectDateOnFriday()
         {
-            var meetingDatesHelper = new MeetingDatesHelper();
-            meetingDatesHelper.SetMeeting(GetMeeting(new DateTime(2015, 9, 22)));
+            var meetingDatesHelper = new MeetingDatesHelper(GetMeeting(new DateTime(2015, 9, 22)));
 
-            var meetingDates = meetingDatesHelper.GetDates();
+            var meetingDates = meetingDatesHelper.GetDefaultDates();
 
-            Assert.AreEqual(new DateTime(2015, 9, 11).Date, meetingDates.EndVoting.Date);
+            Assert.AreEqual(new DateTime(2015, 9, 11).Date, meetingDates.VotingPeriodEndDate.Date);
         }
 
         /// <summary>
@@ -58,12 +56,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void EndVoting_MeetingStartsWednesday_CorrectDateOnFriday()
         {
-            var meetingDatesHelper = new MeetingDatesHelper();
-            meetingDatesHelper.SetMeeting(GetMeeting(new DateTime(2015, 9, 16)));
+            var meetingDatesHelper = new MeetingDatesHelper(GetMeeting(new DateTime(2015, 9, 16)));
 
-            var meetingDates = meetingDatesHelper.GetDates();
+            var meetingDates = meetingDatesHelper.GetDefaultDates();
 
-            Assert.AreEqual(new DateTime(2015, 9, 4).Date, meetingDates.EndVoting.Date);
+            Assert.AreEqual(new DateTime(2015, 9, 4).Date, meetingDates.VotingPeriodEndDate.Date);
         }
 
         /// <summary>
@@ -72,12 +69,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void EndVoting_MeetingStartsThursday_CorrectDateOnFriday()
         {
-            var meetingDatesHelper = new MeetingDatesHelper();
-            meetingDatesHelper.SetMeeting(GetMeeting(new DateTime(2015, 9, 17)));
+            var meetingDatesHelper = new MeetingDatesHelper(GetMeeting(new DateTime(2015, 9, 17)));
 
-            var meetingDates = meetingDatesHelper.GetDates();
+            var meetingDates = meetingDatesHelper.GetDefaultDates();
 
-            Assert.AreEqual(new DateTime(2015, 9, 4).Date, meetingDates.EndVoting.Date);
+            Assert.AreEqual(new DateTime(2015, 9, 4).Date, meetingDates.VotingPeriodEndDate.Date);
         }
 
         /// <summary>
@@ -86,12 +82,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void EndVoting_MeetingStartsFriday_CorrectDateOnFriday()
         {
-            var meetingDatesHelper = new MeetingDatesHelper();
-            meetingDatesHelper.SetMeeting(GetMeeting(new DateTime(2015, 9, 25)));
+            var meetingDatesHelper = new MeetingDatesHelper(GetMeeting(new DateTime(2015, 9, 25)));
 
-            var meetingDates = meetingDatesHelper.GetDates();
+            var meetingDates = meetingDatesHelper.GetDefaultDates();
 
-            Assert.AreEqual(new DateTime(2015, 9, 11).Date, meetingDates.EndVoting.Date);
+            Assert.AreEqual(new DateTime(2015, 9, 11).Date, meetingDates.VotingPeriodEndDate.Date);
         }
 
         /// <summary>
@@ -100,12 +95,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void EndVoting_MeetingStartsSaturday_CorrectDateOnFriday()
         {
-            var meetingDatesHelper = new MeetingDatesHelper();
-            meetingDatesHelper.SetMeeting(GetMeeting(new DateTime(2015, 9, 26)));
+            var meetingDatesHelper = new MeetingDatesHelper(GetMeeting(new DateTime(2015, 9, 26)));
 
-            var meetingDates = meetingDatesHelper.GetDates();
+            var meetingDates = meetingDatesHelper.GetDefaultDates();
 
-            Assert.AreEqual(new DateTime(2015, 9, 18).Date, meetingDates.EndVoting.Date);
+            Assert.AreEqual(new DateTime(2015, 9, 18).Date, meetingDates.VotingPeriodEndDate.Date);
         }
 
         /// <summary>
@@ -114,12 +108,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void EndVoting_MeetingStartsSunday_CorrectDateOnFriday()
         {
-            var meetingDatesHelper = new MeetingDatesHelper();
-            meetingDatesHelper.SetMeeting(GetMeeting(new DateTime(2015, 9, 27)));
+            var meetingDatesHelper = new MeetingDatesHelper(GetMeeting(new DateTime(2015, 9, 27)));
 
-            var meetingDates = meetingDatesHelper.GetDates();
+            var meetingDates = meetingDatesHelper.GetDefaultDates();
 
-            Assert.AreEqual(new DateTime(2015, 9, 18).Date, meetingDates.EndVoting.Date);
+            Assert.AreEqual(new DateTime(2015, 9, 18).Date, meetingDates.VotingPeriodEndDate.Date);
         }
 
         /// <summary>
@@ -128,12 +121,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void EndVoting_DateIsAtEndOfDay_CorrectDateEndOnFriday()
         {
-            var meetingDatesHelper = new MeetingDatesHelper();
-            meetingDatesHelper.SetMeeting(GetMeeting(new DateTime(2015, 9, 27)));
+            var meetingDatesHelper = new MeetingDatesHelper(GetMeeting(new DateTime(2015, 9, 27)));
 
-            var meetingDates = meetingDatesHelper.GetDates();
+            var meetingDates = meetingDatesHelper.GetDefaultDates();
 
-            Assert.AreEqual(new DateTime(2015, 9, 18).AddDays(1).AddSeconds(-1), meetingDates.EndVoting);
+            Assert.AreEqual(new DateTime(2015, 9, 18).AddDays(1).AddSeconds(-1), meetingDates.VotingPeriodEndDate);
         }
 
         /// <summary>
@@ -142,12 +134,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void VotingAssociation_14DaysBeforeEndOfVoting_CorrectDateOnFriday()
         {
-            var meetingDatesHelper = new MeetingDatesHelper();
-            meetingDatesHelper.SetMeeting(GetMeeting(new DateTime(2015, 9, 27)));
+            var meetingDatesHelper = new MeetingDatesHelper(GetMeeting(new DateTime(2015, 9, 27)));
 
-            var meetingDates = meetingDatesHelper.GetDates();
+            var meetingDates = meetingDatesHelper.GetDefaultDates();
 
-            Assert.AreEqual(new DateTime(2015, 9, 4).Date, meetingDates.EndAssociation.Date);
+            Assert.AreEqual(new DateTime(2015, 9, 4).Date, meetingDates.VotingAssociationEndDate.Date);
         }
 
         /// <summary>
@@ -156,12 +147,11 @@ namespace Nato.Cms.App.Web.Tests
         [TestMethod]
         public void VotingAssociation_DateIsAtEndOfDay_CorrectDateEndOnFriday()
         {
-            var meetingDatesHelper = new MeetingDatesHelper();
-            meetingDatesHelper.SetMeeting(GetMeeting(new DateTime(2015, 9, 27)));
+            var meetingDatesHelper = new MeetingDatesHelper(GetMeeting(new DateTime(2015, 9, 27)));
 
-            var meetingDates = meetingDatesHelper.GetDates();
+            var meetingDates = meetingDatesHelper.GetDefaultDates();
 
-            Assert.AreEqual(new DateTime(2015, 9, 4).AddDays(1).AddSeconds(-1), meetingDates.EndAssociation);
+            Assert.AreEqual(new DateTime(2015, 9, 4).AddDays(1).AddSeconds(-1), meetingDates.VotingAssociationEndDate);
         }
     }
 }

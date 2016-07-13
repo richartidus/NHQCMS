@@ -10,11 +10,11 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// The End Association for the Meeting (default two weeks before the Voting End).
         /// </summary>
-        public DateTime EndAssociation { get; internal set; }
+        public DateTime VotingAssociationEndDate { get; internal set; }
 
         /// <summary>
         /// The End Voting for the Meeting (default one week before the Meeting Start).
         /// </summary>
-        public DateTime EndVoting { get; internal set; }
+        public DateTime VotingPeriodEndDate { get; internal set; }
     }
 }

@@ -605,14 +605,14 @@ namespace Nato.Cms.App.Web.Controllers
         {
             VotingPeriodViewModel model = new VotingPeriodViewModel
             {
-                VotingPeriodStartDate = votePeriod.PeriodStart,
-                VotingPeriodEndDate = votePeriod.PeriodEnd,
-                Status = votePeriod.Status,
                 Id = votePeriod.Id,
+                Status = votePeriod.Status,
+                GroupId = votePeriod.Meeting.Group.Id,
                 MeetingId = votePeriod.MeetingId,
                 MeetingNumber = votePeriod.Meeting.Number,
-                GroupId = votePeriod.Meeting.Group.Id,
-                VotingAssociationEndDate = votePeriod.VotingAssociationDate
+                VotingPeriodStartDate = votePeriod.PeriodStart,
+                VotingAssociationEndDate = votePeriod.VotingAssociationDate,
+                VotingPeriodEndDate = votePeriod.PeriodEnd
             };
 
             return model;

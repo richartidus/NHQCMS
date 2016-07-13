@@ -138,17 +138,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model to validate.</param>
         private void ValidateCloseMeetingViewModel(CloseMeetingViewModel viewModel)
         {
-            if (viewModel.VotingPeriodEndDate <= viewModel.VotingPeriodStartDate)
-            {
-                ModelState.AddModelError(nameof(viewModel.VotingPeriodEndDate), "Voting Period End Date must be after the Voting Period Start Date.");
-            }
-
             try
             {
                 var nextMeeting = GetGroupsNextMeeting(viewModel.Meeting.Id);
-                var meetingDatesHelper = new MeetingDatesHelper();
-                meetingDatesHelper.SetMeeting(nextMeeting);
-
+                var meetingDatesHelper = new MeetingDatesHelper(nextMeeting);
                 meetingDatesHelper.Check(viewModel);
             }
             catch (ModelInvalidException exception)
@@ -358,9 +351,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             var nextMeeting = GetNextMeeting(meeting.Group);
 
-            var votingDateHelper = new MeetingDatesHelper();
-            votingDateHelper.SetMeeting(nextMeeting);
-            var meetingDates = votingDateHelper.GetDates();
+            var votingDateHelper = new MeetingDatesHelper(nextMeeting);
+            var meetingDates = votingDateHelper.GetDefaultDates();
 
             viewModel.Meeting = meeting;
             viewModel.MeetingId = meeting.Id;
@@ -375,8 +367,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (viewModel.ANewMeetingHasBeenOpened)
             {
-                viewModel.VotingPeriodEndDate = meetingDates.EndVoting;
-                viewModel.VotingAssociationEndDate = meetingDates.EndAssociation;
+                viewModel.VotingPeriodEndDate = meetingDates.VotingPeriodEndDate;
+                viewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
             }
 
             return View(viewModel);
@@ -428,10 +420,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var newMeeting = GetRepository<Meeting>().Get(dates.MeetingId);
 
-            var meetingDatesHelper = new MeetingDatesHelper();
-
-            meetingDatesHelper.SetMeeting(newMeeting);
-
+            var meetingDatesHelper = new MeetingDatesHelper(newMeeting);
             meetingDatesHelper.Check(dates);
 
             var newVotingPeriod = new VotingPeriod(

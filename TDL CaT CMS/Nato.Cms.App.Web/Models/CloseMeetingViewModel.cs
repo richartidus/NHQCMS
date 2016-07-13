@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Models
         public DateTime VotingPeriodEndDate { get; set; }
 
         [Required]
-        [Display(Name = "Document Voting Association Stop Date")]
+        [Display(Name = "Document Voting Association End Date")]
         public DateTime VotingAssociationEndDate { get; set; }
 
         /// <summary>
