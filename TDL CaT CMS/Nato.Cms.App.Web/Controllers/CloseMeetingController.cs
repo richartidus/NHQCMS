@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
             var oldMeeting = viewModel.MeetingId;
             var result = default(ActionResult);
             viewModel.Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == viewModel.MeetingId);
-            viewModel.VotingPeriodStartDate = viewModel.Meeting.End.AddDays(1);
+            viewModel.VotingPeriodStartDate = viewModel.Meeting.End.Date.AddDays(1);
             ValidateCloseMeetingViewModel(viewModel);
 
             var errorMessage =
@@ -366,7 +366,7 @@ namespace Nato.Cms.App.Web.Controllers
             viewModel.MeetingId = meeting.Id;
             viewModel.AllReportActionsClosed = AreAllMeetingActionsClosed(id);
             viewModel.ANewMeetingHasBeenOpened = HasANewMeetingBeenOpened(id);
-            viewModel.VotingPeriodStartDate = meeting.End.AddDays(1);
+            viewModel.VotingPeriodStartDate = meeting.End.Date.AddDays(1);
 
             if (meeting.Group is CapabilityTeam)
             {
