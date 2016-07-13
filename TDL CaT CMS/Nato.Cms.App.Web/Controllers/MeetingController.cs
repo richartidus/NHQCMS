@@ -493,7 +493,6 @@ namespace Nato.Cms.App.Web.Controllers
                     meeting.Status = model.MeetingState;
 
                     var meetingDatesHelper = new MeetingDatesHelper(meeting);
-
                     var meetingDates = meetingDatesHelper.GetDefaultDates();
 
                     // if the meeting end date has been changed, then the voting association
