@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Mail;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -112,6 +113,43 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="invoker">The user performing the activation.</param>
         /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
         public abstract void Activate(User invoker, AccountRole? actualRole = null);
+
+        /// <summary>
+        /// Rejects an access request <see cref="Account"/>.
+        /// </summary>
+        /// <param name="rejector">The <see cref="User"/> performing the rejection.</param>
+        /// <param name="reason">Description of why the request is being rejected.</param>
+        public void Reject(User rejector, string reason)
+        {
+            CheckInvokerCanRejectAccount(rejector);
+
+            // Get values needed for notifications here since account can't be queried after the delete.
+            var email = GetRejectionEmail(Account, rejector, reason);
+            var usersToNotify = GetUsersToNotifyOnRejection(rejector);
+            var accountGroup = Account.Group;
+
+            DeletePendingAccount(Account);
+
+            MailHandler.SendMessage(email);
+            foreach (var userToNotify in usersToNotify)
+            {
+                NotificationService.SendNotification(
+                    userToNotify,
+                    accountGroup,
+                    Notification.Categories.Information,
+                    $"{rejector.FullName} has rejected {User.FullName}'s access request for the group {accountGroup.Name}. The reason was: \"{reason}\".");
+            }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="User"/> can reject the <see cref="Account"/> this workflow is for.
+        /// </summary>
+        /// <param name="rejector">The <see cref="User"/> performing the rejection.</param>
+        public void CheckInvokerCanRejectAccount(User rejector)
+        {
+            CheckInvokerCanPerformAction(rejector, GetRequiredRoleForRejection());
+            CheckAccountIsRejectable();
+        }
 
         /// <summary>
         /// Gets the pending status to use for the passed group and entity ID.
@@ -600,6 +638,108 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 RequestReason = request.Reason,
                 RecieveEmailNotifications = true
             };
+        }
+
+        /// <summary>
+        /// Gets the <see cref="AccountRole"/> an invoker needs to reject the <see cref="Account"/> the workflow is for.
+        /// </summary>
+        /// <returns><see cref="AccountRole"/> invoker must have.</returns>
+        private AccountRole GetRequiredRoleForRejection()
+        {
+            var requiredRole = default(AccountRole);
+
+            if (Account.Status == AccountStatus.AwaitingApproval)
+            {
+                requiredRole = AccountRole.HeadOfDelegation;
+            }
+            else
+            {
+                requiredRole = AccountRole.GroupManager;
+            }
+
+            return requiredRole;
+        }
+
+        /// <summary>
+        /// Ensures that the <see cref="Account"/> the workflow is for is in a state that can be rejected.
+        /// </summary>
+        private void CheckAccountIsRejectable()
+        {
+            if (Account.Status != AccountStatus.AwaitingApproval
+                && Account.Status != AccountStatus.AwaitingActivation)
+            {
+                throw new InvalidAccountStatusException("Account does not have the correct status to be rejected.");
+            }
+        }
+
+        /// <summary>
+        /// Gets the email message to send to the user who's account has been rejected.
+        /// </summary>
+        /// <param name="rejectedAccount">The account being rejected.</param>
+        /// <param name="userRejecting">The user which is performing the rejection.</param>
+        /// <param name="reason">The reason the account has been rejected.</param>
+        /// <returns>MailMessage to send to the user which owns the rejected account.</returns>
+        private MailMessage GetRejectionEmail(Account rejectedAccount, User userRejecting, string reason)
+        {
+            var email = MailHandler.NewMailMessageFromSystem(
+                rejectedAccount.User.Email,
+                rejectedAccount.User.AdditionalEmail);
+            email.Subject = "CMS Account Rejected";
+            email.Body =
+                $"Your request for access to the {rejectedAccount.Group.Name} group has been rejected by a group {userRejecting.GetRoleInGroup(rejectedAccount.Group)}. " +
+                $"The reason was:{Environment.NewLine}{reason}";
+            return email;
+        }
+
+        /// <summary>
+        /// Gets a list of <see cref="User"/> that need to be notified that a rejection has occurred.
+        /// </summary>
+        /// <param name="rejector">The <see cref="User"/> that is performing the rejection.</param>
+        /// <returns>List of <see cref="User"/> to notify.</returns>
+        /// <remarks>
+        /// Only notifies if the <see cref="Account"/> being rejected is approved.
+        /// </remarks>
+        private IEnumerable<User> GetUsersToNotifyOnRejection(User rejector)
+        {
+            var usersToNotify = new List<User>();
+
+            // Only notify users if the account has been approved, as per NAT002-73.
+            if (Account.Approved)
+            {
+                // Get all group managers and HoD's for the same participating entity as the account.
+                usersToNotify.AddRange(
+                    GetApprovalAccounts(Account.Group, AccountRole.GroupManager)
+                        .Select(account => account.User)
+                        .ToList());
+                usersToNotify.AddRange(
+                    GetApprovalAccounts(Account.Group, AccountRole.HeadOfDelegation, User.GetParticipatingEntity().Id)
+                        .Select(account => account.User)
+                        .ToList());
+
+                // Remove the user performing the rejection (they already know the account is being rejected, don't need to notify them).
+                usersToNotify.Remove(rejector);
+            }
+
+            return usersToNotify;
+        }
+
+        /// <summary>
+        /// Deletes (rejects) an <see cref="Account"/> for an access request.
+        /// </summary>
+        /// <param name="account"><see cref="Account"/> to delete (reject).</param>
+        private void DeletePendingAccount(Account account)
+        {
+            // Store user so we still have access after account has been deleted.
+            var rejectedUser = account.User;
+
+            // Delete the pending account itself.
+            UnitOfWork.GetRepository<Account>().Delete(account.Id);
+
+            // If the user did not have login credentials, delete the user as well.
+            if (rejectedUser.AspNetMembershipId == null)
+            {
+                UnitOfWork.GetRepository<User>().Delete(rejectedUser.Id);
+            }
         }
     }
 }

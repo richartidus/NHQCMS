@@ -659,6 +659,74 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures <see cref="AccessRequestBaseWorkflow.Reject"/> does not notify HoD or managers if the
+        /// account is rejected before it is approved.
+        /// </summary>
+        [TestMethod]
+        public void Reject_NotApproved_NoNotifications()
+        {
+            var account = GetSampleAccountAwaitingHodApproval();
+            var workflowWithMocks = GetWorkflowWithMocks(account);
+
+            var rejector = UserModels.GetValidUser();
+            rejector.Accounts = new List<Account>
+            {
+                AccountModels.GetValidAccount(AccountRole.HeadOfDelegation)
+            };
+
+            workflowWithMocks.Workflow.Reject(rejector, "Sample reason.");
+
+            workflowWithMocks.MockMailHandler.Verify(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()), Times.Once);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="AccessRequestBaseWorkflow.Reject"/> notifies HoD or managers if the
+        /// account is rejected after it is approved.
+        /// </summary>
+        [TestMethod]
+        public void Reject_Approved_Notifications()
+        {
+            // Create the account that is approved and will be rejected.
+            var accountToReject = GetSampleAccountAwaitingActivation();
+
+            // Create account for user that will be performing the rejection
+            // (ensuring it has the same group as the account being rejected).
+            var rejectorAccount = AccountModels.GetValidAccount();
+            rejectorAccount.Group = AccessRequestTestShared.GetSampleGroups()[0];
+
+            // Assign the rejector account to the user performing the rejection.
+            var rejector = UserModels.GetValidUser();
+            rejector.Accounts = new[] { rejectorAccount };
+
+            // Create a HoD account that should be notified.
+            var hodToNotify = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
+
+            // Create a group manager account that should be notified
+            // (using a different user to the manager that is performing the rejection).
+            var otherManagerUser = UserModels.GetValidUser(2);
+            var managerToNotify = AccountModels.GetValidAccount();
+            managerToNotify.User = otherManagerUser;
+
+            var workflowWithMocks = GetWorkflowWithMocks(accountToReject);
+
+            // Create an account repository which has the above mocked accounts in it, and assign to workflow.
+            var accountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(
+                new[] { accountToReject, rejectorAccount, hodToNotify, managerToNotify });
+            workflowWithMocks.MockUnitOfWork.RegisterMockRepository(accountRepository.Object);
+
+            // Create a callback to store the email addresses that have been notified.
+            var notifiedEmailAddresses = new MailAddressCollection();
+            workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
+                .Callback<MailMessage>(message => notifiedEmailAddresses.Add(message.To.ToString()));
+
+            workflowWithMocks.Workflow.Reject(rejector, "Sample reason.");
+
+            // Ensure the notified email addresses contains the accounts that should have been notified.
+            CollectionAssert.Contains(notifiedEmailAddresses, hodToNotify.User.Email);
+            CollectionAssert.Contains(notifiedEmailAddresses, managerToNotify.User.Email);
+        }
+
+        /// <summary>
         /// Gets an instance of <see cref="AccessRequestNationalWorkflow"/> with mocked repositories.
         /// </summary>
         /// <param name="account">Account to use in the work flow.</param>
@@ -681,9 +749,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Gets a sample account that is awaiting approval from a head of delegation.</returns>
         private Account GetSampleAccountAwaitingHodApproval()
         {
+            var user = UserModels.GetValidUser();
+            user.Nationality = NationModels.GetValidNation();
+
             var account = new Account(10)
             {
-                User = new User { Nationality = NationModels.GetValidNation() },
+                User = user,
                 Group = AccessRequestTestShared.GetSampleGroups()[0],
                 Status = AccountStatus.AwaitingApproval,
                 Approved = false,
