@@ -381,8 +381,12 @@ namespace Nato.Cms.App.Web.Controllers
             var changeProposalsForMovementRecord =
                 changeProposalsOfInterest.Where(
                     cp =>
-                        GetLastSectionMovementAtMeetingForChangeProposal(cp, previousMeeting) == null ||
-                        GetLastSectionMovementAtMeetingForChangeProposal(cp, previousMeeting).Section.VoteFrom);
+                    {
+                        var perviousMeetingMovement = GetLastSectionMovementAtMeetingForChangeProposal(cp, previousMeeting);
+                        return perviousMeetingMovement == null ||
+                            perviousMeetingMovement.Section.VoteFrom ||
+                            perviousMeetingMovement.Section.Name == "H";
+                    });
 
             return changeProposalsForMovementRecord;
         }
