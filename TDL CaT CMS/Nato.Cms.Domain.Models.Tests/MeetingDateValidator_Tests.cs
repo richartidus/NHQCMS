@@ -431,7 +431,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
             Assert.AreEqual(meetingNumber, meeting.Number);
             Assert.AreEqual(startDate, meeting.Start);
-            Assert.AreEqual(endDate, meeting.End);
+            Assert.AreEqual(endDate.Date.AddDays(1).AddSeconds(-1), meeting.End);
             Assert.AreEqual(TdlCaT, meeting.Group);
         }
 
