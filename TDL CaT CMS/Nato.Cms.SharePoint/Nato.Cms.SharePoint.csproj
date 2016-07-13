@@ -83,7 +83,6 @@
     <Compile Include="ContentTypes\CapabilityTeamTypes\DocumentPaperContentType.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\DocumentRevisionContentType.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\InformationPaperContentType.cs" />
-    <Compile Include="ContentTypes\CapabilityTeamTypes\NoteDocumentContentType.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\PresentationContentType.cs" />
     <Compile Include="ContentTypes\SharePointContentType.cs" />
     <Compile Include="ContentTypes\CapabilityTeamTypes\CommentSheetContentType.cs" />

@@ -126,9 +126,6 @@
     <None Include="ContentTypes\InformationPaper\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{b90c9776-6661-471e-8759-8bbba588f377}</SharePointProjectItemId>
     </None>
-    <None Include="ContentTypes\NoteDocument\SharePointProjectItem.spdata">
-      <SharePointProjectItemId>{41329c6c-71bd-4cdd-a420-eb99088f2231}</SharePointProjectItemId>
-    </None>
     <None Include="ContentTypes\Presentation\SharePointProjectItem.spdata">
       <SharePointProjectItemId>{d607e95c-610a-4b3b-bb5a-8b3cd3fb5378}</SharePointProjectItemId>
     </None>
@@ -316,7 +313,6 @@
     <Content Include="ContentTypes\DocumentPaper\Elements.xml" />
     <Content Include="ContentTypes\InformationPaperSpreadsheet\Elements.xml" />
     <Content Include="ContentTypes\InformationPaper\Elements.xml" />
-    <Content Include="ContentTypes\NoteDocument\Elements.xml" />
     <Content Include="ContentTypes\Presentation\Elements.xml" />
     <Content Include="ContentTypes\WorkingPaperSpreadsheet\Elements.xml" />
     <Content Include="Elements\CmsSystemSettingsElement\Elements.xml">

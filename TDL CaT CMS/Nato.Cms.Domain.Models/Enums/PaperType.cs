@@ -14,8 +14,6 @@
 
         Document = 3,
 
-        Note = 4,
-
         Presentation = 5,
 
         ChangeProposal = 6,

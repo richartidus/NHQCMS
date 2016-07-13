@@ -154,9 +154,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 case "Document":
                     contentTypeId = DocumentPaperContentType.CONTENT_TYPE_ID;
                     break;
-                case "Note":
-                    contentTypeId = NoteDocumentContentType.CONTENT_TYPE_ID;
-                    break;
                 case "Presentation":
                     contentTypeId = PresentationContentType.CONTENT_TYPE_ID;
                     break;
