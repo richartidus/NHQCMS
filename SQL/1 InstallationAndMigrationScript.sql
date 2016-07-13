@@ -1335,7 +1335,7 @@ BEGIN
     DECLARE @notesCount INT
     SELECT @notesCount = COUNT(*)
         FROM [cms].[dbo].[Document]
-        WHERE [Type_Id] = 4;
+        WHERE [Type_Id] = 4; -- 4 = Note
     PRINT 'Converting ' + CAST(@notesCount as NVARCHAR(MAX)) + ' Notes to Document...';
 
     UPDATE [cms].[dbo].[Document]
@@ -1346,7 +1346,7 @@ BEGIN
     -- Delete Note DocumentType (only needed during migration from CMDB)
     PRINT 'Deleting Note DocumentType...';
     DELETE FROM [cms].[dbo].[DocumentType]
-        WHERE [Id] = 4;
+        WHERE [Id] = 4; -- 4 = Note
     PRINT 'Done';
 
     --clean migration columns to prevent collisisons
