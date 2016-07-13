@@ -23,7 +23,6 @@
     <projectItemReference itemId="c64b152c-1109-4b2f-864b-ee872356d159" />
     <projectItemReference itemId="5801709b-5bb8-4900-abb4-62fadb644459" />
     <projectItemReference itemId="d607e95c-610a-4b3b-bb5a-8b3cd3fb5378" />
-    <projectItemReference itemId="41329c6c-71bd-4cdd-a420-eb99088f2231" />
     <projectItemReference itemId="52f9c721-ec2b-404e-bc92-63f5856a2d73" />
     <projectItemReference itemId="aa241e58-01de-4135-8701-ffdfe5a5c5d8" />
   </projectItems>
