@@ -45,11 +45,6 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
                         revision,
                         new DocumentPaperContentType(sharePointFile));
                     break;
-                case "Note":
-                    mapper = new PaperMetadataMapper<NoteDocumentContentType>(
-                        revision,
-                        new NoteDocumentContentType(sharePointFile));
-                    break;
                 case "Presentation":
                     mapper = new PaperMetadataMapper<PresentationContentType>(
                         revision,

@@ -24,11 +24,6 @@ namespace Nato.Cms.Domain.Repositories.Extensions
         private const string DOCUMENT = "Document";
 
         /// <summary>
-        /// Name of the note document type in the database
-        /// </summary>
-        private const string NOTE = "Note";
-
-        /// <summary>
         /// Name of the presentation document type in the database
         /// </summary>
         private const string PRESENTATION = "Presentation";
