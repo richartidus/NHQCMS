@@ -27,7 +27,7 @@
                         <td>
                             @if (revision.PublishedFileName != null)
                             {
-                                @Html.ActionLink(revision.PublishedFileName, "ViewRevision", new {id = revision.Id, original = false})
+                                @Html.ActionLink(revision.PublishedFileName, "ViewRevision", new { id = revision.Id, original = false })
                             }
                             @if (revision.HasPublishedOriginalFile)
                             {

@@ -135,12 +135,12 @@ else
                                                 @if (document.ItemWasAddedAtMeeting(Model.MeetingBeingViewed))
                                                 {
                                                     <strong>
-                                                        @Html.ActionLink(document.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = document.Revision.Id }, null)
+                                                        @Html.ActionLink(document.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = document.Revision.Id, original = false }, null)
                                                     </strong>
                                                 }
                                                 else
                                                 {
-                                                    @Html.ActionLink(document.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = document.Revision.Id }, null)
+                                                    @Html.ActionLink(document.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = document.Revision.Id, original = false }, null)
                                                 }
                                             </li>
                                         }
