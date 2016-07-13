@@ -382,10 +382,10 @@ namespace Nato.Cms.App.Web.Controllers
                 changeProposalsOfInterest.Where(
                     cp =>
                     {
-                        var perviousMeetingMovement = GetLastSectionMovementAtMeetingForChangeProposal(cp, previousMeeting);
-                        return perviousMeetingMovement == null ||
-                            perviousMeetingMovement.Section.VoteFrom ||
-                            perviousMeetingMovement.Section.Name == "H";
+                        var previousMeetingMovement = GetLastSectionMovementAtMeetingForChangeProposal(cp, previousMeeting);
+                        return previousMeetingMovement == null ||
+                            previousMeetingMovement.Section.VoteFrom ||
+                            previousMeetingMovement.Section.Name == "H";
                     });
 
             return changeProposalsForMovementRecord;
