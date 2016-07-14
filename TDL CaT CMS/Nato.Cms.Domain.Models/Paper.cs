@@ -157,7 +157,7 @@ namespace Nato.Cms.Domain.Models
         {
             string documentNumber;
 
-            if (Type.Name == "Document")
+            if (PaperType == PaperType.Document)
             {
                 documentNumber = GetDocumentTypeDocumentNumberForRevision(revisionNumber);
             }
