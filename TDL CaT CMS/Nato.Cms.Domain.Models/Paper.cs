@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models.Enums;
+﻿using System;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
 
@@ -32,6 +33,37 @@ namespace Nato.Cms.Domain.Models
         protected Paper()
             : base()
         {
+        }
+
+        /// <summary>
+        /// Gets the <see cref="DocumentType"/> as a <see cref="PaperType"/>.
+        /// </summary>
+        public override PaperType PaperType
+        {
+            get
+            {
+                var paperType = default(PaperType);
+
+                switch (Type.Name)
+                {
+                    case "Working Paper":
+                        paperType = PaperType.WorkingPaper;
+                        break;
+                    case "Information Paper":
+                        paperType = PaperType.InformationPaper;
+                        break;
+                    case "Document":
+                        paperType = PaperType.Document;
+                        break;
+                    case "Presentation":
+                        paperType = PaperType.Presentation;
+                        break;
+                    default:
+                        throw new NotImplementedException($"{typeof(DocumentType)} with name '{Type.Name}' not implemented.");
+                }
+
+                return paperType;
+            }
         }
 
         /// <summary>

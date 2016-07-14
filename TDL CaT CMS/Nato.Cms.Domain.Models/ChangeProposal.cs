@@ -113,6 +113,11 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets the <see cref="DocumentType"/> as a <see cref="PaperType"/>.
+        /// </summary>
+        public override PaperType PaperType => PaperType.ChangeProposal;
+
+        /// <summary>
         /// The permission a user must have to view a change proposals metadata.
         /// </summary>
         public override Permission ViewPublishedMetadataPermission
