@@ -18,6 +18,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             var paperViewModel = m_ViewModel as PaperViewModel;
             paperViewModel.Type = m_Document.Type.Name;
+            paperViewModel.PaperType = m_Document.PaperType;
         }
 
         public override string GetDocumentNumber()

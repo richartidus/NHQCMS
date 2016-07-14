@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -102,7 +103,7 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <returns>New information paper</returns>
         private static Paper CreateInformationPaper()
         {
-            var newPaper = new Paper("TDL-GBR-M13-IP01", null, null) { Title = "Test Document" };
+            var newPaper = new Paper("TDL-GBR-M13-IP01", null, DocumentTypeModels.GetValidInformationPaperDocumentType()) { Title = "Test Document" };
             return newPaper;
         }
 

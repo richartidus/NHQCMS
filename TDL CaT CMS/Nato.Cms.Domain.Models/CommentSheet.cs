@@ -43,6 +43,11 @@ namespace Nato.Cms.Domain.Models
         public virtual ChangeProposalGroupBase ChangeProposalGroupBase { get; set; }
 
         /// <summary>
+        /// Gets the <see cref="DocumentType"/> as a <see cref="PaperType"/>.
+        /// </summary>
+        public override PaperType PaperType => PaperType.CommentSheet;
+
+        /// <summary>
         /// Gets the permission required to view the metadata of a comment sheet.
         /// </summary>
         public override Permission ViewPublishedMetadataPermission
