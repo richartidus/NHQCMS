@@ -49,46 +49,58 @@ namespace Nato.Cms.Domain.Models
         public MeetingStatus Status { get; set; }
 
         /// <summary>
-        /// Planned start time for the meeting
+        /// Gets or sets the planned start date for the meeting.
         /// </summary>
+        /// <remarks>
+        /// When getting always returns the start of the day (i.e. 00:00:00).
+        /// When setting only stores the date, not the time.
+        /// </remarks>
         [DataType(DataType.Date)]
         public DateTime Start
         {
             get
             {
-                return m_StartDate;
+                return m_StartDate.Date;
             }
 
             protected set
             {
                 if (value == DateTime.MinValue || value == DateTime.MaxValue)
                 {
-                    throw new ArgumentException("Start");
+                    throw new ArgumentException(
+                        $"{nameof(Start)} cannot be {nameof(DateTime.MinValue)} or {nameof(DateTime.MaxValue)}.",
+                        nameof(Start));
                 }
 
-                m_StartDate = value;
+                m_StartDate = value.Date;
             }
         }
 
         /// <summary>
-        /// Planned end time for the meeting
+        /// Gets or sets the planned end date for the meeting.
         /// </summary>
+        /// <remarks>
+        /// When getting always returns the end of the day (i.e. 23:59:59).
+        /// When setting only stores the date, not the time.
+        /// </remarks>
         [DataType(DataType.Date)]
         public DateTime End
         {
             get
             {
-                return m_EndDate;
+                return m_EndDate.Date.AddDays(1).AddSeconds(-1);
             }
 
             protected set
             {
                 if (value == DateTime.MinValue || value == DateTime.MaxValue)
                 {
-                    throw new ArgumentException("End");
+                    throw new ArgumentException(
+                        $"{nameof(End)} cannot be {nameof(DateTime.MinValue)} or {nameof(DateTime.MaxValue)}.",
+                        nameof(End));
                 }
 
-                m_EndDate = value;
+                m_EndDate = value.Date;
             }
         }
 

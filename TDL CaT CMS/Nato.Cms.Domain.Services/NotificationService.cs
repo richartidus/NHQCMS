@@ -487,7 +487,7 @@ namespace Nato.Cms.Domain.Services
             email.Subject = "New CMS Notification";
             email.Body = notification.Message
                          + Environment.NewLine + Environment.NewLine
-                         + "Use the following link to open this notification in the CMS:  "
+                         + "Use the following link to open this notification in the CMS: "
                          + _urlService.GetAbsoluteUrl("Notification", "Open", new { id = notification.Id });
 
             _mailHandler.SendMessage(email);

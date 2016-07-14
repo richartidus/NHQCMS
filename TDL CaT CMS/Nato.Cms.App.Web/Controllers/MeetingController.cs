@@ -2,6 +2,7 @@
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Filters.GroupResolver;
@@ -310,38 +311,52 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// If the meeting meets the criteria for being opened <see cref="ShouldMeetingBeOpened()"/>
+        /// If the meeting meets the criteria for being opened <see cref="ShouldMeetingBeOpened(int)"/>
         /// then the view for setting the end date for that meetings Voting Period is returned to the user.
         /// </summary>
         /// <param name="id">The Id of the meeting to be opened.</param>
         /// <returns>View for editing that meetings Voting Period.</returns>
         [GroupSideBar("id", GroupIdSource.MeetingId)]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
-        public ActionResult CreateVotingPeriodForMeeting(int id, bool error = false)
+        [HttpGet]
+        public ActionResult CreateVotingPeriodForMeeting(int id)
         {
             var returnValue = default(ActionResult);
+
+            // Fetch the meeting.
             var meeting = GetRepository<Meeting>().Get(id);
-            if (ShouldMeetingBeOpened(id))
+
+            // Check whether the meeting can be opened.
+            if (ShouldMeetingBeOpened(meeting.Id))
             {
+                // Is it a capability team, as their meetings require a voting period.
                 if (meeting.Group is CapabilityTeam)
                 {
-                    var votingDateHelper = new MeetingDatesHelper();
+                    // Generate the default voting period dates for the meeting.
+                    var votingDateHelper = new MeetingDatesHelper(meeting);
+                    var meetingDates = votingDateHelper.GetDefaultDates();
 
-                    votingDateHelper.SetMeeting(meeting);
-                    var meetingDates = votingDateHelper.GetDates();
+                    // Populate the view model for the voting period.
+                    var votingPeriodViewModel = BuildVotingPeriodViewModelFromMeeting(meeting);
+                    votingPeriodViewModel.VotingAssociationEndDate = meetingDates.VotingAssociationEndDate;
+                    votingPeriodViewModel.VotingPeriodEndDate = meetingDates.VotingPeriodEndDate;
 
-                    var model = new VotingPeriodViewModel();
-                    model.VotingPeriodStartDate = DateTime.UtcNow.Date;
-                    model.VotingPeriodEndDate = meetingDates.EndVoting;
-                    model.VotingAssociationEndDate = meetingDates.EndAssociation;
-                    model.MeetingId = id;
-                    returnValue = View("CreateVotingPeriodForMeeting", model);
+                    // Provide the user the option to customise the voting period dates.
+                    returnValue = View("CreateVotingPeriodForMeeting", votingPeriodViewModel);
                 }
                 else
                 {
-                    OpenMeeting(id);
-                    returnValue = RedirectToAction("Manage", "Agenda", new { id = id });
+                    // Open the meeting.
+                    OpenMeeting(meeting.Id);
+
+                    // Move onto the meeting agenda management screen.
+                    returnValue = RedirectToAction("Manage", "Agenda", new { id = meeting.Id });
                 }
+            }
+            else
+            {
+                // Return to the meeting management screen.
+                returnValue = RedirectToAction("Index", new { id = meeting.Group.Id });
             }
 
             return returnValue;
@@ -349,50 +364,61 @@ namespace Nato.Cms.App.Web.Controllers
 
         /// <summary>
         /// Once the date of the Voting Period end has been chosen by the user, the request comes into here.
-        /// The Voting Period for that meeting is then created, then the meeting <see cref="Status"/> is set.
+        /// The Voting Period for that meeting is then created, then the meeting <see cref="Meeting.Status"/> is set.
         /// There is yet another check to ensure that this meeting meets the criteria for being opened.
         /// </summary>
         /// <param name="viewModel">Containing both the Meeting Id and the Voting Period start and end dates.</param>
         /// <returns>Back to the Manage Meeting view if no errors are found, else back to the CreateVotingPeriodForMeeting view.</returns>
+        [GroupSideBar("id", GroupIdSource.MeetingId)]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
-        public RedirectToRouteResult OpenMeeting(VotingPeriodViewModel viewModel)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult CreateVotingPeriodForMeeting(VotingPeriodViewModel viewModel)
         {
-            var returnValue = default(RedirectToRouteResult);
-            var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
+            var returnValue = default(ActionResult);
 
+            // Fetch the meeting.
             var meeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
-
-            var datesHelper = new MeetingDatesHelper();
-            datesHelper.SetMeeting(meeting);
 
             try
             {
-                if (ShouldMeetingBeOpened(viewModel.MeetingId))
+                // Check whether the meeting can be opened.
+                if (ShouldMeetingBeOpened(meeting.Id))
                 {
                     try
                     {
+                        // Check that the user provided dates are valid.
+                        var datesHelper = new MeetingDatesHelper(meeting);
                         datesHelper.Check(viewModel);
+
+                        // Create the voting period for the meeting.
                         CreateVotingPeriod(viewModel);
-                        OpenMeeting(viewModel.MeetingId);
-                        returnValue = RedirectToAction("Index", new { id = group.Id });
+
+                        // Open the meeting.
+                        OpenMeeting(meeting.Id);
+
+                        // Return to the meeting management screen.
+                        returnValue = RedirectToAction("Index", new { id = meeting.Group.Id });
                     }
-                    catch (ModelInvalidException)
+                    catch (ModelInvalidException exception)
                     {
-                        viewModel.MeetingId = group.CurrentMeeting.Id;
+                        ModelState.AddModelErrors(exception.ModelErrors);
                         throw;
                     }
                 }
                 else
                 {
-                    viewModel.MeetingId = group.CurrentMeeting.Id;
                     throw new Exception();
                 }
             }
             catch (Exception)
             {
-                returnValue = RedirectToAction(
-                    "CreateVotingPeriodForMeeting",
-                    new { id = viewModel.MeetingId, error = true });
+                var votingPeriodViewModel = BuildVotingPeriodViewModelFromMeeting(meeting);
+                votingPeriodViewModel.VotingAssociationEndDate = viewModel.VotingAssociationEndDate;
+                votingPeriodViewModel.VotingPeriodEndDate = viewModel.VotingPeriodEndDate;
+
+                // Return to the voting period creation screen to show the errors.
+                returnValue = View("CreateVotingPeriodForMeeting", votingPeriodViewModel);
             }
 
             return returnValue;
@@ -458,8 +484,6 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     var meetingToUpdate = GetRepository<Meeting>().Get(model.Id);
 
-                    var meetingDatesHelper = new MeetingDatesHelper();
-
                     var meeting = new Meeting(
                         meetingToUpdate.Number,
                         model.Start,
@@ -467,9 +491,9 @@ namespace Nato.Cms.App.Web.Controllers
                         meetingToUpdate.Group,
                         meetingToUpdate.Id);
                     meeting.Status = model.MeetingState;
-                    meetingDatesHelper.SetMeeting(meeting);
 
-                    var meetingDates = meetingDatesHelper.GetDates();
+                    var meetingDatesHelper = new MeetingDatesHelper(meeting);
+                    var meetingDates = meetingDatesHelper.GetDefaultDates();
 
                     // if the meeting end date has been changed, then the voting association
                     // and the voting period end dates need to be changed to their defaults.
@@ -564,15 +588,16 @@ namespace Nato.Cms.App.Web.Controllers
 
             var meeting = GetRepository<Meeting>().Get(viewModel.MeetingId);
 
-            var dateHelper = new MeetingDatesHelper();
-            dateHelper.SetMeeting(meeting);
             try
             {
+                var dateHelper = new MeetingDatesHelper(meeting);
                 dateHelper.Check(viewModel);
+
                 var votingPeriod = GetRepository<VotingPeriod>().Get(vp => vp.Meeting.Id == meeting.Id).FirstOrDefault();
                 votingPeriod.ChangePeriodEnd(viewModel.VotingPeriodEndDate);
                 votingPeriod.ChangeVotingAssociationEnd(viewModel.VotingAssociationEndDate);
                 GetRepository<VotingPeriod>().Save(votingPeriod);
+
                 view = RedirectToAction("Index", new { id = viewModel.GroupId });
             }
             catch (ModelInvalidException)
@@ -595,7 +620,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Where(dvl => dvl.VotingEnded.Date == votingPeriod.PeriodEnd.Date);
             foreach (var documentLink in votingDocumentLink)
             {
-                documentLink.ChangeVotingEnd(meetingDates.EndVoting);
+                documentLink.ChangeVotingEnd(meetingDates.VotingPeriodEndDate);
                 GetRepository<DocumentVotingLink>().Save(documentLink);
             }
         }
@@ -606,8 +631,8 @@ namespace Nato.Cms.App.Web.Controllers
         private void ResetVotingPeriod(MeetingViewModel model, MeetingDatesViewModel meetingDates)
         {
             var votingPeriod = GetVotingPeriodForMeeting(model);
-            votingPeriod.ChangePeriodEnd(meetingDates.EndVoting);
-            votingPeriod.ChangeVotingAssociationEnd(meetingDates.EndAssociation);
+            votingPeriod.ChangePeriodEnd(meetingDates.VotingPeriodEndDate);
+            votingPeriod.ChangeVotingAssociationEnd(meetingDates.VotingAssociationEndDate);
             GetRepository<VotingPeriod>().Save(votingPeriod);
         }
 
@@ -755,6 +780,23 @@ namespace Nato.Cms.App.Web.Controllers
         protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(MeetingViewModel model)
         {
             throw new NotImplementedException();
+        }
+
+        /// <summary>
+        /// Builds a <see cref="VotingPeriodViewModel"/> from a <see cref="Meeting"/>.
+        /// </summary>
+        /// <param name="meeting">The <see cref="Meeting"/> to use.</param>
+        /// <returns>The populated <see cref="VotingPeriodViewModel"/>.</returns>
+        private VotingPeriodViewModel BuildVotingPeriodViewModelFromMeeting(Meeting meeting)
+        {
+            return new VotingPeriodViewModel
+            {
+                MeetingId = meeting.Id,
+                MeetingNumber = meeting.Number,
+                MeetingStartDate = meeting.Start,
+                MeetingEndDate = meeting.End,
+                VotingPeriodStartDate = DateTime.UtcNow.Date
+            };
         }
     }
 }

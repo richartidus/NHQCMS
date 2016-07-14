@@ -213,9 +213,6 @@ namespace Nato.Cms.Domain.Models
                     case "Presentation":
                         contentType = PresentationContentType.CONTENT_TYPE_ID;
                         break;
-                    case "Note":
-                        contentType = NoteDocumentContentType.CONTENT_TYPE_ID;
-                        break;
                     default:
                         throw new NotImplementedException(
                             "The document's type does not have an associated SharePoint content type.");

@@ -98,10 +98,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_changeProposalView.Comments =
                 ConvertCommentSheetsToViewModels(m_changePropsal.CommentSheets.OrderCommentSheets());
 
-            if (m_changeProposalView.Comments.Any(
-                comment =>
-                    comment.LatestRevision.Status == RevisionStatus.Draft ||
-                    comment.LatestRevision.Status == RevisionStatus.ApprovalPending))
+            if (m_changeProposalView.Comments.Any(comment => comment.LatestUnpublishedRevision != null))
             {
                 m_changeProposalView.HasDraftCommentSheet = true;
             }
@@ -140,20 +137,22 @@ namespace Nato.Cms.App.Web.Models.Documents
                             comment.GetLatestPublishedRevision() != null ? comment.GetLatestPublishedRevision().ApprovedDate : null,
 
                         // should so approved date of latest published revision. However, if a comment that never been published show blank
-                        Title = comment.DocumentNumber,
-                        LatestRevision = comment.GetUnpublishedRevision(),
-                        LatestPublishedRevison = comment.GetLatestPublishedRevision()
+                        Title = comment.DocumentNumber
                     };
 
-                    if (comment.GetUnpublishedRevision().DraftFile != null)
+                    if (comment.GetUnpublishedRevision() != null)
                     {
-                        commentViewModel.FileId = comment.GetUnpublishedRevision().DraftFile.Id;
+                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(comment.GetUnpublishedRevision());
+                    }
+
+                    if (comment.GetLatestPublishedRevision() != null)
+                    {
+                        commentViewModel.LatestPublishedRevison = new RevisionViewModel(comment.GetLatestPublishedRevision());
                     }
 
                     comments.Add(commentViewModel);
                 }
-                else if (comment.GetLatestPublishedRevision() != null
-                         && comment.GetLatestPublishedRevision().Status == RevisionStatus.Approved)
+                else if (comment.GetLatestPublishedRevision() != null)
                 {
                     var commentViewModel = new CommentSheetViewModel()
                     {
@@ -161,14 +160,17 @@ namespace Nato.Cms.App.Web.Models.Documents
                         MeetingNumber = comment.GetLatestPublishedRevision().Meeting.Number,
                         Originator = comment.Originator.Abbreviation,
                         AcceptedDate = comment.GetLatestPublishedRevision().ApprovedDate,
-                        Title = comment.DocumentNumber,
-                        LatestRevision = comment.GetLatestPublishedRevision(),
-                        LatestPublishedRevison = comment.GetLatestPublishedRevision()
+                        Title = comment.DocumentNumber
                     };
 
-                    if (comment.GetLatestPublishedRevision().PublishedFile != null)
+                    if (comment.GetUnpublishedRevision() != null)
                     {
-                        commentViewModel.FileId = comment.GetLatestPublishedRevision().PublishedFile.Id;
+                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(comment.GetUnpublishedRevision());
+                    }
+
+                    if (comment.GetLatestPublishedRevision() != null)
+                    {
+                        commentViewModel.LatestPublishedRevison = new RevisionViewModel(comment.GetLatestPublishedRevision());
                     }
 
                     comments.Add(commentViewModel);

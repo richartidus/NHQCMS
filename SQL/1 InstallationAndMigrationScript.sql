@@ -1331,7 +1331,35 @@ BEGIN
             LEFT JOIN [cms].[dbo].[File] f on d.id = f.cmdbid
             LEFT JOIN @FileStatusMatcher s on d.status = s.OldStatusId
 
+    -- Update Notes to be Documents
+    DECLARE @notesCount INT
+    SELECT @notesCount = COUNT(*)
+        FROM [cms].[dbo].[Document]
+        WHERE [Type_Id] = 4; -- 4 = Note
+    PRINT 'Converting ' + CAST(@notesCount as NVARCHAR(MAX)) + ' Notes to Document...';
 
+    UPDATE [cms].[dbo].[Document]
+        SET [Type_Id] = 3 -- 3 = Document
+        WHERE [Type_Id] = 4; -- 4 = Note
+    PRINT 'Done';
+
+    -- Delete Note DocumentType (only needed during migration from CMDB)
+    PRINT 'Deleting Note DocumentType...';
+    DELETE FROM [cms].[dbo].[DocumentType]
+        WHERE [Id] = 4; -- 4 = Note
+    PRINT 'Done';
+
+    -- Trim document number from title (WP, IP and PT only)
+    PRINT 'Splitting document numbers from titles...';
+
+    UPDATE [dbo].[Document]
+    SET DocumentNumberBase = LEFT([Title], 12), -- Left 12 = Document Number
+        Title = SUBSTRING(Title, 14, LEN(Title)) -- 14 = Document Title
+    WHERE [Type_Id] = 1 -- Working Papers
+        OR [Type_Id] = 2 -- Information Papers
+        OR [Type_Id] = 5; -- Presentations
+
+    PRINT 'Done';
 
     --clean migration columns to prevent collisisons
     UPDATE [cms].[dbo].[document]

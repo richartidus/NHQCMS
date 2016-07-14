@@ -42,19 +42,9 @@ namespace Nato.Cms.App.Web.Controllers
         private const int CreationTokenLength = 24;
 
         /// <summary>
-        /// MailHandler to use to send mail messages.
-        /// </summary>
-        private readonly IMailHandler _mailHandler;
-
-        /// <summary>
         /// Service for working with ASP.NET membership.
         /// </summary>
         private readonly IMembershipService _membershipService;
-
-        /// <summary>
-        /// Service for resolving URLs within the application.
-        /// </summary>
-        private readonly IUrlService _urlService;
 
         /// <summary>
         /// Access request factory for generating work flows.
@@ -77,8 +67,6 @@ namespace Nato.Cms.App.Web.Controllers
             IMailHandler mailHandler)
             : base(logger, unitOfWork)
         {
-            _urlService = urlService;
-            _mailHandler = mailHandler;
             _membershipService = membershipService;
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
         }
@@ -107,7 +95,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-
                 var accountRepository = UnitOfWork.GetRepository<Account>();
                 var account = accountRepository.Get(id);
                 account.RecieveEmailNotifications = value;
@@ -501,31 +488,18 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult PendingReject(int id)
         {
-            var result = default(ActionResult);
+            var targetAccount = GetRepository<Account>().Get(id);
 
-            var account = GetRepository<Account>().Get(id);
+            var workflow = _accessRequestWorkflowFactory.GetWorkflowForAccount(targetAccount);
+            workflow.CheckInvokerCanRejectAccount(GetCurrentUser());
 
-            if (account == null)
+            var model = new AccountRejectionViewModel
             {
-                result = HttpNotFound();
-            }
-            else if (!UserCanApproveOrRejectAccount(GetCurrentUser(), account) ||
-                     !AccountIsAwaitingApproval(account))
-            {
-                result = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-            else
-            {
-                var model = new AccountRejectionViewModel
-                {
-                    Account = account,
-                    AccountId = account.Id
-                };
+                Account = targetAccount,
+                AccountId = targetAccount.Id
+            };
 
-                result = View("PendingReject", model);
-            }
-
-            return result;
+            return View("PendingReject", model);
         }
 
         /// <summary>
@@ -544,52 +518,27 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var rejectedAccount = GetRepository<Account>().Get(model.AccountId);
+                        var targetAccount = GetRepository<Account>().Get(model.AccountId);
+                        var workflow = _accessRequestWorkflowFactory.GetWorkflowForAccount(targetAccount);
 
-                        if (rejectedAccount == null)
-                        {
-                            throw new EntityNotFoundException();
-                        }
-
-                        var userRejecting = GetCurrentUser();
-
-                        if (!UserCanApproveOrRejectAccount(userRejecting, rejectedAccount) ||
-                            !AccountIsAwaitingApproval(rejectedAccount))
-                        {
-                            throw new UnauthorizedAccessException("Current user cannot reject this account.");
-                        }
-
-                        var email = GetRejectionEmail(rejectedAccount, userRejecting, model.Reason);
-
-                        var rejectedUser = rejectedAccount.User;
-
-                        GetRepository<Account>().Delete(rejectedAccount.Id);
-
-                        if (rejectedUser.AspNetMembershipId == null)
-                        {
-                            GetRepository<User>().Delete(rejectedUser.Id);
-                        }
-
-                        _mailHandler.SendMessage(email);
-
+                        workflow.Reject(GetCurrentUser(), model.Reason);
                         transaction.Commit();
 
                         TempData["RejectionSuccess"] = true;
                         result = RedirectToAction("Pending");
                     }
-                    catch (SmtpException exception)
+                    catch (Exception exception)
                     {
                         transaction.Rollback();
+                        LogExceptionAndAddToModelStateError(exception);
 
-                        Logger.Fatal(exception.Message);
-
-                        TempData["RejectionFailure"] = true;
-                        result = RedirectToAction("PendingReject", new { id = model.AccountId });
-                    }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                        throw;
+                        var targetAccount = GetRepository<Account>().Get(model.AccountId);
+                        model = new AccountRejectionViewModel
+                        {
+                            Account = targetAccount,
+                            AccountId = targetAccount.Id
+                        };
+                        result = View("PendingReject", model);
                     }
                 }
             }
@@ -787,29 +736,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Checks to see if the passed account is awaiting approval from a HoD or Manager.
-        /// </summary>
-        /// <param name="account">The account to check.</param>
-        /// <returns>True if the account is awaiting approval, false otherwise.</returns>
-        private bool AccountIsAwaitingApproval(Account account)
-        {
-            var awaitingApproval = default(bool);
-
-            switch (account.Status)
-            {
-                case AccountStatus.AwaitingApproval:
-                case AccountStatus.AwaitingActivation:
-                    awaitingApproval = true;
-                    break;
-                default:
-                    awaitingApproval = false;
-                    break;
-            }
-
-            return awaitingApproval;
-        }
-
-        /// <summary>
         /// Checks to see if the current user can view the requested users details.
         /// Throws an exception if the user is unauthorised, otherwise does nothing.
         /// </summary>
@@ -934,28 +860,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets the email message to send to the user who's account has been rejected.
-        /// </summary>
-        /// <param name="rejectedAccount">The account being rejected.</param>
-        /// <param name="userRejecting">The user which is performing the rejection.</param>
-        /// <param name="reason">The reason the account has been rejected.</param>
-        /// <returns>MailMessage to send to the user which owns the rejected account.</returns>
-        private MailMessage GetRejectionEmail(Account rejectedAccount, User userRejecting, string reason)
-        {
-            var email = _mailHandler.NewMailMessageFromSystem(
-                rejectedAccount.User.Email,
-                rejectedAccount.User.AdditionalEmail);
-            email.Subject = "CMS Account Rejected";
-            email.Body = string.Format(
-                "Your request for access to the {0} group has been rejected by a group {1}." +
-                " The reason was:" + Environment.NewLine + "{2}",
-                rejectedAccount.Group.Name,
-                userRejecting.GetRoleInGroup(rejectedAccount.Group),
-                reason);
-            return email;
-        }
-
-        /// <summary>
         /// Updates the variables in the passed User using data within the passed User view model.
         /// </summary>
         /// <param name="user">The User to update.</param>
@@ -1018,34 +922,6 @@ namespace Nato.Cms.App.Web.Controllers
             user.Country = country;
 
             return user;
-        }
-
-        /// <summary>
-        /// Checks to see if the currently logged in user has permission to approve or reject the passed account.
-        /// </summary>
-        /// <param name="userRejecting">The user attempting to reject an account.</param>
-        /// <param name="account">The account to check.</param>
-        /// <returns>True if user can approve/reject account, false otherwise.</returns>
-        private bool UserCanApproveOrRejectAccount(User userRejecting, Account account)
-        {
-            var canApproveRejectAccount = false;
-
-            if (account.Status == AccountStatus.AwaitingApproval &&
-                account.Group.UserHasRoleInGroup(userRejecting, AccountRole.HeadOfDelegation))
-            {
-                canApproveRejectAccount = true;
-            }
-            else if (account.Status == AccountStatus.AwaitingActivation &&
-                     account.Group.UserHasRoleInGroup(userRejecting, AccountRole.GroupManager))
-            {
-                canApproveRejectAccount = true;
-            }
-            else if (GetPendingSuperUserActivations(userRejecting).Contains(account))
-            {
-                canApproveRejectAccount = true;
-            }
-
-            return canApproveRejectAccount;
         }
 
         /// <summary>
