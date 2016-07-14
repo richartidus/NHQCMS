@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.PaperViewModel
+﻿@using Nato.Cms.Domain.Models.Enums
+@model Nato.Cms.App.Web.Models.PaperViewModel
 @{
     ViewBag.Title = string.Format("Document Details - {0}", Model.Title);
 }
@@ -48,7 +49,7 @@
 
         <div class="form-horizontal">
             @* Type of Document does not have a DocumentNumber, so only show if type is not Document. *@
-            @if (Model.Type != "Document")
+            @if (Model.PaperType != PaperType.Document)
             {
                 <div class="form-group">
                     <label class="col-sm-2 control-label">Document Number</label>
