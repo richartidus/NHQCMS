@@ -515,10 +515,8 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var item in result)
             {
-                var revisionItem = new RevisionViewModel
+                var revisionItem = new RevisionViewModel(item.Revision)
                 {
-                    Id = item.Id,
-                    FileName = item.Revision.PublishedFile.FullFileName,
                     AddedAtThisMeeting = item.ItemWasAddedAtMeeting(meeting)
                 };
 

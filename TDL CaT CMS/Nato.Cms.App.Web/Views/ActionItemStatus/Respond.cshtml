@@ -187,7 +187,7 @@ else
 
                     var uri = '@Url.Action("ViewRevision", "Documents")';
                     $.each(response, function(key, value) {
-                        var document = '<li><a href="' + uri + "/" + value.Id + '">' + value.FileName + '</a></li>';
+                        var document = '<li><a href="' + uri + "/" + value.Id + '?original=False">' + value.FileName + '</a></li>';
                         if (value.AddedAtThisMeeting) {
                             document = '<strong>' + document + '</strong>';
                         }
