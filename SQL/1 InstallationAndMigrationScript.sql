@@ -1361,6 +1361,13 @@ BEGIN
 
     PRINT 'Done';
 
+    -- Set document number to null for documents which are Document type
+    PRINT 'Setting DocumentNumberBase to NULL for documents with Document type...'
+
+    UPDATE [cms].[dbo].[Document]
+    SET DocumentNumberBase = NULL
+    WHERE [Type_Id] = 3; -- 3 = Document
+
     --clean migration columns to prevent collisisons
     UPDATE [cms].[dbo].[document]
         SET cmdbid = null
