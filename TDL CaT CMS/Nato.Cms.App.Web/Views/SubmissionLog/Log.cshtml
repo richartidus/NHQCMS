@@ -24,7 +24,7 @@ Select a meeting to generate report: @Html.DropDownListFor(m => m.Id, Model.Othe
                     <h3>@documentType.Name</h3>
                 }
 
-                string uri = Url.Action("ViewRevision", "Documents", new { id = revision.Id });
+                string uri = Url.Action("ViewRevision", "Documents", new { id = revision.Id, original = false });
                 <a href="@uri"> @revision.DocumentNumberForRevision</a>
                 <br/>
             }

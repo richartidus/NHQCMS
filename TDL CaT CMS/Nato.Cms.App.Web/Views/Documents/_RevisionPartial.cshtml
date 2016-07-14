@@ -23,13 +23,13 @@
                     <tr>
                         <td>@Html.DisplayFor(m => revision.RevisionNumber)</td>
                         <td>@Html.DisplayFor(m => revision.MeetingNumber)</td>
-                        <td>@Html.DisplayFor(m => revision.Date)</td>
+                        <td>@Html.DisplayFor(m => revision.ApprovedDate)</td>
                         <td>
-                            @if (revision.FileName != null)
+                            @if (revision.PublishedFileName != null)
                             {
-                                @Html.ActionLink(revision.FileName, "ViewRevision", new {id = revision.Id, original = false})
+                                @Html.ActionLink(revision.PublishedFileName, "ViewRevision", new { id = revision.Id, original = false })
                             }
-                            @if (revision.PublishedOriginalFileId != null)
+                            @if (revision.HasPublishedOriginalFile)
                             {
                                 <small>(@Html.ActionLink("View Original", "ViewRevision", new { id = revision.Id, original = true }))</small>
                             }
