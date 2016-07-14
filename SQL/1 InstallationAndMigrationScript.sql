@@ -1352,7 +1352,7 @@ BEGIN
     -- Trim document number from title (WP, IP and PT only)
     PRINT 'Splitting document numbers from titles...';
 
-    UPDATE [dbo].[Document]
+    UPDATE [cms].[dbo].[Document]
     SET DocumentNumberBase = LEFT([Title], 12), -- Left 12 = Document Number
         Title = SUBSTRING(Title, 14, LEN(Title)) -- 14 = Document Title
     WHERE [Type_Id] = 1 -- Working Papers
