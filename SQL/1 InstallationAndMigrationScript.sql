@@ -1350,7 +1350,7 @@ BEGIN
     PRINT 'Done';
 
     -- Trim document number from title (WP, IP and PT only)
-    PRINT 'Splitting document numbers from titles...'
+    PRINT 'Splitting document numbers from titles...';
 
     UPDATE [dbo].[Document]
     SET DocumentNumberBase = LEFT([Title], 12), -- Left 12 = Document Number
@@ -1359,7 +1359,7 @@ BEGIN
         OR [Type_Id] = 2 -- Information Papers
         OR [Type_Id] = 5; -- Presentations
 
-    PRINT 'Done'
+    PRINT 'Done';
 
     --clean migration columns to prevent collisisons
     UPDATE [cms].[dbo].[document]
