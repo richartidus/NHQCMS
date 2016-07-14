@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models
+﻿using Nato.Cms.Domain.Models.Enums;
+
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Represents an IMSTAM document in the CMS
@@ -48,6 +50,11 @@
         /// Gets the sequential number of the IMSTAM document
         /// </summary>
         public int Number { get; private set; }
+
+        /// <summary>
+        /// Gets the <see cref="DocumentType"/> as a <see cref="PaperType"/>.
+        /// </summary>
+        public override PaperType PaperType => PaperType.IMSTAM;
 
         /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.

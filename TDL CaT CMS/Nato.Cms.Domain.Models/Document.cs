@@ -105,6 +105,11 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets the <see cref="DocumentType"/> as a <see cref="PaperType"/>.
+        /// </summary>
+        public abstract PaperType PaperType { get; }
+
+        /// <summary>
         /// Gets the type of document
         /// </summary>
         public virtual DocumentType Type { get; private set; }
