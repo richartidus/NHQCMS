@@ -86,30 +86,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Ensures the New action returns the new form if the save action throws a unique error.
-        /// </summary>
-        [TestMethod]
-        public void SupportStaffNewPostUniqueException_Test()
-        {
-            var participatingEntityRepo = default(Mock<GenericRepository<SupportStaff>>);
-            var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
-            var dbUpdateException =
-                SqlErrorHandler_Tests.GetExceptionWithSqlException((int)SqlErrorCode.UniqueIndexViolation);
-            participatingEntityRepo.Setup(repo => repo.Save(It.IsAny<SupportStaff>())).Throws(dbUpdateException);
-            var supportStaff = new SupportStaffViewModel
-            {
-                Name = "Data Link Support Staff",
-                Abbreviation = "DLSS"
-            };
-
-            var result = controller.New(supportStaff) as ViewResult;
-
-            Assert.AreEqual("New", result.ViewName);
-            Assert.IsInstanceOfType(result.Model, typeof(SupportStaffViewModel));
-            Assert.IsTrue(result.ViewData.ModelState.Count > 0);
-        }
-
-        /// <summary>
         /// Ensures the Update action returns the correct view when the passed ID does exist.
         /// </summary>
         [TestMethod]
