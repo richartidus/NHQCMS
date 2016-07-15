@@ -9,6 +9,27 @@ namespace Nato.Cms.App.Web.Models
     public class SupportStaffViewModel
     {
         /// <summary>
+        /// Initializes a new instance of the <see cref="SupportStaffViewModel"/> class.
+        /// </summary>
+        /// <param name="supportStaff">Entity the model represents.</param>
+        public SupportStaffViewModel(SupportStaff supportStaff)
+        {
+            Id = supportStaff.Id;
+            Name = supportStaff.Name;
+            Abbreviation = supportStaff.Abbreviation;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SupportStaffViewModel"/> class.
+        /// </summary>
+        /// <remarks>
+        /// Parameterless constructor for MVC model binding.
+        /// </remarks>
+        public SupportStaffViewModel()
+        {
+        }
+
+        /// <summary>
         /// Gets or sets the database ID for the <see cref="SupportStaff"/>.
         /// </summary>
         public int Id { get; set; }

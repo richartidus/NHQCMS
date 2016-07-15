@@ -96,8 +96,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var entity = GetRepository<SupportStaff>().Get(id);
-                var viewModel = ConvertToViewModel(entity);
-                result = View("Update", viewModel);
+                result = View("Update", new SupportStaffViewModel(entity));
             }
             catch (EntityNotFoundException)
             {
@@ -146,23 +145,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// Converts a support staff model to a view model.
-        /// </summary>
-        /// <param name="domainModel">The domain model to convert from.</param>
-        /// <returns>View model representation of the passed domain model.</returns>
-        private SupportStaffViewModel ConvertToViewModel(SupportStaff domainModel)
-        {
-            var viewModel = new SupportStaffViewModel
-            {
-                Id = domainModel.Id,
-                Name = domainModel.Name,
-                Abbreviation = domainModel.Abbreviation
-            };
-
-            return viewModel;
         }
     }
 }
