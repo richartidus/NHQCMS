@@ -57,35 +57,19 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude = "Id")] SupportStaffViewModel viewModel)
         {
-            var result = default(ActionResult);
+            ActionResult result = View("New", viewModel);
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var domainModel = ConvertToDomainModel(viewModel);
-                    GetRepository<SupportStaff>().Save(domainModel);
-
+                    _supportStaffService.Save(viewModel.ToDomainModel());
                     result = RedirectToAction("Index");
                 }
-                catch (DbUpdateException ex)
+                catch (ModelInvalidException modelInvalidException)
                 {
-                    if (SqlErrorHandler.CheckForUniqueError(ex))
-                    {
-                        ModelState.AddModelError(
-                            string.Empty,
-                            "One or more fields contain a value that is already used within the system.");
-                        result = View("New", viewModel);
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    ModelState.AddModelErrors(modelInvalidException.ModelErrors);
                 }
-            }
-            else
-            {
-                result = View("New", viewModel);
             }
 
             return result;
