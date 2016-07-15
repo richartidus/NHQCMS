@@ -113,7 +113,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var entity = ConvertToDomainModel(viewModel);
+                    var entity = viewModel.ToDomainModel();
                     GetRepository<SupportStaff>().Save(entity);
                     result = RedirectToAction("Index");
                 }
@@ -138,21 +138,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// Converts a support staff view model to a domain model.
-        /// </summary>
-        /// <param name="viewModel">The view model to convert from.</param>
-        /// <returns>Domain model for the passed view model.</returns>
-        private SupportStaff ConvertToDomainModel(SupportStaffViewModel viewModel)
-        {
-            var domainModel = new SupportStaff(viewModel.Name, viewModel.Id)
-            {
-                Abbreviation = viewModel.Abbreviation
-            };
-
-            return domainModel;
         }
 
         /// <summary>
