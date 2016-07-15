@@ -25,6 +25,12 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         }
 
         /// <summary>
+        /// Gets <see cref="GenericRepository{SupportStaff}"/> from the <see cref="_unitOfWork"/> field.
+        /// </summary>
+        private GenericRepository<SupportStaff> SupportStaffRepository =>
+            _unitOfWork.GetRepository<SupportStaff>();
+
+        /// <summary>
         /// Get all the Support Staff that do not have an association to a Group.
         /// </summary>
         /// <returns>List of Support Staff that do not have an association to a Group.</returns>
@@ -32,7 +38,7 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         {
             var supportStaffWithGroups = GetSupportStaffWithGroups();
 
-            var supportStaffWithoutGroups = _unitOfWork.GetRepository<SupportStaff>()
+            var supportStaffWithoutGroups = SupportStaffRepository
                 .Get()
                 .Where(supportStaff => !supportStaffWithGroups.Any(group => group.Id == supportStaff.Id))
                 .ToList();
