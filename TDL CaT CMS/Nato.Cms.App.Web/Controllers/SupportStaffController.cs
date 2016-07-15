@@ -1,10 +1,13 @@
 ﻿using System.Data.Entity.Infrastructure;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.Exceptions;
+using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -20,6 +23,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly SupportStaffService _supportStaffService;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SupportStaffController"/> class.
+        /// </summary>
+        /// <param name="logger"><see cref="ILogger"/> to write log messages to.</param>
+        /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for data access.</param>
         public SupportStaffController(
             ILogger logger,
             UnitOfWork unitOfWork)
