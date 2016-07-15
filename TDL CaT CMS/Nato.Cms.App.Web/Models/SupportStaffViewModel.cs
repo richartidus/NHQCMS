@@ -4,17 +4,17 @@ using Nato.Cms.Domain.Models;
 namespace Nato.Cms.App.Web.Models
 {
     /// <summary>
-    /// View model for the SupportStaff model.
+    /// View model for <see cref="SupportStaff"/>.
     /// </summary>
     public class SupportStaffViewModel
     {
         /// <summary>
-        /// Database ID for the SupportStaff.
+        /// Gets or sets the database ID for the <see cref="SupportStaff"/>.
         /// </summary>
         public int Id { get; set; }
 
         /// <summary>
-        /// Name of the Support Staff group.
+        /// Gets or sets the name of the <see cref="SupportStaff"/>.
         /// </summary>
         [Required]
         [MaxLength(NatoWorkingStructureEntity.NameMaxLength, ErrorMessage = "Name cannot exceed {1} characters.")]
@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// Abbreviation for the Support Staff group.
+        /// Gets or sets the abbreviation for the <see cref="SupportStaff"/>.
         /// </summary>
         [Required]
         [StringLength(SupportStaff.AbbreviationLength, ErrorMessage = "Abbreviation cannot exceed {1} characters.")]
