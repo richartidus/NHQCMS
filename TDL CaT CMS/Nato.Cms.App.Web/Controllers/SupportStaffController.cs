@@ -71,7 +71,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    _supportStaffService.Save(viewModel.ToDomainModel());
+                    _supportStaffService.Save(viewModel.ToDomainModel(), GetSharePointContext());
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException modelInvalidException)

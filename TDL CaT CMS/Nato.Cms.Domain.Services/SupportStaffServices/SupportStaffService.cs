@@ -1,8 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.Exceptions;
+using Nato.Cms.Domain.Services.SharePointServices;
+using Group = Nato.Cms.Domain.Models.Group;
 
 namespace Nato.Cms.Domain.Services.SupportStaffServices
 {
@@ -78,10 +82,27 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         /// Saves changes to a new or modified <see cref="SupportStaff"/> to the repository.
         /// </summary>
         /// <param name="supportStaff">The new or modified entity.</param>
-        public void Save(SupportStaff supportStaff)
+        public void Save(SupportStaff supportStaff, ClientContext clientContext)
         {
             ValidateModel(supportStaff);
-            SupportStaffRepository.Save(supportStaff);
+
+            using (var transaction = SupportStaffRepository.BeginTransaction())
+            {
+                try
+                {
+                    SupportStaffRepository.Save(supportStaff);
+
+                    var sharePointWebService = new SharePointWebService(clientContext);
+                    sharePointWebService.CreateDocumentOwnerWeb(supportStaff);
+
+                    transaction.Commit();
+                }
+                catch (Exception)
+                {
+                    transaction.Rollback();
+                    throw;
+                }
+            }
         }
 
         /// <summary>

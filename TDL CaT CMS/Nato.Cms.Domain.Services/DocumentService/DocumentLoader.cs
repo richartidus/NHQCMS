@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using CmsGroup = Nato.Cms.Domain.Models.Group;
@@ -151,7 +152,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 "{0}/{1}/{2}/{3}/{4}",
                 m_context.Web.ServerRelativeUrl,
                 SharePointHelper.GetUrlOfString(
-                    SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType())),
+                    SharePointWebService.GetDocumentOwnerContainerTitle(documentOwner.GetType())),
                 SharePointHelper.GetUrlOfString(documentOwner.Name),
                 SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetDraftListTitle(revision)),
                 SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName));

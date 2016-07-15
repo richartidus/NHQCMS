@@ -1,0 +1,130 @@
+﻿using System;
+using System.Linq;
+using Microsoft.SharePoint.Client;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.SharePointServices.Exceptions;
+using Nato.Cms.SharePoint;
+
+namespace Nato.Cms.Domain.Services.SharePointServices
+{
+    /// <summary>
+    /// Service for working with SharePoint webs.
+    /// </summary>
+    public class SharePointWebService
+    {
+        /// <summary>
+        /// Context to use when communicating with SharePoint.
+        /// </summary>
+        private readonly ClientContext _sharePointContext;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SharePointWebService"/> class.
+        /// </summary>
+        /// <param name="sharePointContext">Context to use when communicating with SharePoint.</param>
+        public SharePointWebService(ClientContext sharePointContext)
+        {
+            _sharePointContext = sharePointContext;
+        }
+
+        /// <summary>
+        /// Creates a <see cref="Web"/> for the provided <see cref="DocumentOwner"/>.
+        /// </summary>
+        /// <param name="documentOwner">Owner to create web for.</param>
+        /// <returns>The created <see cref="Web"/>.</returns>
+        public Web CreateDocumentOwnerWeb(DocumentOwner documentOwner)
+        {
+            // Get container the new Web will be added to.
+            var containerWeb = GetContainerWeb(documentOwner.GetType());
+            _sharePointContext.Load(containerWeb, web => web.Webs);
+            _sharePointContext.ExecuteQuery();
+
+            // Make sure Web doesn't already exist.
+            if (containerWeb.Webs.Any(web => web.Title == documentOwner.Name))
+            {
+                throw new DocumentOwnerWebExistsException(documentOwner.Name);
+            }
+
+            // Define how the new SharePoint Web should be.
+            var webCreationInformation = new WebCreationInformation
+            {
+                Title = documentOwner.Name,
+                Description = $"Site for {documentOwner.Name} draft documents within the NATO CMS application.",
+                WebTemplate = SharePointSiteDefinitions.CONFIGURATION_SITE_COLLECTION,
+                Url = SharePointHelper.GetUrlOfString(documentOwner.Name),
+                UseSamePermissionsAsParentSite = true
+            };
+
+            // Add the Web to the container site and ExecuteQuery to commit the new Web.
+            var createdWeb = containerWeb.Webs.Add(webCreationInformation);
+            _sharePointContext.ExecuteQuery();
+
+            // If null the creation failed; throw exception.
+            if (createdWeb == null)
+            {
+                throw new WebCreationException(webCreationInformation.Title);
+            }
+
+            return createdWeb;
+        }
+
+        /// <summary>
+        /// Gets the <see cref="Web"/> for a <see cref="DocumentOwner"/>.
+        /// </summary>
+        /// <param name="documentOwner"><see cref="DocumentOwner"/> to get the web for.</param>
+        /// <returns>The web for the <see cref="DocumentOwner"/>.</returns>
+        public Web GetDocumentOwnerWeb(DocumentOwner documentOwner)
+        {
+            var containerWeb = GetContainerWeb(documentOwner.GetType());
+
+            _sharePointContext.Load(containerWeb, web => web.Webs);
+            _sharePointContext.ExecuteQuery();
+
+            return containerWeb.Webs.First(web => web.Title == documentOwner.Name);
+        }
+
+        /// <summary>
+        /// Gets the container <see cref="Web"/> for a specific type of <see cref="DocumentOwner"/>.
+        /// </summary>
+        /// <param name="entityType">Type of the <see cref="DocumentOwner"/> to get the container of.</param>
+        /// <returns>Container <see cref="Web"/> for provided type.</returns>
+        private Web GetContainerWeb(Type entityType)
+        {
+            var containerWebs = _sharePointContext.Web.Webs;
+
+            _sharePointContext.Load(containerWebs);
+            _sharePointContext.ExecuteQuery();
+
+            return containerWebs.First(web => web.Title == GetDocumentOwnerContainerTitle(entityType));
+        }
+
+        /// <summary>
+        /// Gets the title of the container <see cref="Web"/> for the passed <see cref="DocumentOwner"/> type.
+        /// </summary>
+        /// <param name="ownerType">Type of <see cref="DocumentOwner"/> to get the SharePoint web title of.</param>
+        /// <returns>The title of the container <see cref="Web"/> for the entity.</returns>
+        public static string GetDocumentOwnerContainerTitle(Type ownerType)
+        {
+            if (ownerType.IsSubclassOf(typeof(DocumentOwner)) == false)
+            {
+                throw new ArgumentException($"Type must be a child of {nameof(DocumentOwner)}.");
+            }
+
+            if (ownerType == typeof(Nation) || ownerType.BaseType == typeof(Nation))
+            {
+                return "Nations";
+            }
+
+            if (ownerType == typeof(SupportStaff) || ownerType.BaseType == typeof(SupportStaff))
+            {
+                return "Support Staffs";
+            }
+
+            if (ownerType == typeof(NatoBody) || ownerType.BaseType == typeof(NatoBody))
+            {
+                return "NATO Bodies";
+            }
+
+            throw new NotImplementedException($"Getting container site name for '{ownerType}' is not implemented.");
+        }
+    }
+}
