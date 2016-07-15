@@ -1,7 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.Exceptions;
 
 namespace Nato.Cms.Domain.Services.SupportStaffServices
 {
@@ -71,6 +72,79 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         public bool SupportStaffIsAssignedToGroup(Group group, SupportStaff supportStaff)
         {
             return group != null && group.SupportStaff.Id == supportStaff.Id;
+        }
+
+        /// <summary>
+        /// Saves changes to a new or modified <see cref="SupportStaff"/> to the repository.
+        /// </summary>
+        /// <param name="supportStaff">The new or modified entity.</param>
+        public void Save(SupportStaff supportStaff)
+        {
+            ValidateModel(supportStaff);
+            SupportStaffRepository.Save(supportStaff);
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="SupportStaff"/> is in a valid state to be committed
+        /// to a data store.
+        /// </summary>
+        /// <param name="supportStaff">The entity to validate.</param>
+        private void ValidateModel(SupportStaff supportStaff)
+        {
+            var modelErrors = new Dictionary<string, string>();
+
+            if (DuplicateNameExists(supportStaff))
+            {
+                modelErrors.Add(
+                    nameof(supportStaff.Name),
+                    $"The {nameof(supportStaff.Name)} '{supportStaff.Name}' already exists.");
+            }
+
+            if (DuplicateAbbreviationExists(supportStaff))
+            {
+                modelErrors.Add(
+                    nameof(supportStaff.Name),
+                    $"The {nameof(supportStaff.Abbreviation)} '{supportStaff.Abbreviation}' already exists.");
+            }
+
+            if (modelErrors.Any())
+            {
+                throw new ModelInvalidException(modelErrors);
+            }
+        }
+
+        /// <summary>
+        /// Checks if the <see cref="NatoWorkingStructureEntity.Name"/> is unique within the data store.
+        /// </summary>
+        /// <param name="modifiedSupportStaff">The <see cref="SupportStaff"/> with the name to check for.</param>
+        /// <returns>True if there is already a usage of the name, false otherwise.</returns>
+        private bool DuplicateNameExists(SupportStaff modifiedSupportStaff)
+        {
+            // Check for any existing entity with same name.
+            // Ignores the current entity (using Id) since it is allowed the same name.
+            return SupportStaffRepository
+                .Get(existingSupportStaff =>
+                    existingSupportStaff.Id != modifiedSupportStaff.Id
+                    && existingSupportStaff.Name == modifiedSupportStaff.Name,
+                    true)
+                .Any();
+        }
+
+        /// <summary>
+        /// Checks if the <see cref="DocumentOwner.Abbreviation"/> is unique within the data store.
+        /// </summary>
+        /// <param name="modifiedSupportStaff">The <see cref="SupportStaff"/> with the abbreviation to check for.</param>
+        /// <returns>True if there is already a usage of the abbreviation, false otherwise.</returns>
+        private bool DuplicateAbbreviationExists(SupportStaff modifiedSupportStaff)
+        {
+            // Check for any existing entity with same abbreviation.
+            // Ignores the current entity (using Id) since it is allowed the same abbreviation.
+            return SupportStaffRepository
+                .Get(existingSupportStaff =>
+                    existingSupportStaff.Id != modifiedSupportStaff.Id
+                    && existingSupportStaff.Abbreviation == modifiedSupportStaff.Abbreviation,
+                    true)
+                .Any();
         }
     }
 }
