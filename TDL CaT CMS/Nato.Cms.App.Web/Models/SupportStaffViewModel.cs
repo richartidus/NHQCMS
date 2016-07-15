@@ -32,5 +32,14 @@ namespace Nato.Cms.App.Web.Models
             SupportStaff.AbbreviationCharactersRegex,
             ErrorMessage = "Abbreviation can only contain upper case characters and numbers.")]
         public string Abbreviation { get; set; }
+
+        /// <summary>
+        /// Converts the view model to a <see cref="SupportStaff"/> domain model.
+        /// </summary>
+        /// <returns>Domain model representation of view model.</returns>
+        public SupportStaff ToDomainModel()
+        {
+            return new SupportStaff(Name, Abbreviation, Id);
+        }
     }
 }
