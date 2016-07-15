@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -222,17 +223,26 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                try
+                using (var transaction = UnitOfWork.GetRepository<Nation>().BeginTransaction())
                 {
-                    CheckForNameCollisions(model);
-                    var entity = ConvertToDomainModel(model);
-                    GetRepository<Nation>().Save(entity);
-                    view = PrepareNewActionSuccessRedirect(model);
-                }
-                catch (Exception ex)
-                {
-                    view = PrepareNewView(model);
-                    ModelState.AddModelError(string.Empty, ex.Message);
+                    try
+                    {
+                        CheckForNameCollisions(model);
+                        var entity = ConvertToDomainModel(model);
+                        GetRepository<Nation>().Save(entity);
+
+                        var sharePointWebService = new SharePointWebService(GetSharePointContext());
+                        sharePointWebService.CreateDocumentOwnerWeb(entity);
+
+                        transaction.Commit();
+                        view = PrepareNewActionSuccessRedirect(model);
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+                        view = PrepareNewView(model);
+                        ModelState.AddModelError(string.Empty, ex.Message);
+                    }
                 }
             }
             else
