@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         {
             var supportStaffWithGroups = _unitOfWork.GetRepository<Group>()
                 .Get()
-                .Select(group => new SupportStaff(group.SupportStaff.Name, group.SupportStaff.Id));
+                .Select(group => new SupportStaff(group.SupportStaff.Name, group.SupportStaff.Abbreviation, group.SupportStaff.Id));
 
             return supportStaffWithGroups;
         }

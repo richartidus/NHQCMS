@@ -140,7 +140,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
         public void SupportStaffGroupHasGroupManager_GivenGroupWithGroupManager_ReturnsTrue()
         {
             var mockUnitOfWork = new Mock<UnitOfWork>();
-            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var supportStaff = new SupportStaff("Test Support Staff", "TSS", 1);
             var group = new CapabilityTeam("Test Group", 1) { SupportStaff = supportStaff };
             var groups = new List<Group>
             {
@@ -175,7 +175,7 @@ namespace Nato.Cms.Domain.Services.Tests.RequestAccessService
         public void SupportStaffGroupHasManager_GivenGroupWithoutGroupManager_ReturnsFalse()
         {
             var mockUnitOfWork = new Mock<UnitOfWork>();
-            var supportStaff = new SupportStaff("Test Support Staff", 1);
+            var supportStaff = new SupportStaff("Test Support Staff", "TSS", 1);
             var group = new CapabilityTeam("Test Group", 1) { SupportStaff = supportStaff };
             var groups = new List<Group>
             {

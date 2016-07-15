@@ -17,9 +17,9 @@ namespace Nato.Cms.App.Web.Models
         /// Name of the Support Staff group.
         /// </summary>
         [Required]
-        [MaxLength(NatoWorkingStructureEntity.NAME_MAX_LENGTH, ErrorMessage = "Name cannot exceed {1} characters.")]
+        [MaxLength(NatoWorkingStructureEntity.NameMaxLength, ErrorMessage = "Name cannot exceed {1} characters.")]
         [RegularExpression(
-            SupportStaff.ValidNameCharactersRegularExpression,
+            SupportStaff.NameCharactersRegex,
             ErrorMessage = "Name can only contain letters, numbers, spaces, /, - and &.")]
         public string Name { get; set; }
 
@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [StringLength(SupportStaff.AbbreviationLength, ErrorMessage = "Abbreviation cannot exceed {1} characters.")]
         [RegularExpression(
-            SupportStaff.ValidAbbreviationCharactersRegularExpression,
+            SupportStaff.AbbreviationCharactersRegex,
             ErrorMessage = "Abbreviation can only contain upper case characters and numbers.")]
         public string Abbreviation { get; set; }
     }
