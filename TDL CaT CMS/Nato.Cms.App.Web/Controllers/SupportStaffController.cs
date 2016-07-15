@@ -15,11 +15,17 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class SupportStaffController : CmsController
     {
+        /// <summary>
+        /// Service to work with <see cref="SupportStaff"/>.
+        /// </summary>
+        private readonly SupportStaffService _supportStaffService;
+
         public SupportStaffController(
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _supportStaffService = new SupportStaffService(unitOfWork);
         }
 
         /// <summary>
