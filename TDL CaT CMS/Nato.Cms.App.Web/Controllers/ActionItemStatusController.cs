@@ -343,6 +343,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Deadline = meetingActionItem.Deadline.ToShortDateString(),
                     ExemptActionees = excludedNations.ToList(),
                     IncludedActionees = includedNations.ToList(),
+                    IncludeAll = meetingActionItem.All,
                     MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
                     SilenceProcedure = meetingActionItem.SilenceProcedure,
                     NationsAndSCs = meetingActionItem.All,
@@ -469,7 +470,8 @@ namespace Nato.Cms.App.Web.Controllers
             var userParticipatingEntity = GetCurrentUser().GetParticipatingEntity();
             actionItemListViewModel.ActionItems = actionItemListViewModel.ActionItems
                 .Where(actionItem => actionItem.IncludedActionees.Any(actionee => actionee.Id == userParticipatingEntity.Id)
-                || actionItem.ExemptActionees.Any(actionee => actionee.Id == userParticipatingEntity.Id));
+                || actionItem.ExemptActionees.Any(actionee => actionee.Id == userParticipatingEntity.Id)
+                || actionItem.IncludeAll);
 
             if (currentMeeting != null)
             {
