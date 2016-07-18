@@ -7,7 +7,6 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
 {
@@ -33,7 +32,7 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
             var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groupsWithSupportStaff);
             mockUnitOfWork.RegisterMockRepository(supportStaffRepo.Object);
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
-            var supportStaffService = new SupportStaffService(mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var supportStaffService = new SupportStaffService(mockUnitOfWork.Object);
 
             var supportStaffWithoutGroups = supportStaffService.GetSupportStaffWithoutGroups();
 
@@ -54,7 +53,7 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
             supportStaffs.Add(supportStaffWithGroup);
             var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(groupsWithSupportStaff);
             mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
-            var supportStaffHelper = new SupportStaffService(mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
+            var supportStaffHelper = new SupportStaffService(mockUnitOfWork.Object);
 
             var supportStaffsWithGroups = supportStaffHelper.GetSupportStaffWithGroups();
 
@@ -69,7 +68,7 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
         [TestMethod]
         public void SupportStaffIsAssignedToGroup_Assigned_True()
         {
-            var supportStaffService = new SupportStaffService(null, MockObject.Get<ISharePointWebService>());
+            var supportStaffService = new SupportStaffService(null);
             var supportStaff = new SupportStaff("Test Support Staff", "TSS", 1);
             var group = new CapabilityTeam("Test Group", 1)
             {
@@ -86,7 +85,7 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
         [TestMethod]
         public void SupportStaffIsAssignedToGroup_NotAssigned_False()
         {
-            var supportStaffService = new SupportStaffService(null, MockObject.Get<ISharePointWebService>());
+            var supportStaffService = new SupportStaffService(null);
             var supportStaff = new SupportStaff("Test Support Staff", "TSS", 1);
             var group = new CapabilityTeam("Test Group", 1)
             {
@@ -103,7 +102,7 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
         [TestMethod]
         public void SupportStaffIsAssignedToGroup_NullGroup_False()
         {
-            var supportStaffService = new SupportStaffService(null, MockObject.Get<ISharePointWebService>());
+            var supportStaffService = new SupportStaffService(null);
             var supportStaff = new SupportStaff("Test Support Staff", "TSS");
 
             Assert.IsFalse(supportStaffService.SupportStaffIsAssignedToGroup(null, supportStaff));

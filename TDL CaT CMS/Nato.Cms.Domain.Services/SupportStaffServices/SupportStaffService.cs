@@ -82,7 +82,8 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         /// Saves changes to a new or modified <see cref="SupportStaff"/> to the repository.
         /// </summary>
         /// <param name="supportStaff">The new or modified entity.</param>
-        public void Save(SupportStaff supportStaff, ClientContext clientContext)
+        /// <param name="sharePointWebService">Service for working with SharePoint <see cref="Web"/>s.</param>
+        public void Save(SupportStaff supportStaff, ISharePointWebService sharePointWebService)
         {
             ValidateModel(supportStaff);
 
@@ -91,8 +92,6 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
                 try
                 {
                     SupportStaffRepository.Save(supportStaff);
-
-                    var sharePointWebService = new SharePointWebService(clientContext);
                     sharePointWebService.CreateDocumentOwnerWeb(supportStaff);
 
                     transaction.Commit();

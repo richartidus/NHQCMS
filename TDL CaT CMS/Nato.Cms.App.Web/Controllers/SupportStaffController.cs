@@ -20,6 +20,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class SupportStaffController : CmsController
     {
         /// <summary>
+        /// Service for working with SharePoint <see cref="Web"/>s.
+        /// </summary>
+        private readonly ISharePointWebService _sharePointWebService;
+
+        /// <summary>
         /// Service to work with <see cref="SupportStaff"/>.
         /// </summary>
         private readonly SupportStaffService _supportStaffService;
@@ -29,13 +34,15 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger"><see cref="ILogger"/> to write log messages to.</param>
         /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for data access.</param>
+        /// <param name="sharePointWebService">Service for working with SharePoint <see cref="Web"/>s.</param>
         public SupportStaffController(
             ILogger logger,
             UnitOfWork unitOfWork,
             ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
-            _supportStaffService = new SupportStaffService(unitOfWork, sharePointWebService);
+            _sharePointWebService = sharePointWebService;
+            _supportStaffService = new SupportStaffService(unitOfWork);
         }
 
         /// <summary>
@@ -73,7 +80,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    _supportStaffService.Save(viewModel.ToDomainModel());
+                    _supportStaffService.Save(viewModel.ToDomainModel(), _sharePointWebService);
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException modelInvalidException)
