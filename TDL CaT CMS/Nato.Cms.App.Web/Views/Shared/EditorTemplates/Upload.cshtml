@@ -4,6 +4,7 @@
     tagBuilder.MergeAttribute("id", Html.IdForModel().ToString());
     tagBuilder.MergeAttribute("name", Html.IdForModel().ToString());
     tagBuilder.MergeAttribute("type", "file");
+    tagBuilder.AddCssClass("no-max-width");
     tagBuilder.MergeAttributes(HtmlHelper.AnonymousObjectToHtmlAttributes(ViewData["htmlAttributes"]), true);
 }
 
