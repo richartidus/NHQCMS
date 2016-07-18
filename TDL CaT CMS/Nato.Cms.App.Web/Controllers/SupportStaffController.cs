@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.Exceptions;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Logging;
 
@@ -30,10 +31,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for data access.</param>
         public SupportStaffController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
-            _supportStaffService = new SupportStaffService(unitOfWork);
+            _supportStaffService = new SupportStaffService(unitOfWork, sharePointWebService);
         }
 
         /// <summary>
@@ -71,7 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    _supportStaffService.Save(viewModel.ToDomainModel(), GetSharePointContext());
+                    _supportStaffService.Save(viewModel.ToDomainModel());
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException modelInvalidException)

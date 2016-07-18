@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -52,7 +53,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void SupportStaffNewPostValid_Test()
         {
-            var participatingEntityRepo = default(Mock<GenericRepository<SupportStaff>>);
+            var participatingEntityRepo = RepositoryMockingHelpers.GetEmptyMockedRepository<GenericRepository<SupportStaff>, SupportStaff>();
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
 
             var supportStaff = new SupportStaffViewModel
@@ -196,7 +197,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repositoryMocker.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
             var controller = new SupportStaffController(
                 MockObject.Get<ILogger>(),
-                repositoryMocker.Object);
+                repositoryMocker.Object,
+                MockObject.Get<ISharePointWebService>());
 
             return controller;
         }
@@ -215,7 +217,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repositoryMocker.RegisterMockRepository(participatingRepo.Object);
             var controller = new SupportStaffController(
                 MockObject.Get<ILogger>(),
-                repositoryMocker.Object);
+                repositoryMocker.Object,
+                MockObject.Get<ISharePointWebService>());
 
             return controller;
         }

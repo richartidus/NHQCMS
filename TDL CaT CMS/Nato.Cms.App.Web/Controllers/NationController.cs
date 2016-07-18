@@ -20,15 +20,22 @@ namespace Nato.Cms.App.Web.Controllers
     public class NationController : CmsController
     {
         /// <summary>
+        /// Service for working with SharePoint <see cref="Web"/>.
+        /// </summary>
+        private readonly ISharePointWebService _sharePointWebService;
+
+        /// <summary>
         /// Has this been disposed
         /// </summary>
         private bool m_disposed;
 
         public NationController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
+            _sharePointWebService = sharePointWebService;
         }
 
         /// <summary>
@@ -231,8 +238,7 @@ namespace Nato.Cms.App.Web.Controllers
                         var entity = ConvertToDomainModel(model);
                         GetRepository<Nation>().Save(entity);
 
-                        var sharePointWebService = new SharePointWebService(GetSharePointContext());
-                        sharePointWebService.CreateDocumentOwnerWeb(entity);
+                        _sharePointWebService.CreateDocumentOwnerWeb(entity);
 
                         transaction.Commit();
                         view = PrepareNewActionSuccessRedirect(model);

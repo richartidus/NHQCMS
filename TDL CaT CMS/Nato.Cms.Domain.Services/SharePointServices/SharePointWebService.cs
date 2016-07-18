@@ -10,7 +10,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices
     /// <summary>
     /// Service for working with SharePoint webs.
     /// </summary>
-    public class SharePointWebService
+    public class SharePointWebService : ISharePointWebService
     {
         /// <summary>
         /// Context to use when communicating with SharePoint.

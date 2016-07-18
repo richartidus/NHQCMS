@@ -17,6 +17,7 @@ using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.GroupServices;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
@@ -66,11 +67,12 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork,
             IUrlService urlService,
             IMailHandler mailHandler,
-            INotificationService notificationService)
+            INotificationService notificationService,
+            ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
             _notificationService = notificationService;
-            _supportStaffService = new SupportStaffService(unitOfWork);
+            _supportStaffService = new SupportStaffService(unitOfWork, sharePointWebService);
             _groupService = new GroupService(unitOfWork);
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
         }
