@@ -538,7 +538,6 @@ input[type="checkbox"].input-validation-error {
 
 .no-max-width {
     max-width: none;
-    width: 100%;
 }
 
 .no-resize {
@@ -551,4 +550,8 @@ div.checkbox label {
 
 .inline-block {
     display: inline-block;
+}
+
+input[type=file] {
+    width: 100%;
 }
