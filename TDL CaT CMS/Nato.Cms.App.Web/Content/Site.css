@@ -529,10 +529,6 @@ input[type="checkbox"].input-validation-error {
     background-color: black !important;
 }
 
-.no-max-width {
-    max-width: none;
-}
-
 .no-resize {
     resize: none;
 }
