@@ -17,7 +17,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
                     @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
                     @Html.ValidationMessageFor(model => model.Name)
                 </div>
@@ -25,7 +25,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.FullName, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
                     @Html.TextBoxFor(model => model.FullName, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.FullName)
                 </div>
@@ -33,7 +33,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.ParentId, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
                     @Html.DropDownListFor(model => model.ParentId, Model.AvailableParentGroups, string.Empty, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.ParentId)
                 </div>
@@ -41,7 +41,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.GroupType, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
 
                     @Html.EnumDropDownListFor(model => model.GroupType, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.GroupType)
@@ -50,7 +50,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.DocumentPrefix, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
 
                     @Html.TextBoxFor(model => model.DocumentPrefix, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.DocumentPrefix)
@@ -59,14 +59,14 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.SupportStaffId, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
                     @Html.DropDownListFor(model => model.SupportStaffId, Model.AvailableSupportStaffs, string.Empty, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.SupportStaffId)
                 </div>
             </div>
 
             <div class="form-group">
-                <div class="col-md-offset-2 col-md-10">
+                <div class="col-md-offset-2 col-md-3">
                     <button type="submit" data-initial="Update" class="btn btn-primary">Update</button>
                 </div>
             </div>
