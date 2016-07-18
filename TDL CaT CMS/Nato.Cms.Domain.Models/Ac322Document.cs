@@ -82,6 +82,11 @@ namespace Nato.Cms.Domain.Models
         public Ac322DocumentSubType SubType { get; private set; }
 
         /// <summary>
+        /// Gets the <see cref="DocumentType"/> as a <see cref="PaperType"/>.
+        /// </summary>
+        public override PaperType PaperType => PaperType.AC322;
+
+        /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.
         /// </summary>
         /// <param name="user">User to determine whether can start a collaboration on the document.</param>

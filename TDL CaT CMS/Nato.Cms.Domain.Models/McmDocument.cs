@@ -1,4 +1,5 @@
 ﻿using System;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -88,6 +89,11 @@ namespace Nato.Cms.Domain.Models
                 _tteNumber = value;
             }
         }
+
+        /// <summary>
+        /// Gets the <see cref="DocumentType"/> as a <see cref="PaperType"/>.
+        /// </summary>
+        public override PaperType PaperType => PaperType.MCM;
 
         /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.

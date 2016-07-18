@@ -695,12 +695,12 @@ namespace Nato.Cms.App.Web.Controllers
 
                 result = View("NewRevision", viewModel);
             }
-            catch (CannotReviseDocumentException)
+            catch (CannotReviseDocumentException exception)
             {
                 var errorView = new ErrorAlertView
                 {
                     Title = "Document Not Revisable",
-                    Message = "The document already has a document in the draft/pending process."
+                    Message = exception.Message
                 };
                 result = errorView.ErrorViewResult;
             }

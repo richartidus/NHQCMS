@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models.Enums;
+﻿using System;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Extensions;
 
@@ -32,6 +33,37 @@ namespace Nato.Cms.Domain.Models
         protected Paper()
             : base()
         {
+        }
+
+        /// <summary>
+        /// Gets the <see cref="DocumentType"/> as a <see cref="PaperType"/>.
+        /// </summary>
+        public override PaperType PaperType
+        {
+            get
+            {
+                var paperType = default(PaperType);
+
+                switch (Type.Name)
+                {
+                    case "Working Paper":
+                        paperType = PaperType.WorkingPaper;
+                        break;
+                    case "Information Paper":
+                        paperType = PaperType.InformationPaper;
+                        break;
+                    case "Document":
+                        paperType = PaperType.Document;
+                        break;
+                    case "Presentation":
+                        paperType = PaperType.Presentation;
+                        break;
+                    default:
+                        throw new NotImplementedException($"{typeof(DocumentType)} with name '{Type.Name}' not implemented.");
+                }
+
+                return paperType;
+            }
         }
 
         /// <summary>
@@ -124,13 +156,59 @@ namespace Nato.Cms.Domain.Models
         protected override string GetDocumentNumberForRevision(int revisionNumber)
         {
             string documentNumber;
-            if (revisionNumber > 0)
+
+            if (PaperType == PaperType.Document)
             {
-                documentNumber = string.Format("{0}-R{1}-{2}", DocumentNumberBase, revisionNumber, Title);
+                documentNumber = GetDocumentTypeDocumentNumberForRevision(revisionNumber);
             }
             else
             {
-                documentNumber = string.Format("{0}-{1}", DocumentNumberBase, Title);
+                documentNumber = GetNumberedTypeDocumentNumberForRevision(revisionNumber);
+            }
+
+            return documentNumber;
+        }
+
+        /// <summary>
+        /// Gets the <see cref="GetDocumentNumberForRevision"/> for a document with a <see cref="Document.Type"/> of document.
+        /// </summary>
+        /// <param name="revisionNumber">Revision number.</param>
+        /// <returns>Document number.</returns>
+        /// <remarks>
+        /// Document type documents do not have a document number, so only use title.
+        /// </remarks>
+        private string GetDocumentTypeDocumentNumberForRevision(int revisionNumber)
+        {
+            string documentNumber;
+
+            if (revisionNumber > 0)
+            {
+                documentNumber = $"R{revisionNumber}-{Title}";
+            }
+            else
+            {
+                documentNumber = Title;
+            }
+
+            return documentNumber;
+        }
+
+        /// <summary>
+        /// Gets the <see cref="GetDocumentNumberForRevision"/> for a document with a <see cref="Document.Type"/> that has a document number.
+        /// </summary>
+        /// <param name="revisionNumber">Revision number.</param>
+        /// <returns>Document number.</returns>
+        private string GetNumberedTypeDocumentNumberForRevision(int revisionNumber)
+        {
+            string documentNumber;
+
+            if (revisionNumber > 0)
+            {
+                documentNumber = $"{DocumentNumberBase}-R{revisionNumber}-{Title}";
+            }
+            else
+            {
+                documentNumber = $"{DocumentNumberBase}-{Title}";
             }
 
             return documentNumber;
@@ -144,19 +222,6 @@ namespace Nato.Cms.Domain.Models
         private bool NewRevisionMeetingSameAsRevisionZero(Meeting meetingToBeRaisedAt)
         {
             return meetingToBeRaisedAt.Equals(GetRevision(0).Meeting);
-        }
-
-        /// <summary>
-        /// Returns whether the paper is a migrated paper.
-        /// </summary>
-        /// <returns>Boolean value indicating whether the paper is a migrated paper.</returns>
-        /// <remarks>
-        /// Old CMDB documents migrated into the CMS have the title set to the document number.
-        /// If they're equal it's an old document.
-        /// </remarks>
-        private bool IsMigratedPaper()
-        {
-            return Title == DocumentNumberBase;
         }
     }
 }

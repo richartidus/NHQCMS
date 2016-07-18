@@ -1352,7 +1352,7 @@ BEGIN
     -- Trim document number from title (WP, IP and PT only)
     PRINT 'Splitting document numbers from titles...';
 
-    UPDATE [dbo].[Document]
+    UPDATE [cms].[dbo].[Document]
     SET DocumentNumberBase = LEFT([Title], 12), -- Left 12 = Document Number
         Title = SUBSTRING(Title, 14, LEN(Title)) -- 14 = Document Title
     WHERE [Type_Id] = 1 -- Working Papers
@@ -1360,6 +1360,13 @@ BEGIN
         OR [Type_Id] = 5; -- Presentations
 
     PRINT 'Done';
+
+    -- Set document number to null for documents which are Document type
+    PRINT 'Setting DocumentNumberBase to NULL for documents with Document type...'
+
+    UPDATE [cms].[dbo].[Document]
+    SET DocumentNumberBase = NULL
+    WHERE [Type_Id] = 3; -- 3 = Document
 
     --clean migration columns to prevent collisisons
     UPDATE [cms].[dbo].[document]

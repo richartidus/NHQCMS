@@ -101,6 +101,10 @@
     <Compile Include="Migrations\201607150912440_FixUseOfIdPropertyInNatoAgency.Designer.cs">
       <DependentUpon>201607150912440_FixUseOfIdPropertyInNatoAgency.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201607141108517_SetDocumentNumberNullable.cs" />
+    <Compile Include="Migrations\201607141108517_SetDocumentNumberNullable.Designer.cs">
+      <DependentUpon>201607141108517_SetDocumentNumberNullable.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -213,6 +217,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201607150912440_FixUseOfIdPropertyInNatoAgency.resx">
       <DependentUpon>201607150912440_FixUseOfIdPropertyInNatoAgency.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201607141108517_SetDocumentNumberNullable.resx">
+      <DependentUpon>201607141108517_SetDocumentNumberNullable.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

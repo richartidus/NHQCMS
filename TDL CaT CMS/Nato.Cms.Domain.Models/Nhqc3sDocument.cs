@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models
+﻿using Nato.Cms.Domain.Models.Enums;
+
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Represents an NHQC3S document
@@ -56,6 +58,11 @@
         /// Gets the NATO HQ branch the document is from
         /// </summary>
         public virtual Branch Branch { get; private set; }
+
+        /// <summary>
+        /// Gets the <see cref="DocumentType"/> as a <see cref="PaperType"/>.
+        /// </summary>
+        public override PaperType PaperType => PaperType.NHQC3S;
 
         /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.

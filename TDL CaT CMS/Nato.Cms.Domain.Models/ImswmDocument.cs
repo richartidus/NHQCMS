@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models
+﻿using Nato.Cms.Domain.Models.Enums;
+
+namespace Nato.Cms.Domain.Models
 {
     /// <summary>
     /// Represents an IMSWM document
@@ -32,6 +34,11 @@
         protected ImswmDocument()
         {
         }
+
+        /// <summary>
+        /// Gets the <see cref="DocumentType"/> as a <see cref="PaperType"/>.
+        /// </summary>
+        public override PaperType PaperType => PaperType.IMSWM;
 
         /// <summary>
         /// Checks whether a <see cref="User"/> can start a collaboration on the document.
