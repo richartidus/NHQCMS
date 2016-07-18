@@ -538,7 +538,7 @@ input[type="checkbox"].input-validation-error {
 
 .no-max-width {
     max-width: none;
-    width: inherit;
+    width: 100%;
 }
 
 .no-resize {
