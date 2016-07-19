@@ -21,6 +21,8 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div class="row">
         <div class="col-md-6">
             <div class="form-group">
                 @Html.LabelFor(m => m.ServiceID, new { @class = "col-sm-3 control-label" })
@@ -37,14 +39,18 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-9">
+    </div>
+    <div class="row">
+        <div class="col-md-6">
             <div class="form-group">
-                @Html.LabelFor(m => m.RoleID, new { @class = "col-sm-2 control-label" })
+                @Html.LabelFor(m => m.RoleID, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
                     @Html.DropDownListFor(model => model.RoleID, Model.Roles, new { @class = "form-control" })
                 </div>
             </div>
         </div>
+    </div>
+    <div class="row">
         <div class="col-md-6">
             <div class="form-group">
                 @Html.LabelFor(m => m.Comment, new { @class = "col-sm-3 control-label" })
@@ -53,6 +59,8 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div class="row">
         <div class="col-md-6">
             <div class="form-group">
                 @Html.LabelFor(m => m.RetirementYear, new { @class = "col-sm-3 control-label" })
