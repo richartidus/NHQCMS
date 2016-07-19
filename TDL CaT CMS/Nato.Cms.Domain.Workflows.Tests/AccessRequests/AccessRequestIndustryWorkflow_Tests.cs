@@ -80,6 +80,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
 
+            AttachToMailSenderEmail(new List<string>());
             workflow.CreateRequest(accessRequest);
 
             _mockUnitOfWork.Verify(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()), Times.Once());
@@ -97,6 +98,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
 
+            AttachToMailSenderEmail(new List<string>());
             workflow.CreateRequest(accessRequest);
 
             _mockUnitOfWork.Verify(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()), Times.Once());
@@ -121,6 +123,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
                 .Callback<User>(userSaved => { savedUser = userSaved; });
 
+            AttachToMailSenderEmail(new List<string>());
             workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(testRankId, savedUser.NatoRankTitle.Id);
@@ -145,6 +148,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
                 .Callback<User>(userSaved => { savedUser = userSaved; });
 
+            AttachToMailSenderEmail(new List<string>());
             workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(testTitleId, savedUser.NatoRankTitle.Id);
@@ -166,6 +170,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
                 .Callback<User>(user => { savedUser = user; });
 
+            AttachToMailSenderEmail(new List<string>());
             workflow.CreateRequest(accessRequest);
 
             Assert.IsNull(savedUser.SubStatus);
@@ -185,6 +190,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
                 .Callback<User>(user => { savedUser = user; });
 
+            AttachToMailSenderEmail(new List<string>());
             workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(accessRequest.TitleId, savedUser.NatoRankTitle.Id);
@@ -220,6 +226,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
                 .Callback<Account>(account => { savedAccount = account; });
 
+            AttachToMailSenderEmail(new List<string>());
             workflow.CreateRequest(accessRequest);
 
             Assert.AreEqual(savedUser, savedAccount.User);
@@ -247,6 +254,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
                 .Callback<Account>(account => { savedAccount = account; });
 
+            AttachToMailSenderEmail(new List<string>());
             workflow.CreateRequestForExistingUser(accessRequest, user);
 
             Assert.AreEqual(user, savedAccount.User);

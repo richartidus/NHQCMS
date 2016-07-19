@@ -258,7 +258,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             }
             catch (ArgumentException argumentException)
             {
-                Assert.AreEqual("actualRole", argumentException.ParamName);
+                Assert.AreEqual("accountRole", argumentException.ParamName);
             }
         }
 
@@ -280,7 +280,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             }
             catch (ArgumentException argumentException)
             {
-                Assert.AreEqual("actualRole", argumentException.ParamName);
+                Assert.AreEqual("accountRole", argumentException.ParamName);
             }
         }
 
