@@ -11,17 +11,17 @@ namespace Nato.Cms.Domain.Models.Extensions
     public static class GroupExtensions
     {
         /// <summary>
-        /// Gets a users account for the group.
+        /// Gets a user's <see cref="Account"/> for the <see cref="Group"/>.
         /// </summary>
-        /// <param name="group">The group to get the user account for.</param>
-        /// <param name="user">The user to get the group account for.</param>
-        /// <returns>The users account for the group.</returns>
-        /// <exception cref="GroupAccountNotFoundException">Thrown if the user does not have an account for the group.</exception>
-        public static Account GetAccountForUser(this Group group, User user)
+        /// <param name="group">The <see cref="Group"/> to check within.</param>
+        /// <param name="user">The user to lookup.</param>
+        /// <returns>The user's <see cref="Account"/> for the <see cref="Group"/>.</returns>
+        /// <exception cref="GroupAccountNotFoundException">Thrown if the user does not have an <see cref="Account"/> for the <see cref="Group"/>.</exception>
+        public static Account GetAccount(this Group group, User user)
         {
-            var userAccount = group.Accounts.FirstOrDefault(account => account.User.Id == user.Id);
+            var returnAccount = group.Accounts.FirstOrDefault(account => account.User == user);
 
-            if (userAccount == null)
+            if (returnAccount == null)
             {
                 throw new GroupAccountNotFoundException(
                     string.Format(
@@ -30,142 +30,86 @@ namespace Nato.Cms.Domain.Models.Extensions
                         group.Id));
             }
 
-            return userAccount;
+            return returnAccount;
         }
 
         /// <summary>
-        /// Checks to see if the user has an activated account with the passed role in the passed group.
+        /// Checks whether a user has an active <see cref="Account"/> for the <see cref="Group"/>.
         /// </summary>
-        /// <param name="group">The group to check for an account.</param>
-        /// <param name="user">The user to check for an account for.</param>
-        /// <param name="role">The role the user needs to have.</param>
-        /// <returns>True if the user is in the group with an active account and the specified role, false otherwise.</returns>
-        public static bool IsActiveInGroupWithRole(this Group group, User user, AccountRole role)
+        /// <param name="group">The <see cref="Group"/> to check within.</param>
+        /// <param name="user">The user to lookup.</param>
+        /// <returns>Whether the user has an active <see cref="Account"/> for the <see cref="Group"/>.</returns>
+        public static bool IsActive(this Group group, User user)
         {
-            var groupAccount = group.Accounts.Any(
-                account => group.IsActiveInGroup(user)
-                && account.Role == role);
-
-            return groupAccount;
+            return group.Accounts
+                .Any(account =>
+                    account.User == user
+                    && account.Status == AccountStatus.Activated);
         }
 
         /// <summary>
-        /// Checks to see if the user has the passed role in the passed group.
+        /// Checks whether a user has an active <see cref="Account"/> for the <see cref="Group"/> with the required <see cref="AccountRole"/>.
         /// </summary>
-        /// <param name="group">The group to get the users role from.</param>
-        /// <param name="user">The user to check whether has a role in the group.</param>
-        /// <param name="role">The role to check for.</param>
-        /// <returns>True if the user has the role in the group, false otherwise.</returns>
-        public static bool UserHasRoleInGroup(this Group group, User user, AccountRole role)
+        /// <param name="group">The <see cref="Group"/> to check within.</param>
+        /// <param name="user">The user to lookup.</param>
+        /// <param name="role">The <see cref="AccountRole"/> to check for.</param>
+        /// <returns>Whether the user has an active <see cref="Account"/> for the <see cref="Group"/> with the required <see cref="AccountRole"/>.</returns>
+        public static bool IsActiveWithRole(this Group group, User user, AccountRole role)
         {
-            var groupAccount = group.Accounts.Where(
-                account => account.User.Id == user.Id
-                && account.Status == AccountStatus.Activated)
-                .Select(account => account.Role).FirstOrDefault();
-
-            return groupAccount == role;
+            return group.Accounts
+                .Any(account =>
+                    account.User == user
+                    && account.Status == AccountStatus.Activated
+                    && account.Role == role);
         }
 
         /// <summary>
-        /// Checks to see if the group has an activated account for the provided user.
+        /// Gets the active <see cref="AccountRole.HeadOfDelegation"/>s for the <see cref="Group"/>.
         /// </summary>
-        /// <param name="group">Group to check whether user is active in.</param>
-        /// <param name="user">The user to check for an account.</param>
-        /// <returns>True if the user is in the group with an active account, false otherwise.</returns>
-        public static bool IsActiveInGroup(this Group group, User user)
-        {
-            var accountExists = group.Accounts.Any(
-                account => account.User.Id == user.Id
-                && account.Status == AccountStatus.Activated);
-
-            return accountExists;
-        }
-
-        /// <summary>
-        /// Gets a list of document owners which have an active Head of Delegation within the group.
-        /// </summary>
-        /// <param name="group">The group to get document owners with HoDs.</param>
-        /// <returns>List of document owners which have an active Head of Delegation.</returns>
-        public static IEnumerable<DocumentOwner> GetDocumentOwnersWithActiveHods(this Group group)
-        {
-            var documentOwners = group.Accounts
-                .Where(account =>
-                    account.Status == AccountStatus.Activated
-                    && account.Role.IsHeadOfDelegation())
-                .Select(account => account.User.GetParticipatingEntity())
-                .Distinct();
-
-            return documentOwners;
-        }
-
-        /// <summary>
-        /// Gets a list of active Head of Delegation users, based on the document owner provided.
-        /// </summary>
-        /// <param name="group">Group to retrieve Head of Delegation users for.</param>
-        /// <param name="participatingEntity">Participating to retrieve Head of Delegation users for.</param>
-        /// <returns>Active Head of Delegation users, based on the document owner provided.</returns>
-        public static IEnumerable<User> GetHeadOfDelegations(this Group group, DocumentOwner participatingEntity)
-        {
-            var headOfDelegationAccounts = group.Accounts
-                .Where(account =>
-                    account.Status == AccountStatus.Activated
-                    && account.Role.IsHeadOfDelegation()
-                    && account.User.GetParticipatingEntity().Equals(participatingEntity))
-                .Select(account => account.User);
-
-            return headOfDelegationAccounts;
-        }
-
-        /// <summary>
-        /// Gets the managers for the passed group.
-        /// </summary>
-        /// <param name="group">The group to get managers for.</param>
-        /// <returns>List of Users for group managers.</returns>
-        public static IEnumerable<User> GetGroupManagers(this Group group)
+        /// <param name="group">The <see cref="Group"/> to check within.</param>
+        /// <param name="documentOwner">The <see cref="DocumentOwner"/> to lookup.</param>
+        /// <returns>The active <see cref="AccountRole.HeadOfDelegation"/>s for the <see cref="Group"/>.</returns>
+        public static IEnumerable<Account> GetActiveHeadOfDelegations(this Group group, DocumentOwner documentOwner)
         {
             return group.Accounts
                 .Where(account =>
-                    account.Role == AccountRole.GroupManager
-                    && account.Status == AccountStatus.Activated)
-                .Select(account => account.User);
+                    account.Status == AccountStatus.Activated
+                    && account.Role == AccountRole.HeadOfDelegation
+                    && account.User.GetParticipatingEntity() == documentOwner);
         }
 
         /// <summary>
-        /// Returns a boolean value indicating whether the provided group has active <see cref="AccountRole.GroupManager"/>
-        /// accounts.
+        /// Checks whether an active <see cref="AccountRole.HeadOfDelegation"/> exists for the <see cref="Group"/>.
         /// </summary>
-        /// <param name="group">Group to determine whether active <see cref="AccountRole.GroupManager"/> accounts exist for.</param>
-        /// <returns>Boolean value indicating whether the provided group has active <see cref="AccountRole.GroupManager"/>.</returns>
+        /// <param name="group">The <see cref="Group"/> to check within.</param>
+        /// <param name="documentOwner">The <see cref="DocumentOwner"/> to lookup.</param>
+        /// <returns>Whether an active <see cref="AccountRole.HeadOfDelegation"/> exists for the <see cref="Group"/></returns>
+        public static bool HasActiveHeadOfDelegation(this Group group, DocumentOwner documentOwner)
+        {
+            return GetActiveHeadOfDelegations(group, documentOwner).Any();
+        }
+
+        /// <summary>
+        /// Gets the active <see cref="AccountRole.GroupManager"/>s for the <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group">The <see cref="Group"/> to check within.</param>
+        /// <returns>The active <see cref="AccountRole.HeadOfDelegation"/>s for the <see cref="Group"/>.</returns>
+        public static IEnumerable<Account> GetActiveGroupManagers(this Group group)
+        {
+            return group.Accounts
+                .Where(account =>
+                    account.Status == AccountStatus.Activated
+                    && account.Role == AccountRole.GroupManager);
+        }
+
+        /// <summary>
+        /// Checks whether an active <see cref="AccountRole.GroupManager"/> exists for the <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group">The <see cref="Group"/> to check within.</param>
+        /// <returns>Whether an active <see cref="AccountRole.GroupManager"/> exists for the <see cref="Group"/></returns>
         public static bool HasActiveGroupManager(this Group group)
         {
-            return group.GetGroupManagers().Any();
-        }
-
-        /// <summary>
-        /// Returns a boolean value indicating whether the group has an Active <see cref="AccountRole.HeadOfDelegation"/> of a specified
-        /// document owner.
-        /// </summary>
-        /// <param name="group">The group to get document owners with HoDs.</param>
-        /// <param name="documentOwner">The Document Owner that the HoDs must be for.</param>
-        /// <returns>Boolean value indicating whether the group has an Active <see cref="AccountRole.HeadOfDelegation"/> of a specified
-        /// document owner.</returns>
-        public static bool HasActiveHod(this Group group, DocumentOwner documentOwner)
-        {
-            return GetDocumentOwnersWithActiveHods(group).Contains(documentOwner);
-        }
-
-        /// <summary>
-        /// Checks whether the support staff team for the group has an active Group Manager.
-        /// </summary>
-        /// <param name="group">Group containing the support staff team to check for managers in.</param>
-        /// <returns>True if there is an active manager, false otherwise.</returns>
-        public static bool SupportStaffHasManager(this Group group)
-        {
-            return group.Accounts.Any(account =>
-                account.User.AssociatedBody != null
-                && account.User.AssociatedBody.Equals(group.SupportStaff)
-                && account.Status == AccountStatus.Activated
-                && account.Role == AccountRole.GroupManager);
+            return group.GetActiveGroupManagers().Any();
         }
     }
 }

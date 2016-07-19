@@ -1,12 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
@@ -224,7 +222,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 buttonsToShow |= GetDraftCollaborationButtons(draftRevision);
             }
             else if (draftRevision.Status == RevisionStatus.ApprovalPending &&
-                     m_User.GetRoleInGroup(m_latestRevision.Meeting.Group).IsHeadOfDelegation())
+                     m_User.GetRoleInGroup(m_latestRevision.Meeting.Group) == AccountRole.HeadOfDelegation)
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
                 if (!(m_Document is ImsDocument))

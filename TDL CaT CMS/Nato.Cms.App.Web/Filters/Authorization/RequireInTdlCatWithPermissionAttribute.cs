@@ -56,7 +56,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 var tdlCatGroup = unitOfWork.GetRepository<Group>().GetTdlCat();
 
                 // Fetch the account for the group.
-                var account = tdlCatGroup.GetAccountForUser(currentUser);
+                var account = tdlCatGroup.GetAccount(currentUser);
 
                 // Check the account has the required permission.
                 var roleChecker = new PermissionChecker(

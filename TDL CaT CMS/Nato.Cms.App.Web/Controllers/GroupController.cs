@@ -361,7 +361,7 @@ namespace Nato.Cms.App.Web.Controllers
             var groupView = ConvertToViewModel(group);
 
             var currentUser = GetCurrentUser();
-            groupView.CurrentUserIsManager = group.UserHasRoleInGroup(currentUser, AccountRole.GroupManager);
+            groupView.CurrentUserIsManager = group.IsActiveWithRole(currentUser, AccountRole.GroupManager);
 
             homeModel = homeGroupRepo.Get(m => m.GroupId == id).FirstOrDefault();
 

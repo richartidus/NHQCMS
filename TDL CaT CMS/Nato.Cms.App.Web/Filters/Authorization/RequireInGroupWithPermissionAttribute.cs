@@ -75,7 +75,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 var group = groupResolver.GetGroup(groupIdToResolve);
 
                 // Fetch the account for the group.
-                var account = group.GetAccountForUser(currentUser);
+                var account = group.GetAccount(currentUser);
 
                 // Check the account has the required permission.
                 var roleChecker = new PermissionChecker(

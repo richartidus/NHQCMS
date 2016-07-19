@@ -50,7 +50,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
                 throw new GroupAccountNotFoundException("User is not a group manager in any group.");
             }
 
-            return groupsWithGroupManagerRole.First().GetAccountForUser(User);
+            return groupsWithGroupManagerRole.First().GetAccount(User);
         }
 
         protected override bool CanViewDraftOfDocument(Document documentWithDraft)

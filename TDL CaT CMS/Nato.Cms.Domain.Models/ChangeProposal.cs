@@ -310,7 +310,7 @@ namespace Nato.Cms.Domain.Models
         /// <returns>Boolean value as to whether the user can start a collaboration on the document.</returns>
         public override bool CanStartCollaborationOnDocument(User user)
         {
-            return SubmittedTo().IsActiveInGroup(user)
+            return SubmittedTo().IsActive(user)
                 && user.GetParticipatingEntity().Equals(Originator);
         }
 

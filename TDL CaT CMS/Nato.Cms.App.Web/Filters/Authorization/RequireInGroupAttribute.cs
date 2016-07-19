@@ -62,7 +62,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
                 var group = groupResolver.GetGroup(groupIdToResolve);
 
                 // Is the user within the group?
-                if (group.IsActiveInGroup(currentUser) == false)
+                if (group.IsActive(currentUser) == false)
                 {
                     filterContext.Result = GetAccessDeniedResult();
                 }
