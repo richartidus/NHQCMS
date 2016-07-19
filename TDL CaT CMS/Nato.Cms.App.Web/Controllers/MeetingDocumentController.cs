@@ -203,15 +203,16 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireMeetingAgendaReleasability("id")]
         public ActionResult GetAgendaWordDocument(int id)
         {
-            var document = GetRepository<Agenda>().Get(a => a.MeetingId == id).FirstOrDefault();
+            var meeting = GetRepository<Meeting>().Get(id);
+            var document = GetRepository<Agenda>().Get(a => a.Meeting.Id == meeting.Id).FirstOrDefault();
 
             if (document == null)
             {
-                document = new Agenda { Meeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault() };
+                document = new Agenda { Meeting = meeting };
             }
 
             var meetingActionItems =
-                GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == id && mai.AgendaItemId != null);
+                GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == meeting.Id && mai.AgendaItemId != null);
 
             foreach (var meetingActionItem in meetingActionItems)
             {
@@ -223,11 +224,9 @@ namespace Nato.Cms.App.Web.Controllers
 
             document.SectionHeaders = GetAgendaMeeting(id).ToList();
 
-            var releasability = GetAgendaWordDocumentReleasability(id);
-
             AgendaWordDocument wordDoc = AgendaDocumentFactory.CreateStandardAgendaDocument(
                 document,
-                releasability,
+                meeting.Releasability.DisplayName,
                 meetingActionItems);
 
             return new FileStreamResult(
@@ -255,25 +254,6 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 FileDownloadName = wordDocument.DocumentName + ".docx"
             };
-        }
-
-        private string GetAgendaWordDocumentReleasability(int meetingId)
-        {
-            var returnValue = default(string);
-
-            var agendaReleasability = GetRepository<AgendaReleasability>().Get()
-                .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
-
-            if (agendaReleasability == null)
-            {
-                returnValue = "NATO Only";
-            }
-            else
-            {
-                returnValue = agendaReleasability.Releasability.DisplayName;
-            }
-
-            return returnValue;
         }
 
         private int GetPreviousMeeting(int id)

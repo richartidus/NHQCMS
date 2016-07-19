@@ -349,17 +349,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var returnValue = default(string);
 
-            var agendaReleasability = GetRepository<AgendaReleasability>().Get()
-                .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
-
-            if (agendaReleasability == null)
-            {
-                returnValue = "NATO Only";
-            }
-            else
-            {
-                returnValue = agendaReleasability.Releasability.DisplayName;
-            }
+            returnValue = GetRepository<Meeting>().Get(meetingId).Releasability.DisplayName;
 
             return returnValue;
         }
@@ -390,7 +380,7 @@ namespace Nato.Cms.App.Web.Controllers
             AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(
                 xmlDocument,
                 meeting.Group,
-                GetReleasability(meetingId),
+                meeting.Releasability.DisplayName,
                 documentSharePointConnector,
                 GetCurrentUser(),
                 unitOfWork,
