@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         /// <exception cref="GroupAccountNotFoundException">Thrown if the user does not have an <see cref="Account"/> for the <see cref="Group"/>.</exception>
         public static Account GetAccount(this Group group, User user)
         {
-            var returnAccount = group.Accounts.FirstOrDefault(account => account.User == user);
+            var returnAccount = group.Accounts.FirstOrDefault(account => account.User.Id == user.Id);
 
             if (returnAccount == null)
             {
@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         {
             return group.Accounts
                 .Any(account =>
-                    account.User == user
+                    account.User.Id == user.Id
                     && account.Status == AccountStatus.Activated);
         }
 
@@ -58,7 +58,7 @@ namespace Nato.Cms.Domain.Models.Extensions
         {
             return group.Accounts
                 .Any(account =>
-                    account.User == user
+                    account.User.Id == user.Id
                     && account.Status == AccountStatus.Activated
                     && account.Role == role);
         }
