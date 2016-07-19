@@ -9,8 +9,8 @@
 @if (ViewBag.Error != null)
 {
     <div class="alert alert-danger" role="alert">
-        <strong> @ViewBag.Error </strong> <br/>
-        - @ViewBag.VotingError <br/>
+        <strong> @ViewBag.Error </strong> <br />
+        - @ViewBag.VotingError <br />
         - @ViewBag.PeriodError
     </div>
 }
@@ -19,7 +19,7 @@
     Please review the following dates for the Voting Association and Voting End
 </p>
 
-@using (Html.BeginForm("EditVotingPeriod", "Meeting", FormMethod.Post))
+@using (Html.BeginForm("EditVotingPeriod", "Meeting", FormMethod.Post, new { @class = "form-horizontal" }))
 {
     @Html.AntiForgeryToken()
     @Html.HiddenFor(model => model.MeetingId)
@@ -27,27 +27,33 @@
     @Html.HiddenFor(model => model.GroupId)
 
     <div class="form-group">
-        @Html.LabelFor(model => model.VotingPeriodStartDate) <br/>
-        @Html.DisplayFor(model => model.VotingPeriodStartDate, new { @Class = "form-control" })
+        @Html.LabelFor(model => model.VotingPeriodStartDate, new { @class = "col-sm-2 control-label" })
+        <div class="col-md-3">
+            @Html.DisplayFor(model => model.VotingPeriodStartDate, new { @class = "form-control" })
+        </div>
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.VotingAssociationEndDate)
-        @Html.EditorFor(model => model.VotingAssociationEndDate)
+        @Html.LabelFor(model => model.VotingAssociationEndDate, new { @class = "col-sm-2 control-label" })
+        <div class="col-md-3">
+            @Html.EditorFor(model => model.VotingAssociationEndDate)
+        </div>
         @Html.ValidationMessageFor(model => model.VotingAssociationEndDate)
     </div>
 
     <div class="form-group">
-        @Html.LabelFor(model => model.VotingPeriodEndDate)
-        @Html.EditorFor(model => model.VotingPeriodEndDate)
-        @Html.ValidationMessageFor(modle => Model.VotingPeriodEndDate)
+        @Html.LabelFor(model => model.VotingPeriodEndDate, new { @class = "col-sm-2 control-label" })
+        <div class="col-md-3">
+            @Html.EditorFor(model => model.VotingPeriodEndDate)
+        </div>
+            @Html.ValidationMessageFor(modle => Model.VotingPeriodEndDate)
     </div>
 
     <button class="btn btn-primary">Save</button>
 }
 
 <script>
-    (function() {
+    (function () {
         $('#@Html.IdFor(model => model.VotingPeriodEndDate)').datepicker({ dateFormat: "dd/mm/yy" });
         $('#@Html.IdFor(model => model.VotingPeriodEndDate)').addClass("form-control");
 

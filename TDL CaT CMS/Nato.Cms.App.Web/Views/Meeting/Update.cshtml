@@ -27,7 +27,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.Number, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
                     @Html.TextBoxFor(model => model.Number, new { @class = "form-control", @autofocus = "autofocus" })
                     @Html.ValidationMessageFor(model => model.Number)
                 </div>
@@ -35,7 +35,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.Start, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
                     @Html.EditorFor(model => model.Start, new { htmlAttributes = new { @class = "datepicker form-control" } })
                     @Html.ValidationMessageFor(model => model.Start)
                 </div>
@@ -43,7 +43,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.End, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
                     @Html.EditorFor(model => model.End, new { htmlAttributes = new { @class = "datepicker form-control" } })
                     @Html.ValidationMessageFor(model => model.End)
                 </div>
@@ -51,7 +51,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.HostId, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
                     @Html.DropDownListFor(model => model.HostId, Model.AvailableHosts, string.Empty, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.HostId)
                 </div>
@@ -59,7 +59,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.Location, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
                     @Html.TextBoxFor(model => model.Location, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.Location)
                 </div>
@@ -67,7 +67,7 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.ReleasabilityId, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
                     @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.ReleasabilityId)
                 </div>
@@ -75,7 +75,7 @@
 
             <div class="form-group hide">
                 @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
                     @Html.EditorFor(model => model.OriginatorsChoice)
                     @Html.ValidationMessageFor(model => model.OriginatorsChoice)
                 </div>
@@ -83,7 +83,7 @@
 
 
             <div class="form-group">
-                <div class="col-md-offset-2 col-md-10">
+                <div class="col-md-offset-2 col-md-3">
                     <input type="submit" value="Update" class="btn btn-primary"/>
                 </div>
             </div>
@@ -92,7 +92,7 @@
 
     <div id="openMeeting" class="form-horizontal" hidden>
         <div class="form-group">
-            <div class="col-md-offset-2 col-md-10">
+            <div class="col-md-offset-2 col-md-3">
                 @Html.ActionLink("Open Meeting", "CreateVotingPeriodForMeeting", "Meeting", new { id = Model.Id }, new { @class = "btn btn-success" })
             </div>
         </div>
