@@ -696,7 +696,6 @@ namespace Nato.Cms.App.Web.Controllers
                             var workflow = _accessRequestWorkflowFactory.GetWorkflowFromAccessRequest(accessRequest);
 
                             workflow.CreateRequestForExistingUser(accessRequest, GetCurrentUser());
-                            workflow.NotifySubmission();
 
                             transaction.Commit();
 

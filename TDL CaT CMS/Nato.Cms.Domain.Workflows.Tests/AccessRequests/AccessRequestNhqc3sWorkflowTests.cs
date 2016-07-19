@@ -136,7 +136,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Callback<MailMessage>(sentMessage => notifiedEmails = sentMessage.To);
 
             workflowMocks.Workflow.CreateRequest(GetValidNhqc3sAccessRequest());
-            workflowMocks.Workflow.NotifySubmission();
 
             CollectionAssert.Contains(notifiedEmails, superUser.Email);
         }
@@ -170,7 +169,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Callback<MailMessage>(sentMessage => notifiedEmails = sentMessage.To);
 
             workflowMocks.Workflow.CreateRequest(GetValidNhqc3sAccessRequest());
-            workflowMocks.Workflow.NotifySubmission();
 
             CollectionAssert.Contains(notifiedEmails, managerUser.Email);
         }

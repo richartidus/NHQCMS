@@ -248,7 +248,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var workflow = NewNatoAgencyWorfklow();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
             workflow.CreateRequest(accessRequest);
-            workflow.NotifySubmission();
 
             if (groupManagersNotifiedEmails.Any() == false)
             {
@@ -262,8 +261,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that the <see cref="AccessRequestIndustryWorkflow.NotifySubmission"/> method notifies <see cref="AccountRole.LimitedHeadOfDelegation"/>
-        /// and <see cref="AccountRole.HeadOfDelegation"/> users that a new access request has been created.
+        /// Ensures that the <see cref="AccessRequestIndustryWorkflow.NotifySubmission"/> method notifies <see cref="AccountRole.HeadOfDelegation"/>
+        /// users that a new access request has been created.
         /// </summary>
         [TestMethod]
         public void NotifySubmission_IfHodUsersExist_NotifyHod()
@@ -280,7 +279,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var workflow = NewNatoAgencyWorfklow();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
             workflow.CreateRequest(accessRequest);
-            workflow.NotifySubmission();
 
             if (headOfDelegationsNotifiedEmails.Any() == false)
             {

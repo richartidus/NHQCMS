@@ -7,56 +7,47 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 {
     /// <summary>
-    /// Work flow for dealing with access requests for standard users.
+    /// Work flow for dealing with access requests for <see cref="SupportStaff"/> users.
     /// </summary>
     public class AccessRequestNhqc3sWorkflow : AccessRequestBaseWorkflow
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="AccessRequestNhqc3sWorkflow"/> class.
-        /// Handles access requests for NHQC3S users.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
-        public AccessRequestNhqc3sWorkflow(
-            UnitOfWork unitOfWork,
-            IUrlService urlService,
-            IMailHandler mailHandler,
-            Account account = null)
+        public AccessRequestNhqc3sWorkflow(UnitOfWork unitOfWork, IUrlService urlService, IMailHandler mailHandler, Account account = null)
             : base(unitOfWork, urlService, mailHandler, account)
         {
         }
 
         /// <summary>
-        /// Gets roles for access requests where <see cref="IAccessRequest.Status"/> is NATO
-        /// and <see cref="IAccessRequest.OrganisationId"/> is for NHQC3S.
+        /// Returns the <see cref="AccountRole"/>s available for requesting for the work flow.
         /// </summary>
-        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
-        /// <param name="request">Access request that roles are required for.</param>
-        /// <returns>Allowed roles for the access request.</returns>
-        public static IEnumerable<AccountRole> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequest request)
+        /// <param name="unitOfWork">Unit of Work to use for repository access.</param>
+        /// <param name="accessRequest">The current access request.</param>
+        /// <returns>The roles<see cref="AccountRole"/>s that a user can request access for.</returns>
+        public static IEnumerable<AccountRole> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequest accessRequest)
         {
-            IEnumerable<AccountRole> allowedRoles = new List<AccountRole>();
+            var allowedRoles = new List<AccountRole>();
 
-            if (request.AssociatedBodyId.HasValue)
+            if (accessRequest.AssociatedBodyId.HasValue)
             {
-                var targetSupportStaffTeam = unitOfWork.GetRepository<SupportStaff>().Get(request.AssociatedBodyId.Value);
-                var targetGroup = unitOfWork.GetRepository<Group>().GetBySupportStaff(targetSupportStaffTeam);
+                allowedRoles.Add(AccountRole.GroupManager);
+
+                var targetSupportStaff = unitOfWork.GetRepository<SupportStaff>().Get(accessRequest.AssociatedBodyId.Value);
+                var targetGroup = unitOfWork.GetRepository<Group>().GetBySupportStaff(targetSupportStaff);
 
                 if (targetGroup.HasActiveGroupManager())
                 {
-                    allowedRoles = new[] { AccountRole.GroupManager, AccountRole.User };
-                }
-                else
-                {
-                    allowedRoles = new[] { AccountRole.GroupManager };
+                    allowedRoles.Add(AccountRole.User);
                 }
             }
 
@@ -64,100 +55,105 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Notifies users that can handle the access request.
+        /// Returns the <see cref="AccountRole"/>s available for requesting for the work flow.
         /// </summary>
-        /// <remarks>
-        /// Notifies group managers that a request has been sent to join their group.
-        /// Notifies super users if there are no group managers.
-        /// </remarks>
-        public override void NotifySubmission()
+        /// <param name="unitOfWork">Unit of Work to use for repository access.</param>
+        /// <param name="accessRequest">The current access request.</param>
+        /// <returns>The roles<see cref="AccountRole"/>s that a user can request access for.</returns>
+        public override IEnumerable<AccountRole> GetAvailableAccessRoles(UnitOfWork unitOfWork, IAccessRequest accessRequest)
         {
-            NotifySubmission(Account);
+            return GetAvailableRoles(unitOfWork, accessRequest);
         }
 
         /// <summary>
-        /// Throws an exception (NHQC3S accounts can only be activated).
+        /// Marks an <see cref="Account"/> as approved by a <see cref="AccountRole.HeadOfDelegation"/> and sets the <see cref="AccountStatus"/> to <see cref="AccountStatus.AwaitingActivation"/>.
+        /// Also notifies the <see cref="AccountRole.GroupManager"/>s of the <see cref="Group"/>.
         /// </summary>
-        /// <param name="invoker">The user performing the activation.</param>
-        /// <param name="actualRole">The actual role the users account should have.</param>
+        /// <param name="invoker">The <see cref="User"/> performing the approval.</param>
+        /// <param name="actualRole">The actual <see cref="AccountRole"/> of the access request to use.</param>
         public override void Approve(User invoker, AccountRole actualRole)
         {
             throw new NotSupportedException("Requests to NHQC3S cannot be approved, only activated.");
         }
 
         /// <summary>
-        /// Activates the request.
+        /// Marks an <see cref="Account"/> as activated by a <see cref="AccountRole.GroupManager"/> and sets the <see cref="AccountStatus"/> to <see cref="AccountStatus.Activated"/>.
+        /// Also notifies the <see cref="AccountRole.GroupManager"/>s of the <see cref="Group"/>.
         /// </summary>
-        /// <param name="invoker">The user performing the activation.</param>
-        /// <param name="actualRole">The actual role the users account should have.</param>
+        /// <param name="invoker">The <see cref="User"/> performing the approval.</param>
+        /// <param name="actualRole">
+        /// The actual <see cref="AccountRole"/> of the access request to use.
+        /// (Only required if the <see cref="Account"/> has skipped <see cref="AccountRole.HeadOfDelegation"/> approval).
+        /// </param>
         public override void Activate(User invoker, AccountRole? actualRole = null)
         {
             CheckInvokerCanPerformAction(invoker);
-            CheckAccountHasStatus(AccountStatus.AwaitingActivation);
+            CheckAccountStatus(AccountStatus.AwaitingActivation);
 
-            ValidateActualRole(actualRole);
-            Account.Role = actualRole.Value;
+            // Validate the account role provided by the Group Manager.
+            CheckAccountRole(actualRole);
 
-            // Capture whether this is the first Group Manager account.
-            var accountIsFirstGroupManager = AccountIsFirstGroupManager();
+            // Set the account role.
+            RequestAccount.Role = actualRole.Value;
 
+            // Activate the account.
             ActivateAccount();
 
-            // If this is the first Group Manager account, ensure any other requests are updated.
-            if (accountIsFirstGroupManager)
+            // If this is a Group Manager account...
+            if (RequestAccount.Role == AccountRole.GroupManager)
             {
-                UpdateExistingGroupManagerRequests();
+                // Which is the first for this group....
+                var groupManagers = RequestAccount.Group.GetActiveGroupManagers();
+                if (groupManagers.Count() == 1 && groupManagers.Single() == RequestAccount)
+                {
+                    // Fetch the accounts that are awaiting activation, as this account can now activate them instead first.
+                    var accountsToUpdate = RequestAccount.Group.Accounts
+                        .Where(account =>
+                            account.Status == AccountStatus.AwaitingActivation);
+
+                    // Notify their activators that they are awaiting activation.
+                    foreach (var account in accountsToUpdate)
+                    {
+                        NotifySubmission(account);
+                    }
+                }
             }
         }
 
         /// <summary>
-        /// Gets the pending status to use for the passed group and entity ID.
+        /// Gets the default <see cref="AccountStatus"/> for the access request.
         /// </summary>
-        /// <param name="request">The access request to determine the pending status for.</param>
-        /// <param name="group">The group the account is for.</param>
-        /// <returns>Awaiting Activation.</returns>
-        /// <remarks>NHQC3S can only be awaiting activation.</remarks>
-        protected override AccountStatus GetPendingStatus(IAccessRequest request, Group group)
+        /// <param name="group">The <see cref="Group"/> the <see cref="Account"/> is for.</param>
+        /// <returns>The default <see cref="AccountStatus"/> for the access request.</returns>
+        protected override AccountStatus GetDefaultAccountStatus(Group group)
         {
             return AccountStatus.AwaitingActivation;
         }
 
         /// <summary>
-        /// Ensures that the actual role passed to <see cref="Activate"/> is a valid value.
+        /// Notifies relevant users of a new access request submission.
         /// </summary>
-        /// <param name="actualRole">The role passed to the <see cref="Activate"/> method.</param>
-        /// <exception cref="ArgumentException">Thrown if role is invalid.</exception>
-        private void ValidateActualRole(AccountRole? actualRole)
+        /// <param name="account">The <see cref="Account"/> requesting access.</param>
+        protected override void NotifySubmission(Account account)
         {
-            if (actualRole.HasValue == false)
-            {
-                throw new ArgumentException($"{nameof(actualRole)} must be provided for NHQC3S requests.", nameof(actualRole));
-            }
+            var usersToNotify = GetUsersThatCanAdvanceRequest();
 
-            var allowedRoles = GetAvailableRoles(UnitOfWork, (AccessRequest)Account);
-            if (allowedRoles.Contains(actualRole.Value) == false)
+            foreach (var user in usersToNotify)
             {
-                throw new ArgumentException($"{nameof(actualRole)} is invalid.", nameof(actualRole));
+                NotificationService.SendNotification(
+                    user,
+                    account.Group,
+                    Notification.Categories.Action,
+                    $"A new access request to {account.Group.Name} has been submitted by {account.User.FullName}.",
+                    "User",
+                    "Pending");
             }
         }
 
         /// <summary>
-        /// Checks if the account is the first manager to be created in the target group.
+        /// Checks if the <see cref="User"/> can activate the access request.
         /// </summary>
-        /// <returns>True if the account is the first manager, false otherwise.</returns>
-        /// <remarks>
-        /// Must be called before the account is activated and saved in the database, otherwise
-        /// this will return an incorrect value.
-        /// </remarks>
-        private bool AccountIsFirstGroupManager()
-        {
-            return Account.Group.HasActiveGroupManager() == false;
-        }
-
-        /// <summary>
-        /// Checks if the passed user can activate the request.
-        /// </summary>
-        /// <param name="invoker">The user performing the action.</param>
+        /// <param name="invoker">The <see cref="User"/> performing the action.</param>
         private void CheckInvokerCanPerformAction(User invoker)
         {
             if (GetUsersThatCanAdvanceRequest().Contains(invoker) == false)
@@ -167,59 +163,20 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets users that can advance the access request this work flow is for.
+        /// Gets a list of <see cref="User"/>s that can advance the access request.
         /// </summary>
         /// <returns>List of Group Managers for the account's group, or a list of Super Users if there are no group managers.</returns>
         private IEnumerable<User> GetUsersThatCanAdvanceRequest()
         {
-            var usersThatCanAdvance = Account.Group.GetGroupManagers();
+            var usersThatCanAdvance = RequestAccount.Group.GetActiveGroupManagers().Select(account => account.User);
+
+            // If there are no existing Group Managers to perform the action, use Super Users instead.
             if (usersThatCanAdvance.Any() == false)
             {
-                // No existing group managers to perform action; use super users instead.
                 usersThatCanAdvance = UnitOfWork.GetRepository<User>().GetSuperUsers().ToList();
             }
 
             return usersThatCanAdvance;
-        }
-
-        /// <summary>
-        /// Update the existing requests for <see cref="AccountRole.GroupManager"/> users to notify newly activated accounts.
-        /// </summary>
-        private void UpdateExistingGroupManagerRequests()
-        {
-            var accountsToUpdate = UnitOfWork.GetRepository<Account>().Get(
-                account =>
-                    account.Status == AccountStatus.AwaitingActivation
-                    && account.Group.Id == Account.Group.Id);
-
-            foreach (var account in accountsToUpdate)
-            {
-                NotifySubmission(account);
-            }
-        }
-
-        /// <summary>
-        /// Notifies users that can handle the access request.
-        /// </summary>
-        /// <param name="account">Account to notify the submission of.</param>
-        /// <remarks>
-        /// Notifies group managers that a request has been sent to join their group.
-        /// Notifies super users if there are no group managers.
-        /// </remarks>
-        private void NotifySubmission(Account account)
-        {
-            var usersToNotify = GetUsersThatCanAdvanceRequest();
-            foreach (var user in usersToNotify)
-            {
-                var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
-                notificationService.SendNotification(
-                    user,
-                    account.Group,
-                    Notification.Categories.Action,
-                    $"A new access request to {account.Group.Name} has been submitted by {account.User.FullName}.",
-                    "User",
-                    "Pending");
-            }
         }
     }
 }

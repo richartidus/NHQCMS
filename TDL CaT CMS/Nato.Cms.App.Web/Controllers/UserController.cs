@@ -491,7 +491,7 @@ namespace Nato.Cms.App.Web.Controllers
             var targetAccount = GetRepository<Account>().Get(id);
 
             var workflow = _accessRequestWorkflowFactory.GetWorkflowForAccount(targetAccount);
-            workflow.CheckInvokerCanRejectAccount(GetCurrentUser());
+            workflow.CheckIsRejectable();
 
             var model = new AccountRejectionViewModel
             {

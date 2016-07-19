@@ -285,7 +285,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 account => { account.Group = AccessRequestTestShared.GetSampleGroups()[0]; });
 
             workflowWithMocks.Workflow.CreateRequest(accessRequest);
-            workflowWithMocks.Workflow.NotifySubmission();
 
             var expectedUsers = AccessRequestTestShared.GetSampleUsers();
             Assert.IsTrue(passedMessage.To.Contains(new MailAddress(expectedUsers[0].Email)));
@@ -311,7 +310,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 account => { account.Group = AccessRequestTestShared.GetSampleGroups()[1]; });
 
             workflowWithMocks.Workflow.CreateRequest(accessRequest);
-            workflowWithMocks.Workflow.NotifySubmission();
 
             var expectedUsers = AccessRequestTestShared.GetSampleUsers();
             Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[0].Email)));
@@ -332,10 +330,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             workflowWithMocks.MockAccountRepo.Setup(repo => repo.Get(false))
                 .Returns(new List<Account>());
 
-            workflowWithMocks.Workflow.CreateRequest(accessRequest);
             try
             {
-                workflowWithMocks.Workflow.NotifySubmission();
+                workflowWithMocks.Workflow.CreateRequest(accessRequest);
                 Assert.Fail("Exception not thrown.");
             }
             catch (NoNotificationUsersException)
@@ -354,10 +351,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             workflowWithMocks.MockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(
                 account => { account.Status = AccountStatus.Activated; });
 
-            workflowWithMocks.Workflow.CreateRequest(accessRequest);
             try
             {
-                workflowWithMocks.Workflow.NotifySubmission();
+                workflowWithMocks.Workflow.CreateRequest(accessRequest);
                 Assert.Fail("Exception not thrown.");
             }
             catch (InvalidAccountStatusException)
@@ -615,7 +611,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that approving a <see cref="AccountRole.LimitedHeadOfDelegation"/> or <see cref="AccountRole.HeadOfDelegation"/> user
+        /// Ensures that approving a <see cref="AccountRole.HeadOfDelegation"/> user
         /// will update the other accounts, if it is the first to be approved.
         /// </summary>
         [TestMethod]

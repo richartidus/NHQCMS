@@ -1,12 +1,9 @@
 ﻿using System.Collections.Generic;
-using System.Linq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
-using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 {
@@ -22,142 +19,39 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="urlService">Service for working with URLs.</param>
         /// <param name="mailHandler">Handler to use to send email.</param>
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
-        public AccessRequestIndustryWorkflow(
-            UnitOfWork unitOfWork,
-            IUrlService urlService,
-            IMailHandler mailHandler,
-            Account account = null)
+        public AccessRequestIndustryWorkflow(UnitOfWork unitOfWork, IUrlService urlService, IMailHandler mailHandler, Account account = null)
             : base(unitOfWork, urlService, mailHandler, account)
         {
         }
 
         /// <summary>
-        /// Returns the roles available for requesting for the work flow.
+        /// Returns the <see cref="AccountRole"/>s available for requesting for the work flow.
         /// </summary>
-        /// <returns>The roles that a user can request access for.</returns>
+        /// <returns>The roles<see cref="AccountRole"/>s that a user can request access for.</returns>
         public static IEnumerable<AccountRole> GetAvailableRoles()
         {
             return new[] { AccountRole.User };
         }
 
         /// <summary>
-        /// Notifies relevant users of a new access request submission.
+        /// Returns the <see cref="AccountRole"/>s available for requesting for the work flow.
         /// </summary>
-        public override void NotifySubmission()
+        /// <param name="unitOfWork">Unit of Work to use for repository access.</param>
+        /// <param name="accessRequest">The current access request.</param>
+        /// <returns>The roles<see cref="AccountRole"/>s that a user can request access for.</returns>
+        public override IEnumerable<AccountRole> GetAvailableAccessRoles(UnitOfWork unitOfWork, IAccessRequest accessRequest)
         {
-            var usersToNotify = RetrieveUsersForNotification();
-            if (usersToNotify.Any() == false)
-            {
-                NotifyGroupManagerIfNoHoD(Account.Group, User.Nationality);
-            }
-            else
-            {
-                foreach (var user in usersToNotify)
-                {
-                    NotificationService.SendNotification(
-                         user,
-                         Account.Group,
-                         Notification.Categories.Action,
-                         $"A new access request for the group {Account.Group.Name} has been submitted by {User.FullName}.",
-                         "User",
-                         "Pending");
-                }
-            }
+            return GetAvailableRoles();
         }
 
         /// <summary>
-        /// Marks an account as approved by heads of delegation, sets status to awaiting manager activation and notifies managers.
+        /// Gets the default <see cref="AccountStatus"/> for the access request.
         /// </summary>
-        /// <param name="invoker">The user performing the approval.</param>
-        /// <param name="actualRole">The actual role of the access request.</param>
-        public override void Approve(User invoker, AccountRole actualRole)
-        {
-            CheckInvokerCanPerformAction(invoker, GetHodForRequestedRole(Account.Role));
-            CheckAccountHasStatus(AccountStatus.AwaitingApproval);
-
-            ApproveAccount(actualRole);
-
-            var usersToNotify = GetApprovalAccounts(Account.Group, AccountRole.GroupManager).Select(account => account.User);
-            foreach (var userToNotify in usersToNotify)
-            {
-                NotificationService.SendNotification(
-                    userToNotify,
-                    Account.Group,
-                    Notification.Categories.Action,
-                    $"A Head of Delegation has approved {User.FullName}'s access request for the group {Account.Group.Name}. A manager must now activate or reject the access request.",
-                    "User",
-                    "Pending");
-            }
-        }
-
-        /// <summary>
-        /// Activates a user's account.
-        /// </summary>
-        /// <param name="invoker">The user performing the activation.</param>
-        /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
-        public override void Activate(User invoker, AccountRole? actualRole = null)
-        {
-            CheckInvokerCanPerformAction(invoker, AccountRole.GroupManager);
-            CheckAccountHasStatus(AccountStatus.AwaitingActivation);
-
-            // Ensure group manager has set the actual role required if not already set by the HoD.
-            GroupManagerUpdateAccountRole(actualRole);
-
-            ActivateAccount();
-        }
-
-        /// <summary>
-        /// Gets the pending status to use for the passed group and access request.
-        /// </summary>
-        /// <param name="request">The access request to determine the pending status for.</param>
-        /// <param name="group">The group the account is for.</param>
-        /// <returns><see cref="AccountStatus.AwaitingApproval"/>, as only HoD users can approve Industry users.</returns>
-        protected override AccountStatus GetPendingStatus(IAccessRequest request, Group group)
+        /// <param name="group">The <see cref="Group"/> the <see cref="Account"/> is for.</param>
+        /// <returns>The default <see cref="AccountStatus"/> for the access request.</returns>
+        protected override AccountStatus GetDefaultAccountStatus(Group group)
         {
             return AccountStatus.AwaitingApproval;
-        }
-
-        /// <summary>
-        /// Retrieve the users that are to be sent notifications.
-        /// </summary>
-        /// <returns>The users that are to be sent notification in regards to the access request.</returns>
-        private IEnumerable<User> RetrieveUsersForNotification()
-        {
-            var users = default(IEnumerable<User>);
-            switch (Account.Status)
-            {
-                case AccountStatus.AwaitingApproval:
-                    users = Account.Group.GetHeadOfDelegations(Account.User.GetParticipatingEntity());
-                    break;
-                case AccountStatus.AwaitingActivation:
-                    users = Account.Group.GetGroupManagers();
-                    break;
-                default:
-                    throw new InvalidAccountStatusException("Account is not in the required state.");
-            }
-
-            return users;
-        }
-
-        /// <summary>
-        /// Notify the Group Manager for a group that a user exists that cannot currently be approved.
-        /// </summary>
-        /// <param name="group">Group to notify group managers for.</param>
-        /// <param name="documentOwner">Document Owner entity that the user is a member of.</param>
-        private void NotifyGroupManagerIfNoHoD(Group group, DocumentOwner documentOwner)
-        {
-            if (group.HasActiveHod(documentOwner) == false)
-            {
-                var groupManagers = group.GetGroupManagers();
-                foreach (var groupManager in groupManagers)
-                {
-                    NotificationService.SendNotification(
-                        groupManager,
-                        group,
-                        Notification.Categories.Action,
-                        $"{User.FullName}, of the participating entity {User.GetParticipatingEntity()}, has requested access for the group {group.Name}. No Head of Delegation users exists to approve the user. To approve the user, please add a suitable Head of Delegation.");
-                }
-            }
         }
     }
 }
