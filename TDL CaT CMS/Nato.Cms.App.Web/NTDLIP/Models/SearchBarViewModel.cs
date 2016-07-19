@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.NTDLIP.Models
@@ -18,6 +19,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// </summary>
         public SelectList DataLinks { get; set; }
 
+        [Display(Name = "Nation")]
         /// <summary>
         /// Id of the selected nation
         /// </summary>
