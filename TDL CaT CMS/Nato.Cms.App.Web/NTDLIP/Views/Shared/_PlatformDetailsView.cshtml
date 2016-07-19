@@ -20,6 +20,8 @@
                 </div>
             </div>
         </div>
+    </div>
+    <div class="row">
         <div class="col-md-6">
             <div class="form-group">
                 @Html.LabelFor(m => m.Service, new { @class = "col-sm-3 control-label" })
@@ -36,14 +38,18 @@
                 </div>
             </div>
         </div>
-        <div class="col-md-9">
+    </div>
+    <div class="row">
+        <div class="col-md-6">
             <div class="form-group">
-                @Html.LabelFor(m => m.RoleName, new { @class = "col-sm-2 control-label" })
+                @Html.LabelFor(m => m.RoleName, new { @class = "col-sm-3 control-label" })
                 <div class="col-sm-9">
                     @Html.TextBoxFor(m => m.RoleName, new { @class = "form-control", id = "RoleName", @readonly = "readonly" })
                 </div>
             </div>
         </div>
+    </div>
+    <div class="row">
         <div class="col-md-6">
             <div class="form-group">
                 @Html.LabelFor(m => m.Comment, new { @class = "col-sm-3 control-label" })
@@ -76,6 +82,8 @@
         <div class="modal-header" style="margin-bottom: 15px;">
             <h4>Link Details</h4>
         </div>
+    </div>
+    <div class="row">
         <div class="col-md-6">
             <div class="form-group">
                 @Html.LabelFor(m => m.DataLinks, new { @class = "col-sm-3 control-label" })
