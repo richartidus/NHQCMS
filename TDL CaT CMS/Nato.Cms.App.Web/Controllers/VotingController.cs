@@ -298,7 +298,9 @@ namespace Nato.Cms.App.Web.Controllers
                             fr =>
                                 !nonVotableDocs.Contains(fr.Document.Id) && fr.Status.Equals(RevisionStatus.Approved) &&
                                 fr.Document.Type.Id.Equals(changePropDocTypeId)).ToList();
-                model = votableDocs.Select(ConvertToSuggestedViewModel).ToList();
+                model = votableDocs
+                    .Where(revision => revision.PublishedFile != null)
+                    .Select(ConvertToSuggestedViewModel).ToList();
             }
             else
             {
