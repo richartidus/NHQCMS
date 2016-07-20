@@ -20,6 +20,11 @@ namespace Nato.Cms.App.Web.Models
         public string ActionItemDescription { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether all Nations and SC's are included on the action item.
+        /// </summary>
+        public bool IncludeAll { get; set; }
+
+        /// <summary>
         /// Actionees that are included in the given Action Item.
         /// </summary>
         public List<NationViewModel> IncludedActionees { get; set; }
