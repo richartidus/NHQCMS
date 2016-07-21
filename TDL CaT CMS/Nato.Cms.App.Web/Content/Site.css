@@ -552,6 +552,10 @@ div.checkbox label {
     display: inline-block;
 }
 
+.no-margin-bottom {
+    margin-bottom: 0;
+}
+
 /* Actionee list editor styles */
 .actionee-chooser {
     max-height: 300px;

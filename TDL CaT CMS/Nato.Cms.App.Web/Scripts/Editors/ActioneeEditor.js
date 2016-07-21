@@ -66,8 +66,8 @@ function ActioneeEditor(editor) {
         /// <param name="currentList" type="Object">The current list an action is taking place in.</param>
         /// <returns type="Object">jQuery object of the other list.</returns>
 
-        var includedActioneesList = _editor.children('.included-actionees-container').children('.actionee-chooser');
-        var exemptActioneesList = _editor.children('.exempt-actionees-container').children('.actionee-chooser');;
+        var includedActioneesList = _editor.find('.included-actionees-container').find('.actionee-chooser');
+        var exemptActioneesList = _editor.find('.exempt-actionees-container').find('.actionee-chooser');;
 
         var otherList = exemptActioneesList;
         if (currentList.is(otherList)) {

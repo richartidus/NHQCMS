@@ -266,6 +266,7 @@
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
+    <None Include="Views\Shared\EditorTemplates\ActioneeViewModel.cshtml" />
     <Content Include="Content\bootstrap-datetimepicker.css" />
     <Content Include="Content\bootstrap-datetimepicker.min.css" />
     <Content Include="Content\bootstrap-theme.css" />
@@ -497,6 +498,7 @@
     <Content Include="Scripts\DataTables\responsive.foundation.min.js" />
     <Content Include="Scripts\DataTables\responsive.jqueryui.js" />
     <Content Include="Scripts\DataTables\responsive.jqueryui.min.js" />
+    <Content Include="Scripts\Editors\ActioneeEditor.js" />
     <Content Include="Scripts\Editors\MultipleChoiceSelectListEditor.js" />
     <Content Include="Scripts\es5-shim-4.5.8\es5-sham.js" />
     <Content Include="Scripts\es5-shim-4.5.8\es5-sham.min.js" />
@@ -550,6 +552,7 @@
     <Content Include="Scripts\moment.min.js" />
     <Content Include="Scripts\UserDetailsFormHandlers\RequestAccessDetailsFormHandler.js" />
     <Content Include="Scripts\Helpers\modalHelpers.js" />
+    <Content Include="Scripts\Editors\ActioneeListEditor.js" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\LogoController.cs" />
@@ -855,6 +858,10 @@
     <Content Include="Views\Group\Archive.cshtml" />
     <Content Include="Views\Group\Reinstate.cshtml" />
     <Content Include="Views\Notification\Delete.cshtml" />
+    <Content Include="Views\Report\_NewActionItemModal.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModel.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModelItem.cshtml" />
+    <Content Include="Views\Report\_NewActionItemModalBody.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
