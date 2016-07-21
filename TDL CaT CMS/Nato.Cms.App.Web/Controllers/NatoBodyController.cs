@@ -20,7 +20,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Repository for modifying participating entities
         /// </summary>
-        private readonly GenericRepository<NatoBody> m_documentOwnerRepository;
+        private readonly GenericRepository<NatoBody> _natoBodyRepository;
 
         /// <summary>
         /// Service to use when working with SharePoint <see cref="Web"/>s.
@@ -28,13 +28,13 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ISharePointWebService _sharePointWebService;
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="NatoBodyController"/> class.
         /// </summary>
-        /// <param name="repository">Repositroy this controller will use to store entity</param>
+        /// <param name="repository">Repository this controller will use to store entity</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
         public NatoBodyController(GenericRepository<NatoBody> repository, ISharePointWebService sharePointWebService)
         {
-            m_documentOwnerRepository = repository;
+            _natoBodyRepository = repository;
             _sharePointWebService = sharePointWebService;
         }
 
@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var natoBodies =
-                m_documentOwnerRepository.Get()
+                _natoBodyRepository.Get()
                     .Select(m => new NatoBodyViewModel() { Id = m.Id, Name = m.Name, Abbreviation = m.Abbreviation });
             return View(natoBodies);
         }
@@ -74,7 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
             AddValidationModelErrors(model);
             if (ModelState.IsValid)
             {
-                using (var transaction = m_documentOwnerRepository.BeginTransaction())
+                using (var transaction = _natoBodyRepository.BeginTransaction())
                 {
                     try
                     {
@@ -83,7 +83,7 @@ namespace Nato.Cms.App.Web.Controllers
                             Abbreviation = model.Abbreviation
                         };
 
-                        m_documentOwnerRepository.Save(natoBody);
+                        _natoBodyRepository.Save(natoBody);
                         _sharePointWebService.CreateDocumentOwnerWeb(natoBody);
 
                         transaction.Commit();
@@ -107,10 +107,10 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a view for editing a NATO body matching the specified id
+        /// Returns a view for editing a NATO body matching the specified id.
         /// </summary>
-        /// <param name="id"></param>
-        /// <returns></returns>
+        /// <param name="id">Id of the <see cref="NatoBody"/> to update.</param>
+        /// <returns>Page showing the success of the update operation.</returns>
         [HttpGet]
         public ActionResult Update(int id)
         {
@@ -118,7 +118,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var natoBody = m_documentOwnerRepository.Get(id);
+                var natoBody = _natoBodyRepository.Get(id);
                 var viewModel = new NatoBodyViewModel()
                 {
                     Id = natoBody.Id,
@@ -151,7 +151,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var natoBody = new NatoBody(model.Name, model.Id) { Abbreviation = model.Abbreviation };
-                    m_documentOwnerRepository.Save(natoBody);
+                    _natoBodyRepository.Save(natoBody);
                     returnResult = RedirectToAction("Index");
                 }
                 catch (Exception)
@@ -168,7 +168,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a view for deleting the specified Nato body
+        /// Returns a view for deleting the specified NATO Body
         /// </summary>
         /// <param name="id">Id of the NATO body to delete</param>
         /// <returns>Result of the action.</returns>
@@ -179,7 +179,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var natoBody = m_documentOwnerRepository.Get(id);
+                var natoBody = _natoBodyRepository.Get(id);
                 var viewModel = new NatoBodyViewModel()
                 {
                     Id = natoBody.Id,
@@ -221,7 +221,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                m_documentOwnerRepository.Archive(model.Id);
+                _natoBodyRepository.Archive(model.Id);
                 returnView = RedirectToAction("Index");
             }
             catch (Exception ex)
