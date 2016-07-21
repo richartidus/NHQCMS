@@ -8,10 +8,11 @@
         /// <summary>
         /// Gets a NATO body which is considered to be valid in tests.
         /// </summary>
+        /// <param name="id">ID for the valid body.</param>
         /// <returns>Body that is considered valid in tests.</returns>
-        public static NatoBody GetValidNatoBody()
+        public static NatoBody GetValidNatoBody(int id = 1)
         {
-            return new NatoBody("Allied Command Operations", 1)
+            return new NatoBody("Allied Command Operations", id)
             {
                 Abbreviation = "ACO"
             };
