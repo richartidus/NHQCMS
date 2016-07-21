@@ -299,27 +299,43 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that calling the <see cref="AccessRequestIndustryWorkflow.Approve(User, AccountRole)"/> method sets the account to
+        /// Ensures that calling the <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> method sets the account to
         /// <see cref="AccountStatus.AwaitingActivation"/>.
         /// </summary>
         [TestMethod]
         public void Approve_UponCall_SetsAccountToAwaitingActivation()
         {
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Register for the group repo to return the list of group accounts.
+            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object });
+            _mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
+
+            // Register for the account repo to return the list of group accounts and keep track of the newly created account.
             var savedAccount = default(Account);
-            var accounts = GetHeadOfDelegationAccounts();
-            var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
-
-            accountRepo.Setup(repository => repository.Save(It.IsAny<Account>()))
+            var mockAccountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(groupAccounts);
+            mockAccountRepo.Setup(repository => repository.Save(It.IsAny<Account>()))
                 .Callback<Account>(account => { savedAccount = account; });
-            _mockUnitOfWork.RegisterMockRepository(accountRepo.Object);
+            _mockUnitOfWork.RegisterMockRepository(mockAccountRepo.Object);
 
-            var approvingAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
+            // Create the approving account.
+            var approvingAccount = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
 
+            // Keep track of the emails sent.
+            AttachToMailSenderEmail(new List<string>());
+
+            // Create the workflow/access request.
             var workflow = NewNatoAgencyWorfklow();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
             workflow.CreateRequest(accessRequest);
+
+            // Approve the account.
             workflow.Approve(approvingAccount.User, AccountRole.User);
 
+            // Ensure the newly created account has been approved.
             Assert.IsTrue(savedAccount.Status == AccountStatus.AwaitingActivation);
             Assert.IsTrue(savedAccount.Approved);
         }
@@ -331,21 +347,37 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Approve_UponCall_NotifiesGroupManagers()
         {
-            var approvingAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
-            var accounts = GetHeadOfDelegationAccounts().ToList();
-            accounts.AddRange(GetGroupManagerAccounts().ToList());
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
 
+            // Register for the group repo to return the list of group accounts.
+            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object });
+            _mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
+
+            // Create the approving account.
+            var accountApproving = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
+
+            // Create the group manager to be notified account.
+            var accountManagerToNotify = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
+
+            // Keep track of the emails sent.
             var groupManagersNotifiedEmails = new List<string>();
             AttachToMailSenderEmail(groupManagersNotifiedEmails);
 
-            var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
-            _mockUnitOfWork.RegisterMockRepository(accountRepo.Object);
-
+            // Create the workflow/access request.
             var workflow = NewNatoAgencyWorfklow();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
             workflow.CreateRequest(accessRequest);
-            workflow.Approve(approvingAccount.User, AccountRole.User);
 
+            // Reset any previous captured emails.
+            groupManagersNotifiedEmails.Clear();
+
+            // Approve the account.
+            workflow.Approve(accountApproving.User, AccountRole.User);
+
+            // Check the correct emails are sent.
             if (groupManagersNotifiedEmails.Any() == false)
             {
                 Assert.Fail("No Group Managers were notified.");
@@ -353,7 +385,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             foreach (var email in groupManagersNotifiedEmails)
             {
-                Assert.IsTrue(accounts.Any(account => account.User.Email.Equals(email)));
+                Assert.IsTrue(accountManagerToNotify.User.Email.Equals(email));
             }
         }
 
@@ -364,9 +396,20 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Approve_UponIncorrectApprovingUser_ThrowsUnauthorisedException()
         {
-            var approvingAccount = AccountModels.GetValidAccount(AccountRole.GroupManager);
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Create the approving account.
+            var approvingAccount = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
+
+            // Keep track of the emails sent.
+            AttachToMailSenderEmail(new List<string>());
+
+            // Create the workflow/access request.
             var workflow = NewNatoAgencyWorfklow();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
             workflow.CreateRequest(accessRequest);
 
             try
@@ -387,8 +430,19 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Activate_UponIncorrectApprovingUser_ThrowsUnauthorisedException()
         {
-            var approvingAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Create the approving account.
+            var approvingAccount = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
+
+            // Create access request for NATO user.
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
+
+            // Create workflow/access request.
+            AttachToMailSenderEmail(new List<string>());
             var workflow = NewNatoAgencyWorfklow();
             workflow.CreateRequest(accessRequest);
 

@@ -266,30 +266,36 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void NotifyHodsIfExist_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Create the approving account.
+            var approvingAccount = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
+
+            // Create the workflow/access request.
             var workflowWithMocks = GetWorkflowWithMocks();
-            var sampleExistingHodAccount = GetSampleAccountAwaitingHodApproval();
-            sampleExistingHodAccount.Status = AccountStatus.Activated;
-            sampleExistingHodAccount.Role = AccountRole.HeadOfDelegation;
-            var sampleGroup = new CapabilityTeam("Group Name", 1)
-            {
-                Accounts = new List<Account> { sampleExistingHodAccount }
-            };
-            workflowWithMocks.MockGroupRepo.Setup(account => account.Get(It.IsAny<int>())).Returns(sampleGroup);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
 
-            var passedMessage = default(MailMessage);
-            workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
-                .Callback<MailMessage>(
-                    mailMessage => { passedMessage = mailMessage; });
-            workflowWithMocks.MockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(
-                account => { account.Group = AccessRequestTestShared.GetSampleGroups()[0]; });
+            // Register for the group repo to return the list of group accounts.
+            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object });
+            workflowWithMocks.MockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
 
+            // Keep track of the emails sent.
+            var hodNotifiedEmails = new List<string>();
+            workflowWithMocks.MockMailHandler.Setup(handler => handler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
+               .Returns<string, string>((recepient, secondRecepient) =>
+               {
+                   hodNotifiedEmails.Add(recepient);
+                   return new MailMessage();
+               });
+
+            // Create the access request.
             workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
-            var expectedUsers = AccessRequestTestShared.GetSampleUsers();
-            Assert.IsTrue(passedMessage.To.Contains(new MailAddress(expectedUsers[0].Email)));
-            Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[1].Email)));
-            Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[2].Email)));
+            // Ensure the Head of Delegation has received an email.
+            Assert.IsTrue(hodNotifiedEmails.Where(email => email == approvingAccount.User.Email).Any());
         }
 
         /// <summary>
@@ -299,45 +305,33 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void NotifyManagersIfNoHods_Test()
         {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
-            accessRequest.GroupId = 2;
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Create Group Manager account.
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
+
+            // Create the workflow/request access.
             var workflowWithMocks = GetWorkflowWithMocks();
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National);
+
+            // Register for the group repo to return the list of group accounts.
+            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object });
+            workflowWithMocks.MockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
+
+            // Keep track of emails.
             var passedMessage = default(MailMessage);
             workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
                 .Callback<MailMessage>(
                     mailMessage => { passedMessage = mailMessage; });
-            workflowWithMocks.MockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(
-                account => { account.Group = AccessRequestTestShared.GetSampleGroups()[1]; });
 
+            // Create the request access.
             workflowWithMocks.Workflow.CreateRequest(accessRequest);
 
-            var expectedUsers = AccessRequestTestShared.GetSampleUsers();
-            Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[0].Email)));
-            Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[1].Email)));
-            Assert.IsTrue(passedMessage.To.Contains(new MailAddress(expectedUsers[2].Email)));
-        }
-
-        /// <summary>
-        /// Ensures that the notify method throws an exception if no there are no users to notify.
-        /// </summary>
-        [TestMethod]
-        public void NotifyThrowsIfNoUsers_Test()
-        {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
-            var workflowWithMocks = GetWorkflowWithMocks();
-            workflowWithMocks.MockAccountRepo.Setup(repo => repo.Save(It.IsAny<Account>())).Callback<Account>(
-                account => { account.Group = AccessRequestTestShared.GetSampleGroups()[0]; });
-            workflowWithMocks.MockAccountRepo.Setup(repo => repo.Get(false))
-                .Returns(new List<Account>());
-
-            try
-            {
-                workflowWithMocks.Workflow.CreateRequest(accessRequest);
-                Assert.Fail("Exception not thrown.");
-            }
-            catch (NoNotificationUsersException)
-            {
-            }
+            // Ensure the group manager was notified.
+            Assert.IsTrue(passedMessage.To.Contains(new MailAddress(accountGroupManager.User.Email)));
         }
 
         /// <summary>
@@ -367,12 +361,25 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void ApproveAccountSetsStatus_Test()
         {
-            var account = GetSampleAccountAwaitingHodApproval();
-            var workflowWithMocks = GetWorkflowWithMocks(account);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
 
-            workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], AccountRole.User);
+            // Create the to-be-approved account.
+            var accountToBeApproved = GetSampleAccountAwaitingApproval(groupMock.Object);
 
-            Assert.AreEqual(AccountStatus.AwaitingActivation, account.Status);
+            // Create the approving account.
+            var accountApproving = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
+
+            // Create the workflow.
+            var workflowWithMocks = GetWorkflowWithMocks(accountToBeApproved);
+
+            // Approve the account.
+            workflowWithMocks.Workflow.Approve(accountApproving.User, AccountRole.User);
+
+            // Ensure the status is updated to awaiting activation.
+            Assert.AreEqual(AccountStatus.AwaitingActivation, accountToBeApproved.Status);
         }
 
         /// <summary>
@@ -381,19 +388,33 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void ApproveAccountNotifiesManagers_Test()
         {
-            var account = GetSampleAccountAwaitingHodApproval();
-            var workflowWithMocks = GetWorkflowWithMocks(account);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Create the to-be-approved account, but set the status to awaiting activation.
+            var accountToBeApproved = GetSampleAccountAwaitingApproval(groupMock.Object);
+
+            // Create the approving account.
+            var accountApproving = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
+
+            // Create the approving account.
+            var accountActivated = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
+
+            // Create the workflow.
+            var workflowWithMocks = GetWorkflowWithMocks(accountToBeApproved);
+
+            // Keep track of the emails sent.
             var passedMessage = default(MailMessage);
             workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
-                .Callback<MailMessage>(
-                    mailMessage => { passedMessage = mailMessage; });
+                .Callback<MailMessage>(mailMessage => { passedMessage = mailMessage; });
 
-            workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], AccountRole.User);
+            // Approve the account.
+            workflowWithMocks.Workflow.Approve(accountApproving.User, AccountRole.User);
 
-            var expectedUsers = AccessRequestTestShared.GetSampleUsers();
-            Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[0].Email)));
-            Assert.IsTrue(passedMessage.To.Contains(new MailAddress(expectedUsers[1].Email)));
-            Assert.IsFalse(passedMessage.To.Contains(new MailAddress(expectedUsers[2].Email)));
+            // Ensure the Group Manager has been notified.
+            Assert.IsTrue(passedMessage.To.Contains(new MailAddress(accountActivated.User.Email)));
         }
 
         /// <summary>
@@ -402,12 +423,23 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void ApproveAccountThrowsOnInvalidInvoker_Test()
         {
-            var account = GetSampleAccountAwaitingHodApproval();
-            var workflowWithMocks = GetWorkflowWithMocks(account);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Create the to-be-approved account, but set the status to awaiting activation.
+            var accountToBeApproved = GetSampleAccountAwaitingApproval(groupMock.Object);
+
+            // Create the approving account.
+            var accountApproving = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
+
+            // Create the workflow.
+            var workflowWithMocks = GetWorkflowWithMocks(accountToBeApproved);
 
             try
             {
-                workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[2], AccountRole.User);
+                workflowWithMocks.Workflow.Approve(accountApproving.User, AccountRole.User);
                 Assert.Fail("Exception not thrown.");
             }
             catch (UnauthorizedAccessException)
@@ -421,13 +453,24 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void ApproveAccountThrowsOnInvalidStatus_Test()
         {
-            var account = GetSampleAccountAwaitingHodApproval();
-            account.Status = AccountStatus.AwaitingActivation;
-            var workflowWithMocks = GetWorkflowWithMocks(account);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Create the to-be-approved account, but set the status to awaiting activation.
+            var accountToBeApproved = GetSampleAccountAwaitingApproval(groupMock.Object);
+            accountToBeApproved.Status = AccountStatus.AwaitingActivation;
+
+            // Create the approving account.
+            var accountApproving = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
+
+            // Create the workflow.
+            var workflowWithMocks = GetWorkflowWithMocks(accountToBeApproved);
 
             try
             {
-                workflowWithMocks.Workflow.Approve(AccessRequestTestShared.GetSampleUsers()[0], AccountRole.User);
+                workflowWithMocks.Workflow.Approve(accountApproving.User, AccountRole.User);
                 Assert.Fail("Exception not thrown.");
             }
             catch (InvalidAccountStatusException)
@@ -441,12 +484,25 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void ActivateAccountSetsStatus_Test()
         {
-            var account = GetSampleAccountAwaitingActivation();
-            var workflowWithMocks = GetWorkflowWithMocks(account);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
 
-            workflowWithMocks.Workflow.Activate(AccessRequestTestShared.GetSampleUsers()[1]);
+            // Create the to-be-activated account.
+            var accountAwaitingActivation = GetSampleAccountAwaitingActivation(groupMock.Object);
 
-            Assert.AreEqual(AccountStatus.Activated, account.Status);
+            // Create the activated account.
+            var accountActivated = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
+
+            // Create the workflow.
+            var workflowWithMocks = GetWorkflowWithMocks(accountAwaitingActivation);
+
+            // Activate the account.
+            workflowWithMocks.Workflow.Activate(accountActivated.User);
+
+            // Ensure the account was activated.
+            Assert.AreEqual(AccountStatus.Activated, accountAwaitingActivation.Status);
         }
 
         /// <summary>
@@ -455,16 +511,29 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void ActivateAccountSendsTokenToUserOnNoMembership_Test()
         {
-            var account = GetSampleAccountAwaitingActivation();
-            account.User.AspNetMembershipId = null;
-            var workflowWithMocks = GetWorkflowWithMocks(account);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Create the to-be-activated account.
+            var accountAwaitingActivation = GetSampleAccountAwaitingActivation(groupMock.Object);
+            accountAwaitingActivation.User.AspNetMembershipId = null;
+
+            // Create the activated account.
+            var accountActivated = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
+
+            // Create the workflow.
+            var workflowWithMocks = GetWorkflowWithMocks(accountAwaitingActivation);
             var passedMessage = default(MailMessage);
             workflowWithMocks.MockMailHandler.Setup(handler => handler.SendMessage(It.IsAny<MailMessage>()))
                 .Callback<MailMessage>(message => { passedMessage = message; });
 
-            workflowWithMocks.Workflow.Activate(AccessRequestTestShared.GetSampleUsers()[1]);
+            // Activate the account.
+            workflowWithMocks.Workflow.Activate(accountActivated.User);
 
-            Assert.IsTrue(passedMessage.Body.Contains(account.User.CreationToken));
+            // Ensure the creation token was sent.
+            Assert.IsTrue(passedMessage.Body.Contains(accountAwaitingActivation.User.CreationToken));
         }
 
         /// <summary>
@@ -473,16 +542,28 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void ActivateAccountNotifiesUserOnMembership_Test()
         {
-            var account = GetSampleAccountAwaitingActivation();
-            account.User.AspNetMembershipId = Guid.NewGuid();
-            var workflowWithMocks = GetWorkflowWithMocks(account);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Create the to-be-activated account.
+            var accountAwaitingActivation = GetSampleAccountAwaitingActivation(groupMock.Object);
+
+            // Create the activated account.
+            var accountActivated = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
+
+            // Create the workflow.
+            var workflowWithMocks = GetWorkflowWithMocks(accountAwaitingActivation);
             var passedMessage = default(MailMessage);
             workflowWithMocks.MockMailHandler.Setup(handler => handler.SendMessage(It.IsAny<MailMessage>()))
                 .Callback<MailMessage>(message => { passedMessage = message; });
 
-            workflowWithMocks.Workflow.Activate(AccessRequestTestShared.GetSampleUsers()[1]);
+            // Activate the account.
+            workflowWithMocks.Workflow.Activate(accountActivated.User);
 
-            Assert.IsTrue(passedMessage.To.Contains(new MailAddress(account.User.Email)));
+            // Ensure the notification was sent.
+            Assert.IsTrue(passedMessage.To.Contains(new MailAddress(accountAwaitingActivation.User.Email)));
         }
 
         /// <summary>
@@ -491,13 +572,24 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void ActivateThrowsOnNullUserTypeIfNoHodApproval_Test()
         {
-            var account = GetSampleAccountAwaitingActivation();
-            account.Approved = false;
-            var workflowWithMocks = GetWorkflowWithMocks(account);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Create the to-be-activated account.
+            var accountAwaitingActivation = GetSampleAccountAwaitingActivation(groupMock.Object);
+            accountAwaitingActivation.Approved = false;
+
+            // Create the activated account.
+            var accountActivated = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
+
+            // Create workflow.
+            var workflowWithMocks = GetWorkflowWithMocks(accountAwaitingActivation);
 
             try
             {
-                workflowWithMocks.Workflow.Activate(AccessRequestTestShared.GetSampleUsers()[1]);
+                workflowWithMocks.Workflow.Activate(accountActivated.User);
                 Assert.Fail("Exception not thrown.");
             }
             catch (ArgumentException)
@@ -513,13 +605,26 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             const AccountRole TARGET_ROLE = AccountRole.HeadOfDelegation;
 
-            var account = GetSampleAccountAwaitingActivation();
-            account.Approved = false;
-            var workflowWithMocks = GetWorkflowWithMocks(account);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
 
-            workflowWithMocks.Workflow.Activate(AccessRequestTestShared.GetSampleUsers()[1], TARGET_ROLE);
+            // Create the to-be-activated account.
+            var accountAwaitingActivation = GetSampleAccountAwaitingActivation(groupMock.Object);
+            accountAwaitingActivation.Approved = false;
 
-            Assert.AreEqual(TARGET_ROLE, account.Role);
+            // Create the activated account.
+            var accountActivated = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
+
+            // Create the workflow.
+            var workflowWithMocks = GetWorkflowWithMocks(accountAwaitingActivation);
+
+            // Activate the account.
+            workflowWithMocks.Workflow.Activate(accountActivated.User, TARGET_ROLE);
+
+            // Ensure the role was updated.
+            Assert.AreEqual(TARGET_ROLE, accountAwaitingActivation.Role);
         }
 
         /// <summary>
@@ -558,21 +663,28 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void GetAvailableRoles_GivenGroupWithActiveHod_ReturnsHeadOfDelegationAndGroupManager()
         {
-            var headOfDelegationAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
 
+            // Create HoD account with a different nationality.
+            var accountHOD = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
+
+            // Create the mock unit of work.
             var mockUnitOfWork = new Mock<UnitOfWork>();
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
 
+            // Register for the group repo to return the list of group accounts.
+            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object });
+            mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
+
+            // Register for the nation repo to return the list of nations.
             var nationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(
                 new Nation[] { NationModels.GetValidNation() });
-            var group = GroupModels.GetValidCapabilityTeam();
-            group.Accounts = new List<Account> { headOfDelegationAccount };
-            var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
-                new Group[] { group });
-
             mockUnitOfWork.RegisterMockRepository(nationRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
 
+            // Create the access request and fetch the available roles.
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             var roles = AccessRequestNationalWorkflow.GetAvailableRoles(mockUnitOfWork.Object, accessRequest);
 
             Assert.IsTrue(roles.Count().Equals(2));
@@ -587,25 +699,32 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void GetAvailableRoles_GivenGroupWithDifferentNation_ReturnsHeadOfDelegation()
         {
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
 
-            var nation = NationModels.GetValidNation();
-            var nationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(
-                new Nation[] { nation });
+            // Create HoD account with a different nationality.
+            var accountHOD = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
+            accountHOD.User.Nationality = new Nation("Example Nationality", 66);
 
-            var headOfDelegationAccount = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation);
-            headOfDelegationAccount.Setup(account => account.User.Nationality).Returns(new Nation("Example Nationality", 66));
-            var group = GroupModels.GetValidCapabilityTeam();
-            group.Accounts = new List<Account> { headOfDelegationAccount.Object };
-            var groupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
-                new Group[] { group });
-
+            // Create the mock unit of work.
             var mockUnitOfWork = new Mock<UnitOfWork>();
-            mockUnitOfWork.RegisterMockRepository(nationRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(groupRepo.Object);
 
+            // Register for the group repo to return the list of group accounts.
+            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object });
+            mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
+
+            // Register for the nation repo to return the list of nations.
+            var nationRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(
+                new Nation[] { NationModels.GetValidNation() });
+            mockUnitOfWork.RegisterMockRepository(nationRepo.Object);
+
+            // Create the access request and fetch the available roles.
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             var roles = AccessRequestNationalWorkflow.GetAvailableRoles(mockUnitOfWork.Object, accessRequest);
 
+            // Ensure only the Head of Delegation roles is available.
             Assert.IsTrue(roles.Count().Equals(1));
             Assert.IsTrue(roles.Contains(AccountRole.HeadOfDelegation));
         }
@@ -617,40 +736,29 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Activate_GivenGroupWithHods_SetsRemainingAccountsToAwaitingApproval()
         {
-            // Create user that is invoking the approval request.
-            var invoker = UserModels.GetValidUser();
-            var invokerAccount = AccountModels.GetValidAccount(AccountRole.GroupManager);
-            invoker.Accounts = new List<Account>()
-            {
-                invokerAccount
-            };
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
 
-            // Create user being activated and set ASP.NET membership ID to prevent need to create user account / password.
-            var userBeingActivated = UserModels.GetValidUser();
-            userBeingActivated.AspNetMembershipId = Guid.NewGuid();
+            // Create the invoker GM account/user and associated to the group.
+            var accountInvoker = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
 
-            // Account that is being activated.
-            var accountBeingActivated = AccountModels.GetValidAccountMock(AccountRole.HeadOfDelegation);
-            accountBeingActivated.Object.Status = AccountStatus.AwaitingActivation;
-            accountBeingActivated.SetupGet(account => account.User).Returns(userBeingActivated);
+            // Create the to-be-activated HoD account and associated to the group.
+            var accountBeingActivated = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
+            accountBeingActivated.Status = AccountStatus.AwaitingActivation;
 
-            // Account that will be updated to need HoD approval.
-            var accountBeingUpdated = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
+            // Create the to-be-updated HpD account and associated to the group.
+            var accountBeingUpdated = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 3);
             accountBeingUpdated.Status = AccountStatus.AwaitingActivation;
 
-            // Place samples in mocked repository.
-            var samples = new List<Account>
-            {
-                invokerAccount,
-                accountBeingActivated.Object,
-                accountBeingUpdated
-            };
-            var mockAccountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(samples);
+            // Create the workflow for the account to-be-activated.
+            var workflowWithMocks = GetWorkflowWithMocks(accountBeingActivated);
 
-            var workflowWithMocks = GetWorkflowWithMocks(accountBeingActivated.Object);
-            workflowWithMocks.MockUnitOfWork.RegisterMockRepository(mockAccountRepository.Object);
-            workflowWithMocks.Workflow.Activate(invoker, AccountRole.HeadOfDelegation);
+            // Activate the to-be-activated account.
+            workflowWithMocks.Workflow.Activate(accountInvoker.User, AccountRole.HeadOfDelegation);
 
+            // Ensure the account to-be-updated has been updated.
             Assert.AreEqual(accountBeingUpdated.Status, AccountStatus.AwaitingApproval);
         }
 
@@ -661,17 +769,26 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Reject_NotApproved_NoNotifications()
         {
-            var account = GetSampleAccountAwaitingHodApproval();
-            var workflowWithMocks = GetWorkflowWithMocks(account);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
 
-            var rejector = UserModels.GetValidUser();
-            rejector.Accounts = new List<Account>
-            {
-                AccountModels.GetValidAccount(AccountRole.HeadOfDelegation)
-            };
+            // Create the account that is approved and will be rejected.
+            var accountToReject = GetSampleAccountAwaitingApproval(groupMock.Object);
+            accountToReject.Approved = false;
 
-            workflowWithMocks.Workflow.Reject(rejector, "Sample reason.");
+            // Create account for user that will be performing the rejection
+            // (ensuring it has the same group as the account being rejected).
+            var accountRejector = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
 
+            // Create the workflow.
+            var workflowWithMocks = GetWorkflowWithMocks(accountToReject);
+
+            // Reject the user.
+            workflowWithMocks.Workflow.Reject(accountRejector.User, "Sample reason.");
+
+            // Ensure the mail handler has only been called once (the account being rejected).
             workflowWithMocks.MockMailHandler.Verify(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()), Times.Once);
         }
 
@@ -682,44 +799,39 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Reject_Approved_Notifications()
         {
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
             // Create the account that is approved and will be rejected.
-            var accountToReject = GetSampleAccountAwaitingActivation();
+            var accountToReject = GetSampleAccountAwaitingActivation(groupMock.Object);
 
             // Create account for user that will be performing the rejection
             // (ensuring it has the same group as the account being rejected).
-            var rejectorAccount = AccountModels.GetValidAccount();
-            rejectorAccount.Group = AccessRequestTestShared.GetSampleGroups()[0];
-
-            // Assign the rejector account to the user performing the rejection.
-            var rejector = UserModels.GetValidUser();
-            rejector.Accounts = new[] { rejectorAccount };
+            var accountRejector = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
 
             // Create a HoD account that should be notified.
-            var hodToNotify = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
+            var accountHodToNotify = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
 
             // Create a group manager account that should be notified
             // (using a different user to the manager that is performing the rejection).
-            var otherManagerUser = UserModels.GetValidUser(2);
-            var managerToNotify = AccountModels.GetValidAccount();
-            managerToNotify.User = otherManagerUser;
+            var accountManagerToNotify = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 4);
 
+            // Create the workflow.
             var workflowWithMocks = GetWorkflowWithMocks(accountToReject);
-
-            // Create an account repository which has the above mocked accounts in it, and assign to workflow.
-            var accountRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(
-                new[] { accountToReject, rejectorAccount, hodToNotify, managerToNotify });
-            workflowWithMocks.MockUnitOfWork.RegisterMockRepository(accountRepository.Object);
 
             // Create a callback to store the email addresses that have been notified.
             var notifiedEmailAddresses = new MailAddressCollection();
             workflowWithMocks.MockMailHandler.Setup(mailHandler => mailHandler.SendMessage(It.IsAny<MailMessage>()))
                 .Callback<MailMessage>(message => notifiedEmailAddresses.Add(message.To.ToString()));
 
-            workflowWithMocks.Workflow.Reject(rejector, "Sample reason.");
+            // Reject the account.
+            workflowWithMocks.Workflow.Reject(accountRejector.User, "Sample reason.");
 
             // Ensure the notified email addresses contains the accounts that should have been notified.
-            CollectionAssert.Contains(notifiedEmailAddresses, hodToNotify.User.Email);
-            CollectionAssert.Contains(notifiedEmailAddresses, managerToNotify.User.Email);
+            CollectionAssert.Contains(notifiedEmailAddresses, accountHodToNotify.User.Email);
+            CollectionAssert.Contains(notifiedEmailAddresses, accountManagerToNotify.User.Email);
         }
 
         /// <summary>
@@ -740,44 +852,30 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Gets a sample account which is waiting for a HoD to approve it.
+        /// Gets a sample account which is waiting for a Head of Delegation to approve it.
         /// </summary>
-        /// <returns>Gets a sample account that is awaiting approval from a head of delegation.</returns>
-        private Account GetSampleAccountAwaitingHodApproval()
+        /// <param name="group">The group to assign the account to.</param>
+        /// <param name="id">The account/user identifier to use.</param>
+        /// <returns>Gets a sample account that is awaiting Head of Delegation approval.</returns>
+        private Account GetSampleAccountAwaitingApproval(Group group, int id = 3)
         {
-            var user = UserModels.GetValidUser();
-            user.Nationality = NationModels.GetValidNation();
-
-            var account = new Account(10)
-            {
-                User = user,
-                Group = AccessRequestTestShared.GetSampleGroups()[0],
-                Status = AccountStatus.AwaitingApproval,
-                Approved = false,
-                Role = AccountRole.User
-            };
-
+            var account = AccountModels.CreateUserAccountLinkedToGroup(group, AccountRole.User, id);
+            account.Status = AccountStatus.AwaitingApproval;
+            account.Approved = false;
             return account;
         }
 
         /// <summary>
-        /// Gets a sample account which is waiting for a manager to activate it.
+        /// Gets a sample account which is waiting for a Group Manager to activate it.
         /// </summary>
-        /// <returns>Sample account awaiting manager activation.</returns>
-        private Account GetSampleAccountAwaitingActivation()
+        /// <param name="group">The group to assign the account to.</param>
+        /// <param name="id">The account/user identifier to use.</param>
+        /// <returns>Sample account awaiting Group Manager activation.</returns>
+        private Account GetSampleAccountAwaitingActivation(Group group, int id = 3)
         {
-            var account = new Account(10)
-            {
-                User = new User
-                {
-                    Nationality = NationModels.GetValidNation(),
-                    Email = "test@email.com"
-                },
-                Group = AccessRequestTestShared.GetSampleGroups()[0],
-                Status = AccountStatus.AwaitingActivation,
-                Approved = true
-            };
-
+            var account = AccountModels.CreateUserAccountLinkedToGroup(group, AccountRole.User, id);
+            account.Status = AccountStatus.AwaitingActivation;
+            account.Approved = true;
             return account;
         }
     }

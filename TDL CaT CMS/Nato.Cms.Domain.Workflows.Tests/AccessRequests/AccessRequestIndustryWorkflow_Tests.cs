@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Mail;
@@ -40,11 +39,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         private Mock<IMailHandler> _mockMailHandler;
 
         /// <summary>
-        /// The roles that are available when requesting access as an <see cref="Statuses.Industry"/> user.
-        /// </summary>
-        private ICollection _validRequestRoles = new List<AccountRole> { AccountRole.User };
-
-        /// <summary>
         /// Perform processes at the start of each test.
         /// </summary>
         [TestInitialize]
@@ -60,23 +54,47 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensure that requesting the available roles returns the correct roles.
+        /// Ensure that requesting the available roles for an access request returns the correct roles.
         /// </summary>
         [TestMethod]
-        public void GetAvailableRoles_GivenValidWorkflow_ReturnsAvailableRoles()
+        public void GetAvailableRolesForRequest_GivenValidWorkflow_ReturnsAvailableRoles()
         {
-            CollectionAssert.AreEqual(_validRequestRoles, AccessRequestIndustryWorkflow.GetAvailableRoles().ToList());
+            // Arrange.
+            var expectedRoles = new List<AccountRole> { AccountRole.User };
+
+            // Act.
+            var actualRoles = AccessRequestIndustryWorkflow.GetAvailableRoles().ToList();
+
+            // Assert.
+            CollectionAssert.AreEqual(expectedRoles, actualRoles);
         }
 
         /// <summary>
-        /// Ensures that a user is saved when the <see cref="AccessRequestIndustryWorkflow.CreateRequest(IAccessRequest)"/> method
+        /// Ensure that requesting the available roles for an account returns the correct roles when the <see cref="AccessRequestBaseWorkflow.GetAvailableRoles(Account)"/> is called.
+        /// </summary>
+        [TestMethod]
+        public void GetAvailableRolesForAccount_GivenValidWorkflow_ReturnsAvailableRoles()
+        {
+            // Arrange.
+            var expectedRoles = new List<AccountRole> { AccountRole.User };
+            var workflow = CreateIndustryWorfklow();
+
+            // Act.
+            var actualRoles = workflow.GetAvailableRoles(new Mock<Account>().Object).ToList();
+
+            // Assert.
+            CollectionAssert.AreEqual(expectedRoles, actualRoles);
+        }
+
+        /// <summary>
+        /// Ensures that a user is saved when the <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> method
         /// is called.
         /// </summary>
         [TestMethod]
         public void CreateRequest_GivenRequest_SavesUser()
         {
             _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()));
-            var workflow = NewIndustryWorfklow();
+            var workflow = CreateIndustryWorfklow();
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
 
@@ -87,14 +105,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that a new account is saved when the <see cref="AccessRequestIndustryWorkflow.CreateRequest(IAccessRequest)"/> method
+        /// Ensures that a new account is saved when the <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> method
         /// is called.
         /// </summary>
         [TestMethod]
         public void CreateRequest_GivenRequest_SavesNewAccount()
         {
             _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()));
-            var workflow = NewIndustryWorfklow();
+            var workflow = CreateIndustryWorfklow();
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
 
@@ -113,7 +131,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             const int testRankId = 1;
 
-            var workflow = NewIndustryWorfklow();
+            var workflow = CreateIndustryWorfklow();
             var savedUser = default(User);
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
@@ -138,7 +156,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             const int testTitleId = 1;
 
-            var workflow = NewIndustryWorfklow();
+            var workflow = CreateIndustryWorfklow();
             var savedUser = default(User);
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
@@ -161,7 +179,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void CreateRequest_GivenSubStatusNull_StoresNullSubStatus()
         {
-            var workflow = NewIndustryWorfklow();
+            var workflow = CreateIndustryWorfklow();
             var savedUser = default(User);
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
@@ -184,7 +202,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         public void CreateRequest_GivenRequest_RequestMapsToUser()
         {
             var savedUser = default(User);
-            var workflow = NewIndustryWorfklow();
+            var workflow = CreateIndustryWorfklow();
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
@@ -218,7 +236,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var savedAccount = default(Account);
             var savedUser = default(User);
-            var workflow = NewIndustryWorfklow();
+            var workflow = CreateIndustryWorfklow();
 
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest();
             _mockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
@@ -244,7 +262,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         {
             var savedAccount = default(Account);
             var user = UserModels.GetValidUser();
-            var workflow = NewIndustryWorfklow();
+            var workflow = CreateIndustryWorfklow();
             var group = GroupModels.GetValidCapabilityTeam();
 
             var accessRequest = AccessRequest.CreateAccessRequestForExistingUser(user, group);
@@ -275,7 +293,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var groupManagersNotifiedEmails = new List<string>();
             AttachToMailSenderEmail(groupManagersNotifiedEmails);
 
-            var workflow = NewIndustryWorfklow();
+            var workflow = CreateIndustryWorfklow();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
             workflow.CreateRequest(accessRequest);
 
@@ -306,7 +324,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var headOfDelegationsNotifiedEmails = new List<string>();
             AttachToMailSenderEmail(headOfDelegationsNotifiedEmails);
 
-            var workflow = NewIndustryWorfklow();
+            var workflow = CreateIndustryWorfklow();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
             workflow.CreateRequest(accessRequest);
 
@@ -322,27 +340,43 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that calling the <see cref="AccessRequestIndustryWorkflow.Approve(User, AccountRole)"/> method sets the account to
+        /// Ensures that calling the <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> method sets the account to
         /// <see cref="AccountStatus.AwaitingActivation"/>.
         /// </summary>
         [TestMethod]
         public void Approve_UponCall_SetsAccountToAwaitingActivation()
         {
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Register for the group repo to return the list of group accounts.
+            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object });
+            _mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
+
+            // Register for the account repo to return the list of group accounts and keep track of the newly created account.
             var savedAccount = default(Account);
-            var accounts = GetHeadOfDelegationAccounts();
-            var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
-
-            accountRepo.Setup(repository => repository.Save(It.IsAny<Account>()))
+            var mockAccountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(groupAccounts);
+            mockAccountRepo.Setup(repository => repository.Save(It.IsAny<Account>()))
                 .Callback<Account>(account => { savedAccount = account; });
-            _mockUnitOfWork.RegisterMockRepository(accountRepo.Object);
+            _mockUnitOfWork.RegisterMockRepository(mockAccountRepo.Object);
 
-            var approvingAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
+            // Create the approving account.
+            var approvingAccount = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
 
-            var workflow = NewIndustryWorfklow();
+            // Keep track of the emails sent.
+            AttachToMailSenderEmail(new List<string>());
+
+            // Create the workflow/access request.
+            var workflow = CreateIndustryWorfklow();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
             workflow.CreateRequest(accessRequest);
+
+            // Approve the account.
             workflow.Approve(approvingAccount.User, AccountRole.User);
 
+            // Ensure the newly created account has been approved.
             Assert.IsTrue(savedAccount.Status == AccountStatus.AwaitingActivation);
             Assert.IsTrue(savedAccount.Approved);
         }
@@ -354,21 +388,37 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Approve_UponCall_NotifiesGroupManagers()
         {
-            var approvingAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
-            var accounts = GetHeadOfDelegationAccounts().ToList();
-            accounts.AddRange(GetGroupManagerAccounts().ToList());
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
 
+            // Register for the group repo to return the list of group accounts.
+            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object });
+            _mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
+
+            // Create the approving account.
+            var approvingAccount = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
+
+            // Create the group manager to be notified account.
+            var accountManagerToNotify = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
+
+            // Keep track of the emails sent.
             var groupManagersNotifiedEmails = new List<string>();
             AttachToMailSenderEmail(groupManagersNotifiedEmails);
 
-            var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(accounts);
-            _mockUnitOfWork.RegisterMockRepository(accountRepo.Object);
-
-            var workflow = NewIndustryWorfklow();
+            // Create the workflow/access request.
+            var workflowMock = CreateIndustryWorfklow();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
-            workflow.CreateRequest(accessRequest);
-            workflow.Approve(approvingAccount.User, AccountRole.User);
+            workflowMock.CreateRequest(accessRequest);
 
+            // Reset any previous captured emails.
+            groupManagersNotifiedEmails.Clear();
+
+            // Approve the account.
+            workflowMock.Approve(approvingAccount.User, AccountRole.User);
+
+            // Check the correct emails are sent.
             if (groupManagersNotifiedEmails.Any() == false)
             {
                 Assert.Fail("No Group Managers were notified.");
@@ -376,7 +426,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             foreach (var email in groupManagersNotifiedEmails)
             {
-                Assert.IsTrue(accounts.Any(account => account.User.Email.Equals(email)));
+                Assert.IsTrue(accountManagerToNotify.User.Email.Equals(email));
             }
         }
 
@@ -387,9 +437,20 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Approve_UponIncorrectApprovingUser_ThrowsUnauthorisedException()
         {
-            var approvingAccount = AccountModels.GetValidAccount(AccountRole.GroupManager);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Create the approving account.
+            var approvingAccount = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
+
+            // Keep track of the emails sent.
+            AttachToMailSenderEmail(new List<string>());
+
+            // Create the workflow/access request.
+            var workflow = CreateIndustryWorfklow();
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
-            var workflow = NewIndustryWorfklow();
             workflow.CreateRequest(accessRequest);
 
             try
@@ -410,9 +471,20 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Activate_UponIncorrectApprovingUser_ThrowsUnauthorisedException()
         {
-            var approvingAccount = AccountModels.GetValidAccount(AccountRole.HeadOfDelegation);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Create the approving account.
+            var approvingAccount = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
+
+            // Create the access request for an Industry yser.
             var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
-            var workflow = NewIndustryWorfklow();
+
+            // Create the workflow/access request.
+            AttachToMailSenderEmail(new List<string>());
+            var workflow = CreateIndustryWorfklow();
             workflow.CreateRequest(accessRequest);
 
             try
@@ -447,7 +519,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Callback<Account>(account => { activatedAccount = account; });
             _mockUnitOfWork.RegisterMockRepository(accountRepo.Object);
 
-            var workflow = NewIndustryWorfklow(existingAccount.Object);
+            var workflow = CreateIndustryWorfklow(existingAccount.Object);
             workflow.Activate(activatedAccount.User, AccountRole.User);
 
             Assert.AreEqual(activatedAccount.Status, AccountStatus.Activated);
@@ -475,7 +547,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accountRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(approvingAccounts);
             _mockUnitOfWork.RegisterMockRepository(accountRepo.Object);
 
-            var workflow = NewIndustryWorfklow(existingAccount.Object);
+            var workflow = CreateIndustryWorfklow(existingAccount.Object);
             workflow.Activate(activatingAccount.User, AccountRole.User);
 
             if (usersEmailed.Any() == false)
@@ -511,7 +583,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// </summary>
         /// <param name="account">Account the work flow is for. Null if the work flow is for a new access request.</param>
         /// <returns>New <see cref="AccessRequestIndustryWorkflow"/> for use in tests.</returns>
-        private AccessRequestIndustryWorkflow NewIndustryWorfklow(Account account = null)
+        private AccessRequestIndustryWorkflow CreateIndustryWorfklow(Account account = null)
         {
             return new AccessRequestIndustryWorkflow(
                 _mockUnitOfWork.Object,

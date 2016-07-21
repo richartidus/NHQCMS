@@ -269,13 +269,25 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Activate_InvalidActualRole_Throws()
         {
-            var account = AccountModels.GetValidAccount(AccountRole.GroupManager);
-            account.Status = AccountStatus.AwaitingActivation;
-            var workflowMocks = GetNhqc3sWorkflowWithMocks(account);
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Create the invoker GM account/user and associated to the group.
+            var accountInvoker = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 1);
+
+            // Create the to-be-activated GM account/user and associated to the group.
+            var accountToActivate = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.GroupManager, 2);
+            accountToActivate.Status = AccountStatus.AwaitingActivation;
+
+            // Create the workflow.
+            var workflowMocks = GetNhqc3sWorkflowWithMocks(accountToActivate);
 
             try
             {
-                workflowMocks.Workflow.Activate(UserModels.GetValidUser(), AccountRole.GroupManager);
+                // Activate the account.
+                workflowMocks.Workflow.Activate(accountInvoker.User, AccountRole.HeadOfDelegation);
                 Assert.Fail($"{nameof(ArgumentException)} not thrown.");
             }
             catch (ArgumentException argumentException)
