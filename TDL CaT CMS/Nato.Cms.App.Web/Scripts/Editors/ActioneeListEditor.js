@@ -30,12 +30,12 @@ function ActioneeListEditor(editor) {
         if (event.target !== checkbox[0]
             && event.target !== label[0]) {
             if (checkbox.prop('checked')) {
-                checkbox.removeProp('checked');
+                checkbox.prop('checked', false);
             } else {
-                checkbox.prop('checked', 'checked');
+                checkbox.prop('checked', true);
             }
 
-            // Fire the change event manually, since programatically changing the checked attribute does not raise the
+            // Fire the change event manually, since programatically changing the checked property does not raise the
             // change event.
             checkbox.change();
         }
