@@ -343,6 +343,119 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> with invalid approver throws <see cref="UnauthorizedAccessException"/>.
+        /// </summary>
+        [TestMethod]
+        public void Approve_InvalidApprover_ThrowsUnauthorisedException()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+
+            // Act & Assert.
+            try
+            {
+                mockWorkflow.Workflow.CreateRequest(accessRequest);
+                mockWorkflow.Workflow.Approve(accountGroupManager.User, AccountRole.User);
+                Assert.Fail($"{nameof(UnauthorizedAccessException)} not thrown.");
+            }
+            catch (UnauthorizedAccessException exception)
+            {
+                Assert.AreEqual("Invoker does not have the required role.", exception.Message);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> with invalid <see cref="AccountRole.HeadOfDelegation"/> throws <see cref="ArgumentException"/>.
+        /// </summary>
+        [TestMethod]
+        public void Approve_InvalidAccountRoleHeadOfDelegation_ThrowsArgumentException()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+            mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
+                .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
+
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
+            var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+
+            // Act & Assert.
+            try
+            {
+                mockWorkflow.Workflow.CreateRequest(accessRequest);
+                mockWorkflow.Workflow.Approve(accountHeadOfDelegation.User, AccountRole.HeadOfDelegation);
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual("accountRole", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> with invalid <see cref="AccountRole.GroupManager"/> throws <see cref="ArgumentException"/>.
+        /// </summary>
+        [TestMethod]
+        public void Approve_InvalidAccountRoleGroupManager_ThrowsArgumentException()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+            mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
+                .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
+
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
+            var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+
+            // Act & Assert.
+            try
+            {
+                mockWorkflow.Workflow.CreateRequest(accessRequest);
+                mockWorkflow.Workflow.Approve(accountHeadOfDelegation.User, AccountRole.GroupManager);
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual("accountRole", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> with invalid <see cref="AccountRole.Administrator"/> throws <see cref="ArgumentException"/>.
+        /// </summary>
+        [TestMethod]
+        public void Approve_InvalidAccountRoleAdministrator_ThrowsArgumentException()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+            mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
+                .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
+
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
+            var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+
+            // Act & Assert.
+            try
+            {
+                mockWorkflow.Workflow.CreateRequest(accessRequest);
+                mockWorkflow.Workflow.Approve(accountHeadOfDelegation.User, AccountRole.Administrator);
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual("accountRole", exception.ParamName);
+            }
+        }
+
+        /// <summary>
         /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> sets the <see cref="Account.Status"/> to <see cref="AccountStatus.AwaitingActivation"/>.
         /// </summary>
         [TestMethod]
@@ -388,32 +501,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             // Assert.
             Assert.AreEqual(accountGroupManager.User.Email, mockWorkflow.MailSentList.Single());
-        }
-
-        /// <summary>
-        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> with invalid approver throws <see cref="UnauthorizedAccessException"/>.
-        /// </summary>
-        [TestMethod]
-        public void Approve_InvalidApprover_ThrowsUnauthorisedException()
-        {
-            // Arrange.
-            var mockWorkflow = GetWorkflowWithMocks();
-
-            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
-
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
-
-            // Act & Assert.
-            try
-            {
-                mockWorkflow.Workflow.CreateRequest(accessRequest);
-                mockWorkflow.Workflow.Approve(accountGroupManager.User, AccountRole.User);
-                Assert.Fail($"{nameof(UnauthorizedAccessException)} not thrown.");
-            }
-            catch (UnauthorizedAccessException exception)
-            {
-                Assert.AreEqual("Invoker does not have the required role.", exception.Message);
-            }
         }
 
         /// <summary>
