@@ -263,6 +263,26 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> notifies the <see cref="AccountRole.GroupManager"/>s when there are no valid <see cref="AccountRole.HeadOfDelegation"/> to notify.
+        /// </summary>
+        [TestMethod]
+        public void CreateRequest_HeadsOfDelegationForDifferentNation_NotifiesGroupManagers()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
+            var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            accountHeadOfDelegation.User.Nationality = new Nation("Example Nationality", 66);
+
+            // Act.
+            mockWorkflow.Workflow.CreateRequest(accessRequest);
+
+            // Assert.
+            Assert.AreEqual(accountGroupManager.User.Email, mockWorkflow.MailSentList.Single());
+        }
+
+        /// <summary>
         /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> notifies the <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
