@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Models
 
                 if (value == string.Empty)
                 {
-                    throw new ArgumentException("Name");
+                    throw new ArgumentException($"{nameof(Name)} cannot be empty.", nameof(Name));
                 }
 
                 m_name = value;

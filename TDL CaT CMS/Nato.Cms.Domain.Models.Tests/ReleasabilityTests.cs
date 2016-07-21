@@ -7,18 +7,18 @@ using Nato.Cms.Domain.Models.Tests.MockModels;
 namespace Nato.Cms.Domain.Models.Tests
 {
     /// <summary>
-    /// Tests for the Releasability model
+    /// Tests for the <see cref="Releasability"/> model.
     /// </summary>
     [TestClass]
-    public class Releasability_Tests
+    public class ReleasabilityTests
     {
         /// <summary>
-        /// Makes sure the constructor correctly sets values
+        /// Makes sure the constructor correctly sets values.
         /// </summary>
         [TestMethod]
-        public void ReleasabilityConstructor_Test()
+        public void Constructor_ValidName_Sets()
         {
-            var expectedName = "Releasable to EAPC";
+            const string expectedName = "Releasable to EAPC";
 
             var releasability = new Releasability(expectedName);
 
@@ -26,47 +26,45 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Make sure blank names throw an exception
+        /// Make sure a blank name throw an exception.
         /// </summary>
         [TestMethod]
-        public void InvalidName_Test()
+        public void Constructor_InvalidName_Throws()
         {
-            var invalidNames = new[] { string.Empty, string.Empty };
+            var invalidName = string.Empty;
 
-            foreach (var name in invalidNames)
+            try
             {
-                try
-                {
-                    var releasability = new Releasability(name);
-                    Assert.Fail("Exception not thrown!");
-                }
-                catch (ArgumentException)
-                {
-                }
+                new Releasability(invalidName);
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual(nameof(Releasability.Name), exception.ParamName);
             }
         }
 
         /// <summary>
-        /// Makes sure the Name property can be changed
+        /// Makes sure the <see cref="Releasability.Name"/> property can be changed.
         /// </summary>
         [TestMethod]
-        public void SetName_Test()
+        public void Name_Valid_Sets()
         {
-            var expectedNewName = "Releasable to EAPC";
+            const string expectedNewName = "Releasable to EAPC";
+            var releasability = ReleasabilityModels.GetValidReleasability();
 
-            var releasability = new Releasability("Releasable to PfP");
             releasability.Name = expectedNewName;
 
             Assert.AreEqual(expectedNewName, releasability.Name);
         }
 
         /// <summary>
-        /// Make sure whitespace is correctly trimmed from the Name property
+        /// Make sure white space is correctly trimmed from the <see cref="Releasability.Name"/> property.
         /// </summary>
         [TestMethod]
-        public void TrimWhiteSpaceOnName_Test()
+        public void Name_WithWhitespace_Trims()
         {
-            var expectedValue = "Releasable to EAPC";
+            const string expectedValue = "Releasable to EAPC";
             var untrimmedValues = new[]
             {
                 " Releasable to EAPC",
@@ -77,7 +75,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var releasability = new Releasability("Test");
+                var releasability = ReleasabilityModels.GetValidReleasability();
                 releasability.Name = untrimmedValue;
                 Assert.AreEqual(expectedValue, releasability.Name);
             }
