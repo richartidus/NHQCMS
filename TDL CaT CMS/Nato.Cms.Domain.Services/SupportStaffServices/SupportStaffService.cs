@@ -143,9 +143,10 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
             // Check for any existing entity with same name.
             // Ignores the current entity (using Id) since it is allowed the same name.
             return _supportStaffRepository
-                .Get(existingSupportStaff =>
-                    existingSupportStaff.Id != modifiedSupportStaff.Id
-                    && existingSupportStaff.Name == modifiedSupportStaff.Name,
+                .Get(
+                    existingSupportStaff =>
+                        existingSupportStaff.Id != modifiedSupportStaff.Id
+                        && existingSupportStaff.Name == modifiedSupportStaff.Name,
                     true)
                 .Any();
         }
@@ -160,9 +161,10 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
             // Check for any existing entity with same abbreviation.
             // Ignores the current entity (using Id) since it is allowed the same abbreviation.
             return _supportStaffRepository
-                .Get(existingSupportStaff =>
-                    existingSupportStaff.Id != modifiedSupportStaff.Id
-                    && existingSupportStaff.Abbreviation == modifiedSupportStaff.Abbreviation,
+                .Get(
+                    existingSupportStaff =>
+                        existingSupportStaff.Id != modifiedSupportStaff.Id
+                        && existingSupportStaff.Abbreviation == modifiedSupportStaff.Abbreviation,
                     true)
                 .Any();
         }
