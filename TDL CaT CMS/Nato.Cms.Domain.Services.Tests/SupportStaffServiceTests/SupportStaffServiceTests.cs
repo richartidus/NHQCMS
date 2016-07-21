@@ -68,7 +68,7 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
         [TestMethod]
         public void SupportStaffIsAssignedToGroup_Assigned_True()
         {
-            var supportStaffService = new SupportStaffService(null);
+            var supportStaffService = new SupportStaffService(UnitOfWorkMocker.MockUnitOfWork().Object);
             var supportStaff = new SupportStaff("Test Support Staff", "TSS", 1);
             var group = new CapabilityTeam("Test Group", 1)
             {
@@ -85,7 +85,7 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
         [TestMethod]
         public void SupportStaffIsAssignedToGroup_NotAssigned_False()
         {
-            var supportStaffService = new SupportStaffService(null);
+            var supportStaffService = new SupportStaffService(UnitOfWorkMocker.MockUnitOfWork().Object);
             var supportStaff = new SupportStaff("Test Support Staff", "TSS", 1);
             var group = new CapabilityTeam("Test Group", 1)
             {
@@ -102,7 +102,7 @@ namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
         [TestMethod]
         public void SupportStaffIsAssignedToGroup_NullGroup_False()
         {
-            var supportStaffService = new SupportStaffService(null);
+            var supportStaffService = new SupportStaffService(UnitOfWorkMocker.MockUnitOfWork().Object);
             var supportStaff = new SupportStaff("Test Support Staff", "TSS");
 
             Assert.IsFalse(supportStaffService.SupportStaffIsAssignedToGroup(null, supportStaff));
