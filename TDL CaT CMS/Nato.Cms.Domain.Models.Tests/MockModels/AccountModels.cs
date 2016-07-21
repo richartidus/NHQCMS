@@ -42,16 +42,32 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// Creates a account/user that is associated to a group.
         /// </summary>
         /// <param name="group">The <see cref="Group"/> to associate to.</param>
-        /// <param name="role">The<see cref="AccountRole"/> to use.</param>
+        /// <param name="accountRole">The<see cref="AccountRole"/> to use.</param>
         /// <param name="id">The account/user identifier to use.</param>
         /// <returns>The populated account.</returns>
-        public static Account CreateUserAccountLinkedToGroup(Group group, AccountRole role = AccountRole.GroupManager, int id = 1)
+        public static Account CreateUserAccountLinkedToGroup(Group group, AccountRole accountRole = AccountRole.GroupManager, int id = 1)
         {
-            var mockAccount = AccountModels.GetValidAccountMock(role, id);
+            var mockAccount = AccountModels.GetValidAccountMock(accountRole, id);
 
             // Create a new user with a link to the mock account.
             var newUser = UserModels.GetValidUser(id, new List<Account> { mockAccount.Object });
             newUser.AspNetMembershipId = Guid.NewGuid();
+
+            switch (accountRole)
+            {
+                case AccountRole.User:
+                    newUser.Email = $"{id}.user@nato.systems.ltd";
+                    break;
+                case AccountRole.HeadOfDelegation:
+                    newUser.Email = $"{id}.head.of.delegation@nato.systems.ltd";
+                    break;
+                case AccountRole.GroupManager:
+                    newUser.Email = $"{id}.group.manger@nato.systems.ltd";
+                    break;
+                case AccountRole.Administrator:
+                    newUser.Email = $"{id}.administrator@nato.systems.ltd";
+                    break;
+            }
 
             // Setup the mock account to return the new user/group.
             mockAccount.SetupGet(account => account.User).Returns(newUser);
