@@ -11,7 +11,7 @@ using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 
-namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
+namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 {
     /// <summary>
     /// Tests for the <see cref="AccessRequestIndustryWorkflow"/> class.
