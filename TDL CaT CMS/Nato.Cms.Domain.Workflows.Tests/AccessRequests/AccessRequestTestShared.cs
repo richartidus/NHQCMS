@@ -101,18 +101,30 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Object containing mocked repositories to use in a work flow.</returns>
         public static WorkflowWithMockedRepos GetPreparedReposForMockWorkflow()
         {
-            var mockMailHandler = GetMockedMailHandler();
+            // Mail handler mock.
+            var mailSentList = new List<string>();
+            var mockMailHandler = GetMockedMailHandler(mailSentList);
+
+            // Url service mock.
             var mockUrlService = GetMockedUrlService();
 
+            // Unit of Work mock.
+            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
+
+            // Unit of Work mock - Group repo mock.
+            var groupAccounts = new List<Account>();
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+            mockUnitOfWork.RegisterMockRepository(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object }).Object);
+
+            // Unit of Work mock - others to be sorted.
             var mockAccountRepo = GetPreparedMockAccountRepository();
-            var mockGroupRepo = GetPreparedMockGroupRepository();
+            ////var mockGroupRepo = GetPreparedMockGroupRepository();
             var mockNationRepo = UnitOfWorkMocker.MockNationSetup();
             var mockRankTitleRepo = UnitOfWorkMocker.MockNatoRankTitleSetup();
             var mockUserRepo = new Mock<GenericRepository<User>>();
-
-            var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             mockUnitOfWork.RegisterMockRepository(mockAccountRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
+            //// mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
             mockUnitOfWork.RegisterMockRepository(mockNationRepo.Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoAgencySetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoBodySetup().Object);
@@ -120,16 +132,18 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
             mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
 
-            var workflowTestObject = new WorkflowWithMockedRepos
+            return new WorkflowWithMockedRepos
             {
                 MockMailHandler = mockMailHandler,
                 MockUrlService = mockUrlService,
                 MockUnitOfWork = mockUnitOfWork,
+                MailSentList = mailSentList,
+                Group = groupMock.Object,
+                GroupAccounts = groupAccounts,
+
                 MockAccountRepo = mockAccountRepo,
                 MockUserRepo = mockUserRepo
             };
-
-            return workflowTestObject;
         }
 
         /// <summary>
@@ -248,12 +262,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Gets a mocked mail handler which mocks NewMailMessageFromSystem().
+        /// Gets a mocked mail handler which mocks <see cref="IMailHandler.NewMailMessageFromSystem(string, string)"/>.
         /// </summary>
+        /// <param name="mailSentList">The mail sent list to populate.</param>
         /// <returns>Mocked mail handler.</returns>
-        private static Mock<IMailHandler> GetMockedMailHandler()
+        private static Mock<IMailHandler> GetMockedMailHandler(List<string> mailSentList)
         {
-            const string noReplyAddress = "cms-support@borwell.com";
+            const string noReplyAddress = "noreply@nato.systems.ltd";
 
             var mockMailHandler = new Mock<IMailHandler>();
 
@@ -261,6 +276,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Returns(
                     (string primaryAddress, string additionalAddress) =>
                     {
+                        mailSentList.Add(primaryAddress);
+
                         var mailMessage = new MailMessage(noReplyAddress, primaryAddress);
 
                         if (additionalAddress != null)
