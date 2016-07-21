@@ -14,10 +14,13 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// <returns>Valid nation.</returns>
         public static Nation GetValidNation(int id = 1)
         {
-            var nation = new Nation("United Kingdom", id);
-            nation.Communities = new List<Community>
+            var nation = new Nation("United Kingdom", id)
             {
-                CommunityModels.GetValidCommunity()
+                Abbreviation = "GBR",
+                Communities = new List<Community>
+                {
+                    CommunityModels.GetValidCommunity()
+                }
             };
             return nation;
         }
