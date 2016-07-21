@@ -702,6 +702,73 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CheckIsRejectable"/> with invalid <see cref="AccountStatus.Activated"/> throws <see cref="InvalidAccountStatusException"/>.
+        /// </summary>
+        [TestMethod]
+        public void CheckIsRejectable_InvalidAccountStatusActivated_ThrowsInvalidAccountStatusException()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
+            var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+
+            // Act & Assert.
+            try
+            {
+                mockWorkflow.Workflow.CreateRequest(accessRequest);
+                mockWorkflow.Workflow.Approve(accountHeadOfDelegation.User, AccountRole.User);
+                mockWorkflow.Workflow.Activate(accountGroupManager.User, AccountRole.User);
+                mockWorkflow.Workflow.CheckIsRejectable();
+                Assert.Fail($"{nameof(InvalidAccountStatusException)} not thrown.");
+            }
+            catch (InvalidAccountStatusException)
+            {
+            }
+        }
+
+        /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CheckIsRejectable"/> with invalid <see cref="AccountStatus.AwaitingActivation"/> does not throw.
+        /// </summary>
+        [TestMethod]
+        public void CheckIsRejectable_ValidAccountStatusAwaitingActivation_DoesNotThrows()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
+            var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+
+            // Act & Assert.
+            mockWorkflow.Workflow.CreateRequest(accessRequest);
+            mockWorkflow.Workflow.Approve(accountHeadOfDelegation.User, AccountRole.User);
+            mockWorkflow.Workflow.CheckIsRejectable();
+        }
+
+        /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CheckIsRejectable"/> with invalid <see cref="AccountStatus.AwaitingApproval"/> does not throw.
+        /// </summary>
+        [TestMethod]
+        public void CheckIsRejectable_ValidAccountStatusAwaitingApproval_DoesNotThrows()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
+            var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+
+            // Act & Assert.
+            mockWorkflow.Workflow.CreateRequest(accessRequest);
+            mockWorkflow.Workflow.CheckIsRejectable();
+        }
+
+        /// <summary>
         /// Gets an instance of <see cref="AccessRequestIndustryWorkflow"/> with mocked repositories.
         /// </summary>
         /// <param name="account"><see cref="Account"/> to use in the work flow.</param>
