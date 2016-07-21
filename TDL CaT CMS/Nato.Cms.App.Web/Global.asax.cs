@@ -1,11 +1,11 @@
 ﻿using System.Reflection;
 using System.Web;
-using System.Web.Configuration;
 using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
+using Nato.Cms.App.Web.Ninject;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Logging;
 using Ninject;
@@ -43,13 +43,7 @@ namespace Nato.Cms.App.Web
 
             kernal.Bind<CmsDbContext>().To<CmsDbContext>().InRequestScope().WithConstructorArgument("CmsContext");
 
-            kernal.Bind<ILogger>().ToMethod(
-                x =>
-                {
-                    var scope = x.Request.ParentRequest.Service.FullName;
-                    var log = new NLogLogger(WebConfigurationManager.AppSettings["LogFolder"], scope);
-                    return log;
-                });
+            kernal.Bind<ILogger>().ToMethod(NinjectBindings.BindNLogLogger);
 
             kernal.BindFilter<SharePointAuthorizeAttribute>(FilterScope.Global, 0);
             kernal.BindFilter<UnhandledExceptionLogFilterAttribute>(FilterScope.Global, 1);

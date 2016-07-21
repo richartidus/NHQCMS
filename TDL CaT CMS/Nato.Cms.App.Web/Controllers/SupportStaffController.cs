@@ -1,10 +1,14 @@
 ﻿using System.Data.Entity.Infrastructure;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.Exceptions;
+using Nato.Cms.Domain.Services.SharePointServices;
+using Nato.Cms.Domain.Services.SupportStaffServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -15,11 +19,30 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class SupportStaffController : CmsController
     {
+        /// <summary>
+        /// Service for working with SharePoint <see cref="Web"/>s.
+        /// </summary>
+        private readonly ISharePointWebService _sharePointWebService;
+
+        /// <summary>
+        /// Service to work with <see cref="SupportStaff"/>.
+        /// </summary>
+        private readonly SupportStaffService _supportStaffService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SupportStaffController"/> class.
+        /// </summary>
+        /// <param name="logger"><see cref="ILogger"/> to write log messages to.</param>
+        /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for data access.</param>
+        /// <param name="sharePointWebService">Service for working with SharePoint <see cref="Web"/>s.</param>
         public SupportStaffController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
+            _sharePointWebService = sharePointWebService;
+            _supportStaffService = new SupportStaffService(unitOfWork);
         }
 
         /// <summary>
@@ -51,35 +74,19 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude = "Id")] SupportStaffViewModel viewModel)
         {
-            var result = default(ActionResult);
+            ActionResult result = View("New", viewModel);
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var domainModel = ConvertToDomainModel(viewModel);
-                    GetRepository<SupportStaff>().Save(domainModel);
-
+                    _supportStaffService.Save(viewModel.ToDomainModel(), _sharePointWebService);
                     result = RedirectToAction("Index");
                 }
-                catch (DbUpdateException ex)
+                catch (ModelInvalidException modelInvalidException)
                 {
-                    if (SqlErrorHandler.CheckForUniqueError(ex))
-                    {
-                        ModelState.AddModelError(
-                            string.Empty,
-                            "One or more fields contain a value that is already used within the system.");
-                        result = View("New", viewModel);
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    ModelState.AddModelErrors(modelInvalidException.ModelErrors);
                 }
-            }
-            else
-            {
-                result = View("New", viewModel);
             }
 
             return result;
@@ -98,8 +105,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var entity = GetRepository<SupportStaff>().Get(id);
-                var viewModel = ConvertToViewModel(entity);
-                result = View("Update", viewModel);
+                result = View("Update", new SupportStaffViewModel(entity));
             }
             catch (EntityNotFoundException)
             {
@@ -123,7 +129,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var entity = ConvertToDomainModel(viewModel);
+                    var entity = viewModel.ToDomainModel();
                     GetRepository<SupportStaff>().Save(entity);
                     result = RedirectToAction("Index");
                 }
@@ -148,38 +154,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// Converts a support staff view model to a domain model.
-        /// </summary>
-        /// <param name="viewModel">The view model to convert from.</param>
-        /// <returns>Domain model for the passed view model.</returns>
-        private SupportStaff ConvertToDomainModel(SupportStaffViewModel viewModel)
-        {
-            var domainModel = new SupportStaff(viewModel.Name, viewModel.Id)
-            {
-                Abbreviation = viewModel.Abbreviation
-            };
-
-            return domainModel;
-        }
-
-        /// <summary>
-        /// Converts a support staff model to a view model.
-        /// </summary>
-        /// <param name="domainModel">The domain model to convert from.</param>
-        /// <returns>View model representation of the passed domain model.</returns>
-        private SupportStaffViewModel ConvertToViewModel(SupportStaff domainModel)
-        {
-            var viewModel = new SupportStaffViewModel
-            {
-                Id = domainModel.Id,
-                Name = domainModel.Name,
-                Abbreviation = domainModel.Abbreviation
-            };
-
-            return viewModel;
         }
     }
 }

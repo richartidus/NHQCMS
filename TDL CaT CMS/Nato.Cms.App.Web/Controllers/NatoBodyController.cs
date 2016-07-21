@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.SharePointServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -22,12 +23,19 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly GenericRepository<NatoBody> m_documentOwnerRepository;
 
         /// <summary>
+        /// Service to use when working with SharePoint <see cref="Web"/>s.
+        /// </summary>
+        private readonly ISharePointWebService _sharePointWebService;
+
+        /// <summary>
         /// Constructor
         /// </summary>
         /// <param name="repository">Repositroy this controller will use to store entity</param>
-        public NatoBodyController(GenericRepository<NatoBody> repository)
+        /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
+        public NatoBodyController(GenericRepository<NatoBody> repository, ISharePointWebService sharePointWebService)
         {
             m_documentOwnerRepository = repository;
+            _sharePointWebService = sharePointWebService;
         }
 
         /// <summary>
@@ -65,19 +73,28 @@ namespace Nato.Cms.App.Web.Controllers
             ActionResult view;
             if (ModelState.IsValid)
             {
-                try
+                using (var transaction = m_documentOwnerRepository.BeginTransaction())
                 {
-                    var natoBody = new NatoBody(model.Name, model.Id)
+                    try
                     {
-                        Abbreviation = model.Abbreviation
-                    };
-                    m_documentOwnerRepository.Save(natoBody);
-                    view = RedirectToAction("Index");
-                }
-                catch (Exception ex)
-                {
-                    view = View(model);
-                    ModelState.AddModelError(string.Empty, ex.Message);
+                        var natoBody = new NatoBody(model.Name, model.Id)
+                        {
+                            Abbreviation = model.Abbreviation
+                        };
+
+                        m_documentOwnerRepository.Save(natoBody);
+                        _sharePointWebService.CreateDocumentOwnerWeb(natoBody);
+
+                        transaction.Commit();
+                        view = RedirectToAction("Index");
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+
+                        view = View(model);
+                        ModelState.AddModelError(string.Empty, ex.Message);
+                    }
                 }
             }
             else

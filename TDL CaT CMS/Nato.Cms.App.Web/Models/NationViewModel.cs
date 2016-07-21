@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         [RegularExpression(
-            NatoBody.VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,
+            NatoBody.NameCharactersRegex,
             ErrorMessage = "Nation name can only contain characters from the Latin alphabet and spaces")]
         public string Name { get; set; }
 
@@ -34,7 +34,7 @@ namespace Nato.Cms.App.Web.Models
             ErrorMessage = "Invalid Abbreviation length",
             MinimumLength = Nation.AbbreviationLength)]
         [RegularExpression(
-            Nation.ValidAbbreviationCharactersRegularExpression,
+            Nation.AbbreviationCharactersRegex,
             ErrorMessage = "Abbreviation can only contain upper characters from the Latin alphabet")]
         public string Abbreviation { get; set; }
 
@@ -48,7 +48,7 @@ namespace Nato.Cms.App.Web.Models
             ErrorMessage = "Invalid short abbreviation length",
             MinimumLength = Nation.ShortAbbreviationLength)]
         [RegularExpression(
-            Nation.ValidAbbreviationCharactersRegularExpression,
+            Nation.AbbreviationCharactersRegex,
             ErrorMessage = "Short abbreviation can only contain upper characters from the Latin alphabet")]
         public string ShortAbbreviation { get; set; }
 

@@ -10,14 +10,17 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
     /// </summary>
     public class NatoAgencyModelMap : EntityTypeConfiguration<NatoAgency>
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NatoAgencyModelMap"/> class.
+        /// </summary>
         public NatoAgencyModelMap()
         {
             ToTable("NatoAgency");
-            Property(agency => agency.SeniorNatoBodyId)
-                .IsRequired();
+
+            HasRequired(agency => agency.SeniorNatoBody);
             Property(agency => agency.Name)
                 .IsRequired()
-                .HasMaxLength(NatoWorkingStructureEntity.NAME_MAX_LENGTH)
+                .HasMaxLength(NatoWorkingStructureEntity.NameMaxLength)
                 .HasColumnAnnotation(
                     "Index",
                     new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }));

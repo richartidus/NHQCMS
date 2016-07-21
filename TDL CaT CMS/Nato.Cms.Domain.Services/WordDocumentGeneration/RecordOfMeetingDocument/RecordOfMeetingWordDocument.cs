@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             var footerCreator = new StandardNatoDocumentFooterCreator();
             WordDocumentFacade.AppendFooter(footerCreator.CreateFooter());
             var headerCreator = new StandardNatoDocumentHeaderCreator();
-            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(GetReleasability()));
+            WordDocumentFacade.AppendHeader(headerCreator.CreateHeader(m_meeting.Releasability.DisplayName));
 
             // append styles
             m_styler.AppendStylesToWordDocument(WordDocumentFacade);
@@ -60,24 +60,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             // write document body
             m_documentBodyWriter.WriteDocumentBody(WordDocumentFacade);
-        }
-
-        /// <summary>
-        /// Get the Releasability of the Meeting
-        /// </summary>
-        /// <returns>Meeting releasability name</returns>
-        private string GetReleasability()
-        {
-            var returnValue = default(string);
-
-            var releasability =
-                m_unitOfWork.GetRepository<AgendaReleasability>()
-                    .Get()
-                    .FirstOrDefault(a => a.Meeting.Id == m_meeting.Id);
-
-            returnValue = releasability == null ? "NATO Only" : releasability.Releasability.DisplayName;
-
-            return returnValue;
         }
 
         private void WriteIntroductionText(Group group)

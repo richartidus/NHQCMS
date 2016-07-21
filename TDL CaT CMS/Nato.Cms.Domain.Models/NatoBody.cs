@@ -8,48 +8,64 @@ namespace Nato.Cms.Domain.Models
     public class NatoBody : DocumentOwner
     {
         /// <summary>
-        /// Maximum length an abbreviation can be
+        /// The maximum length for <see cref="DocumentOwner.Abbreviation"/>.
         /// </summary>
-        public const ushort ABBREVIATION_LENGTH = 3;
+        public const ushort AbbreviationLength = 3;
 
         /// <summary>
-        /// The type of abbreviation length to use.
+        /// Regular expression to validate <see cref="DocumentOwner.Abbreviation"/>.
         /// </summary>
-        private const AbbreviationLengthType ABBREVIATION_LENGTH_TYPE = AbbreviationLengthType.Required;
+        public const string AbbreviationCharactersRegex = "^[A-Z]+$";
 
         /// <summary>
-        /// Regular expression to use when validating abbreviations.
+        /// Regular expression to validate <see cref="NatoWorkingStructureEntity.Name"/>.
         /// </summary>
-        public const string VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION = "^[A-Z]+$";
+        public const string NameCharactersRegex = "^[a-zA-Z0-9 ]+$";
 
         /// <summary>
-        /// Regular expression to validate name
+        /// The type of <see cref="AbbreviationLengthType"/> to use.
         /// </summary>
-        public const string VALID_NAME_CHARACTERS_REGULAR_EXPRESSION = "^[a-zA-Z0-9 ]+$";
+        private const AbbreviationLengthType LengthType = AbbreviationLengthType.Required;
 
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="NatoBody"/> class.
         /// </summary>
-        /// <param name="name">Name of the entity</param>
-        /// <param name="id">Database Id</param>
+        /// <param name="name">Name for the body.</param>
+        /// <param name="id">Database ID for the body.</param>
         public NatoBody(string name, int id = default(int))
-            : base(
-                name,
-                ABBREVIATION_LENGTH,
-                ABBREVIATION_LENGTH_TYPE,
-                VALID_ABBREVIATION_CHARACTERS_REGULAR_EXPRESSION,
-                VALID_NAME_CHARACTERS_REGULAR_EXPRESSION,
-                id)
+            : base(name, id)
         {
         }
 
         /// <summary>
-        /// Entity framework constructor
+        /// Initializes a new instance of the <see cref="NatoBody"/> class.
         /// </summary>
+        /// <remarks>
+        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks.
+        /// </remarks>
         protected NatoBody()
-            : this(string.Empty)
         {
         }
+
+        /// <summary>
+        /// Gets the regex to check for a valid <see cref="NatoWorkingStructureEntity.Name"/>.
+        /// </summary>
+        protected override string NameValidRegex => NameCharactersRegex;
+
+        /// <summary>
+        /// Gets the maximum length of <see cref="DocumentOwner.Abbreviation"/>.
+        /// </summary>
+        protected override ushort AbbreviationMaxLength => AbbreviationLength;
+
+        /// <summary>
+        /// Gets the type of length for the <see cref="DocumentOwner.Abbreviation"/>.
+        /// </summary>
+        protected override AbbreviationLengthType AbbreviationLengthType => LengthType;
+
+        /// <summary>
+        /// Gets the regex to check for a valid <see cref="DocumentOwner.Abbreviation"/>.
+        /// </summary>
+        protected override string AbbreviationValidRegex => AbbreviationCharactersRegex;
 
         /// <summary>
         /// Returns the name of the NATO body.
