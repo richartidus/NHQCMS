@@ -220,7 +220,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var model = view.Model as MeetingListViewModel;
 
             Assert.IsNotNull(model);
-            Assert.AreEqual(7, model.Meetings.Count());
+            Assert.IsTrue(model.Meetings.Any());
         }
 
         /// <summary>

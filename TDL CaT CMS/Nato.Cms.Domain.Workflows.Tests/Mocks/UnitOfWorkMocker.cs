@@ -180,50 +180,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return userRepo;
         }
 
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{Meeting}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
         public static Mock<GenericRepository<Meeting>> MockMeetingSetup()
         {
-            CapabilityTeam group = MockCapabilityTeamSetup().Object.Get(1);
-            List<Meeting> meetings = new List<Meeting>
-            {
-                new Meeting(1, DateTime.Parse("17/10/2011"), DateTime.Parse("20/10/2011"), group, 1)
-                {
-                    Host = MockNationSetup().Object.Get(1)
-                },
-                new Meeting(2, DateTime.Parse("06/02/2012"), DateTime.Parse("09/02/2012"), group, 2)
-                {
-                    Host = MockNationSetup().Object.Get(1)
-                },
-                new Meeting(3, DateTime.Parse("11/06/2012"), DateTime.Parse("15/06/2012"), group, 3)
-                {
-                    Host = MockNationSetup().Object.Get(1)
-                },
-                new Meeting(4, DateTime.Parse("05/11/2012"), DateTime.Parse("09/11/2012"), group, 4)
-                {
-                    Host = MockNationSetup().Object.Get(1)
-                },
-                new Meeting(5, DateTime.Parse("18/02/2013"), DateTime.Parse("21/02/2013"), group, 5)
-                {
-                    Host = MockNationSetup().Object.Get(1)
-                },
-                new Meeting(6, DateTime.Parse("03/06/2013"), DateTime.Parse("07/06/2013"), group, 6)
-                {
-                    Host = MockNationSetup().Object.Get(1)
-                },
-                new Meeting(7, DateTime.Parse("28/10/2014"), DateTime.Parse("31/10/2014"), group, 7)
-                {
-                    Host = MockNationSetup().Object.Get(1)
-                },
-            };
-
-            var mockMeeting =
-                RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Meeting>, Meeting>(meetings);
-
-            mockMeeting.Setup(m => m.Get(false)).Returns(meetings);
-            mockMeeting.Setup(m => m.Get(1)).Returns(meetings[1]);
-            mockMeeting.Setup(m => m.Get(2)).Returns(meetings[2]);
-
-            // mockMeeting.Setup(r => r.Get(group)).Returns(meetings);
-            return mockMeeting;
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Meeting>, Meeting>(
+                new List<Meeting> { MeetingModels.GetValidMeeting() });
         }
 
         public static Mock<GenericRepository<Community>> MockCommunitySetup()
