@@ -104,6 +104,30 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<Nation> Nations { get; set; }
 
         /// <summary>
+        /// Gets all nations assigned to the <see cref="Releasability"/>.
+        /// </summary>
+        /// <remarks>
+        /// This includes all nations from the <see cref="Nations"/> property as well as ones included via the
+        /// <see cref="Communities"/> property.
+        /// </remarks>
+        public IEnumerable<Nation> AllNations
+        {
+            get
+            {
+                var allNations = new List<Nation>();
+
+                allNations.AddRange(Nations);
+
+                foreach (var community in Communities)
+                {
+                    allNations.AddRange(community.Nations);
+                }
+
+                return allNations;
+            }
+        }
+
+        /// <summary>
         /// Gets the display name for use on originator choice releasabilities.
         /// </summary>
         /// <returns>The names of the communities and nations within an originators choice releasability.</returns>
