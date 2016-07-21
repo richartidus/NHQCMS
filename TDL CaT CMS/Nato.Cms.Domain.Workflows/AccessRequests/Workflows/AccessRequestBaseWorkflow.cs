@@ -120,6 +120,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             CheckInvokerCanPerformAction(invoker, AccountRole.HeadOfDelegation);
             CheckAccountStatus(AccountStatus.AwaitingApproval);
 
+            // Validate the account role provided by the Head of Delegation.
+            CheckAccountRole(actualRole);
+
             // Update the account with the actual role to use.
             RequestAccount.Role = actualRole;
 
