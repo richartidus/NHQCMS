@@ -609,7 +609,7 @@ namespace Nato.Cms.App.Web.Controllers
             var result = default(ActionResult);
 
             // Check the current user is the one modifying their own details, or the super user.
-            if (GetCurrentUser().Id != id || GetCurrentUser().SuperUser)
+            if (GetCurrentUser().Id != id && GetCurrentUser().SuperUser == false)
             {
                 var errorAlert = new ErrorAlertView
                 {
