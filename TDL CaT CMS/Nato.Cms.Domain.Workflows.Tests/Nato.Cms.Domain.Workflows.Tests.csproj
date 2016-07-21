@@ -91,7 +91,7 @@
     <Compile Include="Mocks\UnitOfWorkMockExtensions.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="AccessRequests\AccessRequestValidationResult_Tests.cs" />
-    <Compile Include="AccessRequests\AccessRequestFactory_Tests.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestFactory_Tests.cs" />
     <Compile Include="AccessRequests\AccessRequestValidatorTests.cs" />
   </ItemGroup>
   <ItemGroup>
