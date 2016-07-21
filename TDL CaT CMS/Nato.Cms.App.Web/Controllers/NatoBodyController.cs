@@ -72,6 +72,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             ActionResult view;
             AddValidationModelErrors(model);
+
             if (ModelState.IsValid)
             {
                 using (var transaction = _natoBodyRepository.BeginTransaction())
@@ -145,6 +146,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Update(NatoBodyViewModel model)
         {
             ActionResult returnResult;
+            AddValidationModelErrors(model);
 
             if (ModelState.IsValid)
             {
@@ -240,10 +242,12 @@ namespace Nato.Cms.App.Web.Controllers
         private void AddValidationModelErrors(NatoBodyViewModel viewModel)
         {
             var natoBodiesWithAbbreviations = _natoBodyRepository
-                .Get(documentOwner => documentOwner.Abbreviation == viewModel.Abbreviation);
+                .Get(documentOwner => documentOwner.Abbreviation == viewModel.Abbreviation
+                    && documentOwner.Id != viewModel.Id);
 
             var natoBodiesWithNames = _natoBodyRepository
-                .Get(documentOwner => documentOwner.Name == viewModel.Name);
+                .Get(documentOwner => documentOwner.Name == viewModel.Name
+                && documentOwner.Id != viewModel.Id);
 
             if (natoBodiesWithAbbreviations.Any())
             {
