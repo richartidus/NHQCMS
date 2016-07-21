@@ -135,6 +135,11 @@ namespace Nato.Cms.Domain.Models
         public virtual Group Group { get; protected set; }
 
         /// <summary>
+        /// Gets or sets the <see cref="Releasability"/> of the meeting.
+        /// </summary>
+        public virtual Releasability Releasability { get; set; }
+
+        /// <summary>
         /// Change meeting dates
         /// </summary>
         /// <param name="start"></param>

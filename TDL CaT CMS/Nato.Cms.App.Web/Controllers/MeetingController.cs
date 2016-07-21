@@ -161,7 +161,6 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 model.Id = NewEntityId;
-                SaveReleasability(model);
             }
 
             return returnValue;
@@ -197,11 +196,14 @@ namespace Nato.Cms.App.Web.Controllers
             model.Start = model.Start.ChangeKindToUTC();
             model.End = model.End.ChangeKindToUTC();
             var group = GetRepository<Group>().Get(model.GroupId);
+            var releasability = GetRepository<Releasability>().Get(model.ReleasabilityId);
+
             var newMeeting = new Meeting(model.Number, model.Start, model.End, group, model.Id)
             {
                 Host = model.HostId != null ? GetRepository<DocumentOwner>().Get(model.HostId.Value) : null,
                 Location = model.Location,
-                Status = model.MeetingState
+                Status = model.MeetingState,
+                Releasability = releasability
             };
             return newMeeting;
         }
@@ -213,6 +215,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Prepared update view</returns>
         protected override ActionResult PrepareUpdateView(MeetingViewModel model)
         {
+            var meeting = UnitOfWork.GetRepository<Meeting>().Get(model.Id);
             var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(
                 GetRepository<Community>(),
@@ -221,14 +224,9 @@ namespace Nato.Cms.App.Web.Controllers
             model.AvailableHosts = BuildAvailableHostsSelectList();
             model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();
             model.OriginatorsChoiceReleasability = GetRepository<Releasability>().GetOriginatorsChoice();
+            model.ReleasabilityId = meeting.Releasability.Id;
 
-            var agendaReleasability =
-                GetRepository<AgendaReleasability>().Get(r => r.Meeting.Id == model.Id).FirstOrDefault();
-
-            var releasability = agendaReleasability.Releasability;
-            model.ReleasabilityId = releasability.Id;
-
-            if (releasability.OriginatorsChoice)
+            if (meeting.Releasability.OriginatorsChoice)
             {
                 var releasabilities = model.Releasabilities.ToList();
                 releasabilities.Insert(
@@ -236,7 +234,7 @@ namespace Nato.Cms.App.Web.Controllers
                     new SelectListItem()
                     {
                         Value = model.ReleasabilityId.ToString(),
-                        Text = releasability.DisplayName,
+                        Text = meeting.Releasability.DisplayName,
                         Selected = true
                     });
                 model.Releasabilities = new SelectList(releasabilities, "Value", "Text");
@@ -512,9 +510,9 @@ namespace Nato.Cms.App.Web.Controllers
                         : null;
                     meetingToUpdate.Location = model.Location;
                     meetingToUpdate.Number = model.Number;
+                    meetingToUpdate.Releasability = UnitOfWork.GetRepository<Releasability>().Get(model.ReleasabilityId);
 
                     GetRepository<Meeting>().Save(meetingToUpdate);
-                    SaveReleasability(model);
                     if (meetingToUpdate.Status == MeetingStatus.Planned || !(meetingToUpdate.Group is CapabilityTeam))
                     {
                         view = PrepareUpdateActionSuccessRedirect(model);
@@ -645,39 +643,6 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(vp => vp.Meeting.Id == model.Id)
                 .FirstOrDefault();
             return votingPeriod;
-        }
-
-        private void SaveReleasability(MeetingViewModel model)
-        {
-            if (model.ReleasabilityId == GetRepository<Releasability>().GetOriginatorsChoice().Id)
-            {
-                var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                    GetRepository<Community>(),
-                    GetRepository<Nation>());
-                var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
-                    .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(model.OriginatorsChoice.Members);
-                GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
-                model.ReleasabilityId = generatedOriginatorsChoiceReleasability.Id;
-            }
-
-            var releasability = GetRepository<AgendaReleasability>().Get(m => m.Meeting.Id == model.Id).FirstOrDefault();
-
-            if (releasability == null)
-            {
-                GetRepository<AgendaReleasability>().Save(
-                    new AgendaReleasability
-                    {
-                        Meeting = GetRepository<Meeting>().Get().FirstOrDefault(m => m.Id == model.Id),
-                        Releasability =
-                            GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == model.ReleasabilityId)
-                    });
-            }
-            else
-            {
-                releasability.Releasability =
-                    GetRepository<Releasability>().Get().FirstOrDefault(r => r.Id == model.ReleasabilityId);
-                GetRepository<AgendaReleasability>().Save(releasability);
-            }
         }
 
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]

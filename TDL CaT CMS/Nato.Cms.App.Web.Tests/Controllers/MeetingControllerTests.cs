@@ -10,6 +10,7 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models.Meetings;
 using Nato.Cms.App.Web.Tests.Helpers;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
@@ -53,6 +54,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 m_SampleGroup,
                 1);
             meetingToUpdate.Status = Domain.Models.Enums.MeetingStatus.Open;
+            meetingToUpdate.Releasability = ReleasabilityModels.GetValidReleasability();
 
             var originatorsChoice = new Releasability("Originators Choice", 1);
 
@@ -63,17 +65,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             mockMeetingRepo.Setup(r => r.Get(It.IsAny<int>()))
                 .Returns(meetingToUpdate);
-
-            var agendaReleasability = new AgendaReleasability()
-            {
-                Meeting = meetingToUpdate,
-                Releasability = originatorsChoice
-            };
-
-            var mockAgendaReleasability = new Mock<GenericRepository<AgendaReleasability>>();
-            mockAgendaReleasability.Setup(
-                a => a.Get(It.IsAny<Expression<Func<AgendaReleasability, bool>>>(), It.IsAny<bool>(), It.IsAny<bool>()))
-                .Returns(new List<AgendaReleasability> { agendaReleasability });
 
             var votingPeriod = new VotingPeriod(
                 It.IsAny<DateTime>(),
@@ -107,7 +98,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             MockRepositoryFacade.RegisterMockRepository(mockMeetingRepo.Object);
             MockRepositoryFacade.RegisterMockRepository(mockReleasability.Object);
             MockRepositoryFacade.RegisterMockRepository(mockVotingPeriod.Object);
-            MockRepositoryFacade.RegisterMockRepository(mockAgendaReleasability.Object);
             MockRepositoryFacade.RegisterMockRepository(mockCommunityRepository.Object);
             MockRepositoryFacade.RegisterMockRepository(UnitOfWorkMocker.MockUserSetup().Object);
             var meetingController = new MeetingController(

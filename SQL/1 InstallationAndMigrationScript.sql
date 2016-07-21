@@ -912,17 +912,16 @@ BEGIN
     AND m.StartDate IS NULL
     AND m.Active=1
 
+    -- Add to Meeting database table.
+    -- All meetings migrated from the CMDB will default to using the NATO Only releasability (Releasability_Id = 5).
     SET IDENTITY_INSERT [cms].[dbo].[Meeting] ON;
-    INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId","Status", "Archived")
-    SELECT *, 0, 0 FROM @TempMeeting
+    INSERT INTO [cms].[dbo].[Meeting] ("Id","Number","Start","End","Location","HostId","GroupId","Status", "Archived", "Releasability_Id")
+    SELECT *, 0, 0, 5 FROM @TempMeeting
     SET IDENTITY_INSERT [cms].[dbo].[Meeting] OFF;
 
     UPDATE [cms].[dbo].[Meeting]
     SET [Status] = 1
     WHERE [Start] > GETDATE();
-
-    INSERT INTO [cms].[dbo].[AgendaReleasabilities] (Archived, Meeting_Id, Releasability_Id)
-    SELECT 0, [Id], 1 FROM [cms].[dbo].[Meeting] WHERE [Status] = 1;
 END
 --------------------------------------------------------------------------------------------------------------------------
 INSERT INTO @badMeetings

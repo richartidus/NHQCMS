@@ -101,6 +101,10 @@
     <Compile Include="Migrations\201607141108517_SetDocumentNumberNullable.Designer.cs">
       <DependentUpon>201607141108517_SetDocumentNumberNullable.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201607191326369_RemoveAgendaReleasability.cs" />
+    <Compile Include="Migrations\201607191326369_RemoveAgendaReleasability.Designer.cs">
+      <DependentUpon>201607191326369_RemoveAgendaReleasability.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -115,7 +119,6 @@
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />
     <Compile Include="ModelMapping\AgendaReferenceMap.cs" />
-    <Compile Include="ModelMapping\AgendaReleasabilityMap.cs" />
     <Compile Include="ModelMapping\BranchModelMap.cs" />
     <Compile Include="ModelMapping\CmsGlobalRoleMap.cs" />
     <Compile Include="ModelMapping\CollaborationMessageMap.cs" />
@@ -213,6 +216,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201607141108517_SetDocumentNumberNullable.resx">
       <DependentUpon>201607141108517_SetDocumentNumberNullable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201607191326369_RemoveAgendaReleasability.resx">
+      <DependentUpon>201607191326369_RemoveAgendaReleasability.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

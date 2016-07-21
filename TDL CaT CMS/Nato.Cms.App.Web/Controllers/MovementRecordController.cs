@@ -81,29 +81,10 @@ namespace Nato.Cms.App.Web.Controllers
             var wordDoc = MovementRecordDocumentFactory.GenerateStandardWordDocument(
                 movementRecordXml,
                 group,
-                GetReleasability(meetingId),
+                meeting.Releasability.DisplayName,
                 UnitOfWork,
                 withLinks);
             return wordDoc;
-        }
-
-        private string GetReleasability(int meetingId)
-        {
-            var returnValue = default(string);
-
-            var agendaReleasability = GetRepository<AgendaReleasability>().Get()
-                .FirstOrDefault(ar => ar.Meeting.Id == meetingId);
-
-            if (agendaReleasability == null)
-            {
-                returnValue = "NATO Only";
-            }
-            else
-            {
-                returnValue = agendaReleasability.Releasability.DisplayName;
-            }
-
-            return returnValue;
         }
 
         private XDocument WriteMovementRecordWordDocument(MovementRecordViewModel movementRecord, Meeting meeting)

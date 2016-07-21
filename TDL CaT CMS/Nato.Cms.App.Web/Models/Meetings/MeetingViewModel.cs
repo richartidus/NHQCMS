@@ -99,7 +99,7 @@ namespace Nato.Cms.App.Web.Models.Meetings
         /// </summary>
         [Required]
         [DisplayName("Releasability")]
-        public int? ReleasabilityId { get; set; }
+        public int ReleasabilityId { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the Meeting has a Record of Meeting.

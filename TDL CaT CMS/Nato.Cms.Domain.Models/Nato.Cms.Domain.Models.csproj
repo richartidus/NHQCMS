@@ -133,9 +133,6 @@
     <Compile Include="ImswmDocument.cs" />
     <Compile Include="Interfaces\IMovementRecordDLCPWriter.cs" />
     <Compile Include="Interfaces\IMovementRecordSubmissionWriter.cs" />
-    <Compile Include="AgendaReleasability.cs">
-      <SubType>Code</SubType>
-    </Compile>
     <Compile Include="LogEntry.cs" />
     <Compile Include="McmDocument.cs" />
     <Compile Include="MeetingManagement\BoldItem.cs" />
