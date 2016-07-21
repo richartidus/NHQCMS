@@ -126,9 +126,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 MockUrlService = mockUrlService,
                 MockUnitOfWork = mockUnitOfWork,
                 MockAccountRepo = mockAccountRepo,
-                MockGroupRepo = mockGroupRepo,
-                MockNationRepo = mockNationRepo,
-                MockRankTitleRepo = mockRankTitleRepo,
                 MockUserRepo = mockUserRepo
             };
 
