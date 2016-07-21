@@ -21,19 +21,24 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     internal static class AccessRequestTestShared
     {
         /// <summary>
-        /// Gets a valid access request for use in testing.
+        /// Gets a valid <see cref="IAccessRequest"/> for use in testing.
         /// </summary>
-        /// <returns>Access request containing valid data.</returns>
-        /// <param name="status">Status of the access request.</param>
-        public static IAccessRequest GetSampleAccessRequest(Statuses status = Statuses.Industry)
+        /// <param name="status">The <see cref="Statuses"/> to use.</param>
+        /// <param name="accountRole">The <see cref="AccountRole"/> to use.</param>
+        /// <param name="groupId">The <see cref="Group"/> identifier to use.</param>
+        /// <returns>The valid <see cref="IAccessRequest"/>.</returns>
+        public static IAccessRequest GetSampleAccessRequest(Statuses status = Statuses.Industry, AccountRole accountRole = AccountRole.User, int groupId = 1)
+        ////public static IAccessRequest GetSampleAccessRequest(Statuses status, AccountRole accountRole, int groupId)
         {
-            var validRequest = new AccessRequest
+            return new AccessRequest
             {
+                Status = status,
+                UserType = accountRole,
+                GroupId = groupId,
                 TitleId = NatoRankTitleModels.GetValidTitle().Id,
                 LastName = "Newman",
                 FirstName = "Ben",
                 NationId = NationModels.GetValidNation().Id,
-                Status = status,
                 Organisation = "borwell Ltd.",
                 Position = "Software Engineer",
                 AddressLine1 = "Unit 32",
@@ -42,14 +47,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 State = "Worcestershire",
                 ZipCode = "WR14 3SZ",
                 CountryId = NationModels.GetValidNation().Id,
-                UserType = AccountRole.User,
-                GroupId = GetSampleGroups()[0].Id,
                 Email = "Ben.Newman@borwell.com",
                 Phone = "441684377980",
                 Reason = "Sample reason."
             };
-
-            return validRequest;
         }
 
         /// <summary>

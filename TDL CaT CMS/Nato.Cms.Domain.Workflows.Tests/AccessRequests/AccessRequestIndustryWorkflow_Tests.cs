@@ -6,6 +6,7 @@ using Moq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 
@@ -18,10 +19,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     public class AccessRequestIndustryWorkflow_Tests
     {
         /// <summary>
-        /// Ensure that requesting the available roles for an access request returns the correct roles.
+        /// Ensure that calling <see cref="AccessRequestIndustryWorkflow.GetAvailableRoles()"/> for an <see cref="IAccessRequest"/> returns the correct <see cref="AccountRole"/>s.
         /// </summary>
         [TestMethod]
-        public void GetAvailableRolesForRequest_GivenValidWorkflow_ReturnsAvailableRoles()
+        public void GetAvailableRoles_GivenAccessRequest_ReturnsAvailableRoles()
         {
             // Arrange.
             var expectedRoles = new List<AccountRole> { AccountRole.User };
@@ -34,10 +35,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensure that requesting the available roles for an account returns the correct roles when the <see cref="AccessRequestBaseWorkflow.GetAvailableRoles(Account)"/> is called.
+        /// Ensure that calling <see cref="AccessRequestIndustryWorkflow.GetAvailableRoles(Account)"/> for an <see cref="Account"/> returns the correct <see cref="AccountRole"/>s.
         /// </summary>
         [TestMethod]
-        public void GetAvailableRolesForAccount_GivenValidWorkflow_ReturnsAvailableRoles()
+        public void GetAvailableRoles_GivenAccount_ReturnsAvailableRoles()
         {
             // Arrange.
             var expectedRoles = new List<AccountRole> { AccountRole.User };
@@ -51,15 +52,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that a new <see cref="User"/> is saved when the <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> method is called.
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> calls <see cref="GenericRepository{User}.Save(User)"/>.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenRequest_SavesUser()
+        public void CreateRequest_GivenAccessRequest_SavesUser()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()));
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -69,15 +70,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that a new <see cref="Account"/> is saved when the <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> method is called.
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> calls <see cref="GenericRepository{Account}.Save(Account)"/>.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenRequest_SavesNewAccount()
+        public void CreateRequest_GivenAccessRequest_SavesNewAccount()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()));
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -87,11 +88,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that if the request's <see cref="IAccessRequest.RankId"/> field is populated, this is used to populate the
-        /// saved user's <see cref="User.NatoRankTitle"/> property.
+        /// Ensures that if the <see cref="IAccessRequest.RankId"/> field is populated, this populates the <see cref="User.NatoRankTitle"/> property.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenRequestWithRankId_StoresRankIdInNatoRankTitle()
+        public void CreateRequest_GivenAccessRequestWithRank_StoresRankInNatoRankTitle()
         {
             const int testRankId = 1;
 
@@ -100,7 +100,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
                 .Callback<User>(userSaved => { mockWorkflow.SavedUser = userSaved; });
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
             accessRequest.RankId = testRankId;
             accessRequest.TitleId = null;
 
@@ -112,11 +112,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that if the request's <see cref="IAccessRequest.TitleId"/> field is populated, this is used to populate
-        /// the saved user's <see cref="User.NatoRankTitle"/> property.
+        /// Ensures that if the <see cref="IAccessRequest.TitleId"/> field is populated, this populates the <see cref="User.NatoRankTitle"/> property.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenRequestWithTitleId_StoresTitleIdInNatoRankTitle()
+        public void CreateRequest_GivenAccessRequestWithTitle_StoresTitleInNatoRankTitle()
         {
             const int testTitleId = 1;
 
@@ -125,9 +124,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
                 .Callback<User>(userSaved => { mockWorkflow.SavedUser = userSaved; });
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
-            accessRequest.TitleId = testTitleId;
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
             accessRequest.RankId = null;
+            accessRequest.TitleId = testTitleId;
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -137,18 +136,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that if the request's <see cref="IAccessRequest.SubStatus"/> field is null, and the status is <see cref="Statuses.Industry"/>,
-        /// the saved user's <see cref="User.SubStatus"/> is set to null.
+        /// Ensures that if the <see cref="IAccessRequest.SubStatus"/> field is null, this does not populate the <see cref="User.SubStatus"/> property.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenSubStatusNull_StoresNullSubStatus()
+        public void CreateRequest_GivenAccessRequestWithSubStatusNull_StoresNullInSubStatus()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
                 .Callback<User>(userSaved => { mockWorkflow.SavedUser = userSaved; });
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
             accessRequest.SubStatus = null;
 
             // Act.
@@ -159,18 +157,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that properties correctly map from the access request to the user object, upon saving by creating
-        /// a new request.
+        /// Ensures that all relevant properties correctly map from the <see cref="AccessRequest"/> to the <see cref="User"/> object.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenRequest_RequestMapsToUser()
+        public void CreateRequest_GivenValidAccessRequest_FieldsMapToUser()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
                 .Callback<User>(userSaved => { mockWorkflow.SavedUser = userSaved; });
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -194,10 +191,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that properties correctly map from the access request to the account object.
+        /// Ensures that all relevant properties correctly map from the <see cref="AccessRequest"/> to the <see cref="Account"/> object.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_GivenRequest_RequestMapsToAccount()
+        public void CreateRequest_GivenValidAccessRequest_FieldsMapToAccount()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
@@ -206,7 +203,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
                 .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -215,15 +212,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             Assert.AreEqual(mockWorkflow.SavedUser, mockWorkflow.SavedAccount.User);
             Assert.AreEqual(accessRequest.GroupId, mockWorkflow.SavedAccount.Group.Id);
             Assert.AreEqual(AccountRole.User, mockWorkflow.SavedAccount.Role);
-            Assert.AreEqual(false, mockWorkflow.SavedAccount.Approved);
-            Assert.AreEqual(false, mockWorkflow.SavedAccount.Status == AccountStatus.Activated);
+            Assert.IsFalse(mockWorkflow.SavedAccount.Approved);
+            Assert.AreEqual(AccountStatus.AwaitingApproval, mockWorkflow.SavedAccount.Status);
         }
 
         /// <summary>
-        /// Ensures that properties correctly map from the access request to the account object.
+        /// Ensures that all relevant properties correctly map from the <see cref="AccessRequest"/> and <see cref="User"/> to the <see cref="Account"/> object.
         /// </summary>
         [TestMethod]
-        public void CreateRequestForExistingUser_GivenRequestAndUser_RequestMapsToAccount()
+        public void CreateRequestForExistingUser_GivenValidAccessRequestAndUser_FieldsMapToAccount()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
@@ -231,9 +228,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
 
             var user = UserModels.GetValidUser();
-            var group = GroupModels.GetValidCapabilityTeam();
 
-            var accessRequest = AccessRequest.CreateAccessRequestForExistingUser(user, group);
+            var accessRequest = AccessRequest.CreateAccessRequestForExistingUser(user, mockWorkflow.Group);
             accessRequest.UserType = AccountRole.User;
             accessRequest.Reason = "I wish to have access.";
 
@@ -249,16 +245,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that <see cref="AccountRole.GroupManager"/> users are notified when <see cref="AccountRole.HeadOfDelegation"/> users
-        /// do not exist to notify.
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> notifies the <see cref="AccountRole.GroupManager"/>s when there are no <see cref="AccountRole.HeadOfDelegation"/> to notify.
         /// </summary>
         [TestMethod]
-        public void NotifySubmission_IfNoHod_NotifyGroupManagers()
+        public void CreateRequest_HeadsOfDelegationEmpty_NotifiesGroupManagers()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -268,17 +263,16 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that the <see cref="AccessRequestBaseWorkflow.NotifySubmission"/> method notifies <see cref="AccountRole.HeadOfDelegation"/>
-        /// users that a new access request has been created.
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> notifies the <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
-        public void NotifySubmission_IfHodUsersExist_NotifyHod()
+        public void CreateRequest_HeadsOfDelegationExist_NotifiesHeadsOfDelegation()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -288,11 +282,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that calling the <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> method sets the account to
-        /// <see cref="AccountStatus.AwaitingActivation"/>.
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> sets the <see cref="Account.Status"/> to <see cref="AccountStatus.AwaitingActivation"/>.
         /// </summary>
         [TestMethod]
-        public void Approve_UponCall_SetsAccountToAwaitingActivation()
+        public void Approve_ValidApprover_ApprovesAccount()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
@@ -302,23 +295,22 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
             mockWorkflow.Workflow.Approve(accountHeadOfDelegation.User, AccountRole.User);
 
             // Assert.
-            Assert.AreEqual(AccountStatus.AwaitingActivation, mockWorkflow.SavedAccount.Status);
             Assert.IsTrue(mockWorkflow.SavedAccount.Approved);
+            Assert.AreEqual(AccountStatus.AwaitingActivation, mockWorkflow.SavedAccount.Status);
         }
 
         /// <summary>
-        /// Ensures that when an account has been approved, the <see cref="AccountRole.GroupManager"/> users within the
-        /// group are informed.
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> notifies the <see cref="AccountRole.GroupManager"/>.
         /// </summary>
         [TestMethod]
-        public void Approve_UponCall_NotifiesGroupManagers()
+        public void Approve_ValidApprover_NotifiesGroupManagers()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
@@ -326,7 +318,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -338,18 +330,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that if a user with the incorrect permission attempts to approve an account,
-        /// an <see cref="UnauthorizedAccessException"/> is thrown.
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> with invalid approver throws <see cref="UnauthorizedAccessException"/>.
         /// </summary>
         [TestMethod]
-        public void Approve_UponIncorrectApprovingUser_ThrowsUnauthorisedException()
+        public void Approve_InvalidApprover_ThrowsUnauthorisedException()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
 
             // Act & Assert.
             try
@@ -365,11 +356,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that if a user with the incorrect permission attempts to activate an account,
-        /// an <see cref="UnauthorizedAccessException"/> is thrown.
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Activate(User, AccountRole?)"/> with invalid approver throws <see cref="UnauthorizedAccessException"/>.
         /// </summary>
         [TestMethod]
-        public void Activate_UponIncorrectApprovingUser_ThrowsUnauthorisedException()
+        public void Activate_InvalidActivator_ThrowsUnauthorisedException()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
@@ -377,7 +367,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
 
             // Act & Assert.
             try
@@ -393,11 +383,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that when the <see cref="AccessRequestBaseWorkflow.Activate(User, AccountRole?)"/> method
-        /// is called, the account is activated.
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Activate(User, AccountRole?)"/> sets the <see cref="Account.Status"/> to <see cref="AccountStatus.Activated"/>.
         /// </summary>
         [TestMethod]
-        public void Activate_UponCall_ActivatesAccount()
+        public void Activate_ValidActivator_ActivatesAccount()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
@@ -407,7 +396,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -419,11 +408,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that when the <see cref="AccessRequestBaseWorkflow.Activate(User, AccountRole?)"/> method
-        /// is called, the user is notified.
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> notifies the <see cref="User"/>.
         /// </summary>
         [TestMethod]
-        public void Activate_UponCall_NotifiesUser()
+        public void Activate_ValidActivator_NotifiesUser()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
@@ -433,7 +421,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -449,7 +437,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets an instance of <see cref="AccessRequestIndustryWorkflow"/> with mocked repositories.
         /// </summary>
         /// <param name="account"><see cref="Account"/> to use in the work flow.</param>
-        /// <returns>Object containing work flow and the mocked repositories it was created with.</returns>
+        /// <returns>Object containing the <see cref="AccessRequestIndustryWorkflow"/> and the mocked repositories it was created with.</returns>
         private WorkflowWithMockedRepos GetWorkflowWithMocks(Account account = null)
         {
             var mockWorkflow = AccessRequestTestShared.GetPreparedReposForMockWorkflow();
