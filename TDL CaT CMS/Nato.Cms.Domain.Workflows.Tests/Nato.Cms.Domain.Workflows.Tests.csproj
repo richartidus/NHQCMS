@@ -80,7 +80,7 @@
     </Compile>
     <Compile Include="AccessRequests\Workflows\AccessRequestIndustryWorkflow_Tests.cs" />
     <Compile Include="AccessRequests\AccessRequestNatoBodyWorkflowTests.cs" />
-    <Compile Include="AccessRequests\AccessRequestNatoAgencyWorkflowTests.cs" />
+    <Compile Include="AccessRequests\AccessRequestNatoAgencyWorkflow_Tests.cs" />
     <Compile Include="AccessRequests\AccessRequestNhqc3sWorkflowTests.cs" />
     <Compile Include="AccessRequests\AccessRequestTestShared.cs" />
     <Compile Include="AccessRequests\AccessRequestNationalWorkflow_Tests.cs" />

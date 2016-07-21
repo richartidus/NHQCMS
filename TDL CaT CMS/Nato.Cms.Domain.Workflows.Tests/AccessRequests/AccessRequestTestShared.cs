@@ -65,6 +65,19 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Gets a valid NATO Agency <see cref="IAccessRequest"/> for use in testing.
+        /// </summary>
+        /// <param name="accountRole">The <see cref="AccountRole"/> to use.</param>
+        /// <returns>The valid NATO Agency <see cref="IAccessRequest"/>.</returns>
+        public static IAccessRequest GetSampleAccessRequestNatoAgency(AccountRole accountRole)
+        {
+            var mockWorkflow = GetPreparedReposForMockWorkflow();
+            var accessRequest = GetSampleAccessRequest(Statuses.NATO, accountRole, mockWorkflow.Group.Id);
+            accessRequest.OrganisationId = mockWorkflow.NatoAgency.Id;
+            return accessRequest;
+        }
+
+        /// <summary>
         /// Gets a list of sample groups.
         /// </summary>
         /// <returns>List of sample groups.</returns>
@@ -129,6 +142,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
             mockUnitOfWork.RegisterMockRepository(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object }).Object);
 
+            // Unit of Work mock - Nato Body/Agency mocks.
+            var natoAgency = NatoAgencyModels.GetValidNatoAgency(20);
+            natoAgency.SeniorNatoBody = NatoBodyModels.GetValidNatoBody(21);
+            mockUnitOfWork.RegisterMockRepository(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoBody>, NatoBody>(new List<NatoBody> { natoAgency.SeniorNatoBody }).Object);
+            mockUnitOfWork.RegisterMockRepository(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(new List<NatoAgency> { natoAgency }).Object);
+
             // Unit of Work mock - others to be sorted.
             var mockAccountRepo = GetPreparedMockAccountRepository();
             ////var mockGroupRepo = GetPreparedMockGroupRepository();
@@ -138,8 +157,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             mockUnitOfWork.RegisterMockRepository(mockAccountRepo.Object);
             //// mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
             mockUnitOfWork.RegisterMockRepository(mockNationRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoAgencySetup().Object);
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoBodySetup().Object);
+            ////mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoAgencySetup().Object);
+            ////mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoBodySetup().Object);
             mockUnitOfWork.RegisterMockRepository(mockRankTitleRepo.Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
             mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
@@ -152,6 +171,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 MailSentList = mailSentList,
                 Group = groupMock.Object,
                 GroupAccounts = groupAccounts,
+                NatoAgency = natoAgency,
 
                 MockAccountRepo = mockAccountRepo,
                 MockUserRepo = mockUserRepo

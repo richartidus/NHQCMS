@@ -58,6 +58,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// </summary>
         public List<Account> GroupAccounts { get; set; }
 
+        /// <summary>
+        /// Gets or sets the <see cref="NatoAgency"/>.
+        /// </summary>
+        public NatoAgency NatoAgency { get; set; }
+
 
         /// <summary>
         /// Gets or sets the user repository used in the work flow.
