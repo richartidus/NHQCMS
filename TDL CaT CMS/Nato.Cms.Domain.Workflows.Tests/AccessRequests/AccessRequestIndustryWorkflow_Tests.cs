@@ -88,10 +88,31 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> sets the <see cref="Account.Status"/> to <see cref="AccountStatus.AwaitingApproval"/>.
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> sets the <see cref="Account.Status"/> to <see cref="AccountStatus.AwaitingApproval"/> when <see cref="AccountRole.HeadOfDelegation"/> is available.
         /// </summary>
         [TestMethod]
         public void CreateRequest_GivenAccessRequest_AwaitingApprovalAccount()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+            mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
+                .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
+
+            var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+
+            // Act.
+            mockWorkflow.Workflow.CreateRequest(accessRequest);
+
+            // Arrange.
+            Assert.AreEqual(AccountStatus.AwaitingApproval, mockWorkflow.SavedAccount.Status);
+        }
+
+        /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> sets the <see cref="Account.Status"/> to <see cref="AccountStatus.AwaitingApproval"/> when no <see cref="AccountRole.HeadOfDelegation"/> available.
+        /// </summary>
+        [TestMethod]
+        public void CreateRequest_GivenAccessRequestNoHeadOfDelegation_AwaitingApprovalAccount()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
