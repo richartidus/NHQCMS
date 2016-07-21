@@ -171,14 +171,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             {
                 // Which is the first for this group....
                 var hods = RequestAccount.Group.GetActiveHeadOfDelegations(RequestAccount.User.GetParticipatingEntity());
-                if (hods.Count() == 1 && hods.Single() == RequestAccount)
+                if (hods.Count() == 1 && hods.Single().Id == RequestAccount.Id)
                 {
                     // Fetch the Head of Delegation accounts that are awaiting activation, as this account can now approve them instead first.
                     var accountsToUpdate = RequestAccount.Group.Accounts
                         .Where(account =>
                             account.Status == AccountStatus.AwaitingActivation
                             && account.Role == AccountRole.HeadOfDelegation
-                            && account.User.GetParticipatingEntity() == RequestAccount.User.GetParticipatingEntity());
+                            && account.User.GetParticipatingEntity().Id == RequestAccount.User.GetParticipatingEntity().Id);
 
                     // Mark these accounts as awaiting approval, and notify their approvers that they are awaiting approval.
                     foreach (var account in accountsToUpdate)
