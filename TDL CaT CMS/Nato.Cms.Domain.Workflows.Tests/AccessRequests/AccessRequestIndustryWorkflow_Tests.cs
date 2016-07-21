@@ -769,6 +769,147 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Reject(User, string)"/> with invalid rejecter <see cref="AccountRole.GroupManager"/> throws <see cref="UnauthorizedAccessException"/>.
+        /// </summary>
+        [TestMethod]
+        public void Reject_InvalidRejectorGroupManager_ThrowsUnauthorizedAccessException()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
+            var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+
+            // Act & Assert.
+            try
+            {
+                var rejectReason = "Reject reason.";
+                mockWorkflow.Workflow.CreateRequest(accessRequest);
+                mockWorkflow.Workflow.Reject(accountGroupManager.User, rejectReason);
+            }
+            catch (UnauthorizedAccessException)
+            {
+            }
+        }
+
+        /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Reject(User, string)"/> with invalid rejecter <see cref="AccountRole.HeadOfDelegation"/> throws <see cref="UnauthorizedAccessException"/>.
+        /// </summary>
+        [TestMethod]
+        public void Reject_InvalidRejectorHeadOfDelegation_ThrowsUnauthorizedAccessException()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
+            var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+
+            // Act & Assert.
+            try
+            {
+                var rejectReason = "Reject reason.";
+                mockWorkflow.Workflow.CreateRequest(accessRequest);
+                mockWorkflow.Workflow.Approve(accountHeadOfDelegation.User, AccountRole.User);
+                mockWorkflow.Workflow.Reject(accountHeadOfDelegation.User, rejectReason);
+            }
+            catch (UnauthorizedAccessException)
+            {
+            }
+        }
+
+        /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Reject(User, string)"/> deletes associated the <see cref="User"/> and <see cref="Account"/>.
+        /// </summary>
+        [TestMethod]
+        public void Reject_ValidRejector_DeletesUserAccount()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+            mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
+                .Callback<User>(user => { mockWorkflow.SavedUser = user; });
+            mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Delete(It.IsAny<int>()))
+                .Callback(() => mockWorkflow.SavedUser = null);
+            mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
+                .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
+            mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Delete(It.IsAny<int>()))
+                .Callback(() => mockWorkflow.SavedAccount = null);
+
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
+            var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+
+            // Act.
+            var rejectReason = "Reject reason.";
+            mockWorkflow.Workflow.CreateRequest(accessRequest);
+            mockWorkflow.Workflow.Reject(accountHeadOfDelegation.User, rejectReason);
+
+            // Assert.
+            Assert.AreEqual(null, mockWorkflow.SavedUser);
+            Assert.AreEqual(null, mockWorkflow.SavedAccount);
+        }
+
+        /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Reject(User, string)"/> with <see cref="AccountStatus.AwaitingApproval"/> notifies the <see cref="User"/>.
+        /// </summary>
+        [TestMethod]
+        public void Reject_ValidRejectorAwaitingApproval_NotifiesUser()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+            mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
+                .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
+
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
+            var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+
+            // Act.
+            var rejectReason = "Reject reason.";
+            mockWorkflow.Workflow.CreateRequest(accessRequest);
+            mockWorkflow.MailSentList.Clear();
+            mockWorkflow.Workflow.Reject(accountHeadOfDelegation.User, rejectReason);
+
+            // Assert.
+            Assert.AreEqual(mockWorkflow.SavedAccount.User.Email, mockWorkflow.MailSentList.Single());
+        }
+
+        /// <summary>
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Reject(User, string)"/> with <see cref="AccountStatus.AwaitingActivation"/> notifies the <see cref="User"/> and the <see cref="AccountRole.HeadOfDelegation"/>.
+        /// </summary>
+        [TestMethod]
+        public void Reject_ValidRejectorAwaitingApproval_NotifiesUserAndHeadOfDelegation()
+        {
+            // Arrange.
+            var mockWorkflow = GetWorkflowWithMocks();
+            mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
+                .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
+
+            var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
+            var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+
+            // Act.
+            var rejectReason = "Reject reason.";
+            mockWorkflow.Workflow.CreateRequest(accessRequest);
+            mockWorkflow.Workflow.Approve(accountHeadOfDelegation.User, AccountRole.User);
+            mockWorkflow.MailSentList.Clear();
+            mockWorkflow.Workflow.Reject(accountGroupManager.User, rejectReason);
+
+            // Assert.
+            Assert.AreEqual(2, mockWorkflow.MailSentList.Count());
+            Assert.IsTrue(mockWorkflow.MailSentList.Contains(mockWorkflow.SavedAccount.User.Email));
+            Assert.IsTrue(mockWorkflow.MailSentList.Contains(accountHeadOfDelegation.User.Email));
+            Assert.IsFalse(mockWorkflow.MailSentList.Contains(accountGroupManager.User.Email));
+        }
+
+        /// <summary>
         /// Gets an instance of <see cref="AccessRequestIndustryWorkflow"/> with mocked repositories.
         /// </summary>
         /// <param name="account"><see cref="Account"/> to use in the work flow.</param>
