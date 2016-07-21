@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <param name="groupId">The <see cref="Group"/> identifier to use.</param>
         /// <returns>The valid <see cref="IAccessRequest"/>.</returns>
         public static IAccessRequest GetSampleAccessRequest(Statuses status = Statuses.Industry, AccountRole accountRole = AccountRole.User, int groupId = 1)
-        ////public static IAccessRequest GetSampleAccessRequest(Statuses status, AccountRole accountRole, int groupId)
+        ////public static IAccessRequest GetSampleAccessRequest(AccountRole accountRole, int groupId, int? organisationId)
         {
             return new AccessRequest
             {
@@ -51,6 +51,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 Phone = "441684377980",
                 Reason = "Sample reason."
             };
+        }
+
+        /// <summary>
+        /// Gets a valid Industry <see cref="IAccessRequest"/> for use in testing.
+        /// </summary>
+        /// <returns>The valid Industry <see cref="IAccessRequest"/>.</returns>
+        public static IAccessRequest GetSampleAccessRequestIndustry()
+        {
+            var mockWorkflow = GetPreparedReposForMockWorkflow();
+            var accessRequest = GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            return accessRequest;
         }
 
         /// <summary>

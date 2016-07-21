@@ -61,7 +61,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()));
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -79,7 +79,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()));
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -100,7 +100,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
                 .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
 
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -120,37 +120,13 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
                 .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
 
             // Arrange.
             Assert.AreEqual(AccountStatus.AwaitingApproval, mockWorkflow.SavedAccount.Status);
-        }
-
-        /// <summary>
-        /// Ensures that if the <see cref="IAccessRequest.RankId"/> field is populated, this populates the <see cref="User.NatoRankTitle"/> property.
-        /// </summary>
-        [TestMethod]
-        public void CreateRequest_GivenAccessRequestWithRank_StoresRankInNatoRankTitle()
-        {
-            const int testRankId = 1;
-
-            // Arrange.
-            var mockWorkflow = GetWorkflowWithMocks();
-            mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
-                .Callback<User>(userSaved => { mockWorkflow.SavedUser = userSaved; });
-
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
-            accessRequest.RankId = testRankId;
-            accessRequest.TitleId = null;
-
-            // Act.
-            mockWorkflow.Workflow.CreateRequest(accessRequest);
-
-            // Arrange.
-            Assert.AreEqual(testRankId, mockWorkflow.SavedUser.NatoRankTitle.Id);
         }
 
         /// <summary>
@@ -166,7 +142,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
                 .Callback<User>(userSaved => { mockWorkflow.SavedUser = userSaved; });
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
             accessRequest.RankId = null;
             accessRequest.TitleId = testTitleId;
 
@@ -188,7 +164,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
                 .Callback<User>(userSaved => { mockWorkflow.SavedUser = userSaved; });
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
             accessRequest.SubStatus = null;
 
             // Act.
@@ -209,7 +185,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()))
                 .Callback<User>(userSaved => { mockWorkflow.SavedUser = userSaved; });
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -245,7 +221,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()))
                 .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -295,7 +271,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -314,7 +290,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var mockWorkflow = GetWorkflowWithMocks();
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
             accountHeadOfDelegation.User.Nationality = new Nation("Example Nationality", 66);
 
             // Act.
@@ -334,7 +310,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var mockWorkflow = GetWorkflowWithMocks();
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -354,7 +330,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             try
@@ -383,7 +359,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             try
@@ -412,7 +388,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             try
@@ -441,7 +417,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             try
@@ -470,7 +446,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             try
@@ -499,7 +475,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             try
@@ -528,7 +504,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -551,7 +527,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -574,7 +550,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             try
@@ -604,7 +580,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             try
@@ -634,7 +610,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             try
@@ -664,7 +640,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -689,7 +665,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -713,7 +689,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             try
@@ -741,7 +717,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -761,7 +737,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -780,7 +756,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             try
@@ -806,7 +782,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act & Assert.
             try
@@ -841,7 +817,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             var rejectReason = "Reject reason.";
@@ -867,7 +843,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             var rejectReason = "Reject reason.";
@@ -893,7 +869,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequestIndustry();
 
             // Act.
             var rejectReason = "Reject reason.";
