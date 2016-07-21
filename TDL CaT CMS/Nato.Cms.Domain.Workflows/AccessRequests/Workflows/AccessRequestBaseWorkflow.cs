@@ -263,9 +263,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                     throw new InvalidAccountStatusException("Account is not in the required state.");
             }
 
-            // Send notification to users.
             if (usersToNotify.Any())
             {
+                // Send notification to selected users.
                 foreach (var user in usersToNotify)
                 {
                     NotificationService.SendNotification(
@@ -277,27 +277,24 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                         "Pending");
                 }
             }
+            else if (account.Status == AccountStatus.AwaitingApproval)
+            {
+                // As the account needs a Head of Delegation to approve it, we instead need to inform the Group Managers that they need to add a suitable Head of Delegation!
+                var groupManagers = account.Group.GetActiveGroupManagers();
+                foreach (var groupManager in groupManagers)
+                {
+                    NotificationService.SendNotification(
+                        groupManager.User,
+                        account.Group,
+                        Notification.Categories.Action,
+                        $"{account.User.FullName} has requested access for the group '{account.Group.Name}'. " +
+                        $"No Head of Delegation account exists for '{account.User.GetParticipatingEntity()}' to approve the account. " +
+                        "To approve the account, please add a suitable Head of Delegation.");
+                }
+            }
             else
             {
-                // If the request is for a 'User' account role, and there are no Head of Delegations, we need to inform the Group Managers.
-                if (account.Role == AccountRole.User && account.Group.HasActiveHeadOfDelegation(account.User.GetParticipatingEntity()) == false)
-                {
-                    var groupManagers = account.Group.GetActiveGroupManagers();
-                    foreach (var groupManager in groupManagers)
-                    {
-                        NotificationService.SendNotification(
-                            groupManager.User,
-                            account.Group,
-                            Notification.Categories.Action,
-                            $"{account.User.FullName} has requested access for the group '{account.Group.Name}'. " +
-                            $"No Head of Delegation account exists for '{account.User.GetParticipatingEntity()}' to approve the account. " +
-                            "To approve the account, please add a suitable Head of Delegation.");
-                    }
-                }
-                else
-                {
-                    throw new NoNotificationUsersException("No users to notify.");
-                }
+                throw new NoNotificationUsersException("No users to notify.");
             }
         }
 
