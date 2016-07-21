@@ -12,6 +12,7 @@
             <th>@Html.DisplayNameFor(model => model.FirstName)</th>
             <th>@Html.DisplayNameFor(model => model.Organisation)</th>
             <th>@Html.DisplayNameFor(model => model.Email)</th>
+            <th class="dt-no-sort"></th>
         </tr>
         </thead>
 
@@ -23,6 +24,9 @@
                 <td>@user.FirstName</td>
                 <td>@user.Organisation</td>
                 <td>@Html.ActionLink(user.Email, "Details", "User", new { user.Id }, null)</td>
+                <td>
+                    <a class="btn-default btn" href="@Url.Action("Update", "User", new { id = user.Id })">Edit</a>
+                </td>
             </tr>
         }
         </tbody>
