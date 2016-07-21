@@ -7,7 +7,7 @@ namespace Nato.Cms.App.Web.Ninject
     /// <summary>
     /// Methods for binding between interfaces and implementations.
     /// </summary>
-    public static class BindingMethods
+    public static class NinjectBindings
     {
         /// <summary>
         /// Sets up the binding between <see cref="ILogger"/> and <see cref="NLogLogger"/>.

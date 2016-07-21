@@ -22,7 +22,7 @@ namespace Nato.Cms.App.Web.Helpers
             kernel.Load(Assembly.GetExecutingAssembly());
             kernel.Bind<CmsDbContext>().To<CmsDbContext>().InTransientScope().WithConstructorArgument("CmsContext");
 
-            kernel.Bind<ILogger>().ToMethod(BindingMethods.BindNLogLogger);
+            kernel.Bind<ILogger>().ToMethod(NinjectBindings.BindNLogLogger);
 
             return kernel;
         }

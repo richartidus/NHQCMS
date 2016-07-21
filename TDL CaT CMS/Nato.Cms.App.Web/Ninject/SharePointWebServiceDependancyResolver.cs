@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Ninject
         {
             // Create kernel and configure logger, since the factory requires it.
             var kernel = new StandardKernel();
-            kernel.Bind<ILogger>().ToMethod(BindingMethods.BindNLogLogger);
+            kernel.Bind<ILogger>().ToMethod(NinjectBindings.BindNLogLogger);
 
             var sharePointFactory = new SharePointContextFactory(
                 (Cookie)HttpContext.Current.Session[SharePointHelper.COOKIE_SESSION_VARIABLE],

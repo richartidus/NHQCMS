@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web
 
             kernal.Bind<CmsDbContext>().To<CmsDbContext>().InRequestScope().WithConstructorArgument("CmsContext");
 
-            kernal.Bind<ILogger>().ToMethod(BindingMethods.BindNLogLogger);
+            kernal.Bind<ILogger>().ToMethod(NinjectBindings.BindNLogLogger);
 
             kernal.BindFilter<SharePointAuthorizeAttribute>(FilterScope.Global, 0);
             kernal.BindFilter<UnhandledExceptionLogFilterAttribute>(FilterScope.Global, 1);
