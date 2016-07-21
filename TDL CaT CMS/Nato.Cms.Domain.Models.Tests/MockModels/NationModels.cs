@@ -10,10 +10,11 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// <summary>
         /// Gets a nation considered valid in tests.
         /// </summary>
+        /// <param name="id">ID for the sample entity.</param>
         /// <returns>Valid nation.</returns>
-        public static Nation GetValidNation()
+        public static Nation GetValidNation(int id = 1)
         {
-            var nation = new Nation("United Kingdom", 1);
+            var nation = new Nation("United Kingdom", id);
             nation.Communities = new List<Community>
             {
                 CommunityModels.GetValidCommunity()
