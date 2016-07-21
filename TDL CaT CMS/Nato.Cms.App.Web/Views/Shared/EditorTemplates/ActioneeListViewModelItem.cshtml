@@ -1,0 +1,17 @@
+﻿@model Nato.Cms.App.Web.Models.Editors.ActioneeList.ActioneeListViewModelItem
+
+<tr>
+    <td>
+        <div class="checkbox" style="margin: 0;">
+            @Html.HiddenFor(model => model.Value, new { data_associatedCheckboxInput = Html.IdFor(model => model.Checked) })
+            <label class="checkbox-inline">
+                @Html.CheckBoxFor(model => model.Checked, new { data_associatedIdInput = Html.IdFor(model => model.Value) }) @Model.Label
+            </label>
+        </div>
+    </td>
+</tr>
+
+@*<td class="checkbox-cell">
+    @Html.HiddenFor(model => model.Value)
+    @Html.CheckBoxFor(model => model.Checked)
+</td>*@

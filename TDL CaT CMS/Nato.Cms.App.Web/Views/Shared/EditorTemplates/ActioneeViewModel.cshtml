@@ -1,0 +1,17 @@
+﻿@model Nato.Cms.App.Web.Models.Editors.ActioneeList.ActioneeViewModel
+
+<div id="@Html.IdForModel()" class="row">
+    <div class="col-md-6 included-actionees-container">
+        @Html.EditorFor(model => model.IncludedActionees)
+    </div>
+
+    <div class="col-md-6 exempt-actionees-container">
+        @Html.EditorFor(model => model.ExemptActionees)
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        ActioneeEditor.initialise($("#@Html.IdForModel()"));
+    });
+</script>

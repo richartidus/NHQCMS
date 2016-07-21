@@ -1,0 +1,31 @@
+﻿@model Nato.Cms.App.Web.Models.Editors.ActioneeList.ActioneeListViewModel
+
+<table class="table" style="margin-bottom: 0;">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameForModel()</th>
+            <th class="text-right">
+                <div class="checkbox" style="margin: 0;">
+                    <label style="margin-right: 0;">
+                        <input type="checkbox" />
+                        Include All
+                    </label>
+                </div>
+            </th>
+        </tr>
+    </thead>
+</table>
+
+<div id="@Html.IdForModel()" class="actionee-chooser">
+    <table class="table table-hover">
+        <tbody>
+            @Html.EditorFor(model => model.Items)
+        </tbody>
+    </table>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function() {
+        ActioneeListEditor.initialise($("#@Html.IdForModel()"));
+    });
+</script>

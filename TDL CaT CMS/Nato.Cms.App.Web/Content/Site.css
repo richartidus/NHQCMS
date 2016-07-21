@@ -468,7 +468,7 @@ input[type="checkbox"].input-validation-error {
         .table-matrix td.checkbox-cell input[type="checkbox"] {
             cursor: pointer;
         }
-/* End matrix table styles*/
+/* End matrix table styles */
 
 .commentInput {
     width: 100%;
@@ -551,3 +551,28 @@ div.checkbox label {
 .inline-block {
     display: inline-block;
 }
+
+/* Actionee list editor styles */
+.actionee-chooser {
+    max-height: 300px;
+    overflow: auto;
+}
+
+    .actionee-chooser > table {
+        margin: 0;
+    }
+
+    .actionee-chooser td {
+        cursor: pointer;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        -khtml-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        user-select: none;
+    }
+
+    .actionee-chooser input[type=checkbox] {
+        cursor: pointer;
+    }
+/* End actionee list editor styles */

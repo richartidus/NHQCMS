@@ -1,4 +1,5 @@
-﻿@using Nato.Cms.Domain.Repositories.Constants
+﻿@using Nato.Cms.App.Web.Models.ActionItems
+@using Nato.Cms.Domain.Repositories.Constants
 @model Nato.Cms.App.Web.Models.ReportViewModel
 
 <link rel="stylesheet" href="//code.jquery.com/ui/1.11.3/themes/smoothness/jquery-ui.css">
@@ -80,136 +81,9 @@
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
-<!--Add Action Item Modla-->
 
-<div class="modal fade" id="newActionItem">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                <h4 class="modal-title">Action Item</h4>
-            </div>
-            <div class="modal-body">
-                <form id="addActionItemForm" class="form-group">
-                    <!--
-                        <label for="usePreviousMeetingActionItem" class="control-label">Use previous meeting's action item?</label><br />
-                    <input type="radio" name="existingActionItemYes" id="existingActionItemYes" value="yes"> Yes<br />
-                    <input type="radio" name="existingActionItemNo" id="existingActionItemNo" value="no" checked="checked"> No<br />
-                    <label for="existingActionItem"></label>
-                    <select id="existingActionItems" class="form-control">
+@{ Html.RenderPartial("_NewActionItemModal", Model.NewActionItemViewModel); }
 
-                    </select>
-                    <div id="noPreviousMeetingActionsExist"></div>
-                    -->
-                    <br />
-                    <label for="actionItemDescripton" class="control-label">Action:</label><br />
-                    <span id="actionItemActionError" class="text-danger ActionItemErrors" hidden>
-                        <strong>Action needs to be filled in</strong>
-                        <br />
-                    </span>
-
-                    <textarea rows="4" cols="50" id="actionItemDescripton" name="actionItemDescripton"></textarea>
-                    <br />
-
-                    <label for="actionItemDeadline" class="control-label">Deadline:</label>
-                    <span id="actionItemDeadlineError" class="text-danger ActionItemErrors" hidden>
-                        <br />
-                        <strong>Please enter a valid date</strong>
-                        <br />
-                    </span>
-
-
-                    <input class="form-control" id="actionItemDeadline" name="actionItemDeadline" />
-                    <br />
-                    <label for="allNations" class="control-label">Manage Actionees:</label><br />
-
-
-                    <label for="selectFromActionees" class="control-label">Select From Actionees</label><br />
-                    <div class="row">
-                        <div class="col-md-4 text-right">
-                            <select id="selectFromActionees" size="5" multiple="multiple"></select>
-                        </div>
-                        <div class="col-md-4 text-left">
-                            <div class="btn-group-vertical" role="group">
-                                <button id="addNationToIncludedActionees" class="btn btn-default btn-sm">Include</button>
-                                <button id="addNationToExemptActionees" class="btn btn-default btn-sm">Exempt</button>
-                            </div>
-                        </div>
-
-                        <label for="allNationsSCs" class="control-label">All nations and SC's</label>
-                        <br />
-                        <input name="allNationsSCs" id="allNationsSCs" type="checkbox">
-                        <br />
-
-                    </div>
-                    <hr />
-                    <div class="row">
-                        <div class="col-md-4 actionItemHideable">
-                            <center>
-                                <label for="selectActionees" class="control-label">Included Actionees</label><br />
-                                <select id="selectActionees" size="5" multiple="multiple">
-                                    <!--Populate via Ajax-->
-                                </select><br />
-                                <button id="deleteIncludedActionee" class="btn btn-danger btn-sm">Delete</button>
-                            </center>
-                        </div>
-                        <div class="col-md-4 actionItemHideable">
-                            <center>
-                                <br />
-                                <div class="btn-group-vertical" role="group">
-                                    <button id="moveActioneeRight" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-right" aria-hidden="true"></span></button>
-                                    <button id="toggleActionee" class="btn btn-default btn-sm">Toggle Lists</button>
-                                    <button id="moveActioneeLeft" class="btn btn-default btn-sm"><span class="glyphicon glyphicon-arrow-left" aria-hidden="true"></span></button>
-
-                                </div>
-                            </center>
-                        </div>
-                        <div class="col-md-4">
-                            <center>
-                                <label for="selectExemptions" class="control-label">Exempt Actionees</label><br />
-                                <select id="selectExemptions" size="5" multiple="multiple">
-                                    <!--Populate via JS-->
-
-                                </select><br />
-                                <button id="deleteExemptActionee" class="btn btn-danger btn-sm">Delete</button>
-                            </center>
-                        </div>
-                    </div>
-
-                    <span id="actionItemActioneesError" class="text-danger ActionItemErrors" hidden>
-                        <br />
-                        <strong>You must include at lease one actionee</strong>
-                        <br />
-                    </span>
-
-                    <!--This is populated via Ajax-->
-                    <br />
-                    <label for="silentProcedure" class="control-label ">Silent Procedure:</label>
-                    <br />
-                    <input name="silentProcedure" id="silentProcedure" type="checkbox" data-toggle="tooltip" data-placement="right" title="If you tick Silent Procedure, please verify that the deadline is correct">
-
-
-                    <br />
-                    <label for="openClosed" class="control-label">Open/Closed:</label>
-                    <br />
-                    <select id="openClosed">
-                        <option value="true">Open</option>
-                        <option value="false">Closed</option>
-                    </select>
-                </form>
-
-
-
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
-                <button type="submit" class="btn btn-primary" id="saveActionItem">Save</button>
-
-
-            </div>
-        </div><!-- /.modal-content -->
-    </div><!-- /.modal-dialog -->
-</div><!-- /.modal -->
 <!--End Modlas-->
 <!--The Ajax warning message-->
 <div id="message" class="alert alert-danger" role="alert" hidden>
@@ -301,7 +175,7 @@
         <td>{{action-description}}</td>
         <td>{{action-deadline}}</td>
         <td>{{action-silent-procedure}}</td>
-        <td><button class="btn btn-xs btn-default ActionItemEdit" data-toggle="modal" data-target="#newActionItem" data-edit-reference-id="{{edit-action-item}}">Edit</button></td>
+        <td><button class="btn btn-xs btn-default ActionItemEdit" data-toggle="modal" data-target="#newActionItemModal" data-edit-reference-id="{{edit-action-item}}">Edit</button></td>
         <td>
             <select id="actionItemStatus{{action-item-status-id}}" class="MeetingActionItemStatus" data-meeting-action-item-status-id="{{data-action-item-status-id}}">
                 <option class="Discussed">Closed</option>
@@ -691,7 +565,7 @@
                 </table>
             </div>
             <div class="panel-footer" id="addActionSection">
-                <button class="btn btn-primary" id="addActionItem" data-toggle="modal" data-target="#newActionItem"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
+                <button class="btn btn-primary" id="addActionItem" data-toggle="modal" data-target="#newActionItemModal"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
             </div>
         </div>
     </div>

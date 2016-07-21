@@ -1,0 +1,20 @@
+﻿@model Nato.Cms.App.Web.Models.ActionItems.NewActionItemViewModel
+
+<div class="modal fade" id="newActionItemModal" tabindex="-1" role="dialog" aria-labelledby="newActionItemModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+
+                <h4 class="modal-title" id="newActionItemModalLabel">New Action Item</h4>
+            </div>
+
+            @{ Html.RenderPartial("_NewActionItemModalBody", Model); }
+        </div>
+    </div>
+</div>
+
+@Scripts.Render("~/bundles/jqueryajax")
+@Scripts.Render("~/bundles/jqueryval")
