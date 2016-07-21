@@ -11,6 +11,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -310,6 +311,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var nationRepo = RepositoryMockingHelpers
                 .GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(existingNations);
             nationRepo.Setup(repo => repo.Save(It.IsAny<Nation>())).Callback<Nation>(nation => savedNation = nation);
+            nationRepo.Setup(nationRepository => nationRepository.BeginTransaction()).Returns(new Mock<ITransaction>().Object);
 
             var selectedCommunity = new Community("Example Community", "ECA", 1);
 
@@ -401,7 +403,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             return new NationController(
                 It.IsAny<ILogger>(),
-                unitOfWork);
+                unitOfWork,
+                new Mock<ISharePointWebService>().Object);
         }
     }
 }

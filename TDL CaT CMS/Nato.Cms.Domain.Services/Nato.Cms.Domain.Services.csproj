@@ -220,6 +220,11 @@
     <Compile Include="PermissionService\RevisionPermissionService.cs" />
     <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
     <Compile Include="RequestAccessService\RequestAccessService.cs" />
+    <Compile Include="SharePointServices\Exceptions\DocumentOwnerWebExistsException.cs" />
+    <Compile Include="SharePointServices\Exceptions\WebBaseException.cs" />
+    <Compile Include="SharePointServices\Exceptions\WebCreationException.cs" />
+    <Compile Include="SharePointServices\ISharePointWebService.cs" />
+    <Compile Include="SharePointServices\SharePointWebService.cs" />
     <Compile Include="SupportStaffServices\SupportStaffService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\IMembershipService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\AspMembershipService.cs" />

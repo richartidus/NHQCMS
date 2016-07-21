@@ -418,7 +418,7 @@ INSERT INTO [cms].[dbo].[CommunityNations] ("Nation_Id", "Community_Id") VALUES
     (105, 7),
     (106, 4);
 
-INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBodyId","Archived") VALUES
+INSERT INTO [cms].[dbo].[NatoAgency]("Name","SeniorNatoBody_Id","Archived") VALUES
   ('NATO HQ',107,0),
   ('International Staff', 107,0),
   ('International Military Staff',107,0),

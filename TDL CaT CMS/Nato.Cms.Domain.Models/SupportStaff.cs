@@ -14,49 +14,66 @@ namespace Nato.Cms.Domain.Models
     public class SupportStaff : DocumentOwner
     {
         /// <summary>
-        /// The length of the abbreviation.
+        /// The maximum length for <see cref="DocumentOwner.Abbreviation"/>.
         /// </summary>
         public const int AbbreviationLength = 5;
 
         /// <summary>
-        /// Regular expression to validate abbreviations.
+        /// Regular expression to validate <see cref="DocumentOwner.Abbreviation"/>.
         /// </summary>
-        public const string ValidAbbreviationCharactersRegularExpression = "^[A-Z0-9]+$";
+        public const string AbbreviationCharactersRegex = "^[A-Z0-9]+$";
 
         /// <summary>
-        /// Regular expression to validate name.
+        /// Regular expression to validate <see cref="NatoWorkingStructureEntity.Name"/>.
         /// </summary>
-        public const string ValidNameCharactersRegularExpression = "^[-a-zA-Z0-9/& ]+$";
+        public const string NameCharactersRegex = "^[-a-zA-Z0-9/& ]+$";
 
         /// <summary>
-        /// The method to use when validating the abbreviation length.
+        /// The type of <see cref="AbbreviationLengthType"/> to use.
         /// </summary>
-        private const AbbreviationLengthType AbbreviationLengthType = Enums.AbbreviationLengthType.Max;
+        private const AbbreviationLengthType LengthType = AbbreviationLengthType.Max;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SupportStaff"/> class.
         /// </summary>
         /// <param name="name">Name for the support staff team.</param>
+        /// <param name="abbreviation">The abbreviation for the <see cref="SupportStaff"/>.</param>
         /// <param name="id">Database ID for the support staff team.</param>
-        public SupportStaff(string name, int id = default(int))
-            : base(
-                name,
-                AbbreviationLength,
-                AbbreviationLengthType,
-                ValidAbbreviationCharactersRegularExpression,
-                ValidNameCharactersRegularExpression,
-                id)
+        public SupportStaff(string name, string abbreviation, int id = default(int))
+            : base(name, id)
         {
+            Abbreviation = abbreviation;
         }
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SupportStaff"/> class.
         /// </summary>
-        /// <remarks>Constructor for Entity Framework.</remarks>
+        /// <remarks>
+        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks.
+        /// </remarks>
         protected SupportStaff()
-            : this(string.Empty)
         {
         }
+
+        /// <summary>
+        /// Gets the regex to check for a valid <see cref="NatoWorkingStructureEntity.Name"/>.
+        /// </summary>
+        protected override string NameValidRegex => NameCharactersRegex;
+
+        /// <summary>
+        /// Gets the maximum length of <see cref="DocumentOwner.Abbreviation"/>.
+        /// </summary>
+        protected override ushort AbbreviationMaxLength => AbbreviationLength;
+
+        /// <summary>
+        /// Gets the type of length for the <see cref="DocumentOwner.Abbreviation"/>.
+        /// </summary>
+        protected override AbbreviationLengthType AbbreviationLengthType => LengthType;
+
+        /// <summary>
+        /// Gets the regex to check for a valid <see cref="DocumentOwner.Abbreviation"/>.
+        /// </summary>
+        protected override string AbbreviationValidRegex => AbbreviationCharactersRegex;
 
         /// <summary>
         /// Gets the name of the support staff team.

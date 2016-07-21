@@ -1,5 +1,5 @@
 ﻿using System.Reflection;
-using System.Web.Configuration;
+using Nato.Cms.App.Web.Ninject;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Logging;
 using Ninject;
@@ -22,13 +22,7 @@ namespace Nato.Cms.App.Web.Helpers
             kernel.Load(Assembly.GetExecutingAssembly());
             kernel.Bind<CmsDbContext>().To<CmsDbContext>().InTransientScope().WithConstructorArgument("CmsContext");
 
-            kernel.Bind<ILogger>().ToMethod(
-                x =>
-                {
-                    var scope = x.Request.Service.FullName;
-                    var log = new NLogLogger(WebConfigurationManager.AppSettings["LogFolder"], scope);
-                    return log;
-                });
+            kernel.Bind<ILogger>().ToMethod(NinjectBindings.BindNLogLogger);
 
             return kernel;
         }

@@ -97,6 +97,10 @@
     <Compile Include="Migrations\201607081536567_Initial.Designer.cs">
       <DependentUpon>201607081536567_Initial.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201607150912440_FixUseOfIdPropertyInNatoAgency.cs" />
+    <Compile Include="Migrations\201607150912440_FixUseOfIdPropertyInNatoAgency.Designer.cs">
+      <DependentUpon>201607150912440_FixUseOfIdPropertyInNatoAgency.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\201607141108517_SetDocumentNumberNullable.cs" />
     <Compile Include="Migrations\201607141108517_SetDocumentNumberNullable.Designer.cs">
       <DependentUpon>201607141108517_SetDocumentNumberNullable.cs</DependentUpon>
@@ -213,6 +217,9 @@
   <ItemGroup>
     <EmbeddedResource Include="Migrations\201607081536567_Initial.resx">
       <DependentUpon>201607081536567_Initial.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201607150912440_FixUseOfIdPropertyInNatoAgency.resx">
+      <DependentUpon>201607150912440_FixUseOfIdPropertyInNatoAgency.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201607141108517_SetDocumentNumberNullable.resx">
       <DependentUpon>201607141108517_SetDocumentNumberNullable.cs</DependentUpon>

@@ -4,36 +4,29 @@ using System.Text.RegularExpressions;
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
-    /// Represents an entity that falls within NATO working structure.
+    /// Represents an entity that falls within the NATO working structure.
     /// </summary>
-    /// <remarks>Examples include Nations, Strategic commands and internal and external agencies</remarks>
+    /// <remarks>Examples include Nations, Strategic Commands and internal / external agencies.</remarks>
     public abstract class NatoWorkingStructureEntity : DataStoreEntityBase
     {
         /// <summary>
-        /// Maximum length allowed for partcipating entities
+        /// Maximum length allowed for <see cref="Name"/>.
         /// </summary>
-        public const int NAME_MAX_LENGTH = 60;
+        public const int NameMaxLength = 60;
 
         /// <summary>
-        /// The regex to check for a valid name.
+        /// Member variable for <see cref="Name"/>.
         /// </summary>
-        public readonly string m_NameValidRegex;
+        private string _name = string.Empty;
 
         /// <summary>
-        /// Member variable for <see cref="Name"/> property
+        /// Initializes a new instance of the <see cref="NatoWorkingStructureEntity"/> class.
         /// </summary>
-        private string m_Name = string.Empty;
-
-        /// <summary>
-        /// Constructor
-        /// </summary>
-        /// <param name="name">Name of the nato working structure entity</param>
-        /// <param name="nameValidRegex">Regex for validating name</param>
-        /// <param name="id">Database id of the working structure entity</param>
-        protected NatoWorkingStructureEntity(string name, string nameValidRegex, int id)
+        /// <param name="name">Name of the <see cref="NatoWorkingStructureEntity"/>.</param>
+        /// <param name="id">Database id of the <see cref="NatoWorkingStructureEntity"/>.</param>
+        protected NatoWorkingStructureEntity(string name, int id)
             : base(id)
         {
-            m_NameValidRegex = nameValidRegex;
             if (!string.IsNullOrEmpty(name))
             {
                 Name = name;
@@ -41,46 +34,62 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Full name of the nation
+        /// Initializes a new instance of the <see cref="NatoWorkingStructureEntity"/> class.
+        /// </summary>
+        /// <remarks>
+        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks.
+        /// </remarks>
+        protected NatoWorkingStructureEntity()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the full name of the entity.
         /// </summary>
         public string Name
         {
             get
             {
-                return m_Name;
+                return _name;
             }
 
             set
             {
                 value = value.Trim();
-                if (NameContainsIlegalCharacters(value, m_NameValidRegex))
+
+                if (NameContainsIllegalCharacters(value, NameValidRegex))
                 {
-                    throw new ArgumentException("Name");
+                    throw new ArgumentException(nameof(Name));
                 }
 
-                m_Name = value;
+                _name = value;
             }
         }
 
         /// <summary>
-        /// Checks that the name doesn't contain invalid characters
+        /// Gets the regular expression to validate <see cref="Name"/>.
         /// </summary>
-        /// <param name="name">Name to check</param>
-        /// <returns>Result of test</returns>
-        private bool NameContainsIlegalCharacters(string name, string nameRegex)
-        {
-            var regEx = new Regex(nameRegex);
-            var result = !regEx.IsMatch(name);
-            return result;
-        }
+        protected abstract string NameValidRegex { get; }
 
         /// <summary>
-        /// Gets the name of the entity.
+        /// Gets the <see cref="Name"/> of the entity.
         /// </summary>
-        /// <returns>The Name property of the structure entity.</returns>
+        /// <returns><see cref="Name"/> of the structure entity.</returns>
         public override string ToString()
         {
             return Name;
+        }
+
+        /// <summary>
+        /// Checks that <see cref="Name"/> doesn't contain invalid characters.
+        /// </summary>
+        /// <param name="name">Name to check.</param>
+        /// <param name="nameRegex">Regex to use to validate the name.</param>
+        /// <returns>Result of test.</returns>
+        private static bool NameContainsIllegalCharacters(string name, string nameRegex)
+        {
+            var regEx = new Regex(nameRegex);
+            return regEx.IsMatch(name) == false;
         }
     }
 }

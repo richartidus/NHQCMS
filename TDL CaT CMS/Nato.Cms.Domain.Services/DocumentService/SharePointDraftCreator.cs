@@ -2,10 +2,11 @@
 using System.IO;
 using System.Linq;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.SharePointServices;
+using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
@@ -29,6 +30,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly ILogger m_logger;
 
         /// <summary>
+        /// Service for working with SharePoint <see cref="Web"/>s.
+        /// </summary>
+        private readonly SharePointWebService _sharePointWebService;
+
+        /// <summary>
         /// Creates a new creator for storing draft documents within SharePoint.
         /// </summary>
         /// <param name="context">SharePoint context to use when working with SharePoint.</param>
@@ -37,6 +43,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             m_context = context;
             m_logger = logger;
+            _sharePointWebService = new SharePointWebService(context);
         }
 
         /// <summary>
@@ -195,18 +202,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>List for draft documents owned by the owner and targets the document group.</returns>
         public List GetDraftDocumentRevisionsList(Revision revision)
         {
-            var containerWebs = m_context.Web.Webs;
-            m_context.Load(containerWebs);
-            m_context.ExecuteQuery();
-
-            var containerWeb = containerWebs.First(
-                web =>
-                    web.Title == GetOwnerTypeContainerSiteTitle(revision.Document.Originator.GetType()));
-
-            m_context.Load(containerWeb, web => web.Webs);
-            m_context.ExecuteQuery();
-
-            var ownerWeb = containerWeb.Webs.First(web => web.Title == revision.Document.Originator.Name);
+            var ownerWeb = _sharePointWebService.GetDocumentOwnerWeb(revision.Document.Originator);
             m_context.Load(ownerWeb, web => web.Lists);
             m_context.ExecuteQuery();
 
@@ -256,31 +252,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
 
             return createdList;
-        }
-
-        /// <summary>
-        /// Gets the title of the container site for the passed document owner type.
-        /// </summary>
-        /// <param name="ownerType">Type of owner to get the SharePoint site title of.</param>
-        /// <returns>The title of the container site for the document owner type.</returns>
-        public static string GetOwnerTypeContainerSiteTitle(Type ownerType)
-        {
-            if (ownerType == typeof(Nation) || ownerType.BaseType == typeof(Nation))
-            {
-                return "Nations";
-            }
-
-            if (ownerType == typeof(SupportStaff) || ownerType.BaseType == typeof(SupportStaff))
-            {
-                return "Support Staffs";
-            }
-
-            if (ownerType == typeof(NatoBody) || ownerType.BaseType == typeof(NatoBody))
-            {
-                return "NATO Bodies";
-            }
-
-            throw new NotImplementedException("Passed DocumentOwner type is not implemented.");
         }
     }
 }
