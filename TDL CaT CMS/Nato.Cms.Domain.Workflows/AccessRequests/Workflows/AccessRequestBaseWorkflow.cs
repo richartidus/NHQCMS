@@ -73,10 +73,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Returns the <see cref="AccountRole"/>s available for requesting for the work flow.
         /// </summary>
-        /// <param name="unitOfWork">Unit of Work to use for repository access.</param>
-        /// <param name="accessRequest">The current access request.</param>
+        /// <param name="account">The current access request account.</param>
         /// <returns>The roles<see cref="AccountRole"/>s that a user can request access for.</returns>
-        public abstract IEnumerable<AccountRole> GetAvailableAccessRoles(UnitOfWork unitOfWork, IAccessRequest accessRequest);
+        public abstract IEnumerable<AccountRole> GetAvailableRoles(Account account);
 
         /// <summary>
         /// Stores a new <see cref="Account"/> for a new user in the database.
@@ -326,7 +325,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 throw new ArgumentException($"{nameof(accountRole)} must be provided.", nameof(accountRole));
             }
 
-            var allowedRoles = GetAvailableAccessRoles(UnitOfWork, (AccessRequest)RequestAccount);
+            var allowedRoles = GetAvailableRoles(RequestAccount);
             if (allowedRoles.Contains(accountRole.Value) == false)
             {
                 throw new ArgumentException($"{nameof(accountRole)} is invalid.", nameof(accountRole));

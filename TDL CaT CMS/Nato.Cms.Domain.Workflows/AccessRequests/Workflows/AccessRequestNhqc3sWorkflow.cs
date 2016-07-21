@@ -40,15 +40,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
 
             if (accessRequest.AssociatedBodyId.HasValue)
             {
-                allowedRoles.Add(AccountRole.GroupManager);
-
                 var targetSupportStaff = unitOfWork.GetRepository<SupportStaff>().Get(accessRequest.AssociatedBodyId.Value);
                 var targetGroup = unitOfWork.GetRepository<Group>().GetBySupportStaff(targetSupportStaff);
 
-                if (targetGroup.HasActiveGroupManager())
-                {
-                    allowedRoles.Add(AccountRole.User);
-                }
+                allowedRoles.AddRange(GetAvailableRoles(targetGroup));
             }
 
             return allowedRoles;
@@ -57,12 +52,28 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Returns the <see cref="AccountRole"/>s available for requesting for the work flow.
         /// </summary>
-        /// <param name="unitOfWork">Unit of Work to use for repository access.</param>
-        /// <param name="accessRequest">The current access request.</param>
+        /// <param name="targetGroup">The current access request <see cref="Group"/>.</param>
         /// <returns>The roles<see cref="AccountRole"/>s that a user can request access for.</returns>
-        public override IEnumerable<AccountRole> GetAvailableAccessRoles(UnitOfWork unitOfWork, IAccessRequest accessRequest)
+        public static IEnumerable<AccountRole> GetAvailableRoles(Group targetGroup)
         {
-            return GetAvailableRoles(unitOfWork, accessRequest);
+            var allowedRoles = new List<AccountRole> { AccountRole.GroupManager };
+
+            if (targetGroup.HasActiveGroupManager())
+            {
+                allowedRoles.Add(AccountRole.User);
+            }
+
+            return allowedRoles;
+        }
+
+        /// <summary>
+        /// Returns the <see cref="AccountRole"/>s available for requesting for the work flow.
+        /// </summary>
+        /// <param name="account">The current access request account.</param>
+        /// <returns>The roles<see cref="AccountRole"/>s that a user can request access for.</returns>
+        public override IEnumerable<AccountRole> GetAvailableRoles(Account account)
+        {
+            return GetAvailableRoles(account.Group);
         }
 
         /// <summary>
