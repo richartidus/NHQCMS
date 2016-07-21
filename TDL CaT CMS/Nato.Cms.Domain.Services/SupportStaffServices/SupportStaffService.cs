@@ -21,19 +21,19 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
+        /// The repository for <see cref="SupportStaff"/> entities.
+        /// </summary>
+        private readonly GenericRepository<SupportStaff> _supportStaffRepository;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="SupportStaffService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Pipeline to the database.</param>
         public SupportStaffService(UnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;
+            _supportStaffRepository = _unitOfWork.GetRepository<SupportStaff>();
         }
-
-        /// <summary>
-        /// Gets <see cref="GenericRepository{SupportStaff}"/> from the <see cref="_unitOfWork"/> field.
-        /// </summary>
-        private GenericRepository<SupportStaff> SupportStaffRepository =>
-            _unitOfWork.GetRepository<SupportStaff>();
 
         /// <summary>
         /// Get all the Support Staff that do not have an association to a Group.
@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         {
             var supportStaffWithGroups = GetSupportStaffWithGroups();
 
-            var supportStaffWithoutGroups = SupportStaffRepository
+            var supportStaffWithoutGroups = _supportStaffRepository
                 .Get()
                 .Where(supportStaff => !supportStaffWithGroups.Any(group => group.Id == supportStaff.Id))
                 .ToList();
@@ -87,11 +87,11 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         {
             ValidateModel(supportStaff);
 
-            using (var transaction = SupportStaffRepository.BeginTransaction())
+            using (var transaction = _supportStaffRepository.BeginTransaction())
             {
                 try
                 {
-                    SupportStaffRepository.Save(supportStaff);
+                    _supportStaffRepository.Save(supportStaff);
                     sharePointWebService.CreateDocumentOwnerWeb(supportStaff);
 
                     transaction.Commit();
@@ -142,7 +142,7 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         {
             // Check for any existing entity with same name.
             // Ignores the current entity (using Id) since it is allowed the same name.
-            return SupportStaffRepository
+            return _supportStaffRepository
                 .Get(existingSupportStaff =>
                     existingSupportStaff.Id != modifiedSupportStaff.Id
                     && existingSupportStaff.Name == modifiedSupportStaff.Name,
@@ -159,7 +159,7 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         {
             // Check for any existing entity with same abbreviation.
             // Ignores the current entity (using Id) since it is allowed the same abbreviation.
-            return SupportStaffRepository
+            return _supportStaffRepository
                 .Get(existingSupportStaff =>
                     existingSupportStaff.Id != modifiedSupportStaff.Id
                     && existingSupportStaff.Abbreviation == modifiedSupportStaff.Abbreviation,
