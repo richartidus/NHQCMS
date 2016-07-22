@@ -750,6 +750,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
             var accessRequest = GetSampleAccessRequestNatoAgency(AccountRole.User);
 
