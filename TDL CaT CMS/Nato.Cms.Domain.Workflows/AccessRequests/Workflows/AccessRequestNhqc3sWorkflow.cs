@@ -35,13 +35,13 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets roles for access requests where <see cref="IAccessRequest.Status"/> is NATO
-        /// and <see cref="IAccessRequest.OrganisationId"/> is for NHQC3S.
+        /// Gets roles for access requests where <see cref="IAccessRequestViewModel.Status"/> is NATO
+        /// and <see cref="IAccessRequestViewModel.OrganisationId"/> is for NHQC3S.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="request">Access request that roles are required for.</param>
         /// <returns>Allowed roles for the access request.</returns>
-        public static IEnumerable<AccountRole> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequest request)
+        public static IEnumerable<AccountRole> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequestViewModel request)
         {
             IEnumerable<AccountRole> allowedRoles = new List<AccountRole>();
 
@@ -117,7 +117,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="group">The group the account is for.</param>
         /// <returns>Awaiting Activation.</returns>
         /// <remarks>NHQC3S can only be awaiting activation.</remarks>
-        protected override AccountStatus GetPendingStatus(IAccessRequest request, Group group)
+        protected override AccountStatus GetPendingStatus(IAccessRequestViewModel request, Group group)
         {
             return AccountStatus.AwaitingActivation;
         }

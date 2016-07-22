@@ -442,7 +442,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that validation fails if an invalid <see cref="IAccessRequest.OfficeSymbolId"/>
+        /// Ensures that validation fails if an invalid <see cref="IAccessRequestViewModel.OfficeSymbolId"/>
         /// is provided.
         /// </summary>
         [TestMethod]
@@ -462,7 +462,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that validation succeeds if <see cref="IAccessRequest.OfficeSymbolId"/> is set
+        /// Ensures that validation succeeds if <see cref="IAccessRequestViewModel.OfficeSymbolId"/> is set
         /// to a valid value.
         /// </summary>
         [TestMethod]
@@ -482,8 +482,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that validation fails if <see cref="IAccessRequest.Status"/> is set to NATO,
-        /// <see cref="IAccessRequest.SubStatus"/> is set to Civilian and <see cref="IAccessRequest.NatoGradeId"/> is null.
+        /// Ensures that validation fails if <see cref="IAccessRequestViewModel.Status"/> is set to NATO,
+        /// <see cref="IAccessRequestViewModel.SubStatus"/> is set to Civilian and <see cref="IAccessRequestViewModel.NatoGradeId"/> is null.
         /// </summary>
         [TestMethod]
         public void Validate_NatoCivilianRequestMissingNatoGrade_Fails()
@@ -501,8 +501,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that validation does not occur on <see cref="IAccessRequest.NatoGradeId"/> if
-        /// <see cref="IAccessRequest.Status"/> is set to NATO and <see cref="IAccessRequest.SubStatus"/> is not set to Civilian.
+        /// Ensures that validation does not occur on <see cref="IAccessRequestViewModel.NatoGradeId"/> if
+        /// <see cref="IAccessRequestViewModel.Status"/> is set to NATO and <see cref="IAccessRequestViewModel.SubStatus"/> is not set to Civilian.
         /// </summary>
         [TestMethod]
         public void Validate_NatoNonCivilianRequest_IgnoresNatoGrade()
@@ -519,7 +519,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that validation fails if an invalid <see cref="IAccessRequest.NatoGradeId"/>
+        /// Ensures that validation fails if an invalid <see cref="IAccessRequestViewModel.NatoGradeId"/>
         /// is provided.
         /// </summary>
         [TestMethod]
@@ -538,7 +538,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that validation succeeds if <see cref="IAccessRequest.NatoGradeId"/> is set
+        /// Ensures that validation succeeds if <see cref="IAccessRequestViewModel.NatoGradeId"/> is set
         /// to a valid value.
         /// </summary>
         [TestMethod]
@@ -558,8 +558,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that validation does not require <see cref="IAccessRequest.NatoGradeId"/> if
-        /// <see cref="IAccessRequest.Status"/> is not set to NATO but <see cref="IAccessRequest.SubStatus"/> is set to Civilian.
+        /// Ensures that validation does not require <see cref="IAccessRequestViewModel.NatoGradeId"/> if
+        /// <see cref="IAccessRequestViewModel.Status"/> is not set to NATO but <see cref="IAccessRequestViewModel.SubStatus"/> is set to Civilian.
         /// </summary>
         [TestMethod]
         public void Validate_NonNatoCivilianRequest_NatoGradeNotRequired()
@@ -576,8 +576,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that validation fails if <see cref="IAccessRequest.NatoGradeId"/> is set when
-        /// <see cref="IAccessRequest.Status"/> is not set to NATO but <see cref="IAccessRequest.SubStatus"/> is set to Civilian.
+        /// Ensures that validation fails if <see cref="IAccessRequestViewModel.NatoGradeId"/> is set when
+        /// <see cref="IAccessRequestViewModel.Status"/> is not set to NATO but <see cref="IAccessRequestViewModel.SubStatus"/> is set to Civilian.
         /// </summary>
         [TestMethod]
         public void Validate_NonNatoCivilianRequest_NatoGradeInvalid()

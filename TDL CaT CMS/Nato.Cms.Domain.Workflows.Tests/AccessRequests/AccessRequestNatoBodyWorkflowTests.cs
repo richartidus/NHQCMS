@@ -129,7 +129,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that if the request's <see cref="IAccessRequest.RankId"/> field is populated, this is used to populate the
+        /// Ensures that if the request's <see cref="IAccessRequestViewModel.RankId"/> field is populated, this is used to populate the
         /// saved user's <see cref="User.NatoRankTitle"/> property.
         /// </summary>
         [TestMethod]
@@ -153,7 +153,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that if the request's <see cref="IAccessRequest.TitleId"/> field is populated, this is used to populate
+        /// Ensures that if the request's <see cref="IAccessRequestViewModel.TitleId"/> field is populated, this is used to populate
         /// the saved user's <see cref="User.NatoRankTitle"/> property.
         /// </summary>
         [TestMethod]

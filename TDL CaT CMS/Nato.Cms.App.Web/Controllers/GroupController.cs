@@ -49,7 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly GroupService _groupService;
 
         /// <summary>
-        /// Factory for generating work flows for an <see cref="IAccessRequest"/>.
+        /// Factory for generating work flows for an <see cref="IAccessRequestViewModel"/>.
         /// </summary>
         private readonly AccessRequestWorkflowFactory _accessRequestWorkflowFactory;
 

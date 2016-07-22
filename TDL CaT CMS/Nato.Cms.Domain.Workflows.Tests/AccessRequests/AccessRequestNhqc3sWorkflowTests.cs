@@ -362,7 +362,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// Gets an access request which is considered a valid NHQC3S request.
         /// </summary>
         /// <returns>Access request for an NHQC3S work flow.</returns>
-        private static IAccessRequest GetValidNhqc3sAccessRequest()
+        private static IAccessRequestViewModel GetValidNhqc3sAccessRequest()
         {
             var nhqc3sRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO);
             nhqc3sRequest.OrganisationId = (int)NatoOrganisations.NHQC3S;

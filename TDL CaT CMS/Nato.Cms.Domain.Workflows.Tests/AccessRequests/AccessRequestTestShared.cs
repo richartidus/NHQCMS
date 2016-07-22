@@ -25,7 +25,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// </summary>
         /// <returns>Access request containing valid data.</returns>
         /// <param name="status">Status of the access request.</param>
-        public static IAccessRequest GetSampleAccessRequest(Statuses status = Statuses.Industry)
+        public static IAccessRequestViewModel GetSampleAccessRequest(Statuses status = Statuses.Industry)
         {
             var validRequest = new AccessRequest
             {

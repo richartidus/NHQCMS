@@ -11,15 +11,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Stores a new <see cref="Account"/> for a new user in the database ready for approval.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
-        void CreateRequest(IAccessRequest request);
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
+        void CreateRequest(IAccessRequestViewModel request);
 
         /// <summary>
         /// Stores a new <see cref="Account"/> for an existing user in the database ready for approval.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
         /// <param name="user">The user to create the <see cref="Account"/> for.</param>
-        void CreateRequestForExistingUser(IAccessRequest request, User user);
+        void CreateRequestForExistingUser(IAccessRequestViewModel request, User user);
 
         /// <summary>
         /// Notifies relevant users of a new access request submission.

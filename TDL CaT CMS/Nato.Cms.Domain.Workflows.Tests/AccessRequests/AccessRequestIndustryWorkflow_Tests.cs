@@ -69,7 +69,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that a user is saved when the <see cref="AccessRequestIndustryWorkflow.CreateRequest(IAccessRequest)"/> method
+        /// Ensures that a user is saved when the <see cref="AccessRequestIndustryWorkflow.CreateRequest(IAccessRequestViewModel)"/> method
         /// is called.
         /// </summary>
         [TestMethod]
@@ -86,7 +86,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that a new account is saved when the <see cref="AccessRequestIndustryWorkflow.CreateRequest(IAccessRequest)"/> method
+        /// Ensures that a new account is saved when the <see cref="AccessRequestIndustryWorkflow.CreateRequest(IAccessRequestViewModel)"/> method
         /// is called.
         /// </summary>
         [TestMethod]
@@ -103,7 +103,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that if the request's <see cref="IAccessRequest.RankId"/> field is populated, this is used to populate the
+        /// Ensures that if the request's <see cref="IAccessRequestViewModel.RankId"/> field is populated, this is used to populate the
         /// saved user's <see cref="User.NatoRankTitle"/> property.
         /// </summary>
         [TestMethod]
@@ -127,7 +127,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that if the request's <see cref="IAccessRequest.TitleId"/> field is populated, this is used to populate
+        /// Ensures that if the request's <see cref="IAccessRequestViewModel.TitleId"/> field is populated, this is used to populate
         /// the saved user's <see cref="User.NatoRankTitle"/> property.
         /// </summary>
         [TestMethod]
@@ -151,7 +151,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Ensures that if the request's <see cref="IAccessRequest.SubStatus"/> field is null, and the status is <see cref="Statuses.Industry"/>,
+        /// Ensures that if the request's <see cref="IAccessRequestViewModel.SubStatus"/> field is null, and the status is <see cref="Statuses.Industry"/>,
         /// the saved user's <see cref="User.SubStatus"/> is set to null.
         /// </summary>
         [TestMethod]

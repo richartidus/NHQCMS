@@ -102,7 +102,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
         /// <summary>
         /// Ensures that an access request for a user returns the <see cref="AccessRequestIndustryWorkflow"/> work flow when passed to
-        /// <see cref="AccessRequestWorkflowFactory.GetWorkflowFromAccessRequest(IAccessRequest, Repositories.UnitOfWork, IUrlService, IMailHandler)"/>.
+        /// <see cref="AccessRequestWorkflowFactory.GetWorkflowFromAccessRequest(IAccessRequestViewModel, Repositories.UnitOfWork, IUrlService, IMailHandler)"/>.
         /// </summary>
         [TestMethod]
         public void GetWorkflowFromAccessRequest_GivenIndustryAccessRequest_ReturnsIndustryWorflow()
@@ -152,7 +152,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// </summary>
         /// <param name="model">The model to pass to the work flow factory.</param>
         /// <returns>Work flow from the factory.</returns>
-        private IAccessRequestWorkflow GetAccessRequestWorkflowWithMockedRepos(IAccessRequest model)
+        private IAccessRequestWorkflow GetAccessRequestWorkflowWithMockedRepos(IAccessRequestViewModel model)
         {
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork().Object;
             var mockUrlService = new Mock<IUrlService>().Object;

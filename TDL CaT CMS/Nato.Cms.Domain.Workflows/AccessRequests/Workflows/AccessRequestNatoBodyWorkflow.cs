@@ -39,7 +39,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="accessRequest">The current access request that is being used to request roles.</param>
         /// <returns>Available roles for the work flow.</returns>
-        public static IEnumerable<AccountRole> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequest accessRequest)
+        public static IEnumerable<AccountRole> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequestViewModel accessRequest)
         {
             var allowedRoles = new List<AccountRole>();
 
@@ -127,7 +127,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <see cref="Account.AccountStatus.AwaitingApproval"/> if a HoD can approve the pending account,
         /// <see cref="Account.AccountStatus.AwaitingActivation"/> otherwise.
         /// </returns>
-        protected override AccountStatus GetPendingStatus(IAccessRequest request, Group group)
+        protected override AccountStatus GetPendingStatus(IAccessRequestViewModel request, Group group)
         {
             var status = AccountStatus.AwaitingApproval;
 

@@ -114,7 +114,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="request">The access request to determine the pending status for.</param>
         /// <param name="group">The group the account is for.</param>
         /// <returns><see cref="AccountStatus.AwaitingApproval"/>, as only HoD users can approve NATO Agency users.</returns>
-        protected override AccountStatus GetPendingStatus(IAccessRequest request, Group group)
+        protected override AccountStatus GetPendingStatus(IAccessRequestViewModel request, Group group)
         {
             return AccountStatus.AwaitingApproval;
         }

@@ -75,7 +75,7 @@
     <Compile Include="Documents\IDocumentWorkflow.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="AccessRequests\AccessRequest.cs" />
-    <Compile Include="AccessRequests\IAccessRequest.cs" />
+    <Compile Include="AccessRequests\IAccessRequestViewModel.cs" />
     <Compile Include="AccessRequests\Workflows\IAccessRequestWorkflow.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestWorkflowFactory.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestNationalWorkflow.cs" />
