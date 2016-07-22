@@ -561,7 +561,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     // Check the current user is the one modifying their own details, or the super user.
-                    if (GetCurrentUser().Id != model.Id || GetCurrentUser().SuperUser)
+                    if (GetCurrentUser().Id != model.Id && GetCurrentUser().SuperUser == false)
                     {
                         var errorAlert = new ErrorAlertView
                         {
