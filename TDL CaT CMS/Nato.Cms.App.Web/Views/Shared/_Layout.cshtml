@@ -51,8 +51,13 @@
         </div>
     </div>
 </footer>
+
+@* Render modal that will be used for AJAX modal requests. *@
+@{ Html.RenderPartial("_AjaxModalPartial"); }
+
 @Scripts.Render("~/bundles/bootstrap")
 @Scripts.Render("~/bundles/es5-shim")
+@Scripts.Render("~/bundles/jqueryajax")
 @Scripts.Render("~/bundles/helpers")
 @Scripts.Render("~/bundles/editors")
 <script type="text/javascript">

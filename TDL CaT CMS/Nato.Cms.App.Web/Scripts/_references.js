@@ -95,6 +95,7 @@
 /// <reference path="firstopinion-formatter.js-51c068b/test/pattern-matcher.js" />
 /// <reference path="firstopinion-formatter.js-51c068b/test/utils.js" />
 /// <reference path="helpers/ajaxhelpers.js" />
+/// <reference path="helpers/ajaxmodalhelpers.js" />
 /// <reference path="helpers/inputhelpers.js" />
 /// <reference path="helpers/modalhelpers.js" />
 /// <reference path="helpers/urlhelpers.js" />
