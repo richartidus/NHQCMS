@@ -449,7 +449,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 if (request.OrganisationId.Value == (int)NatoOrganisations.NHQC3S)
                 {
                     // Return the associated body for NHQC3S.
-                    associatedBody = UnitOfWork.GetRepository<DocumentOwner>().Get(request.AssociatedBodyId.Value);
+                    associatedBody = UnitOfWork.GetRepository<SupportStaff>().Get(request.AssociatedBodyId.Value);
                 }
                 else
                 {
