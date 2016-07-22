@@ -51,6 +51,9 @@ namespace Nato.Cms.Domain.Repositories.Tests
                     return sampleToReturn;
                 });
 
+            // Setup for transactions from the mock repository.
+            repository.Setup(repo => repo.BeginTransaction()).Returns(new Mock<ITransaction>().Object);
+
             return repository;
         }
 

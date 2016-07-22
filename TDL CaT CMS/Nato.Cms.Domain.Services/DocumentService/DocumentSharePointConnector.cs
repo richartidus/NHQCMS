@@ -19,6 +19,7 @@ using File = Nato.Cms.Domain.Models.File;
 using Group = Nato.Cms.Domain.Models.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 using Nato.Cms.Domain.Models.Extensions;
+using Nato.Cms.Domain.Services.SharePointServices;
 using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -110,7 +111,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <returns>The opened Web.</returns>
         private Web OpenDocumentOwnerWeb(DocumentOwner documentOwner)
         {
-            var ownerTypeWebTitle = SharePointDraftCreator.GetOwnerTypeContainerSiteTitle(documentOwner.GetType());
+            var ownerTypeWebTitle = SharePointWebService.GetDocumentOwnerContainerTitle(documentOwner.GetType());
             var ownerTypeWebUrl = SharePointHelper.GetUrlOfString(ownerTypeWebTitle);
 
             var ownerWebUrl = string.Format(

@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -16,7 +17,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 (
                 new NatoWorkingStructureSpecification<NatoAgency>()
                 {
-                    NatoWorkingStructureExampleFactoryMethod = () => new NatoAgency("NATO HQ", null),
+                    NatoWorkingStructureExampleFactoryMethod = () => new NatoAgency("NATO HQ", NatoBodyModels.GetValidNatoBody()),
                     ValidNameExamples = new[]
                     {
                         "NATO HQ",

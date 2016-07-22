@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Models.Tests
             : base(
                 new DocumentOwnerSpecification<SupportStaff>()
                 {
-                    NatoWorkingStructureExampleFactoryMethod = () => new SupportStaff("CaP/2 Nav/Ident Support Staff"),
+                    NatoWorkingStructureExampleFactoryMethod = () => new SupportStaff("CaP/2 Nav/Ident Support Staff", "CP2"),
                     ValidNameExamples =
                         new[]
                         {
@@ -49,7 +49,7 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var expectedName = "C3S Support Staff";
 
-            var supportStaff = new SupportStaff(expectedName);
+            var supportStaff = new SupportStaff(expectedName, "C3S");
 
             Assert.AreEqual(expectedName, supportStaff.Name);
         }

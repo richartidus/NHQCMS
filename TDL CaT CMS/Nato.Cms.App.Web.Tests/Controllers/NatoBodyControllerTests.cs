@@ -9,6 +9,9 @@ using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.SharePointServices;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests.Controllers
 {
@@ -70,7 +73,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 .Setup(r => r.Get(false))
                 .Returns(natoBodies);
 
-            var controller = new NatoBodyController(repository.Object);
+            var controller = new NatoBodyController(repository.Object, MockObject.Get<ISharePointWebService>());
             var viewResult = controller.Index() as ViewResult;
             var viewModel = viewResult.Model as IEnumerable<NatoBodyViewModel>;
 
@@ -93,7 +96,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 .Setup(r => r.Get(false))
                 .Returns(natoBodies);
 
-            var controller = new NatoBodyController(repository.Object);
+            var controller = new NatoBodyController(repository.Object, MockObject.Get<ISharePointWebService>());
             var viewResult = controller.Index() as ViewResult;
             var viewModel = viewResult.Model as IEnumerable<NatoBodyViewModel>;
 
@@ -110,7 +113,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void NewActionDefaultActionReturnsEmptyModel_Test()
         {
-            var controller = new NatoBodyController(null);
+            var controller = new NatoBodyController(null, MockObject.Get<ISharePointWebService>());
             var view = controller.New() as ViewResult;
             var model = view.Model as NatoBodyViewModel;
             Assert.AreEqual(default(int), model.Id);
@@ -122,10 +125,11 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void NewActionThrowsExceptionReturnsNewViewWithModel_Test()
         {
-            var repository = new Mock<GenericRepository<NatoBody>>();
+            var repository = RepositoryMockingHelpers
+                .GetEmptyMockedRepository<GenericRepository<NatoBody>, NatoBody>();
             repository.Setup(r => r.Save(It.IsAny<NatoBody>()))
                 .Throws<Exception>();
-            var controller = new NatoBodyController(repository.Object);
+            var controller = new NatoBodyController(repository.Object, MockObject.Get<ISharePointWebService>());
 
             var model = AlliedCommandTransformationViewModel;
 
@@ -143,11 +147,12 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var natoBodies = new List<DocumentOwner>();
 
-            var repository = new Mock<GenericRepository<NatoBody>>();
+            var repository = RepositoryMockingHelpers
+                .GetEmptyMockedRepository<GenericRepository<NatoBody>, NatoBody>();
             repository.Setup(r => r.Save(It.IsAny<NatoBody>()))
                 .Callback<DocumentOwner>(natoBodies.Add);
 
-            var controller = new NatoBodyController(repository.Object);
+            var controller = new NatoBodyController(repository.Object, MockObject.Get<ISharePointWebService>());
             var viewModel = AlliedCommandTransformationViewModel;
             controller.New(viewModel);
             var newBody = natoBodies.First();
@@ -161,10 +166,11 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void NewActionSuccessRedirectsToIndex_Test()
         {
-            var repository = new Mock<GenericRepository<NatoBody>>();
+            var repository = RepositoryMockingHelpers
+                .GetEmptyMockedRepository<GenericRepository<NatoBody>, NatoBody>();
             repository.Setup(r => r.Save(It.IsAny<NatoBody>()));
 
-            var controller = new NatoBodyController(repository.Object);
+            var controller = new NatoBodyController(repository.Object, MockObject.Get<ISharePointWebService>());
             var viewModel = AlliedCommandTransformationViewModel;
             var redirectResult = controller.New(viewModel) as RedirectToRouteResult;
 
@@ -181,7 +187,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var repository = new Mock<GenericRepository<NatoBody>>();
             repository.Setup(r => r.Save(It.IsAny<NatoBody>()));
 
-            var controller = new NatoBodyController(repository.Object);
+            var controller = new NatoBodyController(repository.Object, MockObject.Get<ISharePointWebService>());
             controller.ModelState.AddModelError("test", "test");
 
             var actionResult = controller.New(AlliedCommandTransformationViewModel) as ViewResult;
@@ -209,7 +215,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repository.Setup(r => r.Get(It.IsAny<int>()))
                 .Returns<int>(i => natoBodies.FirstOrDefault(b => b.Id == i));
 
-            var controller = new NatoBodyController(repository.Object);
+            var controller = new NatoBodyController(repository.Object, MockObject.Get<ISharePointWebService>());
 
             var view = controller.Update(expectedId) as ViewResult;
             var model = view.Model as NatoBodyViewModel;
@@ -229,7 +235,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repository.Setup(r => r.Get(It.IsAny<int>()))
                 .Throws<EntityNotFoundException>();
 
-            var controller = new NatoBodyController(repository.Object);
+            var controller = new NatoBodyController(repository.Object, MockObject.Get<ISharePointWebService>());
             var httpStatusErrorResult = controller.Update(2) as HttpStatusCodeResult;
             Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
         }
@@ -243,7 +249,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var repo = new Mock<GenericRepository<NatoBody>>();
             repo.Setup(r => r.Save(It.IsAny<NatoBody>()));
 
-            var controller = new NatoBodyController(repo.Object);
+            var controller = new NatoBodyController(repo.Object, MockObject.Get<ISharePointWebService>());
             var redirectResult = controller.Update(AlliedCommandTransformationViewModel) as RedirectToRouteResult;
 
             Assert.AreEqual("Index", redirectResult.RouteValues["action"]);
@@ -255,7 +261,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void UpdateActionValidationFailsReturnsUpdateViewWithModel_Test()
         {
-            var controller = new NatoBodyController(null);
+            var controller = new NatoBodyController(null, MockObject.Get<ISharePointWebService>());
             controller.ModelState.AddModelError("Test", "Error");
             var result = controller.Update(AlliedCommandTransformationViewModel) as ViewResult;
 
@@ -275,7 +281,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repo.Setup(r => r.Save(It.IsAny<NatoBody>()))
                 .Callback<DocumentOwner>(nb => savedDomainModel = nb);
 
-            var controller = new NatoBodyController(repo.Object);
+            var controller = new NatoBodyController(repo.Object, MockObject.Get<ISharePointWebService>());
             controller.Update(AlliedCommandTransformationViewModel);
 
             Assert.AreEqual(AlliedCommandTransformationViewModel.Id, savedDomainModel.Id);
@@ -293,7 +299,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repo.Setup(r => r.Save(It.IsAny<NatoBody>()))
                 .Throws<Exception>();
 
-            var controller = new NatoBodyController(repo.Object);
+            var controller = new NatoBodyController(repo.Object, MockObject.Get<ISharePointWebService>());
             var result = controller.Update(AlliedCommandTransformationViewModel) as ViewResult;
             Assert.AreEqual(AlliedCommandTransformationViewModel, result.Model);
         }
@@ -308,7 +314,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repo.Setup(r => r.Get(AlliedCommandTransformationViewModel.Id))
                 .Returns(AlliedCommandTransformationDomainModel);
 
-            var controller = new NatoBodyController(repo.Object);
+            var controller = new NatoBodyController(repo.Object, MockObject.Get<ISharePointWebService>());
             var actionResult = controller.Delete(AlliedCommandTransformationViewModel.Id) as ViewResult;
             var viewModel = actionResult.Model as NatoBodyViewModel;
 
@@ -327,7 +333,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repo.Setup(r => r.Get(It.IsAny<int>()))
                 .Throws<EntityNotFoundException>();
 
-            var controller = new NatoBodyController(repo.Object);
+            var controller = new NatoBodyController(repo.Object, MockObject.Get<ISharePointWebService>());
 
             var result = controller.Delete(1) as HttpStatusCodeResult;
 
@@ -346,7 +352,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repo.Setup(r => r.Get(It.IsAny<int>()))
                 .Throws(new Exception(exceptionErrorMessage));
 
-            var controller = new NatoBodyController(repo.Object);
+            var controller = new NatoBodyController(repo.Object, MockObject.Get<ISharePointWebService>());
             var result = controller.Delete(1) as ViewResult;
 
             Assert.AreEqual(exceptionErrorMessage, result.ViewBag.ErrorMessage);
@@ -362,7 +368,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             repo.Setup(r => r.Archive(It.IsAny<int>()));
 
-            var controller = new NatoBodyController(repo.Object);
+            var controller = new NatoBodyController(repo.Object, MockObject.Get<ISharePointWebService>());
             var expectedRedirect = controller.Delete(AlliedCommandTransformationViewModel) as RedirectToRouteResult;
             Assert.AreEqual("Index", expectedRedirect.RouteValues["action"]);
         }
@@ -379,7 +385,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repo.Setup(r => r.Archive(AlliedCommandTransformationViewModel.Id))
                 .Callback(() => archivedCalled = true);
 
-            var controller = new NatoBodyController(repo.Object);
+            var controller = new NatoBodyController(repo.Object, MockObject.Get<ISharePointWebService>());
             controller.Delete(AlliedCommandTransformationViewModel);
 
             Assert.IsTrue(archivedCalled);
@@ -396,7 +402,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repo.Setup(r => r.Archive(It.IsAny<int>()))
                 .Throws(new Exception(expectedErrorMessage));
 
-            var controller = new NatoBodyController(repo.Object);
+            var controller = new NatoBodyController(repo.Object, MockObject.Get<ISharePointWebService>());
             var result = controller.Delete(AlliedCommandTransformationViewModel) as ViewResult;
 
             var returnedErrorMessage =
@@ -416,7 +422,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repo.Setup(r => r.Archive(It.IsAny<int>()))
                 .Throws(new Exception(expectedErrorMessage));
 
-            var controller = new NatoBodyController(repo.Object);
+            var controller = new NatoBodyController(repo.Object, MockObject.Get<ISharePointWebService>());
             var result = controller.Delete(AlliedCommandTransformationViewModel) as ViewResult;
             var returnedModel = result.Model as NatoBodyViewModel;
 

@@ -458,7 +458,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                     if (agency != null)
                     {
                         // Return the NATO agency's body.
-                        associatedBody = UnitOfWork.GetRepository<NatoBody>().Get(agency.SeniorNatoBodyId);
+                        associatedBody = agency.SeniorNatoBody;
                     }
                     else
                     {

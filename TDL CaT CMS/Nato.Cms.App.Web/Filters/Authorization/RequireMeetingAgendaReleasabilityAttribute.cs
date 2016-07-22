@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
@@ -55,34 +54,8 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             // Fetch the Meeting identifier to resolve.
             var meetingIdToResolve = FetchIdValue(filterContext, _idProperty);
 
-            // Fetch the Agenda Releasability for the meeting.
-            var agendaReleasabilities = unitOfWork.GetRepository<AgendaReleasability>()
-                .Get(agendaReleasability => agendaReleasability.Meeting.Id == meetingIdToResolve)
-                .ToList();
-
-            // No releasabilities for the agenda?
-            if (agendaReleasabilities.Any() == false)
-            {
-                // Default to the NATO releasability.
-                var releasability = new Releasability("NATO")
-                {
-                    Communities = unitOfWork.GetRepository<Community>().Get(community => community.Abbreviation == "NATO").ToList()
-                };
-
-                CheckUserIsInReleasability(filterContext, currentUser, releasability);
-            }
-            else
-            {
-                // Check the user's nationality matches all agenda releasabilities.
-                foreach (var agendaReleasability in agendaReleasabilities)
-                {
-                    var releasability = unitOfWork.GetRepository<Releasability>()
-                        .Get()
-                        .FirstOrDefault(r => r.Id == agendaReleasability.Releasability.Id);
-
-                    CheckUserIsInReleasability(filterContext, currentUser, releasability);
-                }
-            }
+            var meeting = unitOfWork.GetRepository<Meeting>().Get(meetingIdToResolve);
+            CheckUserIsInReleasability(filterContext, currentUser, meeting.Releasability);
         }
 
         /// <summary>

@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -52,7 +53,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void SupportStaffNewPostValid_Test()
         {
-            var participatingEntityRepo = default(Mock<GenericRepository<SupportStaff>>);
+            var participatingEntityRepo = RepositoryMockingHelpers.GetEmptyMockedRepository<GenericRepository<SupportStaff>, SupportStaff>();
             var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
 
             var supportStaff = new SupportStaffViewModel
@@ -83,30 +84,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             participatingEntityRepo.Verify(repo => repo.Save(It.IsAny<SupportStaff>()), Times.Never);
             Assert.AreEqual("New", result.ViewName);
             Assert.IsInstanceOfType(result.Model, typeof(SupportStaffViewModel));
-        }
-
-        /// <summary>
-        /// Ensures the New action returns the new form if the save action throws a unique error.
-        /// </summary>
-        [TestMethod]
-        public void SupportStaffNewPostUniqueException_Test()
-        {
-            var participatingEntityRepo = default(Mock<GenericRepository<SupportStaff>>);
-            var controller = GetSupportStaffControllerWithMocks(out participatingEntityRepo);
-            var dbUpdateException =
-                SqlErrorHandler_Tests.GetExceptionWithSqlException((int)SqlErrorCode.UniqueIndexViolation);
-            participatingEntityRepo.Setup(repo => repo.Save(It.IsAny<SupportStaff>())).Throws(dbUpdateException);
-            var supportStaff = new SupportStaffViewModel
-            {
-                Name = "Data Link Support Staff",
-                Abbreviation = "DLSS"
-            };
-
-            var result = controller.New(supportStaff) as ViewResult;
-
-            Assert.AreEqual("New", result.ViewName);
-            Assert.IsInstanceOfType(result.Model, typeof(SupportStaffViewModel));
-            Assert.IsTrue(result.ViewData.ModelState.Count > 0);
         }
 
         /// <summary>
@@ -220,7 +197,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repositoryMocker.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
             var controller = new SupportStaffController(
                 MockObject.Get<ILogger>(),
-                repositoryMocker.Object);
+                repositoryMocker.Object,
+                MockObject.Get<ISharePointWebService>());
 
             return controller;
         }
@@ -239,7 +217,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             repositoryMocker.RegisterMockRepository(participatingRepo.Object);
             var controller = new SupportStaffController(
                 MockObject.Get<ILogger>(),
-                repositoryMocker.Object);
+                repositoryMocker.Object,
+                MockObject.Get<ISharePointWebService>());
 
             return controller;
         }

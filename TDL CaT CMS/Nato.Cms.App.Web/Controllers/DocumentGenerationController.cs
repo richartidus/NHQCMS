@@ -128,8 +128,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
-
                 var currentUser = GetCurrentUser();
                 var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
@@ -149,7 +147,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     newDocumentId = _documentsService.GenerateNewWorkingPaper(
                         workingPaperModel,
-                        sharePointFactory.GetSharePointContext());
+                        GetSharePointContext());
                 }
                 else
                 {
@@ -227,8 +225,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
-
                 var currentUser = GetCurrentUser();
                 var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
@@ -248,7 +244,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     newDocumentId = _documentsService.GenerateNewInformationPaper(
                         informationPaperModel,
-                        sharePointFactory.GetSharePointContext());
+                        GetSharePointContext());
                 }
                 else
                 {
@@ -296,8 +292,6 @@ namespace Nato.Cms.App.Web.Controllers
                     throw new NullReferenceException("Type is required.");
                 }
 
-                var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
-
                 var currentUser = GetCurrentUser();
                 var configurationItem = GetRepository<ConfigurationItem>().Get(model.ConfigurationItemId);
 
@@ -336,7 +330,7 @@ namespace Nato.Cms.App.Web.Controllers
                     newDocumentId =
                         _documentsService.GenerateNewChangeProposal(
                             changeProposalModel,
-                            sharePointFactory.GetSharePointContext()).Id;
+                            GetSharePointContext()).Id;
                 }
                 else
                 {
@@ -822,8 +816,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                var sharePointFactory = new SharePointContextFactory(GetSharePointCookie(), Logger);
-
                 var currentUser = GetCurrentUser();
                 var group = GetRepository<CapabilityTeam>().Get(model.GroupId);
                 var currentMeeting = group.CurrentMeeting;
@@ -842,7 +834,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     newDocumentId = _documentsService.GenerateNewPresentation(
                         presentationModel,
-                        sharePointFactory.GetSharePointContext());
+                        GetSharePointContext());
                 }
                 else
                 {

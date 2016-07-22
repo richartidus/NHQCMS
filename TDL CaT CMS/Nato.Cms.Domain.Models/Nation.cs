@@ -7,32 +7,32 @@ using Nato.Cms.Domain.Models.Validators;
 namespace Nato.Cms.Domain.Models
 {
     /// <summary>
-    /// Responsible for representing a Nation within the Domain model.
+    /// Represents a Nation within the domain model.
     /// </summary>
     public class Nation : DocumentOwner
     {
         /// <summary>
-        /// Length of standard abbreviation.
+        /// The maximum length for <see cref="DocumentOwner.Abbreviation"/>.
         /// </summary>
         public const ushort AbbreviationLength = 3;
 
         /// <summary>
-        /// Length of short abbreviation.
+        /// Regular expression to validate <see cref="DocumentOwner.Abbreviation"/>.
+        /// </summary>
+        public const string AbbreviationCharactersRegex = "^[A-Z]+$";
+
+        /// <summary>
+        /// Length of <see cref="ShortAbbreviation"/>.
         /// </summary>
         public const ushort ShortAbbreviationLength = 2;
 
         /// <summary>
-        /// Regular expression to use when validating abbreviations.
+        /// Regular expression to validate <see cref="NatoWorkingStructureEntity.Name"/>.
         /// </summary>
-        public const string ValidAbbreviationCharactersRegularExpression = "^[A-Z]+$";
+        private const string NameCharactersRegex = "^[a-zA-Z ]+$";
 
         /// <summary>
-        /// Regular expression to validate name.
-        /// </summary>
-        public const string ValidNameCharactersRegularExpression = "^[a-zA-Z ]+$";
-
-        /// <summary>
-        /// The type of abbreviation length to use.
+        /// The type of <see cref="AbbreviationLengthType"/> to use.
         /// </summary>
         private const AbbreviationLengthType LengthType = AbbreviationLengthType.Required;
 
@@ -44,16 +44,10 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Initializes a new instance of the <see cref="Nation"/> class.
         /// </summary>
-        /// <param name="name">Name of Nation.</param>
-        /// <param name="id">Database ID of the Nation.</param>
+        /// <param name="name">Name for the nation.</param>
+        /// <param name="id">Database ID for the nation.</param>
         public Nation(string name, int id = default(int))
-            : base(
-                name,
-                AbbreviationLength,
-                LengthType,
-                ValidAbbreviationCharactersRegularExpression,
-                ValidNameCharactersRegularExpression,
-                id)
+            : base(name, id)
         {
         }
 
@@ -61,15 +55,14 @@ namespace Nato.Cms.Domain.Models
         /// Initializes a new instance of the <see cref="Nation"/> class.
         /// </summary>
         /// <remarks>
-        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks!
+        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks.
         /// </remarks>
         protected Nation()
-            : this(string.Empty)
         {
         }
 
         /// <summary>
-        /// Gets or sets shortened abbreviation of the the nations name.
+        /// Gets or sets the shortened <see cref="DocumentOwner.Abbreviation"/>.
         /// </summary>
         public string ShortAbbreviation
         {
@@ -84,11 +77,11 @@ namespace Nato.Cms.Domain.Models
 
                 var abbreviationValidator = new AbbreviationValidator(
                     ShortAbbreviationLength,
-                    LengthType,
-                    ValidAbbreviationCharactersRegularExpression);
+                    AbbreviationLengthType,
+                    AbbreviationValidRegex);
                 if (!abbreviationValidator.Validate(value))
                 {
-                    throw new ArgumentException("ShortAbbreviation");
+                    throw new ArgumentException(nameof(ShortAbbreviation));
                 }
 
                 _shortAbbreviation = value;
@@ -96,12 +89,12 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Gets or sets the list of Communities for this Nation.
+        /// Gets or sets the list of <see cref="Community"/> for this <see cref="Nation"/>.
         /// </summary>
         public virtual ICollection<Community> Communities { get; set; } = new List<Community>();
 
         /// <summary>
-        /// Gets or sets releasabilities the nation belongs to.
+        /// Gets or sets the list of <see cref="Releasability"/> for this <see cref="Nation"/>.
         /// </summary>
         /// <remarks>
         /// Required for EF to solve the many to many between Nation and Releasability.
@@ -109,24 +102,44 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<Releasability> Releasabilities { get; set; }
 
         /// <summary>
-        /// Gets whether the nation is part of the NATO community.
+        /// Gets a value indicating whether the nation is part of the NATO <see cref="Community"/>.
         /// </summary>
         public bool IsNatoNation => Communities.Any(community => community.IsNatoCommunity);
 
         /// <summary>
-        /// Checks to see if this nationality belongs to the passed releasability.
+        /// Gets the regex to check for a valid <see cref="NatoWorkingStructureEntity.Name"/>.
         /// </summary>
-        /// <param name="releasability">The releasability to check if this nation is a part of.</param>
-        /// <returns>True if the nation is in the releasability, false otherwise.</returns>
+        protected override string NameValidRegex => NameCharactersRegex;
+
+        /// <summary>
+        /// Gets the maximum length of <see cref="DocumentOwner.Abbreviation"/>.
+        /// </summary>
+        protected override ushort AbbreviationMaxLength => AbbreviationLength;
+
+        /// <summary>
+        /// Gets the type of length for the <see cref="DocumentOwner.Abbreviation"/>.
+        /// </summary>
+        protected override AbbreviationLengthType AbbreviationLengthType => LengthType;
+
+        /// <summary>
+        /// Gets the regex to check for a valid <see cref="DocumentOwner.Abbreviation"/>.
+        /// </summary>
+        protected override string AbbreviationValidRegex => AbbreviationCharactersRegex;
+
+        /// <summary>
+        /// Checks to see if this <see cref="Nation"/> belongs to the passed <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="releasability">The <see cref="Releasability"/> to check if this <see cref="Nation"/> is a part of.</param>
+        /// <returns>True if the <see cref="Nation"/> is in the <see cref="Releasability"/>, false otherwise.</returns>
         public bool IsInReleasability(Releasability releasability)
         {
             return Communities.Any(community => releasability.Communities.Contains(community) || releasability.Nations.Contains(this));
         }
 
         /// <summary>
-        /// Returns the nations name.
+        /// Returns <see cref="NatoWorkingStructureEntity.Name"/>.
         /// </summary>
-        /// <returns>The name of the nation.</returns>
+        /// <returns>The name of the <see cref="Nation"/>.</returns>
         public override string ToString()
         {
             return Name;

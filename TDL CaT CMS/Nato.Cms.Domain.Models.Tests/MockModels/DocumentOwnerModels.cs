@@ -27,7 +27,7 @@
         /// <returns>Support staff that is considered valid in tests.</returns>
         public static SupportStaff GetValidSupportStaff(int id)
         {
-            return new SupportStaff("A Support Staff", id);
+            return new SupportStaff("A Support Staff", "SS", id);
         }
 
         /// <summary>
