@@ -1,4 +1,4 @@
-﻿@using Nato.Cms.App.Web.Models.ActionItems
+﻿@using Nato.Cms.App.Web.Extensions
 @using Nato.Cms.Domain.Repositories.Constants
 @model Nato.Cms.App.Web.Models.ReportViewModel
 
@@ -81,8 +81,6 @@
         </div><!-- /.modal-content -->
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
-
-@{ Html.RenderPartial("_NewActionItemModal", Model.NewActionItemViewModel); }
 
 <!--End Modlas-->
 <!--The Ajax warning message-->
@@ -565,7 +563,13 @@
                 </table>
             </div>
             <div class="panel-footer" id="addActionSection">
-                <button class="btn btn-primary" id="addActionItem" data-toggle="modal" data-target="#newActionItemModal"><span class="glyphicon glyphicon-plus" aria-hidden="true"></span> Add</button>
+                @Ajax.ModalLink(
+                    "Add",
+                    "Add Action Item",
+                    "NewActionItemModal",
+                    "Report",
+                    new { meetingId = Model.MeetingId },
+                    new { @class = "btn btn-primary" })
             </div>
         </div>
     </div>

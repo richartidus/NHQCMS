@@ -67,6 +67,22 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the modal contents for creating a new <see cref="ActionItem"/>.
+        /// </summary>
+        /// <param name="meetingId">ID of the <see cref="Meeting"/> to raise the <see cref="ActionItem"/> at.</param>
+        /// <returns>Modal contents with form to create new <see cref="ActionItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "meetingId", GroupIdSource.MeetingId)]
+        public PartialViewResult NewActionItemModal(int meetingId)
+        {
+            var viewModel = new NewActionItemViewModelBuilder(UnitOfWork)
+                .SetMeeting(UnitOfWork.GetRepository<Meeting>().Get(meetingId))
+                .Build();
+
+            return PartialView("_NewActionItemModal", viewModel);
+        }
+
+        /// <summary>
         /// Given an Agenda Item, check if all the child elements have been deleted, and if so
         /// mark the Agenda Item as deleted.
         /// </summary>

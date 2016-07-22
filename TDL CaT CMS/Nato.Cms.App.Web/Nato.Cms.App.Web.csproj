@@ -206,6 +206,7 @@
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
+    <Compile Include="Models\ActionItems\NewActionItemViewModelBuilder.cs" />
     <Compile Include="Models\CollaborationSummaryViewModel.cs" />
     <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
@@ -215,6 +216,9 @@
     <Compile Include="Models\Documents\StandardImsDocumentViewModelBuilder.cs" />
     <Compile Include="Models\Documents\ImsDocumentViewModelBuilderBase.cs" />
     <Compile Include="Models\DraftSubmissions\DraftSubmissionsViewModel.cs" />
+    <Compile Include="Models\Editors\ActioneeList\ActioneeViewModel.cs" />
+    <Compile Include="Models\Editors\ActioneeList\ActioneeListViewModel.cs" />
+    <Compile Include="Models\Editors\ActioneeList\ActioneeListViewModelItem.cs" />
     <Compile Include="Models\Editors\DataSelectListItem.cs" />
     <Compile Include="Models\Editors\MultipleChoiceSelectListModel.cs" />
     <Compile Include="Models\ImsDocumentViewModelBase.cs" />
@@ -256,6 +260,8 @@
     <Compile Include="Models\OfficeSymbols\ArchiveOfficeSymbolViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModel.cs" />
     <Compile Include="Models\PendingAccountApprovalViewModel.cs" />
+    <Compile Include="Models\ActionItems\ActionItemStatus.cs" />
+    <Compile Include="Models\ActionItems\NewActionItemViewModel.cs" />
     <Compile Include="Models\RequestResetPasswordViewModel.cs" />
     <Compile Include="Models\ResetPasswordViewModel.cs" />
     <Compile Include="Models\SingleDocumentConverterViewModel.cs" />
@@ -865,7 +871,6 @@
     <Content Include="Views\Report\_NewActionItemModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModelItem.cshtml" />
-    <Content Include="Views\Report\_NewActionItemModalBody.cshtml" />
     <Content Include="Views\Shared\_AjaxModalPartial.cshtml" />
   </ItemGroup>
   <ItemGroup>
