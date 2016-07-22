@@ -53,5 +53,17 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         {
             return GetValidUser(ValidUserId, new List<Account>());
         }
+
+        /// <summary>
+        /// Gets a super user to be considered valid in tests.
+        /// </summary>
+        /// <returns>Valid super user.</returns>
+        public static User GetValidSuperUser()
+        {
+            var user = GetValidUser(ValidUserId, new List<Account>());
+            user.SuperUser = true;
+            user.Email = "super.user@nato.systems.ltd";
+            return user;
+        }
     }
 }

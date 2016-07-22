@@ -41,7 +41,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         /// Ensure that calling <see cref="AccessRequestNatoBodyWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="IAccessRequest"/> returns the correct <see cref="AccountRole"/>s when there are no valid <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
-        public void GetAvailableRoles_GivenAccessRequestHeadsOfDelegationForDifferentNation_ReturnsAvailableRoles()
+        public void GetAvailableRoles_GivenAccessRequestHeadsOfDelegationForDifferentNatoBody_ReturnsAvailableRoles()
         {
             // Arrange.
             var expectedRoles = new List<AccountRole> { AccountRole.HeadOfDelegation };
@@ -121,7 +121,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         /// Ensure that calling <see cref="AccessRequestNatoBodyWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="Account"/> returns the correct <see cref="AccountRole"/>s when there are no valid <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
-        public void GetAvailableRoles_GivenAccountHeadsOfDelegationForDifferentNation_ReturnsAvailableRoles()
+        public void GetAvailableRoles_GivenAccountHeadsOfDelegationForDifferentNatoBody_ReturnsAvailableRoles()
         {
             // Arrange.
             var expectedRoles = new List<AccountRole> { AccountRole.HeadOfDelegation };
@@ -480,7 +480,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> notifies the <see cref="AccountRole.GroupManager"/>s when there are no valid <see cref="AccountRole.HeadOfDelegation"/> to notify.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_HeadsOfDelegationForDifferentNation_NotifiesGroupManagers()
+        public void CreateRequest_HeadsOfDelegationForDifferentNatoBody_NotifiesGroupManagers()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();

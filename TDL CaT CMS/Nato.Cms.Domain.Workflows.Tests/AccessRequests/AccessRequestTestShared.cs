@@ -114,7 +114,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             // Unit of Work mock - Group repo mock.
             var groupAccounts = new List<Account>();
-            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(10);
             groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
             mockUnitOfWork.RegisterMockRepository(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object }).Object);
 
@@ -123,6 +123,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             natoAgency.SeniorNatoBody = NatoBodyModels.GetValidNatoBody(21);
             mockUnitOfWork.RegisterMockRepository(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoBody>, NatoBody>(new List<NatoBody> { natoAgency.SeniorNatoBody }).Object);
             mockUnitOfWork.RegisterMockRepository(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(new List<NatoAgency> { natoAgency }).Object);
+
+            // Unit of Work mock - Support Staff (NHQ3CS) mocks.
+            var supportStaff = DocumentOwnerModels.GetValidSupportStaff(30);
+            groupMock.SetupGet(group => group.SupportStaff).Returns(supportStaff);
+            mockUnitOfWork.RegisterMockRepository(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<SupportStaff>, SupportStaff>(new List<SupportStaff> { supportStaff }).Object);
 
             // Unit of Work mock - others to be sorted.
             var mockAccountRepo = GetPreparedMockAccountRepository();
@@ -136,7 +141,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             ////mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoAgencySetup().Object);
             ////mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoBodySetup().Object);
             mockUnitOfWork.RegisterMockRepository(mockRankTitleRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
+            ////mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
             mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
 
             return new WorkflowWithMockedRepos
@@ -148,6 +153,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 Group = groupMock.Object,
                 GroupAccounts = groupAccounts,
                 NatoAgency = natoAgency,
+                SupportStaff = supportStaff,
 
                 MockAccountRepo = mockAccountRepo,
                 MockUserRepo = mockUserRepo

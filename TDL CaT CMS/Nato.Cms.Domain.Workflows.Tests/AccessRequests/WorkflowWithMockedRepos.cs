@@ -63,6 +63,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// </summary>
         public NatoAgency NatoAgency { get; set; }
 
+        /// <summary>
+        /// Gets or sets the <see cref="SupportStaff"/> (NHQC3s).
+        /// </summary>
+        public SupportStaff SupportStaff { get; set; }
+
 
         /// <summary>
         /// Gets or sets the user repository used in the work flow.

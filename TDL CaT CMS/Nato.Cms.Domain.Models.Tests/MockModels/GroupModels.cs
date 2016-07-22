@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 FullName = "Valid Group Full Name",
                 DocumentPrefix = "VGF",
                 GroupType = GroupType.CATLevel,
-                Accounts = new[] { AccountModels.GetValidAccount(AccountRole.GroupManager) },
+                Accounts = new List<Account> { AccountModels.GetValidAccount(AccountRole.GroupManager) },
                 SupportStaff = DocumentOwnerModels.GetValidSupportStaff(),
                 Meetings = new List<Meeting>() { MeetingModels.GetValidMeeting() }
             };

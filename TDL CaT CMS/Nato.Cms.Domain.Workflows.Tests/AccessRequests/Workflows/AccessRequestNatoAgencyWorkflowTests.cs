@@ -329,7 +329,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         /// Ensures that calling <see cref="AccessRequestBaseWorkflow.CreateRequest(IAccessRequest)"/> notifies the <see cref="AccountRole.GroupManager"/>s when there are no valid <see cref="AccountRole.HeadOfDelegation"/> to notify.
         /// </summary>
         [TestMethod]
-        public void CreateRequest_HeadsOfDelegationForDifferentNation_NotifiesGroupManagers()
+        public void CreateRequest_HeadsOfDelegationForDifferentNatoBody_NotifiesGroupManagers()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
