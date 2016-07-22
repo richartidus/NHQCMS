@@ -7,6 +7,19 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     /// </summary>
     public class UserDetailsValidator
     {
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UserDetailsValidator"/> class.
+        /// </summary>
+        /// <param name="viewModel">The user details to be validated.</param>
+        /// <param name="unitOfWork">Unit of work this validator will use to make checks in the database</param>
+        public UserDetailsValidator(IUserDetailsViewModel viewModel, UnitOfWork unitOfWork)
+        {
+            _viewModel = viewModel;
+            Result = new AccessRequestValidationResult();
+            UnitOfWork = unitOfWork;
+        }
+
         /// <summary>
         /// Error shown when all address line fields are left blank.
         /// </summary>
@@ -108,21 +121,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorOfficeSymbolInvalid = "Office Symbol is invalid.";
 
         /// <summary>
-        /// The view model to be validated, containing user details.
+        /// View model to validate.
         /// </summary>
         private readonly IUserDetailsViewModel _viewModel;
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="UserDetailsValidator"/> class.
-        /// </summary>
-        /// <param name="viewModel">The access request to be validated.</param>
-        /// <param name="unitOfWork">Unit of work this validator will use to make checks in the database</param>
-        public UserDetailsValidator(IUserDetailsViewModel viewModel, UnitOfWork unitOfWork)
-        {
-            _viewModel = viewModel;
-            Result = new AccessRequestValidationResult();
-            UnitOfWork = unitOfWork;
-        }
 
         /// <summary>
         /// Gets the result of the validation.
@@ -130,7 +131,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         protected AccessRequestValidationResult Result { get; private set; }
 
         /// <summary>
-        /// Gets the Unit of Work used for database interaction.
+        /// Gets the unit of Work used for database interaction.
         /// </summary>
         protected UnitOfWork UnitOfWork { get; private set; }
     }
