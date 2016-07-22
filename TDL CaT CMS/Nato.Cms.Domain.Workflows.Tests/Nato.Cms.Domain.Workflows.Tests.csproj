@@ -78,10 +78,10 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="AccessRequests\AccessRequestNhqc3sWorkflowTests.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestIndustryWorkflowTests.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestNatoBodyWorkflowTests.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestNatoAgencyWorkflowTests.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestNhqc3sWorkflowTests.cs" />
     <Compile Include="AccessRequests\AccessRequestTestShared.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestNationalWorkflowTests.cs" />
     <Compile Include="AccessRequests\AllowedRolesBuilderTests.cs" />
