@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
     /// Tests for the <see cref="AccessRequestWorkflowFactory"/> class.
     /// </summary>
     [TestClass]
-    public class AccessRequestFactory_Tests
+    public class AccessRequestFactoryTests
     {
         /// <summary>
         /// Ensures that an access request for a user returns the <see cref="AccessRequestIndustryWorkflow"/> work flow when passed to

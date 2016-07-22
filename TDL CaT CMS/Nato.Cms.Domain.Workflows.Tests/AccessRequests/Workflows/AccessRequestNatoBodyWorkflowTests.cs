@@ -14,13 +14,13 @@ using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 {
     /// <summary>
-    /// Tests for the <see cref="AccessRequestNationalWorkflow"/> class.
+    /// Tests for the <see cref="AccessRequestNatoBodyWorkflow"/> class.
     /// </summary>
     [TestClass]
-    public class AccessRequestNationalWorkflow_Tests
+    public class AccessRequestNatoBodyWorkflowTests
     {
         /// <summary>
-        /// Ensure that calling <see cref="AccessRequestNationalWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="IAccessRequest"/> returns the correct <see cref="AccountRole"/>s when there are no <see cref="AccountRole.HeadOfDelegation"/>.
+        /// Ensure that calling <see cref="AccessRequestNatoBodyWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="IAccessRequest"/> returns the correct <see cref="AccountRole"/>s when there are no <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
         public void GetAvailableRoles_GivenAccessRequestHeadsOfDelegationEmpty_ReturnsAvailableRoles()
@@ -28,17 +28,17 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             // Arrange.
             var expectedRoles = new List<AccountRole> { AccountRole.HeadOfDelegation };
             var mockWorkflow = GetWorkflowWithMocks();
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
-            var actualRoles = AccessRequestNationalWorkflow.GetAvailableRoles(mockWorkflow.MockUnitOfWork.Object, accessRequest).ToList();
+            var actualRoles = AccessRequestNatoBodyWorkflow.GetAvailableRoles(mockWorkflow.MockUnitOfWork.Object, accessRequest).ToList();
 
             // Assert.
             CollectionAssert.AreEqual(expectedRoles, actualRoles);
         }
 
         /// <summary>
-        /// Ensure that calling <see cref="AccessRequestNationalWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="IAccessRequest"/> returns the correct <see cref="AccountRole"/>s when there are no valid <see cref="AccountRole.HeadOfDelegation"/>.
+        /// Ensure that calling <see cref="AccessRequestNatoBodyWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="IAccessRequest"/> returns the correct <see cref="AccountRole"/>s when there are no valid <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
         public void GetAvailableRoles_GivenAccessRequestHeadsOfDelegationForDifferentNation_ReturnsAvailableRoles()
@@ -46,19 +46,19 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             // Arrange.
             var expectedRoles = new List<AccountRole> { AccountRole.HeadOfDelegation };
             var mockWorkflow = GetWorkflowWithMocks();
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            accountHeadOfDelegation.User.Nationality = new Nation("Example Nationality", 66);
+            accountHeadOfDelegation.User.AssociatedBody = new NatoBody("Example Nato Body", 66);
 
             // Act.
-            var actualRoles = AccessRequestNationalWorkflow.GetAvailableRoles(mockWorkflow.MockUnitOfWork.Object, accessRequest).ToList();
+            var actualRoles = AccessRequestNatoBodyWorkflow.GetAvailableRoles(mockWorkflow.MockUnitOfWork.Object, accessRequest).ToList();
 
             // Assert.
             CollectionAssert.AreEqual(expectedRoles, actualRoles);
         }
 
         /// <summary>
-        /// Ensure that calling <see cref="AccessRequestNationalWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="IAccessRequest"/> returns the correct <see cref="AccountRole"/>s when there are no activated <see cref="AccountRole.HeadOfDelegation"/>.
+        /// Ensure that calling <see cref="AccessRequestNatoBodyWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="IAccessRequest"/> returns the correct <see cref="AccountRole"/>s when there are no activated <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
         public void GetAvailableRoles_GivenAccessRequestHeadsOfDelegationUnactivated_ReturnsAvailableRoles()
@@ -66,19 +66,20 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             // Arrange.
             var expectedRoles = new List<AccountRole> { AccountRole.HeadOfDelegation };
             var mockWorkflow = GetWorkflowWithMocks();
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
             accountHeadOfDelegation.Status = AccountStatus.AwaitingApproval;
 
             // Act.
-            var actualRoles = AccessRequestNationalWorkflow.GetAvailableRoles(mockWorkflow.MockUnitOfWork.Object, accessRequest).ToList();
+            var actualRoles = AccessRequestNatoBodyWorkflow.GetAvailableRoles(mockWorkflow.MockUnitOfWork.Object, accessRequest).ToList();
 
             // Assert.
             CollectionAssert.AreEqual(expectedRoles, actualRoles);
         }
 
         /// <summary>
-        /// Ensure that calling <see cref="AccessRequestNationalWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="IAccessRequest"/> returns the correct <see cref="AccountRole"/>s when there are valid <see cref="AccountRole.HeadOfDelegation"/>.
+        /// Ensure that calling <see cref="AccessRequestNatoBodyWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="IAccessRequest"/> returns the correct <see cref="AccountRole"/>s when there are valid <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
         public void GetAvailableRoles_GivenAccessRequestHeadsOfDelegationExist_ReturnsAvailableRoles()
@@ -86,18 +87,19 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             // Arrange.
             var expectedRoles = new List<AccountRole> { AccountRole.HeadOfDelegation, AccountRole.User };
             var mockWorkflow = GetWorkflowWithMocks();
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
             // Act.
-            var actualRoles = AccessRequestNationalWorkflow.GetAvailableRoles(mockWorkflow.MockUnitOfWork.Object, accessRequest).ToList();
+            var actualRoles = AccessRequestNatoBodyWorkflow.GetAvailableRoles(mockWorkflow.MockUnitOfWork.Object, accessRequest).ToList();
 
             // Assert.
             CollectionAssert.AreEqual(expectedRoles, actualRoles);
         }
 
         /// <summary>
-        /// Ensure that calling <see cref="AccessRequestNationalWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="Account"/> returns the correct <see cref="AccountRole"/>s when there are no <see cref="AccountRole.HeadOfDelegation"/>.
+        /// Ensure that calling <see cref="AccessRequestNatoBodyWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="Account"/> returns the correct <see cref="AccountRole"/>s when there are no <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
         public void GetAvailableRoles_GivenAccountHeadsOfDelegationEmpty_ReturnsAvailableRoles()
@@ -106,6 +108,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var expectedRoles = new List<AccountRole> { AccountRole.HeadOfDelegation };
             var mockWorkflow = GetWorkflowWithMocks();
             var accountUser = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.User, 1);
+            accountUser.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
             // Act.
             var actualRoles = mockWorkflow.Workflow.GetAvailableRoles(accountUser).ToList();
@@ -115,7 +118,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Ensure that calling <see cref="AccessRequestNationalWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="Account"/> returns the correct <see cref="AccountRole"/>s when there are no valid <see cref="AccountRole.HeadOfDelegation"/>.
+        /// Ensure that calling <see cref="AccessRequestNatoBodyWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="Account"/> returns the correct <see cref="AccountRole"/>s when there are no valid <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
         public void GetAvailableRoles_GivenAccountHeadsOfDelegationForDifferentNation_ReturnsAvailableRoles()
@@ -124,8 +127,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var expectedRoles = new List<AccountRole> { AccountRole.HeadOfDelegation };
             var mockWorkflow = GetWorkflowWithMocks();
             var accountUser = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.User, 1);
+            accountUser.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            accountHeadOfDelegation.User.Nationality = new Nation("Example Nationality", 66);
+            accountHeadOfDelegation.User.AssociatedBody = new NatoBody("Example Nato Body", 66);
 
             // Act.
             var actualRoles = mockWorkflow.Workflow.GetAvailableRoles(accountUser).ToList();
@@ -135,7 +139,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Ensure that calling <see cref="AccessRequestNationalWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="Account"/> returns the correct <see cref="AccountRole"/>s when there are no activated <see cref="AccountRole.HeadOfDelegation"/>.
+        /// Ensure that calling <see cref="AccessRequestNatoBodyWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="Account"/> returns the correct <see cref="AccountRole"/>s when there are no activated <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
         public void GetAvailableRoles_GivenAccountHeadsOfDelegationUnactivated_ReturnsAvailableRoles()
@@ -144,7 +148,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var expectedRoles = new List<AccountRole> { AccountRole.HeadOfDelegation };
             var mockWorkflow = GetWorkflowWithMocks();
             var accountUser = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.User, 1);
+            accountUser.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
             accountHeadOfDelegation.Status = AccountStatus.AwaitingActivation;
 
             // Act.
@@ -155,7 +161,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Ensure that calling <see cref="AccessRequestNationalWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="Account"/> returns the correct <see cref="AccountRole"/>s when there are valid <see cref="AccountRole.HeadOfDelegation"/>.
+        /// Ensure that calling <see cref="AccessRequestNatoBodyWorkflow.GetAvailableRoles(UnitOfWork, IAccessRequest)"/> for an <see cref="Account"/> returns the correct <see cref="AccountRole"/>s when there are valid <see cref="AccountRole.HeadOfDelegation"/>.
         /// </summary>
         [TestMethod]
         public void GetAvailableRoles_GivenAccountHeadsOfDelegationExist_ReturnsAvailableRoles()
@@ -164,7 +170,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var expectedRoles = new List<AccountRole> { AccountRole.HeadOfDelegation, AccountRole.User };
             var mockWorkflow = GetWorkflowWithMocks();
             var accountUser = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.User, 1);
+            accountUser.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
             // Act.
             var actualRoles = mockWorkflow.Workflow.GetAvailableRoles(accountUser).ToList();
@@ -184,7 +192,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<User>().Save(It.IsAny<User>()));
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -204,7 +212,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             mockWorkflow.MockUnitOfWork.Setup(unitOfWork => unitOfWork.GetRepository<Account>().Save(It.IsAny<Account>()));
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -226,7 +234,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            var accessRequest = GetSampleAccessRequestNational();
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -248,8 +257,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            var accessRequest = GetSampleAccessRequestNational();
-            accountHeadOfDelegation.User.Nationality = new Nation("Example Nationality", 66);
+            var accessRequest = GetSampleAccessRequestNatoBody();
+            accountHeadOfDelegation.User.AssociatedBody = new NatoBody("Example Nato Body", 66);
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -270,7 +279,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
                 .Callback<Account>(account => { mockWorkflow.SavedAccount = account; });
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -294,7 +303,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
             accessRequest.RankId = testRankId;
             accessRequest.TitleId = null;
 
@@ -320,7 +329,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
             accessRequest.RankId = null;
             accessRequest.TitleId = testTitleId;
 
@@ -344,7 +353,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
             accessRequest.SubStatus = null;
 
             // Act.
@@ -367,7 +376,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            var accessRequest = GetSampleAccessRequestNational();
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -378,7 +388,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             Assert.AreEqual(accessRequest.FirstName, mockWorkflow.SavedUser.FirstName);
             Assert.AreEqual(accessRequest.NationId, mockWorkflow.SavedUser.Nationality.Id);
             Assert.AreEqual(accessRequest.Status, mockWorkflow.SavedUser.Status);
-            Assert.AreEqual(accessRequest.Organisation, mockWorkflow.SavedUser.Organisation);
+            Assert.AreEqual(mockWorkflow.NatoAgency.SeniorNatoBody.Name, mockWorkflow.SavedUser.Organisation);
             Assert.AreEqual(accessRequest.Position, mockWorkflow.SavedUser.Position);
             Assert.AreEqual(accessRequest.AddressLine1, mockWorkflow.SavedUser.AddressLine1);
             Assert.AreEqual(accessRequest.AddressLine2, mockWorkflow.SavedUser.AddressLine2);
@@ -405,7 +415,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            var accessRequest = GetSampleAccessRequestNational();
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -456,7 +467,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -475,8 +486,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var mockWorkflow = GetWorkflowWithMocks();
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            var accessRequest = GetSampleAccessRequestNational();
-            accountHeadOfDelegation.User.Nationality = new Nation("Example Nationality", 66);
+            var accessRequest = GetSampleAccessRequestNatoBody();
+            accountHeadOfDelegation.User.AssociatedBody = new NatoBody("Example Nato Body", 66);
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -495,7 +506,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var mockWorkflow = GetWorkflowWithMocks();
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            var accessRequest = GetSampleAccessRequestNational();
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
+            var accessRequest = GetSampleAccessRequestNatoBody();
             accountHeadOfDelegation.Status = AccountStatus.AwaitingApproval;
 
             // Act.
@@ -515,7 +527,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var mockWorkflow = GetWorkflowWithMocks();
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            var accessRequest = GetSampleAccessRequestNational();
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -535,9 +548,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
-            accountHeadOfDelegation.User.Nationality = new Nation("Example Nationality", 66);
+            accountHeadOfDelegation.User.AssociatedBody = new NatoBody("Example Nato Body", 66);
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -563,9 +576,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
             accountHeadOfDelegation.Status = AccountStatus.AwaitingApproval;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -591,7 +605,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -619,8 +633,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -648,8 +663,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -677,8 +693,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -706,8 +723,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -735,8 +753,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -758,8 +777,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -781,8 +801,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -811,8 +832,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -839,8 +861,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -869,7 +892,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -897,7 +920,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -925,8 +948,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -951,7 +975,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -975,8 +999,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -1003,8 +1028,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -1038,9 +1064,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
             accountHeadOfDelegation.Status = AccountStatus.AwaitingActivation;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -1065,8 +1092,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -1093,8 +1121,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -1113,8 +1142,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             mockWorkflow.Workflow.CreateRequest(accessRequest);
@@ -1132,8 +1162,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -1160,8 +1191,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
 
-            var accessRequest = GetSampleAccessRequestNational();
-            accountHeadOfDelegation.User.Nationality = new Nation("Example Nationality", 66);
+            var accessRequest = GetSampleAccessRequestNatoBody();
+            accountHeadOfDelegation.User.AssociatedBody = new NatoBody("Example Nato Body", 66);
 
             // Act & Assert.
             try
@@ -1187,8 +1218,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act & Assert.
             try
@@ -1223,8 +1255,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             var rejectReason = "Reject reason.";
@@ -1249,8 +1282,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             var rejectReason = "Reject reason.";
@@ -1275,8 +1309,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
+            accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
 
-            var accessRequest = GetSampleAccessRequestNational();
+            var accessRequest = GetSampleAccessRequestNatoBody();
 
             // Act.
             var rejectReason = "Reject reason.";
@@ -1293,15 +1328,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets an instance of <see cref="AccessRequestNationalWorkflow"/> with mocked repositories.
+        /// Gets an instance of <see cref="AccessRequestNatoBodyWorkflow"/> with mocked repositories.
         /// </summary>
         /// <param name="account"><see cref="Account"/> to use in the work flow.</param>
-        /// <returns>Object containing the <see cref="AccessRequestNationalWorkflow"/> and the mocked repositories it was created with.</returns>
+        /// <returns>Object containing the <see cref="AccessRequestNatoBodyWorkflow"/> and the mocked repositories it was created with.</returns>
         private WorkflowWithMockedRepos GetWorkflowWithMocks(Account account = null)
         {
             var mockWorkflow = AccessRequestTestShared.GetPreparedReposForMockWorkflow();
 
-            mockWorkflow.Workflow = new AccessRequestNationalWorkflow(
+            mockWorkflow.Workflow = new AccessRequestNatoBodyWorkflow(
                 mockWorkflow.MockUnitOfWork.Object,
                 mockWorkflow.MockUrlService.Object,
                 mockWorkflow.MockMailHandler.Object,
@@ -1311,15 +1346,16 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets a valid National <see cref="IAccessRequest"/> for use in testing.
+        /// Gets a valid NATO Body <see cref="IAccessRequest"/> for use in testing.
         /// </summary>
         /// <param name="accountRole">The <see cref="AccountRole"/> to use.</param>
-        /// <returns>The valid National <see cref="IAccessRequest"/>.</returns>
-        private IAccessRequest GetSampleAccessRequestNational(AccountRole accountRole = AccountRole.User)
+        /// <returns>The valid NATO Body <see cref="IAccessRequest"/>.</returns>
+        private IAccessRequest GetSampleAccessRequestNatoBody(AccountRole accountRole = AccountRole.User)
         {
             var mockWorkflow = AccessRequestTestShared.GetPreparedReposForMockWorkflow();
 
-            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.National, accountRole, mockWorkflow.Group.Id);
+            var accessRequest = AccessRequestTestShared.GetSampleAccessRequest(Statuses.NATO, accountRole, mockWorkflow.Group.Id);
+            accessRequest.OrganisationId = mockWorkflow.NatoAgency.SeniorNatoBody.Id;
 
             return accessRequest;
         }
