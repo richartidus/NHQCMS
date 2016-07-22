@@ -856,6 +856,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
                 var rejectReason = "Reject reason.";
                 mockWorkflow.Workflow.CreateRequest(accessRequest);
                 mockWorkflow.Workflow.Reject(accountGroupManager.User, rejectReason);
+                Assert.Fail($"{nameof(UnauthorizedAccessException)} not thrown.");
             }
             catch (UnauthorizedAccessException)
             {
@@ -884,6 +885,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
                 mockWorkflow.Workflow.CreateRequest(accessRequest);
                 mockWorkflow.Workflow.Approve(accountHeadOfDelegation.User, AccountRole.User);
                 mockWorkflow.Workflow.Reject(accountHeadOfDelegation.User, rejectReason);
+                Assert.Fail($"{nameof(UnauthorizedAccessException)} not thrown.");
             }
             catch (UnauthorizedAccessException)
             {
