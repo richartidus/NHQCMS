@@ -54,30 +54,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         }
 
         /// <summary>
-        /// Gets a valid Industry <see cref="IAccessRequest"/> for use in testing.
-        /// </summary>
-        /// <returns>The valid Industry <see cref="IAccessRequest"/>.</returns>
-        public static IAccessRequest GetSampleAccessRequestIndustry()
-        {
-            var mockWorkflow = GetPreparedReposForMockWorkflow();
-            var accessRequest = GetSampleAccessRequest(Statuses.Industry, AccountRole.User, mockWorkflow.Group.Id);
-            return accessRequest;
-        }
-
-        /// <summary>
-        /// Gets a valid NATO Agency <see cref="IAccessRequest"/> for use in testing.
-        /// </summary>
-        /// <param name="accountRole">The <see cref="AccountRole"/> to use.</param>
-        /// <returns>The valid NATO Agency <see cref="IAccessRequest"/>.</returns>
-        public static IAccessRequest GetSampleAccessRequestNatoAgency(AccountRole accountRole)
-        {
-            var mockWorkflow = GetPreparedReposForMockWorkflow();
-            var accessRequest = GetSampleAccessRequest(Statuses.NATO, accountRole, mockWorkflow.Group.Id);
-            accessRequest.OrganisationId = mockWorkflow.NatoAgency.Id;
-            return accessRequest;
-        }
-
-        /// <summary>
         /// Gets a list of sample groups.
         /// </summary>
         /// <returns>List of sample groups.</returns>
