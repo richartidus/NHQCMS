@@ -151,7 +151,7 @@ CoreUserDetailsFormHandler.showNonBlankInput = function (index, input) {
     /// <param name="input" type="Object">jQuery object of the input to check.</param>
 
     if (input.val() !== "" || input.hasClass("input-validation-error")) {
-        inputHelpers.showInput(input);
+        inputHelpers.showAndRequireInput(input);
     }
 }
 
