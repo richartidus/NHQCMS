@@ -303,8 +303,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             Assert.AreEqual(user, mockWorkflow.SavedAccount.User);
             Assert.AreEqual(accessRequest.GroupId, mockWorkflow.SavedAccount.Group.Id);
             Assert.AreEqual(AccountRole.User, mockWorkflow.SavedAccount.Role);
-            Assert.AreEqual(false, mockWorkflow.SavedAccount.Approved);
-            Assert.AreEqual(false, mockWorkflow.SavedAccount.Status == AccountStatus.Activated);
+            Assert.IsFalse(mockWorkflow.SavedAccount.Approved);
+            Assert.AreEqual(AccountStatus.AwaitingApproval, mockWorkflow.SavedAccount.Status);
         }
 
         /// <summary>
