@@ -1,0 +1,137 @@
+﻿using Nato.Cms.Domain.Repositories;
+
+namespace Nato.Cms.Domain.Workflows.AccessRequests
+{
+    /// <summary>
+    /// Class for validating the details of an account.
+    /// </summary>
+    public class UserDetailsValidator
+    {
+        /// <summary>
+        /// Error shown when all address line fields are left blank.
+        /// </summary>
+        public const string ErrorAddressLineRequired = "At least one address line is required.";
+
+        /// <summary>
+        /// Error shown when rank is required but not selected.
+        /// </summary>
+        public const string ErrorRankRequired = "Rank is required.";
+
+        /// <summary>
+        /// Error shown when title is required but not selected.
+        /// </summary>
+        public const string ErrorTitleRequired = "Title is required.";
+
+        /// <summary>
+        /// Error shown when <see cref="IAccessRequestViewModel.NatoGradeId"/> is required but not selected.
+        /// </summary>
+        public const string ErrorNatoGradeRequired = "NATO Grade is required.";
+
+        /// <summary>
+        /// Error shown when <see cref="IAccessRequestViewModel.NatoGradeId"/> is provided but is invalid.
+        /// </summary>
+        public const string ErrorNatoGradeInvalid = "NATO Grade is invalid.";
+
+        /// <summary>
+        /// Error shown when organisation is required but missing.
+        /// </summary>
+        public const string ErrorOrganisationRequired = "Organisation is required.";
+
+        /// <summary>
+        /// Error shown when group is required but missing.
+        /// </summary>
+        public const string ErrorGroupRequired = "Group is required.";
+
+        /// <summary>
+        /// Error shown when user type is required but missing.
+        /// </summary>
+        public const string ErrorUserTypeRequired = "User type is required.";
+
+        /// <summary>
+        /// Error shown when sub status is required but missing.
+        /// </summary>
+        public const string ErrorSubstatusRequired = "Sub status is required.";
+
+        /// <summary>
+        /// Error shown when NATO organisation is required but missing.
+        /// </summary>
+        public const string ErrorNatoOrganisationRequired = "NATO Organisation is required.";
+
+        /// <summary>
+        /// Error shown when Support Staff is required but missing.
+        /// </summary>
+        public const string ErrorSupportStaffRequired = "Support Staff is required.";
+
+        /// <summary>
+        /// Error shown when Status is not a valid value.
+        /// </summary>
+        public const string ErrorStatusInvalid = "Status is invalid.";
+
+        /// <summary>
+        /// Error shown when Sub Status is not a valid value.
+        /// </summary>
+        public const string ErrorSubstatusInvalid = "Sub Status is invalid.";
+
+        /// <summary>
+        /// Error show when the email address is already in use in the CMS
+        /// </summary>
+        public const string ErrorEmailAlreadyTaken = "Email already in use. Please use another.";
+
+        /// <summary>
+        /// Error shown when all address line fields are left blank.
+        /// </summary>
+        public const string ErrorNonNatoCommunity = "The selected nationality is not allowed when Status is NATO.";
+
+        /// <summary>
+        /// Error shown when the military service field is required but missing.
+        /// </summary>
+        public const string ErrorMilitaryServiceRequired = "Military Service is required.";
+
+        /// <summary>
+        /// Error shown when the requested military service does not exist.
+        /// </summary>
+        public const string ErrorMilitaryServiceNotExist = "Military Service does not exist.";
+
+        /// <summary>
+        /// Error shown when the requested support staff is invalid.
+        /// </summary>
+        public const string ErrorInvalidSupportStaff = "The selected Support Staff is invalid.";
+
+        /// <summary>
+        /// Error shown when the user has chosen a user type that is not allowed for the request.
+        /// </summary>
+        public const string ErrorIncorrectUserType = "User Type is incorrect.";
+
+        /// <summary>
+        /// Error shown when Office Symbol is provided but is invalid.
+        /// </summary>
+        public const string ErrorOfficeSymbolInvalid = "Office Symbol is invalid.";
+
+        /// <summary>
+        /// The view model to be validated, containing user details.
+        /// </summary>
+        private readonly IUserDetailsViewModel _viewModel;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="UserDetailsValidator"/> class.
+        /// </summary>
+        /// <param name="viewModel">The access request to be validated.</param>
+        /// <param name="unitOfWork">Unit of work this validator will use to make checks in the database</param>
+        public UserDetailsValidator(IUserDetailsViewModel viewModel, UnitOfWork unitOfWork)
+        {
+            _viewModel = viewModel;
+            Result = new AccessRequestValidationResult();
+            UnitOfWork = unitOfWork;
+        }
+
+        /// <summary>
+        /// Gets the result of the validation.
+        /// </summary>
+        protected AccessRequestValidationResult Result { get; private set; }
+
+        /// <summary>
+        /// Gets the Unit of Work used for database interaction.
+        /// </summary>
+        protected UnitOfWork UnitOfWork { get; private set; }
+    }
+}
