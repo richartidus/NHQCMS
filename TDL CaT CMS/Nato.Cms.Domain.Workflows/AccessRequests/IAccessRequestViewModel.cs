@@ -14,11 +14,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         int? OrganisationId { get; set; }
 
         /// <summary>
-        /// Gets or sets the database ID of the <see cref="OfficeSymbol"/> the user uses.
-        /// </summary>
-        int? OfficeSymbolId { get; set; }
-
-        /// <summary>
         /// Gets or sets the Database ID of the Support Staff group the request is for.
         /// </summary>
         int? AssociatedBodyId { get; set; }
@@ -27,11 +22,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets or sets the Database ID of the group the request to join is for.
         /// </summary>
         int? GroupId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Database ID of the <see cref="MilitaryService"/> the request to join is for.
-        /// </summary>
-        int? MilitaryServiceId { get; set; }
 
         /// <summary>
         /// Gets or sets the Role the user is requesting within the group.

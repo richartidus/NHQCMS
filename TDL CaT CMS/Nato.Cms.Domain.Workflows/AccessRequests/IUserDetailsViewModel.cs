@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models.Enums;
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -26,6 +27,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets or sets the Database ID of the users title.
         /// </summary>
         int? TitleId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Database ID of the <see cref="MilitaryService"/> the request to join is for.
+        /// </summary>
+        int? MilitaryServiceId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the database ID of the <see cref="OfficeSymbol"/> the user uses.
+        /// </summary>
+        int? OfficeSymbolId { get; set; }
 
         /// <summary>
         /// Gets or sets the NATO Grade ID of the users NATO grade.
