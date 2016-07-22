@@ -93,6 +93,7 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="ActionItemService.cs" />
     <Compile Include="Builders\LogEntryQueryBuilder.cs" />
     <Compile Include="CommunityServices\CommunityService.cs" />
     <Compile Include="DocConversionService\DocumentConversionService.cs" />

@@ -94,6 +94,7 @@
     <Compile Include="LogEntryTests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meeting_Tests.cs" />
+    <Compile Include="MockModels\ActionItemModels.cs" />
     <Compile Include="MockModels\NatoAgencyModels.cs" />
     <Compile Include="MockModels\AccountModels.cs" />
     <Compile Include="MockModels\ClassificationModels.cs" />

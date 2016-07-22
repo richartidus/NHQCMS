@@ -412,5 +412,15 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
             return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Notification>, Notification>(
                 new List<Notification> { NotificationModels.GetValidNotification() });
         }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{ActionItem}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<ActionItem>> MockActionItemSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ActionItem>, ActionItem>(
+                new List<ActionItem> { ActionItemModels.GetValidActionItem() });
+        }
     }
 }
