@@ -1311,10 +1311,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets a valid Industry <see cref="IAccessRequest"/> for use in testing.
+        /// Gets a valid National <see cref="IAccessRequest"/> for use in testing.
         /// </summary>
         /// <param name="accountRole">The <see cref="AccountRole"/> to use.</param>
-        /// <returns>The valid Industry <see cref="IAccessRequest"/>.</returns>
+        /// <returns>The valid National <see cref="IAccessRequest"/>.</returns>
         private IAccessRequest GetSampleAccessRequestNational(AccountRole accountRole = AccountRole.User)
         {
             var mockWorkflow = AccessRequestTestShared.GetPreparedReposForMockWorkflow();
