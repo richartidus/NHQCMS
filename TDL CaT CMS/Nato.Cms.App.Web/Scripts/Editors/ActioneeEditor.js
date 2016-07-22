@@ -18,7 +18,21 @@ function ActioneeEditor(editor) {
     this.addEventHandlers = function () {
         /// <summary>Attaches event handlers to the editor.</summary>
 
+        $(_editor).find('.actionee-chooser').on('scroll', this.onActioneeChooserScroll);
         $(_editor).find('.actionee-chooser :checkbox').change(this.onActioneeChange);
+    }
+
+    this.onActioneeChooserScroll = function () {
+        /// <summary>Event handler for when one of the actionee lists is scrolled.</summary>
+
+        var listBeingScrolled = $(this);
+
+        // Only scroll the other list if the list being scrolled has the cursor in it (this prevents scrollTop from
+        // being called on the list that isn't being scrolled).
+        if (listBeingScrolled.is(':hover')) {
+            var otherList = _self.getOtherActioneeList(listBeingScrolled);
+            otherList.scrollTop(listBeingScrolled.scrollTop());
+        }
     }
 
     this.onActioneeChange = function () {
