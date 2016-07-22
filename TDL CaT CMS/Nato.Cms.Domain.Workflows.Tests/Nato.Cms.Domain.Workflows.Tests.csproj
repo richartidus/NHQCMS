@@ -83,7 +83,7 @@
     <Compile Include="AccessRequests\Workflows\AccessRequestNatoAgencyWorkflow_Tests.cs" />
     <Compile Include="AccessRequests\AccessRequestNhqc3sWorkflowTests.cs" />
     <Compile Include="AccessRequests\AccessRequestTestShared.cs" />
-    <Compile Include="AccessRequests\AccessRequestNationalWorkflow_Tests.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestNationalWorkflow_Tests.cs" />
     <Compile Include="AccessRequests\AllowedRolesBuilderTests.cs" />
     <Compile Include="AccessRequests\WorkflowWithMockedRepos.cs" />
     <Compile Include="Mocks\MockObject.cs" />
