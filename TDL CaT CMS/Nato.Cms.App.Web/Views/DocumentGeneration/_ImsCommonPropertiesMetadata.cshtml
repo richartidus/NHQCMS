@@ -3,40 +3,40 @@
 @Html.HiddenFor(model => model.SourceSubstructureId)
 
 <div class="form-group">
-    @Html.LabelFor(model => model.Title, new { @class = "col-sm-5 control-label" })
-    <div class="col-sm-7">
+    @Html.LabelFor(model => model.Title, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
         @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
         @Html.ValidationMessageFor(model => model.Title)
     </div>
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-5 control-label" })
-    <div class="col-sm-7">
+    @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
         @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
         @Html.ValidationMessageFor(model => model.ClassificationId)
     </div>
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-5 control-label" })
-    <div class="col-sm-7">
+    @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
         @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
         @Html.ValidationMessageFor(model => model.ReleasabilityId)
     </div>
 </div>
 
 <div class="form-group hide">
-    @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-5 control-label" })
-    <div class="col-sm-7">
+    @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
         @Html.EditorFor(model => model.OriginatorsChoice)
         @Html.ValidationMessageFor(model => model.OriginatorsChoice)
     </div>
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.ActionSheetRequired, new { @class = "col-sm-5 control-label" })
-    <div class="col-sm-7">
+    @Html.LabelFor(model => model.ActionSheetRequired, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
         @Html.DropDownListFor(model => model.ActionSheetRequired,
             new SelectList(
                 new[]
@@ -50,8 +50,8 @@
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.FrenchTranslationRequired, new { @class = "col-sm-5 control-label" })
-    <div class="col-sm-7">
+    @Html.LabelFor(model => model.FrenchTranslationRequired, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
         @Html.DropDownListFor(model => model.FrenchTranslationRequired,
             new SelectList(
                 new[]
@@ -65,47 +65,47 @@
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.ActionType, new { @class = "col-sm-5 control-label" })
-    <div class="col-sm-7">
+    @Html.LabelFor(model => model.ActionType, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
         @Html.EnumDropDownListFor(model => model.ActionType, new { @class = "form-control" })
     </div>
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.EndOfCommentOrSilence, new { @class = "col-sm-5 control-label" })
-    <div class="col-sm-7">
+    @Html.LabelFor(model => model.EndOfCommentOrSilence, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
         @Html.TextBoxFor(model => model.EndOfCommentOrSilence, new { @class = "form-control" })
         @Html.ValidationMessageFor(model => model.EndOfCommentOrSilence)
     </div>
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.Time, new { @class = "col-sm-5 control-label" })
-    <div class="col-sm-7">
+    @Html.LabelFor(model => model.Time, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
         @Html.TextBoxFor(model => model.Time, new { @class = "form-control" })
         @Html.ValidationMessageFor(model => model.Time)
     </div>
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.ActionOfficers, new { @class = "col-sm-5 control-label" })
-    <div class="col-sm-7">
+    @Html.LabelFor(model => model.ActionOfficers, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
         @Html.EditorFor(model => model.ActionOfficers)
         @Html.ValidationMessageFor(model => model.ActionOfficers.SelectedValuesString)
     </div>
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.Addressee, new { @class = "col-sm-5 control-label" })
-    <div class="col-sm-7">
+    @Html.LabelFor(model => model.Addressee, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
         @Html.TextBoxFor(model => model.Addressee, new { @class = "form-control" })
         @Html.ValidationMessageFor(model => model.Addressee)
     </div>
 </div>
 
 <div class="form-group">
-    @Html.LabelFor(model => model.Remarks, new { @class = "col-sm-5 control-label" })
-    <div class="col-sm-7">
+    @Html.LabelFor(model => model.Remarks, new { @class = "col-sm-3 control-label" })
+    <div class="col-sm-9">
         @Html.TextAreaFor(model => model.Remarks, new { @class = "form-control" })
         @Html.ValidationMessageFor(model => model.Remarks)
     </div>
@@ -171,7 +171,7 @@
 
     function assignEventHandlers() {
         /// <summary>Assigned event handlers to inputs and buttons.</summary>
-        
+
         $("#@Html.IdFor(model => model.ReleasabilityId)").change(onReleasabilityChange);
         $("#@Html.IdFor(model => model.ActionType)").change(DetermineDisplayActionControls);
     }

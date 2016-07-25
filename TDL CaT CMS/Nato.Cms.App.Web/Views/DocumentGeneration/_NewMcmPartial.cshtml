@@ -19,88 +19,88 @@
         @Html.HiddenFor(model => model.GroupId)
 
         <div class="form-group">
-            @Html.LabelFor(model => model.SequenceNumber, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.SequenceNumber, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 @Html.EditorFor(model => model.SequenceNumber, new { htmlAttributes = new { @class = "form-control", autofocus = "autofocus" }})
                 @Html.ValidationMessageFor(model => model.SequenceNumber)
             </div>
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Year, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.Year, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 @Html.DropDownListFor(model => model.Year, Model.ValidYears, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Year)
             </div>
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Title, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.Title, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 @Html.TextBoxFor(model => model.Title, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Title)
             </div>
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.ClassificationId, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.ClassificationId)
             </div>
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.ReleasabilityId)
             </div>
         </div>
 
         <div class="form-group hide">
-            @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 @Html.EditorFor(model => model.OriginatorsChoice)
                 @Html.ValidationMessageFor(model => model.OriginatorsChoice)
             </div>
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.FrenchTranslationRequired, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.FrenchTranslationRequired, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 @Html.DropDownListFor(model => model.FrenchTranslationRequired, Model.FrenchTranslationRequiredSelectList, "", new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.FrenchTranslationRequired)
             </div>
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.ActionOfficers, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.ActionOfficers, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 @Html.EditorFor(model => model.ActionOfficers)
                 @Html.ValidationMessageFor(model => model.ActionOfficers)
             </div>
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.TteNumber, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.TteNumber, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 @Html.EditorFor(model => model.TteNumber, new { htmlAttributes = new { @class = "form-control" } })
                 @Html.ValidationMessageFor(model => model.TteNumber)
             </div>
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Remarks, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.Remarks, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 @Html.TextAreaFor(model => model.Remarks, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Remarks)
             </div>
         </div>
 
         <div class="form-group">
-            <label class="col-sm-5 control-label">Document Number</label>
-            <div class="col-sm-7">
+            <label class="col-sm-3 control-label">Document Number</label>
+            <div class="col-sm-9">
                 <p class="form-control-static">
                     <span id="DocumentNumberValue"></span>
                 </p>
@@ -108,8 +108,8 @@
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
                 <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
                 @Html.ValidationMessageFor(model => model.CreateTemplate)
@@ -117,7 +117,7 @@
         </div>
 
         <div class="form-group">
-            <div class="col-sm-offset-5 col-sm-7">
+            <div class="col-sm-offset-3 col-sm-9">
                 <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create Document</button>
             </div>
         </div>

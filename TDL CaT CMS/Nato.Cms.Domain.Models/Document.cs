@@ -4,6 +4,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
+using Nato.Cms.Domain.Models.Extensions;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -158,8 +159,7 @@ namespace Nato.Cms.Domain.Models
             get
             {
                 return Revisions.SingleOrDefault(
-                    revision => revision.Status == RevisionStatus.Draft
-                        || revision.Status == RevisionStatus.UnderCollaboration);
+                    revision => revision.Status.IsDraft());
             }
         }
 
@@ -325,10 +325,7 @@ namespace Nato.Cms.Domain.Models
         {
             return Revisions
                 .FirstOrDefault(
-                    r => r.Status == RevisionStatus.Draft
-                         || r.Status == RevisionStatus.ApprovalPending
-                         || r.Status == RevisionStatus.UnderCollaboration
-                         || r.Status == RevisionStatus.UnderReview);
+                    r => r.Status.IsDraft());
         }
 
         /// <summary>

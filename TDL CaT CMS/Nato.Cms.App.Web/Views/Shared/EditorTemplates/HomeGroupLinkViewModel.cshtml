@@ -1,13 +1,13 @@
 ﻿@model Nato.Cms.App.Web.Models.HomeGroupLinkViewModel
-<div class="col-xs-12 col-md-2">
+<div class="col-xs-4 col-md-2">
     @Html.HiddenFor(m => m.Id)
     @Html.TextBoxFor(m => m.DisplayText, new { model = @Model, @class = "form-control col-md-12" })
 </div>
-<div class="col-xs-6 col-md-10">
+<div class="col-xs-6 col-md-4">
     @Html.TextBoxFor(m => m.RedirectLink, new { @class = "form-control col-md-12" })
-    <button type="button" name="delete" class="btn btn-default darkred" value='@Model.Id' aria-label="Left Align">
-        Delete
-    </button>
+</div>
+<div class="col-xs-2 col-md-2">
+    <button type="button" name="delete" class="btn btn-default darkred" value='@Model.Id' aria-label="Left Align">Delete</button>
 </div>
 
 

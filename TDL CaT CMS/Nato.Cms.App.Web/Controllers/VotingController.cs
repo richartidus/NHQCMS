@@ -677,15 +677,9 @@ namespace Nato.Cms.App.Web.Controllers
 
         private SuggestedVotingItemsViewModel ConvertToSuggestedViewModel(Revision doc)
         {
-            string fileType = string.Empty;
-            if (doc.PublishedFile.Type.Id > 0)
-            {
-                fileType = GetRepository<FileType>().Get(type => type.Id == doc.PublishedFile.Type.Id).Last().Extension;
-            }
-
             return new SuggestedVotingItemsViewModel
             {
-                Name = string.IsNullOrEmpty(fileType) ? doc.PublishedFile.Name : doc.PublishedFile.Name.Replace(fileType, string.Empty),
+                Name = doc.DocumentNumberForRevision,
                 DocId = doc.Id,
                 AddToVotes = false
             };

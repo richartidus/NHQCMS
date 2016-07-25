@@ -17,7 +17,7 @@
                     <div class="form-group">
                         @Html.LabelFor(model => model.TimeFrom, new { @class = "control-label col-sm-2" })
                         <div class="input-group date col-sm-7" id="startDateTime">
-                            @Html.TextBoxFor(model => model.TimeFrom, new { @class = "form-control no-max-width" })
+                            @Html.TextBoxFor(model => model.TimeFrom, new { @class = "form-control" })
                             <span class="input-group-addon">
                                 <span class="glyphicon glyphicon-calendar"></span>
                             </span>
@@ -27,7 +27,7 @@
                     <div class="form-group">
                         @Html.LabelFor(model => model.TimeTo, new { @class = "control-label col-sm-2" })
                         <div class="input-group date col-sm-7" id="endDateTime">
-                            @Html.TextBoxFor(model => model.TimeTo, new { @class = "form-control no-max-width" })
+                            @Html.TextBoxFor(model => model.TimeTo, new { @class = "form-control" })
                             <span class="input-group-addon">
                                 <span class="glyphicon glyphicon-calendar"></span>
                             </span>
@@ -77,7 +77,7 @@
                     <div class="form-group">
                         <label for="txtErrorReference" class="col-sm-3 control-label">Error Reference</label>
                         <div class="col-sm-6" id="errorReferenceEntry">
-                            <input id="txtErrorReference" type="text" class="form-control no-max-width" />
+                            <input id="txtErrorReference" type="text" class="form-control" />
                         </div>
                     </div>
 

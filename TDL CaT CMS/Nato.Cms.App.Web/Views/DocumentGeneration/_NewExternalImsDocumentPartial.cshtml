@@ -11,16 +11,16 @@
         @Html.HiddenFor(model => model.NewDocumentType)
 
         <div class="form-group">
-            @Html.LabelFor(model => model.DocumentNumber, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.DocumentNumber, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 @Html.TextBoxFor(model => model.DocumentNumber, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.DocumentNumber)
             </div>
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.Year, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.Year, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 @Html.DropDownListFor(model => model.Year, Model.ValidYears, new { @class = "form-control" })
                 @Html.ValidationMessageFor(model => model.Year)
             </div>
@@ -29,8 +29,8 @@
         Html.RenderPartial("_ImsCommonPropertiesMetadata", Model);
 
         <div class="form-group">
-            <label class="col-sm-5 control-label">Document Number</label>
-            <div class="col-sm-7">
+            <label class="col-sm-3 control-label">Document Number</label>
+            <div class="col-sm-9">
                 <p class="form-control-static">
                     <span id="DocumentNumberValue"></span>
                 </p>
@@ -38,8 +38,8 @@
         </div>
 
         <div class="form-group">
-            @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-5 control-label" })
-            <div class="col-sm-7">
+            @Html.LabelFor(model => model.CreateTemplate, new { @class = "col-sm-3 control-label" })
+            <div class="col-sm-9">
                 <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, true) Use Template</label>
                 <label class="radio-inline">@Html.RadioButtonFor(model => model.CreateTemplate, false) Upload Document</label>
                 @Html.ValidationMessageFor(model => model.CreateTemplate)
@@ -47,7 +47,7 @@
         </div>
 
         <div class="form-group">
-            <div class="col-sm-offset-5 col-sm-7">
+            <div class="col-sm-offset-3 col-sm-9">
                 <button id="createDocumentButton" type="submit" class="btn btn-primary" data-creating-text="Creating..."> Create Document</button>
             </div>
         </div>
