@@ -235,7 +235,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             switch (_accessRequest.SubStatus)
             {
                 case SubStatuses.Civilian:
-                    ValidateTitleField();
                     ValidateNatoGradeField();
                     break;
                 case SubStatuses.Military:

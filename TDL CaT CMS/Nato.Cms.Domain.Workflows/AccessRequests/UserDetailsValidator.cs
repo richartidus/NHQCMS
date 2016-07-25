@@ -165,6 +165,23 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 case Statuses.Industry:
                     ValidateTitleField();
                     break;
+                case Statuses.National:
+                    ValidateSubStatusField();
+                    break;
+                case Statuses.NATO:
+                    ValidateSubStatusField();
+                    break;
+
+            }
+        }
+
+        private void ValidateSubStatusField()
+        {
+            switch (_viewModel.SubStatus)
+            {
+                case SubStatuses.Civilian:
+                    ValidateTitleField();
+                    break;
             }
         }
 
