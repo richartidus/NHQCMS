@@ -93,7 +93,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
             else
             {
-                ValidateOrganisationField();
                 ValidateGroupField();
                 ValidateUserTypeField();
             }
@@ -148,17 +147,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             if (_accessRequest.GroupId == null)
             {
                 Result.AddFieldError(nameof(IAccessRequestViewModel.GroupId), ErrorGroupRequired);
-            }
-        }
-
-        /// <summary>
-        /// Validate the organisation field to make sure it is required.
-        /// </summary>
-        private void ValidateOrganisationField()
-        {
-            if (string.IsNullOrWhiteSpace(_accessRequest.Organisation))
-            {
-                Result.AddFieldError(nameof(IAccessRequestViewModel.Organisation), ErrorOrganisationRequired);
             }
         }
 

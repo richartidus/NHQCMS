@@ -141,6 +141,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             ValidateAddressLineFields();
             ValidateStatusFields();
+            ValidateOrganisationFields();
             return Result;
         }
 
@@ -154,6 +155,25 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                && string.IsNullOrWhiteSpace(_viewModel.AddressLine3))
             {
                 Result.AddGlobalError(ErrorAddressLineRequired);
+            }
+        }
+
+        private void ValidateOrganisationFields()
+        {
+            if (_viewModel.Status != Statuses.NATO)
+            {
+                ValidateOrganisationField();
+            }
+        }
+
+        /// <summary>
+        /// Validate the organisation field to make sure it is required.
+        /// </summary>
+        private void ValidateOrganisationField()
+        {
+            if (string.IsNullOrWhiteSpace(_viewModel.Organisation))
+            {
+                Result.AddFieldError(nameof(IAccessRequestViewModel.Organisation), ErrorOrganisationRequired);
             }
         }
 
