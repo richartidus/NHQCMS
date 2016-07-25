@@ -1,23 +1,20 @@
 ﻿@using Nato.Cms.Domain.Models.Enums
 @model Nato.Cms.App.Web.Models.Users.UserDetailsViewModel
 @{
-    ViewBag.Title = "Details";
+    ViewBag.Title = "User Details";
 }
 
-<h2>@ViewBag.Title</h2>
+<h2 class="inline-block">@ViewBag.Title</h2>
+@if (ViewBag.ShowEditButton != null)
+{
+    <a href="@Url.Action("Update", "User", new { id = Model.Id })" class="btn btn-default pull-right"><span class="glyphicon glyphicon-pencil"></span> Edit</a>
+}
 
 @if (TempData["UpdateSuccess"] != null)
 {
     <div class="alert alert-success" role="alert">
         <span class="glyphicon glyphicon-check"></span> Changes saved.
     </div>
-}
-
-<h3>User Information</h3>
-
-@if (ViewBag.ShowEditButton != null)
-{
-    <a href="@Url.Action("Update", "User", new { id = Model.Id })" class="btn btn-default"><span class="glyphicon glyphicon-pencil"></span> Edit</a>
 }
 
 <div class="row">

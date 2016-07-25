@@ -70,6 +70,7 @@
     <Compile Include="Enums\RankTitle.cs" />
     <Compile Include="Enums\Statuses.cs" />
     <Compile Include="Enums\SubStatuses.cs" />
+    <Compile Include="Extensions\RevisionStatusExtensions.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />
