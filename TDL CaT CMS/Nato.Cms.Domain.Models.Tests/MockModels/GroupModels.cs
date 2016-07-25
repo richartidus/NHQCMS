@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// </summary>
         /// <returns>Valid group model.</returns>
         /// <remarks>
-        /// Parameterless overload so sample capability teams can be lazy loaded and not cause.
+        /// Parameterless overload so sample capability teams can be lazy loaded and not cause errors.
         /// </remarks>
         public static CapabilityTeam GetValidCapabilityTeam()
         {
