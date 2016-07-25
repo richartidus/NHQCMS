@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Runs the validation logic and returns the result.
         /// </summary>
         /// <returns>Results of the validation.</returns>
-        public AccessRequestValidationResult Validate()
+        public override AccessRequestValidationResult Validate()
         {
             base.Validate();
             ValidateStatusFields();
@@ -168,9 +168,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             switch (_accessRequest.Status)
             {
-                case Statuses.Industry:
-                    ValidateTitleField();
-                    break;
                 case Statuses.National:
                     ValidateSubStatusField();
                     break;
@@ -178,9 +175,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     ValidateNationalityFieldIsNato();
                     ValidateOfficeSymbolField();
                     ValidateSubStatusField();
-                    break;
-                default:
-                    Result.AddFieldError(nameof(IAccessRequestViewModel.Status), ErrorStatusInvalid);
                     break;
             }
         }

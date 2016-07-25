@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Repositories;
+﻿using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -139,9 +140,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Runs the validation logic and returns the result.
         /// </summary>
         /// <returns>Results of the validation.</returns>
-        public AccessRequestValidationResult Validate()
+        public virtual AccessRequestValidationResult Validate()
         {
             ValidateAddressLineFields();
+            ValidateStatusFields();
             return Result;
         }
 
@@ -157,5 +159,30 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 Result.AddGlobalError(ErrorAddressLineRequired);
             }
         }
+
+        /// <summary>
+        /// Validates fields related to the choice of the Status field.
+        /// </summary>
+        private void ValidateStatusFields()
+        {
+            switch (_viewModel.Status)
+            {
+                case Statuses.Industry:
+                    ValidateTitleField();
+                    break;
+            }
+        }
+
+        /// <summary>
+        /// Validate the title field to make sure it is required.
+        /// </summary>
+        private void ValidateTitleField()
+        {
+            if (_viewModel.TitleId == null)
+            {
+                Result.AddFieldError(nameof(IAccessRequestViewModel.TitleId), ErrorTitleRequired);
+            }
+        }
+
     }
 }
