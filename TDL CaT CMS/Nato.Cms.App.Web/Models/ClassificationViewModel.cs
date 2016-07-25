@@ -15,12 +15,5 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         public string Name { get; set; }
-
-        /// <summary>
-        /// Whether items in the Classification can be transmitted over the internet.
-        /// </summary>
-        [Required]
-        [DisplayName("Internet Transmissible")]
-        public bool InternetTransmissible { get; set; }
     }
 }
