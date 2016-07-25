@@ -206,7 +206,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 default:
                     Result.AddFieldError(nameof(IUserDetailsViewModel.Status), ErrorStatusInvalid);
                     break;
-
             }
         }
 
@@ -324,7 +323,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     if (officeSymbol == null
                         || officeSymbol.NatoAgencies.Select(natoAgency => natoAgency.Id).Contains(_viewModel.OrganisationId.Value) == false)
                     {
-                    Result.AddFieldError(nameof(IUserDetailsViewModel.OfficeSymbolId), ErrorOfficeSymbolInvalid);
+                        Result.AddFieldError(nameof(IUserDetailsViewModel.OfficeSymbolId), ErrorOfficeSymbolInvalid);
                     }
                 }
             }
