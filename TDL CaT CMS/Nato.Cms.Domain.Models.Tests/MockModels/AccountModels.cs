@@ -24,6 +24,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// Gets an account mock which is considered to be valid in tests.
         /// </summary>
         /// <param name="role">Role that is to be associated to the user.</param>
+        /// <param name="validAccountId">The unique identifier for the account.</param>
         /// <returns>Mock account that is considered valid in tests.</returns>
         public static Mock<Account> GetValidAccountMock(AccountRole role = AccountRole.GroupManager, int validAccountId = 1)
         {
