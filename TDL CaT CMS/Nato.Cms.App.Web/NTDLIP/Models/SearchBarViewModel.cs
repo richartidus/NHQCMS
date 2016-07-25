@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public DateTime? SourceReleaseTo { get; set; }
 
         /// <summary>
-        /// Gets or sets the free text search value
+        /// Gets or sets the free text search value.
         /// </summary>
         [Display(Name = "Text Search")]
         public string SearchText { get; set; }
@@ -60,7 +60,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         public int? DataLinkServiceTo { get; set; }
 
         /// <summary>
-        /// Gets or sets the type of form submit
+        /// Gets or sets the type of form submit.
         /// </summary>
         public string Submit { get; set; }
     }
