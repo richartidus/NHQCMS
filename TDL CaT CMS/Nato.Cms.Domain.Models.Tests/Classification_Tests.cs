@@ -16,7 +16,6 @@ namespace Nato.Cms.Domain.Models.Tests
         public void ClassificationConstructor_Test()
         {
             var expectedName = "Unclassified";
-            var expectedTransmissible = true;
 
             var classification = new Classification(expectedName);
 
