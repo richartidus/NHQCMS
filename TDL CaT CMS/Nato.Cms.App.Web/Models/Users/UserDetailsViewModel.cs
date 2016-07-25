@@ -39,6 +39,8 @@ namespace Nato.Cms.App.Web.Models.Users
             FirstName = user.FirstName;
             Nationality = user.Nationality.Name;
             Position = user.Position;
+            OrganisationId = user.OrganisationId;
+            OfficeSymbolId = user.OfficeSymbol?.Id;
 
             Email = user.Email;
             AdditionalEmail = user.AdditionalEmail;
@@ -127,5 +129,15 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets a value indicating whether the user this object represents is the same as the logged in user.
         /// </summary>
         public bool IsCurrentUser { get; set; }
+
+        /// <summary>
+        /// Gets or sets the chosen office symbol.
+        /// </summary>
+        public int? OfficeSymbolId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the chosen organisation.
+        /// </summary>
+        public int? OrganisationId { get; set; }
     }
 }
