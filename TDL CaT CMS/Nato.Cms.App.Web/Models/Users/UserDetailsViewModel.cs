@@ -3,13 +3,14 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
     /// <summary>
     /// View model displaying details of a <see cref="User"/>.
     /// </summary>
-    public class UserDetailsViewModel : CommonUserViewModelProperties
+    public class UserDetailsViewModel : CommonUserViewModelProperties, IUserDetailsViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="UserDetailsViewModel"/> class.

@@ -154,7 +154,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// Checks to see if at least one of address line 1, 2 or 3 is filled in.
         /// </summary>
-        public void ValidateAddressLineFields()
+        private void ValidateAddressLineFields()
         {
             if (string.IsNullOrWhiteSpace(_viewModel.AddressLine1)
                && string.IsNullOrWhiteSpace(_viewModel.AddressLine2)

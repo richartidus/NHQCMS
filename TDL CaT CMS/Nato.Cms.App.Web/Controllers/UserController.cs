@@ -28,6 +28,7 @@ using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
 using User = Nato.Cms.Domain.Models.User;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -555,8 +556,13 @@ namespace Nato.Cms.App.Web.Controllers
         public override ActionResult Update(UserDetailsViewModel model)
         {
             var result = default(ActionResult);
+            var userRepository = GetRepository<User>();
+            var user = userRepository.Get(model.Id);
+            model.OrganisationId = user.OrganisationId;
 
-            if (ModelState.IsValid)
+            var validationResult = new UserDetailsValidator(model, UnitOfWork).Validate();
+
+            if (ModelState.IsValid && validationResult.IsValid)
             {
                 try
                 {
@@ -573,9 +579,6 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     else
                     {
-                        var userRepository = GetRepository<User>();
-                        var user = userRepository.Get(model.Id);
-
                         user = UpdateUser(user, model);
                         userRepository.Save(user);
 
@@ -592,7 +595,10 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                result = View("Update", model);
+                ModelState.AddModelError(
+                    string.Empty,
+                    "One or more fields have errors. Correct them and send the request again.");
+                result = PrepareUpdateView(model);
             }
 
             return result;
