@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             foreach (var document in Ac322Documents)
             {
                 var revision = document.NewRevision(
-                    new Classification("test classification", true),
+                    new Classification("test classification"),
                     new Releasability("Test Releasability"));
 
                 if (document.Id == 123)
