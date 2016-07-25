@@ -142,6 +142,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             ValidateAddressLineFields();
             ValidateStatusFields();
             ValidateOrganisationFields();
+
             return Result;
         }
 
@@ -158,6 +159,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
         }
 
+        /// <summary>
+        /// Validates organisation fields depending on if NATO was chosen or not.
+        /// </summary>
         private void ValidateOrganisationFields()
         {
             if (_viewModel.Status != Statuses.NATO)
