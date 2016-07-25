@@ -249,7 +249,7 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.Accounts = activeGroups.ToList();
 
                 var currentUser = GetCurrentUser();
-                if (currentUser.Id == viewModel.Id)
+                if (currentUser.Id == viewModel.Id || currentUser.SuperUser)
                 {
                     viewModel.IsCurrentUser = true;
                     ViewBag.ShowEditButton = true;
@@ -561,7 +561,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     // Check the current user is the one modifying their own details, or the super user.
-                    if (GetCurrentUser().Id != model.Id || GetCurrentUser().SuperUser)
+                    if (GetCurrentUser().Id != model.Id && GetCurrentUser().SuperUser == false)
                     {
                         var errorAlert = new ErrorAlertView
                         {
@@ -609,7 +609,7 @@ namespace Nato.Cms.App.Web.Controllers
             var result = default(ActionResult);
 
             // Check the current user is the one modifying their own details, or the super user.
-            if (GetCurrentUser().Id != id || GetCurrentUser().SuperUser)
+            if (GetCurrentUser().Id != id && GetCurrentUser().SuperUser == false)
             {
                 var errorAlert = new ErrorAlertView
                 {
