@@ -235,8 +235,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                CheckUserCanViewDetails(id);
-
                 var user = GetRepository<User>().Get(id);
 
                 var viewModel = new UserDetailsViewModel(user);
@@ -733,38 +731,6 @@ namespace Nato.Cms.App.Web.Controllers
         private static bool CheckCreationTokenFormat(string token)
         {
             return token != null && token.Length == CreationTokenLength;
-        }
-
-        /// <summary>
-        /// Checks to see if the current user can view the requested users details.
-        /// Throws an exception if the user is unauthorised, otherwise does nothing.
-        /// </summary>
-        /// <param name="requestedId">ID of the requested user.</param>
-        private void CheckUserCanViewDetails(int requestedId)
-        {
-            var currentUser = GetCurrentUser();
-
-            if (currentUser.Id == requestedId || currentUser.SuperUser)
-            {
-                return;
-            }
-
-            var currentUserAdminGroups = GetRepository<Account>().Get(
-                account =>
-                    account.Status == AccountStatus.Activated
-                    && account.User.Id == currentUser.Id
-                    && account.Role == AccountRole.GroupManager);
-
-            var requestedUser = GetRepository<User>().Get(requestedId);
-            var requestedUsersAccounts = GetRepository<Account>().Get(
-                account =>
-                    account.Status == AccountStatus.Activated
-                    && account.User.Id == requestedUser.Id);
-
-            if (!currentUserAdminGroups.Any(cu => requestedUsersAccounts.Any(ru => ru.Group.Id == cu.Group.Id)))
-            {
-                throw new UnauthorizedAccessException("Insufficient privileges to view this users details.");
-            }
         }
 
         /// <summary>
