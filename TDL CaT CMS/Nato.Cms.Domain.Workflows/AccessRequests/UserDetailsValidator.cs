@@ -217,10 +217,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     ValidateMilitaryServiceField();
                     break;
                 case null:
-                    Result.AddFieldError(nameof(IAccessRequestViewModel.SubStatus), ErrorSubstatusRequired);
+                    Result.AddFieldError(nameof(IUserDetailsViewModel.SubStatus), ErrorSubstatusRequired);
                     break;
                 default:
-                    Result.AddFieldError(nameof(IAccessRequestViewModel.SubStatus), ErrorSubstatusInvalid);
+                    Result.AddFieldError(nameof(IUserDetailsViewModel.SubStatus), ErrorSubstatusInvalid);
                     break;
             }
         }
@@ -232,7 +232,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             if (_viewModel.TitleId == null)
             {
-                Result.AddFieldError(nameof(IAccessRequestViewModel.TitleId), ErrorTitleRequired);
+                Result.AddFieldError(nameof(IUserDetailsViewModel.TitleId), ErrorTitleRequired);
             }
         }
 
@@ -250,12 +250,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 }
                 catch (EntityNotFoundException)
                 {
-                    Result.AddFieldError(nameof(IAccessRequestViewModel.MilitaryServiceId), ErrorMilitaryServiceNotExist);
+                    Result.AddFieldError(nameof(IUserDetailsViewModel.MilitaryServiceId), ErrorMilitaryServiceNotExist);
                 }
             }
             else
             {
-                Result.AddFieldError(nameof(IAccessRequestViewModel.MilitaryServiceId), ErrorMilitaryServiceRequired);
+                Result.AddFieldError(nameof(IUserDetailsViewModel.MilitaryServiceId), ErrorMilitaryServiceRequired);
             }
         }
 
@@ -268,14 +268,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             if (_viewModel.Status != Statuses.NATO
                 && _viewModel.NatoGradeId.HasValue)
             {
-                Result.AddFieldError(nameof(IAccessRequestViewModel.NatoGradeId), ErrorNatoGradeInvalid);
+                Result.AddFieldError(nameof(IUserDetailsViewModel.NatoGradeId), ErrorNatoGradeInvalid);
             }
 
             // When Status is NATO the NATO Grade is required. Add error if it is missing.
             else if (_viewModel.Status == Statuses.NATO
                 && _viewModel.NatoGradeId.HasValue == false)
             {
-                Result.AddFieldError(nameof(IAccessRequestViewModel.NatoGradeId), ErrorNatoGradeRequired);
+                Result.AddFieldError(nameof(IUserDetailsViewModel.NatoGradeId), ErrorNatoGradeRequired);
             }
 
             // NATO Grade is required and has been supplied if this is reached; validate the supplied value.
@@ -287,7 +287,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     .SingleOrDefault();
                 if (natoGrade == null || natoGrade.RankOrTitle != RankTitle.NatoGrade)
                 {
-                    Result.AddFieldError(nameof(IAccessRequestViewModel.NatoGradeId), ErrorNatoGradeInvalid);
+                    Result.AddFieldError(nameof(IUserDetailsViewModel.NatoGradeId), ErrorNatoGradeInvalid);
                 }
             }
         }
@@ -303,7 +303,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 if (_viewModel.OrganisationId.HasValue == false
                     || _viewModel.OrganisationId.Value == (int)NatoOrganisations.NHQC3S)
                 {
-                    Result.AddFieldError(nameof(IAccessRequestViewModel.OfficeSymbolId), ErrorOfficeSymbolInvalid);
+                    Result.AddFieldError(nameof(IUserDetailsViewModel.OfficeSymbolId), ErrorOfficeSymbolInvalid);
                 }
                 else
                 {
@@ -315,7 +315,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     if (officeSymbol == null
                         || officeSymbol.NatoAgencies.Select(natoAgency => natoAgency.Id).Contains(_viewModel.OrganisationId.Value) == false)
                     {
-                        Result.AddFieldError(nameof(IAccessRequestViewModel.OfficeSymbolId), ErrorOfficeSymbolInvalid);
+                    Result.AddFieldError(nameof(IUserDetailsViewModel.OfficeSymbolId), ErrorOfficeSymbolInvalid);
                     }
                 }
             }
@@ -328,7 +328,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             if (_viewModel.RankId == null)
             {
-                Result.AddFieldError(nameof(IAccessRequestViewModel.RankId), ErrorRankRequired);
+                Result.AddFieldError(nameof(IUserDetailsViewModel.RankId), ErrorRankRequired);
             }
         }
     }
