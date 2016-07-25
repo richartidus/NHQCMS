@@ -261,7 +261,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void UpdateActionValidationFailsReturnsUpdateViewWithModel_Test()
         {
-            var controller = new NatoBodyController(null, MockObject.Get<ISharePointWebService>());
+            var controller = new NatoBodyController(UnitOfWorkMocker.MockNatoBodySetup().Object,
+                MockObject.Get<ISharePointWebService>());
             controller.ModelState.AddModelError("Test", "Error");
             var result = controller.Update(AlliedCommandTransformationViewModel) as ViewResult;
 
