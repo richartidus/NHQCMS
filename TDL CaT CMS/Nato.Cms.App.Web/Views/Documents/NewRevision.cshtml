@@ -15,16 +15,15 @@
 
             <div class="form-group">
                 @Html.LabelFor(model => model.ClassificationId, new { @class = "control-label col-md-2" })
-                <div class="col-md-10">
+                <div class="col-md-3">
                     @Html.DropDownListFor(model => model.ClassificationId, Model.Classifications, string.Empty, new { @class = "form-control" })
                     @Html.ValidationMessageFor(model => model.ClassificationId)
                 </div>
             </div>
-
-            @Html.EditorFor(m => m.Releasability)
+            @Html.EditorFor(m => m.Releasability, new { htmlAttributes = new { @class = "col-md-3" } })
 
             <div class="form-group">
-                <div class="col-md-offset-2 col-md-10">
+                <div class="col-md-offset-2 col-md-3">
                     <input type="submit" value="Create" class="btn btn-primary"/>
                     @Html.ActionLink("Cancel", "Document", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
                 </div>
