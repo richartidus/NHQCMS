@@ -38,6 +38,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             ValidateStatusFields();
             ValidateOrganisationFields();
             ValidateEmailAddressNotUsed();
+
             return Result;
         }
 
@@ -168,13 +169,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         {
             switch (_accessRequest.Status)
             {
-                case Statuses.National:
-                    ValidateSubStatusField();
-                    break;
                 case Statuses.NATO:
                     ValidateNationalityFieldIsNato();
                     ValidateOfficeSymbolField();
-                    ValidateSubStatusField();
                     break;
             }
         }
@@ -228,63 +225,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Validates the sub status field and fields related to its value.
-        /// </summary>
-        private void ValidateSubStatusField()
-        {
-            switch (_accessRequest.SubStatus)
-            {
-                case SubStatuses.Civilian:
-                    ValidateNatoGradeField();
-                    break;
-                case SubStatuses.Military:
-                    ValidateMilitaryServiceField();
-                    ValidateRankField();
-                    break;
-                case null:
-                    Result.AddFieldError(nameof(IAccessRequestViewModel.SubStatus), ErrorSubstatusRequired);
-                    break;
-                default:
-                    Result.AddFieldError(nameof(IAccessRequestViewModel.SubStatus), ErrorSubstatusInvalid);
-                    break;
-            }
-        }
-
-        /// <summary>
-        /// Validate the military service field to make sure it is required.
-        /// </summary>
-        private void ValidateMilitaryServiceField()
-        {
-            if (_accessRequest.MilitaryServiceId.HasValue)
-            {
-                var repo = UnitOfWork.GetRepository<MilitaryService>();
-                try
-                {
-                    repo.Get(_accessRequest.MilitaryServiceId.Value);
-                }
-                catch (EntityNotFoundException)
-                {
-                    Result.AddFieldError(nameof(IAccessRequestViewModel.MilitaryServiceId), ErrorMilitaryServiceNotExist);
-                }
-            }
-            else
-            {
-                Result.AddFieldError(nameof(IAccessRequestViewModel.MilitaryServiceId), ErrorMilitaryServiceRequired);
-            }
-        }
-
-        /// <summary>
-        /// Validate the rank field to make sure it is required.
-        /// </summary>
-        private void ValidateRankField()
-        {
-            if (_accessRequest.RankId == null)
-            {
-                Result.AddFieldError(nameof(IAccessRequestViewModel.RankId), ErrorRankRequired);
-            }
-        }
-
-        /// <summary>
         /// Validate the title field to make sure it is required.
         /// </summary>
         private void ValidateTitleField()
@@ -292,39 +232,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             if (_accessRequest.TitleId == null)
             {
                 Result.AddFieldError(nameof(IAccessRequestViewModel.TitleId), ErrorTitleRequired);
-            }
-        }
-
-        /// <summary>
-        /// Validate the NATO Grade field to make sure it is required.
-        /// </summary>
-        private void ValidateNatoGradeField()
-        {
-            // NATO Grade should only be set if Status is NATO. Add error if it is set for non-NATO requests.
-            if (_accessRequest.Status != Statuses.NATO
-                && _accessRequest.NatoGradeId.HasValue)
-            {
-                Result.AddFieldError(nameof(IAccessRequestViewModel.NatoGradeId), ErrorNatoGradeInvalid);
-            }
-
-            // When Status is NATO the NATO Grade is required. Add error if it is missing.
-            else if (_accessRequest.Status == Statuses.NATO
-                && _accessRequest.NatoGradeId.HasValue == false)
-            {
-                Result.AddFieldError(nameof(IAccessRequestViewModel.NatoGradeId), ErrorNatoGradeRequired);
-            }
-
-            // NATO Grade is required and has been supplied if this is reached; validate the supplied value.
-            else if (_accessRequest.Status == Statuses.NATO)
-            {
-                var natoGrade = UnitOfWork
-                    .GetRepository<NatoRankTitle>()
-                    .Get(natoRankTitle => natoRankTitle.Id == _accessRequest.NatoGradeId.Value)
-                    .SingleOrDefault();
-                if (natoGrade == null || natoGrade.RankOrTitle != RankTitle.NatoGrade)
-                {
-                    Result.AddFieldError(nameof(IAccessRequestViewModel.NatoGradeId), ErrorNatoGradeInvalid);
-                }
             }
         }
     }

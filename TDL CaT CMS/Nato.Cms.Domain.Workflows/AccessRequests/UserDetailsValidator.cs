@@ -1,5 +1,7 @@
-﻿using Nato.Cms.Domain.Models.Enums;
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
+using System.Linq;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -175,12 +177,26 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
         }
 
-        private void ValidateSubStatusField()
+        /// <summary>
+        /// Validates the sub status field and fields related to its value.
+        /// </summary>
+        public void ValidateSubStatusField()
         {
             switch (_viewModel.SubStatus)
             {
                 case SubStatuses.Civilian:
                     ValidateTitleField();
+                    ValidateNatoGradeField();
+                    break;
+                case SubStatuses.Military:
+                    ValidateRankField();
+                    ValidateMilitaryServiceField();
+                    break;
+                case null:
+                    Result.AddFieldError(nameof(IAccessRequestViewModel.SubStatus), ErrorSubstatusRequired);
+                    break;
+                default:
+                    Result.AddFieldError(nameof(IAccessRequestViewModel.SubStatus), ErrorSubstatusInvalid);
                     break;
             }
         }
@@ -196,5 +212,71 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             }
         }
 
+        /// <summary>
+        /// Validate the military service field to make sure it is required.
+        /// </summary>
+        private void ValidateMilitaryServiceField()
+        {
+            if (_viewModel.MilitaryServiceId.HasValue)
+            {
+                var repo = UnitOfWork.GetRepository<MilitaryService>();
+                try
+                {
+                    repo.Get(_viewModel.MilitaryServiceId.Value);
+                }
+                catch (EntityNotFoundException)
+                {
+                    Result.AddFieldError(nameof(IAccessRequestViewModel.MilitaryServiceId), ErrorMilitaryServiceNotExist);
+                }
+            }
+            else
+            {
+                Result.AddFieldError(nameof(IAccessRequestViewModel.MilitaryServiceId), ErrorMilitaryServiceRequired);
+            }
+        }
+
+        /// <summary>
+        /// Validate the NATO Grade field to make sure it is required.
+        /// </summary>
+        private void ValidateNatoGradeField()
+        {
+            // NATO Grade should only be set if Status is NATO. Add error if it is set for non-NATO requests.
+            if (_viewModel.Status != Statuses.NATO
+                && _viewModel.NatoGradeId.HasValue)
+            {
+                Result.AddFieldError(nameof(IAccessRequestViewModel.NatoGradeId), ErrorNatoGradeInvalid);
+            }
+
+            // When Status is NATO the NATO Grade is required. Add error if it is missing.
+            else if (_viewModel.Status == Statuses.NATO
+                && _viewModel.NatoGradeId.HasValue == false)
+            {
+                Result.AddFieldError(nameof(IAccessRequestViewModel.NatoGradeId), ErrorNatoGradeRequired);
+            }
+
+            // NATO Grade is required and has been supplied if this is reached; validate the supplied value.
+            else if (_viewModel.Status == Statuses.NATO)
+            {
+                var natoGrade = UnitOfWork
+                    .GetRepository<NatoRankTitle>()
+                    .Get(natoRankTitle => natoRankTitle.Id == _viewModel.NatoGradeId.Value)
+                    .SingleOrDefault();
+                if (natoGrade == null || natoGrade.RankOrTitle != RankTitle.NatoGrade)
+                {
+                    Result.AddFieldError(nameof(IAccessRequestViewModel.NatoGradeId), ErrorNatoGradeInvalid);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Validate the rank field to make sure it is required.
+        /// </summary>
+        private void ValidateRankField()
+        {
+            if (_viewModel.RankId == null)
+            {
+                Result.AddFieldError(nameof(IAccessRequestViewModel.RankId), ErrorRankRequired);
+            }
+        }
     }
 }
