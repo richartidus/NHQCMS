@@ -56,42 +56,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             Assert.AreEqual(result.ViewName, UPDATE_VIEW_NAME);
         }
 
-        // TODO: Reinstate this test when the SharePoint context can be fully mocked (update method calls SP to update email address).
-        ///// <summary>
-        ///// Makes sure the Update method redirects to the user details page on success.
-        ///// </summary>
-        // [TestMethod]
-        // public void UpdatePostAction_ValidModel_Test()
-        // {
-        // var model = new UserViewModel
-        // {
-        // Id = 1,
-        // LastName = "Bobbington",
-        // FirstName = "Bob",
-        // RankId = 1,
-        // Organisation = "Bobs Organisation",
-        // Position = "Some Amazing Job Title",
-        // Phone = "12343434334",
-        // NationId = 1,
-        // Status = User.Statuses.Industry,
-        // AddressLine1 = "NATO HQ",
-        // AddressLine3 = "Boulevard Leopold III",
-        // City = "Brussels",
-        // ZipCode = "B-1110",
-        // State = "Brussels",
-        // CountryId = 1,
-        // Email = "a@a.com"
-        // };
-
-        // var controller = GetControllerWithMockRepos();
-        // var result = controller.Update(model) as RedirectToRouteResult;
-
-        // Assert.IsNotNull(result);
-        // Assert.AreEqual("Details", result.RouteValues["action"]);
-        // Assert.AreEqual("User", result.RouteValues["controller"]);
-        // Assert.AreEqual(model.Id, result.RouteValues["id"]);
-        // }
-
         /// <summary>
         /// Gets a new User controller using mocked repos and services.
         /// </summary>
