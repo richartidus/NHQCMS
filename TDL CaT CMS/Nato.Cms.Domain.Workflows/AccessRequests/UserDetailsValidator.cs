@@ -65,11 +65,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorSupportStaffRequired = "Support Staff is required.";
 
         /// <summary>
-        /// Error shown when Status is not a valid value.
-        /// </summary>
-        public const string ErrorStatusInvalid = "Status is invalid.";
-
-        /// <summary>
         /// Error shown when Sub Status is not a valid value.
         /// </summary>
         public const string ErrorSubstatusInvalid = "Sub Status is invalid.";
