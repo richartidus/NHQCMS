@@ -107,6 +107,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorOfficeSymbolInvalid = "Office Symbol is invalid.";
 
         /// <summary>
+        /// Error shown when Status is not a valid value.
+        /// </summary>
+        public const string ErrorStatusInvalid = "Status is invalid.";
+
+        /// <summary>
         /// View model to validate.
         /// </summary>
         private readonly IUserDetailsViewModel _viewModel;
@@ -198,6 +203,10 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     ValidateSubStatusField();
                     ValidateOfficeSymbolField();
                     break;
+                default:
+                    Result.AddFieldError(nameof(IUserDetailsViewModel.Status), ErrorStatusInvalid);
+                    break;
+
             }
         }
 
