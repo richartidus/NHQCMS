@@ -40,13 +40,13 @@ namespace Nato.Cms.Domain.Models.Tests
                 new CapabilityTeam("test"));
 
             var revision = newDocument.NewRevision(
-                new Classification("Test Classification", true),
+                new Classification("Test Classification"),
                 new Releasability("Test Releasability"));
 
             revision = new Revision(
                 It.IsAny<int>(),
                 meeting,
-                new Classification("test", true),
+                new Classification("test"),
                 new Releasability("Test Releasability"),
                 It.IsAny<Document>(),
                 It.IsAny<int>());

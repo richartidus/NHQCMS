@@ -340,9 +340,9 @@ namespace Nato.Cms.Domain.Services.Tests
         {
             var document = new Paper("13232323232", DocumentOwnerModels.GetValidNatoBody(1), DocumentTypeModels.GetValidWorkingPaperDocumentType(), 1);
             var meeting = new Meeting(1, new DateTime(1999, 2, 1), new DateTime(2000, 2, 3), GroupModels.GetValidCapabilityTeam());
-            document.NewRevision(meeting, new Classification("New Classification", false, 1), ReleasabilityModels.GetValidReleasability());
+            document.NewRevision(meeting, new Classification("New Classification", 1), ReleasabilityModels.GetValidReleasability());
             document.Draft.SetToApproved(DateTime.UtcNow);
-            document.NewRevision(meeting, new Classification("New Classification", false, 1), ReleasabilityModels.GetValidReleasability());
+            document.NewRevision(meeting, new Classification("New Classification", 1), ReleasabilityModels.GetValidReleasability());
 
             return document;
         }

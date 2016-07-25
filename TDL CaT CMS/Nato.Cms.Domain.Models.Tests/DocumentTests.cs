@@ -45,7 +45,7 @@ namespace Nato.Cms.Domain.Models.Tests
             DocumentsUnderTest = new List<Tuple<Document, string>>();
             Group = new CapabilityTeam("TDL CaT", 1);
             Meeting = new Meeting(13, DateTime.Now, DateTime.Now.AddDays(1), Group, 1);
-            Classification = new Classification("Unclassified", true, 1);
+            Classification = new Classification("Unclassified", 1);
             Releasability = new Releasability("NATO", 1);
         }
 
