@@ -21,9 +21,6 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
                     "Index",
                     new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }))
                 .HasMaxLength(60);
-
-            Property(classification => classification.InternetTransmissible)
-                .IsRequired();
         }
     }
 }
