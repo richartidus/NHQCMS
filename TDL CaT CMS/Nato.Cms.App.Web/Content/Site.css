@@ -542,5 +542,6 @@ div.checkbox label {
 }
 
 input[type=file] {
+    /* Make file inputs same width as all other inputs. */
     width: 100%;
 }
