@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <returns>Results of the validation.</returns>
         public AccessRequestValidationResult Validate()
         {
-            ValidateAddressLineFields();
+            base.Validate();
             ValidateStatusFields();
             ValidateOrganisationFields();
             ValidateEmailAddressNotUsed();
@@ -78,19 +78,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 {
                     Result.AddFieldError(nameof(IAccessRequestViewModel.Email), ErrorEmailAlreadyTaken);
                 }
-            }
-        }
-
-        /// <summary>
-        /// Checks to see if at least one of address line 1, 2 or 3 is filled in.
-        /// </summary>
-        private void ValidateAddressLineFields()
-        {
-            if (string.IsNullOrWhiteSpace(_accessRequest.AddressLine1)
-                && string.IsNullOrWhiteSpace(_accessRequest.AddressLine2)
-                && string.IsNullOrWhiteSpace(_accessRequest.AddressLine3))
-            {
-                Result.AddGlobalError(ErrorAddressLineRequired);
             }
         }
 

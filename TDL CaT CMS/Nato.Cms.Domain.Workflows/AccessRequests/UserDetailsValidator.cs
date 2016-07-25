@@ -9,18 +9,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     {
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="UserDetailsValidator"/> class.
-        /// </summary>
-        /// <param name="viewModel">The user details to be validated.</param>
-        /// <param name="unitOfWork">Unit of work this validator will use to make checks in the database</param>
-        public UserDetailsValidator(IUserDetailsViewModel viewModel, UnitOfWork unitOfWork)
-        {
-            _viewModel = viewModel;
-            Result = new AccessRequestValidationResult();
-            UnitOfWork = unitOfWork;
-        }
-
-        /// <summary>
         /// Error shown when all address line fields are left blank.
         /// </summary>
         public const string ErrorAddressLineRequired = "At least one address line is required.";
@@ -36,12 +24,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         public const string ErrorTitleRequired = "Title is required.";
 
         /// <summary>
-        /// Error shown when <see cref="IAccessRequestViewModel.NatoGradeId"/> is required but not selected.
+        /// Error shown when <see cref="IUserDetailsViewModel.NatoGradeId"/> is required but not selected.
         /// </summary>
         public const string ErrorNatoGradeRequired = "NATO Grade is required.";
 
         /// <summary>
-        /// Error shown when <see cref="IAccessRequestViewModel.NatoGradeId"/> is provided but is invalid.
+        /// Error shown when <see cref="IUserDetailsViewModel.NatoGradeId"/> is provided but is invalid.
         /// </summary>
         public const string ErrorNatoGradeInvalid = "NATO Grade is invalid.";
 
@@ -126,6 +114,18 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         private readonly IUserDetailsViewModel _viewModel;
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="UserDetailsValidator"/> class.
+        /// </summary>
+        /// <param name="viewModel">The user details to be validated.</param>
+        /// <param name="unitOfWork">Unit of work this validator will use to make checks in the database</param>
+        public UserDetailsValidator(IUserDetailsViewModel viewModel, UnitOfWork unitOfWork)
+        {
+            _viewModel = viewModel;
+            Result = new AccessRequestValidationResult();
+            UnitOfWork = unitOfWork;
+        }
+
+        /// <summary>
         /// Gets the result of the validation.
         /// </summary>
         protected AccessRequestValidationResult Result { get; private set; }
@@ -134,5 +134,28 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets the unit of Work used for database interaction.
         /// </summary>
         protected UnitOfWork UnitOfWork { get; private set; }
+
+        /// <summary>
+        /// Runs the validation logic and returns the result.
+        /// </summary>
+        /// <returns>Results of the validation.</returns>
+        public AccessRequestValidationResult Validate()
+        {
+            ValidateAddressLineFields();
+            return Result;
+        }
+
+        /// <summary>
+        /// Checks to see if at least one of address line 1, 2 or 3 is filled in.
+        /// </summary>
+        public void ValidateAddressLineFields()
+        {
+            if (string.IsNullOrWhiteSpace(_viewModel.AddressLine1)
+               && string.IsNullOrWhiteSpace(_viewModel.AddressLine2)
+               && string.IsNullOrWhiteSpace(_viewModel.AddressLine3))
+            {
+                Result.AddGlobalError(ErrorAddressLineRequired);
+            }
+        }
     }
 }
