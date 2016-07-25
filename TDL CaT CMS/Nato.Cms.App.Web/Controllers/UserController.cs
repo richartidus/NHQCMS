@@ -249,7 +249,7 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.Accounts = activeGroups.ToList();
 
                 var currentUser = GetCurrentUser();
-                if (currentUser.Id == viewModel.Id)
+                if (currentUser.Id == viewModel.Id || currentUser.SuperUser)
                 {
                     viewModel.IsCurrentUser = true;
                     ViewBag.ShowEditButton = true;
