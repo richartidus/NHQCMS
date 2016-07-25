@@ -1018,10 +1018,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> updates pending <see cref="AccountRole.HeadOfDelegation"/> accounts.
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> updates pending <see cref="AccountRole.User"/> and <see cref="AccountRole.HeadOfDelegation"/> accounts.
         /// </summary>
         [TestMethod]
-        public void Activate_ValidActivator_UpdatesPendingHeadOfDelegation()
+        public void Activate_ValidActivator_UpdatesPendingUserHeadOfDelegation()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
@@ -1039,6 +1039,8 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountGroupManager = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.GroupManager, 1);
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
             accountHeadOfDelegation.Status = AccountStatus.AwaitingActivation;
+            var accountUser = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.User, 3);
+            accountUser.Status = AccountStatus.AwaitingApproval;
 
             var accessRequest = GetSampleAccessRequestNational();
 
@@ -1049,9 +1051,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             // Assert.
             Assert.AreEqual(AccountStatus.AwaitingApproval, accountHeadOfDelegation.Status);
-            Assert.AreEqual(2, mockWorkflow.MailSentList.Count());
+            Assert.AreEqual(AccountStatus.AwaitingApproval, accountUser.Status);
+            Assert.AreEqual(3, mockWorkflow.MailSentList.Count());
             Assert.IsFalse(mockWorkflow.MailSentList.Contains(accountHeadOfDelegation.User.Email));
             Assert.IsFalse(mockWorkflow.MailSentList.Contains(accountGroupManager.User.Email));
+            Assert.IsFalse(mockWorkflow.MailSentList.Contains(accountUser.User.Email));
         }
 
         /// <summary>
