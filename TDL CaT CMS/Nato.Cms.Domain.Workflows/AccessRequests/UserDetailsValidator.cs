@@ -172,15 +172,15 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                     break;
                 case Statuses.NATO:
                     ValidateSubStatusField();
+                    ValidateOfficeSymbolField();
                     break;
-
             }
         }
 
         /// <summary>
         /// Validates the sub status field and fields related to its value.
         /// </summary>
-        public void ValidateSubStatusField()
+        private void ValidateSubStatusField()
         {
             switch (_viewModel.SubStatus)
             {
@@ -264,6 +264,35 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
                 if (natoGrade == null || natoGrade.RankOrTitle != RankTitle.NatoGrade)
                 {
                     Result.AddFieldError(nameof(IAccessRequestViewModel.NatoGradeId), ErrorNatoGradeInvalid);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Validates the state of the Office Symbol field.
+        /// </summary>
+        private void ValidateOfficeSymbolField()
+        {
+            if (_viewModel.OfficeSymbolId.HasValue)
+            {
+                // An office symbol cannot be selected if an agency has not been chosen.
+                if (_viewModel.OrganisationId.HasValue == false
+                    || _viewModel.OrganisationId.Value == (int)NatoOrganisations.NHQC3S)
+                {
+                    Result.AddFieldError(nameof(IAccessRequestViewModel.OfficeSymbolId), ErrorOfficeSymbolInvalid);
+                }
+                else
+                {
+                    var officeSymbol = UnitOfWork
+                        .GetRepository<OfficeSymbol>()
+                        .Get()
+                        .SingleOrDefault(symbol => symbol.Id == _viewModel.OfficeSymbolId.Value);
+
+                    if (officeSymbol == null
+                        || officeSymbol.NatoAgencies.Select(natoAgency => natoAgency.Id).Contains(_viewModel.OrganisationId.Value) == false)
+                    {
+                        Result.AddFieldError(nameof(IAccessRequestViewModel.OfficeSymbolId), ErrorOfficeSymbolInvalid);
+                    }
                 }
             }
         }

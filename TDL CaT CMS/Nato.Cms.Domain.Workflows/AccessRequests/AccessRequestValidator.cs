@@ -171,37 +171,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             {
                 case Statuses.NATO:
                     ValidateNationalityFieldIsNato();
-                    ValidateOfficeSymbolField();
                     break;
-            }
-        }
-
-        /// <summary>
-        /// Validates the state of the Office Symbol field.
-        /// </summary>
-        private void ValidateOfficeSymbolField()
-        {
-            if (_accessRequest.OfficeSymbolId.HasValue)
-            {
-                // An office symbol cannot be selected if an agency has not been chosen.
-                if (_accessRequest.OrganisationId.HasValue == false
-                    || _accessRequest.OrganisationId.Value == (int)NatoOrganisations.NHQC3S)
-                {
-                    Result.AddFieldError(nameof(IAccessRequestViewModel.OfficeSymbolId), ErrorOfficeSymbolInvalid);
-                }
-                else
-                {
-                    var officeSymbol = UnitOfWork
-                        .GetRepository<OfficeSymbol>()
-                        .Get()
-                        .SingleOrDefault(symbol => symbol.Id == _accessRequest.OfficeSymbolId.Value);
-
-                    if (officeSymbol == null
-                        || officeSymbol.NatoAgencies.Select(natoAgency => natoAgency.Id).Contains(_accessRequest.OrganisationId.Value) == false)
-                    {
-                        Result.AddFieldError(nameof(IAccessRequestViewModel.OfficeSymbolId), ErrorOfficeSymbolInvalid);
-                    }
-                }
             }
         }
 
@@ -221,17 +191,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
             else
             {
                 Result.AddFieldError(nameof(IAccessRequestViewModel.NationId), ErrorNonNatoCommunity);
-            }
-        }
-
-        /// <summary>
-        /// Validate the title field to make sure it is required.
-        /// </summary>
-        private void ValidateTitleField()
-        {
-            if (_accessRequest.TitleId == null)
-            {
-                Result.AddFieldError(nameof(IAccessRequestViewModel.TitleId), ErrorTitleRequired);
             }
         }
     }

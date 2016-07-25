@@ -59,6 +59,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         string Organisation { get; set; }
 
         /// <summary>
+        /// Gets or sets the Database ID of the NATO Organisation the request is for.
+        /// </summary>
+        int? OrganisationId { get; set; }
+
+        /// <summary>
         /// Gets or sets the Users phone number.
         /// </summary>
         string Phone { get; set; }

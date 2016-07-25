@@ -9,11 +9,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     public interface IAccessRequestViewModel : IUserDetailsViewModel
     {
         /// <summary>
-        /// Gets or sets the Database ID of the NATO Organisation the request is for.
-        /// </summary>
-        int? OrganisationId { get; set; }
-
-        /// <summary>
         /// Gets or sets the Database ID of the Support Staff group the request is for.
         /// </summary>
         int? AssociatedBodyId { get; set; }
