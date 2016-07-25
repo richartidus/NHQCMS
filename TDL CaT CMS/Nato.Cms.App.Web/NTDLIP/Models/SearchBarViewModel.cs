@@ -1,5 +1,5 @@
 ﻿using System;
-using System.ComponentModel.DataAnnotations;
+using System.ComponentModel;
 using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.NTDLIP.Models
@@ -22,13 +22,13 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the Id of the selected nation.
         /// </summary>
-        [Display(Name = "Nation")]
+        [DisplayName("Nation")]
         public int? NationId { get; set; }
 
         /// <summary>
         /// Gets or sets the Id of the data link to use.
         /// </summary>
-        [Display(Name = "Data Link")]
+        [DisplayName("Data Link")]
         public int? DataLinkId { get; set; }
 
         /// <summary>
@@ -44,7 +44,7 @@ namespace Nato.Cms.App.Web.NTDLIP.Models
         /// <summary>
         /// Gets or sets the free text search value.
         /// </summary>
-        [Display(Name = "Text Search")]
+        [DisplayName("Text Search")]
         public string SearchText { get; set; }
 
         /// <summary>
