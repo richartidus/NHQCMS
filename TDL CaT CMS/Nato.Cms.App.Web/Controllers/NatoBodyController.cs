@@ -247,7 +247,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             var natoBodiesWithNames = _natoBodyRepository
                 .Get(documentOwner => documentOwner.Name == viewModel.Name
-                && documentOwner.Id != viewModel.Id);
+                    && documentOwner.Id != viewModel.Id);
 
             if (natoBodiesWithAbbreviations.Any())
             {
