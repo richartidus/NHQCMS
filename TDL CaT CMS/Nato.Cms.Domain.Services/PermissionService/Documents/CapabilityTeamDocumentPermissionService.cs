@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.PermissionService.Documents
         /// <returns>Group account for the user this service is for and for the group the document is for.</returns>
         protected override Account GetUserGroupAccountForDocument(Document document)
         {
-            return document.SubmittedTo().GetAccountForUser(User);
+            return document.SubmittedTo().GetAccount(User);
         }
 
         protected override bool CanViewDraftOfDocument(Document documentWithDraft)

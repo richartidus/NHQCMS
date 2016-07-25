@@ -4,7 +4,6 @@ using System.Linq;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.UrlService;
 
@@ -432,7 +431,7 @@ namespace Nato.Cms.Domain.Services
                 account =>
                     account.Group.Id == associatedGroup.Id
                     && account.Status == AccountStatus.Activated
-                    && account.Role.IsHeadOfDelegation())
+                    && account.Role == AccountRole.HeadOfDelegation)
                 .Select(account => account.User).ToList();
 
             return usersInGroup;

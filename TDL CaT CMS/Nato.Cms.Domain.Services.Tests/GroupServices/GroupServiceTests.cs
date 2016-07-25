@@ -215,7 +215,7 @@ namespace Nato.Cms.Domain.Services.Tests.GroupServices
         [TestMethod]
         public void GetInactiveGroups_ReturnsArchivedOnly()
         {
-            var expectedGroup = GroupModels.GetValidCapabilityTeam(2);
+            var expectedGroup = GroupModels.GetValidCapabilityTeamMock(2).Object;
             expectedGroup.Archived = true;
             var sampleGroups = new[]
             {

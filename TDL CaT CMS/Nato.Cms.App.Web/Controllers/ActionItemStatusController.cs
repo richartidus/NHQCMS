@@ -603,7 +603,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="group">Value of <see cref="GetGroupForMeeting"/>.</param>
         private void IsUserHeadOfDelegation(User currentUser, Group group)
         {
-            if (group.UserHasRoleInGroup(currentUser, AccountRole.HeadOfDelegation))
+            if (group.IsActiveWithRole(currentUser, AccountRole.HeadOfDelegation))
             {
                 IsHeadOfDelegation = true;
                 DocumentOwner = currentUser.GetParticipatingEntity();

@@ -78,12 +78,12 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="AccessRequests\AccessRequestIndustryWorkflow_Tests.cs" />
-    <Compile Include="AccessRequests\AccessRequestNatoBodyWorkflowTests.cs" />
-    <Compile Include="AccessRequests\AccessRequestNatoAgencyWorkflowTests.cs" />
-    <Compile Include="AccessRequests\AccessRequestNhqc3sWorkflowTests.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestIndustryWorkflowTests.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestNatoBodyWorkflowTests.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestNatoAgencyWorkflowTests.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestNhqc3sWorkflowTests.cs" />
     <Compile Include="AccessRequests\AccessRequestTestShared.cs" />
-    <Compile Include="AccessRequests\AccessRequestNationalWorkflow_Tests.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestNationalWorkflowTests.cs" />
     <Compile Include="AccessRequests\AllowedRolesBuilderTests.cs" />
     <Compile Include="AccessRequests\WorkflowWithMockedRepos.cs" />
     <Compile Include="Mocks\MockObject.cs" />
@@ -91,7 +91,7 @@
     <Compile Include="Mocks\UnitOfWorkMockExtensions.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="AccessRequests\AccessRequestValidationResult_Tests.cs" />
-    <Compile Include="AccessRequests\AccessRequestFactory_Tests.cs" />
+    <Compile Include="AccessRequests\Workflows\AccessRequestFactoryTests.cs" />
     <Compile Include="AccessRequests\AccessRequestValidatorTests.cs" />
   </ItemGroup>
   <ItemGroup>

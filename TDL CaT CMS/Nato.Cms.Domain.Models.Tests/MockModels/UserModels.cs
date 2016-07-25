@@ -1,4 +1,5 @@
-﻿using Nato.Cms.Domain.Models.Enums;
+﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
@@ -16,8 +17,9 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         /// Gets a user to be considered valid in tests.
         /// </summary>
         /// <param name="id">Database ID for the sample user.</param>
+        /// <param name="accounts">Accounts to add to the sample user.</param>
         /// <returns>Valid user.</returns>
-        public static User GetValidUser(int id = ValidUserId)
+        public static User GetValidUser(int id, ICollection<Account> accounts)
         {
             return new User(id)
             {
@@ -38,8 +40,30 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
                 NatoRankTitle = NatoRankTitleModels.GetValidTitle(),
                 Status = Statuses.Industry,
                 MilitaryService = MilitaryServiceModel.GetValidMilitaryService(),
-                OfficeSymbol = OfficeSymbolModels.GetValidOfficeSymbol()
+                OfficeSymbol = OfficeSymbolModels.GetValidOfficeSymbol(),
+                Accounts = accounts
             };
+        }
+
+        /// <summary>
+        /// Gets a user to be considered valid in tests.
+        /// </summary>
+        /// <returns>Valid user.</returns>
+        public static User GetValidUser()
+        {
+            return GetValidUser(ValidUserId, new List<Account>());
+        }
+
+        /// <summary>
+        /// Gets a super user to be considered valid in tests.
+        /// </summary>
+        /// <returns>Valid super user.</returns>
+        public static User GetValidSuperUser()
+        {
+            var user = GetValidUser(ValidUserId, new List<Account>());
+            user.SuperUser = true;
+            user.Email = "super.user@nato.systems.ltd";
+            return user;
         }
     }
 }

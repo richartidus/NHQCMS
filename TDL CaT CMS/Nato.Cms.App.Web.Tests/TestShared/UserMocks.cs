@@ -20,15 +20,18 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// Gets a mock group repository with a mocked group in it.
         /// </summary>
         /// <param name="includeUserInGroup">Whether the mock group should include a mock account.</param>
+        /// <param name="accountRole">The <see cref="AccountRole"/> to use.</param>
+        /// <param name="accountId">The account identifier to use.</param>
         /// <returns>Mock group repository containing a mocked group.</returns>
         public static Mock<GenericRepository<Group>> GetMockGroupRepoWithGroup(
             bool includeUserInGroup,
-            AccountRole accountRole = AccountRole.GroupManager)
+            AccountRole accountRole = AccountRole.GroupManager,
+            int accountId = 1)
         {
             var mockGroup = GetMockGroup();
             if (includeUserInGroup)
             {
-                mockGroup.Accounts.Add(GetMockAccount(accountRole));
+                mockGroup.Accounts.Add(GetMockAccount(accountRole, accountId));
             }
 
             var mockGroupRepo = new Mock<GenericRepository<Group>> { DefaultValue = DefaultValue.Mock };
@@ -83,9 +86,10 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// </summary>
         /// <returns>Mock user with same ASP GUID as the mock membership user.</returns>
         /// <param name="status">Status of the mock user.</param>
-        public static User GetMockUser(Statuses status = Statuses.Industry)
+        /// <param name="userId">The user identifier to use.</param>
+        public static User GetMockUser(Statuses status = Statuses.Industry, int userId = 1)
         {
-            var mockUser = new User(1)
+            var mockUser = new User(userId)
             {
                 LastName = "Smith",
                 FirstName = "John",
@@ -108,12 +112,14 @@ namespace Nato.Cms.App.Web.Tests.TestShared
         /// <summary>
         /// Gets a mock account.
         /// </summary>
+        /// <param name="mockRole">The <see cref="AccountRole"/> to use.</param>
+        /// <param name="accountId">The account identifier to use.</param>
         /// <returns>Mock account for a mock user.</returns>
-        public static Account GetMockAccount(AccountRole mockRole = AccountRole.GroupManager)
+        public static Account GetMockAccount(AccountRole mockRole = AccountRole.GroupManager, int accountId = 1)
         {
-            var mockAccount = new Account(1)
+            var mockAccount = new Account(accountId)
             {
-                User = GetMockUser(),
+                User = GetMockUser(Statuses.Industry, accountId),
                 Approved = true,
                 Status = AccountStatus.Activated,
                 Role = mockRole
