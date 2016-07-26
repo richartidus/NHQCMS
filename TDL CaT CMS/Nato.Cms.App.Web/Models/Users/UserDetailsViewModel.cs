@@ -139,5 +139,21 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the chosen organisation.
         /// </summary>
         public int? OrganisationId { get; set; }
+
+        /// <summary>
+        /// Return an update request, containing existing details for the user.
+        /// </summary>
+        /// <param name="user">User to retrieve existing details from.</param>
+        /// <returns>An update request, containing existing details for the user.</returns>
+        public IUserDetailsViewModel ToUpdateRequest(User user)
+        {
+            OrganisationId = user.OrganisationId;
+            Status = user.Status;
+            Email = user.Email;
+            Nationality = user.Nationality.Name;
+            OfficeSymbolId = user.OfficeSymbol?.Id;
+
+            return this;
+        }
     }
 }
