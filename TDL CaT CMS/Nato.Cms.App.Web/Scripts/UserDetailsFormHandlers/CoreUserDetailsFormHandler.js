@@ -135,7 +135,7 @@ CoreUserDetailsFormHandler.prototype.onSubStatusChange = function () {
 
             // Only show NATO Grade input if Status is NATO.
             var selectedStatus = inputHelpers.getValueAsInt(this.inputFields.status);
-            if (selectedStatus === Enum.Statuses.NATO) {
+            if (selectedStatus === Enum.Statuses.NATO || this.inputFields.status.val() === "NATO") {
                 inputHelpers.showAndRequireInput(this.inputFields.natoGrade);
             }
             break;
