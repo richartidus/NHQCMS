@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockContext = new Mock<GenericRepository<Classification>>();
 
             // Will hold the object passed to repository.Save()
-            var passedObject = new Classification("TemporaryName", false);
+            var passedObject = new Classification("TemporaryName");
 
             // When m_repository.Save is called using a Classification object, run the callback.
             // Callback captures paramater passed to m_repository.Save and stores it in local variable.
@@ -98,7 +98,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var mockContext = new Mock<GenericRepository<Classification>>();
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            var passedObject = new Classification("TemporaryName", false);
+            var passedObject = new Classification("TemporaryName");
 
             // Will hold the object passed to repository.Save()
 

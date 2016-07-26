@@ -26,10 +26,10 @@ IF NOT EXISTS (SELECT * FROM [cms].[dbo].[Classification])
 BEGIN
     Print 'Importing Refernce List Data from CMDB...'
     SET IDENTITY_INSERT [cms].[dbo].[Classification] ON;
-    INSERT INTO [cms].[dbo].[Classification] ("Id", "Name", "InternetTransmissible",Archived) VALUES
-    (1, 'NATO Unclassified', 1,0),
-    (2, 'NATO/EAPC Unclassified',1,0),
-    (3,'NATO RESTRICTED',0,1);
+    INSERT INTO [cms].[dbo].[Classification] ("Id", "Name", Archived) VALUES
+    (1, 'NATO Unclassified',0),
+    (2, 'NATO/EAPC Unclassified', 0),
+    (3, 'NATO RESTRICTED', 1);
     SET IDENTITY_INSERT [cms].[dbo].[Classification] OFF;
 
     SET IDENTITY_INSERT [cms].[dbo].[Community] ON;

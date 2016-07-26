@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Tests
                 meetingEnd,
                 new CapabilityTeam("Test Group"),
                 meetingId);
-            var classification = new Classification("Test Classification", true);
+            var classification = new Classification("Test Classification");
             var releasability = new Releasability("Test Releasability");
             var revisionUnderTest = new Revision(revisionNumber, meeting, classification, releasability, testDocument);
 

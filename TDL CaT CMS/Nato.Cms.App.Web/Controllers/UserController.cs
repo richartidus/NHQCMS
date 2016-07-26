@@ -28,6 +28,7 @@ using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
 using User = Nato.Cms.Domain.Models.User;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -237,8 +238,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var user = GetRepository<User>().Get(id);
 
-                var viewModel = new UserDetailsViewModel(user);
-                viewModel = GetModelWithPopulatedSelectLists(viewModel);
+                var viewModel = new UserDetailsInfoViewModel(user);
 
                 var activeGroups = GetRepository<Account>().Get(
                     account =>
@@ -553,8 +553,13 @@ namespace Nato.Cms.App.Web.Controllers
         public override ActionResult Update(UserDetailsViewModel model)
         {
             var result = default(ActionResult);
+            var userRepository = GetRepository<User>();
+            var user = userRepository.Get(model.Id);
+            var updateRequest = model.ToUpdateRequest(user);
 
-            if (ModelState.IsValid)
+            var validationResult = new UserDetailsValidator(model, UnitOfWork).Validate();
+
+            if (ModelState.IsValid && validationResult.IsValid)
             {
                 try
                 {
@@ -571,9 +576,6 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     else
                     {
-                        var userRepository = GetRepository<User>();
-                        var user = userRepository.Get(model.Id);
-
                         user = UpdateUser(user, model);
                         userRepository.Save(user);
 
@@ -590,7 +592,11 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                result = View("Update", model);
+                ModelState.AddModelError(
+                    string.Empty,
+                    "One or more fields have errors. Correct them and send the request again.");
+                AddValidationResultErrorsToModelState(validationResult);
+                result = PrepareUpdateView(model);
             }
 
             return result;
@@ -761,6 +767,23 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Adds errors within a AccessRequestValidationResult to the controllers ModelState.
+        /// </summary>
+        /// <param name="result">The validation result containing errors to add to the ModelState.</param>
+        private void AddValidationResultErrorsToModelState(AccessRequestValidationResult result)
+        {
+            foreach (var error in result.GlobalErrors)
+            {
+                ModelState.AddModelError(string.Empty, error);
+            }
+
+            foreach (var error in result.InvalidFields)
+            {
+                ModelState.AddModelError(error.Key, error.Value);
+            }
+        }
+
+        /// <summary>
         /// Gets the RequestAccess view model with the SelectLists filled with database data.
         /// </summary>
         /// <param name="model">The view model containing SelectLists to populate.</param>
@@ -774,6 +797,13 @@ namespace Nato.Cms.App.Web.Controllers
             model.Countries = new SelectList(GetRepository<Nation>().Get().OrderBy(nation => nation.Name), "Id", "Name");
 
             model.MilitaryServices = new SelectList(GetRepository<MilitaryService>().Get().OrderBy(service => service.Name), "Id", "Name");
+
+            var user = GetRepository<User>().Get(model.Id);
+
+            if (user.NatoAgency != null)
+            {
+                model.OfficeSymbols = new SelectList(user.NatoAgency.OfficeSymbols, "Id", "Name");
+            }
 
             return model;
         }
@@ -866,6 +896,12 @@ namespace Nato.Cms.App.Web.Controllers
             if (user.Status == Statuses.NATO)
             {
                 user.Organisation = user.AssociatedBody.Name;
+
+                // Set to null due to EF lazy-loading.
+                user.OfficeSymbol = null;
+                user.OfficeSymbol = (model.OfficeSymbolId.HasValue)
+                    ? UnitOfWork.GetRepository<OfficeSymbol>().Get(model.OfficeSymbolId.Value)
+                    : null;
             }
             else
             {

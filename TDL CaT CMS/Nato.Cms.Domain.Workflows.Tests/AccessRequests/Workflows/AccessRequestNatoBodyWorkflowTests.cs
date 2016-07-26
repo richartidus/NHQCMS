@@ -1044,10 +1044,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> updates pending <see cref="AccountRole.HeadOfDelegation"/> accounts.
+        /// Ensures that calling <see cref="AccessRequestBaseWorkflow.Approve(User, AccountRole)"/> updates pending <see cref="AccountRole.User"/> and <see cref="AccountRole.HeadOfDelegation"/> accounts.
         /// </summary>
         [TestMethod]
-        public void Activate_ValidActivator_UpdatesPendingHeadOfDelegation()
+        public void Activate_ValidActivator_UpdatesPendingUsersHeadOfDelegation()
         {
             // Arrange.
             var mockWorkflow = GetWorkflowWithMocks();
@@ -1066,6 +1066,9 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
             var accountHeadOfDelegation = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.HeadOfDelegation, 2);
             accountHeadOfDelegation.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
             accountHeadOfDelegation.Status = AccountStatus.AwaitingActivation;
+            var accountUser = AccountModels.CreateUserAccountLinkedToGroup(mockWorkflow.Group, AccountRole.User, 3);
+            accountUser.User.AssociatedBody = mockWorkflow.NatoAgency.SeniorNatoBody;
+            accountUser.Status = AccountStatus.AwaitingApproval;
 
             var accessRequest = GetSampleAccessRequestNatoBody();
 
@@ -1076,9 +1079,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
 
             // Assert.
             Assert.AreEqual(AccountStatus.AwaitingApproval, accountHeadOfDelegation.Status);
-            Assert.AreEqual(2, mockWorkflow.MailSentList.Count());
+            Assert.AreEqual(AccountStatus.AwaitingApproval, accountUser.Status);
+            Assert.AreEqual(3, mockWorkflow.MailSentList.Count());
             Assert.IsFalse(mockWorkflow.MailSentList.Contains(accountHeadOfDelegation.User.Email));
             Assert.IsFalse(mockWorkflow.MailSentList.Contains(accountGroupManager.User.Email));
+            Assert.IsFalse(mockWorkflow.MailSentList.Contains(accountUser.User.Email));
         }
 
         /// <summary>
@@ -1346,11 +1351,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets a valid NATO Body <see cref="IAccessRequest"/> for use in testing.
+        /// Gets a valid NATO Body <see cref="IAccessRequestViewModel"/> for use in testing.
         /// </summary>
         /// <param name="accountRole">The <see cref="AccountRole"/> to use.</param>
-        /// <returns>The valid NATO Body <see cref="IAccessRequest"/>.</returns>
-        private IAccessRequest GetSampleAccessRequestNatoBody(AccountRole accountRole = AccountRole.User)
+        /// <returns>The valid NATO Body <see cref="IAccessRequestViewModel"/>.</returns>
+        private IAccessRequestViewModel GetSampleAccessRequestNatoBody(AccountRole accountRole = AccountRole.User)
         {
             var mockWorkflow = AccessRequestTestShared.GetPreparedReposForMockWorkflow();
 

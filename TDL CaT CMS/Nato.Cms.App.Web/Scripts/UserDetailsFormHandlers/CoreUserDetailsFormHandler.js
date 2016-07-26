@@ -135,7 +135,7 @@ CoreUserDetailsFormHandler.prototype.onSubStatusChange = function () {
 
             // Only show NATO Grade input if Status is NATO.
             var selectedStatus = inputHelpers.getValueAsInt(this.inputFields.status);
-            if (selectedStatus === Enum.Statuses.NATO) {
+            if (selectedStatus === Enum.Statuses.NATO || this.inputFields.status.val() === "NATO") {
                 inputHelpers.showAndRequireInput(this.inputFields.natoGrade);
             }
             break;
@@ -151,7 +151,7 @@ CoreUserDetailsFormHandler.showNonBlankInput = function (index, input) {
     /// <param name="input" type="Object">jQuery object of the input to check.</param>
 
     if (input.val() !== "" || input.hasClass("input-validation-error")) {
-        inputHelpers.showInput(input);
+        inputHelpers.showAndRequireInput(input);
     }
 }
 

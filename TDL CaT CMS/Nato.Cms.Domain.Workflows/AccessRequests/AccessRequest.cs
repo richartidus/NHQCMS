@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     /// <summary>
     /// Represents an access request.
     /// </summary>
-    public class AccessRequest : IAccessRequest
+    public class AccessRequest : IAccessRequestViewModel
     {
         /// <summary>
         /// Gets or sets the ID of the user within the CMS database.

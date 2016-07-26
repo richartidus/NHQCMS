@@ -32,8 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
                     classification => new ClassificationViewModel
                     {
                         Id = classification.Id,
-                        Name = classification.Name,
-                        InternetTransmissible = classification.InternetTransmissible
+                        Name = classification.Name
                     })
                 .OrderBy(classification => classification.Name);
 
@@ -116,7 +115,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Classification model.</returns>
         protected override Classification ConvertToDomainModel(ClassificationViewModel viewModel)
         {
-            var classification = new Classification(viewModel.Name, viewModel.InternetTransmissible, viewModel.Id);
+            var classification = new Classification(viewModel.Name, viewModel.Id);
             return classification;
         }
 
@@ -130,8 +129,7 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new ClassificationViewModel
             {
                 Id = entity.Id,
-                Name = entity.Name,
-                InternetTransmissible = entity.InternetTransmissible
+                Name = entity.Name
             };
 
             return viewModel;

@@ -182,7 +182,7 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <returns>Returns a Mocked example Model of a list of <see cref="DocumentCollaboration"/></returns>
         protected IEnumerable<DocumentCollaboration> GetExpiredCollaborations()
         {
-            var classification = new Classification("Test Classification", true);
+            var classification = new Classification("Test Classification");
             var releasability = new Releasability("Test Releasability");
             var group = new CapabilityTeam("Test Group");
             var document = new ChangeProposal(

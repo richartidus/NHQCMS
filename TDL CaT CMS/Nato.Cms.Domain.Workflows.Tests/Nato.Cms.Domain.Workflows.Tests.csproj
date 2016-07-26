@@ -70,7 +70,9 @@
     </When>
     <Otherwise>
       <ItemGroup>
-        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework" />
+        <Reference Include="Microsoft.VisualStudio.QualityTools.UnitTestFramework">
+          <Private>False</Private>
+        </Reference>
       </ItemGroup>
     </Otherwise>
   </Choose>
@@ -85,6 +87,7 @@
     <Compile Include="AccessRequests\AccessRequestTestShared.cs" />
     <Compile Include="AccessRequests\Workflows\AccessRequestNationalWorkflowTests.cs" />
     <Compile Include="AccessRequests\AllowedRolesBuilderTests.cs" />
+    <Compile Include="AccessRequests\UserDetailsValidatorTests.cs" />
     <Compile Include="AccessRequests\WorkflowWithMockedRepos.cs" />
     <Compile Include="Mocks\MockObject.cs" />
     <Compile Include="Mocks\UnitOfWorkMocker.cs" />

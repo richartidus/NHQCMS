@@ -74,7 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The Agenda Report view.</returns>
         [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id")]
+        [RequireMeetingAgendaReleasability("id", GroupIdSource.MeetingId)]
         public ActionResult Action(int id)
         {
             ViewBag.MeetingId = id;
@@ -88,7 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Whole view, e.g. for linking to from the navigation.</returns>
         [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id")]
+        [RequireMeetingAgendaReleasability("id", GroupIdSource.MeetingId)]
         public ActionResult RecordOfMeeting(int id)
         {
             ViewBag.MeetingId = id;
@@ -127,7 +127,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The Meeting pertaining to the Agenda.</param>
         /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
         [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id")]
+        [RequireMeetingAgendaReleasability("id", GroupIdSource.MeetingId)]
         public ActionResult ActionPartial(int id)
         {
             var sectionHeaders = GetRepository<SectionHeader>().Get(s => s.Meeting.Id == id);
@@ -151,7 +151,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The Meeting pertaining to the Agenda.</param>
         /// <returns>Responsible for returning a partial view with the converted domain to view model.</returns>
         [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id")]
+        [RequireMeetingAgendaReleasability("id", GroupIdSource.MeetingId)]
         public ActionResult GetRecordOfMeetingDocumentPartial(int id)
         {
             var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == id).FirstOrDefault();
@@ -174,7 +174,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <returns></returns>
         [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id")]
+        [RequireMeetingAgendaReleasability("id", GroupIdSource.MeetingId)]
         public JsonResult GetMeetings(int id)
         {
             var meetingsViewModel = new List<MeetingViewModel>();
@@ -200,7 +200,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id"></param>
         /// <returns></returns>
         [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id")]
+        [RequireMeetingAgendaReleasability("id", GroupIdSource.MeetingId)]
         public ActionResult GetAgendaWordDocument(int id)
         {
             var meeting = GetRepository<Meeting>().Get(id);
@@ -241,7 +241,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Used to produce the Record of Meeting Word document which is then downloaded to the users computer.
         /// </summary>
         [RequireInGroupWithPermission(Permission.DocumentsViewAgenda, "id", GroupIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id")]
+        [RequireMeetingAgendaReleasability("id", GroupIdSource.MeetingId)]
         public ActionResult GetRecordOfMeetingDocument(int id)
         {
             var meeting = GetRepository<Meeting>().Get(id);

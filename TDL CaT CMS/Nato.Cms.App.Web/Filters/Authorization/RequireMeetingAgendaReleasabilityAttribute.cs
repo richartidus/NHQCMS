@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -20,11 +21,17 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         private readonly string _idProperty;
 
         /// <summary>
+        /// The source object to resolve the <see cref="Meeting"/> ID from.
+        /// </summary>
+        private readonly GroupIdSource _meetingIdSource;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="RequireMeetingAgendaReleasabilityAttribute"/> class.
         /// </summary>
         /// <remarks>In order to check the <see cref="Releasability"/>, the Meeting identifier is required.</remarks>
+        /// <param name="meetingIdSource">The source to resolve the <see cref="Meeting"/> ID from.</param>
         /// <param name="idProperty">The Meeting identifier to use.</param>
-        public RequireMeetingAgendaReleasabilityAttribute(string idProperty)
+        public RequireMeetingAgendaReleasabilityAttribute(string idProperty, GroupIdSource meetingIdSource)
         {
             if (string.IsNullOrEmpty(idProperty))
             {
@@ -32,6 +39,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             }
 
             _idProperty = idProperty;
+            _meetingIdSource = meetingIdSource;
         }
 
         /// <summary>
@@ -54,7 +62,21 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             // Fetch the Meeting identifier to resolve.
             var meetingIdToResolve = FetchIdValue(filterContext, _idProperty);
 
-            var meeting = unitOfWork.GetRepository<Meeting>().Get(meetingIdToResolve);
+            // Fetch the meeting.
+            var meeting = default(Meeting);
+            switch (_meetingIdSource)
+            {
+                case GroupIdSource.MeetingId:
+                    meeting = unitOfWork.GetRepository<Meeting>().Get(meetingIdToResolve);
+                    break;
+                case GroupIdSource.ReportId:
+                    meeting = unitOfWork.GetRepository<Report>().Get(meetingIdToResolve).Meeting;
+                    break;
+                default:
+                    throw new NotImplementedException($"{_meetingIdSource} has not been implemented.");
+            }
+
+            // Check the releasability for the meeting.
             CheckUserIsInReleasability(filterContext, currentUser, meeting.Releasability);
         }
 

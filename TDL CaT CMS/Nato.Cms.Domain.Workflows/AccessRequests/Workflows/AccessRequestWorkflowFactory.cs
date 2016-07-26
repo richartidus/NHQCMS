@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="request">The access request to use to determine the required work flow.</param>
         /// <returns>Work flow for the passed accessRequest.</returns>
-        public IAccessRequestWorkflow GetWorkflowFromAccessRequest(IAccessRequest request)
+        public IAccessRequestWorkflow GetWorkflowFromAccessRequest(IAccessRequestViewModel request)
         {
             return GetWorkflow(request.Status, request.OrganisationId);
         }

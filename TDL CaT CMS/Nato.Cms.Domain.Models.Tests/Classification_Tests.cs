@@ -16,12 +16,10 @@ namespace Nato.Cms.Domain.Models.Tests
         public void ClassificationConstructor_Test()
         {
             var expectedName = "Unclassified";
-            var expectedTransmissible = true;
 
-            var classification = new Classification(expectedName, expectedTransmissible);
+            var classification = new Classification(expectedName);
 
             Assert.AreEqual(expectedName, classification.Name);
-            Assert.AreEqual(expectedTransmissible, classification.InternetTransmissible);
         }
 
         /// <summary>
@@ -36,7 +34,7 @@ namespace Nato.Cms.Domain.Models.Tests
             {
                 try
                 {
-                    var classification = new Classification(name, false);
+                    var classification = new Classification(name);
                     Assert.Fail("Exception not thrown!");
                 }
                 catch (ArgumentException)
@@ -53,24 +51,10 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var expectedNewName = "Classified";
 
-            var classification = new Classification("Unclassified", false);
+            var classification = new Classification("Unclassified");
             classification.Name = expectedNewName;
 
             Assert.AreEqual(expectedNewName, classification.Name);
-        }
-
-        /// <summary>
-        /// Makes sure the InternetTransmissible property can be changed
-        /// </summary>
-        [TestMethod]
-        public void SetInternetTransmissible_Test()
-        {
-            var expectedNewTransmissible = true;
-
-            var classification = new Classification("Unclassified", false);
-            classification.InternetTransmissible = expectedNewTransmissible;
-
-            Assert.AreEqual(expectedNewTransmissible, classification.InternetTransmissible);
         }
 
         /// <summary>
@@ -90,7 +74,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var classification = new Classification("Test", false);
+                var classification = new Classification("Test");
                 classification.Name = untrimmedValue;
                 Assert.AreEqual(expectedValue, classification.Name);
             }

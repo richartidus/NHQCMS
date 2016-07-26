@@ -80,8 +80,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Stores a new <see cref="Account"/> for a new user in the database.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
-        public void CreateRequest(IAccessRequest request)
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
+        public void CreateRequest(IAccessRequestViewModel request)
         {
             // Create the user from the request.
             var user = GetUserFromRequest(request);
@@ -94,9 +94,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Stores a new <see cref="Account"/> for an existing user in the database.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
         /// <param name="user">The <see cref="User"/> to create the <see cref="Account"/> for.</param>
-        public void CreateRequestForExistingUser(IAccessRequest request, User user)
+        public void CreateRequestForExistingUser(IAccessRequestViewModel request, User user)
         {
             // Store the user from the request.
             RequestUser = user;
@@ -176,12 +176,20 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 var hods = RequestAccount.Group.GetActiveHeadOfDelegations(RequestAccount.User.GetParticipatingEntity());
                 if (hods.Count() == 1 && hods.Single().Id == RequestAccount.Id)
                 {
-                    // Fetch the Head of Delegation accounts that are awaiting activation, as this account can now approve them instead first.
+                    // Fetch the User accounts that are awaiting approval, as this account can now approve them.
                     var accountsToUpdate = RequestAccount.Group.Accounts
+                        .Where(account =>
+                            account.Status == AccountStatus.AwaitingApproval
+                            && account.Role == AccountRole.User
+                            && account.User.GetParticipatingEntity().Id == RequestAccount.User.GetParticipatingEntity().Id)
+                        .ToList();
+
+                    // Also fetch the Head of Delegation accounts that are awaiting activation, as this account can now approve them instead first.
+                    accountsToUpdate.AddRange(RequestAccount.Group.Accounts
                         .Where(account =>
                             account.Status == AccountStatus.AwaitingActivation
                             && account.Role == AccountRole.HeadOfDelegation
-                            && account.User.GetParticipatingEntity().Id == RequestAccount.User.GetParticipatingEntity().Id);
+                            && account.User.GetParticipatingEntity().Id == RequestAccount.User.GetParticipatingEntity().Id));
 
                     // Mark these accounts as awaiting approval, and notify their approvers that they are awaiting approval.
                     foreach (var account in accountsToUpdate)
@@ -381,9 +389,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Gets the <see cref="SubStatuses"/> for the access request.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
         /// <returns>The <see cref="SubStatuses"/> if one is specified.</returns>
-        private SubStatuses? GetSubStatus(IAccessRequest request)
+        private SubStatuses? GetSubStatus(IAccessRequestViewModel request)
         {
             var subStatus = default(SubStatuses?);
 
@@ -398,9 +406,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Gets the <see cref="NatoRankTitle"/> for the access request.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
         /// <returns>The <see cref="NatoRankTitle"/> from the work flows access request.</returns>
-        private NatoRankTitle GetNatoRankTitle(IAccessRequest request)
+        private NatoRankTitle GetNatoRankTitle(IAccessRequestViewModel request)
         {
             var natoRankTite = default(NatoRankTitle);
 
@@ -419,9 +427,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Gets the NATO Grade for the access request.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
         /// <returns>NATO grade if one is specified.</returns>
-        private NatoRankTitle GetNatoGrade(IAccessRequest request)
+        private NatoRankTitle GetNatoGrade(IAccessRequestViewModel request)
         {
             var natoGrade = default(NatoRankTitle);
 
@@ -436,9 +444,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Gets the <see cref="DocumentOwner"/> for the access request.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
         /// <returns>The <see cref="DocumentOwner"/> from the work flows access request.</returns>
-        private DocumentOwner GetAssociatedBody(IAccessRequest request)
+        private DocumentOwner GetAssociatedBody(IAccessRequestViewModel request)
         {
             var associatedBody = default(DocumentOwner);
 
@@ -474,9 +482,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Gets the <see cref="NatoAgency"/> for the access request.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
         /// <returns>The <see cref="NatoAgency"/> from the work flows access request.</returns>
-        private NatoAgency GetNatoAgency(IAccessRequest request)
+        private NatoAgency GetNatoAgency(IAccessRequestViewModel request)
         {
             var natoAgency = default(NatoAgency);
 
@@ -493,9 +501,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Gets the <see cref="OfficeSymbol"/> for the access request.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
         /// <returns>The <see cref="OfficeSymbol"/> from the work flows access request.</returns>
-        private OfficeSymbol GetOfficeSymbol(IAccessRequest request)
+        private OfficeSymbol GetOfficeSymbol(IAccessRequestViewModel request)
         {
             var officeSymbol = default(OfficeSymbol);
 
@@ -519,9 +527,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Gets the <see cref="MilitaryService"/> for the access request.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
         /// <returns>The <see cref="MilitaryService"/> if one is specified.</returns>
-        private MilitaryService GetMilitaryService(IAccessRequest request)
+        private MilitaryService GetMilitaryService(IAccessRequestViewModel request)
         {
             var militaryService = default(MilitaryService);
 
@@ -536,9 +544,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Gets the organisation name for the access request.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
         /// <returns>The organisation name if one is specified.</returns>
-        private string GetOrganisationName(IAccessRequest request)
+        private string GetOrganisationName(IAccessRequestViewModel request)
         {
             string organisationName;
 
@@ -573,9 +581,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Gets the <see cref="AccountRole"/> for the access request.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
         /// <returns>The <see cref="AccountRole"/> if one is specified.</returns>
-        private AccountRole GetAccountRole(IAccessRequest request)
+        private AccountRole GetAccountRole(IAccessRequestViewModel request)
         {
             var role = default(AccountRole);
 
@@ -641,7 +649,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// </summary>
         /// <param name="request">The request to check.</param>
         /// <returns>True if the request is for a NHQC3S group, false otherwise.</returns>
-        private bool RequestIsForNHQC3S(IAccessRequest request)
+        private bool RequestIsForNHQC3S(IAccessRequestViewModel request)
         {
             return request.Status == Statuses.NATO && request.OrganisationId == (int)NatoOrganisations.NHQC3S;
         }
@@ -649,9 +657,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Gets the <see cref="Models.User"/> for the access request.
         /// </summary>
-        /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
+        /// <param name="request"><see cref="IAccessRequestViewModel"/> to use.</param>
         /// <returns>The <see cref="Models.User"/> from the work flows access request.</returns>
-        private User GetUserFromRequest(IAccessRequest request)
+        private User GetUserFromRequest(IAccessRequestViewModel request)
         {
             return new User
             {
@@ -686,9 +694,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Creates a Account object for a standard user using data in the work flows access request.
         /// </summary>
-        /// <param name="request">Request to create <see cref="RequestAccount"/> object for.</param>
+        /// <param name="request">Request to create <see cref="Account"/> object for.</param>
         /// <returns>Account with User role created from access request data.</returns>
-        private Account GetAccountFromRequestAndUser(IAccessRequest request)
+        private Account GetAccountFromRequestAndUser(IAccessRequestViewModel request)
         {
             var requestedGroup = default(Group);
 
@@ -722,7 +730,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets the <see cref="AccountRole"/> an invoker needs to reject the <see cref="RequestAccount"/> the workflow is for.
+        /// Gets the <see cref="AccountRole"/> an invoker needs to reject the <see cref="Account"/> the workflow is for.
         /// </summary>
         /// <returns><see cref="AccountRole"/> invoker must have.</returns>
         private AccountRole GetRequiredRoleForRejection()
@@ -761,12 +769,12 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets a list of <see cref="RequestUser"/> that need to be notified that a rejection has occurred.
+        /// Gets a list of <see cref="User"/> that need to be notified that a rejection has occurred.
         /// </summary>
-        /// <param name="rejector">The <see cref="RequestUser"/> that is performing the rejection.</param>
-        /// <returns>List of <see cref="RequestUser"/> to notify.</returns>
+        /// <param name="rejector">The <see cref="User"/> that is performing the rejection.</param>
+        /// <returns>List of <see cref="User"/> to notify.</returns>
         /// <remarks>
-        /// Only notifies if the <see cref="RequestAccount"/> being rejected is approved.
+        /// Only notifies if the <see cref="Account"/> being rejected is approved.
         /// </remarks>
         private IEnumerable<User> GetUsersToNotifyOnRejection(User rejector)
         {
@@ -791,9 +799,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Deletes (rejects) an <see cref="RequestAccount"/> for an access request.
+        /// Deletes (rejects) an <see cref="Account"/> for an access request.
         /// </summary>
-        /// <param name="account"><see cref="RequestAccount"/> to delete (reject).</param>
+        /// <param name="account"><see cref="Account"/> to delete (reject).</param>
         private void DeletePendingAccount(Account account)
         {
             // Store user so we still have access after account has been deleted.

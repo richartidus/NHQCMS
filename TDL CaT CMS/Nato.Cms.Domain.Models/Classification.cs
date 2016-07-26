@@ -8,42 +8,38 @@ namespace Nato.Cms.Domain.Models
     public class Classification : DataStoreEntityBase
     {
         /// <summary>
-        /// Member variable for <see cref="InternetTransmissible"/> property
-        /// </summary>
-        private bool m_internetTransmissible = default(bool);
-
-        /// <summary>
         /// Member variable for <see cref="Name"/> property
         /// </summary>
-        private string m_name = string.Empty;
+        private string _name = string.Empty;
 
         /// <summary>
-        /// Protected constructor used for loading from EF
+        /// Initializes a new instance of the <see cref="Classification"/> class.
         /// </summary>
+        /// <param name="name">Name of Classification</param>
+        public Classification(string name, int id = default(int))
+            : base(id)
+        {
+            Name = name;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Classification"/> class.
+        /// </summary>
+        /// <remarks>
+        /// Constructor used for loading from EF. Cannot be private or lazy loading breaks.
+        /// </remarks>
         protected Classification()
         {
         }
 
         /// <summary>
-        /// Constructor for Classification
-        /// </summary>
-        /// <param name="name">Name of Classification</param>
-        /// <param name="internetTransmissible">Whether items with this Classification can be transmitted over the internet</param>
-        public Classification(string name, bool internetTransmissible, int id = default(int))
-            : base(id)
-        {
-            Name = name;
-            InternetTransmissible = internetTransmissible;
-        }
-
-        /// <summary>
-        /// The name of the Classification
+        /// Gets or sets the name of the <see cref="Classification"/>.
         /// </summary>
         public string Name
         {
             get
             {
-                return m_name;
+                return _name;
             }
 
             set
@@ -55,17 +51,8 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentException("Name");
                 }
 
-                m_name = value;
+                _name = value;
             }
-        }
-
-        /// <summary>
-        /// Whether items with this Classification can be transmitted over the internet
-        /// </summary>
-        public bool InternetTransmissible
-        {
-            get { return m_internetTransmissible; }
-            set { m_internetTransmissible = value; }
         }
     }
 }

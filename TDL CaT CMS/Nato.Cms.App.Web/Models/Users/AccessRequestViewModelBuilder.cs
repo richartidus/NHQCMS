@@ -110,7 +110,7 @@ namespace Nato.Cms.App.Web.Models.Users
         }
 
         /// <summary>
-        /// Gets the initial page load select list for the <see cref="IAccessRequest.UserType"/> field.
+        /// Gets the initial page load select list for the <see cref="IAccessRequestViewModel.UserType"/> field.
         /// </summary>
         /// <returns>Populated select list for initial page load.</returns>
         /// <remarks>

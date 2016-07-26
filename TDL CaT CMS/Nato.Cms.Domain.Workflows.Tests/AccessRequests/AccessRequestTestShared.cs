@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <param name="accountRole">The <see cref="AccountRole"/> to use.</param>
         /// <param name="groupId">The <see cref="Group"/> identifier to use.</param>
         /// <returns>The valid <see cref="IAccessRequest"/>.</returns>
-        public static IAccessRequest GetSampleAccessRequest(Statuses status = Statuses.Industry, AccountRole accountRole = AccountRole.User, int groupId = 1)
+        public static IAccessRequestViewModel GetSampleAccessRequest(Statuses status = Statuses.Industry, AccountRole accountRole = AccountRole.User, int groupId = 1)
         {
             return new AccessRequest
             {
