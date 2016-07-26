@@ -4,6 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Workflows.AccessRequests;
+using System.Web.Mvc;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -143,6 +144,7 @@ namespace Nato.Cms.App.Web.Models.Users
         /// <summary>
         /// Gets or sets the chosen office symbol.
         /// </summary>
+        [DisplayName("Office Symbol")]
         public int? OfficeSymbolId { get; set; }
 
         /// <summary>
@@ -163,6 +165,11 @@ namespace Nato.Cms.App.Web.Models.Users
         public string SupportStaffName { get; set; }
 
         /// <summary>
+        /// Gets or sets the office symbols available to the user.
+        /// </summary>
+        public SelectList OfficeSymbols { get; set; }
+
+        /// <summary>
         /// Return an update request, containing existing details for the user.
         /// </summary>
         /// <param name="user">User to retrieve existing details from.</param>
@@ -173,7 +180,6 @@ namespace Nato.Cms.App.Web.Models.Users
             Status = user.Status;
             Email = user.Email;
             Nationality = user.Nationality.Name;
-            OfficeSymbolId = user.OfficeSymbol?.Id;
 
             return this;
         }

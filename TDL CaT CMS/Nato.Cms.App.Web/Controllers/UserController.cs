@@ -833,6 +833,13 @@ namespace Nato.Cms.App.Web.Controllers
 
             model.MilitaryServices = new SelectList(GetRepository<MilitaryService>().Get().OrderBy(service => service.Name), "Id", "Name");
 
+            var user = GetRepository<User>().Get(model.Id);
+
+            if (user.NatoAgency != null)
+            {
+                model.OfficeSymbols = new SelectList(user.NatoAgency.OfficeSymbols, "Id", "Name");
+            }
+
             return model;
         }
 
@@ -924,6 +931,12 @@ namespace Nato.Cms.App.Web.Controllers
             if (user.Status == Statuses.NATO)
             {
                 user.Organisation = user.AssociatedBody.Name;
+
+                // Set to null due to EF lazy-loading.
+                user.OfficeSymbol = null;
+                user.OfficeSymbol = (model.OfficeSymbolId.HasValue)
+                    ? UnitOfWork.GetRepository<OfficeSymbol>().Get(model.OfficeSymbolId.Value)
+                    : null;
             }
             else
             {
