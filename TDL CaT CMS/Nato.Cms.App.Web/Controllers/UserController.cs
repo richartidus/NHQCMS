@@ -598,8 +598,8 @@ namespace Nato.Cms.App.Web.Controllers
                 ModelState.AddModelError(
                     string.Empty,
                     "One or more fields have errors. Correct them and send the request again.");
-                result = PrepareUpdateView(model);
                 AddValidationResultErrorsToModelState(validationResult);
+                result = PrepareUpdateView(model);
             }
 
             return result;

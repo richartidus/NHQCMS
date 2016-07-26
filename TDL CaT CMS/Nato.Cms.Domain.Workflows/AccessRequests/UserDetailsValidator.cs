@@ -1,7 +1,7 @@
-﻿using Nato.Cms.Domain.Models;
+﻿using System.Linq;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
-using System.Linq;
 
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
@@ -10,7 +10,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
     /// </summary>
     public class UserDetailsValidator
     {
-
         /// <summary>
         /// Error shown when all address line fields are left blank.
         /// </summary>

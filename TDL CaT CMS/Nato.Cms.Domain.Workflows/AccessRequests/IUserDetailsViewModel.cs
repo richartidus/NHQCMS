@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models.Enums;
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
     /// <summary>
-    /// Interface for classes that represent  the modification of user details.
+    /// Interface for classes that represent the modification of user details.
     /// </summary>
     public interface IUserDetailsViewModel
     {
