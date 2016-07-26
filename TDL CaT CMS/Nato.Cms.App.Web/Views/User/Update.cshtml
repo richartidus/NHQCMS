@@ -82,6 +82,7 @@
                title = "This field cannot be changed."
            })
             </div>
+
             @if (string.IsNullOrWhiteSpace(Model.NatoOrganisationName) == false)
             {
                 <div class="form-group">
@@ -95,6 +96,7 @@
                    title = "This field cannot be changed."
                })
                 </div>
+
                 if (string.IsNullOrWhiteSpace(Model.SupportStaffName) == false)
                 {
                     <div class="form-group">
@@ -110,6 +112,16 @@
                     </div>
                 }
             }
+
+            @if (Model.OfficeSymbols != null)
+            {
+                <div class="form-group">
+                    @Html.LabelFor(model => model.OfficeSymbolId) <small class="optional-tag">Optional</small>
+                    @Html.DropDownListFor(model => model.OfficeSymbolId, Model.OfficeSymbols, string.Empty, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(model => model.OfficeSymbolId)
+                </div>
+            }
+
             <div class="form-group hide">
                 @Html.LabelFor(model => model.Organisation)
                 @Html.TextBoxFor(model => model.Organisation, new { @class = "form-control" })
