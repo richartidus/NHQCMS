@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [RequireInGroupWithPermission(Permission.DocumentsViewChangeProposalMovementRecord, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id")]
+        [RequireMeetingAgendaReleasability("id", GroupIdSource.MeetingId)]
         public ActionResult MovementRecord(int id)
         {
             var viewModel = PopulateViewModel(id);
@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [RequireInGroupWithPermission(Permission.DocumentsViewChangeProposalMovementRecord, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id")]
+        [RequireMeetingAgendaReleasability("id", GroupIdSource.MeetingId)]
         public ActionResult MovementRecordWordDocument(int id, bool withLinks = false)
         {
             var wordDoc = GenerateMovementRecordWordDocument(id, withLinks);
