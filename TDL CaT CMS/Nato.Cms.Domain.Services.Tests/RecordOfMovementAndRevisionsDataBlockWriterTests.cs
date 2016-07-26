@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -152,7 +152,7 @@ namespace Nato.Cms.Domain.Services.Tests
         /// </summary>
         private void SetupClassification()
         {
-            Classification = new Classification("NATO Unclassified", false);
+            Classification = new Classification("NATO Unclassified");
         }
 
         /// <summary>

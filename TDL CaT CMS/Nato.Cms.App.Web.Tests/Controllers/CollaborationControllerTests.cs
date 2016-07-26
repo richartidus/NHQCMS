@@ -79,7 +79,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 new DateTime(2015, 2, 3),
                 GroupModels.GetValidCapabilityTeam());
 
-            var classification = new Classification("Test Classification", true);
+            var classification = new Classification("Test Classification");
 
             var releasability = new Releasability("Test Releasability");
 

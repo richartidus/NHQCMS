@@ -109,6 +109,10 @@
     <Compile Include="Migrations\201607191326369_RemoveAgendaReleasability.Designer.cs">
       <DependentUpon>201607191326369_RemoveAgendaReleasability.cs</DependentUpon>
     </Compile>
+    <Compile Include="Migrations\201607251457029_RemoveInternetTransmittedFromClassifications.cs" />
+    <Compile Include="Migrations\201607251457029_RemoveInternetTransmittedFromClassifications.Designer.cs">
+      <DependentUpon>201607251457029_RemoveInternetTransmittedFromClassifications.cs</DependentUpon>
+    </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
     <Compile Include="Migrations\Operation\DependentColumn.cs" />
@@ -226,6 +230,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Migrations\201607191326369_RemoveAgendaReleasability.resx">
       <DependentUpon>201607191326369_RemoveAgendaReleasability.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Migrations\201607251457029_RemoveInternetTransmittedFromClassifications.resx">
+      <DependentUpon>201607251457029_RemoveInternetTransmittedFromClassifications.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

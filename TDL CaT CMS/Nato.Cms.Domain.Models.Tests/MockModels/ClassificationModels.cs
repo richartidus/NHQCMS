@@ -12,7 +12,7 @@
         /// <returns>Valid classification.</returns>
         public static Classification GetValidClassification(int id = 0)
         {
-            return new Classification("Example Classification", true, id);
+            return new Classification("Example Classification", id);
         }
     }
 }
