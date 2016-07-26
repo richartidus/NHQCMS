@@ -1,14 +1,23 @@
 ﻿@model Nato.Cms.App.Web.NTDLIP.Models.MainViewModel
+@{
+    ViewBag.Title = "NTDLIP";
+}
 
-@{ ViewBag.Title = "NTDLIP"; }
+<div class="row-fluid">
+    <h2 class="inline-block">@ViewBag.Title</h2>
 
-<h1>
-    @ViewBag.Title
     @if (Model.CanManageLists)
     {
-        <input type="button" class="col-sm-offset-1 btn btn-primary" value="New Platform" onclick="window.location = '@Url.Action("New", "Platform")'"/>
-        <input type="button" class="btn btn-primary" value="Manage Data Links" onclick="window.location = '@Url.Action("Manage", "DataLink")'"/>
-    }</h1>
+        <div class="pull-right btn-toolbar">
+            <div class="btn-group">
+                @Html.ActionLink("New Platform", "New", "Platform", null, new { @class = "btn btn-primary" })
+            </div>
+            <div class="btn-group">
+                @Html.ActionLink("Manage Data Links", "Manage", "DataLink", null, new { @class = "btn btn-primary" })
+            </div>
+        </div>
+    }
+</div>
 
 <div class="row">
     @{ Html.RenderPartial("~/Views/Shared/DisplayTemplates/_Feedback.cshtml"); }

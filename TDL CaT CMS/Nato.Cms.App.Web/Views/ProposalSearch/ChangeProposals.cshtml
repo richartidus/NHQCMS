@@ -39,48 +39,48 @@
         </div>
         <div class="form-group">
             @Html.LabelFor(m => m.ChangeProposalNumber, new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
+            <div class="col-md-3">
                 @Html.TextBoxFor(m => m.ChangeProposalNumber, new { @class = "form-control" })
             </div>
         </div>
         <div class="form-group">
             @Html.LabelFor(m => m.MeetingId, new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
+            <div class="col-md-3">
                 @Html.DropDownListFor(m => m.MeetingId, Model.Meetings, string.Empty, new { @class = "form-control" })
             </div>
         </div>
         <div class="form-group">
             @Html.LabelFor(m => m.Title, new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
+            <div class="col-md-3">
                 @Html.TextBoxFor(m => m.Title, new { @class = "form-control" })
             </div>
         </div>
         <div class="form-group">
             @Html.LabelFor(m => m.ConfigurationItemId, new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
+            <div class="col-md-3">
                 @Html.DropDownListFor(m => m.ConfigurationItemId, Model.ConfigurationItems, string.Empty, new { @id = "configurationItems", @class = "form-control" })
             </div>
         </div>
         <div class="form-group">
             @Html.LabelFor(m => m.IncorporatedIn, new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
+            <div class="col-md-3">
                 @Html.DropDownListFor(m => m.IncorporatedIn, Enumerable.Empty<SelectListItem>(), string.Empty, new { @id = "editions", @class = "form-control" })
             </div>
         </div>
         <div class="form-group">
             @Html.LabelFor(m => m.OriginatorId, new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
+            <div class="col-md-3">
                 @Html.DropDownListFor(m => m.OriginatorId, Model.Originators, string.Empty, new { @class = "form-control" })
             </div>
         </div>
         <div class="form-group">
             @Html.LabelFor(m => m.SectionId, new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
+            <div class="col-md-3">
                 @Html.DropDownListFor(m => m.SectionId, Model.Sections, string.Empty, new { @class = "form-control" })
             </div>
         </div>
         <div class="form-group">
-            <div class="col-md-10 col-md-offset-2">
+            <div class="col-md-3 col-md-offset-2">
 
                 <button class="btn btn-primary"><span class="glyphicon glyphicon-search"></span> Search</button>
             </div>

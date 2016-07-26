@@ -79,20 +79,37 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         [TestMethod]
         public void Build_NonNatoRequestWithNoExistingHod_OnlyHod()
         {
+            var expectedRoles = new List<AccountRole>
+            {
+                AccountRole.HeadOfDelegation
+            };
+
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Register for the group repo to return the list of group accounts.
+            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object });
+
+            // Create the role builder.
+            var builder = GetBuilderWithRepositories(mockGroupRepo.Object);
+
+            // Create the access request.
             var request = new AccessRequest
             {
                 Status = Statuses.National,
                 GroupId = GroupModels.GetValidCapabilityTeam().Id,
                 NationId = NationModels.GetValidNation().Id
             };
-            var builder = GetBuilderWithRepositories();
 
+            // Fetch the allowed roles.
             var allowedRoles = builder
                 .SetAccessRequest(request)
                 .Build();
 
-            var singleRole = allowedRoles.Single();
-            Assert.AreEqual(AccountRole.HeadOfDelegation, singleRole);
+            // Assert the roles are as expected.
+            CollectionAssert.AreEquivalent(expectedRoles, allowedRoles.ToList());
         }
 
         /// <summary>
@@ -109,7 +126,21 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 AccountRole.User
             };
 
-            var builder = GetBuilderWithRepositories(GetGroupRepositoryWithHodAccount());
+            // Setup a group which uses the accounts added.
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(1);
+            var groupAccounts = new List<Account>();
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+
+            // Register for the group repo to return the list of group accounts.
+            var mockGroupRepo = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object });
+
+            // Create the approving account.
+            var approvingAccount = AccountModels.CreateUserAccountLinkedToGroup(groupMock.Object, AccountRole.HeadOfDelegation, 2);
+
+            // Create the role builder.
+            var builder = GetBuilderWithRepositories(mockGroupRepo.Object);
+
+            // Create the access request.
             var request = new AccessRequest
             {
                 Status = Statuses.National,
@@ -117,10 +148,12 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 NationId = NationModels.GetValidNation().Id
             };
 
+            // Fetch the allowed roles.
             var allowedRoles = builder
                 .SetAccessRequest(request)
                 .Build();
 
+            // Assert the roles are as expected.
             CollectionAssert.AreEquivalent(expectedRoles, allowedRoles.ToList());
         }
 
@@ -147,29 +180,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
 
             var singleRole = allowedRoles.Single();
             Assert.AreEqual(AccountRole.User, singleRole);
-        }
-
-        /// <summary>
-        /// Gets a group repository with a group containing a Head of Delegation user account in it.
-        /// </summary>
-        /// <returns>Group repository.</returns>
-        private static GenericRepository<Group> GetGroupRepositoryWithHodAccount()
-        {
-            var groupWithExistingHodForNationality = GroupModels.GetValidCapabilityTeam();
-            groupWithExistingHodForNationality.Accounts = new List<Account>
-            {
-                new Account
-                {
-                    Role = AccountRole.HeadOfDelegation,
-                    Status = AccountStatus.Activated,
-                    User = UserModels.GetValidUser()
-                }
-            };
-
-            var mockGroupRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
-                new[] { groupWithExistingHodForNationality });
-
-            return mockGroupRepository.Object;
         }
 
         /// <summary>

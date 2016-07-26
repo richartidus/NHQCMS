@@ -236,8 +236,6 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                CheckUserCanViewDetails(id);
-
                 var user = GetRepository<User>().Get(id);
 
                 var viewModel = new UserDetailsViewModel(user);
@@ -250,7 +248,7 @@ namespace Nato.Cms.App.Web.Controllers
                 viewModel.Accounts = activeGroups.ToList();
 
                 var currentUser = GetCurrentUser();
-                if (currentUser.Id == viewModel.Id)
+                if (currentUser.Id == viewModel.Id || currentUser.SuperUser)
                 {
                     viewModel.IsCurrentUser = true;
                     ViewBag.ShowEditButton = true;
@@ -492,7 +490,7 @@ namespace Nato.Cms.App.Web.Controllers
             var targetAccount = GetRepository<Account>().Get(id);
 
             var workflow = _accessRequestWorkflowFactory.GetWorkflowForAccount(targetAccount);
-            workflow.CheckInvokerCanRejectAccount(GetCurrentUser());
+            workflow.CheckIsRejectable();
 
             var model = new AccountRejectionViewModel
             {
@@ -567,7 +565,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     // Check the current user is the one modifying their own details, or the super user.
-                    if (GetCurrentUser().Id != model.Id || GetCurrentUser().SuperUser)
+                    if (GetCurrentUser().Id != model.Id && GetCurrentUser().SuperUser == false)
                     {
                         var errorAlert = new ErrorAlertView
                         {
@@ -616,7 +614,7 @@ namespace Nato.Cms.App.Web.Controllers
             var result = default(ActionResult);
 
             // Check the current user is the one modifying their own details, or the super user.
-            if (GetCurrentUser().Id != id || GetCurrentUser().SuperUser)
+            if (GetCurrentUser().Id != id && GetCurrentUser().SuperUser == false)
             {
                 var errorAlert = new ErrorAlertView
                 {
@@ -740,38 +738,6 @@ namespace Nato.Cms.App.Web.Controllers
         private static bool CheckCreationTokenFormat(string token)
         {
             return token != null && token.Length == CreationTokenLength;
-        }
-
-        /// <summary>
-        /// Checks to see if the current user can view the requested users details.
-        /// Throws an exception if the user is unauthorised, otherwise does nothing.
-        /// </summary>
-        /// <param name="requestedId">ID of the requested user.</param>
-        private void CheckUserCanViewDetails(int requestedId)
-        {
-            var currentUser = GetCurrentUser();
-
-            if (currentUser.Id == requestedId || currentUser.SuperUser)
-            {
-                return;
-            }
-
-            var currentUserAdminGroups = GetRepository<Account>().Get(
-                account =>
-                    account.Status == AccountStatus.Activated
-                    && account.User.Id == currentUser.Id
-                    && account.Role == AccountRole.GroupManager);
-
-            var requestedUser = GetRepository<User>().Get(requestedId);
-            var requestedUsersAccounts = GetRepository<Account>().Get(
-                account =>
-                    account.Status == AccountStatus.Activated
-                    && account.User.Id == requestedUser.Id);
-
-            if (!currentUserAdminGroups.Any(cu => requestedUsersAccounts.Any(ru => ru.Group.Id == cu.Group.Id)))
-            {
-                throw new UnauthorizedAccessException("Insufficient privileges to view this users details.");
-            }
         }
 
         /// <summary>

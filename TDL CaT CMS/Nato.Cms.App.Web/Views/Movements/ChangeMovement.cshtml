@@ -5,7 +5,7 @@
     <div class="form-horizontal">
         <div class="form-group">
             @Html.LabelFor(model => model.MovementId, new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
+            <div class="col-md-3">
                 @Html.DropDownListFor(model => model.MovementId, Model.Sections, string.Empty, new { @class = "form-control" })
             </div>
 
@@ -13,9 +13,11 @@
         <div class="form-group">
             @Html.LabelFor(model => model.MeetingId, new { @class = "control-label col-md-2" })
 
-            <div class="col-md-8">
+            <div class="col-md-3">
                 @Html.DropDownListFor(model => model.MeetingId, Model.Meetings, new { @class = "form-control" })
             </div>
+        </div>
+        <div class="form-group">
             <div class="col-md-2 col-md-pull-2">
                 <button id="editMeeting" class="btn btn-primary">Edit</button>
             </div>

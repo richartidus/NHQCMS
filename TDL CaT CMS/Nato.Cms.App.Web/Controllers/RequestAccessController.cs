@@ -2,7 +2,6 @@
 using System.Linq;
 using System.Net.Mail;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Users;
@@ -107,7 +106,6 @@ namespace Nato.Cms.App.Web.Controllers
                         var workflow = _accessRequestFactory.GetWorkflowFromAccessRequest(model);
 
                         workflow.CreateRequest(model);
-                        workflow.NotifySubmission();
 
                         transaction.Commit();
                         view = RedirectToLoginWithPendingSuccessMessage();

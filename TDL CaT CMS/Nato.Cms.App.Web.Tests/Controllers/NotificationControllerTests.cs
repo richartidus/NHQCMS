@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System.Collections.Generic;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models.Notifications;
@@ -30,7 +31,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             // Create notification that is not for the current user and add to repository.
             var notificationNotForCurrentUser = NotificationModels.GetValidNotification();
-            notificationNotForCurrentUser.User = UserModels.GetValidUser(99999);
+            notificationNotForCurrentUser.User = UserModels.GetValidUser(99999, new List<Account>());
             var notificationRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Notification>, Notification>(
                 new[] { notificationNotForCurrentUser });
 
@@ -60,7 +61,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             // Create notification that is not for the current user and add to repository.
             var notificationNotForCurrentUser = NotificationModels.GetValidNotification();
-            notificationNotForCurrentUser.User = UserModels.GetValidUser(99999);
+            notificationNotForCurrentUser.User = UserModels.GetValidUser(99999, new List<Account>());
             var notificationRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Notification>, Notification>(
                 new[] { notificationNotForCurrentUser });
 

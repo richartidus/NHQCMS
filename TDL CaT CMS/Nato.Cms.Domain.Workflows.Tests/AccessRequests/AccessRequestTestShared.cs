@@ -21,19 +21,23 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
     internal static class AccessRequestTestShared
     {
         /// <summary>
-        /// Gets a valid access request for use in testing.
+        /// Gets a valid <see cref="IAccessRequest"/> for use in testing.
         /// </summary>
-        /// <returns>Access request containing valid data.</returns>
-        /// <param name="status">Status of the access request.</param>
-        public static IAccessRequestViewModel GetSampleAccessRequest(Statuses status = Statuses.Industry)
+        /// <param name="status">The <see cref="Statuses"/> to use.</param>
+        /// <param name="accountRole">The <see cref="AccountRole"/> to use.</param>
+        /// <param name="groupId">The <see cref="Group"/> identifier to use.</param>
+        /// <returns>The valid <see cref="IAccessRequest"/>.</returns>
+        public static IAccessRequestViewModel GetSampleAccessRequest(Statuses status = Statuses.Industry, AccountRole accountRole = AccountRole.User, int groupId = 1)
         {
-            var validRequest = new AccessRequest
+            return new AccessRequest
             {
+                Status = status,
+                UserType = accountRole,
+                GroupId = groupId,
                 TitleId = NatoRankTitleModels.GetValidTitle().Id,
                 LastName = "Newman",
                 FirstName = "Ben",
                 NationId = NationModels.GetValidNation().Id,
-                Status = status,
                 Organisation = "borwell Ltd.",
                 Position = "Software Engineer",
                 AddressLine1 = "Unit 32",
@@ -42,57 +46,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                 State = "Worcestershire",
                 ZipCode = "WR14 3SZ",
                 CountryId = NationModels.GetValidNation().Id,
-                UserType = AccountRole.User,
-                GroupId = GetSampleGroups()[0].Id,
                 Email = "Ben.Newman@borwell.com",
                 Phone = "441684377980",
                 Reason = "Sample reason."
             };
-
-            return validRequest;
-        }
-
-        /// <summary>
-        /// Gets a list of sample groups.
-        /// </summary>
-        /// <returns>List of sample groups.</returns>
-        public static List<Group> GetSampleGroups()
-        {
-            var groups = new List<Group>
-            {
-                new CapabilityTeam("Test Group 1", 1) { SupportStaff = DocumentOwnerModels.GetValidSupportStaff(1) },
-                new CapabilityTeam("Test Group 2", 2) { SupportStaff = DocumentOwnerModels.GetValidSupportStaff(2) }
-            };
-
-            return groups;
-        }
-
-        /// <summary>
-        /// Gets a list of sample users.
-        /// </summary>
-        /// <returns>List of sample users.</returns>
-        public static List<User> GetSampleUsers()
-        {
-            var users = new List<User>
-            {
-                new User(1)
-                {
-                    Email = "SampleUser1@borwell.com",
-                    Nationality = NationModels.GetValidNation()
-                },
-                new User(2)
-                {
-                    Email = "SampleUser2@borwell.com",
-                    Nationality = NationModels.GetValidNation()
-                },
-                new User(3)
-                {
-                    Email = "SampleUser3@borwell.com",
-                    Nationality = NationModels.GetValidNation()
-                }
-            };
-
-            return users;
         }
 
         /// <summary>
@@ -101,38 +58,48 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
         /// <returns>Object containing mocked repositories to use in a work flow.</returns>
         public static WorkflowWithMockedRepos GetPreparedReposForMockWorkflow()
         {
-            var mockMailHandler = GetMockedMailHandler();
+            // Mail handler mock.
+            var mailSentList = new List<string>();
+            var mockMailHandler = GetMockedMailHandler(mailSentList);
+
+            // Url service mock.
             var mockUrlService = GetMockedUrlService();
 
-            var mockAccountRepo = GetPreparedMockAccountRepository();
-            var mockGroupRepo = GetPreparedMockGroupRepository();
-            var mockNationRepo = UnitOfWorkMocker.MockNationSetup();
-            var mockRankTitleRepo = UnitOfWorkMocker.MockNatoRankTitleSetup();
-            var mockUserRepo = new Mock<GenericRepository<User>>();
-
+            // Unit of Work mock.
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            mockUnitOfWork.RegisterMockRepository(mockAccountRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockGroupRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(mockNationRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoAgencySetup().Object);
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoBodySetup().Object);
-            mockUnitOfWork.RegisterMockRepository(mockRankTitleRepo.Object);
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockSupportStaffSetup().Object);
-            mockUnitOfWork.RegisterMockRepository(mockUserRepo.Object);
 
-            var workflowTestObject = new WorkflowWithMockedRepos
+            // Unit of Work mock - Group repo mock.
+            var groupAccounts = new List<Account>();
+            var groupMock = GroupModels.GetValidCapabilityTeamMock(10);
+            groupMock.SetupGet(group => group.Accounts).Returns(groupAccounts);
+            mockUnitOfWork.RegisterMockRepository(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(new List<Group> { groupMock.Object }).Object);
+
+            // Unit of Work mock - Nato Body/Agency mocks.
+            var natoAgency = NatoAgencyModels.GetValidNatoAgency(20);
+            natoAgency.SeniorNatoBody = NatoBodyModels.GetValidNatoBody(21);
+            mockUnitOfWork.RegisterMockRepository(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoBody>, NatoBody>(new List<NatoBody> { natoAgency.SeniorNatoBody }).Object);
+            mockUnitOfWork.RegisterMockRepository(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<NatoAgency>, NatoAgency>(new List<NatoAgency> { natoAgency }).Object);
+
+            // Unit of Work mock - Support Staff (NHQ3CS) mocks.
+            var supportStaff = DocumentOwnerModels.GetValidSupportStaff(30);
+            groupMock.SetupGet(group => group.SupportStaff).Returns(supportStaff);
+            mockUnitOfWork.RegisterMockRepository(RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<SupportStaff>, SupportStaff>(new List<SupportStaff> { supportStaff }).Object);
+
+            // Unit of Work mock - Nation/Rank/Title mocks.
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNationSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoRankTitleSetup().Object);
+
+            return new WorkflowWithMockedRepos
             {
                 MockMailHandler = mockMailHandler,
                 MockUrlService = mockUrlService,
                 MockUnitOfWork = mockUnitOfWork,
-                MockAccountRepo = mockAccountRepo,
-                MockGroupRepo = mockGroupRepo,
-                MockNationRepo = mockNationRepo,
-                MockRankTitleRepo = mockRankTitleRepo,
-                MockUserRepo = mockUserRepo
+                MailSentList = mailSentList,
+                Group = groupMock.Object,
+                GroupAccounts = groupAccounts,
+                NatoAgency = natoAgency,
+                SupportStaff = supportStaff
             };
-
-            return workflowTestObject;
         }
 
         /// <summary>
@@ -160,6 +127,36 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
             mockUnitOfWork.RegisterMockRepository(supportStaffRepository);
 
             return mockUnitOfWork;
+        }
+
+        /// <summary>
+        /// Gets a mocked mail handler which mocks <see cref="IMailHandler.NewMailMessageFromSystem(string, string)"/>.
+        /// </summary>
+        /// <param name="mailSentList">The mail sent list to populate.</param>
+        /// <returns>Mocked mail handler.</returns>
+        private static Mock<IMailHandler> GetMockedMailHandler(List<string> mailSentList)
+        {
+            const string noReplyAddress = "noreply@nato.systems.ltd";
+
+            var mockMailHandler = new Mock<IMailHandler>();
+
+            mockMailHandler.Setup(handler => handler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
+                .Returns(
+                    (string primaryAddress, string additionalAddress) =>
+                    {
+                        mailSentList.Add(primaryAddress);
+
+                        var mailMessage = new MailMessage(noReplyAddress, primaryAddress);
+
+                        if (additionalAddress != null)
+                        {
+                            mailMessage.To.Add(additionalAddress);
+                        }
+
+                        return mailMessage;
+                    });
+
+            return mockMailHandler;
         }
 
         /// <summary>
@@ -191,90 +188,6 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests
                     });
 
             return mockUrlService;
-        }
-
-        /// <summary>
-        /// Gets a mocked accounts repository which contains test objects for certain IDs.
-        /// </summary>
-        /// <returns>Mocked account repository with test data.</returns>
-        private static Mock<GenericRepository<Account>> GetPreparedMockAccountRepository()
-        {
-            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(
-                GetSampleAccounts());
-        }
-
-        /// <summary>
-        /// Gets a list of sample accounts using the sample users and groups.
-        /// </summary>
-        /// <returns>List of sample accounts.</returns>
-        private static IEnumerable<Account> GetSampleAccounts()
-        {
-            var accounts = new List<Account>
-            {
-                new Account(1)
-                {
-                    Role = AccountRole.HeadOfDelegation,
-                    Group = GetSampleGroups()[0],
-                    User = GetSampleUsers()[0],
-                    Status = AccountStatus.Activated,
-                    RecieveEmailNotifications = true,
-                },
-                new Account(2)
-                {
-                    Role = AccountRole.GroupManager,
-                    Group = GetSampleGroups()[0],
-                    User = GetSampleUsers()[1],
-                    Status = AccountStatus.Activated,
-                    RecieveEmailNotifications = true,
-                },
-                new Account(3)
-                {
-                    Role = AccountRole.GroupManager,
-                    Group = GetSampleGroups()[1],
-                    User = GetSampleUsers()[2],
-                    Status = AccountStatus.Activated,
-                    RecieveEmailNotifications = true,
-                }
-            };
-
-            return accounts;
-        }
-
-        /// <summary>
-        /// Gets a mocked group repository which contains test objects for certain IDs.
-        /// </summary>
-        /// <returns>Mocked Group repository with test data.</returns>
-        private static Mock<GenericRepository<Group>> GetPreparedMockGroupRepository()
-        {
-            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Group>, Group>(
-                GetSampleGroups());
-        }
-
-        /// <summary>
-        /// Gets a mocked mail handler which mocks NewMailMessageFromSystem().
-        /// </summary>
-        /// <returns>Mocked mail handler.</returns>
-        private static Mock<IMailHandler> GetMockedMailHandler()
-        {
-            const string noReplyAddress = "cms-support@borwell.com";
-
-            var mockMailHandler = new Mock<IMailHandler>();
-
-            mockMailHandler.Setup(handler => handler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
-                .Returns(
-                    (string primaryAddress, string additionalAddress) =>
-                    {
-                        var mailMessage = new MailMessage(noReplyAddress, primaryAddress);
-
-                        if (additionalAddress != null)
-                        {
-                            mailMessage.To.Add(additionalAddress);
-                        }
-
-                        return mailMessage;
-                    });
-
-            return mockMailHandler;
         }
     }
 }

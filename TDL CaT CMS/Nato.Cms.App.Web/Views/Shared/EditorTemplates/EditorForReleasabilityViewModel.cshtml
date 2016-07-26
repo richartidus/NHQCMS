@@ -1,7 +1,7 @@
 ﻿@model Nato.Cms.App.Web.Models.EditorForReleasabilityViewModel
 <div class="form-group">
     @Html.LabelFor(model => model.ReleasabilityId, new { @class = "col-md-2 control-label" })
-    <div class="col-md-10">
+    <div class="col-md-3">
         @Html.DropDownListFor(model => model.ReleasabilityId, Model.Releasabilities, string.Empty, new { @class = "form-control" })
         @Html.ValidationMessageFor(model => model.ReleasabilityId)
     </div>
@@ -9,7 +9,7 @@
 
 <div class="form-group hide">
     @Html.LabelFor(model => model.OriginatorsChoice, new { @class = "col-md-2 control-label" })
-    <div class="col-md-10">
+    <div class="col-md-3">
         @Html.EditorFor(model => model.OriginatorsChoice)
         @Html.ValidationMessageFor(model => model.OriginatorsChoice)
     </div>

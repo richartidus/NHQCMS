@@ -2,9 +2,7 @@
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.Domain.Services.RequestAccessService
 {
@@ -54,26 +52,6 @@ namespace Nato.Cms.Domain.Services.RequestAccessService
             }
 
             return groupHasUsers;
-        }
-
-        /// <summary>
-        /// Return a boolean value indicating whether a <see cref="SupportStaff"/>'s associated <see cref="Group"/>
-        /// has a group manager.
-        /// </summary>
-        /// <param name="supportStaff">Support staff to determine whether has a group manager for.</param>
-        /// <returns>Boolean value indicating whether a <see cref="SupportStaff"/>'s associated <see cref="Group"/>
-        /// has a group manager.</returns>
-        public bool SupportStaffGroupHasGroupManager(SupportStaff supportStaff)
-        {
-            bool hasGroupManager = false;
-
-            if (supportStaff != null)
-            {
-                var associatedGroup = _unitOfWork.GetRepository<Group>().GetBySupportStaff(supportStaff);
-                hasGroupManager = associatedGroup.SupportStaffHasManager();
-            }
-
-            return hasGroupManager;
         }
     }
 }

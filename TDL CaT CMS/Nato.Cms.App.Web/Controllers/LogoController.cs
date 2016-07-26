@@ -65,7 +65,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var group = groupRepository.Get(viewModel.GroupId);
-                    if (viewModel.IsValid() && group.IsActiveInGroup(GetCurrentUser()))
+                    if (viewModel.IsValid() && group.IsActive(GetCurrentUser()))
                     {
                         group.GroupLogoLocation = logoHelper
                             .SetViewModel(viewModel)
