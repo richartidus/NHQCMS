@@ -34,7 +34,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="unitOfWork">Unit of Work to use for repository access.</param>
         /// <param name="accessRequest">The current access request.</param>
         /// <returns>The roles<see cref="AccountRole"/>s that a user can request access for.</returns>
-        public static IEnumerable<AccountRole> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequest accessRequest)
+        public static IEnumerable<AccountRole> GetAvailableRoles(UnitOfWork unitOfWork, IAccessRequestViewModel accessRequest)
         {
             var allowedRoles = new List<AccountRole>();
 

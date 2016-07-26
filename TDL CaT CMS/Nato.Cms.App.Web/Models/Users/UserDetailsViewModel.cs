@@ -1,15 +1,17 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
     /// <summary>
     /// View model displaying details of a <see cref="User"/>.
     /// </summary>
-    public class UserDetailsViewModel : CommonUserViewModelProperties
+    public class UserDetailsViewModel : CommonUserViewModelProperties, IUserDetailsViewModel
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="UserDetailsViewModel"/> class.
@@ -31,6 +33,7 @@ namespace Nato.Cms.App.Web.Models.Users
             Status = user.Status;
             SubStatus = user.SubStatus;
             RankTitle = user.NatoRankTitle.Name;
+            NatoGradeId = user.NatoGrade?.Id;
             NatoGrade = user.NatoGrade?.Name;
             MilitaryServiceId = user.MilitaryService?.Id;
             MilitaryService = user.MilitaryService?.Name;
@@ -38,6 +41,8 @@ namespace Nato.Cms.App.Web.Models.Users
             FirstName = user.FirstName;
             Nationality = user.Nationality.Name;
             Position = user.Position;
+            OrganisationId = user.OrganisationId;
+            OfficeSymbolId = user.OfficeSymbol?.Id;
 
             Email = user.Email;
             AdditionalEmail = user.AdditionalEmail;
@@ -56,6 +61,16 @@ namespace Nato.Cms.App.Web.Models.Users
             if (user.Status != Statuses.NATO)
             {
                 Organisation = user.Organisation;
+            }
+            else
+            {
+                NatoOrganisationName = user.Organisation;
+
+                if (user.AssociatedBody != null && user.AssociatedBody is SupportStaff)
+                {
+                    NatoOrganisationName = "NHQC3S";
+                    SupportStaffName = user.AssociatedBody.Name;
+                }
             }
 
             if (user.NatoRankTitle.RankOrTitle == Domain.Models.Enums.RankTitle.Rank)
@@ -126,5 +141,48 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets a value indicating whether the user this object represents is the same as the logged in user.
         /// </summary>
         public bool IsCurrentUser { get; set; }
+
+        /// <summary>
+        /// Gets or sets the chosen office symbol.
+        /// </summary>
+        [DisplayName("Office Symbol")]
+        public int? OfficeSymbolId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the chosen organisation.
+        /// </summary>
+        public int? OrganisationId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the NATO organisation.
+        /// </summary>
+        [DisplayName("NATO Organisation")]
+        public string NatoOrganisationName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the Support Staff.
+        /// </summary>
+        [DisplayName("Support Staff")]
+        public string SupportStaffName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the office symbols available to the user.
+        /// </summary>
+        public SelectList OfficeSymbols { get; set; }
+
+        /// <summary>
+        /// Return an update request, containing existing details for the user.
+        /// </summary>
+        /// <param name="user">User to retrieve existing details from.</param>
+        /// <returns>An update request, containing existing details for the user.</returns>
+        public IUserDetailsViewModel ToUpdateRequest(User user)
+        {
+            OrganisationId = user.OrganisationId;
+            Status = user.Status;
+            Email = user.Email;
+            Nationality = user.Nationality.Name;
+
+            return this;
+        }
     }
 }

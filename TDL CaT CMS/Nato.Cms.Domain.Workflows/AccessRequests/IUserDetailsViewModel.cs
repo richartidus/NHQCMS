@@ -4,9 +4,9 @@ using Nato.Cms.Domain.Models.Enums;
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
     /// <summary>
-    /// Interface for classes that handle access request data.
+    /// Interface for classes that represent the modification of user details.
     /// </summary>
-    public interface IAccessRequest
+    public interface IUserDetailsViewModel
     {
         /// <summary>
         /// Gets or sets the Status of the user (e.g. NATO, National). Nullable so select lists can default to blank.
@@ -19,36 +19,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         SubStatuses? SubStatus { get; set; }
 
         /// <summary>
-        /// Gets or sets the Database ID of the NATO Organisation the request is for.
-        /// </summary>
-        int? OrganisationId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the database ID of the <see cref="OfficeSymbol"/> the user uses.
-        /// </summary>
-        int? OfficeSymbolId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Database ID of the Support Staff group the request is for.
-        /// </summary>
-        int? AssociatedBodyId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Database ID of the group the request to join is for.
-        /// </summary>
-        int? GroupId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Database ID of the <see cref="MilitaryService"/> the request to join is for.
-        /// </summary>
-        int? MilitaryServiceId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Role the user is requesting within the group.
-        /// </summary>
-        AccountRole? UserType { get; set; }
-
-        /// <summary>
         /// Gets or sets the Database ID of the users rank.
         /// </summary>
         int? RankId { get; set; }
@@ -57,6 +27,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets or sets the Database ID of the users title.
         /// </summary>
         int? TitleId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Database ID of the <see cref="MilitaryService"/> the request to join is for.
+        /// </summary>
+        int? MilitaryServiceId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the database ID of the <see cref="OfficeSymbol"/> the user uses.
+        /// </summary>
+        int? OfficeSymbolId { get; set; }
 
         /// <summary>
         /// Gets or sets the NATO Grade ID of the users NATO grade.
@@ -74,34 +54,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         string FirstName { get; set; }
 
         /// <summary>
-        /// Gets or sets the Database ID of the users nationality.
-        /// </summary>
-        int NationId { get; set; }
-
-        /// <summary>
         /// Gets or sets the Organisation/company the user belongs to.
         /// </summary>
         string Organisation { get; set; }
 
         /// <summary>
-        /// Gets or sets the Users position within their organisation/company.
+        /// Gets or sets the Database ID of the NATO Organisation the request is for.
         /// </summary>
-        string Position { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Users primary email address.
-        /// </summary>
-        string Email { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Users secondary email address.
-        /// </summary>
-        string AdditionalEmail { get; set; }
-
-        /// <summary>
-        /// Gets or sets the Users NATO / National Communications Network number.
-        /// </summary>
-        string NsnDsn { get; set; }
+        int? OrganisationId { get; set; }
 
         /// <summary>
         /// Gets or sets the Users phone number.
@@ -109,9 +69,14 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         string Phone { get; set; }
 
         /// <summary>
-        /// Gets or sets the Users fax number.
+        /// Gets or sets the Users position within their organisation/company.
         /// </summary>
-        string Fax { get; set; }
+        string Position { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Users secondary email address.
+        /// </summary>
+        string AdditionalEmail { get; set; }
 
         /// <summary>
         /// Gets or sets the 1st line of the users address.
@@ -127,6 +92,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets or sets the 3rd line of the users address.
         /// </summary>
         string AddressLine3 { get; set; }
+
+        /// <summary>
+        /// Gets or sets the Users fax number.
+        /// </summary>
+        string Fax { get; set; }
 
         /// <summary>
         /// Gets or sets the City user is in.
@@ -147,10 +117,5 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// Gets or sets the country user is in.
         /// </summary>
         int CountryId { get; set; }
-
-        /// <summary>
-        /// Gets or sets the reason the user is requesting access.
-        /// </summary>
-        string Reason { get; set; }
     }
 }

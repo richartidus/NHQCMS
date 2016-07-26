@@ -10,7 +10,7 @@ using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 namespace Nato.Cms.Domain.Workflows.AccessRequests
 {
     /// <summary>
-    /// Builds a list of <see cref="AccountRole"/> allowed for an <see cref="IAccessRequest"/>.
+    /// Builds a list of <see cref="AccountRole"/> allowed for an <see cref="IAccessRequestViewModel"/>.
     /// </summary>
     public class AllowedRolesBuilder
     {
@@ -22,7 +22,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// <summary>
         /// The access request to get roles for.
         /// </summary>
-        private IAccessRequest _accessRequest;
+        private IAccessRequestViewModel _accessRequest;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AllowedRolesBuilder"/> class.
@@ -38,7 +38,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         /// </summary>
         /// <param name="accessRequest">The access request to get roles for.</param>
         /// <returns>The current builder object.</returns>
-        public AllowedRolesBuilder SetAccessRequest(IAccessRequest accessRequest)
+        public AllowedRolesBuilder SetAccessRequest(IAccessRequestViewModel accessRequest)
         {
             _accessRequest = accessRequest;
             return this;
@@ -75,7 +75,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests
         }
 
         /// <summary>
-        /// Gets roles for access requests where <see cref="IAccessRequest.Status"/> is NATO.
+        /// Gets roles for access requests where <see cref="IAccessRequestViewModel.Status"/> is NATO.
         /// </summary>
         /// <returns>Allowed roles for the access request.</returns>
         private IEnumerable<AccountRole> GetNatoRoles()

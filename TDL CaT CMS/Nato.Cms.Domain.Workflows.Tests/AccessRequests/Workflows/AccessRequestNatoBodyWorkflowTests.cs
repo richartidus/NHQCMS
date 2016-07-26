@@ -1351,11 +1351,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets a valid NATO Body <see cref="IAccessRequest"/> for use in testing.
+        /// Gets a valid NATO Body <see cref="IAccessRequestViewModel"/> for use in testing.
         /// </summary>
         /// <param name="accountRole">The <see cref="AccountRole"/> to use.</param>
-        /// <returns>The valid NATO Body <see cref="IAccessRequest"/>.</returns>
-        private IAccessRequest GetSampleAccessRequestNatoBody(AccountRole accountRole = AccountRole.User)
+        /// <returns>The valid NATO Body <see cref="IAccessRequestViewModel"/>.</returns>
+        private IAccessRequestViewModel GetSampleAccessRequestNatoBody(AccountRole accountRole = AccountRole.User)
         {
             var mockWorkflow = AccessRequestTestShared.GetPreparedReposForMockWorkflow();
 

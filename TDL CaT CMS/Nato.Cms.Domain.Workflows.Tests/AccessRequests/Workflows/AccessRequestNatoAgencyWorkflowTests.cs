@@ -1002,11 +1002,11 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets a valid NATO Agency <see cref="IAccessRequest"/> for use in testing.
+        /// Gets a valid NATO Agency <see cref="IAccessRequestViewModel"/> for use in testing.
         /// </summary>
         /// <param name="accountRole">The <see cref="AccountRole"/> to use.</param>
-        /// <returns>The valid NATO Agency <see cref="IAccessRequest"/>.</returns>
-        private IAccessRequest GetSampleAccessRequestNatoAgency(AccountRole accountRole = AccountRole.User)
+        /// <returns>The valid NATO Agency <see cref="IAccessRequestViewModel"/>.</returns>
+        private IAccessRequestViewModel GetSampleAccessRequestNatoAgency(AccountRole accountRole = AccountRole.User)
         {
             var mockWorkflow = AccessRequestTestShared.GetPreparedReposForMockWorkflow();
 
