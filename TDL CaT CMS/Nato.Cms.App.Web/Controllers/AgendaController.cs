@@ -33,7 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with Manage Agenda options.</returns>
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id")]
+        [RequireMeetingAgendaReleasability("id", GroupIdSource.MeetingId)]
         public ActionResult Manage(int id)
         {
             var meetingForGroup = GetRepository<Meeting>().Get(id);

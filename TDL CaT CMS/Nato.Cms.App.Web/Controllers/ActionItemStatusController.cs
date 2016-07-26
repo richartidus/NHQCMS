@@ -242,7 +242,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>An ActionItemResponse view model.</returns>
         [RequireInGroupWithPermission(Permission.DocumentsViewActionItemStatusList, "id", GroupIdSource.MeetingId)]
         [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id")]
+        [RequireMeetingAgendaReleasability("id", GroupIdSource.MeetingId)]
         public ActionResult Index(int id)
         {
             var actionItemListViewModel = GetActionItems(id);
@@ -455,7 +455,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The Meeting Id to retrieve action items for</param>
         /// <returns>An ActionItemListView Model of outstanding Action Items </returns>
         [RequireInGroup("id", GroupIdSource.MeetingId)]
-        [RequireMeetingAgendaReleasability("id")]
+        [RequireMeetingAgendaReleasability("id", GroupIdSource.MeetingId)]
         private ActionItemListViewModel GetActionItems(int id)
         {
             DetermineUser(id);
