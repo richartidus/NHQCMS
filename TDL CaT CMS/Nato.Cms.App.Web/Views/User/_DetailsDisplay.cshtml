@@ -1,56 +1,75 @@
-﻿@model Nato.Cms.App.Web.Models.Users.UserDetailsViewModel
+﻿@model Nato.Cms.App.Web.Models.Users.UserDetailsInfoViewModel
 
 <div class="col-md-4">
     <h3>Personal</h3>
 
     <div class="panel panel-default">
-        <div class="panel-heading">Name</div>
         <table class="table table-bordered">
             <tbody>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.RankTitle)</td>
-                <td>@Html.DisplayFor(model => model.RankTitle)</td>
-            </tr>
-            @if (Model.NatoGrade != null)
-            {
                 <tr>
-                    <td>@Html.DisplayNameFor(model => model.NatoGrade)</td>
-                    <td>@Html.DisplayFor(model => model.NatoGrade)</td>
+                    <td>@Html.DisplayNameFor(model => model.Status)</td>
+                    <td>@Html.DisplayFor(model => model.Status)</td>
                 </tr>
-            }
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.MilitaryService)</td>
-                <td>@Html.DisplayFor(model => model.MilitaryService)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.LastName)</td>
-                <td>@Html.DisplayFor(model => model.LastName)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.FirstName)</td>
-                <td>@Html.DisplayFor(model => model.FirstName)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.NsnDsn)</td>
-                <td>@Html.DisplayFor(model => model.NsnDsn)</td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
 
-    <div class="panel panel-default">
-        <div class="panel-heading">Occupation</div>
+                @if (Model.Status != Nato.Cms.Domain.Models.Enums.Statuses.Industry)
+                {
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.SubStatus)</td>
+                        <td>@Html.DisplayFor(model => model.SubStatus)</td>
+                    </tr>
+                }
 
-        <table class="table table-bordered">
-            <tbody>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.Organisation)</td>
-                <td>@Html.DisplayFor(model => model.Organisation)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.Position)</td>
-                <td>@Html.DisplayFor(model => model.Position)</td>
-            </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.RankTitleName)</td>
+                    <td>@Html.DisplayFor(model => model.RankTitleName)</td>
+                </tr>
+
+                @if (Model.MilitaryServiceName != null)
+                {
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.MilitaryServiceName)</td>
+                        <td>@Html.DisplayFor(model => model.MilitaryServiceName)</td>
+                    </tr>
+                }
+
+                @if (Model.NatoGradeName != null)
+                {
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.NatoGradeName)</td>
+                        <td>@Html.DisplayFor(model => model.NatoGradeName)</td>
+                    </tr>
+                }
+
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.LastName)</td>
+                    <td>@Html.DisplayFor(model => model.LastName)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.FirstName)</td>
+                    <td>@Html.DisplayFor(model => model.FirstName)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.NationalityName)</td>
+                    <td>@Html.DisplayFor(model => model.NationalityName)</td>
+                </tr>
+
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.OrganisationName)</td>
+                    <td>@Html.DisplayFor(model => model.OrganisationName)</td>
+                </tr>
+
+                @if (Model.OfficeSymbolName != null)
+                {
+                    <tr>
+                        <td>@Html.DisplayNameFor(model => model.OfficeSymbolName)</td>
+                        <td>@Html.DisplayFor(model => model.OfficeSymbolName)</td>
+                    </tr>
+                }
+
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.Position)</td>
+                    <td>@Html.DisplayFor(model => model.Position)</td>
+                </tr>
             </tbody>
         </table>
     </div>
@@ -59,84 +78,66 @@
 <div class="col-md-4">
     <h3>Contact</h3>
     <div class="panel panel-default">
-        <div class="panel-heading">Email</div>
-
         <table class="table table-bordered">
             <tbody>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.Email)</td>
-                <td>@Html.DisplayFor(model => model.Email)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.AdditionalEmail)</td>
-                <td>@Html.DisplayFor(model => model.AdditionalEmail)</td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <div class="panel panel-default">
-        <div class="panel-heading">Phone</div>
-
-        <table class="table table-bordered">
-            <tbody>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.Phone)</td>
-                <td>@Html.DisplayFor(model => model.Phone)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.Fax)</td>
-                <td>@Html.DisplayFor(model => model.Fax)</td>
-            </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.Email)</td>
+                    <td>@Html.DisplayFor(model => model.Email)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.AdditionalEmail)</td>
+                    <td>@Html.DisplayFor(model => model.AdditionalEmail)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.NsnDsn)</td>
+                    <td>@Html.DisplayFor(model => model.NsnDsn)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.Phone)</td>
+                    <td>@Html.DisplayFor(model => model.Phone)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.Fax)</td>
+                    <td>@Html.DisplayFor(model => model.Fax)</td>
+                </tr>
             </tbody>
         </table>
     </div>
 </div>
 
 <div class="col-md-4">
-    <h3>Location</h3>
+    <h3>Address</h3>
     <div class="panel panel-default">
-        <div class="panel-heading">Nationality</div>
-
         <table class="table table-bordered">
             <tbody>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.Nationality)</td>
-                <td>@Html.DisplayFor(model => model.Nationality)</td>
-            </tr>
-            </tbody>
-        </table>
-    </div>
-
-    <div class="panel panel-default">
-        <div class="panel-heading">Address</div>
-
-        <table class="table table-bordered">
-            <tbody>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.AddressLine1)</td>
-                <td>@Html.DisplayFor(model => model.AddressLine1)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.AddressLine2)</td>
-                <td>@Html.DisplayFor(model => model.AddressLine2)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.AddressLine3)</td>
-                <td>@Html.DisplayFor(model => model.AddressLine3)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.City)</td>
-                <td>@Html.DisplayFor(model => model.City)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.State)</td>
-                <td>@Html.DisplayFor(model => model.State)</td>
-            </tr>
-            <tr>
-                <td>@Html.DisplayNameFor(model => model.ZipCode)</td>
-                <td>@Html.DisplayFor(model => model.ZipCode)</td>
-            </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.AddressLine1)</td>
+                    <td>@Html.DisplayFor(model => model.AddressLine1)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.AddressLine2)</td>
+                    <td>@Html.DisplayFor(model => model.AddressLine2)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.AddressLine3)</td>
+                    <td>@Html.DisplayFor(model => model.AddressLine3)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.City)</td>
+                    <td>@Html.DisplayFor(model => model.City)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.State)</td>
+                    <td>@Html.DisplayFor(model => model.State)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.ZipCode)</td>
+                    <td>@Html.DisplayFor(model => model.ZipCode)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(model => model.CountryName)</td>
+                    <td>@Html.DisplayFor(model => model.CountryName)</td>
+                </tr>
             </tbody>
         </table>
     </div>
