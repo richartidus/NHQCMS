@@ -33,6 +33,7 @@ namespace Nato.Cms.App.Web.Models.Users
             Status = user.Status;
             SubStatus = user.SubStatus;
             RankTitle = user.NatoRankTitle.Name;
+            NatoGradeId = user.NatoGrade?.Id;
             NatoGrade = user.NatoGrade?.Name;
             MilitaryServiceId = user.MilitaryService?.Id;
             MilitaryService = user.MilitaryService?.Name;
