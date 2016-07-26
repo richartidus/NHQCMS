@@ -60,6 +60,16 @@ namespace Nato.Cms.App.Web.Models.Users
             {
                 Organisation = user.Organisation;
             }
+            else
+            {
+                NatoOrganisationName = user.Organisation;
+
+                if (user.AssociatedBody != null && user.AssociatedBody is SupportStaff)
+                {
+                    NatoOrganisationName = "NHQC3S";
+                    SupportStaffName = user.AssociatedBody.Name;
+                }
+            }
 
             if (user.NatoRankTitle.RankOrTitle == Domain.Models.Enums.RankTitle.Rank)
             {
@@ -139,6 +149,18 @@ namespace Nato.Cms.App.Web.Models.Users
         /// Gets or sets the chosen organisation.
         /// </summary>
         public int? OrganisationId { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the NATO organisation.
+        /// </summary>
+        [DisplayName("NATO Organisation")]
+        public string NatoOrganisationName { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the Support Staff.
+        /// </summary>
+        [DisplayName("Support Staff")]
+        public string SupportStaffName { get; set; }
 
         /// <summary>
         /// Return an update request, containing existing details for the user.
