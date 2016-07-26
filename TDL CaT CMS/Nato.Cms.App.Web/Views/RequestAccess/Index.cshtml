@@ -128,9 +128,6 @@
             </div>
 
             <div class="form-group">
-                @Html.LabelFor(model => model.AdditionalEmail) <small class="optional-tag">Optional</small>
-                @Html.TextBoxFor(model => model.AdditionalEmail, new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.AdditionalEmail)
             </div>
 
             <div class="form-group">
@@ -155,6 +152,12 @@
                     @Html.TextBoxFor(model => model.Fax, new { @class = "form-control" })
                 </div>
                 @Html.ValidationMessageFor(model => model.Fax)
+            </div>
+
+            <div class="form-group">
+                @Html.LabelFor(model => model.AdditionalEmail) <small class="optional-tag">Optional</small>
+                @Html.TextBoxFor(model => model.AdditionalEmail, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.AdditionalEmail)
             </div>
         </div>
 
