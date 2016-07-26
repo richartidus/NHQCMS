@@ -87,7 +87,6 @@
     <Compile Include="DocumentTests.cs" />
     <Compile Include="DocumentVotingLinkTests.cs" />
     <Compile Include="CapabilityTeam_Tests.cs" />
-    <Compile Include="Extensions\RoleExtensionsTests.cs" />
     <Compile Include="Extensions\GroupExtensionsTests.cs" />
     <Compile Include="Group_Tests.cs" />
     <Compile Include="ImsDocumentTests.cs" />

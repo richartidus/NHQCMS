@@ -19,6 +19,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
     public abstract class AccessRequestBaseWorkflow : IAccessRequestWorkflow
     {
         /// <summary>
+        /// Gets service for working with URLs.
+        /// </summary>
+        private readonly IUrlService _urlService;
+
+        /// <summary>
+        /// Gets handler to use to send mail messages.
+        /// </summary>
+        private readonly IMailHandler _mailHandler;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="AccessRequestBaseWorkflow"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
@@ -27,16 +37,16 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="account">The account the work flow is for. Null if work flow is for a new access request.</param>
         protected AccessRequestBaseWorkflow(UnitOfWork unitOfWork, IUrlService urlService, IMailHandler mailHandler, Account account)
         {
+            _urlService = urlService;
+            _mailHandler = mailHandler;
             UnitOfWork = unitOfWork;
-            UrlService = urlService;
-            MailHandler = mailHandler;
             NotificationService = new NotificationService(unitOfWork, mailHandler, urlService);
 
             // Set the account if provided.
             if (account != null)
             {
-                Account = account;
-                User = Account.User;
+                RequestAccount = account;
+                RequestUser = RequestAccount.User;
             }
         }
 
@@ -46,73 +56,156 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         protected UnitOfWork UnitOfWork { get; private set; }
 
         /// <summary>
-        /// Gets service for working with URLs.
-        /// </summary>
-        protected IUrlService UrlService { get; private set; }
-
-        /// <summary>
-        /// Gets handler to use to send mail messages.
-        /// </summary>
-        protected IMailHandler MailHandler { get; private set; }
-
-        /// <summary>
         /// Gets notification service for sending mail and sending notifications.
         /// </summary>
         protected INotificationService NotificationService { get; private set; }
 
         /// <summary>
-        /// Gets the <see cref="Models.Account"/> that belongs to the access request.
+        /// Gets the <see cref="Account"/> that belongs to the access request.
         /// </summary>
-        protected Account Account { get; private set; }
+        protected Account RequestAccount { get; private set; }
 
         /// <summary>
-        /// Gets the <see cref="Models.User"/> that the access request is for.
+        /// Gets the <see cref="User"/> that the access request is for.
         /// </summary>
-        protected User User { get; private set; }
+        protected User RequestUser { get; private set; }
 
         /// <summary>
-        /// Stores a new <see cref="Models.Account"/> for a new user in the database ready for approval.
+        /// Returns the <see cref="AccountRole"/>s available for requesting for the work flow.
+        /// </summary>
+        /// <param name="account">The current access request account.</param>
+        /// <returns>The roles<see cref="AccountRole"/>s that a user can request access for.</returns>
+        public abstract IEnumerable<AccountRole> GetAvailableRoles(Account account);
+
+        /// <summary>
+        /// Stores a new <see cref="Account"/> for a new user in the database.
         /// </summary>
         /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
         public void CreateRequest(IAccessRequest request)
         {
+            // Create the user from the request.
             var user = GetUserFromRequest(request);
             UnitOfWork.GetRepository<User>().Save(user);
 
+            // Create the account from the request.
             CreateRequestForExistingUser(request, user);
         }
 
         /// <summary>
-        /// Stores a new <see cref="Models.Account"/> for an existing user in the database ready for approval.
+        /// Stores a new <see cref="Account"/> for an existing user in the database.
         /// </summary>
         /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
-        /// <param name="user">The user to create the <see cref="Models.Account"/> for.</param>
+        /// <param name="user">The <see cref="User"/> to create the <see cref="Account"/> for.</param>
         public void CreateRequestForExistingUser(IAccessRequest request, User user)
         {
-            User = user;
+            // Store the user from the request.
+            RequestUser = user;
 
-            Account = GetAccountFromRequestAndUser(request);
-            UnitOfWork.GetRepository<Account>().Save(Account);
+            // Create the account from the request.
+            RequestAccount = GetAccountFromRequestAndUser(request);
+            UnitOfWork.GetRepository<Account>().Save(RequestAccount);
+
+            // Notify relevant users of a new access request submission.
+            NotifySubmission(RequestAccount);
         }
 
         /// <summary>
-        /// Notifies relevant users of a new access request submission.
+        /// Marks an <see cref="Account"/> as approved by a <see cref="AccountRole.HeadOfDelegation"/> and sets the <see cref="AccountStatus"/> to <see cref="AccountStatus.AwaitingActivation"/>.
+        /// Also notifies the <see cref="AccountRole.GroupManager"/>s of the <see cref="Group"/>.
         /// </summary>
-        public abstract void NotifySubmission();
+        /// <param name="invoker">The <see cref="User"/> performing the approval.</param>
+        /// <param name="actualRole">The actual <see cref="AccountRole"/> of the access request to use.</param>
+        public virtual void Approve(User invoker, AccountRole actualRole)
+        {
+            CheckInvokerCanPerformAction(invoker, AccountRole.HeadOfDelegation);
+            CheckAccountStatus(AccountStatus.AwaitingApproval);
+
+            // Validate the account role provided by the Head of Delegation.
+            CheckAccountRole(actualRole);
+
+            // Update the account with the actual role to use.
+            RequestAccount.Role = actualRole;
+
+            // Mark the account as approved and awaiting activation.
+            RequestAccount.Approved = true;
+            RequestAccount.Status = AccountStatus.AwaitingActivation;
+            UnitOfWork.GetRepository<Account>().Save(RequestAccount);
+
+            // Notify the Group Managers of the account's approval.
+            var usersToNotify = RequestAccount.Group.GetActiveGroupManagers();
+            foreach (var userToNotify in usersToNotify)
+            {
+                NotificationService.SendNotification(
+                    userToNotify.User,
+                    RequestAccount.Group,
+                    Notification.Categories.Action,
+                    $"A Head of Delegation has approved {RequestUser.FullName}'s access request for the group {RequestAccount.Group.Name}. A Group Manager must now activate or reject the access request.",
+                    "User",
+                    "Pending");
+            }
+        }
 
         /// <summary>
-        /// Marks an account as approved by heads of delegation, sets status to awaiting manager activation and notifies managers.
+        /// Marks an <see cref="Account"/> as activated by a <see cref="AccountRole.GroupManager"/> and sets the <see cref="AccountStatus"/> to <see cref="AccountStatus.Activated"/>.
+        /// Also notifies the <see cref="AccountRole.GroupManager"/>s of the <see cref="Group"/>.
         /// </summary>
-        /// <param name="invoker">The user performing the approval.</param>
-        /// <param name="actualRole">The actual role of the access request.</param>
-        public abstract void Approve(User invoker, AccountRole actualRole);
+        /// <param name="invoker">The <see cref="User"/> performing the approval.</param>
+        /// <param name="actualRole">The actual <see cref="AccountRole"/> of the access request to use (Only required if the <see cref="Account"/> has skipped <see cref="AccountRole.HeadOfDelegation"/> approval).</param>
+        public virtual void Activate(User invoker, AccountRole? actualRole = null)
+        {
+            CheckInvokerCanPerformAction(invoker, AccountRole.GroupManager);
+            CheckAccountStatus(AccountStatus.AwaitingActivation);
+
+            // Has the account not been approved by a Head of Delegation?
+            if (RequestAccount.Approved == false)
+            {
+                // Validate the account role provided by the Group Manager.
+                CheckAccountRole(actualRole);
+
+                // Set the account role.
+                RequestAccount.Role = actualRole.Value;
+            }
+
+            // Activate the account.
+            ActivateAccount();
+
+            // If this is a Head of Delegation account...
+            if (RequestAccount.Role == AccountRole.HeadOfDelegation)
+            {
+                // Which is the first for this group....
+                var hods = RequestAccount.Group.GetActiveHeadOfDelegations(RequestAccount.User.GetParticipatingEntity());
+                if (hods.Count() == 1 && hods.Single().Id == RequestAccount.Id)
+                {
+                    // Fetch the Head of Delegation accounts that are awaiting activation, as this account can now approve them instead first.
+                    var accountsToUpdate = RequestAccount.Group.Accounts
+                        .Where(account =>
+                            account.Status == AccountStatus.AwaitingActivation
+                            && account.Role == AccountRole.HeadOfDelegation
+                            && account.User.GetParticipatingEntity().Id == RequestAccount.User.GetParticipatingEntity().Id);
+
+                    // Mark these accounts as awaiting approval, and notify their approvers that they are awaiting approval.
+                    foreach (var account in accountsToUpdate)
+                    {
+                        account.Status = AccountStatus.AwaitingApproval;
+                        UnitOfWork.GetRepository<Account>().Save(account);
+
+                        NotifySubmission(account);
+                    }
+                }
+            }
+        }
 
         /// <summary>
-        /// Activates a user's account.
+        /// Ensures that the <see cref="Account"/> the workflow is for is in a state that can be rejected.
         /// </summary>
-        /// <param name="invoker">The user performing the activation.</param>
-        /// <param name="actualRole">The actual role of the access request (if a HoD was unavailable to select one).</param>
-        public abstract void Activate(User invoker, AccountRole? actualRole = null);
+        public void CheckIsRejectable()
+        {
+            if (RequestAccount.Status != AccountStatus.AwaitingApproval
+                && RequestAccount.Status != AccountStatus.AwaitingActivation)
+            {
+                throw new InvalidAccountStatusException("Account does not have the correct status to be rejected.");
+            }
+        }
 
         /// <summary>
         /// Rejects an access request <see cref="Account"/>.
@@ -121,209 +214,168 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <param name="reason">Description of why the request is being rejected.</param>
         public void Reject(User rejector, string reason)
         {
-            CheckInvokerCanRejectAccount(rejector);
+            CheckInvokerCanPerformAction(rejector, GetRequiredRoleForRejection());
+            CheckIsRejectable();
 
             // Get values needed for notifications here since account can't be queried after the delete.
-            var email = GetRejectionEmail(Account, rejector, reason);
+            var email = GetRejectionEmail(RequestAccount, rejector, reason);
             var usersToNotify = GetUsersToNotifyOnRejection(rejector);
-            var accountGroup = Account.Group;
+            var accountGroup = RequestAccount.Group;
 
-            DeletePendingAccount(Account);
+            // Delete the account.
+            DeletePendingAccount(RequestAccount);
 
-            MailHandler.SendMessage(email);
+            // Notify the requester of the rejection.
+            _mailHandler.SendMessage(email);
+
+            // Notify the other users of the rejection, if the account was already approved.
             foreach (var userToNotify in usersToNotify)
             {
                 NotificationService.SendNotification(
                     userToNotify,
                     accountGroup,
                     Notification.Categories.Information,
-                    $"{rejector.FullName} has rejected {User.FullName}'s access request for the group {accountGroup.Name}. The reason was: \"{reason}\".");
+                    $"{rejector.FullName} has rejected {RequestUser.FullName}'s access request for the group {accountGroup.Name}. The reason was: \"{reason}\".");
             }
         }
 
         /// <summary>
-        /// Ensures that a <see cref="User"/> can reject the <see cref="Account"/> this workflow is for.
+        /// Gets the default <see cref="AccountStatus"/> for the access request.
         /// </summary>
-        /// <param name="rejector">The <see cref="User"/> performing the rejection.</param>
-        public void CheckInvokerCanRejectAccount(User rejector)
-        {
-            CheckInvokerCanPerformAction(rejector, GetRequiredRoleForRejection());
-            CheckAccountIsRejectable();
-        }
+        /// <param name="group">The <see cref="Group"/> the <see cref="Account"/> is for.</param>
+        /// <returns>The default <see cref="AccountStatus"/> for the access request.</returns>
+        protected abstract AccountStatus GetDefaultAccountStatus(Group group);
 
         /// <summary>
-        /// Gets the pending status to use for the passed group and entity ID.
+        /// Notifies relevant users of a new access request submission.
         /// </summary>
-        /// <param name="request">The access request to determine the pending status for.</param>
-        /// <param name="group">The group the account is for.</param>
-        /// <returns>AwaitingApproval if a HoD can approve the pending account, AwaitingActivation otherwise.</returns>
-        protected abstract AccountStatus GetPendingStatus(IAccessRequest request, Group group);
-
-        /// <summary>
-        /// Checks if the passed <see cref="Models.User"/> can perform the action required.
-        /// </summary>
-        /// <param name="invoker">The <see cref="Models.User"/> performing the action.</param>
-        /// <param name="requiredRole">The <see cref="AccountRole"/> the invoker needs to have.</param>
-        protected void CheckInvokerCanPerformAction(User invoker, AccountRole requiredRole)
+        /// <param name="account">The <see cref="Account"/> requesting access.</param>
+        protected virtual void NotifySubmission(Account account)
         {
-            // If the required role is a Group Manager, the participating entity is null as any Group Manager can approve a user.
-            int? participatingEntityId = null;
-            if (requiredRole != AccountRole.GroupManager)
+            // Determine the users to notify based on the account status.
+            var usersToNotify = default(IEnumerable<Account>);
+            switch (account.Status)
             {
-                participatingEntityId = User.GetParticipatingEntity().Id;
-            }
-
-            // Fetch the accounts the can perform the action and check the invoker is in the list.
-            var canPerformAction = GetApprovalAccounts(Account.Group, requiredRole, participatingEntityId)
-                .Select(account => account.User)
-                .Contains(invoker);
-
-            // Throw if the invoker cannot perform the action.
-            if (canPerformAction == false)
-            {
-                throw new UnauthorizedAccessException("Invoker does not have the required role.");
-            }
-        }
-
-        /// <summary>
-        /// Gets accounts that can approve/activate a request.
-        /// </summary>
-        /// <param name="group">The group the user needs to be in.</param>
-        /// <param name="groupRole">The role the user needs to be able to approve this request.</param>
-        /// <param name="participatingEntityId">ID of participating entity the user needs to be within (if any).</param>
-        /// <returns>List of accounts that meet the passed criteria.</returns>
-        protected IEnumerable<Account> GetApprovalAccounts(Group group, AccountRole groupRole, int? participatingEntityId = null)
-        {
-            // Fetch accounts that have the required role for the group.
-            var accounts = UnitOfWork.GetRepository<Account>()
-                .Get()
-                .Where(account =>
-                    account.Group.Id == group.Id
-                    && account.Role == groupRole
-                    && account.Status == AccountStatus.Activated);
-
-            // If they are HoD, then we need to also filter by the Participating Entity (i.e.: nationality or NATO body).
-            if (groupRole.IsHeadOfDelegation())
-            {
-                accounts = accounts.Where(account => account.User.GetParticipatingEntity().Id == participatingEntityId);
-            }
-
-            return accounts;
-        }
-
-        /// <summary>
-        /// Checks if a group manager needs to set an actual account <see cref="AccountRole"/> and updates it if necessary.
-        /// </summary>
-        /// <param name="actualRole">The actual <see cref="AccountRole"/> for the request if the group manager needs to define it.</param>
-        protected void GroupManagerUpdateAccountRole(AccountRole? actualRole)
-        {
-            // Has the account not been approved by a HoD?
-            if (Account.Approved == false)
-            {
-                // GM must specify the actual role.
-                if (actualRole == null)
-                {
-                    throw new ArgumentException("Actual role needs to be defined.");
-                }
-
-                // Set the account role.
-                Account.Role = actualRole.Value;
-            }
-        }
-
-        /// <summary>
-        /// Gets the HoD role for the requested <see cref="AccountRole"/>.
-        /// </summary>
-        /// <param name="requestRole">The <see cref="AccountRole"/> the access request is for.</param>
-        /// <returns>The HoD role for the requested <see cref="AccountRole"/>.</returns>
-        protected AccountRole GetHodForRequestedRole(AccountRole requestRole)
-        {
-            var associatedHod = default(AccountRole);
-
-            switch (requestRole)
-            {
-                case AccountRole.HeadOfDelegation:
-                case AccountRole.User:
-                    associatedHod = AccountRole.HeadOfDelegation;
+                case AccountStatus.AwaitingApproval:
+                    usersToNotify = account.Group.GetActiveHeadOfDelegations(account.User.GetParticipatingEntity());
+                    break;
+                case AccountStatus.AwaitingActivation:
+                    usersToNotify = account.Group.GetActiveGroupManagers();
                     break;
                 default:
-                    throw new ArgumentException("The role in the request is not a NATO or Limited role.");
+                    throw new InvalidAccountStatusException("Account is not in the required state.");
             }
 
-            return associatedHod;
+            if (usersToNotify.Any())
+            {
+                // Send notification to selected users.
+                foreach (var user in usersToNotify)
+                {
+                    NotificationService.SendNotification(
+                        user.User,
+                        account.Group,
+                        Notification.Categories.Action,
+                        $"A new access request for the group {account.Group.Name} has been submitted by {account.User.FullName}.",
+                        "User",
+                        "Pending");
+                }
+            }
+            else if (account.Status == AccountStatus.AwaitingApproval)
+            {
+                // As the account needs a Head of Delegation to approve it, we instead need to inform the Group Managers that they need to add a suitable Head of Delegation!
+                var groupManagers = account.Group.GetActiveGroupManagers();
+                foreach (var groupManager in groupManagers)
+                {
+                    NotificationService.SendNotification(
+                        groupManager.User,
+                        account.Group,
+                        Notification.Categories.Action,
+                        $"{account.User.FullName} has requested access for the group '{account.Group.Name}'. " +
+                        $"No Head of Delegation account exists for '{account.User.GetParticipatingEntity()}' to approve the account. " +
+                        "To approve the account, please add a suitable Head of Delegation.");
+                }
+            }
+            else
+            {
+                throw new NoNotificationUsersException("No users to notify.");
+            }
         }
 
         /// <summary>
-        /// Checks if the request account has the passed status.
+        /// Ensures that the request <see cref="Account"/> has the required <see cref="AccountStatus"/>.
         /// </summary>
-        /// <param name="requiredStatus">
-        /// The status the account needs to have.
-        /// </param>
-        protected void CheckAccountHasStatus(AccountStatus requiredStatus)
+        /// <param name="requiredStatus">The required <see cref="AccountStatus"/>.</param>
+        protected void CheckAccountStatus(AccountStatus requiredStatus)
         {
-            if (Account.Status != requiredStatus)
+            if (RequestAccount.Status != requiredStatus)
             {
                 throw new InvalidAccountStatusException("Account does not have the required status.");
             }
         }
 
         /// <summary>
-        /// Approves an account.
+        /// Ensures that the <see cref="AccountRole"/> is valid.
         /// </summary>
-        /// <param name="actualRole">The actual <see cref="AccountRole"/> required.</param>
-        protected void ApproveAccount(AccountRole actualRole)
+        /// <param name="accountRole">The <see cref="AccountRole"/> to check.</param>
+        /// <exception cref="ArgumentException">Thrown if <see cref="AccountRole"/> is invalid.</exception>
+        protected void CheckAccountRole(AccountRole? accountRole)
         {
-            Account.Role = actualRole;
-            Account.Approved = true;
-            Account.Status = AccountStatus.AwaitingActivation;
-            UnitOfWork.GetRepository<Account>().Save(Account);
+            if (accountRole.HasValue == false)
+            {
+                throw new ArgumentException($"{nameof(accountRole)} must be provided.", nameof(accountRole));
+            }
+
+            var allowedRoles = GetAvailableRoles(RequestAccount);
+            if (allowedRoles.Contains(accountRole.Value) == false)
+            {
+                throw new ArgumentException($"{nameof(accountRole)} is invalid.", nameof(accountRole));
+            }
         }
 
         /// <summary>
-        /// Activates an account (sends user creation email if Membership login does not exist).
+        /// Activates an <see cref="Account"/> (and sends the user creation email if membership login does not exist).
         /// </summary>
         protected void ActivateAccount()
         {
             // Does the user have a Membership login?
-            if (User.AspNetMembershipId == null)
+            if (RequestUser.AspNetMembershipId == null)
             {
                 // Create user creation token.
                 var creationToken = Convert.ToBase64String(Guid.NewGuid().ToByteArray());
-                User.CreationToken = creationToken;
+                RequestUser.CreationToken = creationToken;
 
                 // Send user creation email.
-                var creationLink = UrlService.GetAbsoluteUrl("User", "CreateFromEmailVerification", new { token = creationToken });
-                var email = MailHandler.NewMailMessageFromSystem(User.Email, User.AdditionalEmail);
+                var creationLink = _urlService.GetAbsoluteUrl("User", "CreateFromEmailVerification", new { token = creationToken });
+                var email = _mailHandler.NewMailMessageFromSystem(RequestUser.Email, RequestUser.AdditionalEmail);
                 email.Subject = "Activate CMS Account";
                 email.Body = string.Format(
                     "Your request for access to the {0} group has been activated. " +
                     "You can finish creating your account using the following link: {1}",
-                    Account.Group.Name,
+                    RequestAccount.Group.Name,
                     creationLink);
-                MailHandler.SendMessage(email);
+                _mailHandler.SendMessage(email);
             }
             else
             {
                 // Send notification of account activation.
-                var notificationService = new NotificationService(UnitOfWork, MailHandler, UrlService);
-                notificationService.SendNotification(
-                    User,
-                    Account.Group,
+                NotificationService.SendNotification(
+                    RequestUser,
+                    RequestAccount.Group,
                     Notification.Categories.Information,
                     string.Format(
                         "Your request for access to the {0} group has been activated. " +
                         "You can now access the group in the CMS.",
-                        Account.Group.Name),
+                        RequestAccount.Group.Name),
                     "Group",
-                    "Index/" + Account.Group.Id);
+                    "Index/" + RequestAccount.Group.Id);
             }
 
             // Set account to activated.
-            Account.Status = AccountStatus.Activated;
+            RequestAccount.Status = AccountStatus.Activated;
 
             // Save the user and account.
-            UnitOfWork.GetRepository<User>().Save(User);
-            UnitOfWork.GetRepository<Account>().Save(Account);
+            UnitOfWork.GetRepository<User>().Save(RequestUser);
+            UnitOfWork.GetRepository<Account>().Save(RequestAccount);
         }
 
         /// <summary>
@@ -352,11 +404,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         {
             var natoRankTite = default(NatoRankTitle);
 
-            if (request.RankId != null)
+            if (request.RankId.HasValue)
             {
                 natoRankTite = UnitOfWork.GetRepository<NatoRankTitle>().Get(request.RankId.Value);
             }
-            else if (request.TitleId != null)
+            else if (request.TitleId.HasValue)
             {
                 natoRankTite = UnitOfWork.GetRepository<NatoRankTitle>().Get(request.TitleId.Value);
             }
@@ -397,7 +449,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                 if (request.OrganisationId.Value == (int)NatoOrganisations.NHQC3S)
                 {
                     // Return the associated body for NHQC3S.
-                    associatedBody = UnitOfWork.GetRepository<DocumentOwner>().Get(request.AssociatedBodyId.Value);
+                    associatedBody = UnitOfWork.GetRepository<SupportStaff>().Get(request.AssociatedBodyId.Value);
                 }
                 else
                 {
@@ -519,11 +571,11 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets the NATO or Limited <see cref="AccountRole"/> for the access request.
+        /// Gets the <see cref="AccountRole"/> for the access request.
         /// </summary>
         /// <param name="request"><see cref="IAccessRequest"/> to use.</param>
-        /// <returns>The NATO or Limited <see cref="AccountRole"/> if one is specified.</returns>
-        private AccountRole GetRole(IAccessRequest request)
+        /// <returns>The <see cref="AccountRole"/> if one is specified.</returns>
+        private AccountRole GetAccountRole(IAccessRequest request)
         {
             var role = default(AccountRole);
 
@@ -553,6 +605,35 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             }
 
             return role;
+        }
+
+        /// <summary>
+        /// Checks if the passed <see cref="Models.User"/> can perform the action required.
+        /// </summary>
+        /// <param name="invoker">The <see cref="Models.User"/> performing the action.</param>
+        /// <param name="requiredRole">The <see cref="AccountRole"/> the invoker needs to have.</param>
+        private void CheckInvokerCanPerformAction(User invoker, AccountRole requiredRole)
+        {
+            var canPerformAction = false;
+
+            if (requiredRole == AccountRole.GroupManager)
+            {
+                canPerformAction = RequestAccount.Group.GetActiveGroupManagers()
+                    .Select(account => account.User)
+                    .Contains(invoker);
+            }
+            else if (requiredRole == AccountRole.HeadOfDelegation)
+            {
+                canPerformAction = RequestAccount.Group.GetActiveHeadOfDelegations(RequestUser.GetParticipatingEntity())
+                    .Select(account => account.User)
+                    .Contains(invoker);
+            }
+
+            // Throw if the invoker cannot perform the action.
+            if (canPerformAction == false)
+            {
+                throw new UnauthorizedAccessException("Invoker does not have the required role.");
+            }
         }
 
         /// <summary>
@@ -605,7 +686,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <summary>
         /// Creates a Account object for a standard user using data in the work flows access request.
         /// </summary>
-        /// <param name="request">Request to create <see cref="Account"/> object for.</param>
+        /// <param name="request">Request to create <see cref="RequestAccount"/> object for.</param>
         /// <returns>Account with User role created from access request data.</returns>
         private Account GetAccountFromRequestAndUser(IAccessRequest request)
         {
@@ -631,24 +712,24 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
             // Return the populated account.
             return new Account
             {
-                User = User,
+                User = RequestUser,
                 Group = requestedGroup,
-                Role = GetRole(request),
-                Status = GetPendingStatus(request, requestedGroup),
+                Role = GetAccountRole(request),
+                Status = GetDefaultAccountStatus(requestedGroup),
                 RequestReason = request.Reason,
                 RecieveEmailNotifications = true
             };
         }
 
         /// <summary>
-        /// Gets the <see cref="AccountRole"/> an invoker needs to reject the <see cref="Account"/> the workflow is for.
+        /// Gets the <see cref="AccountRole"/> an invoker needs to reject the <see cref="RequestAccount"/> the workflow is for.
         /// </summary>
         /// <returns><see cref="AccountRole"/> invoker must have.</returns>
         private AccountRole GetRequiredRoleForRejection()
         {
             var requiredRole = default(AccountRole);
 
-            if (Account.Status == AccountStatus.AwaitingApproval)
+            if (RequestAccount.Status == AccountStatus.AwaitingApproval)
             {
                 requiredRole = AccountRole.HeadOfDelegation;
             }
@@ -661,18 +742,6 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Ensures that the <see cref="Account"/> the workflow is for is in a state that can be rejected.
-        /// </summary>
-        private void CheckAccountIsRejectable()
-        {
-            if (Account.Status != AccountStatus.AwaitingApproval
-                && Account.Status != AccountStatus.AwaitingActivation)
-            {
-                throw new InvalidAccountStatusException("Account does not have the correct status to be rejected.");
-            }
-        }
-
-        /// <summary>
         /// Gets the email message to send to the user who's account has been rejected.
         /// </summary>
         /// <param name="rejectedAccount">The account being rejected.</param>
@@ -681,7 +750,7 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         /// <returns>MailMessage to send to the user which owns the rejected account.</returns>
         private MailMessage GetRejectionEmail(Account rejectedAccount, User userRejecting, string reason)
         {
-            var email = MailHandler.NewMailMessageFromSystem(
+            var email = _mailHandler.NewMailMessageFromSystem(
                 rejectedAccount.User.Email,
                 rejectedAccount.User.AdditionalEmail);
             email.Subject = "CMS Account Rejected";
@@ -692,29 +761,27 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets a list of <see cref="User"/> that need to be notified that a rejection has occurred.
+        /// Gets a list of <see cref="RequestUser"/> that need to be notified that a rejection has occurred.
         /// </summary>
-        /// <param name="rejector">The <see cref="User"/> that is performing the rejection.</param>
-        /// <returns>List of <see cref="User"/> to notify.</returns>
+        /// <param name="rejector">The <see cref="RequestUser"/> that is performing the rejection.</param>
+        /// <returns>List of <see cref="RequestUser"/> to notify.</returns>
         /// <remarks>
-        /// Only notifies if the <see cref="Account"/> being rejected is approved.
+        /// Only notifies if the <see cref="RequestAccount"/> being rejected is approved.
         /// </remarks>
         private IEnumerable<User> GetUsersToNotifyOnRejection(User rejector)
         {
             var usersToNotify = new List<User>();
 
             // Only notify users if the account has been approved, as per NAT002-73.
-            if (Account.Approved)
+            if (RequestAccount.Approved)
             {
                 // Get all group managers and HoD's for the same participating entity as the account.
                 usersToNotify.AddRange(
-                    GetApprovalAccounts(Account.Group, AccountRole.GroupManager)
-                        .Select(account => account.User)
-                        .ToList());
+                    RequestAccount.Group.GetActiveGroupManagers()
+                        .Select(account => account.User));
                 usersToNotify.AddRange(
-                    GetApprovalAccounts(Account.Group, AccountRole.HeadOfDelegation, User.GetParticipatingEntity().Id)
-                        .Select(account => account.User)
-                        .ToList());
+                    RequestAccount.Group.GetActiveHeadOfDelegations(RequestUser.GetParticipatingEntity())
+                        .Select(account => account.User));
 
                 // Remove the user performing the rejection (they already know the account is being rejected, don't need to notify them).
                 usersToNotify.Remove(rejector);
@@ -724,9 +791,9 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Deletes (rejects) an <see cref="Account"/> for an access request.
+        /// Deletes (rejects) an <see cref="RequestAccount"/> for an access request.
         /// </summary>
-        /// <param name="account"><see cref="Account"/> to delete (reject).</param>
+        /// <param name="account"><see cref="RequestAccount"/> to delete (reject).</param>
         private void DeletePendingAccount(Account account)
         {
             // Store user so we still have access after account has been deleted.

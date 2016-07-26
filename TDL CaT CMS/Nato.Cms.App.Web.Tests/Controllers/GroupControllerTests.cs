@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Net.Mail;
 using System.Web.Mvc;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
@@ -189,10 +190,13 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
             var mockMail = new Mock<IMailHandler>();
+            mockMail.Setup(handler => handler.NewMailMessageFromSystem(It.IsAny<string>(), It.IsAny<string>()))
+                .Returns(new MailMessage());
+
             var mockUrlService = new Mock<IUrlService>();
             var mockNotification = new Mock<INotificationService>();
 
-            mockRepository.RegisterMockRepository(UserMocks.GetMockGroupRepoWithGroup(false).Object);
+            mockRepository.RegisterMockRepository(UserMocks.GetMockGroupRepoWithGroup(true, AccountRole.GroupManager, 2).Object);
             mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser(Statuses.National).Object);
 
             var mockAccountRepo = GetMockAccountRepoWithAccountAndCallback();
