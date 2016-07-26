@@ -237,8 +237,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var user = GetRepository<User>().Get(id);
 
-                var viewModel = new UserDetailsViewModel(user);
-                viewModel = GetModelWithPopulatedSelectLists(viewModel);
+                var viewModel = new UserDetailsInfoViewModel(user);
 
                 var activeGroups = GetRepository<Account>().Get(
                     account =>
