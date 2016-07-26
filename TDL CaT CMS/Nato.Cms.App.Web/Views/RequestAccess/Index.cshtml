@@ -254,6 +254,14 @@
         $(document).ready(function () {
             /// <summary>Initialises the editor for handling user detail inputs.</summary>
 
+            $("#@Html.IdFor(model => model.EmailConfirm)").bind('paste', function (event) {
+                /// <summary>Prevent pasting content into the Confirm Email field.</summary>
+                /// <param name="event" type="Object">The event that fired.</param>
+
+                event.preventDefault();
+                return false;
+            });
+
             var formHandler = new RequestAccessDetailsFormHandler(getUserDetailInputs());
             formHandler.initialiseEditor();
         });
