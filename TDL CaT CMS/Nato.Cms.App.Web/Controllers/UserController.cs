@@ -558,7 +558,7 @@ namespace Nato.Cms.App.Web.Controllers
             var result = default(ActionResult);
             var userRepository = GetRepository<User>();
             var user = userRepository.Get(model.Id);
-            model.OrganisationId = user.OrganisationId;
+            var updateRequest = model.ToUpdateRequest(user);
 
             var validationResult = new UserDetailsValidator(model, UnitOfWork).Validate();
 
@@ -599,6 +599,7 @@ namespace Nato.Cms.App.Web.Controllers
                     string.Empty,
                     "One or more fields have errors. Correct them and send the request again.");
                 result = PrepareUpdateView(model);
+                AddValidationResultErrorsToModelState(validationResult);
             }
 
             return result;
@@ -798,6 +799,23 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return accounts.ToList();
+        }
+
+        /// <summary>
+        /// Adds errors within a AccessRequestValidationResult to the controllers ModelState.
+        /// </summary>
+        /// <param name="result">The validation result containing errors to add to the ModelState.</param>
+        private void AddValidationResultErrorsToModelState(AccessRequestValidationResult result)
+        {
+            foreach (var error in result.GlobalErrors)
+            {
+                ModelState.AddModelError(string.Empty, error);
+            }
+
+            foreach (var error in result.InvalidFields)
+            {
+                ModelState.AddModelError(error.Key, error.Value);
+            }
         }
 
         /// <summary>
