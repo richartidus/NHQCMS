@@ -935,10 +935,10 @@ namespace Nato.Cms.Domain.Workflows.Tests.AccessRequests.Workflows
         }
 
         /// <summary>
-        /// Gets a valid Industry <see cref="IAccessRequest"/> for use in testing.
+        /// Gets a valid Industry <see cref="IAccessRequestViewModel"/> for use in testing.
         /// </summary>
-        /// <returns>The valid Industry <see cref="IAccessRequest"/>.</returns>
-        private IAccessRequest GetSampleAccessRequestIndustry()
+        /// <returns>The valid Industry <see cref="IAccessRequestViewModel"/>.</returns>
+        private IAccessRequestViewModel GetSampleAccessRequestIndustry()
         {
             var mockWorkflow = AccessRequestTestShared.GetPreparedReposForMockWorkflow();
 
