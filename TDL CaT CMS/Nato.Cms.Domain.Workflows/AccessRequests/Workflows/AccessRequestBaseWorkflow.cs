@@ -181,7 +181,8 @@ namespace Nato.Cms.Domain.Workflows.AccessRequests.Workflows
                         .Where(account =>
                             account.Status == AccountStatus.AwaitingApproval
                             && account.Role == AccountRole.User
-                            && account.User.GetParticipatingEntity().Id == RequestAccount.User.GetParticipatingEntity().Id).ToList();
+                            && account.User.GetParticipatingEntity().Id == RequestAccount.User.GetParticipatingEntity().Id)
+                        .ToList();
 
                     // Also fetch the Head of Delegation accounts that are awaiting activation, as this account can now approve them instead first.
                     accountsToUpdate.AddRange(RequestAccount.Group.Accounts
