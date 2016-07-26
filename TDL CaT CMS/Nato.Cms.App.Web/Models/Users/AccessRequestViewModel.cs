@@ -3,9 +3,9 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Models.Editors;
-using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 
 namespace Nato.Cms.App.Web.Models.Users
 {
@@ -33,6 +33,13 @@ namespace Nato.Cms.App.Web.Models.Users
         [EmailAddress]
         [MaxLength(255)]
         public string Email { get; set; }
+
+        /// <summary>
+        /// Gets or sets the users email address.
+        /// </summary>
+        [System.ComponentModel.DataAnnotations.Compare(nameof(Email), ErrorMessage = "Email addresses do not match.")]
+        [Display(Name = "Confirm Email")]
+        public string EmailConfirm { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the NATO organisation the user belongs to.
