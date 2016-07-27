@@ -31,6 +31,9 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
                     "Index",
                     new IndexAnnotation(
                         new IndexAttribute("ix_actionitem_report_actionitemnumber_unique", 2) { IsUnique = true }));
+
+            Property(actionItem => actionItem.Action)
+                .IsRequired();
         }
     }
 }

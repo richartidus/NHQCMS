@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Models.Tests
@@ -21,6 +22,73 @@ namespace Nato.Cms.Domain.Models.Tests
             var formattedNumber = actionItem.FormattedNumber;
 
             Assert.AreEqual(expectedString, formattedNumber);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="ActionItem.Action"/> throws if a null value is provided.
+        /// </summary>
+        [TestMethod]
+        public void Action_Null_Throws()
+        {
+            var actionItem = ActionItemModels.GetValidActionItem();
+
+            try
+            {
+                actionItem.Action = null;
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual(nameof(ActionItem.Action), exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="ActionItem.Action"/> throws if white-space is provided.
+        /// </summary>
+        [TestMethod]
+        public void Action_WhiteSpace_Throws()
+        {
+            var actionItem = ActionItemModels.GetValidActionItem();
+            var whiteSpaceValues = new[]
+            {
+                " ",
+                "      ",
+                "          \n\r         "
+            };
+
+            foreach (var whiteSpaceValue in whiteSpaceValues)
+            {
+                try
+                {
+                    actionItem.Action = whiteSpaceValue;
+                    Assert.Fail($"{nameof(ArgumentException)} not thrown for value '{whiteSpaceValue}'.");
+                }
+                catch (ArgumentException exception)
+                {
+                    Assert.AreEqual(nameof(ActionItem.Action), exception.ParamName);
+                }
+            }
+        }
+
+        [TestMethod]
+        public void Action_TrailingWhiteSpace_Trims()
+        {
+            const string expectedValue = "Test Action";
+            var actionItem = ActionItemModels.GetValidActionItem();
+            var untrimmedValues = new[]
+            {
+                $"                         {expectedValue}",
+                $"{expectedValue}               ",
+                $"        {expectedValue}    ",
+                $"{expectedValue}\r\n"
+            };
+
+            foreach (var untrimmedValue in untrimmedValues)
+            {
+                actionItem.Action = untrimmedValue;
+                Assert.AreEqual(expectedValue, actionItem.Action);
+            }
         }
     }
 }
