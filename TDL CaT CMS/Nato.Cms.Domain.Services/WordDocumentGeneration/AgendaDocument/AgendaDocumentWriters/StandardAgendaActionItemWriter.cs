@@ -19,9 +19,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
                 "Note the status of " +
                 actionItem.Meeting.Group.Name +
                 " Action Item " +
-                actionItem.IntroducedAtMeeting.Number +
-                "/" +
-                actionItem.ActionItem.ActionItemNumber,
+                actionItem.ActionItem.FormattedNumber,
                 AgendaDocumentStyleInformation.ExistingAgendaItemStyleId);
 
             // Add Actionees (nations) to each of the meeting action items

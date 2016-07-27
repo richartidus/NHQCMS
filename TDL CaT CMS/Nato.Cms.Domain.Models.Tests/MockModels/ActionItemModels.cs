@@ -12,7 +12,11 @@
         /// <returns>Valid entity.</returns>
         public static ActionItem GetValidActionItem(int id = 0)
         {
-            return new ActionItem(id);
+            return new ActionItem(id)
+            {
+                Number = 1,
+                Report = ReportModels.GetValidReport()
+            };
         }
     }
 }

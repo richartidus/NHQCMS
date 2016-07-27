@@ -338,7 +338,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Id = meetingActionItem.Id,
                     ActionItemDescription = meetingActionItem.Description,
-                    ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber,
+                    ActionItemNumber = meetingActionItem.ActionItem.Number,
                     CanRespond = IsEligibleForResponding(meetingActionItem, includedNations, excludedNations),
                     Deadline = meetingActionItem.Deadline.ToShortDateString(),
                     ExemptActionees = excludedNations.ToList(),

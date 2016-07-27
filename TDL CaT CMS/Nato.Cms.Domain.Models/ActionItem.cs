@@ -1,28 +1,51 @@
 ﻿namespace Nato.Cms.Domain.Models
 {
+    /// <summary>
+    /// Represents an Action Item raised at a <see cref="Meeting"/>.
+    /// </summary>
     public class ActionItem : DataStoreEntityBase
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ActionItem"/> class.
+        /// </summary>
+        /// <param name="id">Database ID for the Action Item.</param>
+        public ActionItem(int id = default(int))
+            : base(id)
+        {
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ActionItem"/> class.
+        /// </summary>
+        /// <remarks>Parameterless constructor for Entity Framework.</remarks>
         protected ActionItem()
         {
         }
 
-        public ActionItem(int Id = default(int))
-            : base(Id)
-        {
-        }
-
-        public int ReportId { get; set; }
+        /// <summary>
+        /// Gets or sets the ID of the <see cref="Report"/> this action item belongs to.
+        /// </summary>
+        /// <remarks>Used for column annotations only.</remarks>
+        public int ReportId { get; protected set; }
 
         /// <summary>
+        /// Gets or sets the number of this item within the <see cref="Report"/>.
+        /// </summary>
+        public int Number { get; set; }
+
+        /// <summary>
+        /// Gets the formatted <see cref="Number"/> to display for this item.
+        /// </summary>
+        /// <remarks>
         /// An Action Item is formatted in the following way:
         ///     xx/yy where:
-        ///     xx is the Meeting number.
-        ///     yy is the Action Item number.
-        /// </summary>
-        public int ActionItemNumber { get; set; }
+        ///     xx is the <see cref="Meeting.Number"/> the item was raised at.
+        ///     yy is the <see cref="Number"/>.
+        /// </remarks>
+        public string FormattedNumber => $"{Report.Meeting.Number}/{Number}";
 
         /// <summary>
-        /// Object relational link to a meeting.
+        /// Gets or sets the <see cref="Report"/> the item was raised against.
         /// </summary>
         public virtual Report Report { get; set; }
     }

@@ -404,7 +404,7 @@ namespace Nato.Cms.App.Web.Controllers
             returnable.Id = meetingActionItem.Id;
             returnable.ActionDescription = meetingActionItem.Description;
             returnable.ActionItemId = meetingActionItem.ActionItemId;
-            returnable.ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber;
+            returnable.ActionItemNumber = meetingActionItem.ActionItem.Number;
             returnable.Deadline = meetingActionItem.Deadline.ToString();
             returnable.SilenceProcedure = meetingActionItem.SilenceProcedure;
             returnable.Nations = nationsViewModel;
@@ -481,11 +481,11 @@ namespace Nato.Cms.App.Web.Controllers
             if (listOfActionItemsForMeeting.Count() > uint.MinValue)
             {
                 NextActionItemNumber = listOfActionItemsForMeeting
-                    .Select(air => air.ActionItemNumber)
+                    .Select(air => air.Number)
                     .Max() + 1;
             }
 
-            actionItem.ActionItemNumber = NextActionItemNumber;
+            actionItem.Number = NextActionItemNumber;
             GetRepository<ActionItem>().Save(actionItem);
         }
 
@@ -557,7 +557,7 @@ namespace Nato.Cms.App.Web.Controllers
             actionItem = GetRepository<ActionItem>()
                 .Get(
                     ai => ai.Report.Meeting.Id == viewModel.MeetingId - 1
-                          && ai.ActionItemNumber == viewModel.ActionItemNumber)
+                          && ai.Number == viewModel.ActionItemNumber)
                 .SingleOrDefault();
             return actionItem;
         }
@@ -664,7 +664,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = meetingActionItem.Id,
                 ActionItemId = meetingActionItem.ActionItemId,
                 MeetingId = meetingActionItem.ActionItem.Report.Meeting.Id,
-                ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber,
+                ActionItemNumber = meetingActionItem.ActionItem.Number,
                 ActionDescription = meetingActionItem.Description,
                 Deadline = Convert.ToDateTime(meetingActionItem.Deadline).ToShortDateString(),
                 Nations = nationsViewModel,

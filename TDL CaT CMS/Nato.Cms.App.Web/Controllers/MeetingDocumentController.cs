@@ -378,7 +378,7 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             Title =
                                 "New " + actionItem.Meeting.Group.Name + " Action Item: " + "(" +
-                                actionItem.ActionItem.Report.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber +
+                                actionItem.ActionItem.FormattedNumber +
                                 ")"
                         });
                 }
@@ -388,8 +388,7 @@ namespace Nato.Cms.App.Web.Controllers
                         new DocumentActionsViewModel
                         {
                             Title =
-                                "Action Item: " + "(" + actionItem.ActionItem.Report.Meeting.Number + "/" +
-                                actionItem.ActionItem.ActionItemNumber + ")"
+                                "Action Item: " + "(" + actionItem.ActionItem.FormattedNumber + ")"
                         });
                 }
             }
@@ -527,7 +526,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             foreach (var actionItem in meetingActionItems
-                .OrderBy(a => a.Meeting.Number).ThenBy(b => b.ActionItem.ActionItemNumber))
+                .OrderBy(a => a.Meeting.Number).ThenBy(b => b.ActionItem.Number))
             {
                 if (actionItem.ActionItem.Report.Meeting.Number == actionItem.Meeting.Number)
                 {
@@ -536,7 +535,7 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             Title =
                                 "New " + actionItem.Meeting.Group.Name + " Action Item: " + "(" +
-                                actionItem.ActionItem.Report.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber +
+                                actionItem.ActionItem.FormattedNumber +
                                 ")",
                             Strike = actionItem.Status == "Discussed" ? true : false,
                             Status = actionItem.Status
@@ -549,7 +548,7 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             Title =
                                 "Note the status of " + actionItem.Meeting.Group.Name + " Action Item: " + "(" +
-                                actionItem.ActionItem.Report.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber +
+                                actionItem.ActionItem.FormattedNumber +
                                 ")",
                         });
                 }

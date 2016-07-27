@@ -63,8 +63,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             var text =
                 new Text(
                     m_meetingActionItem.Meeting.Group.Name + " Action Item " +
-                    m_meetingActionItem.IntroducedAtMeeting.Number + "/" +
-                    m_meetingActionItem.ActionItem.ActionItemNumber);
+                    m_meetingActionItem.ActionItem.FormattedNumber);
             var run = new Run();
             var runProperties = new RunProperties();
             var colour = new Color { Val = "242990" };

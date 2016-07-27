@@ -424,12 +424,7 @@ namespace Nato.Cms.App.Web.Controllers
             XElement ActionItem = new XElement(
                 "ActionItem",
                 new XElement("Id", meetingActionItem.Id),
-                new XElement(
-                    "Reference",
-                    string.Format(
-                        "{0:D2}/{1:D2}",
-                        meetingActionItem.IntroducedAtMeeting.Number,
-                        meetingActionItem.ActionItem.ActionItemNumber)),
+                new XElement("Reference", meetingActionItem.ActionItem.FormattedNumber),
                 new XElement("MeetingRaised", meetingActionItem.ActionItem.Report.Meeting.Id),
                 new XElement("ActionItemSub", meetingActionItem.Id),
                 new XElement("Description", meetingActionItem.Description),

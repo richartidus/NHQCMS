@@ -88,16 +88,16 @@
                 {
                     if (actionItem.ItemWasAddedAtMeeting(Model.FirstOrDefault().Meeting))
                     {
-                        <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
+                        <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.Number">
                             <strong>
-                                New @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                                New @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.ActionItem.FormattedNumber
                             </strong>
                         </li>
                     }
                     else
                     {
-                        <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.ActionItemNumber">
-                            @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.IntroducedAtMeeting.Number/@actionItem.ActionItem.ActionItemNumber
+                        <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.Number">
+                            @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.ActionItem.FormattedNumber
                         </li>
                     }
                 }

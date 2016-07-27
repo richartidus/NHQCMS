@@ -298,8 +298,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
                         var hyperlinkText =
                             new Text(
-                                actionItem.Meeting.Group.Name + " Action Item " + actionItem.IntroducedAtMeeting.Number +
-                                "/" + actionItem.ActionItem.ActionItemNumber);
+                                actionItem.Meeting.Group.Name + " Action Item " + actionItem.ActionItem.FormattedNumber);
                         var actionHyperlinkRun = new Run();
                         var actionHyperlinkRunProperties = new RunProperties();
                         var runFont = new RunFonts() { Ascii = "Arial", HighAnsi = "Arial" };
@@ -340,9 +339,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                                     "Note the status of " +
                                     actionItem.Meeting.Group.Name +
                                     " Action Item " +
-                                    actionItem.IntroducedAtMeeting.Number +
-                                    "/" +
-                                    actionItem.ActionItem.ActionItemNumber)));
+                                    actionItem.ActionItem.FormattedNumber)));
 
                         paragraph.ParagraphProperties = new ParagraphProperties();
 
