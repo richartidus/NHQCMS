@@ -1,6 +1,4 @@
-﻿using Nato.Cms.Domain.Models;
-
-namespace Nato.Cms.App.Web.Models.ActionItems
+﻿namespace Nato.Cms.Domain.Models.Enums
 {
     /// <summary>
     /// Status for an <see cref="ActionItem"/>.

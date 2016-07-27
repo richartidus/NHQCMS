@@ -260,7 +260,6 @@
     <Compile Include="Models\OfficeSymbols\ArchiveOfficeSymbolViewModel.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolViewModel.cs" />
     <Compile Include="Models\PendingAccountApprovalViewModel.cs" />
-    <Compile Include="Models\ActionItems\ActionItemStatus.cs" />
     <Compile Include="Models\ActionItems\NewActionItemViewModel.cs" />
     <Compile Include="Models\RequestResetPasswordViewModel.cs" />
     <Compile Include="Models\ResetPasswordViewModel.cs" />

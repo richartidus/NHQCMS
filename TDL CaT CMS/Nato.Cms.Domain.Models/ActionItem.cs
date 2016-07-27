@@ -1,4 +1,5 @@
 ﻿using System;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -112,5 +113,10 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets a value indicating whether this item is under a silence procedure.
         /// </summary>
         public bool SilentProcedure { get; set; }
+
+        /// <summary>
+        /// Gets or sets the status of the item.
+        /// </summary>
+        public ActionItemStatus Status { get; set; }
     }
 }

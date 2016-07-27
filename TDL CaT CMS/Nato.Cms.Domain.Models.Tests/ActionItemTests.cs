@@ -1,5 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 
 namespace Nato.Cms.Domain.Models.Tests
@@ -163,6 +164,32 @@ namespace Nato.Cms.Domain.Models.Tests
             actionItem.SilentProcedure = true;
 
             Assert.IsTrue(actionItem.SilentProcedure);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="ActionItem.Status"/> defaults to <see cref="ActionItemStatus.Closed"/> for a new
+        /// item.
+        /// </summary>
+        [TestMethod]
+        public void Status_NewActionItem_Open()
+        {
+            var actionItem = ActionItemModels.GetValidActionItem();
+
+            Assert.AreEqual(ActionItemStatus.Open, actionItem.Status);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="ActionItem.Status"/> stores if a valid value is provided.
+        /// </summary>
+        [TestMethod]
+        public void Status_Valid_Stores()
+        {
+            const ActionItemStatus expectedStatus = ActionItemStatus.Closed;
+            var actionItem = ActionItemModels.GetValidActionItem();
+
+            actionItem.Status = expectedStatus;
+
+            Assert.AreEqual(expectedStatus, actionItem.Status);
         }
     }
 }
