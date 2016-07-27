@@ -1,5 +1,6 @@
 ﻿@using Nato.Cms.Domain.Models
-@model IEnumerable<Nato.Cms.Domain.Models.CommentSheet>
+@using Nato.Cms.App.Web.Models.MySubmissions
+@model IEnumerable<MySubmissionsCommentSheetViewModel>
 
 <table class="table">
     <thead>
@@ -12,25 +13,25 @@
 
     <tbody>
 
-    @foreach (var commentSheet in Model)
-    {
-        foreach (var revision in commentSheet.Revisions)
+        @foreach (var viewModel in Model)
         {
-            if (revision.Status == RevisionStatus.ApprovalPending)
+            foreach (var revision in viewModel.CommentSheet.Revisions)
             {
-                <tr>
-                    <td>
-                        @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
-                    </td>
-                    <td>
-                        @revision.Releasability.DisplayName
-                    </td>
-                    <td>
-                        @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
-                    </td>
-                </tr>
+                if (revision.Status == RevisionStatus.ApprovalPending)
+                {
+                    <tr>
+                        <td>
+                            @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
+                        </td>
+                        <td>
+                            @revision.Releasability.DisplayName
+                        </td>
+                        <td>
+                            @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
+                        </td>
+                    </tr>
+                }
             }
         }
-    }
     </tbody>
 </table>

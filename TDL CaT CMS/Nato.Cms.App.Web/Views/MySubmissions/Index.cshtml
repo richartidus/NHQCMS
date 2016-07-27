@@ -12,10 +12,10 @@
     }
 }
 
-@if (Model.CommentSheets != null)
+@if (Model.CommentSheetViewModels != null)
 {
     {
-        Html.RenderPartial("_CommentSheets", Model.CommentSheets);
+        Html.RenderPartial("_CommentSheets", Model.CommentSheetViewModels);
     }
 }
 

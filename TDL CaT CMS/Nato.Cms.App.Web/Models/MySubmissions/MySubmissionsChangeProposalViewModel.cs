@@ -5,14 +5,14 @@ namespace Nato.Cms.App.Web.Models.MySubmissions
     /// <summary>
     /// Represents a Change Proposal submitted by the current user.
     /// </summary>
-    public class MySubmissionChangeProposalViewModel : MySubmissionsDocumentViewModelBase
+    public class MySubmissionsChangeProposalViewModel : MySubmissionsDocumentViewModelBase
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="MySubmissionChangeProposalViewModel"/> class.
+        /// Initializes a new instance of the <see cref="MySubmissionsChangeProposalViewModel"/> class.
         /// </summary>
         /// <param name="changeProposal">Change proposal that the view model represents.</param>
         /// <param name="checkedOutTo">user that the document is checked out to.</param>
-        public MySubmissionChangeProposalViewModel(ChangeProposal changeProposal, User checkedOutTo)
+        public MySubmissionsChangeProposalViewModel(ChangeProposal changeProposal, User checkedOutTo)
             : base(checkedOutTo)
         {
             ChangeProposal = changeProposal;

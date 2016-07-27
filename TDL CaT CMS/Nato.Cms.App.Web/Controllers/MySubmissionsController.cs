@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.Controllers
                                 .ThenByDescending(m => m.Section.MovementOrder)
                                 .FirstOrDefault()
                                 .Section.VoteFrom)))
-                .Select(changeProposal => new MySubmissionChangeProposalViewModel(
+                .Select(changeProposal => new MySubmissionsChangeProposalViewModel(
                     changeProposal,
                     _sharePointDocumentService.GetCheckedOutToUser(changeProposal.GetLatestCreatedRevision())));
 
@@ -131,9 +131,12 @@ namespace Nato.Cms.App.Web.Controllers
                                     cp.Movements.OrderByDescending(m => m.MovedTime)
                                         .ThenByDescending(m => m.Section.MovementOrder)
                                         .FirstOrDefault()
-                                        .Section.VoteFrom).Any())));
+                                        .Section.VoteFrom).Any())))
+                 .Select(commentSheet => new MySubmissionsCommentSheetViewModel(
+                     commentSheet,
+                     _sharePointDocumentService.GetCheckedOutToUser(commentSheet.GetLatestCreatedRevision())));
 
-            _viewModel.CommentSheets = commentSheets.ToList();
+            _viewModel.CommentSheetViewModels = commentSheets.ToList();
         }
 
         /// <summary>

@@ -1,0 +1,26 @@
+﻿using Nato.Cms.Domain.Models;
+
+namespace Nato.Cms.App.Web.Models.MySubmissions
+{
+    /// <summary>
+    /// Represents a Change Proposal submitted by the current user.
+    /// </summary>
+    public class MySubmissionsCommentSheetViewModel : MySubmissionsDocumentViewModelBase
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MySubmissionsCommentSheetViewModel"/> class.
+        /// </summary>
+        /// <param name="commentSheet">Comment Sheet that the view model represents.</param>
+        /// <param name="checkedOutTo">user that the document is checked out to.</param>
+        public MySubmissionsCommentSheetViewModel(CommentSheet commentSheet, User checkedOutTo)
+             : base(checkedOutTo)
+        {
+            CommentSheet = commentSheet;
+        }
+
+        /// <summary>
+        /// Gets or sets the Comment Sheet that the view model represents.,
+        /// </summary>
+        public CommentSheet CommentSheet { get; set; }
+    }
+}
