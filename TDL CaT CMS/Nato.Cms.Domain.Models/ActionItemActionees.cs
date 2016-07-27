@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -17,9 +18,9 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Identifies whether the nation is included (true) or excluded (false).
+        /// Gets or sets whether the actionee is included or exempt.
         /// </summary>
-        public bool IsIncluded { get; set; }
+        public ActioneeInclusionType InclusionType { get; set; }
 
         /// <summary>
         /// Object relational link to the Meeting Action Item Id Foreign Key.
