@@ -140,5 +140,29 @@ namespace Nato.Cms.Domain.Models.Tests
 
             Assert.AreEqual(expectedDateTime, actionItem.Deadline);
         }
+
+        /// <summary>
+        /// Ensures that <see cref="ActionItem.SilentProcedure"/> defaults to false for a new item.
+        /// </summary>
+        [TestMethod]
+        public void SilentProcedure_NewActionItem_False()
+        {
+            var actionItem = ActionItemModels.GetValidActionItem();
+
+            Assert.IsFalse(actionItem.SilentProcedure);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="ActionItem.SilentProcedure"/> can be set.
+        /// </summary>
+        [TestMethod]
+        public void SilentProcedure_Valid_Stores()
+        {
+            var actionItem = ActionItemModels.GetValidActionItem();
+
+            actionItem.SilentProcedure = true;
+
+            Assert.IsTrue(actionItem.SilentProcedure);
+        }
     }
 }

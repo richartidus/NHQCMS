@@ -107,5 +107,10 @@ namespace Nato.Cms.Domain.Models
                 _deadline = value;
             }
         }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether this item is under a silence procedure.
+        /// </summary>
+        public bool SilentProcedure { get; set; }
     }
 }
