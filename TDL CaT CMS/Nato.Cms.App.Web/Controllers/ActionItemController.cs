@@ -404,7 +404,7 @@ namespace Nato.Cms.App.Web.Controllers
             returnable.Id = meetingActionItem.Id;
             returnable.ActionDescription = meetingActionItem.Description;
             returnable.ActionItemId = meetingActionItem.ActionItemId;
-            returnable.ActionItemNumber = meetingActionItem.ActionItem.Number;
+            returnable.ActionItemNumber = (int?)meetingActionItem.ActionItem.Number;
             returnable.Deadline = meetingActionItem.Deadline.ToString();
             returnable.SilenceProcedure = meetingActionItem.SilenceProcedure;
             returnable.Nations = nationsViewModel;
@@ -664,7 +664,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Id = meetingActionItem.Id,
                 ActionItemId = meetingActionItem.ActionItemId,
                 MeetingId = meetingActionItem.ActionItem.Report.Meeting.Id,
-                ActionItemNumber = meetingActionItem.ActionItem.Number,
+                ActionItemNumber = (int?)meetingActionItem.ActionItem.Number,
                 ActionDescription = meetingActionItem.Description,
                 Deadline = Convert.ToDateTime(meetingActionItem.Deadline).ToShortDateString(),
                 Nations = nationsViewModel,

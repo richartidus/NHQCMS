@@ -12,6 +12,20 @@ namespace Nato.Cms.Domain.Models.Tests
     public class ActionItemTests
     {
         /// <summary>
+        /// Ensures <see cref="ActionItem.Number"/> stores a valid value.
+        /// </summary>
+        [TestMethod]
+        public void Number_Valid_Stores()
+        {
+            const uint expectedNumber = 10;
+            var actionItem = ActionItemModels.GetValidActionItem();
+
+            actionItem.Number = expectedNumber;
+
+            Assert.AreEqual(expectedNumber, actionItem.Number);
+        }
+
+        /// <summary>
         /// Ensures <see cref="ActionItem.FormattedNumber"/> returns a correctly formatted string.
         /// </summary>
         [TestMethod]

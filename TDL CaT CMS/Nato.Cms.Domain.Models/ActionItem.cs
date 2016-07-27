@@ -49,7 +49,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the number of this item within the <see cref="Report"/>.
         /// </summary>
-        public int Number { get; set; }
+        public uint Number { get; set; }
 
         /// <summary>
         /// Gets the formatted <see cref="Number"/> to display for this item.
