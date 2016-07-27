@@ -8,19 +8,36 @@ namespace Nato.Cms.App.Web.Models.MySubmissions
     public abstract class MySubmissionsDocumentViewModelBase
     {
         /// <summary>
+        /// User that the document is checked out to.
+        /// </summary>
+        /// <remarks>Can be null to represent that the document is not checked out.</remarks>
+        private readonly User _checkedOutTo;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="MySubmissionsDocumentViewModelBase"/> class.
         /// </summary>
         /// <param name="checkedOutTo">User that the document is checked out to.</param>
         public MySubmissionsDocumentViewModelBase(User checkedOutTo)
         {
-            CheckedOutTo = checkedOutTo;
+            _checkedOutTo = checkedOutTo;
         }
 
         /// <summary>
-        /// Gets or sets the user that the document is checked out to.
+        /// Gets the status as to whether the document is checked out.
         /// </summary>
-        /// <remarks>Can be null to represent that the document is not checked out.</remarks>
-        public User CheckedOutTo { get; set; }
+        public string CheckedOutStatus
+        {
+            get
+            {
+                var checkedOutStatus = "Checked In";
+                if (_checkedOutTo != null)
+                {
+                    checkedOutStatus = $"Checked out to {_checkedOutTo.FullName}";
+                }
+
+                return checkedOutStatus;
+            }
+        }
 
     }
 }
