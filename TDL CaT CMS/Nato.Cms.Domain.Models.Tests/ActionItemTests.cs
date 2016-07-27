@@ -71,6 +71,9 @@ namespace Nato.Cms.Domain.Models.Tests
             }
         }
 
+        /// <summary>
+        /// Ensures that <see cref="ActionItem.Action"/> trims any trailing white space.
+        /// </summary>
         [TestMethod]
         public void Action_TrailingWhiteSpace_Trims()
         {
