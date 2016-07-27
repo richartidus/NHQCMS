@@ -1,4 +1,3 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
 ﻿using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
@@ -12,8 +11,8 @@ namespace Nato.Cms.Domain.Models
         {
         }
 
-        public ActionItemActionees(int Id = default(int))
-            : base(Id)
+        public ActionItemActionees(int id = default(int))
+            : base(id)
         {
         }
 
