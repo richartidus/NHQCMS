@@ -5,10 +5,10 @@
 </div>
 <hr/>
 
-@if (Model.ChangeProposals != null)
+@if (Model.ChangeProposalsViewModels != null)
 {
     {
-        Html.RenderPartial("_ChangeProposal", Model.ChangeProposals);
+        Html.RenderPartial("_ChangeProposal", Model.ChangeProposalsViewModels);
     }
 }
 

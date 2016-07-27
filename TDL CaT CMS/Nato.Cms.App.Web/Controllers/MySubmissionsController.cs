@@ -93,9 +93,10 @@ namespace Nato.Cms.App.Web.Controllers
                             cp.Movements.OrderByDescending(m => m.MovedTime)
                                 .ThenByDescending(m => m.Section.MovementOrder)
                                 .FirstOrDefault()
-                                .Section.VoteFrom)));
+                                .Section.VoteFrom)))
+                .Select(changeProposal => new MySubmissionChangeProposalViewModel(changeProposal, null));
 
-            Model.ChangeProposals = changeProposals.ToList();
+            Model.ChangeProposalsViewModels = changeProposals.ToList();
         }
 
         private void GetCommentSheets()
