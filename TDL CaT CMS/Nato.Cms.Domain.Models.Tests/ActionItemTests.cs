@@ -154,7 +154,7 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures that <see cref="ActionItem.SilentProcedure"/> can be set.
+        /// Ensures that <see cref="ActionItem.SilentProcedure"/> stores if a valid value is provided.
         /// </summary>
         [TestMethod]
         public void SilentProcedure_Valid_Stores()
