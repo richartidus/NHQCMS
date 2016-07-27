@@ -16,6 +16,7 @@ using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using CmsUser = Nato.Cms.Domain.Models.User;
 using SharePointFile = Microsoft.SharePoint.Client.File;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -30,6 +31,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Service to use when checking if a user has permissions on a document.
         /// </summary>
         private IDocumentPermissionService m_documentPermissionService;
+
+        /// <summary>
+        /// Service to interact with SharePoint documents.
+        /// </summary>
+        private IDocumentService _sharePointDocumentService;
 
         /// <summary>
         /// The SharePoint file of the draft revision of the document.
@@ -75,6 +81,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_unitOfWork = unitOfWork;
             m_logger = logger;
             m_ViewModel = ConstructViewModel();
+            _sharePointDocumentService = new SharePointDocumentService(m_sharePointContext, m_unitOfWork, m_logger);
 
             var permissionChecker = new PermissionChecker(
                 unitOfWork.GetRepository<GlobalPermission>(),
@@ -163,7 +170,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
             {
-                var checkedOutUser = GetUserDraftCheckedOutTo();
+                var checkedOutUser = _sharePointDocumentService.GetCheckedOutToUser(m_Document.GetUnpublishedRevision());
                 draftViewModel.CheckedOutToCmsId = checkedOutUser.Id;
                 draftViewModel.CheckedOutTo = checkedOutUser.FullName;
             }
@@ -402,42 +409,13 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             var viewingUserHasCheckout = false;
 
-            var userCheckedOutTo = GetUserDraftCheckedOutTo();
+            var userCheckedOutTo = _sharePointDocumentService.GetCheckedOutToUser(m_Document.GetUnpublishedRevision());
             if (userCheckedOutTo != null)
             {
                 viewingUserHasCheckout = userCheckedOutTo.Id == m_User.Id;
             }
 
             return viewingUserHasCheckout;
-        }
-
-        /// <summary>
-        /// Gets the User the draft file is checked out to.
-        /// </summary>
-        /// <returns>User the draft file is checked out to, or null if the draft file doesn't exist/isn't checked out.</returns>
-        private CmsUser GetUserDraftCheckedOutTo()
-        {
-            var checkedOutCmsUser = default(CmsUser);
-
-            if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
-            {
-                m_logger.Trace("SP file is checked out. Getting user with checkout...");
-
-                var checkedOutUser = m_draftSharePointFile.CheckedOutByUser;
-                m_sharePointContext.Load(checkedOutUser);
-                m_sharePointContext.ExecuteQuery();
-
-                m_logger.Trace(
-                    string.Format(
-                        "Checked out user is: {0} | Email: {1}",
-                        checkedOutUser.LoginName,
-                        checkedOutUser.UserId.NameId));
-
-                checkedOutCmsUser = m_unitOfWork.GetRepository<CmsUser>()
-                       .GetByUsername(checkedOutUser.UserId.NameId);
-            }
-
-            return checkedOutCmsUser;
         }
 
         /// <summary>

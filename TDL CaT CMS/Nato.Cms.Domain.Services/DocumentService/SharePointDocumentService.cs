@@ -83,11 +83,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     _sharePointContext.Load(checkedOutUser);
                     _sharePointContext.ExecuteQuery();
 
-                    _logger.Trace(
-                        string.Format(
-                            "Checked out user is: {0} | Email: {1}",
-                            checkedOutUser.LoginName,
-                            checkedOutUser.UserId.NameId));
+                    _logger.Trace($"Checked out user is: {checkedOutUser.LoginName} | Email: {checkedOutUser.UserId.NameId}");
 
                     user = _unitOfWork.GetRepository<CmsUser>()
                         .GetByUsername(checkedOutUser.UserId.NameId);
