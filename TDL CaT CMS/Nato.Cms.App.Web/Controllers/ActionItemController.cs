@@ -220,7 +220,7 @@ namespace Nato.Cms.App.Web.Controllers
             var returnable = new SaveResultViewModel();
             try
             {
-                GetRepository<ActionItemNations>().Delete(viewModel.Id);
+                GetRepository<ActionItemActionees>().Delete(viewModel.Id);
                 returnable.Success = true;
             }
 
@@ -269,10 +269,10 @@ namespace Nato.Cms.App.Web.Controllers
                     foreach (var nation in viewModel.Nations)
                     {
                         var nationItem =
-                            GetRepository<ActionItemNations>().Get(air => air.Id == nation.Id).FirstOrDefault();
+                            GetRepository<ActionItemActionees>().Get(air => air.Id == nation.Id).FirstOrDefault();
                         if (nationItem == null)
                         {
-                            nationItem = new ActionItemNations()
+                            nationItem = new ActionItemActionees()
                             {
                                 NationId = nation.Id,
                                 IsIncluded = nation.IsIncluded,
@@ -281,7 +281,7 @@ namespace Nato.Cms.App.Web.Controllers
                         }
 
                         nationItem.IsIncluded = nation.IsIncluded;
-                        GetRepository<ActionItemNations>().Save(nationItem);
+                        GetRepository<ActionItemActionees>().Save(nationItem);
                     }
                 }
 
@@ -307,12 +307,12 @@ namespace Nato.Cms.App.Web.Controllers
                     foreach (var nation in viewModel.Nations)
                     {
                         var nationItem =
-                            GetRepository<ActionItemNations>()
+                            GetRepository<ActionItemActionees>()
                                 .Get(air => air.Id == nation.Id && air.MeetingActionItemId == meetingActionItem.Id)
                                 .FirstOrDefault();
                         if (nationItem == null)
                         {
-                            nationItem = new ActionItemNations()
+                            nationItem = new ActionItemActionees()
                             {
                                 NationId = nation.Id,
                                 IsIncluded = nation.IsIncluded,
@@ -321,7 +321,7 @@ namespace Nato.Cms.App.Web.Controllers
                         }
 
                         nationItem.IsIncluded = nation.IsIncluded;
-                        GetRepository<ActionItemNations>().Save(nationItem);
+                        GetRepository<ActionItemActionees>().Save(nationItem);
                     }
                 }
 
@@ -414,7 +414,7 @@ namespace Nato.Cms.App.Web.Controllers
             returnable.OpenClosed = meetingActionItem.OpenClosed;
         }
 
-        private static List<DocumentOwnerViewModel> ConvertNationsToViewModel(IEnumerable<ActionItemNations> nations)
+        private static List<DocumentOwnerViewModel> ConvertNationsToViewModel(IEnumerable<ActionItemActionees> nations)
         {
             var nationsViewModel = new List<DocumentOwnerViewModel>();
             foreach (var nation in nations)
@@ -431,9 +431,9 @@ namespace Nato.Cms.App.Web.Controllers
             return nationsViewModel;
         }
 
-        private IEnumerable<ActionItemNations> GetNationsForMeetingActionItem(MeetingActionItem meetingActionItem)
+        private IEnumerable<ActionItemActionees> GetNationsForMeetingActionItem(MeetingActionItem meetingActionItem)
         {
-            var nations = GetRepository<ActionItemNations>().Get(n => n.MeetingActionItemId == meetingActionItem.Id);
+            var nations = GetRepository<ActionItemActionees>().Get(n => n.MeetingActionItemId == meetingActionItem.Id);
             return nations;
         }
 
@@ -535,13 +535,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 foreach (var nation in viewModel.Nations)
                 {
-                    var actionItemNation = new ActionItemNations
+                    var actionItemNation = new ActionItemActionees
                     {
                         IsIncluded = nation.IsIncluded,
                         NationId = nation.Id,
                         MeetingActionItemId = meetingActionItem.Id,
                     };
-                    GetRepository<ActionItemNations>().Save(actionItemNation);
+                    GetRepository<ActionItemActionees>().Save(actionItemNation);
                 }
             }
         }
@@ -635,7 +635,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private static List<ActionItemViewModel> FormulateActionItemViewModel(
             IEnumerable<MeetingActionItem> meetingActionItems,
-            IEnumerable<ActionItemNations> meetingActionItemNations)
+            IEnumerable<ActionItemActionees> meetingActionItemNations)
         {
             var response = new List<ActionItemViewModel>();
             foreach (var meetingActionItem in meetingActionItems)
@@ -684,8 +684,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="meetingActionItemNations"></param>
         /// <param name="meetingActionItem"></param>
         /// <returns></returns>
-        private static IEnumerable<ActionItemNations> GetNationsBasedOnMeetingActionItemId(
-            IEnumerable<ActionItemNations> meetingActionItemNations,
+        private static IEnumerable<ActionItemActionees> GetNationsBasedOnMeetingActionItemId(
+            IEnumerable<ActionItemActionees> meetingActionItemNations,
             MeetingActionItem meetingActionItem)
         {
             var nations = meetingActionItemNations
@@ -698,7 +698,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="nations"></param>
         /// <returns></returns>
-        private static List<DocumentOwnerViewModel> CreateNationsViewModel(IEnumerable<ActionItemNations> nations)
+        private static List<DocumentOwnerViewModel> CreateNationsViewModel(IEnumerable<ActionItemActionees> nations)
         {
             var nationsViewModel = new List<DocumentOwnerViewModel>();
             foreach (var nation in nations)
@@ -720,9 +720,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId"></param>
         /// <returns></returns>
-        private IEnumerable<ActionItemNations> GetMeetingActionItemsNations(int meetingId)
+        private IEnumerable<ActionItemActionees> GetMeetingActionItemsNations(int meetingId)
         {
-            var meetingActionItemNations = GetRepository<ActionItemNations>()
+            var meetingActionItemNations = GetRepository<ActionItemActionees>()
                 .Get(ai => ai.MeetingActionItem.MeetingId == meetingId);
             return meetingActionItemNations;
         }

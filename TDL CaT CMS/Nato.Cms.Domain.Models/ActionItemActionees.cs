@@ -2,31 +2,19 @@
 
 namespace Nato.Cms.Domain.Models
 {
-    public class ActionItemNations : DataStoreEntityBase
+    public class ActionItemActionees : DataStoreEntityBase
     {
         /// <summary>
         /// Protected constructor for EF.
         /// </summary>
-        protected ActionItemNations()
+        protected ActionItemActionees()
         {
         }
 
-        public ActionItemNations(int Id = default(int))
+        public ActionItemActionees(int Id = default(int))
             : base(Id)
         {
         }
-
-        /// <summary>
-        /// The Id that the Meeting belongs to
-        /// </summary>
-        [ForeignKey("MeetingActionItem")]
-        public int MeetingActionItemId { get; set; }
-
-        /// <summary>
-        /// A Foreign Key to a Document Owner (this contains the Nations).
-        /// </summary>
-        [ForeignKey("DocumentOwner")]
-        public int NationId { get; set; }
 
         /// <summary>
         /// Identifies whether the nation is included (true) or excluded (false).
@@ -36,7 +24,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Object relational link to the Meeting Action Item Id Foreign Key.
         /// </summary>
-        public virtual MeetingActionItem MeetingActionItem { get; set; }
+        public virtual ActionItem ActionItem { get; set; }
 
         /// <summary>
         /// Object relational link to the meeting Nation Id Foreign Key.

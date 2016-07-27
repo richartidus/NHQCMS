@@ -80,7 +80,7 @@
     <Compile Include="Ac322Document.cs" />
     <Compile Include="Ac322DocumentSubType.cs" />
     <Compile Include="ActionItem.cs" />
-    <Compile Include="ActionItemNations.cs" />
+    <Compile Include="ActionItemActionees.cs" />
     <Compile Include="ActionItemResponse.cs" />
     <Compile Include="Agenda.cs" />
     <Compile Include="AgendaAction.cs" />

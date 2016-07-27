@@ -82,6 +82,6 @@ namespace Nato.Cms.Domain.Models
 
         public virtual AgendaItem AgendaItem { get; set; }
 
-        public virtual List<ActionItemNations> ListOfNations { get; set; }
+        public virtual List<ActionItemActionees> ListOfNations { get; set; }
     }
 }

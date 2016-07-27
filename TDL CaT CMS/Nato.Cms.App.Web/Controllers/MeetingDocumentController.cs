@@ -217,7 +217,7 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (var meetingActionItem in meetingActionItems)
             {
                 meetingActionItem.ListOfNations =
-                    GetRepository<ActionItemNations>()
+                    GetRepository<ActionItemActionees>()
                         .Get(nation => nation.MeetingActionItemId == meetingActionItem.Id)
                         .ToList();
             }

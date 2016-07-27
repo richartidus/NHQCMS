@@ -442,7 +442,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
             else
             {
-                var includedNations = GetRepository<ActionItemNations>()
+                var includedNations = GetRepository<ActionItemActionees>()
                     .Get(ain => ain.MeetingActionItemId == meetingActionItem.Id);
 
                 foreach (var nation in includedNations)

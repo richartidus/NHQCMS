@@ -133,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
             var meetingActionItem =
                 GetRepository<MeetingActionItem>().Get(ai => ai.Id == viewModel.ActionItemId).FirstOrDefault();
             var actionItemNations =
-                GetRepository<ActionItemNations>().Get().Where(ain => ain.MeetingActionItemId == meetingActionItem.Id);
+                GetRepository<ActionItemActionees>().Get().Where(ain => ain.MeetingActionItemId == meetingActionItem.Id);
             var includedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == true));
             var excludedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == false));
 
@@ -178,15 +178,15 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var response = new SaveResultViewModel();
             var user = GetCurrentUser();
-            var actionItemNation = GetRepository<ActionItemNations>()
+            var actionItemNation = GetRepository<ActionItemActionees>()
                 .Get(ain => ain.MeetingActionItem.Id == id)
                 .Where(ain => ain.NationId == user.GetParticipatingEntity().Id)
                 .FirstOrDefault();
 
-            var actionItemResponse = default(ActionItemNations);
+            var actionItemResponse = default(ActionItemActionees);
             if (actionItemNation == null)
             {
-                actionItemResponse = new ActionItemNations
+                actionItemResponse = new ActionItemActionees
                 {
                     IsIncluded = false,
                     NationId = user.GetParticipatingEntity().Id,
@@ -201,7 +201,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                GetRepository<ActionItemNations>().Save(actionItemResponse);
+                GetRepository<ActionItemActionees>().Save(actionItemResponse);
                 response.Success = true;
             }
             catch (EntityException ex)
@@ -329,7 +329,7 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (var meetingActionItem in actionItemsForMeeting)
             {
                 var actionItemNations =
-                    GetRepository<ActionItemNations>()
+                    GetRepository<ActionItemActionees>()
                         .Get()
                         .Where(ain => ain.MeetingActionItemId == meetingActionItem.Id);
                 var includedNations = PopulateNationsViewModel(actionItemNations.Where(ain => ain.IsIncluded == true));
@@ -627,7 +627,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="nations">The list of Database Domain models.</param>
         /// <returns>View Model representation of nations containing the Id of the Domain model and the Nation Abbreviation.</returns>
-        private IEnumerable<NationViewModel> PopulateNationsViewModel(IEnumerable<ActionItemNations> nations)
+        private IEnumerable<NationViewModel> PopulateNationsViewModel(IEnumerable<ActionItemActionees> nations)
         {
             var nationsViewModel = new List<NationViewModel>();
             if (nations.Count() > uint.MinValue)

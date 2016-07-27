@@ -37,12 +37,12 @@ namespace Nato.Cms.App.Web.Helpers
             MeetingActionItem oldMeetingActionItem,
             MeetingActionItem newMeetingActionItem)
         {
-            var actionItemNationsRepo = UnitOfWork.GetRepository<ActionItemNations>();
+            var actionItemNationsRepo = UnitOfWork.GetRepository<ActionItemActionees>();
             var associatedNations = actionItemNationsRepo.Get(n => n.MeetingActionItemId == oldMeetingActionItem.Id);
 
             foreach (var nation in associatedNations)
             {
-                var actionItemNation = new ActionItemNations
+                var actionItemNation = new ActionItemActionees
                 {
                     IsIncluded = nation.IsIncluded,
                     NationId = nation.NationId,

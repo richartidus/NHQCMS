@@ -3,7 +3,7 @@ using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Repositories.ModelMapping
 {
-    internal class ActionItemNationsMap : EntityTypeConfiguration<ActionItemNations>
+    internal class ActionItemNationsMap : EntityTypeConfiguration<ActionItemActionees>
     {
         public ActionItemNationsMap()
         {
