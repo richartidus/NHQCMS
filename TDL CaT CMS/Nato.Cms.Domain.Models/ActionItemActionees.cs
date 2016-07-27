@@ -2,33 +2,41 @@
 
 namespace Nato.Cms.Domain.Models
 {
+    /// <summary>
+    /// Represents an actionee (<see cref="DocumentOwner"/>) that is assigned to an <see cref="ActionItem"/>.
+    /// </summary>
     public class ActionItemActionees : DataStoreEntityBase
     {
         /// <summary>
-        /// Protected constructor for EF.
+        /// Initializes a new instance of the <see cref="ActionItemActionees"/> class.
         /// </summary>
-        protected ActionItemActionees()
-        {
-        }
-
+        /// <param name="id">Database ID for the actionee / <see cref="ActionItem"/> link.</param>
         public ActionItemActionees(int id = default(int))
             : base(id)
         {
         }
 
         /// <summary>
-        /// Gets or sets whether the actionee is included or exempt.
+        /// Initializes a new instance of the <see cref="ActionItemActionees"/> class.
         /// </summary>
-        public ActioneeInclusionType InclusionType { get; set; }
+        /// <remarks>Parameterless constructor for Entity Framework.</remarks>
+        protected ActionItemActionees()
+        {
+        }
 
         /// <summary>
-        /// Object relational link to the Meeting Action Item Id Foreign Key.
+        /// Gets or sets the <see cref="ActionItem"/> this actionee is assigned to.
         /// </summary>
         public virtual ActionItem ActionItem { get; set; }
 
         /// <summary>
-        /// Object relational link to the meeting Nation Id Foreign Key.
+        /// Gets or sets the actionee (<see cref="DocumentOwner"/>) that is assigned to an <see cref="ActionItem"/>.
         /// </summary>
         public virtual DocumentOwner DocumentOwner { get; set; }
+
+        /// <summary>
+        /// Gets or sets whether the actionee is included or exempt for the <see cref="ActionItem"/>.
+        /// </summary>
+        public ActioneeInclusionType InclusionType { get; set; }
     }
 }
