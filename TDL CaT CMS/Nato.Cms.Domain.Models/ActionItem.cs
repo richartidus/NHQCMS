@@ -13,6 +13,11 @@ namespace Nato.Cms.Domain.Models
         private string _action;
 
         /// <summary>
+        /// Member variable for <see cref="Deadline"/>.
+        /// </summary>
+        private DateTimeOffset _deadline;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ActionItem"/> class.
         /// </summary>
         /// <param name="id">Database ID for the Action Item.</param>
@@ -76,6 +81,30 @@ namespace Nato.Cms.Domain.Models
 
                 // Trim any white-space and store the value.
                 _action = value.Trim();
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the deadline that the action must be completed by.
+        /// </summary>
+        public DateTimeOffset Deadline
+        {
+            get
+            {
+                return _deadline;
+            }
+
+            set
+            {
+                // Ensure a default value has not been provided (ensure a date has actually been set).
+                if (value == default(DateTimeOffset))
+                {
+                    throw new ArgumentException(
+                        $"{nameof(Deadline)} cannot be a default {nameof(DateTimeOffset)}.",
+                        nameof(Deadline));
+                }
+
+                _deadline = value;
             }
         }
     }

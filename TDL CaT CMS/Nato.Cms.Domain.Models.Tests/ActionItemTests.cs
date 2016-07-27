@@ -107,5 +107,38 @@ namespace Nato.Cms.Domain.Models.Tests
 
             Assert.AreEqual(expectedValue, actionItem.Action);
         }
+
+        /// <summary>
+        /// Ensures that <see cref="ActionItem.Deadline"/> throws if a default date is provided.
+        /// </summary>
+        [TestMethod]
+        public void Deadline_Default_Throws()
+        {
+            var actionItem = ActionItemModels.GetValidActionItem();
+
+            try
+            {
+                actionItem.Deadline = default(DateTimeOffset);
+                Assert.Fail($"{nameof(ArgumentException)} not thrown.");
+            }
+            catch (ArgumentException exception)
+            {
+                Assert.AreEqual(nameof(ActionItem.Deadline), exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="ActionItem.Deadline"/> stores if a valid date is provided.
+        /// </summary>
+        [TestMethod]
+        public void Deadline_Valid_Stores()
+        {
+            var actionItem = ActionItemModels.GetValidActionItem();
+            var expectedDateTime = new DateTimeOffset(2016, 07, 27, 14, 15, 0, TimeSpan.Zero);
+
+            actionItem.Deadline = expectedDateTime;
+
+            Assert.AreEqual(expectedDateTime, actionItem.Deadline);
+        }
     }
 }
