@@ -9,7 +9,9 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         {
             ToTable("ActionItem");
 
-            Property(ActionItem => ActionItem.ActionItemNumber)
+            HasRequired(actionItem => actionItem.Report);
+
+            Property(actionItem => actionItem.ActionItemNumber)
                 .IsRequired();
         }
     }

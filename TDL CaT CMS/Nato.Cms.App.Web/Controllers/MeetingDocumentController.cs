@@ -371,14 +371,14 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (
                 var actionItem in meetingActionItems.OrderBy(a => a.Meeting.Number).ThenBy(b => b.AgendaItem.Position))
             {
-                if (actionItem.ActionItem.Meeting.Number == actionItem.Meeting.Number)
+                if (actionItem.ActionItem.Report.Meeting.Number == actionItem.Meeting.Number)
                 {
                     actionsViewModel.Add(
                         new DocumentActionsViewModel
                         {
                             Title =
                                 "New " + actionItem.Meeting.Group.Name + " Action Item: " + "(" +
-                                actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber +
+                                actionItem.ActionItem.Report.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber +
                                 ")"
                         });
                 }
@@ -388,7 +388,7 @@ namespace Nato.Cms.App.Web.Controllers
                         new DocumentActionsViewModel
                         {
                             Title =
-                                "Action Item: " + "(" + actionItem.ActionItem.Meeting.Number + "/" +
+                                "Action Item: " + "(" + actionItem.ActionItem.Report.Meeting.Number + "/" +
                                 actionItem.ActionItem.ActionItemNumber + ")"
                         });
                 }
@@ -529,14 +529,14 @@ namespace Nato.Cms.App.Web.Controllers
             foreach (var actionItem in meetingActionItems
                 .OrderBy(a => a.Meeting.Number).ThenBy(b => b.ActionItem.ActionItemNumber))
             {
-                if (actionItem.ActionItem.Meeting.Number == actionItem.Meeting.Number)
+                if (actionItem.ActionItem.Report.Meeting.Number == actionItem.Meeting.Number)
                 {
                     actionsViewModel.Add(
                         new DocumentActionsViewModel
                         {
                             Title =
                                 "New " + actionItem.Meeting.Group.Name + " Action Item: " + "(" +
-                                actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber +
+                                actionItem.ActionItem.Report.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber +
                                 ")",
                             Strike = actionItem.Status == "Discussed" ? true : false,
                             Status = actionItem.Status
@@ -549,7 +549,7 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             Title =
                                 "Note the status of " + actionItem.Meeting.Group.Name + " Action Item: " + "(" +
-                                actionItem.ActionItem.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber +
+                                actionItem.ActionItem.Report.Meeting.Number + "/" + actionItem.ActionItem.ActionItemNumber +
                                 ")",
                         });
                 }

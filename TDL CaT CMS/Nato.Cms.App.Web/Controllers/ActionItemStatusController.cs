@@ -344,14 +344,14 @@ namespace Nato.Cms.App.Web.Controllers
                     ExemptActionees = excludedNations.ToList(),
                     IncludedActionees = includedNations.ToList(),
                     IncludeAll = meetingActionItem.All,
-                    MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
+                    MeetingNumber = meetingActionItem.ActionItem.Report.Meeting.Number,
                     SilenceProcedure = meetingActionItem.SilenceProcedure,
                     NationsAndSCs = meetingActionItem.All,
                     DocumentNames = GetDocumentsSubmittedForActionItem(meetingActionItem.ActionItem.Id),
-                    MeetingActionItemRaisedAt = meetingActionItem.ActionItem.Meeting,
+                    MeetingActionItemRaisedAt = meetingActionItem.ActionItem.Report.Meeting,
                     OpenClosed = meetingActionItem.OpenClosed,
                 };
-                KeepTrackOfMeetingsWithOpenActionItems(meetingActionItem.ActionItem.Meeting);
+                KeepTrackOfMeetingsWithOpenActionItems(meetingActionItem.ActionItem.Report.Meeting);
                 actionItemResponseViewModel.Add(actionItemStatus);
             }
 

@@ -476,7 +476,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void CreateNewActionItemAndSave(ActionItemViewModel viewModel, ActionItem actionItem)
         {
             var listOfActionItemsForMeeting = GetRepository<ActionItem>()
-                .Get(air => air.MeetingId == viewModel.MeetingId);
+                .Get(air => air.Report.Meeting.Id == viewModel.MeetingId);
             int NextActionItemNumber = 1;
             if (listOfActionItemsForMeeting.Count() > uint.MinValue)
             {
@@ -556,7 +556,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             actionItem = GetRepository<ActionItem>()
                 .Get(
-                    ai => ai.MeetingId == viewModel.MeetingId - 1
+                    ai => ai.Report.Meeting.Id == viewModel.MeetingId - 1
                           && ai.ActionItemNumber == viewModel.ActionItemNumber)
                 .SingleOrDefault();
             return actionItem;
@@ -663,13 +663,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 Id = meetingActionItem.Id,
                 ActionItemId = meetingActionItem.ActionItemId,
-                MeetingId = meetingActionItem.ActionItem.MeetingId,
+                MeetingId = meetingActionItem.ActionItem.Report.Meeting.Id,
                 ActionItemNumber = meetingActionItem.ActionItem.ActionItemNumber,
                 ActionDescription = meetingActionItem.Description,
                 Deadline = Convert.ToDateTime(meetingActionItem.Deadline).ToShortDateString(),
                 Nations = nationsViewModel,
                 SilenceProcedure = meetingActionItem.SilenceProcedure,
-                MeetingNumber = meetingActionItem.ActionItem.Meeting.Number,
+                MeetingNumber = meetingActionItem.ActionItem.Report.Meeting.Number,
                 All = meetingActionItem.All,
                 Status = meetingActionItem.Status,
                 OpenClosed = meetingActionItem.OpenClosed,

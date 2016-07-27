@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
-
-namespace Nato.Cms.Domain.Models
+﻿namespace Nato.Cms.Domain.Models
 {
     public class ActionItem : DataStoreEntityBase
     {
@@ -22,14 +20,8 @@ namespace Nato.Cms.Domain.Models
         public int ActionItemNumber { get; set; }
 
         /// <summary>
-        /// Foreign key for a Meeting.
-        /// </summary>
-        [ForeignKey("Meeting")]
-        public int MeetingId { get; set; }
-
-        /// <summary>
         /// Object relational link to a meeting.
         /// </summary>
-        public virtual Meeting Meeting { get; set; }
+        public virtual Report Report { get; set; }
     }
 }
