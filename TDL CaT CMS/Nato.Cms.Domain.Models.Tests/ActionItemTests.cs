@@ -9,11 +9,14 @@ namespace Nato.Cms.Domain.Models.Tests
     [TestClass]
     public class ActionItemTests
     {
+        /// <summary>
+        /// Ensures <see cref="ActionItem.FormattedNumber"/> returns a correctly formatted string.
+        /// </summary>
         [TestMethod]
         public void FormattedNumber_ValidObject_Formats()
         {
             var actionItem = ActionItemModels.GetValidActionItem();
-            var expectedString = $"{actionItem.Report.Meeting.Number}/{actionItem.Number}";
+            var expectedString = $"{actionItem.Report.Meeting.Number:D2}/{actionItem.Number:D2}";
 
             var formattedNumber = actionItem.FormattedNumber;
 

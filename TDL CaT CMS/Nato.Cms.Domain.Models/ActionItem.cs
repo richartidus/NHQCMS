@@ -42,7 +42,7 @@
         ///     xx is the <see cref="Meeting.Number"/> the item was raised at.
         ///     yy is the <see cref="Number"/>.
         /// </remarks>
-        public string FormattedNumber => $"{Report.Meeting.Number}/{Number}";
+        public string FormattedNumber => $"{Report.Meeting.Number:D2}/{Number:D2}";
 
         /// <summary>
         /// Gets or sets the <see cref="Report"/> the item was raised against.
