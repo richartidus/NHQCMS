@@ -637,8 +637,8 @@ namespace Nato.Cms.App.Web.Controllers
                     nationsViewModel.Add(
                         new NationViewModel
                         {
-                            Abbreviation = nation.DocumentOwner.Abbreviation,
-                            Id = nation.DocumentOwner.Id
+                            Abbreviation = nation.Actionee.Abbreviation,
+                            Id = nation.Actionee.Id
                         });
                 }
             }

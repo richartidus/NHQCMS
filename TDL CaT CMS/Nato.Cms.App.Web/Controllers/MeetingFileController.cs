@@ -449,11 +449,11 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     if (nation.IsIncluded == true)
                     {
-                        Actionees.Add(new XElement("Nation", nation.DocumentOwner.Abbreviation));
+                        Actionees.Add(new XElement("Nation", nation.Actionee.Abbreviation));
                     }
                     else
                     {
-                        exemptElement.Add(new XElement("Nation", nation.DocumentOwner.Abbreviation));
+                        exemptElement.Add(new XElement("Nation", nation.Actionee.Abbreviation));
                     }
                 }
             }

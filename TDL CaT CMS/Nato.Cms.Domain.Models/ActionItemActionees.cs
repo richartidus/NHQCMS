@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the actionee (<see cref="DocumentOwner"/>) that is assigned to an <see cref="ActionItem"/>.
         /// </summary>
-        public virtual DocumentOwner DocumentOwner { get; set; }
+        public virtual DocumentOwner Actionee { get; set; }
 
         /// <summary>
         /// Gets or sets whether the actionee is included or exempt for the <see cref="ActionItem"/>.

@@ -358,7 +358,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                         {
                             var includedNation =
                                 WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                    "- " + nation.DocumentOwner.Abbreviation,
+                                    "- " + nation.Actionee.Abbreviation,
                                     AgendaDocumentStyleInformation.IndentedNationStyleId);
                             agendaItemParagraphs.Add(includedNation);
                         }

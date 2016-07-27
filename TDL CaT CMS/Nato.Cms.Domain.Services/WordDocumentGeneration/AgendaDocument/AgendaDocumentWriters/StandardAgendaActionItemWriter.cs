@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
                 {
                     var includedNation =
                         WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            "- " + nation.DocumentOwner.Abbreviation,
+                            "- " + nation.Actionee.Abbreviation,
                             AgendaDocumentStyleInformation.IndentedNationStyleId);
                     agendaItemParagraphs.Add(includedNation);
                 }

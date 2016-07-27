@@ -422,7 +422,7 @@ namespace Nato.Cms.App.Web.Controllers
                 nationsViewModel.Add(
                     new DocumentOwnerViewModel
                     {
-                        Abbreviation = nation.DocumentOwner.Abbreviation,
+                        Abbreviation = nation.Actionee.Abbreviation,
                         Id = nation.Id,
                         IsIncluded = nation.IsIncluded
                     });
@@ -707,7 +707,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     Id = nation.NationId,
                     IsIncluded = nation.IsIncluded,
-                    Abbreviation = nation.DocumentOwner.Abbreviation
+                    Abbreviation = nation.Actionee.Abbreviation
                 };
                 nationsViewModel.Add(nationViewModel);
             }
