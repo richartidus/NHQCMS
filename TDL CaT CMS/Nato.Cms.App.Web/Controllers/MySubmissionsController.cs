@@ -10,6 +10,8 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Logging;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -21,15 +23,22 @@ namespace Nato.Cms.App.Web.Controllers
         private Meeting Meeting;
 
         /// <summary>
+        /// Document Service for interacting with SharePoint documents.
+        /// </summary>
+        private IDocumentService _sharePointDocumentService;
+
+        /// <summary>
         /// Containing the Change Proposals, Comment Sheets and Papers.
         /// </summary>
-        private MySubmissionsViewModel Model = new MySubmissionsViewModel();
+        private MySubmissionsViewModel _viewModel = new MySubmissionsViewModel();
 
         public MySubmissionsController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            IDocumentService documentService)
             : base(logger, unitOfWork)
         {
+            _sharePointDocumentService = documentService;
         }
 
         /// <summary>
@@ -47,7 +56,7 @@ namespace Nato.Cms.App.Web.Controllers
                 GetChangeProposals();
                 GetCommentSheets();
                 GetPapers();
-                return View(Model);
+                return View(_viewModel);
             }
             catch (NullReferenceException)
             {
@@ -94,9 +103,11 @@ namespace Nato.Cms.App.Web.Controllers
                                 .ThenByDescending(m => m.Section.MovementOrder)
                                 .FirstOrDefault()
                                 .Section.VoteFrom)))
-                .Select(changeProposal => new MySubmissionChangeProposalViewModel(changeProposal, null));
+                .Select(changeProposal => new MySubmissionChangeProposalViewModel(
+                    changeProposal,
+                    _sharePointDocumentService.GetCheckedOutToUser(changeProposal.GetLatestCreatedRevision())));
 
-            Model.ChangeProposalsViewModels = changeProposals.ToList();
+            _viewModel.ChangeProposalsViewModels = changeProposals.ToList();
         }
 
         private void GetCommentSheets()
@@ -122,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
                                         .FirstOrDefault()
                                         .Section.VoteFrom).Any())));
 
-            Model.CommentSheets = commentSheets.ToList();
+            _viewModel.CommentSheets = commentSheets.ToList();
         }
 
         /// <summary>
@@ -140,7 +151,7 @@ namespace Nato.Cms.App.Web.Controllers
                               (r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending))
                              || (r.Meeting.Id == Meeting.Id && r.Status == RevisionStatus.Approved)).Any());
 
-            Model.Papers = papers.ToList();
+            _viewModel.Papers = papers.ToList();
         }
     }
 }
