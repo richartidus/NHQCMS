@@ -11,6 +11,8 @@
         {
         }
 
+        public int ReportId { get; set; }
+
         /// <summary>
         /// An Action Item is formatted in the following way:
         ///     xx/yy where:

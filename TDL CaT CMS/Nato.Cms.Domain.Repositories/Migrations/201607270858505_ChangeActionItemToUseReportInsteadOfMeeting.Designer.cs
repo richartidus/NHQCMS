@@ -13,7 +13,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
         
         string IMigrationMetadata.Id
         {
-            get { return "201607270843548_ChangeActionItemToUseReportInsteadOfMeeting"; }
+            get { return "201607270858505_ChangeActionItemToUseReportInsteadOfMeeting"; }
         }
         
         string IMigrationMetadata.Source
