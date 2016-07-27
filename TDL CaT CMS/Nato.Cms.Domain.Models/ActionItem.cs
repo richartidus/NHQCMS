@@ -74,11 +74,8 @@ namespace Nato.Cms.Domain.Models
                     throw new ArgumentException($"{nameof(Action)} cannot be empty.", nameof(Action));
                 }
 
-                // Trim any white-space.
-                value = value.Trim();
-
-                // Store the value.
-                _action = value;
+                // Trim any white-space and store the value.
+                _action = value.Trim();
             }
         }
     }
