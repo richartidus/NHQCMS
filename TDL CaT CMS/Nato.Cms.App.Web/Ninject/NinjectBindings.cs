@@ -1,6 +1,11 @@
 ﻿using System.Web.Configuration;
 using Nato.Cms.Logging;
 using Ninject.Activation;
+using Ninject;
+using Nato.Cms.SharePoint;
+using System.Web;
+using System.Net;
+using Microsoft.SharePoint.Client;
 
 namespace Nato.Cms.App.Web.Ninject
 {
@@ -18,6 +23,22 @@ namespace Nato.Cms.App.Web.Ninject
         {
             var scope = ninjectContext.Request.Service.FullName;
             return new NLogLogger(WebConfigurationManager.AppSettings["LogFolder"], scope);
+        }
+
+        /// <summary>
+        /// Creates a new <see cref="ClientContext"/> using the current users SharePoint cookie.
+        /// </summary>
+        /// <returns>The created <see cref="ClientContext"/>.</returns>
+        public static ClientContext CreateContext()
+        {
+            // Create kernel and configure logger, since the factory requires it.
+            var kernel = new StandardKernel();
+            kernel.Bind<ILogger>().ToMethod(BindNLogLogger);
+
+            var sharePointFactory = new SharePointContextFactory(
+                (Cookie)HttpContext.Current.Session[SharePointHelper.COOKIE_SESSION_VARIABLE],
+                kernel.Get<ILogger>());
+            return sharePointFactory.GetSharePointContext();
         }
     }
 }
