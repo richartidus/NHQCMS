@@ -93,5 +93,19 @@ namespace Nato.Cms.Domain.Models.Tests
                 Assert.AreEqual(expectedValue, actionItem.Action);
             }
         }
+
+        /// <summary>
+        /// Ensures that <see cref="ActionItem.Action"/> stores if a valid value is provided.
+        /// </summary>
+        [TestMethod]
+        public void Action_Valid_Stores()
+        {
+            const string expectedValue = "Test Action";
+            var actionItem = ActionItemModels.GetValidActionItem();
+
+            actionItem.Action = expectedValue;
+
+            Assert.AreEqual(expectedValue, actionItem.Action);
+        }
     }
 }
