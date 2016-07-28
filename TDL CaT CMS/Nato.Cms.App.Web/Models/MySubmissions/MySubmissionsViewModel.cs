@@ -18,6 +18,9 @@ namespace Nato.Cms.App.Web.Models.MySubmissions
         /// </summary>
         public List<MySubmissionsCommentSheetViewModel> CommentSheetViewModels { get; set; }
 
-        public List<Paper> Papers { get; set; }
+        /// <summary>
+        /// Gets or sets the submitted <see cref="Paper"/> documents for a user's Participating Entity.
+        /// </summary>
+        public List<MySubmissionsPaperViewModel> PaperViewModels { get; set; }
     }
 }

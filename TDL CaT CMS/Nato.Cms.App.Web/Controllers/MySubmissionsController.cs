@@ -146,15 +146,19 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var participatingEntity = GetCurrentUser().GetParticipatingEntity().Id;
 
-            var papers = GetRepository<Paper>().Get(
-                d => d.Originator.Id == participatingEntity &&
-                     d.Revisions.Where(
-                         r =>
-                             (r.Meeting.Group.Id == Meeting.Group.Id &&
-                              (r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending))
-                             || (r.Meeting.Id == Meeting.Id && r.Status == RevisionStatus.Approved)).Any());
+            var papers = GetRepository<Paper>()
+                .Get(
+                    d => d.Originator.Id == participatingEntity &&
+                         d.Revisions.Where(
+                             r =>
+                                 (r.Meeting.Group.Id == Meeting.Group.Id &&
+                                  (r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending))
+                                 || (r.Meeting.Id == Meeting.Id && r.Status == RevisionStatus.Approved)).Any())
+                .Select(paper => new MySubmissionsPaperViewModel(
+                    paper,
+                    _sharePointDocumentService.GetCheckedOutToUser(paper.GetLatestCreatedRevision())));
 
-            _viewModel.Papers = papers.ToList();
+            _viewModel.PaperViewModels = papers.ToList();
         }
     }
 }
