@@ -32,6 +32,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private MySubmissionsViewModel _viewModel = new MySubmissionsViewModel();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MySubmissionsController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger for logging information.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        /// <param name="documentService">Document service for interaction with SharePoint files.</param>
         public MySubmissionsController(
             ILogger logger,
             UnitOfWork unitOfWork,
