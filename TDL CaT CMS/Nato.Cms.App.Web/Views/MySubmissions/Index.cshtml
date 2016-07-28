@@ -36,10 +36,27 @@
 
 <script>
     $(document).ready(function() {
-        $('.table').DataTable({
+        $('.three-column-table').DataTable({
             "paging": false,
             "info": false,
-            "searching": false
+            "searching": false,
+            "columns": [
+                { "width": "25%" },
+                { "width": "25%" },
+                { "width": "50%"}
+            ]
+        });
+
+        $('.four-column-table').DataTable({
+            "paging": false,
+            "info": false,
+            "searching": false,
+            "columns": [
+                { "width": "25%" },
+                { "width": "25%" },
+                { "width": "25%" },
+                { "width": "25%"}
+            ]
         });
     });
 </script>
