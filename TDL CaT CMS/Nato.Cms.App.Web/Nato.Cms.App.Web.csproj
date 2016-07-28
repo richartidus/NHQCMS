@@ -226,6 +226,7 @@
     <Compile Include="Models\MySubmissions\MySubmissionsChangeProposalViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsCommentSheetViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsDocumentViewModelBase.cs" />
+    <Compile Include="Models\MySubmissions\MySubmissionsPaperViewModel.cs" />
     <Compile Include="Models\NewCollaborationMessageViewModel.cs" />
     <Compile Include="Models\NewDocument\Builder\NewMcmDocumentViewModelToDetailsModelBuilder.cs" />
     <Compile Include="Models\NewDocument\NewAc322DocumentBaseViewModel.cs" />
