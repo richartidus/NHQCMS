@@ -16,14 +16,14 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         public override void AddConcretePropertiesToViewModel()
         {
-            var paperViewModel = _viewModel as PaperViewModel;
-            paperViewModel.Type = _document.Type.Name;
-            paperViewModel.PaperType = _document.PaperType;
+            var paperViewModel = ViewModel as PaperViewModel;
+            paperViewModel.Type = Document.Type.Name;
+            paperViewModel.PaperType = Document.PaperType;
         }
 
         public override string GetDocumentNumber()
         {
-            var paper = _document as Paper;
+            var paper = Document as Paper;
             return paper.DocumentNumber;
         }
     }

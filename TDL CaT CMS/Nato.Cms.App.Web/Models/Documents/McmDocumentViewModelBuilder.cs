@@ -15,15 +15,15 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Gets the view model that is being constructed.
         /// </summary>
-        private McmDocumentViewModel McmDocumentViewModel => _viewModel as McmDocumentViewModel;
+        private McmDocumentViewModel McmDocumentViewModel => ViewModel as McmDocumentViewModel;
 
         /// <summary>
         /// Gets the document the view models is being constructed for.
         /// </summary>
-        private McmDocument McmDocument => _document as McmDocument;
+        private McmDocument McmDocument => Document as McmDocument;
 
         /// <summary>
-        /// Returns the model to use in <see cref="DocumentViewModelBuilderBase._viewModel"/>.
+        /// Returns the model to use in <see cref="DocumentViewModelBuilderBase.ViewModel"/>.
         /// </summary>
         /// <returns>MCM document view model for the base builder class.</returns>
         public override DocumentViewModel ConstructViewModel()

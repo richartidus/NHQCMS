@@ -14,12 +14,12 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         private ChangeProposal m_changePropsal
         {
-            get { return _document as ChangeProposal; }
+            get { return Document as ChangeProposal; }
         }
 
         private ChangeProposalViewModel m_changeProposalView
         {
-            get { return _viewModel as ChangeProposalViewModel; }
+            get { return ViewModel as ChangeProposalViewModel; }
         }
 
         public override DocumentViewModel ConstructViewModel()
@@ -53,10 +53,10 @@ namespace Nato.Cms.App.Web.Models.Documents
         private bool UserCanConvertToMultiDocument()
         {
             bool canConvertDocument = false;
-            var accountForUser = _user.Accounts.SingleOrDefault(account => account.Group.Id == _document.SubmittedTo().Id);
+            var accountForUser = User.Accounts.SingleOrDefault(account => account.Group.Id == Document.SubmittedTo().Id);
             if (accountForUser != null)
             {
-                var permissionChecker = new PermissionChecker(_unitOfWork.GetRepository<GlobalPermission>(), _unitOfWork.GetRepository<AccountPermission>());
+                var permissionChecker = new PermissionChecker(UnitOfWork.GetRepository<GlobalPermission>(), UnitOfWork.GetRepository<AccountPermission>());
                 canConvertDocument = permissionChecker.HasPermission(accountForUser, Domain.Models.Enums.Permission.GroupsManage);
             }
 
@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             foreach (var comment in commentSheets)
             {
                 if (comment.GetUnpublishedRevision() != null
-                    && comment.UserCanWorkWithDrafts(_user))
+                    && comment.UserCanWorkWithDrafts(User))
                 {
                     var commentViewModel = new CommentSheetViewModel()
                     {
