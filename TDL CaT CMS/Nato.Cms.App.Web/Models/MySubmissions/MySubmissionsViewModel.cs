@@ -9,12 +9,12 @@ namespace Nato.Cms.App.Web.Models.MySubmissions
     public class MySubmissionsViewModel
     {
         /// <summary>
-        /// Gets or sets the submitted change proposals for a user's Participating Entity.
+        /// Gets or sets the submitted <see cref="ChangeProposal"/> documents for a user's Participating Entity.
         /// </summary>
         public List<MySubmissionsChangeProposalViewModel> ChangeProposalsViewModels { get; set; }
 
         /// <summary>
-        /// Gets or sets the submitted comment sheet for a user's Participating Entity.
+        /// Gets or sets the submitted <see cref="CommentSheet"/> documents for a user's Participating Entity.
         /// </summary>
         public List<MySubmissionsCommentSheetViewModel> CommentSheetViewModels { get; set; }
 

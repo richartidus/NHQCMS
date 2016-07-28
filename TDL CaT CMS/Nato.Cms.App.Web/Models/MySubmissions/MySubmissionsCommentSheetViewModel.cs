@@ -3,7 +3,7 @@
 namespace Nato.Cms.App.Web.Models.MySubmissions
 {
     /// <summary>
-    /// Represents a Change Proposal submitted by the current user.
+    /// Represents a <see cref="ChangeProposal"/> submitted by the current user.
     /// </summary>
     public class MySubmissionsCommentSheetViewModel : MySubmissionsDocumentViewModelBase
     {
@@ -11,7 +11,7 @@ namespace Nato.Cms.App.Web.Models.MySubmissions
         /// Initializes a new instance of the <see cref="MySubmissionsCommentSheetViewModel"/> class.
         /// </summary>
         /// <param name="commentSheet">Comment Sheet that the view model represents.</param>
-        /// <param name="checkedOutTo">user that the document is checked out to.</param>
+        /// <param name="checkedOutTo">User that the document is checked out to.</param>
         public MySubmissionsCommentSheetViewModel(CommentSheet commentSheet, User checkedOutTo)
              : base(checkedOutTo)
         {

@@ -3,7 +3,7 @@
 namespace Nato.Cms.App.Web.Models.MySubmissions
 {
     /// <summary>
-    /// Represents a Change Proposal submitted by the current user.
+    /// Represents a <see cref="ChangeProposal"/> submitted by the current user.
     /// </summary>
     public class MySubmissionsChangeProposalViewModel : MySubmissionsDocumentViewModelBase
     {
