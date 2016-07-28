@@ -124,7 +124,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the list of all actionees associated with the item.
         /// </summary>
-        public virtual ICollection<ActionItemActionees> Actionees { get; set; }
+        public virtual ICollection<ActionItemActionee> Actionees { get; set; }
 
         /// <summary>
         /// Gets <see cref="Actionees"/> that are included.

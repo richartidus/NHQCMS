@@ -5,13 +5,13 @@ namespace Nato.Cms.Domain.Models
     /// <summary>
     /// Represents an actionee (<see cref="DocumentOwner"/>) that is assigned to an <see cref="ActionItem"/>.
     /// </summary>
-    public class ActionItemActionees : DataStoreEntityBase
+    public class ActionItemActionee : DataStoreEntityBase
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ActionItemActionees"/> class.
+        /// Initializes a new instance of the <see cref="ActionItemActionee"/> class.
         /// </summary>
         /// <param name="id">Database ID for the actionee / <see cref="ActionItem"/> link.</param>
-        public ActionItemActionees(
+        public ActionItemActionee(
             ActionItem actionItem,
             DocumentOwner actionee,
             ActioneeInclusionType inclusionType,
@@ -24,10 +24,10 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ActionItemActionees"/> class.
+        /// Initializes a new instance of the <see cref="ActionItemActionee"/> class.
         /// </summary>
         /// <remarks>Parameterless constructor for Entity Framework.</remarks>
-        protected ActionItemActionees()
+        protected ActionItemActionee()
         {
         }
 

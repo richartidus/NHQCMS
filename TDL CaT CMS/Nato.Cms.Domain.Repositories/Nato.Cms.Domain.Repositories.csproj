@@ -126,7 +126,7 @@
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
     <Compile Include="ModelMapping\ActionItemMap.cs" />
-    <Compile Include="ModelMapping\ActionItemNationsMap.cs" />
+    <Compile Include="ModelMapping\ActionItemActioneeMap.cs" />
     <Compile Include="ModelMapping\ActionItemResponseMap.cs" />
     <Compile Include="ModelMapping\ActionMap.cs" />
     <Compile Include="ModelMapping\AgendaMap.cs" />

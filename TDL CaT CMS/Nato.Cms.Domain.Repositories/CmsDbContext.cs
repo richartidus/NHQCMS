@@ -81,7 +81,7 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new NatoAgencyModelMap());
             modelBuilder.Configurations.Add(new PaperMap());
             modelBuilder.Configurations.Add(new ActionItemMap());
-            modelBuilder.Configurations.Add(new ActionItemNationsMap());
+            modelBuilder.Configurations.Add(new ActionItemActioneeMap());
             modelBuilder.Configurations.Add(new HomeGroupModelMap());
             modelBuilder.Configurations.Add(new HomePageLinklMap());
             modelBuilder.Configurations.Add(new AgendaMap());

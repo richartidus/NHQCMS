@@ -229,11 +229,11 @@ namespace Nato.Cms.Domain.Models.Tests
             };
 
             // Convert above lists of DocumentOwner to ActionItemActionees.
-            var actionItemActionees = new List<ActionItemActionees>();
+            var actionItemActionees = new List<ActionItemActionee>();
             actionItemActionees.AddRange(expectedIncludedActionees.Select(actionee =>
-                new ActionItemActionees(actionItem, actionee, ActioneeInclusionType.Included)));
+                new ActionItemActionee(actionItem, actionee, ActioneeInclusionType.Included)));
             actionItemActionees.AddRange(exemptActionees.Select(actionee =>
-                new ActionItemActionees(actionItem, actionee, ActioneeInclusionType.Exempt)));
+                new ActionItemActionee(actionItem, actionee, ActioneeInclusionType.Exempt)));
 
             // Assign all the actionees to the action item.
             actionItem.Actionees = actionItemActionees;
@@ -265,11 +265,11 @@ namespace Nato.Cms.Domain.Models.Tests
             };
 
             // Convert above lists of DocumentOwner to ActionItemActionees.
-            var actionItemActionees = new List<ActionItemActionees>();
+            var actionItemActionees = new List<ActionItemActionee>();
             actionItemActionees.AddRange(expectedExemptActionees.Select(actionee =>
-                new ActionItemActionees(actionItem, actionee, ActioneeInclusionType.Exempt)));
+                new ActionItemActionee(actionItem, actionee, ActioneeInclusionType.Exempt)));
             actionItemActionees.AddRange(includedActionees.Select(actionee =>
-                new ActionItemActionees(actionItem, actionee, ActioneeInclusionType.Included)));
+                new ActionItemActionee(actionItem, actionee, ActioneeInclusionType.Included)));
 
             // Assign all the actionees to the action item.
             actionItem.Actionees = actionItemActionees;
