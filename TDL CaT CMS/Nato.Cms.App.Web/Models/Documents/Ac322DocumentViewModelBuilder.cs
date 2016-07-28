@@ -30,11 +30,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         protected override void AddAdditionalConcretePropertiesToViewModel()
         {
-            var viewModel = (Ac322ViewModel)m_ViewModel;
-            var ac322Document = (Ac322Document)m_Document;
+            var viewModel = (Ac322ViewModel)_viewModel;
+            var ac322Document = (Ac322Document)_document;
 
             viewModel.ParentDocument = ac322Document.RelatedDocument;
-            viewModel.RelatedDocuments = m_unitOfWork.GetRepository<Ac322Document>()
+            viewModel.RelatedDocuments = _unitOfWork.GetRepository<Ac322Document>()
                 .Get(document => document.RelatedDocument.Id == ac322Document.Id)
                 .Where(document => document.GetPublishedRevisions().Any());
         }

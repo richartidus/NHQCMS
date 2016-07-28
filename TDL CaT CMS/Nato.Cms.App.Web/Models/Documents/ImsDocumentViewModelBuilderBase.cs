@@ -17,7 +17,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         private ImsDocument m_imsDocument
         {
-            get { return m_Document as ImsDocument; }
+            get { return _document as ImsDocument; }
         }
 
         /// <summary>
@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         private ImsDocumentViewModelBase m_imsViewModel
         {
-            get { return m_ViewModel as ImsDocumentViewModelBase; }
+            get { return _viewModel as ImsDocumentViewModelBase; }
         }
 
         /// <summary>
@@ -51,7 +51,7 @@ namespace Nato.Cms.App.Web.Models.Documents
             m_imsViewModel.FrenchTranslationRequired = m_imsDocument.FrenchTranslationRequired;
             m_imsViewModel.Remarks = m_imsDocument.Remarks;
             m_imsViewModel.Addressee = m_imsDocument.Addressee;
-            m_imsViewModel.Workflow = m_unitOfWork.GetRepository<DgwmWorkflow>()
+            m_imsViewModel.Workflow = _unitOfWork.GetRepository<DgwmWorkflow>()
                 .Get(w => w.Document.Id == m_imsDocument.Id && w.State != DgwmWorkflowState.Closed)
                 .FirstOrDefault();
             if (m_imsViewModel.Workflow != null)

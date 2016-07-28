@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         private CommentSheet m_commentSheet
         {
-            get { return m_Document as CommentSheet; }
+            get { return _document as CommentSheet; }
         }
 
         /// <summary>
@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// </summary>
         private CommentSheetViewModel CommentSheetViewModel
         {
-            get { return m_ViewModel as CommentSheetViewModel; }
+            get { return _viewModel as CommentSheetViewModel; }
         }
 
         /// <summary>
