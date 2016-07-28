@@ -23,16 +23,25 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
                 .HasColumnAnnotation(
                     "Index",
                     new IndexAnnotation(
-                        new IndexAttribute("ix_actionitem_report_actionitemnumber_unique", 1) { IsUnique = true }));
+                        new IndexAttribute("ix_actionitem_report_number_unique", 1) { IsUnique = true }));
 
             Property(actionItem => actionItem.Number)
                 .IsRequired()
                 .HasColumnAnnotation(
                     "Index",
                     new IndexAnnotation(
-                        new IndexAttribute("ix_actionitem_report_actionitemnumber_unique", 2) { IsUnique = true }));
+                        new IndexAttribute("ix_actionitem_report_number_unique", 2) { IsUnique = true }));
 
             Property(actionItem => actionItem.Action)
+                .IsRequired();
+
+            Property(actionItem => actionItem.Deadline)
+                .IsRequired();
+
+            Property(actionItem => actionItem.SilentProcedure)
+                .IsRequired();
+
+            Property(actionItem => actionItem.Status)
                 .IsRequired();
         }
     }
