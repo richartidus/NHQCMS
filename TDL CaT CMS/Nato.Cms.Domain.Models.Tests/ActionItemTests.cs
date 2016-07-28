@@ -1,7 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -204,6 +207,78 @@ namespace Nato.Cms.Domain.Models.Tests
             actionItem.Status = expectedStatus;
 
             Assert.AreEqual(expectedStatus, actionItem.Status);
+        }
+
+        [TestMethod]
+        public void IncludedActionees_IncludedAndExemeptActionees_OnlyIncluded()
+        {
+            // Create the action item that will be used in the test.
+            var actionItem = ActionItemModels.GetValidActionItem();
+
+            // Create list of actionees we expect the method to return.
+            var expectedIncludedActionees = new DocumentOwner[]
+            {
+                DocumentOwnerModels.GetValidSupportStaff(1),
+                DocumentOwnerModels.GetValidNatoBody(2)
+            };
+
+            // Create list of actionees we don't expect the method to return (to ensure method filters correctly).
+            var exemptActionees = new DocumentOwner[]
+            {
+                NationModels.GetValidNation(3)
+            };
+
+            // Convert above lists of DocumentOwner to ActionItemActionees.
+            var actionItemActionees = new List<ActionItemActionees>();
+            actionItemActionees.AddRange(expectedIncludedActionees.Select(actionee =>
+                new ActionItemActionees(actionItem, actionee, ActioneeInclusionType.Included)));
+            actionItemActionees.AddRange(exemptActionees.Select(actionee =>
+                new ActionItemActionees(actionItem, actionee, ActioneeInclusionType.Exempt)));
+
+            // Assign all the actionees to the action item.
+            actionItem.Actionees = actionItemActionees;
+
+            // Call the property to get the actionees.
+            var includedActionees = actionItem.IncludedActionees;
+
+            // Assert only the included actionees are returned.
+            CollectionAssert.AreEqual(expectedIncludedActionees, includedActionees.ToList());
+        }
+
+        [TestMethod]
+        public void ExemptActionees_IncludedAndExemptActionees_OnlyExempt()
+        {
+            // Create the action item that will be used in the test.
+            var actionItem = ActionItemModels.GetValidActionItem();
+
+            // Create list of actionees we expect the method to return.
+            var expectedExemptActionees = new DocumentOwner[]
+            {
+                DocumentOwnerModels.GetValidNatoBody(1),
+                NationModels.GetValidNation(2)
+            };
+
+            // Create list of actionees we don't expect the method to return (to ensure method filters correctly).
+            var includedActionees = new DocumentOwner[]
+            {
+                NationModels.GetValidNation(3)
+            };
+
+            // Convert above lists of DocumentOwner to ActionItemActionees.
+            var actionItemActionees = new List<ActionItemActionees>();
+            actionItemActionees.AddRange(expectedExemptActionees.Select(actionee =>
+                new ActionItemActionees(actionItem, actionee, ActioneeInclusionType.Exempt)));
+            actionItemActionees.AddRange(includedActionees.Select(actionee =>
+                new ActionItemActionees(actionItem, actionee, ActioneeInclusionType.Included)));
+
+            // Assign all the actionees to the action item.
+            actionItem.Actionees = actionItemActionees;
+
+            // Call the property to get the actionees.
+            var exemptActionees = actionItem.ExemptActionees;
+
+            // Assert only the included actionees are returned.
+            CollectionAssert.AreEqual(expectedExemptActionees, exemptActionees.ToList());
         }
     }
 }

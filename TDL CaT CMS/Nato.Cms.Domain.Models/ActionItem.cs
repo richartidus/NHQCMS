@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
@@ -118,5 +120,36 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets the status of the item.
         /// </summary>
         public ActionItemStatus Status { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of all actionees associated with the item.
+        /// </summary>
+        public virtual ICollection<ActionItemActionees> Actionees { get; set; }
+
+        /// <summary>
+        /// Gets <see cref="Actionees"/> that are included.
+        /// </summary>
+        public IEnumerable<DocumentOwner> IncludedActionees
+        {
+            get
+            {
+                return Actionees
+                    .Where(actionee => actionee.InclusionType == ActioneeInclusionType.Included)
+                    .Select(actionee => actionee.Actionee);
+            }
+        }
+
+        /// <summary>
+        /// Gets <see cref="Actionees"/> that are exempt.
+        /// </summary>
+        public IEnumerable<DocumentOwner> ExemptActionees
+        {
+            get
+            {
+                return Actionees
+                    .Where(actionee => actionee.InclusionType == ActioneeInclusionType.Exempt)
+                    .Select(actionee => actionee.Actionee);
+            }
+        }
     }
 }
