@@ -1,40 +1,44 @@
 ﻿@using Nato.Cms.Domain.Models
-@model IEnumerable<Nato.Cms.Domain.Models.Paper>
+@using Nato.Cms.App.Web.Models.MySubmissions
+@model IEnumerable<MySubmissionsPaperViewModel>
 
-<table class="table four-column-table">
+<table class="table five-column-table">
     <thead>
         <tr>
             <th>Type</th>
             <th>Number</th>
             <th>Title</th>
             <th>Meeting</th>
+            <th>Check Out Status</th>
         </tr>
     </thead>
 
     <tbody>
 
-
-    @foreach (var document in Model)
-    {
-        foreach (var revision in document.Revisions)
+        @foreach (var viewModel in Model)
         {
-            if (revision.Status == RevisionStatus.Draft)
+            foreach (var revision in viewModel.Paper.Revisions)
             {
-                <tr>
-                    <td>@revision.Document.Type.Name</td>
-                    <td>
-                        @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
-                    </td>
-                    <td>
-                        @revision.Document.Title
-                    </td>
-                    <td>
-                        @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
-                    </td>
-                </tr>
+                if (revision.Status == RevisionStatus.Draft)
+                {
+                    <tr>
+                        <td>@revision.Document.Type.Name</td>
+                        <td>
+                            @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
+                        </td>
+                        <td>
+                            @revision.Document.Title
+                        </td>
+                        <td>
+                            @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
+                        </td>
+                        <td>
+                            @viewModel.CheckedOutStatus
+                        </td>
+                    </tr>
+                }
             }
         }
-    }
 
     </tbody>
 </table>
