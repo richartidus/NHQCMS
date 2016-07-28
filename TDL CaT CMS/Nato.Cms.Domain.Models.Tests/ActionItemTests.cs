@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void Number_Valid_Stores()
         {
-            const uint expectedNumber = 10;
+            const int expectedNumber = 10;
             var actionItem = ActionItemModels.GetValidActionItem();
 
             actionItem.Number = expectedNumber;
