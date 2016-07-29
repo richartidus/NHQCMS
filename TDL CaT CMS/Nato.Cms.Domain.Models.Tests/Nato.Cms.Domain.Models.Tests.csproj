@@ -91,10 +91,13 @@
     <Compile Include="ImsDocumentTests.cs" />
     <Compile Include="LogEntryTests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemTests.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemTests.cs" />
     <Compile Include="Meeting_Tests.cs" />
-    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItemModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\ActionItemModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\AgendaItemModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\SectionHeaderModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\ReportSectionHeaderModels.cs" />
     <Compile Include="MockModels\NatoAgencyModels.cs" />
     <Compile Include="MockModels\AccountModels.cs" />
