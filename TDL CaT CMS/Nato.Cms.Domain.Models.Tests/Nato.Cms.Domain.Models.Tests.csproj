@@ -83,7 +83,6 @@
     <Compile Include="ChangeProposal_Tests.cs" />
     <Compile Include="ConfigurationItemEdition_Tests.cs" />
     <Compile Include="DgwmWorkflowTests.cs" />
-    <Compile Include="DocumentsServiceBase.cs" />
     <Compile Include="DocumentTests.cs" />
     <Compile Include="DocumentVotingLinkTests.cs" />
     <Compile Include="CapabilityTeam_Tests.cs" />
@@ -137,7 +136,6 @@
     <Compile Include="SectionHeaderTests.cs" />
     <Compile Include="ReportSectionHeader_Tests.cs" />
     <Compile Include="DgwmDocumentCommentLineTests.cs" />
-    <Compile Include="DgwmWorkflowProcess_Tests.cs" />
     <Compile Include="PasswordResetTests.cs" />
     <Compile Include="McmDocumentTests.cs" />
     <Compile Include="ActionItemTests.cs" />
@@ -153,14 +151,6 @@
     <Compile Include="VotingPeriodTests.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Nato.Cms.Domain.Repositories\Nato.Cms.Domain.Repositories.csproj">
-      <Project>{D89E4B3C-73EA-450F-A217-B271F1BA80D2}</Project>
-      <Name>Nato.Cms.Domain.Repositories</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\Nato.Cms.Domain.Services\Nato.Cms.Domain.Services.csproj">
-      <Project>{bc9368d2-4c87-46b8-afaa-44fedb78e3a7}</Project>
-      <Name>Nato.Cms.Domain.Services</Name>
-    </ProjectReference>
     <ProjectReference Include="..\Nato.Cms.Domain.Models\Nato.Cms.Domain.Models.csproj">
       <Project>{26ace502-dcaa-4046-b780-bb67f0248a0e}</Project>
       <Name>Nato.Cms.Domain.Models</Name>
