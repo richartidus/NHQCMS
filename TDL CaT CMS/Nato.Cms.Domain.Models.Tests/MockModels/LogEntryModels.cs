@@ -1,6 +1,4 @@
 ﻿using System;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Models.Tests.MockModels
 {
