@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -107,6 +108,6 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         public AgendaItem AgendaItem { get; set; }
 
-        public List<MeetingActionItem> ActionItems { get; set; }
+        public List<RecordActionItem> ActionItems { get; set; }
     }
 }
