@@ -1,6 +1,7 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 {
@@ -16,7 +17,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         [TestMethod]
         public void FormattedNumber_ValidObject_Formats()
         {
-            var actionItem = ActionItemModels.GetValidAgendaActionItem();
+            var actionItem = AgendaActionItemModels.GetValidAgendaActionItem();
             var expectedString =
                 $"{actionItem.AgendaItem.Section_Header.Meeting.Number:D2}/{actionItem.Number:D2}";
 
@@ -31,7 +32,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         [TestMethod]
         public void AgendaItem_Valid_Stores()
         {
-            var actionItem = ActionItemModels.GetValidAgendaActionItem();
+            var actionItem = AgendaActionItemModels.GetValidAgendaActionItem();
             var expectedAgendaItem = AgendaItemModels.GetValidAgendaItem();
 
             actionItem.AgendaItem = expectedAgendaItem;
