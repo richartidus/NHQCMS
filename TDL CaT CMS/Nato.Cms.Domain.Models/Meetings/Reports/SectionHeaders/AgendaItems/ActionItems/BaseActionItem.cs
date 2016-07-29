@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 
-namespace Nato.Cms.Domain.Models
+namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 {
     /// <summary>
     /// Represents an Action Item raised at a <see cref="Meeting"/>.
     /// </summary>
-    public class ActionItem : DataStoreEntityBase
+    public abstract class BaseActionItem : DataStoreEntityBase
     {
         /// <summary>
         /// Member variable for <see cref="Action"/>.
@@ -21,32 +21,21 @@ namespace Nato.Cms.Domain.Models
         private DateTimeOffset _deadline;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ActionItem"/> class.
+        /// Initializes a new instance of the <see cref="BaseActionItem"/> class.
         /// </summary>
         /// <param name="id">Database ID for the Action Item.</param>
-        public ActionItem(int id = default(int))
+        protected BaseActionItem(int id = default(int))
             : base(id)
         {
         }
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="ActionItem"/> class.
+        /// Initializes a new instance of the <see cref="BaseActionItem"/> class.
         /// </summary>
         /// <remarks>Parameterless constructor for Entity Framework.</remarks>
-        protected ActionItem()
+        protected BaseActionItem()
         {
         }
-
-        /// <summary>
-        /// Gets or sets the ID of the <see cref="Report"/> this action item belongs to.
-        /// </summary>
-        /// <remarks>Used for column annotations only.</remarks>
-        public int ReportId { get; protected set; }
-
-        /// <summary>
-        /// Gets or sets the <see cref="Report"/> the item was raised against.
-        /// </summary>
-        public virtual Report Report { get; set; }
 
         /// <summary>
         /// Gets or sets the number of this item within the <see cref="Report"/>.
@@ -59,10 +48,10 @@ namespace Nato.Cms.Domain.Models
         /// <remarks>
         /// An Action Item is formatted in the following way:
         ///     xx/yy where:
-        ///     xx is the <see cref="Meeting.Number"/> the item was raised at.
+        ///     xx is the <see cref="Meeting"/> number the item was raised at.
         ///     yy is the <see cref="Number"/>.
         /// </remarks>
-        public string FormattedNumber => $"{Report.Meeting.Number:D2}/{Number:D2}";
+        public string FormattedNumber => $"{Meeting.Number:D2}/{Number:D2}";
 
         /// <summary>
         /// Gets or sets the description of the action to be taken.
@@ -151,5 +140,13 @@ namespace Nato.Cms.Domain.Models
                     .Select(actionee => actionee.Actionee);
             }
         }
+
+        /// <summary>
+        /// Gets the <see cref="Meeting"/> the item was raised at.
+        /// </summary>
+        /// <remarks>
+        /// Abstract since child classes navigate back to the <see cref="Meeting"/> in different ways.
+        /// </remarks>
+        protected abstract Meeting Meeting { get; }
     }
 }

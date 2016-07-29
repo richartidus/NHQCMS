@@ -91,8 +91,11 @@
     <Compile Include="ImsDocumentTests.cs" />
     <Compile Include="LogEntryTests.cs" />
     <Compile Include="MeetingDateValidator_Tests.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemTests.cs" />
     <Compile Include="Meeting_Tests.cs" />
-    <Compile Include="MockModels\ActionItemModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItemModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\SectionHeaders\ReportSectionHeaderModels.cs" />
     <Compile Include="MockModels\NatoAgencyModels.cs" />
     <Compile Include="MockModels\AccountModels.cs" />
     <Compile Include="MockModels\ClassificationModels.cs" />
@@ -110,7 +113,7 @@
     <Compile Include="MockModels\NotificationModels.cs" />
     <Compile Include="MockModels\OfficeSymbolModels.cs" />
     <Compile Include="MockModels\ReleasabilityModels.cs" />
-    <Compile Include="MockModels\ReportModels.cs" />
+    <Compile Include="MockModels\Meetings\Reports\ReportModels.cs" />
     <Compile Include="MockModels\RevisionModels.cs" />
     <Compile Include="MockModels\UserModels.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
@@ -138,7 +141,7 @@
     <Compile Include="DgwmDocumentCommentLineTests.cs" />
     <Compile Include="PasswordResetTests.cs" />
     <Compile Include="McmDocumentTests.cs" />
-    <Compile Include="ActionItemTests.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemTests.cs" />
     <Compile Include="UserTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="DatabaseEntityBase_Tests.cs" />

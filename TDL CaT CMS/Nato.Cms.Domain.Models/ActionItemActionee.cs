@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -12,7 +13,7 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         /// <param name="id">Database ID for the actionee / <see cref="ActionItem"/> link.</param>
         public ActionItemActionee(
-            ActionItem actionItem,
+            BaseActionItem actionItem,
             DocumentOwner actionee,
             ActioneeInclusionType inclusionType,
             int id = default(int))
@@ -34,7 +35,7 @@ namespace Nato.Cms.Domain.Models
         /// <summary>
         /// Gets or sets the <see cref="ActionItem"/> this actionee is assigned to.
         /// </summary>
-        public virtual ActionItem ActionItem { get; protected set; }
+        public virtual BaseActionItem ActionItem { get; protected set; }
 
         /// <summary>
         /// Gets or sets the actionee (<see cref="DocumentOwner"/>) that is assigned to an <see cref="ActionItem"/>.

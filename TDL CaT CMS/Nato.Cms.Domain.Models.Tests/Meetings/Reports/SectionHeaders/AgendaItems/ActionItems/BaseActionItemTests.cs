@@ -2,26 +2,27 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Moq;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.Domain.Models.Tests
+namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 {
     /// <summary>
-    /// Unit tests for the <see cref="ActionItem"/> domain model.
+    /// Unit tests for the <see cref="BaseActionItem"/> domain model.
     /// </summary>
     [TestClass]
-    public class ActionItemTests
+    public class BaseActionItemTests
     {
         /// <summary>
-        /// Ensures <see cref="ActionItem.Number"/> stores a valid value.
+        /// Ensures <see cref="BaseActionItem.Number"/> stores a valid value.
         /// </summary>
         [TestMethod]
         public void Number_Valid_Stores()
         {
             const int expectedNumber = 10;
-            var actionItem = ActionItemModels.GetValidActionItem();
+            var actionItem = GetDerivedBaseActionItem();
 
             actionItem.Number = expectedNumber;
 
@@ -29,26 +30,12 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures <see cref="ActionItem.FormattedNumber"/> returns a correctly formatted string.
-        /// </summary>
-        [TestMethod]
-        public void FormattedNumber_ValidObject_Formats()
-        {
-            var actionItem = ActionItemModels.GetValidActionItem();
-            var expectedString = $"{actionItem.Report.Meeting.Number:D2}/{actionItem.Number:D2}";
-
-            var formattedNumber = actionItem.FormattedNumber;
-
-            Assert.AreEqual(expectedString, formattedNumber);
-        }
-
-        /// <summary>
-        /// Ensures <see cref="ActionItem.Action"/> throws if a null value is provided.
+        /// Ensures <see cref="BaseActionItem.Action"/> throws if a null value is provided.
         /// </summary>
         [TestMethod]
         public void Action_Null_Throws()
         {
-            var actionItem = ActionItemModels.GetValidActionItem();
+            var actionItem = GetDerivedBaseActionItem();
 
             try
             {
@@ -57,17 +44,17 @@ namespace Nato.Cms.Domain.Models.Tests
             }
             catch (ArgumentException exception)
             {
-                Assert.AreEqual(nameof(ActionItem.Action), exception.ParamName);
+                Assert.AreEqual(nameof(BaseActionItem.Action), exception.ParamName);
             }
         }
 
         /// <summary>
-        /// Ensures <see cref="ActionItem.Action"/> throws if white-space is provided.
+        /// Ensures <see cref="BaseActionItem.Action"/> throws if white-space is provided.
         /// </summary>
         [TestMethod]
         public void Action_WhiteSpace_Throws()
         {
-            var actionItem = ActionItemModels.GetValidActionItem();
+            var actionItem = GetDerivedBaseActionItem();
             var whiteSpaceValues = new[]
             {
                 " ",
@@ -84,19 +71,19 @@ namespace Nato.Cms.Domain.Models.Tests
                 }
                 catch (ArgumentException exception)
                 {
-                    Assert.AreEqual(nameof(ActionItem.Action), exception.ParamName);
+                    Assert.AreEqual(nameof(BaseActionItem.Action), exception.ParamName);
                 }
             }
         }
 
         /// <summary>
-        /// Ensures that <see cref="ActionItem.Action"/> trims any trailing white space.
+        /// Ensures that <see cref="BaseActionItem.Action"/> trims any trailing white space.
         /// </summary>
         [TestMethod]
         public void Action_TrailingWhiteSpace_Trims()
         {
             const string expectedValue = "Test Action";
-            var actionItem = ActionItemModels.GetValidActionItem();
+            var actionItem = GetDerivedBaseActionItem();
             var untrimmedValues = new[]
             {
                 $"                         {expectedValue}",
@@ -113,13 +100,13 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures that <see cref="ActionItem.Action"/> stores if a valid value is provided.
+        /// Ensures that <see cref="BaseActionItem.Action"/> stores if a valid value is provided.
         /// </summary>
         [TestMethod]
         public void Action_Valid_Stores()
         {
             const string expectedValue = "Test Action";
-            var actionItem = ActionItemModels.GetValidActionItem();
+            var actionItem = GetDerivedBaseActionItem();
 
             actionItem.Action = expectedValue;
 
@@ -127,12 +114,12 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures that <see cref="ActionItem.Deadline"/> throws if a default date is provided.
+        /// Ensures that <see cref="BaseActionItem.Deadline"/> throws if a default date is provided.
         /// </summary>
         [TestMethod]
         public void Deadline_Default_Throws()
         {
-            var actionItem = ActionItemModels.GetValidActionItem();
+            var actionItem = GetDerivedBaseActionItem();
 
             try
             {
@@ -141,17 +128,17 @@ namespace Nato.Cms.Domain.Models.Tests
             }
             catch (ArgumentException exception)
             {
-                Assert.AreEqual(nameof(ActionItem.Deadline), exception.ParamName);
+                Assert.AreEqual(nameof(BaseActionItem.Deadline), exception.ParamName);
             }
         }
 
         /// <summary>
-        /// Ensures that <see cref="ActionItem.Deadline"/> stores if a valid date is provided.
+        /// Ensures that <see cref="BaseActionItem.Deadline"/> stores if a valid date is provided.
         /// </summary>
         [TestMethod]
         public void Deadline_Valid_Stores()
         {
-            var actionItem = ActionItemModels.GetValidActionItem();
+            var actionItem = GetDerivedBaseActionItem();
             var expectedDateTime = new DateTimeOffset(2016, 07, 27, 14, 15, 0, TimeSpan.Zero);
 
             actionItem.Deadline = expectedDateTime;
@@ -160,23 +147,23 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures that <see cref="ActionItem.SilentProcedure"/> defaults to false for a new item.
+        /// Ensures that <see cref="BaseActionItem.SilentProcedure"/> defaults to false for a new item.
         /// </summary>
         [TestMethod]
         public void SilentProcedure_NewActionItem_False()
         {
-            var actionItem = ActionItemModels.GetValidActionItem();
+            var actionItem = GetDerivedBaseActionItem();
 
             Assert.IsFalse(actionItem.SilentProcedure);
         }
 
         /// <summary>
-        /// Ensures that <see cref="ActionItem.SilentProcedure"/> stores if a valid value is provided.
+        /// Ensures that <see cref="BaseActionItem.SilentProcedure"/> stores if a valid value is provided.
         /// </summary>
         [TestMethod]
         public void SilentProcedure_Valid_Stores()
         {
-            var actionItem = ActionItemModels.GetValidActionItem();
+            var actionItem = GetDerivedBaseActionItem();
 
             actionItem.SilentProcedure = true;
 
@@ -184,37 +171,38 @@ namespace Nato.Cms.Domain.Models.Tests
         }
 
         /// <summary>
-        /// Ensures that <see cref="ActionItem.Status"/> defaults to <see cref="ActionItemStatus.Closed"/> for a new
+        /// Ensures that <see cref="BaseActionItem.Status"/> defaults to <see cref="ActionItemStatus.Closed"/> for a new
         /// item.
         /// </summary>
         [TestMethod]
         public void Status_NewActionItem_Open()
         {
-            var actionItem = ActionItemModels.GetValidActionItem();
+            var actionItem = GetDerivedBaseActionItem();
 
             Assert.AreEqual(ActionItemStatus.Open, actionItem.Status);
         }
 
         /// <summary>
-        /// Ensures that <see cref="ActionItem.Status"/> stores if a valid value is provided.
+        /// Ensures that <see cref="BaseActionItem.Status"/> stores if a valid value is provided.
         /// </summary>
         [TestMethod]
         public void Status_Valid_Stores()
         {
             const ActionItemStatus expectedStatus = ActionItemStatus.Closed;
-            var actionItem = ActionItemModels.GetValidActionItem();
+            var actionItem = GetDerivedBaseActionItem();
 
             actionItem.Status = expectedStatus;
 
             Assert.AreEqual(expectedStatus, actionItem.Status);
         }
 
+        /// <summary>
+        /// Ensures that <see cref="BaseActionItem.IncludedActionees"/> only returns actionees which are
+        /// <see cref="ActioneeInclusionType.Included"/>.
+        /// </summary>
         [TestMethod]
         public void IncludedActionees_IncludedAndExemeptActionees_OnlyIncluded()
         {
-            // Create the action item that will be used in the test.
-            var actionItem = ActionItemModels.GetValidActionItem();
-
             // Create list of actionees we expect the method to return.
             var expectedIncludedActionees = new DocumentOwner[]
             {
@@ -228,29 +216,34 @@ namespace Nato.Cms.Domain.Models.Tests
                 NationModels.GetValidNation(3)
             };
 
+            // Create the action item that will be used in the test.
+            var actionItemMock = GetBaseActionItemMock();
+            var actionItemObject = actionItemMock.Object;
+
             // Convert above lists of DocumentOwner to ActionItemActionees.
             var actionItemActionees = new List<ActionItemActionee>();
             actionItemActionees.AddRange(expectedIncludedActionees.Select(actionee =>
-                new ActionItemActionee(actionItem, actionee, ActioneeInclusionType.Included)));
+                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.Included)));
             actionItemActionees.AddRange(exemptActionees.Select(actionee =>
-                new ActionItemActionee(actionItem, actionee, ActioneeInclusionType.Exempt)));
+                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.Exempt)));
 
             // Assign all the actionees to the action item.
-            actionItem.Actionees = actionItemActionees;
+            actionItemMock.Setup(actionItem => actionItem.Actionees).Returns(actionItemActionees);
 
             // Call the property to get the actionees.
-            var includedActionees = actionItem.IncludedActionees;
+            var includedActionees = actionItemObject.IncludedActionees;
 
             // Assert only the included actionees are returned.
             CollectionAssert.AreEqual(expectedIncludedActionees, includedActionees.ToList());
         }
 
+        /// <summary>
+        /// Ensures that <see cref="BaseActionItem.ExemptActionees"/> only returns actionees which are
+        /// <see cref="ActioneeInclusionType.Exempt"/>.
+        /// </summary>
         [TestMethod]
         public void ExemptActionees_IncludedAndExemptActionees_OnlyExempt()
         {
-            // Create the action item that will be used in the test.
-            var actionItem = ActionItemModels.GetValidActionItem();
-
             // Create list of actionees we expect the method to return.
             var expectedExemptActionees = new DocumentOwner[]
             {
@@ -264,21 +257,43 @@ namespace Nato.Cms.Domain.Models.Tests
                 NationModels.GetValidNation(3)
             };
 
+            // Create the action item that will be used in the test.
+            var actionItemMock = GetBaseActionItemMock();
+            var actionItemObject = actionItemMock.Object;
+
             // Convert above lists of DocumentOwner to ActionItemActionees.
             var actionItemActionees = new List<ActionItemActionee>();
             actionItemActionees.AddRange(expectedExemptActionees.Select(actionee =>
-                new ActionItemActionee(actionItem, actionee, ActioneeInclusionType.Exempt)));
+                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.Exempt)));
             actionItemActionees.AddRange(includedActionees.Select(actionee =>
-                new ActionItemActionee(actionItem, actionee, ActioneeInclusionType.Included)));
+                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.Included)));
 
             // Assign all the actionees to the action item.
-            actionItem.Actionees = actionItemActionees;
+            actionItemMock.Setup(actionItem => actionItem.Actionees).Returns(actionItemActionees);
 
             // Call the property to get the actionees.
-            var exemptActionees = actionItem.ExemptActionees;
+            var exemptActionees = actionItemObject.ExemptActionees;
 
             // Assert only the included actionees are returned.
             CollectionAssert.AreEqual(expectedExemptActionees, exemptActionees.ToList());
+        }
+
+        /// <summary>
+        /// Gets a <see cref="BaseActionItem"/> derived using Moq for testing the abstract class.
+        /// </summary>
+        /// <returns>Derived <see cref="BaseActionItem"/>.</returns>
+        private static BaseActionItem GetDerivedBaseActionItem()
+        {
+            return GetBaseActionItemMock().Object;
+        }
+
+        /// <summary>
+        /// Gets a Moq object for <see cref="BaseActionItem"/>.
+        /// </summary>
+        /// <returns>Moq <see cref="BaseActionItem"/>.</returns>
+        private static Mock<BaseActionItem> GetBaseActionItemMock()
+        {
+            return new Mock<BaseActionItem>();
         }
     }
 }

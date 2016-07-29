@@ -1,4 +1,4 @@
-﻿namespace Nato.Cms.Domain.Models.Tests.MockModels
+﻿namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports
 {
     /// <summary>
     /// Sample <see cref="Report"/> models for use in tests.

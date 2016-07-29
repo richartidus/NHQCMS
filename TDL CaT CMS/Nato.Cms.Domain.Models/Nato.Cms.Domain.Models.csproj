@@ -73,6 +73,7 @@
     <Compile Include="Enums\Statuses.cs" />
     <Compile Include="Enums\SubStatuses.cs" />
     <Compile Include="Extensions\RevisionStatusExtensions.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItem.cs" />
     <Compile Include="OfficeSymbol.cs" />
     <Compile Include="Validators\AbbreviationValidator.cs" />
     <Compile Include="Enums\PaperType.cs" />
@@ -80,7 +81,7 @@
     <Compile Include="ImsDocumentActionType.cs" />
     <Compile Include="Ac322Document.cs" />
     <Compile Include="Ac322DocumentSubType.cs" />
-    <Compile Include="ActionItem.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItem.cs" />
     <Compile Include="ActionItemActionee.cs" />
     <Compile Include="ActionItemResponse.cs" />
     <Compile Include="Agenda.cs" />
