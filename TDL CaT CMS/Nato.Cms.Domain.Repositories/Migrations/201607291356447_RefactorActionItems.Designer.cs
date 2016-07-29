@@ -7,13 +7,13 @@ namespace Nato.Cms.Domain.Repositories.Migrations
     using System.Resources;
     
     [GeneratedCode("EntityFramework.Migrations", "6.1.3-40302")]
-    public sealed partial class ChangeActionItemToUseReportInsteadOfMeeting : IMigrationMetadata
+    public sealed partial class RefactorActionItems : IMigrationMetadata
     {
-        private readonly ResourceManager Resources = new ResourceManager(typeof(ChangeActionItemToUseReportInsteadOfMeeting));
+        private readonly ResourceManager Resources = new ResourceManager(typeof(RefactorActionItems));
         
         string IMigrationMetadata.Id
         {
-            get { return "201607270858505_ChangeActionItemToUseReportInsteadOfMeeting"; }
+            get { return "201607291356447_RefactorActionItems"; }
         }
         
         string IMigrationMetadata.Source

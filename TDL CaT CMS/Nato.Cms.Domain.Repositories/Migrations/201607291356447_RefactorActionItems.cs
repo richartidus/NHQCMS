@@ -1,0 +1,179 @@
+namespace Nato.Cms.Domain.Repositories.Migrations
+{
+    using System;
+    using System.Data.Entity.Migrations;
+    
+    public partial class RefactorActionItems : DbMigration
+    {
+        public override void Up()
+        {
+            DropForeignKey("dbo.ActionItem", "MeetingId", "dbo.Meeting");
+            DropForeignKey("dbo.MeetingActionItem", "ActionItemId", "dbo.ActionItem");
+            DropForeignKey("dbo.MeetingActionItem", "AgendaItemId", "dbo.AgendaItem");
+            DropForeignKey("dbo.MeetingActionItem", "IntroducedAtMeeting_Id", "dbo.Meeting");
+            DropForeignKey("dbo.ActionItemNations", "NationId", "dbo.DocumentOwner");
+            DropForeignKey("dbo.ActionItemNations", "MeetingActionItemId", "dbo.MeetingActionItem");
+            DropForeignKey("dbo.MeetingActionItem", "MeetingId", "dbo.Meeting");
+            DropForeignKey("dbo.MeetingActionItem", "ReportAgendaItemId", "dbo.ReportAgendaItem");
+            DropForeignKey("dbo.ActionItemResponse", "MeetingActionItemId", "dbo.MeetingActionItem");
+            DropIndex("dbo.MeetingActionItem", new[] { "ActionItemId" });
+            DropIndex("dbo.MeetingActionItem", new[] { "MeetingId" });
+            DropIndex("dbo.MeetingActionItem", new[] { "ReportAgendaItemId" });
+            DropIndex("dbo.MeetingActionItem", new[] { "AgendaItemId" });
+            DropIndex("dbo.MeetingActionItem", new[] { "IntroducedAtMeeting_Id" });
+            DropIndex("dbo.ActionItem", new[] { "MeetingId" });
+            DropIndex("dbo.ActionItemNations", new[] { "MeetingActionItemId" });
+            DropIndex("dbo.ActionItemNations", new[] { "NationId" });
+            DropIndex("dbo.ActionItemResponse", new[] { "MeetingActionItemId" });
+            CreateTable(
+                "dbo.BaseActionItem",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        Number = c.Int(nullable: false),
+                        Action = c.String(nullable: false),
+                        Deadline = c.DateTimeOffset(nullable: false, precision: 7),
+                        SilentProcedure = c.Boolean(nullable: false),
+                        Status = c.Int(nullable: false),
+                        Archived = c.Boolean(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id);
+            
+            CreateTable(
+                "dbo.ActionItemActionee",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        InclusionType = c.Int(nullable: false),
+                        Archived = c.Boolean(nullable: false),
+                        Actionee_Id = c.Int(nullable: false),
+                        ActionItem_Id = c.Int(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.DocumentOwner", t => t.Actionee_Id, cascadeDelete: true)
+                .ForeignKey("dbo.BaseActionItem", t => t.ActionItem_Id, cascadeDelete: true)
+                .Index(t => t.Actionee_Id)
+                .Index(t => t.ActionItem_Id);
+            
+            CreateTable(
+                "dbo.AgendaActionItem",
+                c => new
+                    {
+                        Id = c.Int(nullable: false),
+                        AgendaItemId = c.Int(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.BaseActionItem", t => t.Id)
+                .ForeignKey("dbo.AgendaItem", t => t.AgendaItemId, cascadeDelete: true)
+                .Index(t => t.Id)
+                .Index(t => t.AgendaItemId);
+            
+            CreateTable(
+                "dbo.RecordActionItem",
+                c => new
+                    {
+                        Id = c.Int(nullable: false),
+                        ReportAgendaItemId = c.Int(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id)
+                .ForeignKey("dbo.BaseActionItem", t => t.Id)
+                .ForeignKey("dbo.ReportAgendaItem", t => t.ReportAgendaItemId, cascadeDelete: true)
+                .Index(t => t.Id)
+                .Index(t => t.ReportAgendaItemId);
+            
+            AddColumn("dbo.ActionItemResponse", "RecordActionItem_Id", c => c.Int(nullable: false));
+            CreateIndex("dbo.ActionItemResponse", "RecordActionItem_Id");
+            AddForeignKey("dbo.ActionItemResponse", "RecordActionItem_Id", "dbo.RecordActionItem", "Id");
+            DropColumn("dbo.ActionItemResponse", "MeetingActionItemId");
+            DropTable("dbo.MeetingActionItem");
+            DropTable("dbo.ActionItem");
+            DropTable("dbo.ActionItemNations");
+        }
+        
+        public override void Down()
+        {
+            CreateTable(
+                "dbo.ActionItemNations",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        MeetingActionItemId = c.Int(nullable: false),
+                        NationId = c.Int(nullable: false),
+                        IsIncluded = c.Boolean(nullable: false),
+                        Archived = c.Boolean(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id);
+            
+            CreateTable(
+                "dbo.ActionItem",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        ActionItemNumber = c.Int(nullable: false),
+                        MeetingId = c.Int(nullable: false),
+                        Archived = c.Boolean(nullable: false),
+                    })
+                .PrimaryKey(t => t.Id);
+            
+            CreateTable(
+                "dbo.MeetingActionItem",
+                c => new
+                    {
+                        Id = c.Int(nullable: false, identity: true),
+                        Deadline = c.DateTime(nullable: false),
+                        Description = c.String(nullable: false),
+                        SilenceProcedure = c.Boolean(nullable: false),
+                        All = c.Boolean(nullable: false),
+                        OpenClosed = c.Boolean(nullable: false),
+                        Status = c.String(),
+                        CarryOver = c.Boolean(nullable: false),
+                        ActionItemId = c.Int(nullable: false),
+                        MeetingId = c.Int(nullable: false),
+                        ReportAgendaItemId = c.Int(),
+                        AgendaItemId = c.Int(),
+                        Archived = c.Boolean(nullable: false),
+                        IntroducedAtMeeting_Id = c.Int(),
+                    })
+                .PrimaryKey(t => t.Id);
+            
+            AddColumn("dbo.ActionItemResponse", "MeetingActionItemId", c => c.Int(nullable: false));
+            DropForeignKey("dbo.RecordActionItem", "ReportAgendaItemId", "dbo.ReportAgendaItem");
+            DropForeignKey("dbo.RecordActionItem", "Id", "dbo.BaseActionItem");
+            DropForeignKey("dbo.AgendaActionItem", "AgendaItemId", "dbo.AgendaItem");
+            DropForeignKey("dbo.AgendaActionItem", "Id", "dbo.BaseActionItem");
+            DropForeignKey("dbo.ActionItemResponse", "RecordActionItem_Id", "dbo.RecordActionItem");
+            DropForeignKey("dbo.ActionItemActionee", "ActionItem_Id", "dbo.BaseActionItem");
+            DropForeignKey("dbo.ActionItemActionee", "Actionee_Id", "dbo.DocumentOwner");
+            DropIndex("dbo.RecordActionItem", new[] { "ReportAgendaItemId" });
+            DropIndex("dbo.RecordActionItem", new[] { "Id" });
+            DropIndex("dbo.AgendaActionItem", new[] { "AgendaItemId" });
+            DropIndex("dbo.AgendaActionItem", new[] { "Id" });
+            DropIndex("dbo.ActionItemResponse", new[] { "RecordActionItem_Id" });
+            DropIndex("dbo.ActionItemActionee", new[] { "ActionItem_Id" });
+            DropIndex("dbo.ActionItemActionee", new[] { "Actionee_Id" });
+            DropColumn("dbo.ActionItemResponse", "RecordActionItem_Id");
+            DropTable("dbo.RecordActionItem");
+            DropTable("dbo.AgendaActionItem");
+            DropTable("dbo.ActionItemActionee");
+            DropTable("dbo.BaseActionItem");
+            CreateIndex("dbo.ActionItemResponse", "MeetingActionItemId");
+            CreateIndex("dbo.ActionItemNations", "NationId");
+            CreateIndex("dbo.ActionItemNations", "MeetingActionItemId");
+            CreateIndex("dbo.ActionItem", "MeetingId");
+            CreateIndex("dbo.MeetingActionItem", "IntroducedAtMeeting_Id");
+            CreateIndex("dbo.MeetingActionItem", "AgendaItemId");
+            CreateIndex("dbo.MeetingActionItem", "ReportAgendaItemId");
+            CreateIndex("dbo.MeetingActionItem", "MeetingId");
+            CreateIndex("dbo.MeetingActionItem", "ActionItemId");
+            AddForeignKey("dbo.ActionItemResponse", "MeetingActionItemId", "dbo.MeetingActionItem", "Id", cascadeDelete: true);
+            AddForeignKey("dbo.MeetingActionItem", "ReportAgendaItemId", "dbo.ReportAgendaItem", "Id");
+            AddForeignKey("dbo.MeetingActionItem", "MeetingId", "dbo.Meeting", "Id");
+            AddForeignKey("dbo.ActionItemNations", "MeetingActionItemId", "dbo.MeetingActionItem", "Id", cascadeDelete: true);
+            AddForeignKey("dbo.ActionItemNations", "NationId", "dbo.DocumentOwner", "Id", cascadeDelete: true);
+            AddForeignKey("dbo.MeetingActionItem", "IntroducedAtMeeting_Id", "dbo.Meeting", "Id");
+            AddForeignKey("dbo.MeetingActionItem", "AgendaItemId", "dbo.AgendaItem", "Id");
+            AddForeignKey("dbo.MeetingActionItem", "ActionItemId", "dbo.ActionItem", "Id", cascadeDelete: true);
+            AddForeignKey("dbo.ActionItem", "MeetingId", "dbo.Meeting", "Id", cascadeDelete: true);
+        }
+    }
+}

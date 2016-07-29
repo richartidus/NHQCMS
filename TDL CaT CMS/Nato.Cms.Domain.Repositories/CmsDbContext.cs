@@ -2,6 +2,7 @@
 using System.Data.Entity.ModelConfiguration.Conventions;
 using Nato.Cms.Domain.Repositories.Conventions;
 using Nato.Cms.Domain.Repositories.ModelMapping;
+using Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Repositories
 {
@@ -80,7 +81,9 @@ namespace Nato.Cms.Domain.Repositories
             modelBuilder.Configurations.Add(new AgendaReferenceMap());
             modelBuilder.Configurations.Add(new NatoAgencyModelMap());
             modelBuilder.Configurations.Add(new PaperMap());
-            modelBuilder.Configurations.Add(new ActionItemMap());
+            modelBuilder.Configurations.Add(new BaseActionItemMap());
+            modelBuilder.Configurations.Add(new AgendaActionItemMap());
+            modelBuilder.Configurations.Add(new RecordActionItemMap());
             modelBuilder.Configurations.Add(new ActionItemActioneeMap());
             modelBuilder.Configurations.Add(new HomeGroupModelMap());
             modelBuilder.Configurations.Add(new HomePageLinklMap());

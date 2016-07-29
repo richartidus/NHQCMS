@@ -113,9 +113,9 @@
     <Compile Include="Migrations\201607251457029_RemoveInternetTransmittedFromClassifications.Designer.cs">
       <DependentUpon>201607251457029_RemoveInternetTransmittedFromClassifications.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201607270858505_ChangeActionItemToUseReportInsteadOfMeeting.cs" />
-    <Compile Include="Migrations\201607270858505_ChangeActionItemToUseReportInsteadOfMeeting.Designer.cs">
-      <DependentUpon>201607270858505_ChangeActionItemToUseReportInsteadOfMeeting.cs</DependentUpon>
+    <Compile Include="Migrations\201607291356447_RefactorActionItems.cs" />
+    <Compile Include="Migrations\201607291356447_RefactorActionItems.Designer.cs">
+      <DependentUpon>201607291356447_RefactorActionItems.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -125,7 +125,9 @@
     <Compile Include="Migrations\Operation\SqlServerObjectIdentifierBracketer.cs" />
     <Compile Include="ModelMapping\Ac322DocumentMap.cs" />
     <Compile Include="ModelMapping\AccountPermissionMap.cs" />
-    <Compile Include="ModelMapping\ActionItemMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemMap.cs" />
+    <Compile Include="ModelMapping\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemMap.cs" />
     <Compile Include="ModelMapping\ActionItemActioneeMap.cs" />
     <Compile Include="ModelMapping\ActionItemResponseMap.cs" />
     <Compile Include="ModelMapping\ActionMap.cs" />
@@ -237,8 +239,8 @@
     <EmbeddedResource Include="Migrations\201607251457029_RemoveInternetTransmittedFromClassifications.resx">
       <DependentUpon>201607251457029_RemoveInternetTransmittedFromClassifications.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201607270858505_ChangeActionItemToUseReportInsteadOfMeeting.resx">
-      <DependentUpon>201607270858505_ChangeActionItemToUseReportInsteadOfMeeting.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201607291356447_RefactorActionItems.resx">
+      <DependentUpon>201607291356447_RefactorActionItems.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

@@ -9,6 +9,8 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
         {
             ToTable("ActionItemResponse");
             HasKey(actionItemResponse => actionItemResponse.Id);
+
+            HasRequired(actionItemResponse => actionItemResponse.RecordActionItem);
         }
     }
 }
