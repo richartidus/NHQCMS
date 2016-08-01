@@ -439,7 +439,6 @@
     <Content Include="NTDLIP\Views\Shared\_PlatformDisplayTablePartial.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_PlatformEdit.cshtml" />
     <Content Include="NTDLIP\Views\Shared\_SearchBarPartial.cshtml" />
-    <Content Include="Scripts\bootbox.js" />
     <Content Include="Scripts\bootbox.min.js" />
     <Content Include="Scripts\bootstrap-datetimepicker.js" />
     <Content Include="Scripts\bootstrap-datetimepicker.min.js" />
