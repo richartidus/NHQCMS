@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.App.Web.Models.MySubmissions
 {
@@ -12,8 +13,9 @@ namespace Nato.Cms.App.Web.Models.MySubmissions
         /// </summary>
         /// <param name="changeProposal">Change proposal that the view model represents.</param>
         /// <param name="checkedOutTo">user that the document is checked out to.</param>
-        public MySubmissionsChangeProposalViewModel(ChangeProposal changeProposal, User checkedOutTo)
-            : base(checkedOutTo)
+        /// <param name="fileStatus">The status of the file.</param>
+        public MySubmissionsChangeProposalViewModel(ChangeProposal changeProposal, User checkedOutTo, DraftSharePointFileStatus fileStatus)
+            : base(checkedOutTo, fileStatus)
         {
             ChangeProposal = changeProposal;
         }

@@ -1,4 +1,5 @@
 ﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.App.Web.Models.MySubmissions
 {
@@ -12,8 +13,9 @@ namespace Nato.Cms.App.Web.Models.MySubmissions
         /// </summary>
         /// <param name="commentSheet">Comment Sheet that the view model represents.</param>
         /// <param name="checkedOutTo">User that the document is checked out to.</param>
-        public MySubmissionsCommentSheetViewModel(CommentSheet commentSheet, User checkedOutTo)
-             : base(checkedOutTo)
+        /// <param name="fileStatus">Status of the file.</param>
+        public MySubmissionsCommentSheetViewModel(CommentSheet commentSheet, User checkedOutTo, DraftSharePointFileStatus fileStatus)
+             : base(checkedOutTo, fileStatus)
         {
             CommentSheet = commentSheet;
         }
