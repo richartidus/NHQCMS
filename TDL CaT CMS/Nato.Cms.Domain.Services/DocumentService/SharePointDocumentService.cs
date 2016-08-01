@@ -78,21 +78,21 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 try
                 {
-                var sharePointFile = _documentLoader.GetRevisionDraftSharePointFile(revision);
-                if (FileIsCheckedOut(sharePointFile))
-                {
-                    _logger.Trace("SP file is checked out. Getting user with checkout...");
+                    var sharePointFile = _documentLoader.GetRevisionDraftSharePointFile(revision);
+                    if (FileIsCheckedOut(sharePointFile))
+                    {
+                        _logger.Trace("SP file is checked out. Getting user with checkout...");
 
-                    var checkedOutUser = sharePointFile.CheckedOutByUser;
-                    _sharePointContext.Load(checkedOutUser);
-                    _sharePointContext.ExecuteQuery();
+                        var checkedOutUser = sharePointFile.CheckedOutByUser;
+                        _sharePointContext.Load(checkedOutUser);
+                        _sharePointContext.ExecuteQuery();
 
-                    _logger.Trace($"Checked out user is: {checkedOutUser.LoginName} | Email: {checkedOutUser.UserId.NameId}");
+                        _logger.Trace($"Checked out user is: {checkedOutUser.LoginName} | Email: {checkedOutUser.UserId.NameId}");
 
-                    user = _unitOfWork.GetRepository<CmsUser>()
-                        .GetByUsername(checkedOutUser.UserId.NameId);
+                        user = _unitOfWork.GetRepository<CmsUser>()
+                            .GetByUsername(checkedOutUser.UserId.NameId);
+                    }
                 }
-            }
                 catch (ServerException exception)
                 {
                     if (exception.ServerErrorCode != SharePointErrorCode.FileNotFound)

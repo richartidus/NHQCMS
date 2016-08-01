@@ -109,9 +109,15 @@ namespace Nato.Cms.App.Web.Controllers
                                 .ThenByDescending(m => m.Section.MovementOrder)
                                 .FirstOrDefault()
                                 .Section.VoteFrom)))
-                .Select(changeProposal => new MySubmissionsChangeProposalViewModel(
-                    changeProposal,
-                    _sharePointDocumentService.GetCheckedOutToUser(changeProposal.GetLatestCreatedRevision())));
+                .Select(changeProposal =>
+                {
+                    var revision = changeProposal.GetLatestCreatedRevision();
+
+                    return new MySubmissionsChangeProposalViewModel(
+                        changeProposal,
+                        _sharePointDocumentService.GetCheckedOutToUser(revision),
+                        _sharePointDocumentService.GetDraftCheckOutStatus(revision));
+                });
 
             _viewModel.ChangeProposalsViewModels = changeProposals.ToList();
         }
@@ -138,9 +144,15 @@ namespace Nato.Cms.App.Web.Controllers
                                         .ThenByDescending(m => m.Section.MovementOrder)
                                         .FirstOrDefault()
                                         .Section.VoteFrom).Any())))
-                 .Select(commentSheet => new MySubmissionsCommentSheetViewModel(
-                     commentSheet,
-                     _sharePointDocumentService.GetCheckedOutToUser(commentSheet.GetLatestCreatedRevision())));
+                 .Select(commentSheet =>
+                 {
+                     var revision = commentSheet.GetLatestCreatedRevision();
+
+                     return new MySubmissionsCommentSheetViewModel(
+                         commentSheet,
+                         _sharePointDocumentService.GetCheckedOutToUser(revision),
+                         _sharePointDocumentService.GetDraftCheckOutStatus(revision));
+                 });
 
             _viewModel.CommentSheetViewModels = commentSheets.ToList();
         }
@@ -160,9 +172,15 @@ namespace Nato.Cms.App.Web.Controllers
                                  (r.Meeting.Group.Id == Meeting.Group.Id &&
                                   (r.Status == RevisionStatus.Draft || r.Status == RevisionStatus.ApprovalPending))
                                  || (r.Meeting.Id == Meeting.Id && r.Status == RevisionStatus.Approved)).Any())
-                .Select(paper => new MySubmissionsPaperViewModel(
-                    paper,
-                    _sharePointDocumentService.GetCheckedOutToUser(paper.GetLatestCreatedRevision())));
+                .Select(paper =>
+                {
+                    var revision = paper.GetLatestCreatedRevision();
+
+                    return new MySubmissionsPaperViewModel(
+                        paper,
+                        _sharePointDocumentService.GetCheckedOutToUser(revision),
+                        _sharePointDocumentService.GetDraftCheckOutStatus(revision));
+                });
 
             _viewModel.PaperViewModels = papers.ToList();
         }
