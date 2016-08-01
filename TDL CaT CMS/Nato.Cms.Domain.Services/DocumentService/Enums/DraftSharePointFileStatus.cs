@@ -3,7 +3,7 @@
     /// <summary>
     /// Represents the status of a draft SharePoint file.
     /// </summary>
-    public enum DraftSharePointFileStatusEnum
+    public enum DraftSharePointFileStatus
     {
         /// <summary>
         /// Indicates that the file could not be found.
