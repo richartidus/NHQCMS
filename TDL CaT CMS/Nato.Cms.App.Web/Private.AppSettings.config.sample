@@ -25,4 +25,5 @@ It must contain the following appSettings.
   <!-- Other settings -->
   <add key="ClientValidationEnabled" value="true" />
   <add key="UnobtrusiveJavaScriptEnabled" value="true" />
+  <add key="NotificationsRequestInterval" value="15000"/>
 </appSettings>
