@@ -71,7 +71,9 @@
                     </li>
                 }
             </ul>
-            @{Html.RenderPartial("_Notifications", Model);}
+            <div id="navBarContainer">
+                @{Html.RenderPartial("_Notifications", Model.UnreadNotifications);}
+            </div>
         </div>
     </div>
 </nav>
