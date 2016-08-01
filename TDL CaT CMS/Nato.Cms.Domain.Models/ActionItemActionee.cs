@@ -33,9 +33,21 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets or sets the database ID of the <see cref="ActionItem"/>.
+        /// </summary>
+        /// <remarks>Only used for column annotations.</remarks>
+        public int ActionItemId { get; protected set; }
+
+        /// <summary>
         /// Gets or sets the <see cref="ActionItem"/> this actionee is assigned to.
         /// </summary>
         public virtual BaseActionItem ActionItem { get; protected set; }
+
+        /// <summary>
+        /// Gets or sets the database ID of the <see cref="Actionee"/>.
+        /// </summary>
+        /// <remarks>Only used for column annotations.</remarks>
+        public int ActioneeId { get; protected set; }
 
         /// <summary>
         /// Gets or sets the actionee (<see cref="DocumentOwner"/>) that is assigned to an <see cref="ActionItem"/>.
