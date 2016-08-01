@@ -38,7 +38,8 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Gets or sets the number of this item within the <see cref="Report"/>.
+        /// Gets or sets the number of this item within the <see cref="Report"/> of the <see cref="Meeting"/> the item
+        /// was raised at.
         /// </summary>
         public int Number { get; set; }
 
@@ -48,10 +49,10 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <remarks>
         /// An Action Item is formatted in the following way:
         ///     xx/yy where:
-        ///     xx is the <see cref="Meeting"/> number the item was raised at.
-        ///     yy is the <see cref="Number"/>.
+        ///     xx is the <see cref="MeetingRaisedAt"/> number where the item was originally raised.
+        ///     yy is <see cref="Number"/>.
         /// </remarks>
-        public string FormattedNumber => $"{Meeting.Number:D2}/{Number:D2}";
+        public string FormattedNumber => $"{MeetingRaisedAt.Number:D2}/{Number:D2}";
 
         /// <summary>
         /// Gets or sets the description of the action to be taken.
@@ -142,12 +143,26 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Gets the <see cref="Meeting"/> the item was raised at.
+        /// Gets the <see cref="Meeting"/> this instance of the item belongs to.
         /// </summary>
         /// <remarks>
         /// Abstract since child classes navigate back to the <see cref="Meeting"/> in different ways.
         /// </remarks>
         protected abstract Meeting Meeting { get; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="Meeting"/> the item was originally raised at.
+        /// </summary>
+        public virtual Meeting MeetingRaisedAt { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether this instance of the item is the initial raising of the item.
+        /// </summary>
+        /// <remarks>
+        /// Used to determine if this is the initial raising of the item (i.e. this is a newly raised item) or if the
+        /// item is a copy of an item from an earlier item.
+        /// </remarks>
+        public bool IsInitialRaising => Meeting.Id == MeetingRaisedAt.Id;
 
         /// <summary>
         /// Includes the passed actionee (<see cref="DocumentOwner"/>) in the item.
