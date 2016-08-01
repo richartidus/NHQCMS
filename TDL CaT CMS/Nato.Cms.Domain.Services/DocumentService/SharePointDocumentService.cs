@@ -74,6 +74,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var user = default(CmsUser);
             if (revision.DraftFile != null)
             {
+                try
+                {
                 var sharePointFile = _documentLoader.GetRevisionDraftSharePointFile(revision);
                 if (FileIsCheckedOut(sharePointFile))
                 {
@@ -87,6 +89,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                     user = _unitOfWork.GetRepository<CmsUser>()
                         .GetByUsername(checkedOutUser.UserId.NameId);
+                }
+            }
+                catch (ServerException exception)
+                {
+                    if (exception.ServerErrorCode != SharePointErrorCode.FileNotFound)
+                    {
+                        throw;
+                    }
                 }
             }
 
