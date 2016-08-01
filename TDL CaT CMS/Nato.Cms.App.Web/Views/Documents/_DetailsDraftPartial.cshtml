@@ -149,21 +149,24 @@
 
     $(function () {
 
-        $(".btn-view-draft").DownloadPrompt();
+        @if (Model.CheckedOutTo != null)
+        {
+            @:$(".btn-view-draft").DownloadPrompt();
+        }
 
         $("#startCollaboration-button").click(function() {
             $("#collaborationModal-Target").load(encodeURI("@Url.Action("Start", "Collaboration", new { id = Model.DocumentId })"), function() {
                 $("#startCollaboration-modal").modal("show");
+                });
             });
-        });
 
         $("#stopCollaboration-button").click(function() {
             $("#collaborationModal-Target").load(encodeURI("@Url.Action("ConfirmStopModal", "Collaboration", new { id = Model.DocumentId })"), function() {
                 $("#stopCollaboration-modal").modal("show");
+                });
             });
-        });
 
-    });
+        });
 
     $("#PublishButton").click(function(event) {
         window.location.href = $(this).attr("href");
