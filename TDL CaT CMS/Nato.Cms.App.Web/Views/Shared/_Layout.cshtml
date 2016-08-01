@@ -57,6 +57,19 @@
 @Scripts.Render("~/bundles/editors")
 <script type="text/javascript">
     ajaxHelpers.addHeaderToAjaxPosts("@antiForgeryHelper.GetHeaderName()", "@antiForgeryHelper.GetFormToken()");
+
+    setInterval(getNotifications, 15000);
+
+    function getNotifications() {
+        /// <summary>Retrieve the notifications for the current user, and append the partial view.</summary>
+
+        $.get('@Url.Action("Notifications", "Navigation")', function (data) {
+            /// <summary> Append the partial view returned.</summary>
+            /// <param name="data" type="String">The partial view, in HTML format, of the notifications.</param>
+
+            $("#navBarContainer").html(data);
+        });
+    }
 </script>
 @RenderSection("scripts", false)
 </body>
