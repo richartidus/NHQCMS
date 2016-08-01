@@ -13,7 +13,6 @@
             anchorElement.click(function (event) {
                 /// <summary>Upon anchor tag click, prevent the event and show the prompt.</summary>
                 /// <param name="event" type="Object">Event that fired.</param.
-
                 event.preventDefault();
                 showPrompt();
             });
@@ -23,14 +22,11 @@
             /// <summary>Show the prompt dialog box.</summary>
 
             bootbox.dialog({
-                message: "Document has been checked out by another user, and may not be the most recent version. Continue?",
+                message: "Document has been checked out, and may not be the most recent version. Continue?",
                 title: "Confirm Download",
                 buttons: {
                     "Cancel": {
-                        label: "Cancel",
-                        function (){
-
-                        }
+                        label: "Cancel"
                     },
                     "Download": {
                         label: "Download Anyway",
