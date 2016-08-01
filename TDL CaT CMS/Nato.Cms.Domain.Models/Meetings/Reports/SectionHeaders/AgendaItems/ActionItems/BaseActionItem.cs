@@ -150,6 +150,31 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         protected abstract Meeting Meeting { get; }
 
         /// <summary>
+        /// Includes the passed actionee (<see cref="DocumentOwner"/>) in the item.
+        /// </summary>
+        /// <param name="actionee">Actionee to include.</param>
+        /// <remarks>If actionee is currently in <see cref="ExemptActionees"/> they will be removed.</remarks>
+        public void IncludeActionee(DocumentOwner actionee)
+        {
+            if (actionee == null)
+            {
+                throw new ArgumentNullException(nameof(actionee));
+            }
+
+            // Check if actionee is currently exempt. Remove if they are.
+            if (ExemptActionees.Contains(actionee))
+            {
+                RemoveActionee(actionee);
+            }
+
+            // Only include if not already included.
+            if (IncludedActionees.Contains(actionee) == false)
+            {
+                Actionees.Add(new ActionItemActionee(this, actionee, ActioneeInclusionType.Included));
+            }
+        }
+
+        /// <summary>
         /// Exempts the passed actionee (<see cref="DocumentOwner"/>) from the item.
         /// </summary>
         /// <param name="actionee">Actionee to exempt.</param>
@@ -164,17 +189,25 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             // Check if actionee is currently included. Remove if they are.
             if (IncludedActionees.Contains(actionee))
             {
-                var actioneeToRemove = Actionees.Single(actionItemActionee =>
-                    actionItemActionee.Actionee.Id == actionee.Id
-                    && actionItemActionee.InclusionType == ActioneeInclusionType.Included);
-                Actionees.Remove(actioneeToRemove);
+                RemoveActionee(actionee);
             }
 
             // Only exempt if not already exempt.
-            if (!ExemptActionees.Contains(actionee))
+            if (ExemptActionees.Contains(actionee) == false)
             {
                 Actionees.Add(new ActionItemActionee(this, actionee, ActioneeInclusionType.Exempt));
             }
+        }
+
+        /// <summary>
+        /// Removes an actionee from <see cref="Actionees"/>.
+        /// </summary>
+        /// <param name="actionee">The actionee to remove.</param>
+        private void RemoveActionee(DocumentOwner actionee)
+        {
+            var actionItemActioneeToRemove = Actionees.Single(actionItemActionee =>
+                actionItemActionee.Actionee.Id == actionee.Id);
+            Actionees.Remove(actionItemActioneeToRemove);
         }
     }
 }

@@ -374,6 +374,101 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
+        /// Ensures that <see cref="BaseActionItem.IncludeActionee"/> correctly includes the provided actionee when the
+        /// actionee is not currently in <see cref="BaseActionItem.IncludedActionees"/> or
+        /// <see cref="BaseActionItem.ExemptActionees"/>.
+        /// </summary>
+        [TestMethod]
+        public void IncludeActionee_NonExisting_Includes()
+        {
+            // Gets the action item to run the test on along with the actionee that will be included later.
+            var actionItem = GetDerivedBaseActionItem();
+            var actioneeBeingIncluded = NationModels.GetValidNation();
+
+            // Set property to an empty list to ensure actionee is not already in the lists.
+            actionItem.Actionees = new List<ActionItemActionee>();
+
+            // Include the actionee.
+            actionItem.IncludeActionee(actioneeBeingIncluded);
+
+            // Assert that the actionee only appears in the included list.
+            CollectionAssert.Contains(actionItem.IncludedActionees.ToList(), actioneeBeingIncluded);
+            CollectionAssert.DoesNotContain(actionItem.ExemptActionees.ToList(), actioneeBeingIncluded);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="BaseActionItem.IncludeActionee"/> correctly includes the provided actionee when the
+        /// actionee is currently in <see cref="BaseActionItem.ExemptActionees"/>.
+        /// </summary>
+        [TestMethod]
+        public void IncludeActionee_CurrentlyExempt_Includes()
+        {
+            // Gets the action item to run the test on along with the actionee that will be included later.
+            var actionItem = GetDerivedBaseActionItem();
+            var actioneeBeingIncluded = NationModels.GetValidNation();
+
+            // Add the actionee to be included to the exempt list.
+            actionItem.Actionees = new List<ActionItemActionee>
+            {
+                new ActionItemActionee(actionItem, actioneeBeingIncluded, ActioneeInclusionType.Exempt)
+            };
+
+            // Include the actionee.
+            actionItem.IncludeActionee(actioneeBeingIncluded);
+
+            // Assert that the actionee only appears in the included list.
+            CollectionAssert.Contains(actionItem.IncludedActionees.ToList(), actioneeBeingIncluded);
+            CollectionAssert.DoesNotContain(actionItem.ExemptActionees.ToList(), actioneeBeingIncluded);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="BaseActionItem.IncludeActionee"/> does nothing if the actionee is already included.
+        /// </summary>
+        [TestMethod]
+        public void IncludeActionee_AlreadyIncluded_DoesNotDuplicate()
+        {
+            // Gets the action item to run the test on along with the actionee that will be included later.
+            var actionItem = GetDerivedBaseActionItem();
+            var actioneeBeingIncluded = NationModels.GetValidNation();
+
+            // Add the actionee to be included to the included list.
+            actionItem.Actionees = new List<ActionItemActionee>
+            {
+                new ActionItemActionee(actionItem, actioneeBeingIncluded, ActioneeInclusionType.Included)
+            };
+
+            // Include the included actionee.
+            actionItem.IncludeActionee(actioneeBeingIncluded);
+
+            // Assert that the actionee is only in included list once.
+            var alreadyIncludedActionee = actionItem.IncludedActionees.Single(actionee =>
+                actionee.Id == actioneeBeingIncluded.Id);
+            Assert.AreEqual(actioneeBeingIncluded, alreadyIncludedActionee);
+
+            // Assert that the actionee only appears in the included list.
+            CollectionAssert.DoesNotContain(actionItem.ExemptActionees.ToList(), actioneeBeingIncluded);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="BaseActionItem.IncludeActionee"/> throws if a null actionee is provided.
+        /// </summary>
+        [TestMethod]
+        public void IncludeActionee_Null_Throws()
+        {
+            var actionItem = GetDerivedBaseActionItem();
+
+            try
+            {
+                actionItem.IncludeActionee(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("actionee", exception.ParamName);
+            }
+        }
+
+        /// <summary>
         /// Gets a <see cref="BaseActionItem"/> derived using Moq for testing the abstract class.
         /// </summary>
         /// <returns>Derived <see cref="BaseActionItem"/>.</returns>
