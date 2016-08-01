@@ -94,6 +94,37 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Retrieve the draft SharePoint file check out status for a revision.
+        /// </summary>
+        /// <param name="revision">Revision to retrieve file status for.</param>
+        /// <returns>The draft SharePoint file check out status for the provided revision.</returns>
+        public DraftSharePointFileStatus GetDraftCheckOutStatus(Revision revision)
+        {
+            var status = DraftSharePointFileStatus.CheckedIn;
+            try
+            {
+                var sharePointFile = _documentLoader.GetRevisionDraftSharePointFile(revision);
+                if (FileIsCheckedOut(sharePointFile))
+                {
+                    status = DraftSharePointFileStatus.CheckedOut;
+                }
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode == SharePointErrorCode.FileNotFound)
+                {
+                    status = DraftSharePointFileStatus.FileNotFound;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            return status;
+        }
+
+        /// <summary>
         /// Return a boolean value indicating whether the provided SharePoint file is checked out.
         /// </summary>
         /// <param name="file">File to determine whether is checked out.</param>
