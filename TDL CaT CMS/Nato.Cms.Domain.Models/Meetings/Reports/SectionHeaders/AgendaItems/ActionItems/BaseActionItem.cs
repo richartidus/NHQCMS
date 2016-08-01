@@ -148,5 +148,33 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// Abstract since child classes navigate back to the <see cref="Meeting"/> in different ways.
         /// </remarks>
         protected abstract Meeting Meeting { get; }
+
+        /// <summary>
+        /// Exempts the passed actionee (<see cref="DocumentOwner"/>) from the item.
+        /// </summary>
+        /// <param name="actionee">Actionee to exempt.</param>
+        /// <remarks>If actionee is currently in <see cref="IncludedActionees"/> they will be removed.</remarks>
+        public void ExemptActionee(DocumentOwner actionee)
+        {
+            if (actionee == null)
+            {
+                throw new ArgumentNullException(nameof(actionee));
+            }
+
+            // Check if actionee is currently included. Remove if they are.
+            if (IncludedActionees.Contains(actionee))
+            {
+                var actioneeToRemove = Actionees.Single(actionItemActionee =>
+                    actionItemActionee.Actionee.Id == actionee.Id
+                    && actionItemActionee.InclusionType == ActioneeInclusionType.Included);
+                Actionees.Remove(actioneeToRemove);
+            }
+
+            // Only exempt if not already exempt.
+            if (!ExemptActionees.Contains(actionee))
+            {
+                Actionees.Add(new ActionItemActionee(this, actionee, ActioneeInclusionType.Exempt));
+            }
+        }
     }
 }
