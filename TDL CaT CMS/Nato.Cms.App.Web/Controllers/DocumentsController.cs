@@ -67,12 +67,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
-        private IImsHeaderLogoService _imsHeaderLogoService;
+        private readonly IImsHeaderLogoService _imsHeaderLogoService;
 
         /// <summary>
         /// Service for interacting with SharePoint files.
         /// </summary>
-        private IDocumentService _sharePointDocumentService;
+        private readonly IDocumentService _sharePointDocumentService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
