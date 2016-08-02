@@ -26,50 +26,49 @@
     }
 }
 
-
 @section styles{
     @Styles.Render("~/Content/DataTables-Bootstrap")
 }
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
+
+    <script>
+        $(document).ready(function() {
+            $('.three-column-table').DataTable({
+                "paging": false,
+                "info": false,
+                "searching": false,
+                "columns": [
+                    { "width": "25%" },
+                    { "width": "25%" },
+                    { "width": "50%" }
+                ]
+            });
+
+            $('.four-column-table').DataTable({
+                "paging": false,
+                "info": false,
+                "searching": false,
+                "columns": [
+                    { "width": "25%" },
+                    { "width": "25%" },
+                    { "width": "25%" },
+                    { "width": "25%" }
+                ]
+            });
+
+            $('.five-column-table').DataTable({
+                "paging": false,
+                "info": false,
+                "searching": false,
+                "columns": [
+                    { "width": "20%" },
+                    { "width": "20%" },
+                    { "width": "20%" },
+                    { "width": "20%" },
+                    { "width": "20%" }
+                ]
+            });
+        });
+    </script>
 }
-
-<script>
-    $(document).ready(function() {
-        $('.three-column-table').DataTable({
-            "paging": false,
-            "info": false,
-            "searching": false,
-            "columns": [
-                { "width": "25%" },
-                { "width": "25%" },
-                { "width": "50%"}
-            ]
-        });
-
-        $('.four-column-table').DataTable({
-            "paging": false,
-            "info": false,
-            "searching": false,
-            "columns": [
-                { "width": "25%" },
-                { "width": "25%" },
-                { "width": "25%" },
-                { "width": "25%"}
-            ]
-        });
-
-        $('.five-column-table').DataTable({
-            "paging": false,
-            "info": false,
-            "searching": false,
-            "columns": [
-                { "width": "20%" },
-                { "width": "20%" },
-                { "width": "20%" },
-                { "width": "20%" },
-                { "width": "20%" }
-            ]
-        });
-    });
-</script>
