@@ -5,41 +5,70 @@
 </div>
 <hr/>
 
-@if (Model.ChangeProposals != null)
+@if (Model.ChangeProposalsViewModels != null)
 {
     {
-        Html.RenderPartial("_ChangeProposal", Model.ChangeProposals);
+        Html.RenderPartial("_ChangeProposal", Model.ChangeProposalsViewModels);
     }
 }
 
-@if (Model.CommentSheets != null)
+@if (Model.CommentSheetViewModels != null)
 {
     {
-        Html.RenderPartial("_CommentSheets", Model.CommentSheets);
+        Html.RenderPartial("_CommentSheets", Model.CommentSheetViewModels);
     }
 }
 
-@if (Model.Papers != null)
+@if (Model.PaperViewModels != null)
 {
     {
-        Html.RenderPartial("_Papers", Model.Papers);
+        Html.RenderPartial("_Papers", Model.PaperViewModels);
     }
 }
-
 
 @section styles{
     @Styles.Render("~/Content/DataTables-Bootstrap")
 }
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
-}
 
-<script>
-    $(document).ready(function() {
-        $('.table').DataTable({
-            "paging": false,
-            "info": false,
-            "searching": false
+    <script>
+        $(document).ready(function() {
+            $('.three-column-table').DataTable({
+                "paging": false,
+                "info": false,
+                "searching": false,
+                "columns": [
+                    { "width": "25%" },
+                    { "width": "25%" },
+                    { "width": "50%" }
+                ]
+            });
+
+            $('.four-column-table').DataTable({
+                "paging": false,
+                "info": false,
+                "searching": false,
+                "columns": [
+                    { "width": "25%" },
+                    { "width": "25%" },
+                    { "width": "25%" },
+                    { "width": "25%" }
+                ]
+            });
+
+            $('.five-column-table').DataTable({
+                "paging": false,
+                "info": false,
+                "searching": false,
+                "columns": [
+                    { "width": "20%" },
+                    { "width": "20%" },
+                    { "width": "20%" },
+                    { "width": "20%" },
+                    { "width": "20%" }
+                ]
+            });
         });
-    });
-</script>
+    </script>
+}

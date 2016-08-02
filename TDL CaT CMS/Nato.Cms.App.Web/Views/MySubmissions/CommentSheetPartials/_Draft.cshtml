@@ -1,36 +1,41 @@
 ﻿@using Nato.Cms.Domain.Models
-@model IEnumerable<Nato.Cms.Domain.Models.CommentSheet>
+@using Nato.Cms.App.Web.Models.MySubmissions
+@model IEnumerable<MySubmissionsCommentSheetViewModel>
 
-<table class="table">
+<table class="table four-column-table">
     <thead>
-    <tr>
-        <th>Document</th>
-        <th>Releasability</th>
-        <th>Meeting</th>
-    </tr>
+        <tr>
+            <th>Document</th>
+            <th>Releasability</th>
+            <th>Meeting</th>
+            <th>Check Out Status</th>
+        </tr>
     </thead>
 
     <tbody>
 
-    @foreach (var commentSheet in Model)
-    {
-        foreach (var revision in commentSheet.Revisions)
+        @foreach (var viewModel in Model)
         {
-            if (revision.Status == RevisionStatus.Draft)
+            foreach (var revision in viewModel.CommentSheet.Revisions)
             {
-                <tr>
-                    <td>
-                        @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
-                    </td>
-                    <td>
-                        @revision.Releasability.DisplayName
-                    </td>
-                    <td>
-                        @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
-                    </td>
-                </tr>
+                if (revision.Status == RevisionStatus.Draft)
+                {
+                    <tr>
+                        <td>
+                            @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
+                        </td>
+                        <td>
+                            @revision.Releasability.DisplayName
+                        </td>
+                        <td>
+                            @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
+                        </td>
+                        <td>
+                            @viewModel.CheckedOutStatus
+                        </td>
+                    </tr>
+                }
             }
         }
-    }
     </tbody>
 </table>
