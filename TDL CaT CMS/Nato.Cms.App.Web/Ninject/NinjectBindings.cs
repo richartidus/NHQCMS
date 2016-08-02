@@ -1,11 +1,11 @@
-﻿using System.Web.Configuration;
-using Nato.Cms.Logging;
-using Ninject.Activation;
-using Ninject;
-using Nato.Cms.SharePoint;
+﻿using System.Net;
 using System.Web;
-using System.Net;
+using System.Web.Configuration;
 using Microsoft.SharePoint.Client;
+using Nato.Cms.Logging;
+using Nato.Cms.SharePoint;
+using Ninject;
+using Ninject.Activation;
 
 namespace Nato.Cms.App.Web.Ninject
 {
