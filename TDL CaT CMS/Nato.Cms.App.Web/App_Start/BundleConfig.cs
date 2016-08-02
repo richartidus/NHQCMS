@@ -155,7 +155,7 @@ namespace Nato.Cms.App.Web
 
             bundles.Add(
                 new ScriptBundle("~/bundles/Notifications")
-                .Include("~/Scripts/Notifications.js"));
+                .Include("~/Scripts/NotificationManager.js"));
         }
     }
 }

@@ -61,9 +61,10 @@
         ajaxHelpers.addHeaderToAjaxPosts("@antiForgeryHelper.GetHeaderName()", "@antiForgeryHelper.GetFormToken()");
 
         var userIsAuthenticated = '@User.Identity.IsAuthenticated';
-        if(userIsAuthenticated)
+        if(userIsAuthenticated === 'True')
         {
-            setInterval(getNotifications('@Url.Action("Notifications", "Navigation")'), @WebConfigurationManager.AppSettings["NotificationsRequestInterval"]);
+            var notificationsManager = new NotificationManager('@Url.Action("Notifications", "Navigation")')
+            setInterval(notificationsManager.getNotifications, @WebConfigurationManager.AppSettings["NotificationsRequestInterval"]);
         }
 
     </script>
