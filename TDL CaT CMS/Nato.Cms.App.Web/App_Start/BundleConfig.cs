@@ -152,6 +152,10 @@ namespace Nato.Cms.App.Web
                 new ScriptBundle("~/bundles/es5-shim")
                 .Include("~/Scripts/es5-shim-4.5.8/es5-shim.js")
                 .Include("~/Scripts/es5-shim-4.5.8/es5-sham.js"));
+
+            bundles.Add(
+                new ScriptBundle("~/bundles/Notifications")
+                .Include("~/Scripts/Notifications.js"));
         }
     }
 }

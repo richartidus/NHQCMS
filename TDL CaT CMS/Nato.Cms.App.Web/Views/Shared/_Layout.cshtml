@@ -1,4 +1,5 @@
 ﻿@using Nato.Cms.App.Web.Helpers
+@using System.Web.Configuration;
 @{ var antiForgeryHelper = new AntiForgeryHelper(Request); }
 <!DOCTYPE html>
 <html lang="en">
@@ -28,49 +29,44 @@
 </head>
 
 <body>
-@{ Html.RenderAction("NavBar", "Navigation", null); }
+    @{ Html.RenderAction("NavBar", "Navigation", null); }
 
-<div class="content-wrapper">
-    @if (User.Identity.IsAuthenticated)
-    {
-        <div class="left-nav">
-            @{ Html.RenderAction("SideBar", "Navigation", null); }
-        </div>
-    }
+    <div class="content-wrapper">
+        @if (User.Identity.IsAuthenticated)
+        {
+            <div class="left-nav">
+                @{ Html.RenderAction("SideBar", "Navigation", null); }
+            </div>
+                    }
 
-    <div class="page-content">
-        @RenderBody()
-    </div>
-</div>
-
-<footer class="footer">
-    <div class="container-fluid">
-        NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version
-        <div class="pull-right">
-            developed by <a href="https://borwell.com?ref=natocms" target="_blank">borwell</a>
+        <div class="page-content">
+            @RenderBody()
         </div>
     </div>
-</footer>
-@Scripts.Render("~/bundles/bootstrap")
-@Scripts.Render("~/bundles/es5-shim")
-@Scripts.Render("~/bundles/helpers")
-@Scripts.Render("~/bundles/editors")
-<script type="text/javascript">
-    ajaxHelpers.addHeaderToAjaxPosts("@antiForgeryHelper.GetHeaderName()", "@antiForgeryHelper.GetFormToken()");
 
-    setInterval(getNotifications, 15000);
+    <footer class="footer">
+        <div class="container-fluid">
+            NATO CMS @ViewContext.Controller.GetType().Assembly.GetName().Version
+            <div class="pull-right">
+                developed by <a href="https://borwell.com?ref=natocms" target="_blank">borwell</a>
+            </div>
+        </div>
+    </footer>
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/es5-shim")
+    @Scripts.Render("~/bundles/helpers")
+    @Scripts.Render("~/bundles/editors")
+    @Scripts.Render("~/bundles/notifications")
+    <script type="text/javascript">
+        ajaxHelpers.addHeaderToAjaxPosts("@antiForgeryHelper.GetHeaderName()", "@antiForgeryHelper.GetFormToken()");
 
-    function getNotifications() {
-        /// <summary>Retrieve the notifications for the current user, and append the partial view.</summary>
+        var userIsAuthenticated = '@User.Identity.IsAuthenticated';
+        if(userIsAuthenticated)
+        {
+            setInterval(getNotifications('@Url.Action("Notifications", "Navigation")'), @WebConfigurationManager.AppSettings["NotificationsRequestInterval"]);
+        }
 
-        $.get('@Url.Action("Notifications", "Navigation")', function (data) {
-            /// <summary> Append the partial view returned.</summary>
-            /// <param name="data" type="String">The partial view, in HTML format, of the notifications.</param>
-
-            $("#navBarContainer").html(data);
-        });
-    }
-</script>
-@RenderSection("scripts", false)
+    </script>
+    @RenderSection("scripts", false)
 </body>
 </html>

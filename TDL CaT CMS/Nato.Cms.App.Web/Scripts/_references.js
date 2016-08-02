@@ -108,6 +108,7 @@
 /// <reference path="modernizr-2.8.3.js" />
 /// <reference path="moment.min.js" />
 /// <reference path="moment-with-locales.js" />
+/// <reference path="notifications.js" />
 /// <reference path="respond.js" />
 /// <reference path="respond.matchmedia.addlistener.js" />
 /// <reference path="sprintf.js-1.0.3/dist/angular-sprintf.min.js" />
