@@ -24,7 +24,7 @@ namespace Nato.Cms.App.Web.Models.MySubmissions
         /// </summary>
         /// <param name="checkedOutTo">User that the document is checked out to.</param>
         /// <param name="fileStatus">The status of the file.</param>
-        public MySubmissionsDocumentViewModelBase(User checkedOutTo, DraftSharePointFileStatus fileStatus)
+        protected MySubmissionsDocumentViewModelBase(User checkedOutTo, DraftSharePointFileStatus fileStatus)
         {
             _checkedOutTo = checkedOutTo;
             _checkOutStatus = fileStatus;
