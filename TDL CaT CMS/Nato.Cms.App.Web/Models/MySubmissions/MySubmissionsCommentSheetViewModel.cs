@@ -21,7 +21,7 @@ namespace Nato.Cms.App.Web.Models.MySubmissions
         }
 
         /// <summary>
-        /// Gets or sets the Comment Sheet that the view model represents.,
+        /// Gets or sets the Comment Sheet that the view model represents.
         /// </summary>
         public CommentSheet CommentSheet { get; set; }
     }
