@@ -2,11 +2,18 @@
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
     public class ChangeProposalDocumentViewModelBuilder : DocumentViewModelBuilderBase
     {
+        /// <summary>
+        /// Service for interacting with SharePoint files.
+        /// </summary>
+        private IDocumentService _sharePointDocumentSerivce;
+
         public override string ViewName
         {
             get { return "ChangeProposal"; }
@@ -25,6 +32,11 @@ namespace Nato.Cms.App.Web.Models.Documents
         public override DocumentViewModel ConstructViewModel()
         {
             return new ChangeProposalViewModel();
+        }
+
+        public ChangeProposalDocumentViewModelBuilder(IDocumentService sharePointDocumentService)
+        {
+            _sharePointDocumentSerivce = sharePointDocumentService;
         }
 
         public override void AddConcretePropertiesToViewModel()
@@ -142,7 +154,9 @@ namespace Nato.Cms.App.Web.Models.Documents
 
                     if (comment.GetUnpublishedRevision() != null)
                     {
-                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(comment.GetUnpublishedRevision());
+                        var revision = comment.GetUnpublishedRevision();
+                        var revisionStatus = _sharePointDocumentSerivce.GetDraftCheckOutStatus(revision);
+                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(revision, revisionStatus);
                     }
 
                     if (comment.GetLatestPublishedRevision() != null)
@@ -165,7 +179,9 @@ namespace Nato.Cms.App.Web.Models.Documents
 
                     if (comment.GetUnpublishedRevision() != null)
                     {
-                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(comment.GetUnpublishedRevision());
+                        var revision = comment.GetUnpublishedRevision();
+                        var revisionStatus = _sharePointDocumentSerivce.GetDraftCheckOutStatus(revision);
+                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(revision, revisionStatus);
                     }
 
                     if (comment.GetLatestPublishedRevision() != null)
