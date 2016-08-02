@@ -17,14 +17,14 @@ namespace Nato.Cms.App.Web.Controllers
     public class MySubmissionsController : CmsController
     {
         /// <summary>
+        /// Document Service for interacting with SharePoint documents.
+        /// </summary>
+        private readonly IDocumentService _sharePointDocumentService;
+
+        /// <summary>
         /// Current Meeting for the group.
         /// </summary>
         private Meeting Meeting;
-
-        /// <summary>
-        /// Document Service for interacting with SharePoint documents.
-        /// </summary>
-        private IDocumentService _sharePointDocumentService;
 
         /// <summary>
         /// Containing the Change Proposals, Comment Sheets and Papers.
