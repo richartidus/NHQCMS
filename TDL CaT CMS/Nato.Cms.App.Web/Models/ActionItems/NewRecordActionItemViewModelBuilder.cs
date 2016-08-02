@@ -4,14 +4,15 @@ using System.Linq;
 using Nato.Cms.App.Web.Models.Editors.ActioneeList;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Models.ActionItems
 {
     /// <summary>
-    /// Builder to populate a <see cref="NewActionItemViewModel"/>.
+    /// Builder to populate a <see cref="NewRecordActionItemViewModel"/>.
     /// </summary>
-    public class NewActionItemViewModelBuilder
+    public class NewRecordActionItemViewModelBuilder
     {
         /// <summary>
         /// Unit of work to use for data access.
@@ -21,18 +22,18 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// <summary>
         /// View model to populate.
         /// </summary>
-        private NewActionItemViewModel _viewModel;
+        private NewRecordActionItemViewModel _viewModel;
 
         /// <summary>
-        /// <see cref="Meeting"/> the action item is being raised against.
+        /// <see cref="ReportAgendaItem"/> the item is being raised against.
         /// </summary>
-        private Meeting _meeting;
+        private ReportAgendaItem _reportAgendaItem;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NewActionItemViewModelBuilder"/> class.
+        /// Initializes a new instance of the <see cref="NewRecordActionItemViewModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        public NewActionItemViewModelBuilder(UnitOfWork unitOfWork)
+        public NewRecordActionItemViewModelBuilder(UnitOfWork unitOfWork)
         {
             if (unitOfWork == null)
             {
@@ -43,30 +44,30 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         }
 
         /// <summary>
-        /// Sets the <see cref="Meeting"/> the <see cref="ActionItem"/> is being raised against.
+        /// Sets the <see cref="ReportAgendaItem"/> the <see cref="RecordActionItem"/> is being raised against.
         /// </summary>
-        /// <param name="meeting"><see cref="Meeting"/> being raised against.</param>
+        /// <param name="reportAgendaItem"><see cref="ReportAgendaItem"/> being raised against.</param>
         /// <returns>This builder.</returns>
         /// <remarks>
-        /// Setting the meeting is optional if using <see cref="SetViewModel"/> (the meeting will be set using the
-        /// value of <see cref="NewActionItemViewModel.MeetingId"/>.
+        /// Setting the agenda item is optional if using <see cref="SetViewModel"/> (it will be set using the value of
+        /// <see cref="NewRecordActionItemViewModel.ReportAgendaItemId"/>.
         /// </remarks>
-        public NewActionItemViewModelBuilder SetMeeting(Meeting meeting)
+        public NewRecordActionItemViewModelBuilder SetReportAgendaItem(ReportAgendaItem reportAgendaItem)
         {
-            _meeting = meeting;
+            _reportAgendaItem = reportAgendaItem;
             return this;
         }
 
         /// <summary>
         /// Sets the view model to populate.
         /// </summary>
-        /// <param name="viewModel"><see cref="NewActionItemViewModel"/> to populate.</param>
+        /// <param name="viewModel"><see cref="NewRecordActionItemViewModel"/> to populate.</param>
         /// <returns>This builder.</returns>
         /// <remarks>Setting the view model is optional. If one is not provided, a new model will be created.</remarks>
-        public NewActionItemViewModelBuilder SetViewModel(NewActionItemViewModel viewModel)
+        public NewRecordActionItemViewModelBuilder SetViewModel(NewRecordActionItemViewModel viewModel)
         {
             _viewModel = viewModel;
-            SetMeeting(_unitOfWork.GetRepository<Meeting>().Get(_viewModel.MeetingId));
+            SetReportAgendaItem(_unitOfWork.GetRepository<ReportAgendaItem>().Get(_viewModel.ReportAgendaItemId));
 
             return this;
         }
@@ -74,25 +75,25 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// <summary>
         /// Builds the view model.
         /// </summary>
-        /// <returns>Populated <see cref="NewActionItemViewModel"/>.</returns>
-        public NewActionItemViewModel Build()
+        /// <returns>Populated <see cref="NewRecordActionItemViewModel"/>.</returns>
+        public NewRecordActionItemViewModel Build()
         {
             Validate();
 
             if (_viewModel == null)
             {
                 // View model was not provided, make a new one.
-                _viewModel = new NewActionItemViewModel();
+                _viewModel = new NewRecordActionItemViewModel();
             }
 
-            _viewModel.MeetingId = _meeting.Id;
+            _viewModel.ReportAgendaItemId = _reportAgendaItem.Id;
             PopulateActionees();
 
             return _viewModel;
         }
 
         /// <summary>
-        /// Populates <see cref="NewActionItemViewModel.Actionees"/>.
+        /// Populates <see cref="NewRecordActionItemViewModel.Actionees"/>.
         /// </summary>
         private void PopulateActionees()
         {
@@ -115,9 +116,11 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// </summary>
         private void Validate()
         {
-            if (_meeting == null)
+            if (_reportAgendaItem == null)
             {
-                throw new BuilderException($"{nameof(SetMeeting)} not called or set to null.", nameof(SetMeeting));
+                throw new BuilderException(
+                    $"{nameof(SetReportAgendaItem)} not called or set to null.",
+                    nameof(SetReportAgendaItem));
             }
         }
 
@@ -137,8 +140,9 @@ namespace Nato.Cms.App.Web.Models.ActionItems
             var availableActionees = new List<DocumentOwner>();
 
             availableActionees.AddRange(_unitOfWork.GetRepository<NatoBody>().Get());
-            availableActionees.Add(_meeting.Group.SupportStaff);
-            availableActionees.AddRange(_meeting.Releasability.AllNations);
+            availableActionees.Add(_reportAgendaItem.Report_Section_Header.Report.Meeting.Group.SupportStaff);
+            availableActionees.AddRange(
+                _reportAgendaItem.Report_Section_Header.Report.Meeting.Releasability.AllNations);
 
             return availableActionees;
         }

@@ -4,13 +4,14 @@ using System.ComponentModel.DataAnnotations;
 using Nato.Cms.App.Web.Models.Editors.ActioneeList;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.App.Web.Models.ActionItems
 {
     /// <summary>
-    /// View model for creating a new <see cref="ActionItem"/>.
+    /// View model for creating a new <see cref="RecordActionItem"/>.
     /// </summary>
-    public class NewActionItemViewModel
+    public class NewRecordActionItemViewModel
     {
         /// <summary>
         /// Gets or sets the database ID of the <see cref="Meeting"/> to raise the item against.
