@@ -21,7 +21,7 @@
             {
                 <tr>
                     <td>
-                        @if (recentRevision.Document.DocumentNumber != String.Empty && recentRevision.Document.DocumentNumber != null)
+                        @if (recentRevision.Document.DocumentNumber != string.Empty && recentRevision.Document.DocumentNumber != null)
                         {
                             @Html.ActionLink(recentRevision.Document.DocumentNumber, "Document", "Documents", new { id = recentRevision.Document.Id }, null)
                         }
