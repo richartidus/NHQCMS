@@ -1,34 +1,34 @@
 ﻿@using Nato.Cms.Domain.Models
-@model IEnumerable<Nato.Cms.Domain.Models.Paper>
+@using Nato.Cms.App.Web.Models.MySubmissions
+@model IEnumerable<MySubmissionsPaperViewModel>
 
-<table class="table">
+<table class="table four-column-table">
     <thead>
-    <tr>
-        <th>Type</th>
-        <th>Number</th>
-        <th>Title</th>
-        <th>Meeting</th>
-    </tr>
+        <tr>
+            <th>Type</th>
+            <th>Number</th>
+            <th>Title</th>
+            <th>Meeting</th>
+        </tr>
     </thead>
 
     <tbody>
-
-    @foreach (var revision in Model.SelectMany(document => document.Revisions
-        .Where(r => r.Status != RevisionStatus.Draft && r.Status != RevisionStatus.ApprovalPending)))
-    {
-        <tr>
-            <td>@revision.Document.Type.Name</td>
-            <td>
-                @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
-            </td>
-            <td>
-                @revision.Document.Title
-            </td>
-            <td>
-                @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
-            </td>
-        </tr>
-    }
+        @foreach (var revision in Model.SelectMany(viewModel => viewModel.Paper.Revisions
+                .Where(r => r.Status != RevisionStatus.Draft && r.Status != RevisionStatus.ApprovalPending)))
+        {
+            <tr>
+                <td>@revision.Document.Type.Name</td>
+                <td>
+                    @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
+                </td>
+                <td>
+                    @revision.Document.Title
+                </td>
+                <td>
+                    @Html.ActionLink(revision.Meeting.Number.ToString(), "Log", "SubmissionLog", new { id = revision.Meeting.Id }, null)
+                </td>
+            </tr>
+        }
 
     </tbody>
 </table>

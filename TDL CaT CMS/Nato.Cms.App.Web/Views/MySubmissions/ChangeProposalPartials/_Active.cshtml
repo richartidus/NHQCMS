@@ -1,31 +1,39 @@
-﻿@model IEnumerable<Nato.Cms.Domain.Models.ChangeProposal>
+﻿@using Nato.Cms.App.Web.Models.MySubmissions
+@model IEnumerable<MySubmissionsChangeProposalViewModel>
 
-<table class="table">
+<table class="table three-column-table">
     <thead>
-    <tr>
-        <th>Number</th>
-        <th>Title</th>
-        <th>CI</th>
-    </tr>
+        <tr>
+            <th>Number</th>
+            <th>Title</th>
+            <th>CI</th>
+        </tr>
     </thead>
 
     <tbody>
 
-    @foreach (var changeProposal in Model)
-    {
-        if (changeProposal.CurrentSection() != null)
+        @foreach (var viewModel in Model)
         {
-            if (changeProposal.CurrentSection().VoteFrom)
+            if (viewModel.ChangeProposal.CurrentSection() != null)
             {
-                <tr>
-                    <td>
-                        @Html.ActionLink(changeProposal.GetLatestPublishedRevision().DocumentNumberForRevision, "Document", "Documents", new { id = changeProposal.GetLatestPublishedRevision().Document.Id }, null)
-                    </td>
-                    <td>@changeProposal.GetLatestPublishedRevision().Document.Title</td>
-                    <td>@changeProposal.ConfigurationItem.Name</td>
-                </tr>
+                if (viewModel.ChangeProposal.CurrentSection().VoteFrom)
+                {
+                    <tr>
+                        <td>
+                            @Html.ActionLink(
+                           viewModel.ChangeProposal.GetLatestPublishedRevision().DocumentNumberForRevision,
+                           "Document",
+                           "Documents",
+                           new { id = viewModel.ChangeProposal.GetLatestPublishedRevision().Document.Id },
+                           null)
+                        </td>
+
+
+                        <td>@viewModel.ChangeProposal.GetLatestPublishedRevision().Document.Title</td>
+                        <td>@viewModel.ChangeProposal.ConfigurationItem.Name</td>
+                    </tr>
+                }
             }
         }
-    }
     </tbody>
 </table>
