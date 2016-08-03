@@ -1,7 +1,7 @@
 ﻿'use strict';
 (function ($) {
     $.fn.DownloadPrompt = function () {
-        /// <summary>Initialize the Download Prompt module</summary>
+        /// <summary>Initialize the Download Prompt module.</summary>
 
         var anchorElement = $(this);
 
