@@ -96,7 +96,7 @@
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.View))
         {
-            @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
+            @Html.ActionLink("View", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default btn-view-draft" })
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CheckOut))
         {
@@ -148,21 +148,28 @@
 <div id="collaborationModal-Target"></div>
 
 @Scripts.Render("~/bundles/jqueryajax")
+@Scripts.Render("~/bundles/downloadpromptjs")
 <script type="text/javascript">
 
-    $(function() {
+    $(function () {
+
+        @if (Model.CheckedOutTo != null)
+        {
+            @:$(".btn-view-draft").DownloadPrompt();
+        }
+
         $("#startCollaboration-button").click(function() {
             $("#collaborationModal-Target").load(encodeURI("@Url.Action("Start", "Collaboration", new { id = Model.DocumentId })"), function() {
                 $("#startCollaboration-modal").modal("show");
+                });
             });
-        });
 
         $("#stopCollaboration-button").click(function() {
             $("#collaborationModal-Target").load(encodeURI("@Url.Action("ConfirmStopModal", "Collaboration", new { id = Model.DocumentId })"), function() {
                 $("#stopCollaboration-modal").modal("show");
+                });
             });
         });
-    });
 
     $("#PublishButton").click(function(event) {
         window.location.href = $(this).attr("href");

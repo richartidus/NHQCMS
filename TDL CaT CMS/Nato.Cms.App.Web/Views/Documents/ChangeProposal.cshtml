@@ -159,7 +159,14 @@
                                     }
                                     else if (comment.LatestUnpublishedRevision != null)
                                     {
-                                        @Html.ActionLink(comment.LatestUnpublishedRevision.DocumentNumberForRevision, "ViewDraft", new { id = comment.Id }) <small>(Draft)</small>
+                                        if (comment.LatestUnpublishedRevision.DraftStatus == Nato.Cms.Domain.Services.DocumentService.Enums.DraftSharePointFileStatus.CheckedOut)
+                                        {
+                                            @Html.ActionLink(comment.LatestUnpublishedRevision.DocumentNumberForRevision, "ViewDraft", new { id = comment.Id }, new { @class = "link-download" }) <small>(Draft)</small>
+                                        }
+                                        else
+                                        {
+                                            @Html.ActionLink(comment.LatestUnpublishedRevision.DocumentNumberForRevision, "ViewDraft", new { id = comment.Id }) <small>(Draft)</small>
+                                        }
                                     }
                                 </td>
                                 <td>
@@ -218,7 +225,14 @@
                                         }
                                         else if (comment.LatestUnpublishedRevision != null)
                                         {
-                                            @Html.ActionLink(comment.LatestUnpublishedRevision.DocumentNumberForRevision, "ViewDraft", new { id = comment.Id }) <small>(Draft)</small>
+                                            if (comment.LatestUnpublishedRevision.DraftStatus == Nato.Cms.Domain.Services.DocumentService.Enums.DraftSharePointFileStatus.CheckedOut)
+                                            {
+                                                @Html.ActionLink(comment.LatestUnpublishedRevision.DocumentNumberForRevision, "ViewDraft", new { id = comment.Id }, new { @class = "link-download" }) <small>(Draft)</small>
+                                            }
+                                            else
+                                            {
+                                                @Html.ActionLink(comment.LatestUnpublishedRevision.DocumentNumberForRevision, "ViewDraft", new { id = comment.Id }) <small>(Draft)</small>
+                                            }
                                         }
                                     </td>
                                     <td>
@@ -381,7 +395,14 @@
     </script>
 }
 
+@Scripts.Render("~/bundles/downloadpromptjs")
 <script>
+    $(function () {
+        /// <summary>Initializes the download prompt for documents. </summary>
+
+        $(".link-download").DownloadPrompt();
+    });
+
     $('#addNewMovementRecord').on("click", function () {
         /// <summary>On clicking of the Add button, attempt to add the Movement Record.</summary>
 
