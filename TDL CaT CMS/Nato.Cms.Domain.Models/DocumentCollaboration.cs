@@ -52,7 +52,7 @@ namespace Nato.Cms.Domain.Models
             get
             {
                 var status = DocumentCollaborationStatus.Open;
-                if (EndDate != null)
+                if (EndDate != null || TargetEndDate <= DateTime.UtcNow)
                 {
                     status = DocumentCollaborationStatus.Closed;
                 }

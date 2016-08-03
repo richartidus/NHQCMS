@@ -18,7 +18,7 @@ namespace Nato.Cms.Domain.Models.Tests
         [TestMethod]
         public void Status_GivenEndDateNull_ReturnsOpen()
         {
-            var documentCollaboration = new DocumentCollaboration(DateTime.UtcNow, RevisionModels.GetValidRevision());
+            var documentCollaboration = new DocumentCollaboration(DateTime.UtcNow.AddHours(2), RevisionModels.GetValidRevision());
             documentCollaboration.EndDate = null;
 
             Assert.AreEqual(DocumentCollaborationStatus.Open, documentCollaboration.Status);
