@@ -176,10 +176,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 SharePointFileExists = SharePointDraftExists()
             };
 
-            if (draftRevision.Status == RevisionStatus.UnderCollaboration)
-            {
                 AddCollaboratorDataToViewModel(draftRevision, draftViewModel);
-            }
 
             if (SharePointDraftExists())
             {
@@ -515,26 +512,31 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         private void AddCollaboratorDataToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
         {
+            var previousCollaborations = draftRevision.Collaborations;
+
+            if (draftRevision.Status == RevisionStatus.UnderCollaboration)
+            {
             var collaboration = draftRevision.ActiveCollaboration;
 
             draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
 
             foreach (var collaborator in collaboration.Collaborators)
             {
+                    var collaborationUser = collaborator.User;
                 draftViewModel.Collaborators.Add(
                     new CollaboratorViewModel()
                     {
-                        UserId = collaborator.User.Id,
-                        DisplayName =
-                            string.Format(
-                                "{0} {1} {2}, {3}",
-                                collaborator.User.NatoRankTitle.Name,
-                                collaborator.User.FirstName,
-                                collaborator.User.LastName,
-                                collaborator.User.Nationality.Abbreviation),
+                            UserId = collaborationUser.Id,
+                            DisplayName = $"{collaborationUser.NatoRankTitle.Name} {collaborationUser.FirstName} {collaborationUser.LastName}, {collaborationUser.Nationality.Abbreviation}",
                         CollaborationRight = collaborator.CollaborationRight
                     });
             }
+
+                // Remove the currently open collaboration, as it is not part of the history.
+                previousCollaborations.Remove(draftRevision.ActiveCollaboration);
+            }
+
+            draftViewModel.CollaborationHistory = new CollaborationHistoryViewModel(previousCollaborations);
         }
 
         private void AddUserInformationToViewModel()
