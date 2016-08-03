@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Common;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -17,7 +18,7 @@ namespace Nato.Cms.Domain.Models
         public DocumentCollaboration(DateTime endDate, Revision revision)
         {
             StartDate = DateTime.UtcNow;
-            TargetEndDate = endDate;
+            TargetEndDate = endDate.ToEndOfDay();
             Revision = revision;
             Collaborators = new List<Collaborator>();
         }
