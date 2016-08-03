@@ -139,7 +139,7 @@
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CollaborationHistory))
         {
-            @Html.ActionLink("Collaboration History", "History", null, new { @class = "btn btn-default" })
+            <a class="btn btn-default" id="collaborationHistory-button">Collaboration History</a>
         }
 
     </div>
