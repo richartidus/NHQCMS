@@ -877,6 +877,7 @@
     <Content Include="Views\Group\Archive.cshtml" />
     <Content Include="Views\Group\Reinstate.cshtml" />
     <Content Include="Views\Notification\Delete.cshtml" />
+    <Content Include="Views\Collaboration\_CollaborationHistoryModal.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

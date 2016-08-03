@@ -1,0 +1,46 @@
+﻿@model Nato.Cms.App.Web.Models.CollaborationHistoryViewModel
+
+<div id="collaborationHistory-modal" class="modal fade">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <h4 class="modal-title">Collaboration History</h4>
+            </div>
+            <div id="collaborationHistory-modalBody" class="modal-body">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>
+                                Originating User
+                            </th>
+                            <th>
+                                End Date
+                            </th>
+                            <th class="no-sort"></th>
+                        </tr>
+                    </thead>
+                    @foreach (var collaboration in Model.Collaborations)
+                    {
+                        <tr>
+                            <td>
+                                @collaboration.OriginatorUser.FullName
+                            </td>
+                            <td>
+                                @collaboration.EndDate
+                            </td>
+                            <td>
+                                @Html.ActionLink("Details", null, null, new { @class = "btn btn-primary" })
+                            </td>
+                        </tr>
+                    }
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" data-dismiss="modal">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>
