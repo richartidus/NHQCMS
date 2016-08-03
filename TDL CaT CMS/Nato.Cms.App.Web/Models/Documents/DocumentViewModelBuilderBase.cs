@@ -16,6 +16,7 @@ using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using CmsUser = Nato.Cms.Domain.Models.User;
 using SharePointFile = Microsoft.SharePoint.Client.File;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -512,7 +513,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         private void AddCollaboratorDataToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
         {
-            var previousCollaborations = draftRevision.Collaborations;
+            var previousCollaborations = new List<DocumentCollaboration>(draftRevision.Collaborations);
 
             if (draftRevision.Status == RevisionStatus.UnderCollaboration)
             {
