@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -36,6 +37,23 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets the date when collaboration ends
         /// </summary>
         public DateTime? EndDate { get; set; }
+
+        /// <summary>
+        /// Gets the status of the collaboration.
+        /// </summary>
+        public DocumentCollaborationStatus Status
+        {
+            get
+            {
+                var status = DocumentCollaborationStatus.Open;
+                if (EndDate != null)
+                {
+                    status = DocumentCollaborationStatus.Closed;
+                }
+
+                return status;
+            }
+        }
 
         /// <summary>
         /// Gets the revision of the document being collaborated on.
