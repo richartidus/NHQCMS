@@ -832,7 +832,7 @@
     <Content Include="Views\DocumentGeneration\_NewNhqc3sDocumentPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewPresentationPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewWorkingPaperPartial.cshtml" />
-    <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_CollaborationMessagesPanel.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NewCollaborationMessageModal.cshtml" />
     <Content Include="Views\Documents\StandardImsDocument.cshtml" />
     <Content Include="Views\Documents\Paper.cshtml" />
