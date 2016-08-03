@@ -12,7 +12,8 @@
 
             anchorElement.click(function (event) {
                 /// <summary>Upon anchor tag click, prevent the event and show the prompt.</summary>
-                /// <param name="event" type="Object">Event that fired.</param.
+                /// <param name="event" type="Object">Event that fired.</param>
+
                 event.preventDefault();
                 showPrompt();
             });
