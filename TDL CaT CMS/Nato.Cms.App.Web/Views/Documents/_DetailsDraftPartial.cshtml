@@ -2,7 +2,7 @@
 @using Nato.Cms.App.Web.Models.Documents
 @using Nato.Cms.App.Web.Models.Documents.Enums
 @using Nato.Cms.Domain.Models
-@model Nato.Cms.App.Web.Models.Documents.DocumentsDraftViewModel
+@model DocumentsDraftViewModel
 
 <div class="panel panel-primary">
     <div class="panel-heading">
@@ -162,7 +162,6 @@
                 $("#stopCollaboration-modal").modal("show");
             });
         });
-
     });
 
     $("#PublishButton").click(function(event) {
