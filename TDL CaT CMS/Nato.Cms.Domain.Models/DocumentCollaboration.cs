@@ -29,6 +29,11 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets the date when collaboration is intended to start.
+        /// </summary>
+        public DateTime StartDate { get; private set; }
+
+        /// <summary>
         /// Gets the date when collaboration is intended to end
         /// </summary>
         public DateTime TargetEndDate { get; private set; }
