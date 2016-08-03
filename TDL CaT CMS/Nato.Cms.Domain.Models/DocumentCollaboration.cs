@@ -16,6 +16,7 @@ namespace Nato.Cms.Domain.Models
         /// <param name="revision">Revision of document to be collaborated on</param>
         public DocumentCollaboration(DateTime endDate, Revision revision)
         {
+            StartDate = DateTime.UtcNow;
             TargetEndDate = endDate;
             Revision = revision;
             Collaborators = new List<Collaborator>();
