@@ -176,7 +176,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 SharePointFileExists = SharePointDraftExists()
             };
 
-                AddCollaboratorDataToViewModel(draftRevision, draftViewModel);
+            AddCollaboratorDataToViewModel(draftRevision, draftViewModel);
 
             if (SharePointDraftExists())
             {
@@ -516,21 +516,21 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             if (draftRevision.Status == RevisionStatus.UnderCollaboration)
             {
-            var collaboration = draftRevision.ActiveCollaboration;
+                var collaboration = draftRevision.ActiveCollaboration;
 
-            draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
+                draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
 
-            foreach (var collaborator in collaboration.Collaborators)
-            {
+                foreach (var collaborator in collaboration.Collaborators)
+                {
                     var collaborationUser = collaborator.User;
-                draftViewModel.Collaborators.Add(
-                    new CollaboratorViewModel()
-                    {
+                    draftViewModel.Collaborators.Add(
+                        new CollaboratorViewModel()
+                        {
                             UserId = collaborationUser.Id,
                             DisplayName = $"{collaborationUser.NatoRankTitle.Name} {collaborationUser.FirstName} {collaborationUser.LastName}, {collaborationUser.Nationality.Abbreviation}",
-                        CollaborationRight = collaborator.CollaborationRight
-                    });
-            }
+                            CollaborationRight = collaborator.CollaborationRight
+                        });
+                }
 
                 // Remove the currently open collaboration, as it is not part of the history.
                 previousCollaborations.Remove(draftRevision.ActiveCollaboration);
