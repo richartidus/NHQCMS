@@ -527,7 +527,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                         new CollaboratorViewModel()
                         {
                             UserId = collaborationUser.Id,
-                            DisplayName = $"{collaborationUser.NatoRankTitle.Name} {collaborationUser.FirstName} {collaborationUser.LastName}, {collaborationUser.Nationality.Abbreviation}",
+                            DisplayName = collaborationUser.DisplayName,
                             CollaborationRight = collaborator.CollaborationRight
                         });
                 }

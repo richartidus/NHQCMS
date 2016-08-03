@@ -285,13 +285,7 @@ namespace Nato.Cms.App.Web.Controllers
             var model = new CollaboratorViewModel()
             {
                 UserId = user.Id,
-                DisplayName =
-                    string.Format(
-                        "{0} {1} {2}, {3}",
-                        user.NatoRankTitle.Name,
-                        user.FirstName,
-                        user.LastName,
-                        user.Nationality.Abbreviation),
+                DisplayName = user.DisplayName,
                 CollaborationRight = collaborationRight
             };
             return PartialView("_CollaboratorRow", model);
