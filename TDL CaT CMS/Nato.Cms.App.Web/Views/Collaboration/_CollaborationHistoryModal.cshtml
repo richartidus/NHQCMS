@@ -10,11 +10,14 @@
                 <h4 class="modal-title">Collaboration History</h4>
             </div>
             <div id="collaborationHistory-modalBody" class="modal-body">
-                <table class="table sortable-table table-middle table-hover" width="100%">
+                <table class="table sortable-table table-middle table-hover" style="width: 100%" id="collaborationHistory-table">
                     <thead>
                         <tr>
                             <th>
                                 Originating User
+                            </th>
+                            <th>
+                                Start Date
                             </th>
                             <th>
                                 End Date
@@ -30,10 +33,13 @@
                                     @collaboration.OriginatorUser.FullName
                                 </td>
                                 <td>
+                                    @collaboration.StartDate
+                                </td>
+                                <td>
                                     @collaboration.EndDate
                                 </td>
                                 <td>
-                                    @Html.ActionLink("Details", null, null, new { @class = "btn btn-primary pull-right" })
+                                    @Html.ActionLink("Details", "CollaborationHistory", "Collaboration", new { @id = collaboration.Id }, new { @class = "btn btn-primary pull-right" })
                                 </td>
                             </tr>
                         }

@@ -878,6 +878,8 @@
     <Content Include="Views\Group\Reinstate.cshtml" />
     <Content Include="Views\Notification\Delete.cshtml" />
     <Content Include="Views\Collaboration\_CollaborationHistoryModal.cshtml" />
+    <Content Include="Views\Collaboration\CollaborationHistory.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

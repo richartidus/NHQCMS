@@ -150,16 +150,25 @@
 
 @Scripts.Render("~/bundles/jqueryajax")
 @Scripts.Render("~/bundles/downloadpromptjs")
-@Scripts.Render("~/bundles/DataTables-Generic")
+@Scripts.Render("~/bundles/DataTables-Basic")
 
 <script type="text/javascript">
 
     $(function () {
 
-        @if (Model.CheckedOutTo != null)
+    @if (Model.CheckedOutTo != null)
         {
             @:$(".btn-view-draft").DownloadPrompt();
         }
+
+        $("#collaborationHistory-table").dataTable({
+            paging: false,
+            searching: false,
+            "order": [[ 1, "asc" ]],
+            columnDefs: [
+                { "targets": "dt-no-sort", "orderable": false }
+            ]
+        });
 
         $("#collaborationHistory-button").click(function () {
             $("#collaborationHistory-modal").modal();
