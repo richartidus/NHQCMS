@@ -1,4 +1,4 @@
-﻿"use strict";
+﻿'use strict';
 (function ($) {
     $.fn.DownloadPrompt = function () {
         /// <summary>Initialize the Download Prompt module</summary>
@@ -23,14 +23,14 @@
             /// <summary>Show the prompt dialog box.</summary>
 
             bootbox.dialog({
-                message: "Document has been checked out, and may not be the most recent version. Continue?",
-                title: "Confirm Download",
+                message: 'Document has been checked out, and may not be the most recent version. Continue?',
+                title: 'Confirm Download',
                 buttons: {
                     "Cancel": {
-                        label: "Cancel"
+                        label: 'Cancel'
                     },
                     "Download": {
-                        label: "Download Anyway",
+                        label: 'Download Anyway',
                         callback: function () {
                             /// <summary>Redirect the user to the original location defined by the anchor tag.</summary>
 
