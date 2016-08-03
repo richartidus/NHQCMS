@@ -10,7 +10,7 @@
                 <h4 class="modal-title">Collaboration History</h4>
             </div>
             <div id="collaborationHistory-modalBody" class="modal-body">
-                <table class="table">
+                <table class="table sortable-table table-middle table-hover" width="100%">
                     <thead>
                         <tr>
                             <th>
@@ -19,23 +19,25 @@
                             <th>
                                 End Date
                             </th>
-                            <th class="no-sort"></th>
+                            <th class="dt-no-sort"></th>
                         </tr>
                     </thead>
-                    @foreach (var collaboration in Model.Collaborations)
-                    {
-                        <tr>
-                            <td>
-                                @collaboration.OriginatorUser.FullName
-                            </td>
-                            <td>
-                                @collaboration.EndDate
-                            </td>
-                            <td>
-                                @Html.ActionLink("Details", null, null, new { @class = "btn btn-primary" })
-                            </td>
-                        </tr>
-                    }
+                    <tbody>
+                        @foreach (var collaboration in Model.Collaborations)
+                        {
+                            <tr>
+                                <td>
+                                    @collaboration.OriginatorUser.FullName
+                                </td>
+                                <td>
+                                    @collaboration.EndDate
+                                </td>
+                                <td>
+                                    @Html.ActionLink("Details", null, null, new { @class = "btn btn-primary pull-right" })
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
                 </table>
             </div>
             <div class="modal-footer">
