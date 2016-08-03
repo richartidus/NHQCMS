@@ -34,12 +34,11 @@
                         callback: function () {
                             /// <summary>Redirect the user to the original location defined by the anchor tag.</summary>
 
-                                window.location = anchorElement.attr('href');
-                            }
+                            window.location = anchorElement.attr('href');
                         }
                     }
                 }
-            )};
+            })};
         }
     }
 )(jQuery);
