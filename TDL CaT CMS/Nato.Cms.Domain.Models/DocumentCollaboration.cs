@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Common;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
 {
