@@ -26,10 +26,10 @@
                 message: 'Document has been checked out, and may not be the most recent version. Continue?',
                 title: 'Confirm Download',
                 buttons: {
-                    "Cancel": {
+                    'Cancel': {
                         label: 'Cancel'
                     },
-                    "Download": {
+                    'Download': {
                         label: 'Download Anyway',
                         callback: function () {
                             /// <summary>Redirect the user to the original location defined by the anchor tag.</summary>
