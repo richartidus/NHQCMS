@@ -127,7 +127,7 @@
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.Edit))
         {
-            @Html.ActionLink("Edit", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default btn-view-draft" })
+            @Html.ActionLink("Edit", "ViewDraft", new { id = Model.DocumentId }, new { @class = "btn btn-default" })
         }
         @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.DiscardCheckOut))
         {
