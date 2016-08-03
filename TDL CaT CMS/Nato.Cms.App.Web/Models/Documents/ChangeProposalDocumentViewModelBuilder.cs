@@ -1,48 +1,79 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
     public class ChangeProposalDocumentViewModelBuilder : DocumentViewModelBuilderBase
     {
+        /// <summary>
+        /// Service for interacting with SharePoint files.
+        /// </summary>
+        private IDocumentService _sharePointDocumentService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ChangeProposalDocumentViewModelBuilder"/> class.
+        /// </summary>
+        /// <param name="sharePointDocumentService">SharePoint service, for interacting with SharePoint files.</param>
+        public ChangeProposalDocumentViewModelBuilder(IDocumentService sharePointDocumentService)
+        {
+            _sharePointDocumentService = sharePointDocumentService;
+        }
+
+        /// <summary>
+        /// Gets the name of the view that is being built.
+        /// </summary>
         public override string ViewName
         {
             get { return "ChangeProposal"; }
         }
 
-        private ChangeProposal m_changePropsal
+        /// <summary>
+        /// Gets the Change Proposal that the view model is being built from.
+        /// </summary>
+        private ChangeProposal ChangeProposal
         {
             get { return Document as ChangeProposal; }
         }
 
-        private ChangeProposalViewModel m_changeProposalView
+        /// <summary>
+        /// Gets the view model that is being constructed.
+        /// </summary>
+        private ChangeProposalViewModel ChangeProposalViewModel
         {
             get { return ViewModel as ChangeProposalViewModel; }
         }
 
+        /// <summary>
+        /// Construct a new <see cref="ChangeProposalViewModel"/>.
+        /// </summary>
+        /// <returns>A new <see cref="ChangeProposalViewModel"/>.</returns>
         public override DocumentViewModel ConstructViewModel()
         {
             return new ChangeProposalViewModel();
         }
 
+        /// <summary>
+        /// Add properties specific to implementation of the view model
+        /// </summary>
         public override void AddConcretePropertiesToViewModel()
         {
-            m_changeProposalView.CoOrdinatedImplementationRequired = m_changePropsal.CoordinatedImplementationRequired;
-            m_changeProposalView.NatoEffectiveDate = m_changePropsal.NatoEffectiveDate;
-            m_changeProposalView.ConfigurationItem = m_changePropsal.ConfigurationItem.Name;
+            ChangeProposalViewModel.CoOrdinatedImplementationRequired = ChangeProposal.CoordinatedImplementationRequired;
+            ChangeProposalViewModel.NatoEffectiveDate = ChangeProposal.NatoEffectiveDate;
+            ChangeProposalViewModel.ConfigurationItem = ChangeProposal.ConfigurationItem.Name;
 
             AddCommentSheetsToViewModel();
             AddMovementsToViewModel();
 
-            if (m_changePropsal.ChangeProposalGroup != null)
+            if (ChangeProposal.ChangeProposalGroup != null)
             {
                 AddMultiDocumentGroupInformationToViewModel();
             }
             else
             {
-                m_changeProposalView.CanConvertToMultiDocument = UserCanConvertToMultiDocument();
+                ChangeProposalViewModel.CanConvertToMultiDocument = UserCanConvertToMultiDocument();
             }
         }
 
@@ -63,13 +94,16 @@ namespace Nato.Cms.App.Web.Models.Documents
             return canConvertDocument;
         }
 
+        /// <summary>
+        /// Add information regarding MultiDocument groups to the view mdoel.
+        /// </summary>
         private void AddMultiDocumentGroupInformationToViewModel()
         {
-            var mlCommments =
-                ConvertCommentSheetsToViewModels(m_changePropsal.ChangeProposalGroup.CommentSheets.OrderCommentSheets());
+            var multiLinkComments =
+                ConvertCommentSheetsToViewModels(ChangeProposal.ChangeProposalGroup.CommentSheets.OrderCommentSheets());
 
-            var mlComponents = m_changePropsal.ChangeProposalGroup.ChangeProposals.Where(
-                cp => cp.Id != m_changePropsal.Id)
+            var multiLinkComponents = ChangeProposal.ChangeProposalGroup.ChangeProposals.Where(
+                cp => cp.Id != ChangeProposal.Id)
                 .Select(
                     cp =>
                         new MultiDocumentComponentsViewModel()
@@ -78,32 +112,43 @@ namespace Nato.Cms.App.Web.Models.Documents
                             ChangeProposalNumberLongNumber = cp.DocumentNumber
                         });
 
-            m_changeProposalView.MultiDocumentGroup = new MultiDocumentViewModel
+            ChangeProposalViewModel.MultiDocumentGroup = new MultiDocumentViewModel
             {
-                Id = m_changePropsal.ChangeProposalGroup.Id,
-                Comments = mlCommments,
-                Components = mlComponents
+                Id = ChangeProposal.ChangeProposalGroup.Id,
+                Comments = multiLinkComments,
+                Components = multiLinkComponents
             };
         }
 
+        /// <summary>
+        /// Add <see cref="Movement"/> entities to the view model.
+        /// </summary>
         private void AddMovementsToViewModel()
         {
-            var movements = ConvertMovementsToViewModels(m_changePropsal);
+            var movements = ConvertMovementsToViewModels(ChangeProposal);
 
-            m_changeProposalView.Movements = movements;
+            ChangeProposalViewModel.Movements = movements;
         }
 
+        /// <summary>
+        /// Add <see cref="CommentSheet"/> entities to the view model.
+        /// </summary>
         private void AddCommentSheetsToViewModel()
         {
-            m_changeProposalView.Comments =
-                ConvertCommentSheetsToViewModels(m_changePropsal.CommentSheets.OrderCommentSheets());
+            ChangeProposalViewModel.Comments =
+                ConvertCommentSheetsToViewModels(ChangeProposal.CommentSheets.OrderCommentSheets());
 
-            if (m_changeProposalView.Comments.Any(comment => comment.LatestUnpublishedRevision != null))
+            if (ChangeProposalViewModel.Comments.Any(comment => comment.LatestUnpublishedRevision != null))
             {
-                m_changeProposalView.HasDraftCommentSheet = true;
+                ChangeProposalViewModel.HasDraftCommentSheet = true;
             }
         }
 
+        /// <summary>
+        /// Convert <see cref="Movement"/> entities to <see cref="MovementViewModel"/> entities.
+        /// </summary>
+        /// <param name="changeProposal">Change proposal to determine <see cref="Movement"/> entities from.</param>
+        /// <returns>View models containing converted <see cref="Movement"/> entities.</returns>
         private List<MovementViewModel> ConvertMovementsToViewModels(ChangeProposal changeProposal)
         {
             var movements =
@@ -120,6 +165,11 @@ namespace Nato.Cms.App.Web.Models.Documents
             return movements;
         }
 
+        /// <summary>
+        /// Convert <see cref="CommentSheet"/> entities to <see cref="CommentSheetViewModel"/> entities.
+        /// </summary>
+        /// <param name="commentSheets">Comment sheets to conver to <see cref="CommentSheetViewModel"/>.</param>
+        /// <returns>Converted <see cref="CommentSheet"/> entities, in the form of <see cref="CommentSheetViewModel"/>.</returns>
         private List<CommentSheetViewModel> ConvertCommentSheetsToViewModels(IEnumerable<CommentSheet> commentSheets)
         {
             var comments = new List<CommentSheetViewModel>();
@@ -142,7 +192,9 @@ namespace Nato.Cms.App.Web.Models.Documents
 
                     if (comment.GetUnpublishedRevision() != null)
                     {
-                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(comment.GetUnpublishedRevision());
+                        var revision = comment.GetUnpublishedRevision();
+                        var revisionStatus = _sharePointDocumentService.GetDraftCheckOutStatus(revision);
+                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(revision, revisionStatus);
                     }
 
                     if (comment.GetLatestPublishedRevision() != null)
@@ -165,7 +217,9 @@ namespace Nato.Cms.App.Web.Models.Documents
 
                     if (comment.GetUnpublishedRevision() != null)
                     {
-                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(comment.GetUnpublishedRevision());
+                        var revision = comment.GetUnpublishedRevision();
+                        var revisionStatus = _sharePointDocumentService.GetDraftCheckOutStatus(revision);
+                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(revision, revisionStatus);
                     }
 
                     if (comment.GetLatestPublishedRevision() != null)
@@ -180,9 +234,13 @@ namespace Nato.Cms.App.Web.Models.Documents
             return comments;
         }
 
+        /// <summary>
+        /// Return the document number for the <see cref="ChangeProposal"/>.
+        /// </summary>
+        /// <returns>Document number for the <see cref="ChangeProposal"/>.</returns>
         public override string GetDocumentNumber()
         {
-            return m_changePropsal.DocumentNumberBase;
+            return ChangeProposal.DocumentNumberBase;
         }
     }
 }
