@@ -359,15 +359,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The ID of the <see cref="DocumentCollaboration"/> to view.</param>
         /// <returns>History details view for a <see cref="DocumentCollaboration"/>.</returns>
-        [RequireInGroup("id", Filters.GroupResolver.GroupIdSource.)]
         [HttpGet]
         public ActionResult CollaborationHistory(int id)
         {
+            var view = default(ActionResult);
             if (UserCanViewCollaborationHistory(id))
             {
                 var collaboration = GetRepository<DocumentCollaboration>().Get(id);
+                view = View("CollaborationHistory", collaboration);
             }
-            return View("CollaborationHistory", collaboration);
+            else
+            {
+                view = BaseAuthorizeAttribute.GetAccessDeniedResult();
+            }
+
+            return view;
         }
 
         /// <summary>
@@ -482,13 +488,41 @@ namespace Nato.Cms.App.Web.Controllers
             documentSharePointConnector.ForceDiscardCheckout(document, GetCurrentUser());
         }
 
+        /// <summary>
+        /// Return a boolean value as to whether the current user can view the history of a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="DocumentCollaboration"/>.</param>
+        /// <returns>Boolean value as to whether the current user can view the history of a <see cref="DocumentCollaboration"/>.</returns>
         private bool UserCanViewCollaborationHistory(int id)
         {
-            var canView = false;
             var collaboration = GetRepository<DocumentCollaboration>().Get(id);
-            var group = collaboration.Revision.Meeting.Group;
 
-            return true;
+            return UserIsInCollaborationGroup(collaboration) || UserIsPartOfCollaboration(collaboration);
+        }
+
+        /// <summary>
+        /// Return a boolean value as to whether the current <see cref="User"/> is part of a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="collaboration">Collaboration to determine whether the current user is in the <see cref="DocumentCollaboration"/>'s group.</param>
+        /// <returns>
+        /// Boolean value as to whether the current <see cref="User"/> is included within the <see cref="DocumentCollaboration"/>'s group.
+        /// </returns>
+        private bool UserIsInCollaborationGroup(DocumentCollaboration collaboration)
+        {
+            var group = collaboration.Revision.Meeting.Group;
+            return GetCurrentUser().GetActiveGroups().Contains(group);
+        }
+
+        /// <summary>
+        /// Return a boolean value as to whether the current <see cref="User"/> is part of a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="collaboration">Collaboration to determine whether the current <see cref="User"/> is part of.</param>
+        /// <returns>Boolean value as to whether the current <see cref="User"/> is part of a <see cref="DocumentCollaboration"/>.</returns>
+        private bool UserIsPartOfCollaboration(DocumentCollaboration collaboration)
+        {
+            var currentUserId = GetCurrentUser().Id;
+            return collaboration.Collaborators.Any(collaborator => collaborator.User.Id == currentUserId)
+                || collaboration.OriginatorUser.Id == currentUserId;
         }
 
         /// <summary>
