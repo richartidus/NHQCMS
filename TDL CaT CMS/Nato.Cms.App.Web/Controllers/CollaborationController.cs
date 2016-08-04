@@ -355,6 +355,22 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Retrieves the history details view for a <see cref="DocumentCollaboration"/>.
+        /// </summary>
+        /// <param name="id">The ID of the <see cref="DocumentCollaboration"/> to view.</param>
+        /// <returns>History details view for a <see cref="DocumentCollaboration"/>.</returns>
+        [RequireInGroup("id", Filters.GroupResolver.GroupIdSource.)]
+        [HttpGet]
+        public ActionResult CollaborationHistory(int id)
+        {
+            if (UserCanViewCollaborationHistory(id))
+            {
+                var collaboration = GetRepository<DocumentCollaboration>().Get(id);
+            }
+            return View("CollaborationHistory", collaboration);
+        }
+
+        /// <summary>
         /// Stops the collaboration and produces an appropriate action result
         /// </summary>
         /// <param name="id">Document Id</param>
@@ -464,6 +480,15 @@ namespace Nato.Cms.App.Web.Controllers
                 UnitOfWork,
                 Logger);
             documentSharePointConnector.ForceDiscardCheckout(document, GetCurrentUser());
+        }
+
+        private bool UserCanViewCollaborationHistory(int id)
+        {
+            var canView = false;
+            var collaboration = GetRepository<DocumentCollaboration>().Get(id);
+            var group = collaboration.Revision.Meeting.Group;
+
+            return true;
         }
 
         /// <summary>
