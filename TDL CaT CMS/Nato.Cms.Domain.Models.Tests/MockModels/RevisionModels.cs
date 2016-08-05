@@ -38,7 +38,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
         {
             var mockRevision = new Mock<Revision>();
             mockRevision.Object.SetToApproved(DateTime.Now);
-            mockRevision.SetupGet(revision => revision.Meeting).Returns(MeetingModels.GetValidMeeting);
+            mockRevision.SetupGet(revision => revision.Meeting).Returns(() => MeetingModels.GetValidMeeting());
             var releasability = ReleasabilityModels.GetValidReleasability();
             mockRevision.SetupGet(revision => revision.Releasability).Returns(releasability);
 
