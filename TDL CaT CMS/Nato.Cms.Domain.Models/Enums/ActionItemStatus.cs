@@ -10,11 +10,11 @@ namespace Nato.Cms.Domain.Models.Enums
         /// <summary>
         /// Open <see cref="BaseActionItem"/>.
         /// </summary>
-        Open,
+        Open = 1,
 
         /// <summary>
         /// Closed <see cref="BaseActionItem"/>.
         /// </summary>
-        Closed
+        Closed = 2,
     }
 }
