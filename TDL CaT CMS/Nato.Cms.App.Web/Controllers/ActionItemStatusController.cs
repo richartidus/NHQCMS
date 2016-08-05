@@ -9,7 +9,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.ActionItems;
+using Nato.Cms.App.Web.Models.ActionItemStatus;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -233,7 +233,7 @@ namespace Nato.Cms.App.Web.Controllers
             // Required to see if user is still valid to respond.
             DetermineUser(actionItemRespondingTo.Meeting.Id);
 
-            var builder = new RecordActionItemStatusListViewModelBuilder();
+            var builder = new RecordActionItemStatusViewModelBuilder(PermissionChecker);
             builder.SetRecordActionItem(actionItemRespondingTo);
 
             var documentTypeViewModel = GenerateDocumentTypeViewModel();
@@ -288,15 +288,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="recordActionItemsForMeeting">Domain model for Action Items.</param>
         /// <returns>View model list.</returns>
-        private IEnumerable<RecordActionItemStatusListViewModel> CreateActionItemResponseViewModel(
+        private IEnumerable<RecordActionItemStatusViewModel> CreateActionItemResponseViewModel(
             IEnumerable<RecordActionItem> recordActionItemsForMeeting)
         {
-            var viewModelBuilder = new RecordActionItemStatusListViewModelBuilder();
-            viewModelBuilder.SetCurrentUser(GetCurrentUser());
-
-            var recordActionItemStatusListViewModels = new List<RecordActionItemStatusListViewModel>();
+            var recordActionItemStatusListViewModels = new List<RecordActionItemStatusViewModel>();
             foreach (var recordActionItem in recordActionItemsForMeeting)
             {
+                var viewModelBuilder = new RecordActionItemStatusViewModelBuilder(PermissionChecker);
+                viewModelBuilder.SetCurrentUser(GetCurrentUser());
                 viewModelBuilder.SetRecordActionItem(recordActionItem);
                 recordActionItemStatusListViewModels.Add(viewModelBuilder.Build());
 

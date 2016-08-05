@@ -206,6 +206,7 @@
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
+    <Compile Include="Models\ActionItemStatus\RecordActionItemStatusViewModelBuilder.cs" />
     <Compile Include="Models\ActionItems\NewRecordActionItemViewModel.cs" />
     <Compile Include="Models\ActionItems\NewRecordActionItemViewModelBuilder.cs" />
     <Compile Include="Models\CollaborationSummaryViewModel.cs" />
@@ -679,7 +680,7 @@
     <Compile Include="Models\Documents\NewRevisionViewModel.cs" />
     <Compile Include="Models\DocumentViewModel.cs" />
     <Compile Include="Models\FilterDocumentsViewModel.cs" />
-    <Compile Include="Models\MeetingActionItemStatusListViewModel.cs" />
+    <Compile Include="Models\ActionItemStatus\RecordActionItemStatusViewModel.cs" />
     <Compile Include="Models\AgendaItemResponseViewModel.cs" />
     <Compile Include="Models\HomeGroupViewModel.cs" />
     <Compile Include="Controllers\VotingController.cs" />
@@ -701,7 +702,7 @@
     <Compile Include="Models\ChangeProposalSearchHitViewModel.cs" />
     <Compile Include="Models\ChangeProposalSearchViewModel.cs" />
     <Compile Include="Models\CreateAccountViewModel.cs" />
-    <Compile Include="Models\DocumentOwnerViewModel.cs" />
+    <Compile Include="Models\ActioneeViewModel.cs" />
     <Compile Include="Models\DocumentActionItemsViewModel.cs" />
     <Compile Include="Models\DocumentActionsViewModel.cs" />
     <Compile Include="Models\DocumentGenerationIndexViewModel.cs" />

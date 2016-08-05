@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Models.ActionItems;
+using Nato.Cms.App.Web.Models.ActionItemStatus;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models
@@ -18,7 +20,7 @@ namespace Nato.Cms.App.Web.Models
 
         public string ParticipatingEntity { get; set; }
 
-        public IEnumerable<MeetingActionItemStatusListViewModel> ActionItems { get; set; }
+        public IEnumerable<RecordActionItemStatusViewModel> ActionItems { get; set; }
 
         public Meeting MeetingBeingViewed { get; set; }
     }

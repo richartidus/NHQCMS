@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// This can change from one meeting to another.
         /// </summary>
-        public IEnumerable<DocumentOwnerViewModel> Nations { get; set; }
+        public IEnumerable<ActioneeViewModel> Nations { get; set; }
 
         /// <summary>
         /// Silence Procedure.

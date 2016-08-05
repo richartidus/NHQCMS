@@ -144,6 +144,7 @@
     <Compile Include="MockModels\MilitaryServiceViewModels.cs" />
     <Compile Include="Models\AccessRequestViewModelBuilderTests.cs" />
     <Compile Include="Models\ActionItems\NewActionItemViewModelBuilderTests.cs" />
+    <Compile Include="Models\ActionItemStatus\RecordActionItemStatusViewModelBuilderTests.cs" />
     <Compile Include="Models\MilitaryServiceViewModelTests.cs" />
     <Compile Include="JsonResultModels\CollaboratorsJsonResult.cs" />
     <Compile Include="Models\OfficeSymbols\NewOfficeSymbolDomainModelBuilderTests.cs" />
