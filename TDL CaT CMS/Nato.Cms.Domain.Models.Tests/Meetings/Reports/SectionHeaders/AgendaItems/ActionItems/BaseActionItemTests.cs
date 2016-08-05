@@ -469,6 +469,76 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
+        /// Ensures <see cref="BaseActionItem.AcceptingResponses"/> returns true if the action item is in a state where
+        /// it can accept responses.
+        /// </summary>
+        [TestMethod]
+        public void AcceptingResponses_AcceptingState_True()
+        {
+            // Get a mock action item to test against.
+            var actionItemMock = GetBaseActionItemMock();
+
+            // Ensure the action item is in a state where it can accept responses (open, before deadline and has open
+            // meeting).
+            actionItemMock.Object.Status = ActionItemStatus.Open;
+            actionItemMock.Object.Deadline = DateTimeOffset.UtcNow.AddDays(1);
+            var openMeeting = MeetingModels.GetValidMeeting();
+            openMeeting.Status = MeetingStatus.Open;
+            actionItemMock.Setup(baseActionItem => baseActionItem.Meeting).Returns(openMeeting);
+
+            // Assert returns correct value.
+            Assert.IsTrue(actionItemMock.Object.AcceptingResponses);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="BaseActionItem.AcceptingResponses"/> returns false if
+        /// <see cref="BaseActionItem.Status"/> is not open.
+        /// </summary>
+        [TestMethod]
+        public void AcceptingResponses_NotOpen_False()
+        {
+            var actionItem = GetDerivedBaseActionItem();
+
+            actionItem.Status = ActionItemStatus.Closed;
+
+            Assert.IsFalse(actionItem.AcceptingResponses);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="BaseActionItem.AcceptingResponses"/> returns false if the
+        /// <see cref="BaseActionItem.Deadline"/> has passed.
+        /// </summary>
+        [TestMethod]
+        public void AcceptingResponses_PastDeadline_False()
+        {
+            var actionItem = GetDerivedBaseActionItem();
+
+            // Set deadline in the past.
+            actionItem.Deadline = DateTimeOffset.UtcNow.AddHours(-1);
+
+            Assert.IsFalse(actionItem.AcceptingResponses);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="BaseActionItem.AcceptingResponses"/> returns false if the
+        /// <see cref="BaseActionItem.Meeting"/> is not open.
+        /// </summary>
+        [TestMethod]
+        public void AcceptingResponses_ClosedMeeting_False()
+        {
+            // Get a mock action item to test against.
+            var actionItemMock = GetBaseActionItemMock();
+
+            // Ensure the action item is assigned to a closed meeting.
+            var closedMeeting = MeetingModels.GetValidMeeting();
+            closedMeeting.Status = MeetingStatus.Closed;
+            actionItemMock.Setup(baseActionItem => baseActionItem.Meeting).Returns(closedMeeting);
+
+            // Assert returns correct value.
+            Assert.IsFalse(actionItemMock.Object.AcceptingResponses);
+        }
+
+        /// <summary>
         /// Gets a <see cref="BaseActionItem"/> derived using Moq for testing the abstract class.
         /// </summary>
         /// <returns>Derived <see cref="BaseActionItem"/>.</returns>
@@ -486,7 +556,13 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var baseActionItemMock = new Mock<BaseActionItem>();
 
             // Set up virtual properties so they are not null and can be changed.
+            baseActionItemMock.Object.Status = ActionItemStatus.Open;
             baseActionItemMock.SetupProperty(baseActionItem => baseActionItem.Actionees);
+
+            // Assign a sample meeting to the derived base.
+            baseActionItemMock
+                .Setup(baseActionItem => baseActionItem.Meeting)
+                .Returns(MeetingModels.GetValidMeeting());
 
             return baseActionItemMock;
         }

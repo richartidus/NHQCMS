@@ -165,6 +165,22 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         public bool IsInitialRaising => Meeting.Id == MeetingRaisedAt.Id;
 
         /// <summary>
+        /// Gets a value indicating whether the action item can have responses added to it.
+        /// </summary>
+        /// <remarks>
+        /// - This only checks if the item itself can accept responses. It does not check if the user performing the
+        ///   action has permission to respond.
+        /// - An action item is accepting responses if:
+        ///     1) <see cref="Status"/> is open.
+        ///     2) <see cref="Deadline"/> has not passed.
+        ///     3) Associated <see cref="Meeting"/> is open.
+        /// </remarks>
+        public bool AcceptingResponses =>
+            Status == ActionItemStatus.Open
+            && Deadline >= DateTimeOffset.UtcNow
+            && Meeting.Status == MeetingStatus.Open;
+
+        /// <summary>
         /// Includes the passed actionee (<see cref="DocumentOwner"/>) in the item.
         /// </summary>
         /// <param name="actionee">Actionee to include.</param>
