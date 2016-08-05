@@ -16,5 +16,10 @@ namespace Nato.Cms.Domain.Models.Enums
         /// Closed <see cref="BaseActionItem"/>.
         /// </summary>
         Closed = 2,
+
+        /// <summary>
+        /// Discussed <see cref="BaseActionItem"/>.
+        /// </summary>
+        Discussed = 3
     }
 }
