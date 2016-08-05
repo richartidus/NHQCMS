@@ -410,9 +410,6 @@ namespace Nato.Cms.App.Web.Controllers
             var currentMeeting = GetRepository<Meeting>().Get(m => m.Id == id).FirstOrDefault();
             var actionItemsForMeeting = GetAllActionItemsForGivenMeeting(id);
 
-            //// Uses the meetingHasRecord boolean value to filter the action items
-            //actionItemsForMeeting = actionItemsForMeeting.Where(ai => (ai.AgendaItemId == null) == meetingHasRecord);
-
             var actionItemListViewModel = CreateActionItemListViewModel(actionItemsForMeeting, currentMeeting);
             var userParticipatingEntity = GetCurrentUser().GetParticipatingEntity();
             actionItemListViewModel.ActionItems = actionItemListViewModel.ActionItems
