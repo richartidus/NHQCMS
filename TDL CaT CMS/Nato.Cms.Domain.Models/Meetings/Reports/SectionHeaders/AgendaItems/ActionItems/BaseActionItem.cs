@@ -148,7 +148,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <remarks>
         /// Abstract since child classes navigate back to the <see cref="Meeting"/> in different ways.
         /// </remarks>
-        protected abstract Meeting Meeting { get; }
+        public abstract Meeting Meeting { get; }
 
         /// <summary>
         /// Gets or sets the <see cref="Meeting"/> the item was originally raised at.

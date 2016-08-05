@@ -36,7 +36,7 @@
         /// <summary>
         /// Gets the <see cref="Meeting"/> the item was raised at.
         /// </summary>
-        protected override Meeting Meeting =>
+        public override Meeting Meeting =>
             ReportAgendaItem.Report_Section_Header.Report.Meeting;
     }
 }
