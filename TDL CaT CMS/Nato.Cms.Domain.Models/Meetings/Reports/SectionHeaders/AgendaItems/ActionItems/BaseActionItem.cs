@@ -115,6 +115,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// Gets or sets the list of all actionees associated with the item.
         /// </summary>
         public virtual ICollection<ActionItemActionee> Actionees { get; set; }
+            = new List<ActionItemActionee>();
 
         /// <summary>
         /// Gets <see cref="Actionees"/> that are included.
