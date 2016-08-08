@@ -6,7 +6,6 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Filters.GroupResolver;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -762,45 +761,6 @@ namespace Nato.Cms.App.Web.Controllers
             var sectionHeaders = PopulateSectionHeaders(agendaSectionHeaders, report.Id);
             report.ReportSectionHeaders = sectionHeaders.ToList();
             GetRepository<Report>().Save(report);
-
-            CarryOverRecordOfMeetingActionItems(report);
-        }
-
-        /// <summary>
-        /// Carry over a list of MeetingActionItems, provided via a report object
-        /// </summary>
-        /// <param name="report">Report object to carry over MeetingActionItems from</param>
-        private void CarryOverRecordOfMeetingActionItems(Report report)
-        {
-            foreach (var sectionHeader in report.ReportSectionHeaders)
-            {
-                foreach (var agendaItem in sectionHeader.ReportAgendaItems)
-                {
-                    var actionItems = GetRepository<MeetingActionItem>()
-                        .Get().Where(mai => mai.AgendaItemId == agendaItem.AgendaItemId);
-
-                    foreach (var actionItem in actionItems)
-                    {
-                        var meetingActionItem = new MeetingActionItem()
-                        {
-                            Deadline = actionItem.Deadline,
-                            Description = actionItem.Description,
-                            SilenceProcedure = actionItem.SilenceProcedure,
-                            ActionItemId = actionItem.ActionItemId,
-                            MeetingId = actionItem.MeetingId,
-                            Status = actionItem.Status,
-                            All = actionItem.All,
-                            ReportAgendaItemId = agendaItem.Id,
-                            CarryOver = true,
-                            OpenClosed = actionItem.OpenClosed,
-                            IntroducedAtMeeting = actionItem.IntroducedAtMeeting
-                        };
-                        GetRepository<MeetingActionItem>().Save(meetingActionItem);
-                        var agendaNationsHelper = new AgendaNationsHelper(UnitOfWork);
-                        agendaNationsHelper.CarryOverRecordOfMeetingActionItemsNations(actionItem, meetingActionItem);
-                    }
-                }
-            }
         }
 
         private IEnumerable<ReportSectionHeader> PopulateSectionHeaders(
@@ -838,9 +798,6 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var agendaActions = GetRepository<AgendaAction>()
                     .Get(a => a.Agenda_Item_Id == agendaItem.Id);
-
-                var agendaActionItem = GetRepository<MeetingActionItem>()
-                    .Get(e => e.AgendaItemId == agendaItem.Id);
 
                 var reportAgendaItem = new ReportAgendaItem
                 {
