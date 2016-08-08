@@ -5,15 +5,16 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {
-    internal class StandardRecordOfMeetingActionItemWriter : IROMMeetingActionItemWriter
+    internal class StandardRecordActionItemWriter : IRecordActionItemWriter
     {
-        public StandardRecordOfMeetingActionItemWriter(
+        public StandardRecordActionItemWriter(
             WordprocessingDocumentFacade wordDocument,
             bool withLinks = false)
         {
@@ -25,9 +26,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
         private WordprocessingDocumentFacade m_wordDocument { get; set; }
 
-        public MeetingActionItem m_meetingActionItem { get; set; }
+        public RecordActionItem m_meetingActionItem { get; set; }
 
-        public List<Paragraph> WriteParagraph(MeetingActionItem meetingActionItem)
+        public List<Paragraph> WriteParagraph(RecordActionItem meetingActionItem)
         {
             m_meetingActionItem = meetingActionItem;
 
@@ -35,9 +36,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             returnValue.Add(
                 CreateParagraph(
-                    meetingActionItem.Status == "Discussed",
-                    meetingActionItem.ItemWasAddedAtMeeting(
-                        meetingActionItem.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id)));
+                    meetingActionItem.Status == ActionItemStatus.Discussed,
+                    meetingActionItem.IsInitialRaising));
 
             return returnValue;
         }
@@ -63,7 +63,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             var text =
                 new Text(
                     m_meetingActionItem.Meeting.Group.Name + " Action Item " +
-                    m_meetingActionItem.ActionItem.FormattedNumber);
+                    m_meetingActionItem.FormattedNumber);
             var run = new Run();
             var runProperties = new RunProperties();
             var colour = new Color { Val = "242990" };

@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocum
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {
@@ -16,7 +17,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
         public static AgendaWordDocument CreateStandardAgendaDocument(
             Agenda agenda,
             string releasability,
-            IEnumerable<MeetingActionItem> meetingActionItem,
+            IEnumerable<AgendaActionItem> agendaActionItems,
             bool withLinks = false)
         {
             var wordDocument = new WordprocessingDocumentFacade();
@@ -40,7 +41,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
             var standardDocument = new AgendaWordDocument(
                 agenda,
                 releasability,
-                meetingActionItem,
+                agendaActionItems,
                 documentName,
                 styler,
                 documentBodyWriter,
@@ -67,8 +68,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 RecordOfMeetingAgendaItemWriter = new StandardRecordOfMeetingAgendaItemWriter(),
                 RecordOfMeetingReferenceWriter = new StandardRecordOfMeetingReferenceWriter(wordDocument, withLinks),
                 RecordOfMeetingActionWriter = new StandardRecordOfMeetingActionWriter(),
-                RecordOfMeetingMeetingActionItemWriter =
-                    new StandardRecordOfMeetingActionItemWriter(wordDocument, withLinks),
+                RecordActionItemWriter =
+                    new StandardRecordActionItemWriter(wordDocument, withLinks),
                 Meeting = meeting
             };
             var documentBodyWriter = new RecordOfMeetingDocumentBodyWriter(setUpParameters, unitOfWork);
