@@ -3,42 +3,39 @@ using System.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters
 {
     internal class StandardAgendaActionItemWriter : IAgendaActionItemWriter
     {
-        public List<Paragraph> WriteParagraph(MeetingActionItem actionItem)
+        public List<Paragraph> WriteParagraph(AgendaActionItem agendaActionItem)
         {
             List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
             Paragraph agendaItemParagraph = default(Paragraph);
 
             agendaItemParagraph = WordprocessingMLHelper.QuickParagraphCreateWithStyle(
                 "Note the status of " +
-                actionItem.Meeting.Group.Name +
+                agendaActionItem.Meeting.Group.Name +
                 " Action Item " +
-                actionItem.ActionItem.FormattedNumber,
+                agendaActionItem.FormattedNumber,
                 AgendaDocumentStyleInformation.ExistingAgendaItemStyleId);
 
             // Add Actionees (nations) to each of the meeting action items
             agendaItemParagraphs.Add(agendaItemParagraph);
-            foreach (var nation in actionItem.ListOfNations)
+            foreach (var nation in agendaActionItem.IncludedActionees)
             {
-                if (nation.IsIncluded)
-                {
-                    var includedNation =
-                        WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                            "- " + nation.Actionee.Abbreviation,
-                            AgendaDocumentStyleInformation.IndentedNationStyleId);
-                    agendaItemParagraphs.Add(includedNation);
-                }
+                var includedNation =
+                    WordprocessingMLHelper.QuickParagraphCreateWithStyle(
+                        "- " + nation.Abbreviation,
+                        AgendaDocumentStyleInformation.IndentedNationStyleId);
+                agendaItemParagraphs.Add(includedNation);
             }
 
             // Add the deadline for the meeting action item
             var meetingDeadline =
-                actionItem.Meeting.Group.Meetings.Where(m => actionItem.Deadline.Date <= m.End.Date)
+                agendaActionItem.Meeting.Group.Meetings.Where(m => agendaActionItem.Deadline.Date <= m.End.Date)
                     .OrderBy(m => m.Start)
                     .FirstOrDefault();
 
