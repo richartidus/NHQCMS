@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.App.Web.Models.ActionItemListViewModel
+﻿@using Nato.Cms.Domain.Models.Enums
+@model Nato.Cms.App.Web.Models.ActionItemListViewModel
 @if (Model == null)
 {
     <h2>Meeting Action Item Status List</h2>
@@ -36,115 +37,91 @@ else
     {
         <h3>Meeting @meeting.Number Action Items</h3>
         <table class="table table-bordered">
-
             @foreach (var actionItem in Model.ActionItems)
             {
-                if (actionItem.MeetingActionItemRaisedAt.Equals(meeting))
-                {
-                    <tr>
-                        <td class="col-md-1" id="@actionItem.MeetingNumber@actionItem.ActionItemNumber">
-                            <a href="@Url.Action("RecordOfMeeting", "MeetingDocument", new { id = @Model.MeetingBeingViewed.Id })#@actionItem.MeetingNumber@actionItem.ActionItemNumber">
-                                @actionItem.MeetingNumber/@actionItem.ActionItemNumber
-                            </a>
-                        </td>
-                        <td class="col-md-3">@actionItem.ActionItemDescription</td>
-                        <td class="col-md-1">
-                            <strong>
-                                @if (actionItem.NationsAndSCs)
+                <tr>
+                    <td class="col-md-1" id="@actionItem.FormattedNumber">
+                        <a href="@Url.Action("RecordOfMeeting", "MeetingDocument", new { id = @Model.MeetingBeingViewed.Id })#@actionItem.FormattedNumber">
+                            @actionItem.FormattedNumber
+                        </a>
+                    </td>
+                    <td class="col-md-3">@actionItem.Action</td>
+                    <td class="col-md-1">
+                        <strong>
+                            @foreach (var actionee in actionItem.IncludedActionees)
+                            {
+                                if (actionItem.IncludedActionees.Count() == 1 || actionee == actionItem.IncludedActionees.Last())
                                 {
-                                    <span>Nations and SCs</span>
-                                }
-                                else
-                                {
-                                    foreach (var actionee in actionItem.IncludedActionees)
+                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
                                     {
-                                        if (actionItem.IncludedActionees.Count() == 1 || actionee == actionItem.IncludedActionees.Last())
-                                        {
-                                            if (Model.ParticipatingEntity == actionee.Abbreviation)
-                                            {
-                                                <span class="label label-primary">@actionee.Abbreviation</span>
-                                            }
-                                            else
-                                            {
-                                                <span>@actionee.Abbreviation</span>
-                                            }
-                                        }
-                                        else
-                                        {
-                                            if (Model.ParticipatingEntity == actionee.Abbreviation)
-                                            {
-                                                <span class="label label-primary">@actionee.Abbreviation,</span>
-                                            }
-                                            else
-                                            {
-                                                <span>@actionee.Abbreviation, </span>
-                                            }
-                                        }
-                                    }
-                                }
-                            </strong>
-                        </td>
-                        <td class="col-md-1">
-                            <strong>
-                                @foreach (var actionee in actionItem.ExemptActionees)
-                                {
-                                    if (actionItem.ExemptActionees.Count() == 1 || actionee == actionItem.ExemptActionees.Last())
-                                    {
-                                        if (Model.ParticipatingEntity == actionee.Abbreviation)
-                                        {
-                                            <span class="label label-danger">@actionee.Abbreviation</span>
-                                        }
-                                        else
-                                        {
-                                            <span>@actionee.Abbreviation</span>
-                                        }
+                                        <span class="label label-primary">@actionee.Abbreviation</span>
                                     }
                                     else
                                     {
-                                        if (Model.ParticipatingEntity == actionee.Abbreviation)
-                                        {
-                                            <span class="label label-danger">@actionee.Abbreviation,</span>
-                                        }
-                                        else
-                                        {
-                                            <span>@actionee.Abbreviation, </span>
-                                        }
+                                        <span>@actionee.Abbreviation</span>
                                     }
                                 }
-                            </strong>
-                        </td>
-                        <td class="col-md-1 text-center">
-                            <strong>
-                                @actionItem.Deadline
-
-                                @if (actionItem.SilenceProcedure)
+                                else
                                 {
-                                    <span>Silence Procedure</span>
+                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
+                                    {
+                                        <span class="label label-primary">@actionee.Abbreviation,</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@actionee.Abbreviation, </span>
+                                    }
                                 }
-                            </strong>
-                        </td>
-                        <td class="col-md-3">
-                            <ul>
-                                @foreach (var document in actionItem.ResponsesReceived)
+                            }
+                        </strong>
+                    </td>
+                    <td class="col-md-1">
+                        <strong>
+                            @foreach (var actionee in actionItem.ExemptActionees)
+                            {
+                                if (actionItem.ExemptActionees.Count() == 1 || actionee == actionItem.ExemptActionees.Last())
                                 {
-                                    <li>
-                                        @if (document.ItemWasAddedAtMeeting(Model.MeetingBeingViewed))
-                                        {
-                                            <strong>
-                                                @Html.ActionLink(
-                                                    document.Revision.DocumentNumberForRevision,
-                                                    "ViewRevision",
-                                                    "Documents",
-                                                    new
-                                                    {
-                                                        id = document.Revision.Id,
-                                                        original = false
-                                                    },
-                                                    null)
-                                            </strong>
-                                        }
-                                        else
-                                        {
+                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
+                                    {
+                                        <span class="label label-danger">@actionee.Abbreviation</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@actionee.Abbreviation</span>
+                                    }
+                                }
+                                else
+                                {
+                                    if (Model.ParticipatingEntity == actionee.Abbreviation)
+                                    {
+                                        <span class="label label-danger">@actionee.Abbreviation,</span>
+                                    }
+                                    else
+                                    {
+                                        <span>@actionee.Abbreviation, </span>
+                                    }
+                                }
+                            }
+                        </strong>
+                    </td>
+                    <td class="col-md-1 text-center">
+                        <strong>
+                            @actionItem.Deadline
+
+                            @if (actionItem.SilentProcedure)
+                            {
+                                <span>Silence Procedure</span>
+                            }
+                        </strong>
+                    </td>
+                    <td class="col-md-3">
+                        <ul>
+                            @foreach (var document in actionItem.ResponsesReceived)
+                            {
+                                <li>
+                                    @if (document.ItemWasAddedAtMeeting(Model.MeetingBeingViewed))
+                                    {
+                                        <strong>
                                             @Html.ActionLink(
                                                 document.Revision.DocumentNumberForRevision,
                                                 "ViewRevision",
@@ -155,37 +132,49 @@ else
                                                     original = false
                                                 },
                                                 null)
-                                        }
-                                    </li>
-                                }
-                            </ul>
-                        </td>
-
-                        <td class="col-md-1 text-center">
-                            @if (actionItem.CanRespond)
-                            {
-                                @Html.ActionLink("Action", "Respond", "ActionItemStatus", new { id = actionItem.Id }, new { @class = "btn btn-primary" })
+                                        </strong>
+                                    }
+                                    else
+                                    {
+                                        @Html.ActionLink(
+                                            document.Revision.DocumentNumberForRevision,
+                                            "ViewRevision",
+                                            "Documents",
+                                            new
+                                            {
+                                                id = document.Revision.Id,
+                                                original = false
+                                            },
+                                            null)
+                                    }
+                                </li>
                             }
+                        </ul>
+                    </td>
+
+                    <td class="col-md-1 text-center">
+                        @if (actionItem.CanRespond)
+                        {
+                            @Html.ActionLink("Action", "Respond", "ActionItemStatus", new { id = actionItem.Id }, new { @class = "btn btn-primary" })
+                        }
+                    </td>
+
+
+                    @if (actionItem.Status == ActionItemStatus.Open)
+                    {
+                        <td class="col-md-1 text-center warning">
+                            <strong class="alert-warning">Open</strong>
                         </td>
+                    }
+                    else if(actionItem.Status == ActionItemStatus.Closed)
+                    {
+                        <td class="col-md-1 text-center success">
+                            <strong class="alert-success">Closed</strong>
+                        </td>
+                    }
 
-
-                        @if (actionItem.OpenClosed)
-                        {
-                            <td class="col-md-1 text-center warning">
-                                <strong class="alert-warning">Open</strong>
-                            </td>
-                        }
-                        else
-                        {
-                            <td class="col-md-1 text-center success">
-                                <strong class="alert-success">Closed</strong>
-                            </td>
-                        }
-
-                    </tr>
-                }
+                </tr>
             }
-
         </table>
     }
 }
