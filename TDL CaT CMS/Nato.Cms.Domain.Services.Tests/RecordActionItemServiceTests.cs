@@ -1,29 +1,29 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
     /// <summary>
-    /// Unit tests for <see cref="ActionItemService"/>.
+    /// Unit tests for <see cref="RecordActionItemService"/>.
     /// </summary>
     [TestClass]
-    public class ActionItemServiceTests
+    public class RecordActionItemServiceTests
     {
         /// <summary>
-        /// Ensure the constructor of <see cref="ActionItemService"/> throws if a null <see cref="UnitOfWork"/> is
-        /// provided.
+        /// Ensure the constructor of <see cref="RecordActionItemService"/> throws if a null <see cref="UnitOfWork"/>
+        /// is provided.
         /// </summary>
         [TestMethod]
         public void Constructor_NullUnitOfWork_Throws()
         {
             try
             {
-                new ActionItemService(null);
+                new RecordActionItemService(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -33,14 +33,14 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensures <see cref="ActionItemService.Save"/> passes a valid <see cref="ActionItem"/> to the save method of
-        /// the repository.
+        /// Ensures <see cref="RecordActionItemService.Save"/> passes a valid <see cref="RecordActionItem"/> to the
+        /// save method of the repository.
         /// </summary>
         [TestMethod]
         public void Save_ValidEntity_Saves()
         {
             // Create repository so we can verify it is called later.
-            var mockActionItemRepository = UnitOfWorkMocker.MockActionItemSetup();
+            var mockActionItemRepository = UnitOfWorkMocker.MockRecordActionItemSetup();
 
             // Add repository to a UnitOfWork.
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Services.Tests
             var actionItemService = NewActionItemServiceWithMocks(mockUnitOfWork);
 
             // Create action item we will verify is saved.
-            var newActionItem = ActionItemModels.GetValidActionItem();
+            var newActionItem = RecordActionItemModels.GetValidRecordActionItem();
 
             // Save the action item.
             actionItemService.Save(newActionItem);
@@ -58,7 +58,8 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Ensures <see cref="ActionItemService.Save"/> throws if a null <see cref="ActionItem"/> is provided.
+        /// Ensures <see cref="RecordActionItemService.Save"/> throws if a null <see cref="RecordActionItem"/> is
+        /// provided.
         /// </summary>
         [TestMethod]
         public void Save_NullEntity_Throws()
@@ -77,21 +78,21 @@ namespace Nato.Cms.Domain.Services.Tests
         }
 
         /// <summary>
-        /// Creates a new <see cref="ActionItemService"/> with a mock <see cref="UnitOfWork"/>.
+        /// Creates a new <see cref="RecordActionItemService"/> with a mock <see cref="UnitOfWork"/>.
         /// </summary>
         /// <param name="mockUnitOfWork">
         /// <see cref="UnitOfWork"/> to use in the service. If null one will be created.
         /// </param>
         /// <returns>Created service.</returns>
-        private static ActionItemService NewActionItemServiceWithMocks(Mock<UnitOfWork> mockUnitOfWork = null)
+        private static RecordActionItemService NewActionItemServiceWithMocks(Mock<UnitOfWork> mockUnitOfWork = null)
         {
             if (mockUnitOfWork == null)
             {
                 mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-                mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockActionItemSetup().Object);
+                mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockRecordActionItemSetup().Object);
             }
 
-            return new ActionItemService(mockUnitOfWork.Object);
+            return new RecordActionItemService(mockUnitOfWork.Object);
         }
     }
 }

@@ -109,7 +109,7 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
-    <Compile Include="ActionItemServiceTests.cs" />
+    <Compile Include="RecordActionItemServiceTests.cs" />
     <Compile Include="Builders\LogEntryQueryBuilderTests.cs" />
     <Compile Include="CommunityServices\CommunityServiceTests.cs" />
     <Compile Include="DeleteImsHeaderLogoTests.cs" />
