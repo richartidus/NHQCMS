@@ -1,6 +1,7 @@
 ﻿using System;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -34,20 +35,18 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="oldMeetingActionItem">Old Meeting Action Item, containing a reference to the old Nations associated</param>
         /// <param name="newMeetingActionItem">New Meeting Action Item, used for providing an ID to the new Nation association</param>
         public void CarryOverRecordOfMeetingActionItemsNations(
-            MeetingActionItem oldMeetingActionItem,
-            MeetingActionItem newMeetingActionItem)
+            RecordActionItem oldMeetingActionItem,
+            RecordActionItem newMeetingActionItem)
         {
-            var actionItemNationsRepo = UnitOfWork.GetRepository<ActionItemActionees>();
-            var associatedNations = actionItemNationsRepo.Get(n => n.MeetingActionItemId == oldMeetingActionItem.Id);
+            var actionItemNationsRepo = UnitOfWork.GetRepository<ActionItemActionee>();
+            var associatedNations = actionItemNationsRepo.Get(n => n.ActionItem.Meeting.Id == oldMeetingActionItem.Id);
 
             foreach (var nation in associatedNations)
             {
-                var actionItemNation = new ActionItemActionees
-                {
-                    IsIncluded = nation.IsIncluded,
-                    NationId = nation.NationId,
-                    MeetingActionItemId = newMeetingActionItem.Id,
-                };
+                var actionItemNation = new ActionItemActionee(
+                    newMeetingActionItem,
+                    nation.Actionee,
+                    nation.InclusionType);
                 actionItemNationsRepo.Save(actionItemNation);
             }
         }
