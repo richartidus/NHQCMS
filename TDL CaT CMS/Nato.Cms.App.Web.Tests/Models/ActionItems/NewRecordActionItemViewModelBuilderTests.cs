@@ -63,11 +63,11 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
         [TestMethod]
         public void Build_ExistingViewModel_Updates()
         {
-            var targetMeeting = MeetingModels.GetValidMeeting();
+            var targetReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
             var existingModel = new NewRecordActionItemViewModel
             {
                 Action = "Test Action",
-                ReportAgendaItemId = targetMeeting.Id
+                ReportAgendaItemId = targetReportAgendaItem.Id
             };
 
             var returnedModel = GetBuilderWithMocks()
@@ -134,7 +134,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
         private static NewRecordActionItemViewModelBuilder GetBuilderWithMocks()
         {
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
-            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockMeetingSetup().Object);
+            mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockReportAgendaItemSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoBodySetup().Object);
 
             return new NewRecordActionItemViewModelBuilder(mockUnitOfWork.Object);

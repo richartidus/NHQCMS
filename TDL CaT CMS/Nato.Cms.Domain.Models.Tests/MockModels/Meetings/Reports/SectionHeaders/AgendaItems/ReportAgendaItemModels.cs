@@ -10,7 +10,7 @@
         /// </summary>
         /// <param name="id">Unique identifier for the entity.</param>
         /// <returns>Valid entity.</returns>
-        public static ReportAgendaItem GetValidReportAgendaItem(int id = 0)
+        public static ReportAgendaItem GetValidReportAgendaItem(int id = 1)
         {
             return new ReportAgendaItem(id)
             {

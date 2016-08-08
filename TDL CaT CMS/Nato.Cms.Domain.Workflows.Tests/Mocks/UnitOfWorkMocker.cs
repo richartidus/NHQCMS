@@ -7,6 +7,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.NTDLIP;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
@@ -423,6 +424,16 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
         {
             return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<RecordActionItem>, RecordActionItem>(
                 new List<RecordActionItem> { RecordActionItemModels.GetValidRecordActionItem() });
+        }
+
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{ReportAgendaItem}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
+        public static Mock<GenericRepository<ReportAgendaItem>> MockReportAgendaItemSetup()
+        {
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<ReportAgendaItem>, ReportAgendaItem>(
+                new List<ReportAgendaItem> { ReportAgendaItemModels.GetValidReportAgendaItem() });
         }
     }
 }

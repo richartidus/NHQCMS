@@ -48,5 +48,6 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// </summary>
         [Required]
         public Editors.ActioneeList.ActioneeViewModel Actionees { get; set; }
+            = new Editors.ActioneeList.ActioneeViewModel();
     }
 }
