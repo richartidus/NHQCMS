@@ -1806,21 +1806,6 @@
             StrikeSectionHeader(data);
         });
 
-        $("#existingActionItemYes").on("click", function () {
-            $("#existingActionItemNo").prop("checked", false);
-            $(this).prop("checked", true);
-            $("#existingActionItems").show();
-            $("#existingActionItems").empty();
-            PopulateExistingActionItemsDropdown();
-        });
-
-        $("#existingActionItemNo").on("click", function () {
-            $("#existingActionItemYes").prop("checked", false);
-            $(this).prop("checked", true);
-            $("#existingActionItems").hide();
-            getActionees();
-        });
-
         $("#moveActioneeRight").on("click", function (e) {
             e.preventDefault();
             ExemptActionee();
