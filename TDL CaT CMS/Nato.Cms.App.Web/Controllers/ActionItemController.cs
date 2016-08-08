@@ -49,53 +49,6 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
-        private void SetActionItemCarryOver(int Id, bool Value)
-        {
-            var meetingActionItem = GetRepository<MeetingActionItem>().Get(ai => ai.Id == Id).FirstOrDefault();
-            meetingActionItem.CarryOver = Value;
-            GetRepository<MeetingActionItem>().Save(meetingActionItem);
-        }
-
-        /// <summary>
-        /// Saves a new Meeting Action Item with a new Action Item, or carries forward a
-        /// previous meetings Action Item with either the same Meeting Action Item or
-        /// new/updated Meeting Action Item.
-        /// <see cref="MeetingActionItem"/> and <see cref="ActionItem"/> in the database.
-        /// </summary>
-        /// <param name="viewModel">
-        /// If the action item number is null, the <see cref="MeetingActionItem"/> is new,
-        /// the <see cref="NextMeetingActionItemNumber"/> will be automatically incremented
-        /// based on the previous Meeting Action Item data.
-        /// If the action item number is NOT null, then the actionItem is fetched from the
-        /// Database as the Meeting Action Item should belong to the existing Action Item.
-        /// </param>
-        /// <returns>A <see cref="SaveResultViewModel"/> that reflects the progress of the action in JSON format.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
-        public JsonResult SaveActionItem(ActionItemViewModel viewModel)
-        {
-            var returnable = new SaveResultViewModel();
-            if (viewModel.Edited)
-            {
-                var meetingActionItem =
-                    GetRepository<MeetingActionItem>().Get(mai => mai.Id == viewModel.Id).FirstOrDefault();
-
-                meetingActionItem.Deadline = Convert.ToDateTime(viewModel.Deadline);
-                meetingActionItem.Description = viewModel.ActionDescription;
-                meetingActionItem.MeetingId = viewModel.MeetingId;
-                meetingActionItem.SilenceProcedure = viewModel.SilenceProcedure;
-                meetingActionItem.All = viewModel.All;
-                meetingActionItem.OpenClosed = viewModel.OpenClosed;
-                SetActionItemCarryOver(viewModel.Id, viewModel.OpenClosed);
-                EditActionItemRecordOfMeeting(viewModel, returnable, meetingActionItem);
-            }
-            else
-            {
-                CreateNewActionItem(viewModel, returnable);
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
-        }
-
         /// <summary>
         /// Changes a Meeting Action Item's Status.
         /// </summary>
@@ -163,22 +116,6 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
-        private void CreateNewActionItem(ActionItemViewModel viewModel, SaveResultViewModel returnable)
-        {
-            var actionItem = new ActionItem();
-            try
-            {
-                actionItem = CreateActionItem(viewModel);
-                var meetingActionItem = CreateNewMeetingActionItem(viewModel, actionItem);
-                CreateActionItemNations(viewModel, meetingActionItem);
-                returnable.Success = true;
-            }
-            catch (DataException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-        }
-
         private void EditActionItem(
             ActionItemViewModel viewModel,
             SaveResultViewModel returnable,
@@ -195,46 +132,6 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         var nationItem =
                             GetRepository<ActionItemActionees>().Get(air => air.Id == nation.Id).FirstOrDefault();
-                        if (nationItem == null)
-                        {
-                            nationItem = new ActionItemActionees()
-                            {
-                                NationId = nation.Id,
-                                IsIncluded = nation.IsIncluded,
-                                MeetingActionItemId = meetingActionItem.Id
-                            };
-                        }
-
-                        nationItem.IsIncluded = nation.IsIncluded;
-                        GetRepository<ActionItemActionees>().Save(nationItem);
-                    }
-                }
-
-                returnable.Success = true;
-            }
-            catch (DbUpdateException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-        }
-
-        private void EditActionItemRecordOfMeeting(
-            ActionItemViewModel viewModel,
-            SaveResultViewModel returnable,
-            MeetingActionItem meetingActionItem)
-        {
-            meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
-            try
-            {
-                GetRepository<MeetingActionItem>().Save(meetingActionItem);
-                if (viewModel.Nations != null)
-                {
-                    foreach (var nation in viewModel.Nations)
-                    {
-                        var nationItem =
-                            GetRepository<ActionItemActionees>()
-                                .Get(air => air.Id == nation.Id && air.MeetingActionItemId == meetingActionItem.Id)
-                                .FirstOrDefault();
                         if (nationItem == null)
                         {
                             nationItem = new ActionItemActionees()
@@ -278,23 +175,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return Json(result, JsonRequestBehavior.AllowGet);
-        }
-
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", GroupIdSource.ActionItemId)]
-        public JsonResult DeleteActionItem(ActionItemViewModel viewModel)
-        {
-            var returnable = new SaveResultViewModel();
-            try
-            {
-                GetRepository<ActionItem>().Delete(viewModel.ActionItemId);
-                returnable.Success = true;
-            }
-            catch (DbUpdateException ex)
-            {
-                returnable.ExceptionMessage = ex.Message;
-            }
-
-            return Json(returnable, JsonRequestBehavior.AllowGet);
         }
 
         /// <summary>
@@ -366,125 +246,6 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.Id == id).FirstOrDefault();
             return meetingActionItem;
-        }
-
-        /// <summary>
-        /// Responsible for returning an Action Item for a Meeting Action Item.
-        /// Either returns a new instance of an Action Item, or fetches an existing
-        /// one from the Database. It will only fetch an Action Item from the DB if
-        /// the View-Model contains an Action Item Number from a previous meeting's Action.
-        /// </summary>
-        /// <param name="viewModel">Data from the view.</param>
-        /// <returns>An Action Item for the Meeting Action Item.</returns>
-        private ActionItem CreateActionItem(ActionItemViewModel viewModel)
-        {
-            var actionItem = new ActionItem();
-            actionItem.MeetingId = viewModel.MeetingId;
-            if (viewModel.ActionItemNumber == null)
-            {
-                CreateNewActionItemAndSave(viewModel, actionItem);
-            }
-            else
-            {
-                actionItem = GetActionItemFromDatabase(viewModel, actionItem);
-            }
-
-            return actionItem;
-        }
-
-        /// <summary>
-        /// Used to create a new Action Item.
-        /// Automatically figures out the Action Item Number from existing Action Item / Meeting.
-        /// </summary>
-        /// <param name="viewModel">Takes the Meeting Id</param>
-        /// <param name="actionItem">Takes the empty action item.</param>
-        private void CreateNewActionItemAndSave(ActionItemViewModel viewModel, ActionItem actionItem)
-        {
-            var listOfActionItemsForMeeting = GetRepository<ActionItem>()
-                .Get(air => air.Report.Meeting.Id == viewModel.MeetingId);
-            int NextActionItemNumber = 1;
-            if (listOfActionItemsForMeeting.Count() > uint.MinValue)
-            {
-                NextActionItemNumber = listOfActionItemsForMeeting
-                    .Select(air => air.Number)
-                    .Max() + 1;
-            }
-
-            actionItem.Number = NextActionItemNumber;
-            GetRepository<ActionItem>().Save(actionItem);
-        }
-
-        /// <summary>
-        /// Responsible for returning a new Meeting Action Item.
-        /// Returns the Meeting Action Item with the Action Item attached to it.
-        /// </summary>
-        /// <param name="viewModel">Takes the Deadline, Description and Silence Procedure data from the view.</param>
-        /// <param name="actionItem">Takes the Id of the Action Item.</param>
-        /// <returns>The Meeting Action Item (which is now stored in the database).</returns>
-        private MeetingActionItem CreateNewMeetingActionItem(ActionItemViewModel viewModel, ActionItem actionItem)
-        {
-            var group = GetRepository<Meeting>().Get(viewModel.MeetingId).Group;
-
-            if (!GetCurrentUser().GetActiveGroups().Contains(group))
-            {
-                throw new DbUpdateException(string.Format("You are not part of the {0} group", group.Name));
-            }
-
-            var meetingActionItem = new MeetingActionItem
-            {
-                ActionItemId = actionItem.Id,
-                Deadline = Convert.ToDateTime(viewModel.Deadline),
-                Description = viewModel.ActionDescription,
-                SilenceProcedure = viewModel.SilenceProcedure,
-                MeetingId = viewModel.MeetingId,
-                All = viewModel.All,
-                ReportAgendaItemId = viewModel.AgendaItemId,
-                CarryOver = true,
-                Status = "NotDiscussed",
-                OpenClosed = viewModel.OpenClosed,
-                IntroducedAtMeeting = GetRepository<Meeting>().GetCurrentMeeting(group)
-            };
-            meetingActionItem.Deadline = meetingActionItem.Deadline.AddDays(1).AddSeconds(-1);
-            GetRepository<MeetingActionItem>().Save(meetingActionItem);
-            return meetingActionItem;
-        }
-
-        /// <summary>
-        /// Links up the nations that are associated with the particular Meeting Action Item.
-        /// </summary>
-        /// <param name="viewModel">Contains the list of all the nations and whether they are included or not.</param>
-        /// <param name="meetingActionItem">Takes the Id of this.</param>
-        private void CreateActionItemNations(ActionItemViewModel viewModel, MeetingActionItem meetingActionItem)
-        {
-            if (viewModel.Nations != null)
-            {
-                foreach (var nation in viewModel.Nations)
-                {
-                    var actionItemNation = new ActionItemActionees
-                    {
-                        IsIncluded = nation.IsIncluded,
-                        NationId = nation.Id,
-                        MeetingActionItemId = meetingActionItem.Id,
-                    };
-                    GetRepository<ActionItemActionees>().Save(actionItemNation);
-                }
-            }
-        }
-
-        /// <summary>
-        /// Fetches an existing Action Item from the Database.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <param name="actionItem"></param>
-        /// <returns></returns>
-        private ActionItem GetActionItemFromDatabase(ActionItemViewModel viewModel, ActionItem actionItem)
-        {
-            actionItem = GetRepository<ActionItem>()
-                .Get(
-                    ai => ai.Report.Meeting.Id == viewModel.MeetingId - 1
-                          && ai.Number == viewModel.ActionItemNumber)
-                .SingleOrDefault();
-            return actionItem;
         }
 
         /// <summary>
