@@ -26,6 +26,6 @@ It must contain the following appSettings.
   <add key="ClientValidationEnabled" value="true" />
   <add key="UnobtrusiveJavaScriptEnabled" value="true" />
 
-  <!--Interval, in milliseconds, for notifications to be refreshed.-->
+  <!-- Interval, in milliseconds, for notifications to be refreshed -->
   <add key="NotificationsRequestInterval" value="15000"/>
 </appSettings>
