@@ -273,11 +273,11 @@
     <Compile Include="WordDocumentGeneration\MovementRecord\StandardMovementRecordSubmissionWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\Interfaces\IROMActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\Interfaces\IROMAgendaItemWriter.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\Interfaces\IROMMeetingActionItemWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\Interfaces\IRecordActionItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\Interfaces\IROMReferenceWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\Interfaces\IROMSectionHeaderWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\RecordOfMeetingDocumentBodyWriterSetUpParameters.cs" />
-    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordOfMeetingActionItemWriter.cs" />
+    <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordActionItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordOfMeetingActionWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordOfMeetingAgendaItemWriter.cs" />
     <Compile Include="WordDocumentGeneration\RecordOfMeetingDocument\RecordOfMeetingDocumentWriters\StandardRecordOfMeetingReferenceWriter.cs" />
