@@ -7,9 +7,9 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.ActionItems;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Logging;
@@ -67,21 +67,21 @@ namespace Nato.Cms.App.Web.Controllers
             return View(viewModel);
         }
 
-        /// <summary>
-        /// Gets the modal contents for creating a new <see cref="ActionItem"/>.
-        /// </summary>
-        /// <param name="meetingId">ID of the <see cref="Meeting"/> to raise the <see cref="ActionItem"/> at.</param>
-        /// <returns>Modal contents with form to create new <see cref="ActionItem"/>.</returns>
-        [HttpGet]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "meetingId", GroupIdSource.MeetingId)]
-        public PartialViewResult NewActionItemModal(int meetingId)
-        {
-            var viewModel = new NewActionItemViewModelBuilder(UnitOfWork)
-                .SetMeeting(UnitOfWork.GetRepository<Meeting>().Get(meetingId))
-                .Build();
+        /////// <summary>
+        /////// Gets the modal contents for creating a new <see cref="ActionItem"/>.
+        /////// </summary>
+        /////// <param name="meetingId">ID of the <see cref="Meeting"/> to raise the <see cref="ActionItem"/> at.</param>
+        /////// <returns>Modal contents with form to create new <see cref="ActionItem"/>.</returns>
+        ////[HttpGet]
+        ////[RequireInGroupWithPermission(Permission.MeetingsManage, "meetingId", GroupIdSource.MeetingId)]
+        ////public PartialViewResult NewActionItemModal(int meetingId)
+        ////{
+        ////    var viewModel = new NewActionItemViewModelBuilder(UnitOfWork)
+        ////        .SetMeeting(UnitOfWork.GetRepository<Meeting>().Get(meetingId))
+        ////        .Build();
 
-            return PartialView("_NewActionItemModal", viewModel);
-        }
+        ////    return PartialView("_NewActionItemModal", viewModel);
+        ////}
 
         /// <summary>
         /// Given an Agenda Item, check if all the child elements have been deleted, and if so
@@ -95,9 +95,9 @@ namespace Nato.Cms.App.Web.Controllers
             var actions =
                 GetRepository<ReportAction>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
             var meetingActionItems =
-                GetRepository<MeetingActionItem>()
-                    .Get(mai => mai.ReportAgendaItemId == id)
-                    .Where(mai => mai.Status != "Discussed");
+                GetRepository<RecordActionItem>()
+                    .Get(mai => mai.ReportAgendaItem.Id == id)
+                    .Where(mai => mai.Status != ActionItemStatus.Discussed);
             var reportAgendaItem = GetRepository<ReportAgendaItem>().Get(rai => rai.Id == id).FirstOrDefault();
             if (actions.Count() == 0 && meetingActionItems.Count() == 0)
             {
