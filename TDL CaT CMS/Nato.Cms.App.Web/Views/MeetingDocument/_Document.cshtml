@@ -1,4 +1,5 @@
-﻿@model Nato.Cms.Domain.Models.Report
+﻿@using Nato.Cms.Domain.Models.Enums
+@model Nato.Cms.Domain.Models.Report
 
 <hr/>
 
@@ -194,15 +195,15 @@
                     {
                         foreach (var actionItem in agendaItem.ActionItems)
                         {
-                            if (actionItem.Status == "Discussed")
+                            if (actionItem.Status == ActionItemStatus.Discussed)
                             {
-                                if (actionItem.ItemWasAddedAtMeeting(Model.Meeting))
+                                if (actionItem.IsInitialRaising)
                                 {
-                                    <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.Number">
+                                    <li id="@actionItem.MeetingRaisedAt.Number@actionItem.Number">
                                         <strong>
                                             <s>
-                                                <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.Number">
-                                                    New @Model.Meeting.Group.Name Action Item @actionItem.ActionItem.FormattedNumber
+                                                <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.MeetingRaisedAt.Number@actionItem.Number">
+                                                    New @Model.Meeting.Group.Name Action Item @actionItem.FormattedNumber
                                                 </a>
                                             </s>
                                         </strong>
@@ -210,10 +211,10 @@
                                 }
                                 else
                                 {
-                                    <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.Number">
+                                    <li id="@actionItem.FormattedNumber">
                                         <s>
-                                            <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.Number">
-                                                @Model.Meeting.Group.Name Action Item @actionItem.ActionItem.FormattedNumber
+                                            <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.MeetingRaisedAt.Number@actionItem.Number">
+                                                @Model.Meeting.Group.Name Action Item @actionItem.FormattedNumber
                                             </a>
                                         </s>
                                     </li>
@@ -221,21 +222,21 @@
                             }
                             else
                             {
-                                if (actionItem.ItemWasAddedAtMeeting(Model.Meeting))
+                                if (actionItem.IsInitialRaising)
                                 {
-                                    <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.Number">
+                                    <li id="@actionItem.MeetingRaisedAt.Number@actionItem.Number">
                                         <strong>
-                                            <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.Number">
-                                                New @Model.Meeting.Group.Name Action Item @actionItem.ActionItem.FormattedNumber
+                                            <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.MeetingRaisedAt.Number@actionItem.Number">
+                                                New @Model.Meeting.Group.Name Action Item @actionItem.FormattedNumber
                                             </a>
                                         </strong>
                                     </li>
                                 }
                                 else
                                 {
-                                    <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.Number">
-                                        <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.Number">
-                                            @Model.Meeting.Group.Name Action Item @actionItem.ActionItem.FormattedNumber
+                                    <li id="@actionItem.MeetingRaisedAt.Number@actionItem.Number">
+                                        <a href="@Url.Action("Index", "ActionItemStatus", new { id = @Model.Meeting.Id })#@actionItem.MeetingRaisedAt.Number@actionItem.Number">
+                                            @Model.Meeting.Group.Name Action Item @actionItem.FormattedNumber
                                         </a>
                                     </li>
                                 }

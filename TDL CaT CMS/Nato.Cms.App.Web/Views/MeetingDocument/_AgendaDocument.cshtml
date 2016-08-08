@@ -82,18 +82,18 @@
             {
                 foreach (var actionItem in agendaItem.AgendActionItems)
                 {
-                    if (actionItem.ItemWasAddedAtMeeting(Model.FirstOrDefault().Meeting))
+                    if (actionItem.IsInitialRaising)
                     {
-                        <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.Number">
+                        <li id="@actionItem.MeetingRaisedAt.Number@actionItem.Number">
                             <strong>
-                                New @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.ActionItem.FormattedNumber
+                                New @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.FormattedNumber
                             </strong>
                         </li>
                     }
                     else
                     {
-                        <li id="@actionItem.IntroducedAtMeeting.Number@actionItem.ActionItem.Number">
-                            @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.ActionItem.FormattedNumber
+                        <li id="@actionItem.MeetingRaisedAt.Number@actionItem.Number">
+                            @Model.FirstOrDefault().Meeting.Group.Name Action Item @actionItem.FormattedNumber
                         </li>
                     }
                 }
