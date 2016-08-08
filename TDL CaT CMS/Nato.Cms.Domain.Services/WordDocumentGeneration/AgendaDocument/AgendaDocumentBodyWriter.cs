@@ -10,6 +10,7 @@ using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 {
@@ -33,7 +34,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
         /// </summary>
         private Meeting m_meeting;
 
-        private IEnumerable<MeetingActionItem> m_meetingActionItem = default(IEnumerable<MeetingActionItem>);
+        /// <summary>
+        /// List of <see cref="AgendaActionItem"/> that need to be written in the document.
+        /// </summary>
+        private IEnumerable<AgendaActionItem> _agendaActionItems = default(IEnumerable<AgendaActionItem>);
 
         /// <summary>
         /// Writer that will write the Meeting Action to the document
@@ -89,16 +93,17 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
         /// <summary>Writes to the body of the document the agenda.</summary>
         /// <param name="agenda"></param>
+        /// <param name="agendaActionItems">List of items to write to the document.</param>
         /// <param name="wordDocument">Word document to write the ai report to</param>
         public void WriteDocumentBody(
             Agenda agenda,
-            IEnumerable<MeetingActionItem> meetingActionItem,
+            IEnumerable<AgendaActionItem> agendaActionItems,
             WordprocessingDocumentFacade wordDocument)
         {
             m_meeting = agenda.Meeting;
 
             m_wordDocument = wordDocument;
-            m_meetingActionItem = meetingActionItem;
+            _agendaActionItems = agendaActionItems;
 
             // order section headers before writing
             foreach (var header in agenda.SectionHeaders.OrderBy(sh => sh.Position))
@@ -151,7 +156,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
             var containsActionItem = default(bool);
 
-            foreach (var actionItem in m_meetingActionItem)
+            foreach (var actionItem in _agendaActionItems)
             {
                 if (actionItem.AgendaItemId == agendaItem.Id)
                 {
@@ -172,7 +177,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
             if (containsActionItem)
             {
-                WriteMeetingActionItem(m_meetingActionItem, agendaItem);
+                WriteAgendaActionItem(_agendaActionItems, agendaItem);
             }
         }
 
@@ -271,7 +276,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             }
         }
 
-        private void WriteMeetingActionItem(IEnumerable<MeetingActionItem> actionItems, AgendaItem agendaitem)
+        private void WriteAgendaActionItem(IEnumerable<AgendaActionItem> actionItems, AgendaItem agendaitem)
         {
             // iterate meeting actions
             foreach (var actionItem in actionItems)
@@ -298,7 +303,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
                         var hyperlinkText =
                             new Text(
-                                actionItem.Meeting.Group.Name + " Action Item " + actionItem.ActionItem.FormattedNumber);
+                                actionItem.Meeting.Group.Name + " Action Item " + actionItem.FormattedNumber);
                         var actionHyperlinkRun = new Run();
                         var actionHyperlinkRunProperties = new RunProperties();
                         var runFont = new RunFonts() { Ascii = "Arial", HighAnsi = "Arial" };
@@ -339,7 +344,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                                     "Note the status of " +
                                     actionItem.Meeting.Group.Name +
                                     " Action Item " +
-                                    actionItem.ActionItem.FormattedNumber)));
+                                    actionItem.FormattedNumber)));
 
                         paragraph.ParagraphProperties = new ParagraphProperties();
 
@@ -352,16 +357,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                     m_wordDocument.AppendParagraph(paragraph);
 
                     List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
-                    foreach (var nation in actionItem.ListOfNations)
+                    foreach (var actionee in actionItem.IncludedActionees)
                     {
-                        if (nation.IsIncluded)
-                        {
-                            var includedNation =
-                                WordprocessingMLHelper.QuickParagraphCreateWithStyle(
-                                    "- " + nation.Actionee.Abbreviation,
-                                    AgendaDocumentStyleInformation.IndentedNationStyleId);
-                            agendaItemParagraphs.Add(includedNation);
-                        }
+                        var includedActionee =
+                            WordprocessingMLHelper.QuickParagraphCreateWithStyle(
+                                "- " + actionee.Abbreviation,
+                                AgendaDocumentStyleInformation.IndentedNationStyleId);
+                        agendaItemParagraphs.Add(includedActionee);
                     }
 
                     // Add the deadline for the meeting action item
