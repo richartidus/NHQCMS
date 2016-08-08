@@ -3,6 +3,7 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Ninject;
 
@@ -82,17 +83,14 @@ namespace Nato.Cms.App.Web.Filters
                     case GroupIdSource.MovementId:
                         groupId = GetGroupId_ViaMovementId(m_Id);
                         break;
-                    case GroupIdSource.ActionItemId:
-                        groupId = GetGroupId_ViaActionItemId(m_Id);
+                    case GroupIdSource.BaseActionItemId:
+                        groupId = GetGroupId_ViaBaseActionItemId(m_Id);
                         break;
                     case GroupIdSource.VotingPeriodId:
                         groupId = GetGroupId_ViaVotingPeriodId(m_Id);
                         break;
                     case GroupIdSource.AccountId:
                         groupId = GetGroupId_ViaAccountId(m_Id);
-                        break;
-                    case GroupIdSource.MeetingActionItemId:
-                        groupId = GetGroupId_ViaMeetingActionItemId(m_Id);
                         break;
                     default:
                         throw new NotImplementedException("The passed group source type has not been implemented.");
@@ -106,26 +104,15 @@ namespace Nato.Cms.App.Web.Filters
             }
         }
 
-        /// <summary>
-        /// Retrieve a Group ID via a MeetingActionItemId
-        /// </summary>
-        /// <param name="meetingActionItemID">Meeting Action Item ID to retrieve a group for</param>
-        /// <returns>Id of the group related to the meeting action item</returns>
-        private int GetGroupId_ViaMeetingActionItemId(int meetingActionItemID)
-        {
-            var meetingActionItemRepo = m_kernel.Get<GenericRepository<MeetingActionItem>>();
-            return meetingActionItemRepo.Get(meetingActionItemID).Meeting.GroupId;
-        }
-
         private int GetGroupId_ViaVotingPeriodId(int votingPeriodId)
         {
             var votingPeriodRepo = m_kernel.Get<GenericRepository<VotingPeriod>>();
             return votingPeriodRepo.Get(votingPeriodId).Meeting.Group.Id;
         }
 
-        private int GetGroupId_ViaActionItemId(int meetingActionItemId)
+        private int GetGroupId_ViaBaseActionItemId(int meetingActionItemId)
         {
-            var meetingRepo = m_kernel.Get<GenericRepository<MeetingActionItem>>();
+            var meetingRepo = m_kernel.Get<GenericRepository<BaseActionItem>>();
             return meetingRepo.Get(meetingActionItemId).Meeting.GroupId;
         }
 

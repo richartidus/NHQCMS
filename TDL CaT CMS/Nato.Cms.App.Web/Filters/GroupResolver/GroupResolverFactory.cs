@@ -34,8 +34,8 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
             {
                 case GroupIdSource.AccountId:
                     return new AccountResolver(_unitOfWork);
-                case GroupIdSource.ActionItemId:
-                    return new ActionItemResolver(_unitOfWork);
+                case GroupIdSource.BaseActionItemId:
+                    return new BaseActionItemResolver(_unitOfWork);
                 case GroupIdSource.AgendaActionId:
                     return new AgendaActionResolver(_unitOfWork);
                 case GroupIdSource.AgendaItemId:
@@ -56,8 +56,6 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
                     return new IdResolver(_unitOfWork);
                 case GroupIdSource.MeetingId:
                     return new MeetingResolver(_unitOfWork);
-                case GroupIdSource.MeetingActionItemId:
-                    return new MeetingActionItemResolver(_unitOfWork);
                 case GroupIdSource.MovementId:
                     return new MovementResolver(_unitOfWork);
                 case GroupIdSource.ReportId:

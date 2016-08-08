@@ -572,7 +572,7 @@
     <Compile Include="Controllers\PermissionController.cs" />
     <Compile Include="Controllers\SubmissionLogController.cs" />
     <Compile Include="Controllers\SubmissionsController.cs" />
-    <Compile Include="Filters\GroupResolver\MeetingActionItemResolver.cs" />
+    <Compile Include="Filters\GroupResolver\BaseActionItemResolver.cs" />
     <Compile Include="Filters\GroupResolver\MovementResolver.cs" />
     <Compile Include="Filters\GroupResolver\ReportSectionHeaderResolver.cs" />
     <Compile Include="Filters\GroupResolver\ReportActionResolver.cs" />
@@ -585,7 +585,6 @@
     <Compile Include="Filters\GroupResolver\AgendaItemResolver.cs" />
     <Compile Include="Filters\GroupResolver\ChangeProposalGroupResolver.cs" />
     <Compile Include="Filters\GroupResolver\GroupResolverFactory.cs" />
-    <Compile Include="Filters\GroupResolver\ActionItemResolver.cs" />
     <Compile Include="Filters\GroupResolver\BaseGroupResolver.cs" />
     <Compile Include="Filters\GroupResolver\ConfigurationItemEditionResolver.cs" />
     <Compile Include="Filters\GroupResolver\ReportResolver.cs" />

@@ -128,7 +128,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">Details of the response to add.</param>
         /// <returns>JSON with result of addition.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.MeetingActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.BaseActionItemId)]
         public JsonResult AddResponse(AddResponseViewModel viewModel)
         {
             var response = new SaveResultViewModel();
@@ -170,7 +170,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the action item to exempt from.</param>
         /// <returns>JSON with result of exemption.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.BaseActionItemId)]
         public JsonResult ExemptSelf(int id)
         {
             var response = new SaveResultViewModel();
@@ -186,7 +186,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="filter">A specific group and type.</param>
         /// <returns>List of documents based on the filter.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.MeetingActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "ActionItemId", GroupIdSource.BaseActionItemId)]
         public JsonResult GetDocumentsBasedOnGroupAndType(FilterDocumentsViewModel filter)
         {
             return Json(GenerateDocumentViewModel(filter), JsonRequestBehavior.AllowGet);
@@ -198,7 +198,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The <see cref="ActionItem"/> Id.</param>
         /// <returns>JSON result of all the document names.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.BaseActionItemId)]
         public JsonResult GetDocumentsForActionItemForRespond(int id)
         {
             return Json(GetDocumentNamesSubmittedForActionItem(id), JsonRequestBehavior.AllowGet);
@@ -223,8 +223,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the meeting action item.</param>
         /// <returns>View to respond to an action item.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.MeetingActionItemId)]
-        [GroupSideBar("id", GroupIdSource.MeetingActionItemId)]
+        [RequireInGroupWithPermission(Permission.MeetingsActionItemResponse, "id", GroupIdSource.BaseActionItemId)]
+        [GroupSideBar("id", GroupIdSource.BaseActionItemId)]
         public ActionResult Respond(int id)
         {
             var actionItemRespondingTo = GetRepository<RecordActionItem>().Get(id);

@@ -7,13 +7,13 @@
     {
         AccountId,
 
-        ActionItemId,
-
         AgendaItemId,
 
         AgendaActionId,
 
         AgendaReferenceId,
+
+        BaseActionItemId,
 
         ChangeProposalGroupId,
 
@@ -28,8 +28,6 @@
         GroupId,
 
         MeetingId,
-
-        MeetingActionItemId,
 
         MovementId,
 
