@@ -507,10 +507,23 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>
         /// Boolean value as to whether the current <see cref="User"/> is included within the <see cref="DocumentCollaboration"/>'s group.
         /// </returns>
+        /// <remarks>
+        /// If the document is an <see cref="ImsDocument"/>, then a check is performed to see if the user is a member of a NATO Support Staff.
+        /// </remarks>
         private bool UserIsInCollaborationGroup(DocumentCollaboration collaboration)
         {
-            var group = collaboration.Revision.Meeting.Group;
-            return GetCurrentUser().GetActiveGroups().Contains(group);
+            var isInCollaborationGroup = false;
+            if (collaboration.Revision.Document is ImsDocument)
+            {
+                isInCollaborationGroup = GetCurrentUser().IsNatoSupportStaff();
+            }
+            else
+            {
+                var group = collaboration.Revision.Meeting.Group;
+                isInCollaborationGroup = GetCurrentUser().GetActiveGroups().Contains(group);
+            }
+
+            return isInCollaborationGroup;
         }
 
         /// <summary>
