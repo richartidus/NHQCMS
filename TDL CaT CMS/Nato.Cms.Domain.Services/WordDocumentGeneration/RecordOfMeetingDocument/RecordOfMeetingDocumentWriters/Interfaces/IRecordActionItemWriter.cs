@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocum
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.
     Interfaces
 {
-    public interface IROMMeetingActionItemWriter : INatoReportContentWriter<RecordActionItem>
+    public interface IRecordActionItemWriter : INatoReportContentWriter<RecordActionItem>
     {
     }
 }

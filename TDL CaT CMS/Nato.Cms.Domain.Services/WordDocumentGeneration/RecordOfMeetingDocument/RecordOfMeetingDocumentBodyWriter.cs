@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument
 {
@@ -21,7 +22,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
         private readonly Meeting m_meeting;
 
-        private readonly IROMMeetingActionItemWriter m_meetingActionItemWriter;
+        /// <summary>
+        /// Writer to use when writing <see cref="RecordActionItem"/>.
+        /// </summary>
+        private readonly IRecordActionItemWriter _recordActionItemWriter;
 
         private readonly IROMReferenceWriter m_referenceWriter;
 
@@ -42,7 +46,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             m_agendaItemWriter = setUpParameters.RecordOfMeetingAgendaItemWriter;
             m_referenceWriter = setUpParameters.RecordOfMeetingReferenceWriter;
             m_actionWriter = setUpParameters.RecordOfMeetingActionWriter;
-            m_meetingActionItemWriter = setUpParameters.RecordOfMeetingMeetingActionItemWriter;
+            _recordActionItemWriter = setUpParameters.RecordActionItemWriter;
             m_meeting = setUpParameters.Meeting;
             m_unitOfWork = unitOfWork;
         }
@@ -108,10 +112,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 WriteReferences(agendaItem);
             }
 
-            var meetingActionItems =
-                m_unitOfWork.GetRepository<MeetingActionItem>().Get(m => m.ReportAgendaItem.Id == agendaItem.Id);
+            var recordActionItems =
+                m_unitOfWork.GetRepository<RecordActionItem>().Get(m => m.ReportAgendaItem.Id == agendaItem.Id);
 
-            if (meetingActionItems.Any() || agendaItem.ReportActions.Any())
+            if (recordActionItems.Any() || agendaItem.ReportActions.Any())
             {
                 var actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Actions:");
                 m_wordDocument.AppendParagraph(actionHeadingParagraph);
@@ -122,9 +126,9 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 WriteActions(agendaItem);
             }
 
-            if (meetingActionItems.Any())
+            if (recordActionItems.Any())
             {
-                WriteMeetingActionItem(meetingActionItems);
+                WriteRecordActionItems(recordActionItems);
             }
         }
 
@@ -161,12 +165,12 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         /// <summary>
         /// Writes any Meeting Action Items to the document
         /// </summary>
-        /// <param name="meetingActionItems"></param>
-        private void WriteMeetingActionItem(IEnumerable<MeetingActionItem> meetingActionItems)
+        /// <param name="recordActionItems">Items to write to the document.</param>
+        private void WriteRecordActionItems(IEnumerable<RecordActionItem> recordActionItems)
         {
-            foreach (var meetingActionItem in meetingActionItems)
+            foreach (var recordActionItem in recordActionItems)
             {
-                var paragraphs = m_meetingActionItemWriter.WriteParagraph(meetingActionItem);
+                var paragraphs = _recordActionItemWriter.WriteParagraph(recordActionItem);
                 foreach (var paragraph in paragraphs)
                 {
                     m_wordDocument.AppendParagraph(paragraph);
