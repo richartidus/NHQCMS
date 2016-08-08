@@ -233,6 +233,7 @@ namespace Nato.Cms.App.Web.Controllers
             DetermineUser(actionItemRespondingTo.Meeting.Id);
 
             var builder = new RecordActionItemStatusViewModelBuilder(PermissionChecker);
+            builder.SetCurrentUser(GetCurrentUser());
             builder.SetRecordActionItem(actionItemRespondingTo);
 
             var documentTypeViewModel = GenerateDocumentTypeViewModel();
