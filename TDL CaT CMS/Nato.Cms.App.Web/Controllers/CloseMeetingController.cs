@@ -238,33 +238,6 @@ namespace Nato.Cms.App.Web.Controllers
                         };
                         GetRepository<AgendaAction>().Save(agendaAction);
                     }
-
-                    // action items.
-                    var recordOfMeetingActionItems = GetRepository<MeetingActionItem>()
-                        .Get(ai => ai.ReportAgendaItem.Id == reportAgendaItem.Id && ai.OpenClosed);
-
-                    foreach (var recordOfMeetingActionItem in recordOfMeetingActionItems)
-                    {
-                        var actionItem = new MeetingActionItem
-                        {
-                            AgendaItemId = agendaItem.Id,
-                            Deadline = recordOfMeetingActionItem.Deadline,
-                            Description = recordOfMeetingActionItem.Description,
-                            SilenceProcedure = recordOfMeetingActionItem.SilenceProcedure,
-                            ActionItemId = recordOfMeetingActionItem.ActionItemId,
-                            MeetingId = nextMeeting.Id,
-                            All = recordOfMeetingActionItem.All,
-                            Status = recordOfMeetingActionItem.Status,
-                            CarryOver = recordOfMeetingActionItem.CarryOver,
-                            OpenClosed = recordOfMeetingActionItem.OpenClosed,
-                            IntroducedAtMeeting = recordOfMeetingActionItem.IntroducedAtMeeting
-                        };
-                        GetRepository<MeetingActionItem>().Save(actionItem);
-                        var agendaNationsHelper = new AgendaNationsHelper(UnitOfWork);
-                        agendaNationsHelper.CarryOverRecordOfMeetingActionItemsNations(
-                            recordOfMeetingActionItem,
-                            actionItem);
-                    }
                 }
             }
         }
