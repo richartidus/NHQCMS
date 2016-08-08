@@ -1,9 +1,7 @@
 ﻿using System;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using Nato.Cms.App.Web.Models.Editors.ActioneeList;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.App.Web.Models.ActionItems
@@ -14,9 +12,9 @@ namespace Nato.Cms.App.Web.Models.ActionItems
     public class NewRecordActionItemViewModel
     {
         /// <summary>
-        /// Gets or sets the database ID of the <see cref="Meeting"/> to raise the item against.
+        /// Gets or sets the database ID of the <see cref="ReportAgendaItem"/> to raise the item against.
         /// </summary>
-        public int MeetingId { get; set; }
+        public int ReportAgendaItemId { get; set; }
 
         /// <summary>
         /// Gets or sets the description of the action for the item.
@@ -25,10 +23,9 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         public string Action { get; set; }
 
         /// <summary>
-        /// Gets or sets the date the action item must be completed by.
+        /// Gets or sets the date and time the item must be completed by.
         /// </summary>
         [Required]
-        [DataType(DataType.Date)]
         public DateTime Deadline { get; set; }
 
         /// <summary>
@@ -43,14 +40,13 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// </summary>
         /// <remarks>Nullable to make drop-down default to blank.</remarks>
         [Required]
-        [EnumDataType(typeof(ActionItemStatus))]
-        public ActionItemStatus? Status { get; set; }
+        [EnumDataType(typeof(Domain.Models.Enums.ActionItemStatus))]
+        public Domain.Models.Enums.ActionItemStatus? Status { get; set; }
 
         /// <summary>
         /// Gets or sets the view model containing the actionee lists.
         /// </summary>
         [Required]
-        public ActioneeViewModel Actionees { get; set; }
-            = new ActioneeViewModel();
+        public Editors.ActioneeList.ActioneeViewModel Actionees { get; set; }
     }
 }

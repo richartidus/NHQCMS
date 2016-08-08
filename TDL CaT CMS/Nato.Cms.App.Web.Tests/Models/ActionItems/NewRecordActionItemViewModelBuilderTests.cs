@@ -2,24 +2,24 @@
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
-using Moq;
 using Nato.Cms.App.Web.Models.ActionItems;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.App.Web.Tests.Models.ActionItems
 {
     /// <summary>
-    /// Unit tests for <see cref="NewActionItemViewModelBuilder"/>.
+    /// Unit tests for <see cref="NewRecordActionItemViewModelBuilder"/>.
     /// </summary>
     [TestClass]
-    public class NewActionItemViewModelBuilderTests
+    public class NewRecordActionItemViewModelBuilderTests
     {
         /// <summary>
-        /// Ensures the constructor of <see cref="NewActionItemViewModelBuilder"/> throws if a null
+        /// Ensures the constructor of <see cref="NewRecordActionItemViewModelBuilder"/> throws if a null
         /// <see cref="UnitOfWork"/> is provided.
         /// </summary>
         [TestMethod]
@@ -27,7 +27,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
         {
             try
             {
-                new NewActionItemViewModelBuilder(null);
+                new NewRecordActionItemViewModelBuilder(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -37,7 +37,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
         }
 
         /// <summary>
-        /// Ensures that <see cref="NewActionItemViewModelBuilder.Build"/> throws if the builder is in an invalid
+        /// Ensures that <see cref="NewRecordActionItemViewModelBuilder.Build"/> throws if the builder is in an invalid
         /// state.
         /// </summary>
         [TestMethod]
@@ -52,22 +52,22 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
             }
             catch (BuilderException exception)
             {
-                Assert.AreEqual(nameof(NewActionItemViewModelBuilder.SetMeeting), exception.ParamName);
+                Assert.AreEqual(nameof(NewRecordActionItemViewModelBuilder.SetReportAgendaItem), exception.ParamName);
             }
         }
 
         /// <summary>
-        /// Ensures that <see cref="NewActionItemViewModelBuilder.Build"/> returns an updated view model instead of a
-        /// new one if <see cref="NewActionItemViewModelBuilder.SetViewModel"/> was used.
+        /// Ensures that <see cref="NewRecordActionItemViewModelBuilder.Build"/> returns an updated view model instead
+        /// of a new one if <see cref="NewRecordActionItemViewModelBuilder.SetViewModel"/> was used.
         /// </summary>
         [TestMethod]
         public void Build_ExistingViewModel_Updates()
         {
             var targetMeeting = MeetingModels.GetValidMeeting();
-            var existingModel = new NewActionItemViewModel
+            var existingModel = new NewRecordActionItemViewModel
             {
                 Action = "Test Action",
-                MeetingId = targetMeeting.Id
+                ReportAgendaItemId = targetMeeting.Id
             };
 
             var returnedModel = GetBuilderWithMocks()
@@ -78,26 +78,26 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
         }
 
         /// <summary>
-        /// Ensures that <see cref="NewActionItemViewModelBuilder.Build"/> returns a view model with the
-        /// <see cref="NewActionItemViewModel.MeetingId"/> property set to the Id of the provided
-        /// <see cref="Meeting"/>.
+        /// Ensures that <see cref="NewRecordActionItemViewModelBuilder.Build"/> returns a view model with the
+        /// <see cref="NewRecordActionItemViewModel.ReportAgendaItemId"/> property set to the Id of the provided
+        /// <see cref="ReportAgendaItem"/>.
         /// </summary>
         [TestMethod]
-        public void Build_Valid_SetsMeetingId()
+        public void Build_Valid_SetsReportAgendaItemId()
         {
-            var expectedMeeting = MeetingModels.GetValidMeeting();
+            var expectedReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
             var builder = GetBuilderWithMocks();
 
             var returnedModel = builder
-                .SetMeeting(expectedMeeting)
+                .SetReportAgendaItem(expectedReportAgendaItem)
                 .Build();
 
-            Assert.AreEqual(expectedMeeting.Id, returnedModel.MeetingId);
+            Assert.AreEqual(expectedReportAgendaItem.Id, returnedModel.ReportAgendaItemId);
         }
 
         /// <summary>
-        /// Ensures that <see cref="NewActionItemViewModelBuilder.Build"/> returns a view model with the
-        /// <see cref="NewActionItemViewModel.Actionees"/> property set.
+        /// Ensures that <see cref="NewRecordActionItemViewModelBuilder.Build"/> returns a view model with the
+        /// <see cref="NewRecordActionItemViewModel.Actionees"/> property set.
         /// </summary>
         [TestMethod]
         public void Build_Valid_SetsActionees()
@@ -113,7 +113,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
             var builder = GetBuilderWithMocks();
 
             var returnedModel = builder
-                .SetMeeting(MeetingModels.GetValidMeeting())
+                .SetReportAgendaItem(ReportAgendaItemModels.GetValidReportAgendaItem())
                 .Build();
 
             // Ensure included actionees are set.
@@ -128,16 +128,16 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
         }
 
         /// <summary>
-        /// Gets a <see cref="NewActionItemViewModelBuilder"/> created using mocked repositories.
+        /// Gets a <see cref="NewRecordActionItemViewModelBuilder"/> created using mocked repositories.
         /// </summary>
         /// <returns>Builder with mocks.</returns>
-        private static NewActionItemViewModelBuilder GetBuilderWithMocks()
+        private static NewRecordActionItemViewModelBuilder GetBuilderWithMocks()
         {
             var mockUnitOfWork = UnitOfWorkMocker.MockUnitOfWork();
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockMeetingSetup().Object);
             mockUnitOfWork.RegisterMockRepository(UnitOfWorkMocker.MockNatoBodySetup().Object);
 
-            return new NewActionItemViewModelBuilder(mockUnitOfWork.Object);
+            return new NewRecordActionItemViewModelBuilder(mockUnitOfWork.Object);
         }
     }
 }

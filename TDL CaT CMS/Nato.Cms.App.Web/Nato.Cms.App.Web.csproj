@@ -868,7 +868,7 @@
     <Content Include="Views\Group\Archive.cshtml" />
     <Content Include="Views\Group\Reinstate.cshtml" />
     <Content Include="Views\Notification\Delete.cshtml" />
-    <Content Include="Views\Report\_NewActionItemModal.cshtml" />
+    <Content Include="Views\Report\_NewRecordActionItemModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModelItem.cshtml" />
     <Content Include="Views\Shared\_AjaxModalPartial.cshtml" />
