@@ -120,81 +120,6 @@ namespace Nato.Cms.App.Web.Controllers
             return Json(response, JsonRequestBehavior.AllowGet);
         }
 
-        /// <summary>
-        /// Changes a Meeting Action Item's Status.
-        /// </summary>
-        /// <param name="id">The Id of the Meeting Action Item.</param>
-        /// <returns>Whether or not the update was successful</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingActionItemId)]
-        public JsonResult UpdateActionItemStatus(int id, string status)
-        {
-            var response = new SaveResultViewModel();
-            try
-            {
-                var meetingActionItem = GetRepository<MeetingActionItem>().Get(mai => mai.Id == id).FirstOrDefault();
-                meetingActionItem.Status = status;
-                GetRepository<MeetingActionItem>().Save(meetingActionItem);
-                response.Success = true;
-
-                if (meetingActionItem.ReportAgendaItem != null)
-                {
-                    var isRecordOfMeeting =
-                        GetRepository<Report>()
-                            .Get(
-                                r =>
-                                    r.Meeting.Id ==
-                                    meetingActionItem.ReportAgendaItem.Report_Section_Header.Report.Meeting.Id)
-                            .Any();
-
-                    if (isRecordOfMeeting)
-                    {
-                        CheckIfRecordOfMeetingParentItemsNeedUpdating(meetingActionItem);
-                    }
-                }
-            }
-            catch (DbUpdateException ex)
-            {
-                response.ExceptionMessage = ex.Message;
-            }
-
-            return Json(response, JsonRequestBehavior.AllowGet);
-        }
-
-        private void CheckIfRecordOfMeetingParentItemsNeedUpdating(MeetingActionItem meetingActionItem)
-        {
-            var openMeetingActionItems = GetRepository<MeetingActionItem>().Get().Where(
-                mai => mai.Status != "Discussed"
-                       && mai.ReportAgendaItem.Id == meetingActionItem.ReportAgendaItem.Id);
-            var openActions = GetRepository<ReportAction>().Get().Where(
-                ra => ra.Status != "Discussed"
-                      && ra.ReportAgendaItem.Id == meetingActionItem.ReportAgendaItem.Id);
-
-            if (openMeetingActionItems.Count() == 0 && openActions.Count() == 0)
-            {
-                var reportAgendaItem = meetingActionItem.ReportAgendaItem;
-                reportAgendaItem.IsDeleted = true;
-                GetRepository<ReportAgendaItem>().Save(reportAgendaItem);
-
-                var reportAgendaItems =
-                    GetRepository<ReportAgendaItem>()
-                        .Get(rai => rai.Report_Section_Header.Id == reportAgendaItem.Report_Section_Header.Id);
-                var allAgendaItemsClosed = !reportAgendaItems.Any(rai => rai.IsDeleted == false);
-
-                if (allAgendaItemsClosed)
-                {
-                    var sectionHeader = reportAgendaItems.FirstOrDefault().Report_Section_Header;
-                    sectionHeader.IsDeleted = true;
-                    GetRepository<ReportSectionHeader>().Save(sectionHeader);
-                }
-            }
-            else
-            {
-                meetingActionItem.ReportAgendaItem.IsDeleted = false;
-                meetingActionItem.ReportAgendaItem.Report_Section_Header.IsDeleted = false;
-                GetRepository<MeetingActionItem>().Save(meetingActionItem);
-            }
-        }
-
         [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult SaveAgendaActionItem(ActionItemViewModel viewModel)
         {
@@ -563,20 +488,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns Meeting Actions for a given previous meeting, formatted as JSON.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
-        public JsonResult GetPreviousMeetingActions(ActionItemViewModel viewModel)
-        {
-            viewModel.MeetingId = viewModel.MeetingId - 1;
-            var response = FindMeetingActionsForMeeting(viewModel);
-            response = OrderMeetingActions(response);
-            return Json(response, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
         /// Orders the list from the view based on the Action Item Number.
         /// </summary>
         /// <param name="response"></param>
@@ -586,37 +497,12 @@ namespace Nato.Cms.App.Web.Controllers
             return response.OrderBy(r => r.ActionItemNumber).ToList();
         }
 
-        /// <summary>
-        /// Get Meeting Actions for a Meeting Id formatted as JSON.
-        /// </summary>
-        /// <param name="viewModel"></param>
-        /// <returns></returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
-        public JsonResult GetMeetingActions(ActionItemViewModel viewModel)
-        {
-            var response = FindMeetingActionsForMeeting(viewModel);
-            response = OrderMeetingActions(response);
-            return Json(response, JsonRequestBehavior.AllowGet);
-        }
-
         [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
         public JsonResult GetAgendaActions(ActionItemViewModel viewModel)
         {
             var response = FindMeetingActionsForAgenda(viewModel);
             response = OrderMeetingActions(response);
             return Json(response, JsonRequestBehavior.AllowGet);
-        }
-
-        /// <summary>
-        /// Finds all the Meeting Action Items for a given Meeting Id.
-        /// </summary>
-        /// <returns></returns>
-        private List<ActionItemViewModel> FindMeetingActionsForMeeting(ActionItemViewModel viewModel)
-        {
-            var meetingActionItems = GetMeetingActionItems(viewModel.MeetingId, viewModel.AgendaItemId);
-            var meetingActionItemNations = GetMeetingActionItemsNations(viewModel.MeetingId);
-            var response = FormulateActionItemViewModel(meetingActionItems, meetingActionItemNations);
-            return response;
         }
 
         private List<ActionItemViewModel> FindMeetingActionsForAgenda(ActionItemViewModel viewModel)
@@ -725,23 +611,6 @@ namespace Nato.Cms.App.Web.Controllers
             var meetingActionItemNations = GetRepository<ActionItemActionees>()
                 .Get(ai => ai.MeetingActionItem.MeetingId == meetingId);
             return meetingActionItemNations;
-        }
-
-        /// <summary>
-        /// Get all the Action Items for a meeting.
-        /// </summary>
-        /// <param name="meetingId"></param>
-        /// <returns></returns>
-        private IEnumerable<MeetingActionItem> GetMeetingActionItems(int? meetingId, int? agendaItemId)
-        {
-            var meetingActionItems = GetRepository<MeetingActionItem>()
-                .Get(mai => mai.MeetingId == meetingId);
-            if (agendaItemId != 0)
-            {
-                meetingActionItems = meetingActionItems.Where(m => m.ReportAgendaItemId == agendaItemId);
-            }
-
-            return meetingActionItems;
         }
 
         private IEnumerable<MeetingActionItem> GetAgendaActionItems(int? meetingId, int? agendaItemId)
