@@ -10,6 +10,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Meetings;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
@@ -138,7 +139,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .ForEach(
                         section => section.AgendaItems.ToList()
                             .ForEach(
-                                agendaItem => agendaItem.AgendActionItems = GetRepository<MeetingActionItem>()
+                                agendaItem => agendaItem.AgendActionItems = GetRepository<AgendaActionItem>()
                                     .Get(m => m.AgendaItem.Id == agendaItem.Id).ToList()));
             }
 
@@ -162,7 +163,7 @@ namespace Nato.Cms.App.Web.Controllers
                     .ForEach(
                         section => section.ReportAgendaItems.ToList()
                             .ForEach(
-                                agendaItem => agendaItem.ActionItems = GetRepository<MeetingActionItem>()
+                                agendaItem => agendaItem.ActionItems = GetRepository<RecordActionItem>()
                                     .Get(m => m.ReportAgendaItem.Id == agendaItem.Id).ToList()));
             }
 
@@ -212,15 +213,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             var meetingActionItems =
-                GetRepository<MeetingActionItem>().Get(mai => mai.Meeting.Id == meeting.Id && mai.AgendaItemId != null);
-
-            foreach (var meetingActionItem in meetingActionItems)
-            {
-                meetingActionItem.ListOfNations =
-                    GetRepository<ActionItemActionees>()
-                        .Get(nation => nation.MeetingActionItemId == meetingActionItem.Id)
-                        .ToList();
-            }
+                GetRepository<AgendaActionItem>().Get(mai => mai.Meeting.Id == meeting.Id && mai.AgendaItemId != null);
 
             document.SectionHeaders = GetAgendaMeeting(id).ToList();
 
@@ -333,7 +326,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var actions = GetRepository<AgendaAction>().Get(r => r.Agenda_Item_Id == subHeading.Id);
                 var actionsViewModel = new List<DocumentActionsViewModel>();
                 ConvertAgendaReferenceToViewModel(references, referencesViewModel);
-                var actionItems = GetRepository<MeetingActionItem>().Get(ai => ai.AgendaItemId == subHeading.Id);
+                var actionItems = GetRepository<AgendaActionItem>().Get(ai => ai.AgendaItemId == subHeading.Id);
                 ConvertAgendaActionToViewModel(actions, actionItems, actionsViewModel);
                 AddAgendaSubHeading(subHeadingsViewModel, subHeading, referencesViewModel, actionsViewModel);
             }
@@ -356,7 +349,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private static void ConvertAgendaActionToViewModel(
             IEnumerable<AgendaAction> actions,
-            IEnumerable<MeetingActionItem> meetingActionItems,
+            IEnumerable<AgendaActionItem> agendaActionItems,
             List<DocumentActionsViewModel> actionsViewModel)
         {
             foreach (var action in actions.OrderBy(a => a.Position))
@@ -369,16 +362,16 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             foreach (
-                var actionItem in meetingActionItems.OrderBy(a => a.Meeting.Number).ThenBy(b => b.AgendaItem.Position))
+                var actionItem in agendaActionItems.OrderBy(a => a.Meeting.Number).ThenBy(b => b.AgendaItem.Position))
             {
-                if (actionItem.ActionItem.Report.Meeting.Number == actionItem.Meeting.Number)
+                if (actionItem.MeetingRaisedAt.Id == actionItem.Meeting.Id)
                 {
                     actionsViewModel.Add(
                         new DocumentActionsViewModel
                         {
                             Title =
                                 "New " + actionItem.Meeting.Group.Name + " Action Item: " + "(" +
-                                actionItem.ActionItem.FormattedNumber +
+                                actionItem.FormattedNumber +
                                 ")"
                         });
                 }
@@ -388,7 +381,7 @@ namespace Nato.Cms.App.Web.Controllers
                         new DocumentActionsViewModel
                         {
                             Title =
-                                "Action Item: " + "(" + actionItem.ActionItem.FormattedNumber + ")"
+                                "Action Item: " + "(" + actionItem.FormattedNumber + ")"
                         });
                 }
             }
@@ -468,7 +461,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var references = GetRepository<ReportReference>().Get(r => r.ReportAgendaItemId == subHeading.Id);
                 var referencesViewModel = new List<DocumentReferencesViewModel>();
                 var actions = GetRepository<ReportAction>().Get(r => r.ReportAgendaItemId == subHeading.Id);
-                var actionItems = GetRepository<MeetingActionItem>().Get(ai => ai.ReportAgendaItemId == subHeading.Id);
+                var actionItems = GetRepository<RecordActionItem>().Get(ai => ai.ReportAgendaItemId == subHeading.Id);
                 var actionsViewModel = new List<DocumentActionsViewModel>();
                 CreateRecordOfMeetingReferences(references, referencesViewModel);
                 CreateRecordOfMeetingActions(actions, actionItems, actionsViewModel);
@@ -510,7 +503,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         private static void CreateRecordOfMeetingActions(
             IEnumerable<ReportAction> actions,
-            IEnumerable<MeetingActionItem> meetingActionItems,
+            IEnumerable<RecordActionItem> meetingActionItems,
             List<DocumentActionsViewModel> actionsViewModel)
         {
             foreach (var action in actions.OrderBy(a => a.Order))
@@ -526,19 +519,19 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             foreach (var actionItem in meetingActionItems
-                .OrderBy(a => a.Meeting.Number).ThenBy(b => b.ActionItem.Number))
+                .OrderBy(a => a.Meeting.Number).ThenBy(b => b.Number))
             {
-                if (actionItem.ActionItem.Report.Meeting.Number == actionItem.Meeting.Number)
+                if (actionItem.MeetingRaisedAt.Id == actionItem.Meeting.Id)
                 {
                     actionsViewModel.Add(
                         new DocumentActionsViewModel
                         {
                             Title =
                                 "New " + actionItem.Meeting.Group.Name + " Action Item: " + "(" +
-                                actionItem.ActionItem.FormattedNumber +
+                                actionItem.FormattedNumber +
                                 ")",
-                            Strike = actionItem.Status == "Discussed" ? true : false,
-                            Status = actionItem.Status
+                            Strike = actionItem.Status == ActionItemStatus.Discussed,
+                            Status = actionItem.Status.ToString()
                         });
                 }
                 else
@@ -548,7 +541,7 @@ namespace Nato.Cms.App.Web.Controllers
                         {
                             Title =
                                 "Note the status of " + actionItem.Meeting.Group.Name + " Action Item: " + "(" +
-                                actionItem.ActionItem.FormattedNumber +
+                                actionItem.FormattedNumber +
                                 ")",
                         });
                 }
