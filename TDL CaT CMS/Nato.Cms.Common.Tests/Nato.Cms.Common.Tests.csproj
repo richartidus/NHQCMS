@@ -71,7 +71,6 @@
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Extensions\ObjectExtensionsTests.cs" />
-    <Compile Include="Extensions\DateTimeOffsetExtensionsTests.cs" />
     <Compile Include="Helpers\EnumHelper_Tests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="StringExtensions_Tests.cs" />

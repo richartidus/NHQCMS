@@ -66,7 +66,6 @@
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Exceptions\BuilderException.cs" />
-    <Compile Include="Extensions\DateTimeOffsetExtensions.cs" />
     <Compile Include="Extensions\ObjectExtensions.cs" />
     <Compile Include="Helpers\EnumHelper.cs" />
     <Compile Include="Mail\IMailHandler.cs" />
