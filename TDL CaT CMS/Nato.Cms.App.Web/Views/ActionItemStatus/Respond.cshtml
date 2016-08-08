@@ -14,8 +14,8 @@ else
     </div>
 }
 
-<h2>Respond to Action Item @Model.ActionItem.MeetingNumber/@Model.ActionItem.ActionItemNumber</h2>
-@Html.ActionLink("Back", "Index", "ActionItemStatus", new { id = Model.ActionItem.MeetingActionItemRaisedAt.Id }, null)
+<h2>Respond to Action Item @Model.ActionItem.FormattedNumber</h2>
+@Html.ActionLink("Back", "Index", "ActionItemStatus", new { id = Model.ActionItem.MeetingRaisedAtId }, null)
 <table class="table table-bordered">
     <thead>
     <tr class="active">
@@ -29,17 +29,17 @@ else
     </thead>
     <tbody>
     <tr>
-    <td class="col-md-1">@Model.ActionItem.MeetingNumber/@Model.ActionItem.ActionItemNumber</td>
-    <td class="col-md-4">@Model.ActionItem.ActionItemDescription</td>
+    <td class="col-md-1">@Model.ActionItem.FormattedNumber</td>
+    <td class="col-md-4">@Model.ActionItem.Action</td>
     <td class="col-md-1">
         <strong>
-            @if (Model.ActionItem.NationsAndSCs)
+            @*@if (Model.ActionItem.NationsAndSCs)
             {
                 <span>Nations and SCs</span>
             }
             else
-            {
-                foreach (var actionee in Model.ActionItem.IncludedActionees)
+            {*@
+                @foreach (var actionee in Model.ActionItem.IncludedActionees)
                 {
                     if (Model.ActionItem.IncludedActionees.Count() == 1 || actionee == Model.ActionItem.IncludedActionees.Last())
                     {
@@ -50,7 +50,7 @@ else
                         <span>@actionee.Abbreviation, </span>
                     }
                 }
-            }
+            @*}*@
         </strong>
     </td>
     <td class="col-md-1">

@@ -118,6 +118,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatus
             _viewModel.Deadline = _recordActionItem.Deadline.ToString();
             _viewModel.SilentProcedure = _recordActionItem.SilentProcedure;
             _viewModel.Status = _recordActionItem.Status;
+            _viewModel.MeetingRaisedAtId = _recordActionItem.MeetingRaisedAt.Id;
         }
 
         /// <summary>
