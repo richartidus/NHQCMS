@@ -30,6 +30,7 @@ using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -66,7 +67,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service for accessing IMS header logos.
         /// </summary>
-        private IImsHeaderLogoService _imsHeaderLogoService;
+        private readonly IImsHeaderLogoService _imsHeaderLogoService;
+
+        /// <summary>
+        /// Service for interacting with SharePoint files.
+        /// </summary>
+        private readonly IDocumentService _sharePointDocumentService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
@@ -78,6 +84,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="notificationService">Service to use for creating notifications.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
+        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -85,7 +92,8 @@ namespace Nato.Cms.App.Web.Controllers
             IUrlService urlService,
             INotificationService notificationService,
             IImsHeaderLogoService imsHeaderLogoService,
-            IGroupLogoService groupLogoService)
+            IGroupLogoService groupLogoService,
+            IDocumentService sharePointDocumentService)
             : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
@@ -100,6 +108,7 @@ namespace Nato.Cms.App.Web.Controllers
                 PermissionChecker);
             _collaborationMailBuilder = new CollaborationMailSender(notificationService);
             _imsHeaderLogoService = imsHeaderLogoService;
+            _sharePointDocumentService = sharePointDocumentService;
         }
 
         /// <summary>
@@ -253,7 +262,7 @@ namespace Nato.Cms.App.Web.Controllers
             documentPermissionService.RequireViewDocumentPermission(requestedDocument);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
-            var builder = builderFactory.GetBuilder(requestedDocument);
+            var builder = builderFactory.GetBuilder(requestedDocument, _sharePointDocumentService);
             var viewModel = builder.Build(
                 requestedDocument,
                 GetCurrentUser(),
