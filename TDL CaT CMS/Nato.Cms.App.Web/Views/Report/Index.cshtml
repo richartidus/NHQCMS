@@ -2031,34 +2031,6 @@
             });
         });
 
-        function PopulateExistingActionItemsDropdown() {
-            var data = {
-                meetingId: '@Model.MeetingId',
-
-            };
-            $.post('@Url.Action("GetPreviousMeetingActions", "ActionItem")', data, function (response) {
-                if (response === "") {
-                    $('#existingActionItems').hide();
-                    $('#noPreviousMeetingActionsExist').show().append("No previous meeting actions exist");
-                } else {
-                    $('#existingActionItems').show();
-                    $('#noPreviousMeetingActionsExist').hide();
-                    $.each(response, function (key, value) {
-                        var option = $('<option/>')
-                            .val(value.ActionItemId)
-                            .text(value.MeetingNumber + "/" + value.ActionItemNumber + " " + value.ActionDescription)
-                            .data('action', value.ActionDescription)
-                            .data('deadline', value.Deadline)
-                            .data('actionees', value.Nations)
-                            .data('action-item-number', value.ActionItemNumber);
-                        $('#existingActionItems').append(option);
-
-                    });
-                    $('#existingActionItems').trigger('change');
-                };
-            });
-        };
-
         $('#existingActionItems').change(function () {
             var action = $('#existingActionItems :selected').data('action');
             var deadline = $('#existingActionItems :selected').data('deadline');
