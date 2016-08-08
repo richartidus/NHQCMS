@@ -602,7 +602,6 @@
     <Compile Include="Filters\Authorization\RequireMeetingAgendaReleasabilityAttribute.cs" />
     <Compile Include="Filters\TdlCatGroupSideBarAttribute.cs" />
     <Compile Include="Filters\Authorization\ValidateAjaxAntiForgeryTokenAttribute.cs" />
-    <Compile Include="Helpers\AgendaNationsHelper.cs" />
     <Compile Include="Helpers\AntiForgeryHelper.cs" />
     <Compile Include="Helpers\CheckableListTableHelpers.cs" />
     <Compile Include="Helpers\BundleExtensions.cs" />
