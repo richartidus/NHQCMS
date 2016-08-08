@@ -124,29 +124,41 @@ else
                             </strong>
                         </td>
                         <td class="col-md-3">
-                            @if (actionItem.DocumentNames.Any())
-                            {
-                                <ul>
-                                    @foreach (var document in actionItem.DocumentNames)
-                                    {
-                                        if (document.ItemWasAddedAtSelectedOrPreviousMeeting(Model.MeetingBeingViewed))
+                            <ul>
+                                @foreach (var document in actionItem.ResponsesReceived)
+                                {
+                                    <li>
+                                        @if (document.ItemWasAddedAtMeeting(Model.MeetingBeingViewed))
                                         {
-                                            <li>
-                                                @if (document.ItemWasAddedAtMeeting(Model.MeetingBeingViewed))
-                                                {
-                                                    <strong>
-                                                        @Html.ActionLink(document.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = document.Revision.Id, original = false }, null)
-                                                    </strong>
-                                                }
-                                                else
-                                                {
-                                                    @Html.ActionLink(document.Revision.DocumentNumberForRevision, "ViewRevision", "Documents", new { id = document.Revision.Id, original = false }, null)
-                                                }
-                                            </li>
+                                            <strong>
+                                                @Html.ActionLink(
+                                                    document.Revision.DocumentNumberForRevision,
+                                                    "ViewRevision",
+                                                    "Documents",
+                                                    new
+                                                    {
+                                                        id = document.Revision.Id,
+                                                        original = false
+                                                    },
+                                                    null)
+                                            </strong>
                                         }
-                                    }
-                                </ul>
-                            }
+                                        else
+                                        {
+                                            @Html.ActionLink(
+                                                document.Revision.DocumentNumberForRevision,
+                                                "ViewRevision",
+                                                "Documents",
+                                                new
+                                                {
+                                                    id = document.Revision.Id,
+                                                    original = false
+                                                },
+                                                null)
+                                        }
+                                    </li>
+                                }
+                            </ul>
                         </td>
 
                         <td class="col-md-1 text-center">

@@ -279,6 +279,62 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
         }
 
         /// <summary>
+        /// Ensures that <see cref="RecordActionItemStatusViewModelBuilder.Build"/> correctly sets
+        /// <see cref="RecordActionItemStatusViewModel.ResponsesReceived"/> to an empty list if there are no responses.
+        /// </summary>
+        [TestMethod]
+        public void Build_ItemHasNoResponses_NotNull()
+        {
+            var builder = NewValidBuilder();
+
+            // Get a valid item and clear its responses.
+            var actionItem = RecordActionItemModels.GetValidRecordActionItem();
+            actionItem.ActionItemResponses = null;
+
+            // Build the view model using the item created above.
+            var viewModel = builder
+                .SetCurrentUser(UserModels.GetValidUser())
+                .SetRecordActionItem(actionItem)
+                .Build();
+
+            // Assert the response is in the view model.
+            Assert.IsNotNull(viewModel.ResponsesReceived);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="RecordActionItemStatusViewModelBuilder.Build"/> correctly sets
+        /// <see cref="RecordActionItemStatusViewModel.ResponsesReceived"/> if the item has existing responses.
+        /// </summary>
+        [TestMethod]
+        public void Build_ItemHasResponses_SetsResponses()
+        {
+            var builder = NewValidBuilder();
+
+            // Get a valid item and clear its responses so only added test responses are tested.
+            var actionItem = RecordActionItemModels.GetValidRecordActionItem();
+            actionItem.ActionItemResponses = new List<ActionItemResponse>();
+
+            // Create and add the response we expect to be in the model.
+            var expectedResponse = new ActionItemResponse
+            {
+                User = UserModels.GetValidUser(),
+                Revision = RevisionModels.GetValidRevision(),
+                IntroducedAtMeeting = MeetingModels.GetValidMeeting(),
+                RecordActionItem = actionItem
+            };
+            actionItem.ActionItemResponses.Add(expectedResponse);
+
+            // Build the view model using the item created above.
+            var viewModel = builder
+                .SetCurrentUser(UserModels.GetValidUser())
+                .SetRecordActionItem(actionItem)
+                .Build();
+
+            // Assert the response is in the view model.
+            CollectionAssert.Contains(viewModel.ResponsesReceived.ToList(), expectedResponse);
+        }
+
+        /// <summary>
         /// Gets a builder in a valid state to call <see cref="RecordActionItemStatusViewModelBuilder.Build"/>.
         /// </summary>
         /// <returns>Valid builder that has been set up.</returns>

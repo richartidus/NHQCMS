@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
@@ -80,6 +81,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatus
 
             PopulateStandardProperties();
             PopulateActionees();
+            PopulateResponsesReceived();
             PopulateCanRespond();
 
             return _viewModel;
@@ -131,6 +133,22 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatus
             _viewModel.ExemptActionees = _recordActionItem
                 .ExemptActionees
                 .Select(actionee => new ActioneeViewModel(actionee));
+        }
+
+        /// <summary>
+        /// Populates the <see cref="RecordActionItemStatusViewModel.ResponsesReceived"/> property.
+        /// </summary>
+        private void PopulateResponsesReceived()
+        {
+            // If there are no responses (null) set view model to an empty list to prevent null exceptions in loops.
+            if (_recordActionItem.ActionItemResponses == null)
+            {
+                _viewModel.ResponsesReceived = new List<ActionItemResponse>();
+            }
+            else
+            {
+                _viewModel.ResponsesReceived = _recordActionItem.ActionItemResponses;
+            }
         }
 
         /// <summary>
