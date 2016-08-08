@@ -12,6 +12,7 @@ using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 {
@@ -142,7 +143,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                     // Gets a hyperlinked action item number paragraph
                     var actionItemNumber = CreateReferenceParagraph(
                         matchedAI.Element("Reference").Value,
-                        m_unitOfWork.GetRepository<MeetingActionItem>().Get(int.Parse(matchedAI.Element("Id").Value)));
+                        m_unitOfWork.GetRepository<RecordActionItem>().Get(int.Parse(matchedAI.Element("Id").Value)));
 
                     // cellsToAdd.Enqueue(new TableCell(WordprocessingMLHelper.QuickParagraphCreate(matchedAI.Element("Reference").Value)) { TableCellProperties = new TableCellProperties() { TableCellVerticalAlignment = new TableCellVerticalAlignment() { Val = TableVerticalAlignmentValues.Center } } });
                     cellsToAdd.Enqueue(
@@ -291,7 +292,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
         /// <param name="text"></param>
         /// <param name="actionItem"></param>
         /// <returns></returns>
-        private Paragraph CreateReferenceParagraph(string text, MeetingActionItem actionItem)
+        private Paragraph CreateReferenceParagraph(string text, RecordActionItem actionItem)
         {
             var returnValue = default(Paragraph);
 
