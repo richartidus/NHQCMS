@@ -1,0 +1,29 @@
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+
+namespace Nato.Cms.App.Web.Models
+{
+    /// <summary>
+    /// View model to represent an actionee assigned to a <see cref="RecordActionItem"/> with a property on whether
+    /// they are included or not.
+    /// </summary>
+    /// <remarks>
+    /// An actionee is a type of <see cref="DocumentOwner"/>.
+    /// </remarks>
+    public class ActioneeInclusionViewModel : ActioneeViewModel
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ActioneeInclusionViewModel"/> class.
+        /// </summary>
+        /// <param name="actionee">Domain object this view model represents.</param>
+        public ActioneeInclusionViewModel(DocumentOwner actionee)
+            : base(actionee)
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets a value indicating whether the actionee is included or not.
+        /// </summary>
+        public bool IsIncluded { get; set; }
+    }
+}
