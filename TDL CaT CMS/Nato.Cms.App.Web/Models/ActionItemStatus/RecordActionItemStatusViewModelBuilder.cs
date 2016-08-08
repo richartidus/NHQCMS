@@ -133,15 +133,20 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatus
                 .Select(actionee => new ActioneeViewModel(actionee));
         }
 
+        /// <summary>
+        /// Populates the <see cref="RecordActionItemStatusViewModel.CanRespond"/> property.
+        /// </summary>
         private void PopulateCanRespond()
         {
             var canRespond = true;
 
+            // Ensure the item is accepting responses.
             if (_recordActionItem.AcceptingResponses == false)
             {
                 canRespond = false;
             }
 
+            // Ensure the user has the correct permission to respond to the item.
             if (_permissionChecker.HasPermission(
                 _recordActionItem.Meeting.Group.GetAccount(_currentUser),
                 Permission.MeetingsActionItemResponse) == false)
@@ -149,6 +154,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatus
                 canRespond = false;
             }
 
+            // Ensure the user's participating entity is an included actionee.
             if (_recordActionItem.IncludedActionees.Contains(_currentUser.GetParticipatingEntity()) == false)
             {
                 canRespond = false;
