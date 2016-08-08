@@ -1,19 +1,20 @@
-﻿@using Nato.Cms.Domain.Models
-@model IEnumerable<Nato.Cms.Domain.Models.ChangeProposal>
-<table class="table">
+﻿@using Nato.Cms.App.Web.Models.MySubmissions
+@using Nato.Cms.Domain.Models
+@model IEnumerable<MySubmissionsChangeProposalViewModel>
+<table class="table three-column-table">
     <thead>
-    <tr>
-        <th>Number</th>
-        <th>Title</th>
-        <th>CI</th>
-    </tr>
+        <tr>
+            <th>Number</th>
+            <th>Title</th>
+            <th>CI</th>
+        </tr>
     </thead>
 
     <tbody>
 
-    @foreach (var changeProposal in Model)
+    @foreach (var viewModel in Model)
     {
-        foreach (var revision in changeProposal.Revisions)
+        foreach (var revision in viewModel.ChangeProposal.Revisions)
         {
             if (revision.Status == RevisionStatus.ApprovalPending)
             {
@@ -22,7 +23,7 @@
                         @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
                     </td>
                     <td>@revision.Document.Title</td>
-                    <td>@changeProposal.ConfigurationItem.Name</td>
+                    <td>@viewModel.ChangeProposal.ConfigurationItem.Name</td>
                 </tr>
             }
         }

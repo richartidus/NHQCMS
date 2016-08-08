@@ -1,7 +1,8 @@
 ﻿@using Nato.Cms.Domain.Models
-@model IEnumerable<Nato.Cms.Domain.Models.CommentSheet>
+@using Nato.Cms.App.Web.Models.MySubmissions
+@model IEnumerable<MySubmissionsCommentSheetViewModel>
 
-<table class="table">
+<table class="table four-column-table">
     <thead>
         <tr>
             <th>Document</th>
@@ -13,10 +14,10 @@
 
     <tbody>
 
-        @foreach (var commentSheet in Model)
+        @foreach (var viewModel in Model)
         {
-            var recentRevision = commentSheet.GetLatestPublishedRevision();
-            if (recentRevision.Status == RevisionStatus.Approved)
+            var recentRevision = viewModel.CommentSheet.GetLatestPublishedRevision();
+            if (recentRevision != null && recentRevision.Status == RevisionStatus.Approved)
             {
                 <tr>
                     <td>
