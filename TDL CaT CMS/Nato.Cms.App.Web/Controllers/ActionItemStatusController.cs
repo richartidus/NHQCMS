@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Data.Entity.Core;
 using System.Linq;
 using System.Web.Mvc;
-using DelegateDecompiler;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Filters.GroupResolver;
@@ -434,7 +433,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>All Action Items for a given Meeting.</returns>
         private IEnumerable<RecordActionItem> GetAllActionItemsForGivenMeeting(int id)
         {
-            var actionItemsForMeeting = GetRepository<RecordActionItem>().Get().Where(mai => mai.Meeting.Computed().Id == id);
+            var actionItemsForMeeting = GetRepository<RecordActionItem>().Get().Where(mai => mai.Meeting.Id == id);
             return actionItemsForMeeting;
         }
 
