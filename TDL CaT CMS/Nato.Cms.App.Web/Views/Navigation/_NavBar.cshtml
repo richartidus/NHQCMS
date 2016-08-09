@@ -1,5 +1,4 @@
-﻿@using Nato.Cms.Domain.Models
-@model Nato.Cms.App.Web.Models.NavBarModel
+﻿@model Nato.Cms.App.Web.Models.NavBarModel
 
 <nav class="navbar navbar-nato navbar-fixed-top">
     <div class="container-fluid">
@@ -16,21 +15,20 @@
         </div>
         <div id="navbar" class="navbar-collapse collapse">
             <ul class="nav navbar-nav">
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">My Documents <span class="caret"></span></a>
 
-                @if (Model.CurrentUserIsNatoHqStaff)
-                {
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">My Documents <span class="caret"></span></a>
-
-                        <ul class="dropdown-menu scrollable-menu" role="menu">
-                            <li>@Html.ActionLink("Collaborations", "MyCollaborations", "Home", null, null)</li>
+                    <ul class="dropdown-menu scrollable-menu" role="menu">
+                        <li>@Html.ActionLink("Collaborations", "MyCollaborations", "Home", null, null)</li>
+                        @if (Model.CurrentUserIsNatoHqStaff)
+                        {
                             <li>@Html.ActionLink("Draft Submissions", "DraftSubmissions", "Submissions", null, null)</li>
                             <li>@Html.ActionLink("Review Dashboard", "Dashboard", "Review", null, null)</li>
-                            <li class="divider"></li>
-                            <li>@Html.ActionLink("Create Document", "Index", "DocumentGeneration")</li>
-                        </ul>
-                    </li>
-                }
+                        }
+                        <li class="divider"></li>
+                        <li>@Html.ActionLink("Create Document", "Index", "DocumentGeneration")</li>
+                    </ul>
+                </li>
 
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">My Groups <span class="caret"></span></a>
@@ -72,94 +70,9 @@
                     </li>
                 }
             </ul>
-
-            <ul class="nav navbar-nav navbar-right">
-                @{
-                    var alertBadgeClass = string.Empty;
-                    if (Model.UnreadNotifications.Any(notification => notification.Category == Notification.Categories.Action))
-                    {
-                        alertBadgeClass = "nav-notification-alert";
-                    }
-                }
-                <li role="presentation" class="dropdown nav-notification @alertBadgeClass">
-                    <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
-                        <span class="glyphicon glyphicon-flag"></span> @Model.UnreadNotifications.Count(notification => notification.Category == Notification.Categories.Action)
-                    </a>
-                    <ul id="actionNotifications" class="dropdown-menu notificationList" role="menu">
-                        <li role="presentation" class="dropdown-header">New Action Notifications</li>
-                        <li>
-                            <ul class="scrollable-menu notificationItems">
-                                @foreach (var notification in Model.UnreadNotifications.Where(notification => notification.Category == Notification.Categories.Action))
-                                {
-                                    <li>
-                                        <a href="@Url.Action("Open", "Notification", new { id = notification.Id })">
-                                            <span class="glyphicon glyphicon-flag"></span> @notification.Message
-                                        </a>
-                                    </li>
-                                }
-                                @if (Model.UnreadNotifications.Where(notification => notification.Category == Notification.Categories.Action).Any() == false)
-                                {
-                                    <li class="empty">No new notifications.</li>
-                                }
-                            </ul>
-                        </li>
-                        <li class="viewNotifications">@Html.ActionLink("View All Notifications", "Index", "Notification")</li>
-                    </ul>
-                </li>
-
-                @{
-                    var infoBadgeClass = string.Empty;
-                    if (Model.UnreadNotifications.Any(notification => notification.Category == Notification.Categories.Information))
-                    {
-                        infoBadgeClass = "nav-notification-info";
-                    }
-                }
-                <li role="presentation" class="dropdown nav-notification @infoBadgeClass">
-                    <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
-                        <span class="glyphicon glyphicon-info-sign"></span> @Model.UnreadNotifications.Count(notification => notification.Category == Notification.Categories.Information)
-                    </a>
-                    <ul id="informationNotifications" class="dropdown-menu notificationList" role="menu">
-                        <li role="presentation" class="dropdown-header">New Information Notifications</li>
-                        <li>
-                            <ul class="scrollable-menu notificationItems">
-                                @foreach (var notification in Model.UnreadNotifications.Where(notification => notification.Category == Notification.Categories.Information))
-                                {
-                                    <li>
-                                        <a href="@Url.Action("Open", "Notification", new { id = notification.Id })">
-                                            <span class="glyphicon glyphicon-info-sign"></span> @notification.Message
-                                        </a>
-                                    </li>
-                                }
-                                @if (Model.UnreadNotifications.Where(notification => notification.Category == Notification.Categories.Information).Any() == false)
-                                {
-                                    <li role="contentinfo" class="empty">No new notifications.</li>
-                                }
-                            </ul>
-                        </li>
-                        <li class="viewNotifications">@Html.ActionLink("View All Notifications", "Index", "Notification")</li>
-                    </ul>
-                </li>
-
-                <li class="dropdown">
-                    <a class="dropdown-toggle username-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
-                        @User.Identity.Name <span class="caret"></span>
-                    </a>
-                    <ul class="dropdown-menu" role="menu">
-                        <li>@Html.ActionLink("My Notifications", "Index", "Notification")</li>
-                        <li>@Html.ActionLink("My Account", "Details", "User", new { id = Model.CurrentUserId }, null)</li>
-                        <li>@Html.ActionLink("Change Password", "ChangePassword", "User")</li>
-                        <li class="divider"></li>
-                        @using (Html.BeginForm("LogOut", "User", FormMethod.Post, new { id = "logOutForm" }))
-                        {
-                            @Html.AntiForgeryToken()
-                        }
-                        <li>
-                            <a href="javascript:$('#logOutForm').submit()">Log Out</a>
-                        </li>
-                    </ul>
-                </li>
-
-            </ul>
+            <div id="navBarContainer">
+                @{Html.RenderPartial("_Notifications", Model.UnreadNotifications);}
+            </div>
         </div>
     </div>
 </nav>

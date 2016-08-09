@@ -225,6 +225,7 @@
     <Compile Include="Models\McmDocumentViewModel.cs" />
     <Compile Include="Models\MilitaryServiceViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsChangeProposalViewModel.cs" />
+    <Compile Include="Models\NavBarNotificationsViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsCommentSheetViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsDocumentViewModelBase.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsPaperViewModel.cs" />
@@ -569,6 +570,7 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\moment.js" />
     <Content Include="Scripts\moment.min.js" />
+    <Content Include="Scripts\NotificationManager.js" />
     <Content Include="Scripts\UserDetailsFormHandlers\RequestAccessDetailsFormHandler.js" />
     <Content Include="Scripts\Helpers\modalHelpers.js" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
@@ -880,6 +882,7 @@
     <Content Include="Views\Collaboration\_CollaborationHistoryModal.cshtml" />
     <Content Include="Views\Collaboration\CollaborationHistory.cshtml" />
     <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
+    <Content Include="Views\Navigation\_Notifications.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
