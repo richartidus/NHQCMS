@@ -103,11 +103,6 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         public virtual ICollection<ReportAction> ReportActions { get; set; }
 
-        /// <summary>
-        /// When converting from an Agenda to a Meeting, this is populated to keep track.
-        /// </summary>
-        public AgendaItem AgendaItem { get; set; }
-
         public List<RecordActionItem> ActionItems { get; set; }
     }
 }
