@@ -104,6 +104,11 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<ReportAction> ReportActions { get; set; }
 
         /// <summary>
+        /// When converting from an Agenda to a Meeting, this is populated to keep track.
+        /// </summary>
+        public AgendaItem AgendaItem { get; set; }
+
+        /// <summary>
         /// Gets or sets the list of <see cref="RecordActionItems"/> that belong to this agenda item.
         /// </summary>
         public virtual ICollection<RecordActionItem> RecordActionItems { get; set; }
