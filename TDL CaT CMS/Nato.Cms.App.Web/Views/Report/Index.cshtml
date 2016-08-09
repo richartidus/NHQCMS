@@ -1,5 +1,4 @@
-﻿@using Nato.Cms.App.Web.Extensions
-@using Nato.Cms.Domain.Repositories.Constants
+﻿@using Nato.Cms.Domain.Repositories.Constants
 @model Nato.Cms.App.Web.Models.ReportViewModel
 
 @Scripts.Render("~/bundles/jqueryval")
@@ -873,7 +872,6 @@
             GetAgendaReferences();
             GetReportActions();
             CheckAgendaForCurrentlySelectedDeleted();
-            GetActionItems('@Model.MeetingId', id);
             $("#agendaItemFreeText .btn").attr("id", id);
         });
 
@@ -969,7 +967,6 @@
                         DisplayReferences();
                         GetReportActions();
                         EnableActionItems();
-                        GetActionItems('@Model.MeetingId', $('select[id="dropDownAgenda"]').val());
                     } else {
                         var message = "No Agenda Items Found!";
                         AgendaItemsNonexistent(message);
