@@ -156,6 +156,10 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new ScriptBundle("~/bundles/downloadpromptjs")
                 .Include("~/Scripts/bootbox.min.js", "~/Scripts/DownloadPrompt.js"));
+
+            bundles.Add(
+                new ScriptBundle("~/bundles/Notifications")
+                .Include("~/Scripts/NotificationManager.js"));
         }
     }
 }
