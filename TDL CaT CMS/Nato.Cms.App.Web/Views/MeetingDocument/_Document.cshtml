@@ -191,9 +191,9 @@
                             }
                         </li>
                     }
-                    @if (agendaItem.ActionItems.Any())
+                    @if (agendaItem.RecordActionItems.Any())
                     {
-                        foreach (var actionItem in agendaItem.ActionItems)
+                        foreach (var actionItem in agendaItem.RecordActionItems)
                         {
                             if (actionItem.Status == ActionItemStatus.Discussed)
                             {

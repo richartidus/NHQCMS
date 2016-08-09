@@ -103,8 +103,6 @@ namespace Nato.Cms.Domain.Models
         /// </summary>
         public virtual ICollection<ReportAction> ReportActions { get; set; }
 
-        public List<RecordActionItem> ActionItems { get; set; }
-
         /// <summary>
         /// Gets or sets the list of <see cref="RecordActionItems"/> that belong to this agenda item.
         /// </summary>

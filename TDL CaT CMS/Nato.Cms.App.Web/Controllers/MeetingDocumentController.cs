@@ -154,17 +154,6 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult GetRecordOfMeetingDocumentPartial(int id)
         {
             var recordOfMeeting = GetRepository<Report>().Get(r => r.Meeting.Id == id).FirstOrDefault();
-
-            if (recordOfMeeting != null)
-            {
-                recordOfMeeting.ReportSectionHeaders.ToList()
-                    .ForEach(
-                        section => section.ReportAgendaItems.ToList()
-                            .ForEach(
-                                agendaItem => agendaItem.ActionItems = GetRepository<RecordActionItem>()
-                                    .Get(m => m.ReportAgendaItem.Id == agendaItem.Id).ToList()));
-            }
-
             return PartialView("_Document", recordOfMeeting);
         }
 
