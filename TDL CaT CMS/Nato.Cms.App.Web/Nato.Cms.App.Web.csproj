@@ -210,6 +210,8 @@
     <Compile Include="Models\ActionItemStatus\RecordActionItemStatusViewModelBuilder.cs" />
     <Compile Include="Models\ActionItems\NewRecordActionItemViewModel.cs" />
     <Compile Include="Models\ActionItems\NewRecordActionItemViewModelBuilder.cs" />
+    <Compile Include="Models\ActionItems\RecordActionItemPartialItemViewModel.cs" />
+    <Compile Include="Models\ActionItems\RecordActionItemPartialViewModel.cs" />
     <Compile Include="Models\CollaborationSummaryViewModel.cs" />
     <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
