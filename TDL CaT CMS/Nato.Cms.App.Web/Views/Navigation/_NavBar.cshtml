@@ -16,21 +16,20 @@
         </div>
         <div id="navbar" class="navbar-collapse collapse">
             <ul class="nav navbar-nav">
+                <li class="dropdown">
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">My Documents <span class="caret"></span></a>
 
-                @if (Model.CurrentUserIsNatoHqStaff)
-                {
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">My Documents <span class="caret"></span></a>
-
-                        <ul class="dropdown-menu scrollable-menu" role="menu">
-                            <li>@Html.ActionLink("Collaborations", "MyCollaborations", "Home", null, null)</li>
+                    <ul class="dropdown-menu scrollable-menu" role="menu">
+                        <li>@Html.ActionLink("Collaborations", "MyCollaborations", "Home", null, null)</li>
+                        @if (Model.CurrentUserIsNatoHqStaff)
+                        {
                             <li>@Html.ActionLink("Draft Submissions", "DraftSubmissions", "Submissions", null, null)</li>
                             <li>@Html.ActionLink("Review Dashboard", "Dashboard", "Review", null, null)</li>
-                            <li class="divider"></li>
-                            <li>@Html.ActionLink("Create Document", "Index", "DocumentGeneration")</li>
-                        </ul>
-                    </li>
-                }
+                        }
+                        <li class="divider"></li>
+                        <li>@Html.ActionLink("Create Document", "Index", "DocumentGeneration")</li>
+                    </ul>
+                </li>
 
                 <li class="dropdown">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">My Groups <span class="caret"></span></a>
