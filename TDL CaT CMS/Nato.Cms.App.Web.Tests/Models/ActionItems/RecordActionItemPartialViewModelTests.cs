@@ -86,7 +86,8 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
 
             var viewModel = new RecordActionItemPartialViewModel(reportAgendaItemWithActionItems);
 
-            Assert.IsTrue(viewModel.RecordActionItems.Any(a => a.Id == expectedRecordActionItemId));
+            Assert.IsTrue(viewModel.RecordActionItems.Any(recordActionItemPartialItemViewModel =>
+                recordActionItemPartialItemViewModel.Id == expectedRecordActionItemId));
         }
     }
 }
