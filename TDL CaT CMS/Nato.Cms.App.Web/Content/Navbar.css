@@ -60,6 +60,11 @@
         background-color: #337ab7;
     }
 
+    .navbar-nato .dropdown li a:hover {
+        background-color: #337ab7;
+        color: white;
+    }
+
     .navbar-nato .nav-icon {
         font-size: 1.5em;
         vertical-align: middle;
@@ -71,3 +76,7 @@
         margin-left: 16px;
         left: auto;
     }
+
+#navBarContainer{
+    margin-top: -10px;
+}
