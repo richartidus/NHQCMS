@@ -57,12 +57,7 @@
     .navbar-nato .nav > li > a:focus,
     .navbar-nato .nav .open > a {
         color: #FFFFFF;
-        background-color: #0C3A6B;
-        background-image: -moz-linear-gradient(top, #0C3A6B, #07B2EA);
-        background-image: -o-linear-gradient(top, #0C3A6B, #07B2EA);
-        background-image: -webkit-gradient(linear, left top, left bottom, from(#0C3A6B), to(#07B2EA));
-        background-image: -webkit-linear-gradient(top, #0C3A6B, #07B2EA);
-        background-image: linear-gradient(to bottom, #0C3A6B, #07B2EA);
+        background-color: #337ab7;
     }
 
     .navbar-nato .nav-icon {
