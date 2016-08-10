@@ -88,8 +88,8 @@
         }
 
     .navbar-nato .navbar-nav > .nav-notification > a {
-        padding-top: 15px;
-        padding-bottom: 22px;
+        padding-top: 24px;
+        padding-bottom: 23px;
         font-size: 20px;
     }
 
@@ -107,4 +107,9 @@
         background-image: -webkit-gradient(linear, left top, left bottom, from(#0C3A6B), to(#07B2EA));
         background-image: -webkit-linear-gradient(top, #0C3A6B, #07B2EA);
         background-image: linear-gradient(to bottom, #0C3A6B, #07B2EA);
+    }
+
+    .navbar-nato .nav-icon {
+        font-size: 1.5em;
+        vertical-align: middle;
     }
