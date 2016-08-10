@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.Exceptions;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services
 {
@@ -36,8 +36,7 @@ namespace Nato.Cms.Domain.Services
 
             if (activeSymbol.Archived)
             {
-                throw new EntityNotFoundException(
-                    $"Unable to find an unarchived {nameof(OfficeSymbol)} with the ID {id}.");
+                throw new EntityArchivedException(activeSymbol);
             }
 
             return activeSymbol;
