@@ -12,6 +12,10 @@
     margin-bottom: 0;
 }
 
+.navbar-nato .navbar-header {
+    min-height: 73px;
+}
+
     .navbar-nato .navbar-brand {
         padding: 5px;
     }
