@@ -12,6 +12,7 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.MeetingServices.ReportServices.SectionHeaderServices.AgendaItemServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -23,13 +24,25 @@ namespace Nato.Cms.App.Web.Controllers
     public class ReportController : CmsController
     {
         /// <summary>
-        /// Constructor used for changing the repository to that of a mocked repository.
+        /// Service to use when working with <see cref="ReportAgendaItem"/> entities.
         /// </summary>
+        private readonly IReportAgendaItemService _reportAgendaItemService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReportController"/> class.
+        /// </summary>
+        /// <param name="reportAgendaItemService">
+        /// Service to use when working with <see cref="ReportAgendaItem"/> entities.
+        /// </param>
+        /// <param name="logger">Logger to write log messages to.</param>
+        /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         public ReportController(
+            IReportAgendaItemService reportAgendaItemService,
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _reportAgendaItemService = reportAgendaItemService;
         }
 
         /// <summary>
