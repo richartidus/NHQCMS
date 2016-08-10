@@ -71,10 +71,10 @@
     }
 
     .navbar-nato .badge {
-        position: fixed;
+        position: absolute;
         top: 18px;
         margin-left: 16px;
-        left: auto;
+        left: 13px;
     }
 
 #navBarContainer{
