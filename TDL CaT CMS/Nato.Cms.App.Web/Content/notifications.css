@@ -3,31 +3,18 @@
 .notificationList {
     width: 48rem;
     padding: 0;
-    margin-top: 4px !important;
 }
 
-.notificationList > .dropdown-header {
+.notificationList  .dropdown-header {
     font-size: 16px;
     text-align: center;
     padding: 10px;
-    margin-top: -5px;
-    position: fixed;
-    width: 47.8rem;
-    z-index: 2;
-}
-
-.notificationList .dropdown-header + li {
-    margin-top: 35px;
 }
 
 .notificationList .viewNotifications {
     text-align: center;
     list-style: none;
     border-top: 1px solid whitesmoke;
-}
-
-.notificationList .viewNotifications a {
-    padding: 10px;
 }
 
 .notificationItems {
@@ -61,13 +48,13 @@
 
 /* Individual notification list styling. */
 
-#informationNotifications > .dropdown-header {
+#informationNotifications  .dropdown-header {
     color: #fff;
     background-color: #337ab7;
     border-color: #337ab7;
 }
 
-#actionNotifications > .dropdown-header {
+#actionNotifications .dropdown-header {
     color: #fff;
     background-color: #d9534f;
     border-color: #d43f3a;
