@@ -70,7 +70,9 @@
 
     <li class="dropdown">
         <a class="dropdown-toggle username-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
-            @User.Identity.Name <span class="caret"></span>
+            <i class="fa fa-user" aria-hidden="true"></i>
+            @User.Identity.Name
+            <span class="caret"></span>
         </a>
         <ul class="dropdown-menu" role="menu">
             <li>@Html.ActionLink("My Notifications", "Index", "Notification")</li>
