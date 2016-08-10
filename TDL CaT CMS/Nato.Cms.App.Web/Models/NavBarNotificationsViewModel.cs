@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Domain.Models;
+using System.Linq;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -23,6 +24,16 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the unread notifications within the system for a user.
         /// </summary>
         public IEnumerable<Notification> UnreadNotifications { get; set; }
+
+        /// <summary>
+        /// Gets a value indicating whether the model has any unread <see cref="Notification.Categories.Action"/> notifications.
+        /// </summary>
+        public bool HasActionNotifications => UnreadNotifications.Any(notification => notification.Category == Notification.Categories.Action);
+
+        /// <summary>
+        /// Gets a value indicating whether the model has any unread <see cref="Notification.Categories.Information"/> notifications.
+        /// </summary>
+        public bool HasInformationNotifications => UnreadNotifications.Any(notification => notification.Category == Notification.Categories.Information);
 
         /// <summary>
         /// Gets or sets the ID of the current user.
