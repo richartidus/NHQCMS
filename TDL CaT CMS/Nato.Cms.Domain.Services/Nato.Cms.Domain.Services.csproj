@@ -94,6 +94,7 @@
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Exceptions\EntityArchivedException.cs" />
+    <Compile Include="MeetingServices\ReportServices\SectionHeaderServices\AgendaItemServices\ReportAgendaItemService.cs" />
     <Compile Include="RecordActionItemService.cs" />
     <Compile Include="Builders\LogEntryQueryBuilder.cs" />
     <Compile Include="CommunityServices\CommunityService.cs" />
@@ -224,6 +225,7 @@
     <Compile Include="PermissionService\PermissionChecker.cs" />
     <Compile Include="PermissionService\RevisionPermissionService.cs" />
     <Compile Include="PermissionService\Exceptions\BasePermissionException.cs" />
+    <Compile Include="MeetingServices\ReportServices\SectionHeaderServices\AgendaItemServices\IReportAgendaItemService.cs" />
     <Compile Include="RequestAccessService\RequestAccessService.cs" />
     <Compile Include="SharePointServices\Exceptions\DocumentOwnerWebExistsException.cs" />
     <Compile Include="SharePointServices\Exceptions\WebBaseException.cs" />
