@@ -1,31 +1,65 @@
-﻿using System.ComponentModel;
+﻿using System;
+using System.ComponentModel;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.App.Web.Models.ActionItems
 {
+    /// <summary>
+    /// View model for an individual <see cref="RecordActionItem"/> within a
+    /// <see cref="RecordActionItemPartialViewModel"/>.
+    /// </summary>
     public class RecordActionItemPartialItemViewModel
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RecordActionItemPartialItemViewModel"/> class.
+        /// </summary>
+        /// <param name="recordActionItem">Item the view model will represent.</param>
         public RecordActionItemPartialItemViewModel(RecordActionItem recordActionItem)
         {
+            if (recordActionItem == null)
+            {
+                throw new ArgumentNullException(nameof(recordActionItem));
+            }
+
             Id = recordActionItem.Id;
-            Number = recordActionItem.FormattedNumber;
+            FormattedNumber = recordActionItem.FormattedNumber;
             Action = recordActionItem.Action;
             Deadline = recordActionItem.Deadline.ToString();
             SilentProcedure = recordActionItem.SilentProcedure;
             Status = recordActionItem.Status;
         }
 
-        public int Id { get; set; }
+        /// <summary>
+        /// Gets the database ID of the item.
+        /// </summary>
+        public int Id { get; private set; }
 
-        public string Number { get; set; }
+        /// <summary>
+        /// Gets the formatted number for the item.
+        /// </summary>
+        /// <remarks>See <see cref="BaseActionItem.FormattedNumber"/> for format.</remarks>
+        public string FormattedNumber { get; private set; }
 
-        public string Action { get; set; }
+        /// <summary>
+        /// Gets a description of the action to be taken for the item.
+        /// </summary>
+        public string Action { get; private set; }
 
-        public string Deadline { get; set; }
+        /// <summary>
+        /// Gets the deadline for the item.
+        /// </summary>
+        public string Deadline { get; private set; }
 
+        /// <summary>
+        /// Gets a value indicating whether the item is under a silent procedure.
+        /// </summary>
         [DisplayName("Silent Procedure")]
-        public bool SilentProcedure { get; set; }
+        public bool SilentProcedure { get; private set; }
 
-        public Domain.Models.Enums.ActionItemStatus Status { get; set; }
+        /// <summary>
+        /// Gets the current status of the item.
+        /// </summary>
+        public ActionItemStatus Status { get; private set; }
     }
 }
