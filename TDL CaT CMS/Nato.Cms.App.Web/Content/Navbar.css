@@ -12,9 +12,27 @@
     margin-bottom: 0;
 }
 
-.navbar-nato .navbar-header {
-    min-height: 73px;
-}
+    .navbar-nato .navbar-header {
+        min-height: 70px;
+    }
+
+    .navbar-nato .navbar-toggle {
+        border: 2px solid #337ab7;
+        margin-top: 15px
+    }
+
+    .navbar-nato .navbar-toggle .icon-bar {
+        background-color: #337ab7;
+    }
+
+    .navbar-nato .navbar-toggle:hover {
+        border: 2px solid white;
+        background-color: #337ab7 !important;
+    }
+
+    .navbar-nato .navbar-toggle:hover .icon-bar {
+        background-color: white;
+    }
 
     .navbar-nato .navbar-brand {
         padding: 5px;
