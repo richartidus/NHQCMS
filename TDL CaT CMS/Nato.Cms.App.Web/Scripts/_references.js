@@ -11,6 +11,7 @@
 /// <reference path="../content/wysibb/lang/vn.js" />
 /// <reference path="../content/wysibb/preset/phpbb3.js" />
 /// <reference path="agenda/agenda.js" />
+/// <reference path="ajaxpanel.js" />
 /// <reference path="bootbox.min.js" />
 /// <reference path="bootstrap.min.js" />
 /// <reference path="bootstrap-datetimepicker.min.js" />

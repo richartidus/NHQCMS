@@ -160,6 +160,10 @@ namespace Nato.Cms.App.Web
             bundles.Add(
                 new ScriptBundle("~/bundles/AjaxModal").Include(
                     "~/Scripts/AjaxModal.js"));
+
+            bundles.Add(
+                new ScriptBundle("~/bundles/AjaxPanel").Include(
+                    "~/Scripts/AjaxPanel.js"));
         }
     }
 }

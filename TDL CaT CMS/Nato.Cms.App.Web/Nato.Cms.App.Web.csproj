@@ -284,6 +284,7 @@
     <Compile Include="Ninject\SharePointDocumentServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
+    <Content Include="Scripts\AjaxPanel.js" />
     <None Include="Views\Shared\EditorTemplates\ActioneeViewModel.cshtml" />
     <Content Include="Content\bootstrap-datetimepicker.css" />
     <Content Include="Content\bootstrap-datetimepicker.min.css" />
