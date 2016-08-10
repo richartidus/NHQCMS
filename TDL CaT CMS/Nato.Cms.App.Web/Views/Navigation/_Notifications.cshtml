@@ -10,7 +10,7 @@
     }
     <li role="presentation" id="actionsNotificationsContainer" class="dropdown nav-notification @alertBadgeClass">
         <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
-            <span class="glyphicon glyphicon-flag"></span> @Model.UnreadNotifications.Count(notification => notification.Category == Notification.Categories.Action)
+            <i class="fa fa-flag nav-icon" aria-hidden="true"></i> @Model.UnreadNotifications.Count(notification => notification.Category == Notification.Categories.Action)
         </a>
         <ul id="actionNotifications" class="dropdown-menu notificationList" role="menu">
             <li role="presentation" class="dropdown-header">New Action Notifications</li>
@@ -44,7 +44,7 @@
 
     <li role="presentation" id="informationNotificationsContainer" class="dropdown nav-notification @infoBadgeClass">
         <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
-            <span class="glyphicon glyphicon-info-sign"></span> @Model.UnreadNotifications.Count(notification => notification.Category == Notification.Categories.Information)
+            <i class="fa fa-info-circle nav-icon" aria-hidden="true"></i> @Model.UnreadNotifications.Count(notification => notification.Category == Notification.Categories.Information)
         </a>
         <ul id="informationNotifications" class="dropdown-menu notificationList" role="menu">
             <li role="presentation" class="dropdown-header">New Information Notifications</li>
@@ -70,8 +70,8 @@
 
     <li class="dropdown">
         <a class="dropdown-toggle username-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
-            <i class="fa fa-user" aria-hidden="true"></i>
-            @User.Identity.Name
+            <i class="fa fa-user nav-icon" aria-hidden="true"></i>
+            <span class="hidden-md hidden-sm">@User.Identity.Name</span>
             <span class="caret"></span>
         </a>
         <ul class="dropdown-menu" role="menu">
