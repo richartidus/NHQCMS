@@ -3,7 +3,7 @@ using System.ComponentModel;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
-namespace Nato.Cms.App.Web.Models.ActionItemStatus
+namespace Nato.Cms.App.Web.Models.ActionItemStatusList
 {
     /// <summary>
     /// View model for displaying the status of a single <see cref="RecordActionItem"/> in a list.

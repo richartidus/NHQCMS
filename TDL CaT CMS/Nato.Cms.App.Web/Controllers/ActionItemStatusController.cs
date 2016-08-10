@@ -8,7 +8,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.ActionItemStatus;
+using Nato.Cms.App.Web.Models.ActionItemStatusList;
 using Nato.Cms.Common;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;

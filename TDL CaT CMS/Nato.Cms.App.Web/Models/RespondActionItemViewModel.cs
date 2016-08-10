@@ -1,5 +1,5 @@
 ﻿using System.Web.Mvc;
-using Nato.Cms.App.Web.Models.ActionItemStatus;
+using Nato.Cms.App.Web.Models.ActionItemStatusList;
 
 namespace Nato.Cms.App.Web.Models
 {

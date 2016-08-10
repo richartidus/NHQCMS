@@ -8,7 +8,7 @@ using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.PermissionService;
 
-namespace Nato.Cms.App.Web.Models.ActionItemStatus
+namespace Nato.Cms.App.Web.Models.ActionItemStatusList
 {
     /// <summary>
     /// Builder to populate a <see cref="RecordActionItemStatusViewModel"/>.
