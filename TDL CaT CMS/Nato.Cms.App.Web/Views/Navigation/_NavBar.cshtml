@@ -1,78 +1,91 @@
 ﻿@model Nato.Cms.App.Web.Models.NavBarModel
-
 <nav class="navbar navbar-nato navbar-fixed-top">
-    <div class="container-fluid">
-        <div class="navbar-header">
-            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
-                <span class="sr-only">Toggle navigation</span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-                <span class="icon-bar"></span>
-            </button>
-            <a href="@Url.Action("Index", "Home")" class="navbar-brand">
-                <img src="~/Content/img/nato_logo.png" alt="NATO Logo" />
-            </a>
-        </div>
-        <div id="navbar" class="navbar-collapse collapse">
-            <ul class="nav navbar-nav">
-                <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">My Documents <span class="caret"></span></a>
+  <div class="container-fluid">
 
-                    <ul class="dropdown-menu scrollable-menu" role="menu">
-                        <li>@Html.ActionLink("Collaborations", "MyCollaborations", "Home", null, null)</li>
-                        @if (Model.CurrentUserIsNatoHqStaff)
-                        {
-                            <li>@Html.ActionLink("Draft Submissions", "DraftSubmissions", "Submissions", null, null)</li>
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+        <span class="sr-only">Toggle navigation</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+        <a href="@Url.Action("Index", "Home")" class="navbar-brand">
+            <img src="~/Content/img/nato_logo.png" alt="NATO Logo" />
+        </a>
+    </div>
+
+    <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+        <ul class="nav navbar-nav">
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                    <i class="fa fa-file nav-icon" aria-hidden="true"></i>
+                    <span class="hidden-md hidden-sm">My Documents</span>
+                    <span class="caret"></span>
+                </a>
+
+                <ul class="dropdown-menu scrollable-menu" role="menu">
+                    <li>@Html.ActionLink("Collaborations", "MyCollaborations", "Home", null, null)</li>
+                    @if (Model.CurrentUserIsNatoHqStaff)
+                    {
+                        <li>@Html.ActionLink("Draft Submissions", "DraftSubmissions", "Submissions", null, null)</li>
                             <li>@Html.ActionLink("Review Dashboard", "Dashboard", "Review", null, null)</li>
-                        }
-                        <li class="divider"></li>
-                        <li>@Html.ActionLink("Create Document", "Index", "DocumentGeneration")</li>
-                    </ul>
-                </li>
+                    }
+                    <li class="divider"></li>
+                    <li>@Html.ActionLink("Create Document", "Index", "DocumentGeneration")</li>
+                </ul>
+            </li>
 
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                    <i class="fa fa-users nav-icon" aria-hidden="true"></i>
+                    <span class="hidden-md hidden-sm">My Groups</span>
+                    <span class="caret"></span>
+                </a>
+
+                <ul class="dropdown-menu scrollable-menu" role="menu">
+                    @foreach (var group in Model.Groups)
+                    {
+                        <li>@Html.ActionLink(group.Name, "Index", "Group", new { id = group.Id }, null)</li>
+                    }
+                    <li class="divider"></li>
+                    <li>@Html.ActionLink("Add Group", "JoinList", "Group")</li>
+                </ul>
+            </li>
+
+
+            @if (Model.CurrentUserIsSuperUser)
+            {
                 <li class="dropdown">
-                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">My Groups <span class="caret"></span></a>
-
-                    <ul class="dropdown-menu scrollable-menu" role="menu">
-                        @foreach (var group in Model.Groups)
-                        {
-                            <li>@Html.ActionLink(group.Name, "Index", "Group", new { id = group.Id }, null)</li>
-                        }
-                        <li class="divider"></li>
-                        <li>@Html.ActionLink("Add Group", "JoinList", "Group")</li>
+                    <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                        <i class="fa fa-cog nav-icon" aria-hidden="true"></i>
+                        <span class="hidden-md hidden-sm">Administration</span>
+                        <span class="caret"></span>
+                    </a>
+                    <ul class="dropdown-menu" role="menu">
+                        <li>@Html.ActionLink("Classifications", "Index", "Classification")</li>
+                        <li>@Html.ActionLink("Communities", "Index", "Community")</li>
+                        <li>@Html.ActionLink("Global CMS Roles", "Manage", "CmsGlobalRole")</li>
+                        <li>@Html.ActionLink("Groups", "Manage", "Group")</li>
+                        <li>@Html.ActionLink("IMS Header Logos", "Index", "ImsHeaderLogo")</li>
+                        <li>@Html.ActionLink("Logs", "Index", "Logs")</li>
+                        <li>@Html.ActionLink("Military Services", "Index", "MilitaryService")</li>
+                        <li>@Html.ActionLink("Nations", "Index", "Nation")</li>
+                        <li>@Html.ActionLink("NATO Agencies", "Index", "NatoAgency")</li>
+                        <li>@Html.ActionLink("NATO Bodies", "Index", "NatoBody")</li>
+                        <li>@Html.ActionLink("NATO Office Symbols", "Index", "OfficeSymbol")</li>
+                        <li>@Html.ActionLink("NATO Ranks, Titles & Grades", "Index", "NatoRankTitle")</li>
+                        <li>@Html.ActionLink("Permissions Matrix", "GlobalMatrix", "Permission")</li>
+                        <li>@Html.ActionLink("Releasabilities", "Index", "Releasability")</li>
+                        <li>@Html.ActionLink("Support Staff", "Index", "SupportStaff")</li>
+                        <li>@Html.ActionLink("Users", "Index", "User")</li>
+                        <li>@Html.ActionLink("Web Content", "Edit", "Home")</li>
                     </ul>
                 </li>
-
-
-                @if (Model.CurrentUserIsSuperUser)
-                {
-                    <li class="dropdown">
-                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">Administration <span class="caret"></span></a>
-                        <ul class="dropdown-menu" role="menu">
-                            <li>@Html.ActionLink("Classifications", "Index", "Classification")</li>
-                            <li>@Html.ActionLink("Communities", "Index", "Community")</li>
-                            <li>@Html.ActionLink("Global CMS Roles", "Manage", "CmsGlobalRole")</li>
-                            <li>@Html.ActionLink("Groups", "Manage", "Group")</li>
-                            <li>@Html.ActionLink("IMS Header Logos", "Index", "ImsHeaderLogo")</li>
-                            <li>@Html.ActionLink("Logs", "Index", "Logs")</li>
-                            <li>@Html.ActionLink("Military Services", "Index", "MilitaryService")</li>
-                            <li>@Html.ActionLink("Nations", "Index", "Nation")</li>
-                            <li>@Html.ActionLink("NATO Agencies", "Index", "NatoAgency")</li>
-                            <li>@Html.ActionLink("NATO Bodies", "Index", "NatoBody")</li>
-                            <li>@Html.ActionLink("NATO Office Symbols", "Index", "OfficeSymbol")</li>
-                            <li>@Html.ActionLink("NATO Ranks, Titles & Grades", "Index", "NatoRankTitle")</li>
-                            <li>@Html.ActionLink("Permissions Matrix", "GlobalMatrix", "Permission")</li>
-                            <li>@Html.ActionLink("Releasabilities", "Index", "Releasability")</li>
-                            <li>@Html.ActionLink("Support Staff", "Index", "SupportStaff")</li>
-                            <li>@Html.ActionLink("Users", "Index", "User")</li>
-                            <li>@Html.ActionLink("Web Content", "Edit", "Home")</li>
-                        </ul>
-                    </li>
-                }
-            </ul>
-            <div id="navBarContainer">
-                @{Html.RenderPartial("_Notifications", Model.UnreadNotifications);}
-            </div>
+            }
+        </ul>
+        <div id="navBarContainer">
+            @{Html.RenderPartial("_Notifications", Model.UnreadNotifications);}
         </div>
     </div>
+  </div>
 </nav>

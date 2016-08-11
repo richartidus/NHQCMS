@@ -3,19 +3,26 @@
 <ul class="nav navbar-nav navbar-right">
     @{
         var alertBadgeClass = string.Empty;
-        if (Model.UnreadNotifications.Any(notification => notification.Category == Notification.Categories.Action))
+        if (Model.HasActionNotifications)
         {
             alertBadgeClass = "nav-notification-alert";
         }
     }
     <li role="presentation" id="actionsNotificationsContainer" class="dropdown nav-notification @alertBadgeClass">
         <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
-            <span class="glyphicon glyphicon-flag"></span> @Model.UnreadNotifications.Count(notification => notification.Category == Notification.Categories.Action)
+            <i class="fa fa-flag nav-icon" aria-hidden="true"></i>
+            @if (Model.HasActionNotifications)
+            {
+                <span class="badge action-badge hidden-xs">
+                    @Model.UnreadNotifications.Count(notification => notification.Category == Notification.Categories.Action)
+                </span>
+            }
+            <span class="visible-xs-inline-block">Action Notifications</span>
         </a>
         <ul id="actionNotifications" class="dropdown-menu notificationList" role="menu">
-            <li role="presentation" class="dropdown-header">New Action Notifications</li>
             <li>
                 <ul class="scrollable-menu notificationItems">
+                    <li role="presentation" class="dropdown-header hidden-xs">New Action Notifications</li>
                     @foreach (var notification in Model.UnreadNotifications.Where(notification => notification.Category == Notification.Categories.Action))
                     {
                         <li>
@@ -24,7 +31,7 @@
                             </a>
                         </li>
                     }
-                    @if (Model.UnreadNotifications.Where(notification => notification.Category == Notification.Categories.Action).Any() == false)
+                    @if (Model.HasActionNotifications == false)
                     {
                         <li class="empty">No new notifications.</li>
                     }
@@ -44,12 +51,19 @@
 
     <li role="presentation" id="informationNotificationsContainer" class="dropdown nav-notification @infoBadgeClass">
         <a class="dropdown-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
-            <span class="glyphicon glyphicon-info-sign"></span> @Model.UnreadNotifications.Count(notification => notification.Category == Notification.Categories.Information)
+            <i class="fa fa-info-circle nav-icon" aria-hidden="true"></i>
+            @if (Model.HasInformationNotifications)
+            {
+                <span class="badge info-badge hidden-xs">
+                    @Model.UnreadNotifications.Count(notification => notification.Category == Notification.Categories.Information)
+                </span>
+            }
+            <span class="visible-xs-inline-block">Information Notifications</span>
         </a>
         <ul id="informationNotifications" class="dropdown-menu notificationList" role="menu">
-            <li role="presentation" class="dropdown-header">New Information Notifications</li>
             <li>
                 <ul class="scrollable-menu notificationItems">
+                    <li role="presentation" class="dropdown-header hidden-xs">New Information Notifications</li>
                     @foreach (var notification in Model.UnreadNotifications.Where(notification => notification.Category == Notification.Categories.Information))
                     {
                         <li>
@@ -58,7 +72,7 @@
                             </a>
                         </li>
                     }
-                    @if (Model.UnreadNotifications.Where(notification => notification.Category == Notification.Categories.Information).Any() == false)
+                    @if (Model.HasInformationNotifications == false)
                     {
                         <li role="contentinfo" class="empty">No new notifications.</li>
                     }
@@ -70,7 +84,9 @@
 
     <li class="dropdown">
         <a class="dropdown-toggle username-toggle" data-toggle="dropdown" href="#" role="button" aria-expanded="false">
-            @User.Identity.Name <span class="caret"></span>
+            <i class="fa fa-user nav-icon" aria-hidden="true"></i>
+            <span class="hidden-md hidden-sm">@User.Identity.Name</span>
+            <span class="caret"></span>
         </a>
         <ul class="dropdown-menu" role="menu">
             <li>@Html.ActionLink("My Notifications", "Index", "Notification")</li>
