@@ -474,6 +474,10 @@
                 </form>
             </div>
         </div>
+
+        <div id="recordActionItemPanel" class="panel panel-success hide">
+            @* Populated via AJAX once an Agenda Item has been selected. *@
+        </div>
     </div>
 
     <div class="col-md-4 dont-break-out" id="previewWindow">
@@ -868,6 +872,7 @@
         $('select[id="dropDownAgenda"]').change(function () {
             var id = $(this).val();
             $("#updateAgendaItem").data("report-agenda-item-id", id);
+            loadRecordActionItemPanel();
             UpdateEditAgendaItemData();
             GetAgendaReferences();
             GetReportActions();
@@ -967,6 +972,7 @@
                         DisplayReferences();
                         GetReportActions();
                         EnableActionItems();
+                        loadRecordActionItemPanel();
                     } else {
                         var message = "No Agenda Items Found!";
                         AgendaItemsNonexistent(message);
@@ -1791,3 +1797,41 @@
         });
     }());
 </script>
+@section Scripts {
+    @Scripts.Render("~/bundles/AjaxPanel")
+
+    <script type="text/javascript">
+        /// <field name="recordActionItemAjaxPanel" type="Object">AjaxPanel for the Record Action Items panel.</field>
+        var recordActionItemAjaxPanel;
+
+        $(document).ready(function () {
+            // Initialise AjaxPanel for Record Action Items.
+            recordActionItemAjaxPanel = new AjaxPanel($('#recordActionItemPanel'), 'Action Items');
+        });
+
+        function loadRecordActionItemPanel() {
+            /// <summary>Populates the Record Action Items partial panel.</summary>
+
+            // Display the panel and show a processing indicator for the user.
+            recordActionItemAjaxPanel.showPanel();
+            recordActionItemAjaxPanel.setProcessingState();
+
+            var requestData = {
+                // Get the currently selected Agenda Item ID from the dropdown.
+                reportAgendaItemId: $('#dropDownAgenda').val()
+            }
+
+            // Start the AJAX request to update the panel.
+            $.get('@Url.Action("RecordActionItemPanel")', requestData, onLoadRecordActionItemPanelAjaxSuccess);
+        }
+
+        function onLoadRecordActionItemPanelAjaxSuccess(response) {
+            /// <summary>
+            /// Callback method for when the AJAX request for the Record Action Item panel is successful.
+            /// </summary>
+            /// <param name="response" type="String">The data returned from the server.</param>
+
+            recordActionItemAjaxPanel.setPanelHtml(response);
+        }
+    </script>
+}

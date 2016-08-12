@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.ActionItems;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
@@ -78,6 +79,24 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = meetingId
             };
             return View(viewModel);
+        }
+
+        /// <summary>
+        /// Gets the partial panel used to display <see cref="RecordActionItem"/> entities associated with a
+        /// <see cref="ReportAgendaItem"/>.
+        /// </summary>
+        /// <param name="reportAgendaItemId">Data store ID of the <see cref="ReportAgendaItem"/>.</param>
+        /// <returns>
+        /// Populated partial view of <see cref="RecordActionItem"/> for the <see cref="ReportAgendaItem"/>.
+        /// </returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "reportAgendaItemId", GroupIdSource.ReportAgendaItemId)]
+        public PartialViewResult RecordActionItemPanel(int reportAgendaItemId)
+        {
+            var viewModel = new RecordActionItemPartialViewModel(
+                _reportAgendaItemService.GetActiveReportAgendaItem(reportAgendaItemId));
+
+            return PartialView("_RecordActionItemPanelPartial", viewModel);
         }
 
         /////// <summary>

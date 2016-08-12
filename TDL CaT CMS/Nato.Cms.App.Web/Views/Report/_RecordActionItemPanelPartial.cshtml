@@ -1,0 +1,60 @@
+﻿@using Nato.Cms.App.Web.Extensions
+@model Nato.Cms.App.Web.Models.ActionItems.RecordActionItemPartialViewModel
+
+<div class="panel-heading">
+    <h3 class="panel-title">Action Items</h3>
+</div>
+
+@if (Model.RecordActionItems.Any() == false)
+{
+    <div class="panel-body">
+        <p>No action items exist for the selected agenda item.</p>
+    </div>
+}
+else
+{
+    <table class="table table-condensed table-hover table-middle">
+        <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().FormattedNumber)</th>
+            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().Action)</th>
+            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().Deadline)</th>
+            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().SilentProcedure)</th>
+            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().Status)</th>
+            <th></th>
+        </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var recordActionItem in Model.RecordActionItems)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(model => recordActionItem.FormattedNumber)</td>
+                    <td>@Html.DisplayFor(model => recordActionItem.Action)</td>
+                    <td>@Html.DisplayFor(model => recordActionItem.Deadline)</td>
+                    <td>@Html.DisplayFor(model => recordActionItem.SilentProcedure)</td>
+                    <td>@Html.DisplayFor(model => recordActionItem.Status)</td>
+                    <td class="text-right">
+                        @Ajax.ModalLink(
+                            "Update",
+                            "Update Action Item",
+                            "UpdateActionItemModal",
+                            "Report",
+                            new { recordActionItemId = recordActionItem.Id },
+                            new { @class = "btn btn-xs btn-default" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<div class="panel-footer">
+    @Ajax.ModalLink(
+        "Add",
+        "Add Action Item",
+        "NewActionItemModal",
+        "Report",
+        new { agendaItemId = Model.ReportAgendaItemId },
+        new { @class = "btn btn-primary" })
+</div>
