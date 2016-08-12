@@ -94,6 +94,7 @@
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
     <Compile Include="Exceptions\EntityArchivedException.cs" />
+    <Compile Include="MeetingServices\ReportServices\SectionHeaderServices\AgendaItemServices\RecordActionItemServices\IRecordActionItemService.cs" />
     <Compile Include="MeetingServices\ReportServices\SectionHeaderServices\AgendaItemServices\ReportAgendaItemService.cs" />
     <Compile Include="MeetingServices\ReportServices\SectionHeaderServices\AgendaItemServices\RecordActionItemServices\RecordActionItemService.cs" />
     <Compile Include="Builders\LogEntryQueryBuilder.cs" />
