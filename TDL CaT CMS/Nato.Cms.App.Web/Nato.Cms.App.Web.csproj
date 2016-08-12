@@ -234,6 +234,7 @@
     <Compile Include="Models\McmDocumentViewModel.cs" />
     <Compile Include="Models\MilitaryServiceViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsChangeProposalViewModel.cs" />
+    <Compile Include="Models\NavBarNotificationsViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsCommentSheetViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsDocumentViewModelBase.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsPaperViewModel.cs" />
@@ -402,6 +403,7 @@
     <Content Include="Content\DataTables\swf\flashExport.swf" />
     <Content Include="Content\font-awesome.css" />
     <Content Include="Content\font-awesome.min.css" />
+    <Content Include="Content\Navbar.css" />
     <Content Include="Content\notifications.css" />
     <Content Include="Content\themes\base\accordion.css" />
     <Content Include="Content\themes\base\all.css" />
@@ -584,6 +586,7 @@
     <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
     <Content Include="Scripts\moment.js" />
     <Content Include="Scripts\moment.min.js" />
+    <Content Include="Scripts\NotificationManager.js" />
     <Content Include="Scripts\UserDetailsFormHandlers\RequestAccessDetailsFormHandler.js" />
     <Content Include="Scripts\Helpers\modalHelpers.js" />
     <Content Include="Scripts\Editors\ActioneeListEditor.js" />
@@ -891,6 +894,7 @@
     <Content Include="Views\Group\Archive.cshtml" />
     <Content Include="Views\Group\Reinstate.cshtml" />
     <Content Include="Views\Notification\Delete.cshtml" />
+    <Content Include="Views\Navigation\_Notifications.cshtml" />
     <Content Include="Views\Report\_NewRecordActionItemModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModelItem.cshtml" />
