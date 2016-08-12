@@ -99,21 +99,23 @@ namespace Nato.Cms.App.Web.Controllers
             return PartialView("_RecordActionItemPanelPartial", viewModel);
         }
 
-        /////// <summary>
-        /////// Gets the modal contents for creating a new <see cref="ActionItem"/>.
-        /////// </summary>
-        /////// <param name="meetingId">ID of the <see cref="Meeting"/> to raise the <see cref="ActionItem"/> at.</param>
-        /////// <returns>Modal contents with form to create new <see cref="ActionItem"/>.</returns>
-        ////[HttpGet]
-        ////[RequireInGroupWithPermission(Permission.MeetingsManage, "meetingId", GroupIdSource.MeetingId)]
-        ////public PartialViewResult NewActionItemModal(int meetingId)
-        ////{
-        ////    var viewModel = new NewActionItemViewModelBuilder(UnitOfWork)
-        ////        .SetMeeting(UnitOfWork.GetRepository<Meeting>().Get(meetingId))
-        ////        .Build();
+        /// <summary>
+        /// Gets the modal contents for creating a new <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="reportAgendaItemId">
+        /// ID of the <see cref="ReportAgendaItem"/> to raise the <see cref="RecordActionItem"/> against.
+        /// </param>
+        /// <returns>Modal contents with form to create new <see cref="RecordActionItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "reportAgendaItemId", GroupIdSource.ReportAgendaItemId)]
+        public PartialViewResult NewRecordActionItemModal(int reportAgendaItemId)
+        {
+            var viewModel = new NewRecordActionItemViewModelBuilder(UnitOfWork)
+                .SetReportAgendaItem(_reportAgendaItemService.GetActiveReportAgendaItem(reportAgendaItemId))
+                .Build();
 
-        ////    return PartialView("_NewActionItemModal", viewModel);
-        ////}
+            return PartialView("_NewRecordActionItemModal", viewModel);
+        }
 
         /// <summary>
         /// Given an Agenda Item, check if all the child elements have been deleted, and if so
