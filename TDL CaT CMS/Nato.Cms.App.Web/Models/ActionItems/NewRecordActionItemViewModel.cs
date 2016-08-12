@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// Gets or sets the date and time the item must be completed by.
         /// </summary>
         [Required]
-        public DateTime Deadline { get; set; }
+        public DateTimeOffset? Deadline { get; set; }
 
         /// <summary>
         /// Gets or sets a value indicating whether the item is a silent procedure.
