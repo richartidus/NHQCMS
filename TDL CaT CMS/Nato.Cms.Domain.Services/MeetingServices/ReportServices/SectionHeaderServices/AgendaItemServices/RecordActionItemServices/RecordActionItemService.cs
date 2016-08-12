@@ -2,12 +2,12 @@
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.Domain.Services
+namespace Nato.Cms.Domain.Services.MeetingServices.ReportServices.SectionHeaderServices.AgendaItemServices.RecordActionItemServices
 {
     /// <summary>
     /// Service for working with <see cref="RecordActionItem"/>.
     /// </summary>
-    public class RecordActionItemService
+    public class RecordActionItemService : IRecordActionItemService
     {
         /// <summary>
         /// Repository for access to <see cref="RecordActionItem"/> entities.

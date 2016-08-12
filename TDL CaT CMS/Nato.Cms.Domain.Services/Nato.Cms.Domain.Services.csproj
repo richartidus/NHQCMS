@@ -95,7 +95,7 @@
     </Compile>
     <Compile Include="Exceptions\EntityArchivedException.cs" />
     <Compile Include="MeetingServices\ReportServices\SectionHeaderServices\AgendaItemServices\ReportAgendaItemService.cs" />
-    <Compile Include="RecordActionItemService.cs" />
+    <Compile Include="MeetingServices\ReportServices\SectionHeaderServices\AgendaItemServices\RecordActionItemServices\RecordActionItemService.cs" />
     <Compile Include="Builders\LogEntryQueryBuilder.cs" />
     <Compile Include="CommunityServices\CommunityService.cs" />
     <Compile Include="DocConversionService\DocumentConversionService.cs" />

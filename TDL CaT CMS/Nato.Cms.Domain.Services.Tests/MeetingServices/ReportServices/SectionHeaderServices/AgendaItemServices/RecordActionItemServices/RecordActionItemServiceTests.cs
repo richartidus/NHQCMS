@@ -4,9 +4,10 @@ using Moq;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.MeetingServices.ReportServices.SectionHeaderServices.AgendaItemServices.RecordActionItemServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
-namespace Nato.Cms.Domain.Services.Tests
+namespace Nato.Cms.Domain.Services.Tests.MeetingServices.ReportServices.SectionHeaderServices.AgendaItemServices.RecordActionItemServices
 {
     /// <summary>
     /// Unit tests for <see cref="RecordActionItemService"/>.
