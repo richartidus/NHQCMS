@@ -27,7 +27,7 @@
 
         <div class="form-group">
             @Html.LabelFor(model => model.Deadline)
-            @Html.EditorFor(model => model.Deadline, new { HtmlAttributes = new { @class = "form-control" } })
+            @Html.TextBoxFor(model => model.Deadline, new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Deadline)
         </div>
 
@@ -56,14 +56,41 @@
         <button type="submit" class="btn btn-primary">Create</button>
     </div>
 
-    <script type="text/javascript">
-    function rebindValidator() {
-        /// <summary>Rebinds jQuery unobtrusive validation to the form.</summary>
-        /// <remarks>Required to enable client-side validation when the form is re-loaded via AJAX.</remarks>
+    @Styles.Render("~/Content/dateTimePicker")
+    @Scripts.Render("~/bundles/dateTimePicker")
+    @Scripts.Render("~/bundles/jqueryval")
 
-        $.validator.unobtrusive.parse('#@formId');
-    }
+    <script type="text/javascript">
+        $(document).ready(function () {
+            /// <summary>Initialises JS once the DOM is ready.</summary>
+
+            initializeDeadlineDateTimePicker();
+        });
+
+        function initializeDeadlineDateTimePicker() {
+            /// <summary>Initializes a bootstrap DatePicker on the Deadline input.</summary>
+
+            $('#@Html.IdFor(model => model.Deadline)').datetimepicker({
+                format: 'DD/MM/YYYY HH:mm:ss[Z]',
+                sideBySide: true,
+                allowInputToggle: true
+            }).on('dp.change', onDeadlineChange);
+        }
+
+        function onDeadlineChange(changeEvent) {
+            /// <summary>Event handler for when the date / time in the Deadline field is changed.</summary>
+
+            if (changeEvent.oldDate === null) {
+                // If a date was not already set, set it to the end of today.
+                $('#@Html.IdFor(model => model.Deadline)').data('DateTimePicker').date(moment.utc().endOf('day'));
+            }
+        }
+
+        function rebindValidator() {
+            /// <summary>Rebinds jQuery unobtrusive validation to the form.</summary>
+            /// <remarks>Required to enable client-side validation when the form is re-loaded via AJAX.</remarks>
+
+            $.validator.unobtrusive.parse('#@formId');
+        }
     </script>
 }
-
-@Scripts.Render("~/bundles/jqueryval")
