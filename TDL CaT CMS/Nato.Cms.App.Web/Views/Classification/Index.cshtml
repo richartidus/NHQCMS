@@ -4,9 +4,17 @@
     ViewBag.Title = "Classification Management";
 }
 
-<h2>@ViewBag.Title</h2>
+
 <div class="row-fluid">
-    <p>@Html.ActionLink("New...", "New")</p>
+    <h2 class="inline-block">@ViewBag.Title</h2>
+    <div class="pull-right btn-toolbar">
+        <div class="btn-group">
+            @Html.ActionLink("New", "New", null, new { @class = "btn btn-primary" })
+        </div>
+        <div class="btn-group">
+            @Html.ActionLink("View Archived", "Archived", null, new { @class = "btn btn-default" })
+        </div>
+    </div>
 
     <table class="table table-hover table-middle sortable-table">
         <thead>
