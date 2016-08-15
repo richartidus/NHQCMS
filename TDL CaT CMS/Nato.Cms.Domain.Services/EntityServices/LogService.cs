@@ -8,7 +8,7 @@ using Nato.Cms.Domain.Services.Builders;
 using Nato.Cms.Logging;
 using Nato.Cms.Logging.Attributes;
 
-namespace Nato.Cms.Domain.Services.LogServices
+namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Service for working with <see cref="LogEntry"/> entities.

@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Builders.Exceptions;
-using Nato.Cms.Domain.Services.LogServices;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Builders.BuilderQueries

@@ -207,8 +207,8 @@
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoImageException.cs" />
     <Compile Include="ImsHeaderLogoService\ImsHeaderLogoFileSystemService.cs" />
     <Compile Include="ImsHeaderLogoService\NotUniqueException.cs" />
-    <Compile Include="LogServices\ILogEntryQuery.cs" />
-    <Compile Include="LogServices\LogService.cs" />
+    <Compile Include="EntityServices\ILogEntryQuery.cs" />
+    <Compile Include="EntityServices\LogService.cs" />
     <Compile Include="MilitaryServiceServices\MilitaryServiceService.cs" />
     <Compile Include="PermissionService\Documents\BaseDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\CapabilityTeamDocumentPermissionService.cs" />
