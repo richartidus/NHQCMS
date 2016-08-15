@@ -35,18 +35,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Modifies the archive parameter of <see cref="MilitaryService"/>.
-        /// </summary>
-        /// <param name="militaryService">The <see cref="MilitaryService"/> to modify.</param>
-        /// <param name="status">What to set Archive to.</param>
-        private void ModifyArchive(MilitaryService militaryService, bool status)
-        {
-            militaryService.Archived = status;
-            UnitOfWork.GetRepository<MilitaryService>()
-                .Save(militaryService);
-        }
-
-        /// <summary>
         /// Boolean value indicating whether an abbreviation value exists within the database.
         /// </summary>
         /// <param name="militaryServiceToExclude">The military service object to exclude from searching.</param>

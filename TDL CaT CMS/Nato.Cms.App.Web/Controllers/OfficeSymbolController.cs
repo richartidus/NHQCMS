@@ -175,7 +175,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Archived()
         {
             var archivedSymbols = _officeSymbolService
-                .GetInactiveSymbols()
+                .GetArchivedEntities()
                 .Select(archivedSymbol => new OfficeSymbolViewModel(archivedSymbol));
 
             return View(archivedSymbols);

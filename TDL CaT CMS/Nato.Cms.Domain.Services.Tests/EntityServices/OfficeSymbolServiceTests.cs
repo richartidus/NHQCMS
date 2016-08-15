@@ -260,7 +260,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
 
             var officeSymbolService = new OfficeSymbolService(mockUnitOfWork.Object);
 
-            var inactiveSymbols = officeSymbolService.GetInactiveSymbols();
+            var inactiveSymbols = officeSymbolService.GetArchivedEntities();
 
             Assert.IsNotNull(inactiveSymbols.Single(inactiveSymbol => inactiveSymbol == expectedSymbol));
         }

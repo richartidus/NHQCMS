@@ -2,6 +2,7 @@
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Common.Extensions;
+using System.Collections.Generic;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -35,6 +36,15 @@ namespace Nato.Cms.Domain.Services.EntityServices
         public void Archive(T entityToArchive, bool archive = true)
         {
             UnitOfWork.GetRepository<T>().Archive(entityToArchive, archive);
+        }
+
+        /// <summary>
+        /// Get all  entities that are set to archived.
+        /// </summary>
+        /// <returns>All archived entities.</returns>
+        public IEnumerable<T> GetArchivedEntities()
+        {
+            return UnitOfWork.GetRepository<T>().Get(entity => entity.Archived, true);
         }
     }
 }
