@@ -95,7 +95,7 @@
     </Compile>
     <Compile Include="BaseDbEntityService.cs" />
     <Compile Include="Builders\LogEntryQueryBuilder.cs" />
-    <Compile Include="ClassificationServices\ClassificationService.cs" />
+    <Compile Include="EntityServices\ClassificationService.cs" />
     <Compile Include="CommunityServices\CommunityService.cs" />
     <Compile Include="DocConversionService\DocumentConversionService.cs" />
     <Compile Include="DocumentService\CollaborationService.cs" />

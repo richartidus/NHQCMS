@@ -1,8 +1,7 @@
-﻿using System;
-using Nato.Cms.Domain.Models;
+﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.Domain.Services.ClassificationServices
+namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Service for working with <see cref="Classification"/> entities.
