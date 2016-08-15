@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
-            _officeSymbolService = new OfficeSymbolService(GetRepository<OfficeSymbol>());
+            _officeSymbolService = new OfficeSymbolService(UnitOfWork);
         }
 
         /// <summary>

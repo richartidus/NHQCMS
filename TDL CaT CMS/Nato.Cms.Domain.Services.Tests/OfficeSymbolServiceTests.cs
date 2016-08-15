@@ -8,6 +8,7 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -24,13 +25,17 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void Save_ValidService_Saves()
         {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
             var mockRepository = new Mock<GenericRepository<OfficeSymbol>>();
-            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+
+            var officeSymbolService = new OfficeSymbolService(mockUnitOfWork.Object);
             var officeSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
 
             officeSymbolService.Save(officeSymbol);
 
-            mockRepository.Verify(repository => repository.Save(officeSymbol), Times.Once);
+            mockRepository.Verify(repo => repo.Save(officeSymbol), Times.Once);
         }
 
         /// <summary>
@@ -40,9 +45,13 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void Save_DuplicateName_Throws()
         {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
             var existingSymbols = new[] { OfficeSymbolModels.GetValidOfficeSymbol() };
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(existingSymbols);
-            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+
+            var officeSymbolService = new OfficeSymbolService(mockUnitOfWork.Object);
 
             // Need to use a different ID (duplicate name is allowed if same object).
             var officeSymbol = OfficeSymbolModels.GetValidOfficeSymbol(2);
@@ -66,10 +75,13 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void Save_DuplicateNameOnSameId_Allowed()
         {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
             var existingSymbols = new[] { OfficeSymbolModels.GetValidOfficeSymbol() };
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(existingSymbols);
 
-            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+
+            var officeSymbolService = new OfficeSymbolService(mockUnitOfWork.Object);
             var officeSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
 
             officeSymbolService.Save(officeSymbol);
@@ -83,11 +95,15 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void Save_DuplicateNameOnArchived_Throws()
         {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
             var archivedSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
             archivedSymbol.Archived = true;
             var existingSymbols = new[] { archivedSymbol };
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(existingSymbols);
-            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+
+            var officeSymbolService = new OfficeSymbolService(mockUnitOfWork.Object);
 
             // Need to use a different ID (duplicate name is allowed if same object).
             var officeSymbol = OfficeSymbolModels.GetValidOfficeSymbol(2);
@@ -110,10 +126,14 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void Archive_GivenTrueArchive_Archives()
         {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
             var unarchivedSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
             var existingSymbols = new[] { unarchivedSymbol };
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(existingSymbols);
-            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+
+            var officeSymbolService = new OfficeSymbolService(mockUnitOfWork.Object);
 
             officeSymbolService.Archive(unarchivedSymbol);
 
@@ -126,10 +146,14 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void Archive_GivenFalseArchive_Unarchives()
         {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
             var unarchivedSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
             var existingSymbols = new[] { unarchivedSymbol };
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(existingSymbols);
-            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+
+            var officeSymbolService = new OfficeSymbolService(mockUnitOfWork.Object);
 
             officeSymbolService.Archive(unarchivedSymbol, false);
 
@@ -143,10 +167,14 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void GetActiveSymbol_ActiveId_Returns()
         {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
             var expectedSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
             var sampleSymbols = new[] { expectedSymbol };
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(sampleSymbols);
-            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+
+            var officeSymbolService = new OfficeSymbolService(mockUnitOfWork.Object);
 
             var officeSymbol = officeSymbolService.GetActiveSymbol(expectedSymbol.Id);
 
@@ -160,11 +188,15 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void GetActiveSymbol_InactiveId_Throws()
         {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
             var inactiveSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
             inactiveSymbol.Archived = true;
             var sampleSymbols = new[] { inactiveSymbol };
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(sampleSymbols);
-            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+
+            var officeSymbolService = new OfficeSymbolService(mockUnitOfWork.Object);
 
             try
             {
@@ -189,7 +221,11 @@ namespace Nato.Cms.Domain.Services.Tests
             const int nonExistentId = 1234;
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(
                 new List<OfficeSymbol>());
-            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+            var mockUnitOfwork = new Mock<UnitOfWork>();
+
+            mockUnitOfwork.RegisterMockRepository(mockRepository.Object);
+
+            var officeSymbolService = new OfficeSymbolService(mockUnitOfwork.Object);
 
             try
             {
@@ -209,6 +245,7 @@ namespace Nato.Cms.Domain.Services.Tests
         [TestMethod]
         public void GetInactiveSymbols_ReturnsArchivedOnly()
         {
+            var mockUnitOfWork = new Mock<UnitOfWork>();
             var expectedSymbol = OfficeSymbolModels.GetValidOfficeSymbol(10);
             expectedSymbol.Archived = true;
             var sampleSymbols = new[]
@@ -217,7 +254,10 @@ namespace Nato.Cms.Domain.Services.Tests
                 expectedSymbol
             };
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(sampleSymbols);
-            var officeSymbolService = new OfficeSymbolService(mockRepository.Object);
+
+            mockUnitOfWork.RegisterMockRepository(mockRepository.Object);
+
+            var officeSymbolService = new OfficeSymbolService(mockUnitOfWork.Object);
 
             var inactiveSymbols = officeSymbolService.GetInactiveSymbols();
 

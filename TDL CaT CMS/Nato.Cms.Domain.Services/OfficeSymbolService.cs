@@ -9,21 +9,22 @@ namespace Nato.Cms.Domain.Services
     /// <summary>
     /// Service for working with instances of <see cref="OfficeSymbol"/>.
     /// </summary>
-    public class OfficeSymbolService
+    public class OfficeSymbolService : BaseDbEntityService<OfficeSymbol>
     {
-        /// <summary>
-        /// Repository to use for data access of <see cref="OfficeSymbol"/>.
-        /// </summary>
-        private readonly GenericRepository<OfficeSymbol> _officeSymbolRepository;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="OfficeSymbolService"/> class.
         /// </summary>
-        /// <param name="officeSymbolRepository">Repository to use for data access of <see cref="OfficeSymbol"/>.</param>
-        public OfficeSymbolService(GenericRepository<OfficeSymbol> officeSymbolRepository)
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        public OfficeSymbolService(UnitOfWork unitOfWork)
+            : base(unitOfWork)
         {
-            _officeSymbolRepository = officeSymbolRepository;
         }
+
+        /// <summary>
+        /// Gets the repository to use for data access of <see cref="OfficeSymbol"/>.
+        /// </summary>
+        private GenericRepository<OfficeSymbol> OfficeSymbolRepository => UnitOfWork.GetRepository<OfficeSymbol>();
 
         /// <summary>
         /// Gets an active (unarchived) <see cref="OfficeSymbol"/> from the repository.
@@ -32,7 +33,7 @@ namespace Nato.Cms.Domain.Services
         /// <returns>Retrieved symbol.</returns>
         public OfficeSymbol GetActiveSymbol(int id)
         {
-            var activeSymbol = _officeSymbolRepository.Get(id);
+            var activeSymbol = OfficeSymbolRepository.Get(id);
 
             if (activeSymbol.Archived)
             {
@@ -50,7 +51,7 @@ namespace Nato.Cms.Domain.Services
         /// <returns>All archived symbols.</returns>
         public IEnumerable<OfficeSymbol> GetInactiveSymbols()
         {
-            return _officeSymbolRepository.Get(officeSymbol => officeSymbol.Archived, true);
+            return OfficeSymbolRepository.Get(officeSymbol => officeSymbol.Archived, true);
         }
 
         /// <summary>
@@ -60,17 +61,7 @@ namespace Nato.Cms.Domain.Services
         public void Save(OfficeSymbol officeSymbol)
         {
             ValidateModel(officeSymbol);
-            _officeSymbolRepository.Save(officeSymbol);
-        }
-
-        /// <summary>
-        /// Archives an <see cref="OfficeSymbol"/>.
-        /// </summary>
-        /// <param name="officeSymbol">The office symbol to archive.</param>
-        /// <param name="archive">True to archive, false to unarchive.</param>
-        public void Archive(OfficeSymbol officeSymbol, bool archive = true)
-        {
-            _officeSymbolRepository.Archive(officeSymbol, archive);
+            OfficeSymbolRepository.Save(officeSymbol);
         }
 
         /// <summary>
@@ -100,7 +91,7 @@ namespace Nato.Cms.Domain.Services
         /// <returns>True if there is already a usage of the name, false otherwise.</returns>
         private bool DuplicateExists(OfficeSymbol modifiedSymbol)
         {
-            return _officeSymbolRepository
+            return OfficeSymbolRepository
                 .Get(
                     existingSymbol => existingSymbol.Id != modifiedSymbol.Id && existingSymbol.Name == modifiedSymbol.Name,
                     true)
