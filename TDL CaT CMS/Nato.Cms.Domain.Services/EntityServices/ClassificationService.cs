@@ -14,7 +14,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// </summary>
         /// <param name="unitOfWork">Unit of work, for interaction with the database.</param>
         public ClassificationService(UnitOfWork unitOfWork)
-            : base (unitOfWork)
+            : base(unitOfWork)
         {
         }
     }
