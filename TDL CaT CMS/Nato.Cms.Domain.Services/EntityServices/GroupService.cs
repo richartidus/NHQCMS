@@ -4,7 +4,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.Domain.Services.GroupServices
+namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Service for the interaction with <see cref="Group"/> entities.

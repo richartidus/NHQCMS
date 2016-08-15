@@ -199,7 +199,7 @@
     <Compile Include="Exceptions\ModelInvalidException.cs" />
     <Compile Include="GroupLogoService\GroupLogoFileSystemService.cs" />
     <Compile Include="GroupLogoService\IGroupLogoService.cs" />
-    <Compile Include="GroupServices\GroupService.cs" />
+    <Compile Include="EntityServices\GroupService.cs" />
     <Compile Include="ICollaborationMailSender.cs" />
     <Compile Include="ImsHeaderLogoService\FileSystem.cs" />
     <Compile Include="ImsHeaderLogoService\IFileSystem.cs" />
