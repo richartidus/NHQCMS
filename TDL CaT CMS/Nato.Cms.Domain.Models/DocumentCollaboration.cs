@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using Nato.Cms.Common;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models
 {
@@ -15,7 +17,8 @@ namespace Nato.Cms.Domain.Models
         /// <param name="revision">Revision of document to be collaborated on</param>
         public DocumentCollaboration(DateTime endDate, Revision revision)
         {
-            TargetEndDate = endDate;
+            StartDate = DateTime.UtcNow;
+            TargetEndDate = endDate.ToEndOfDay();
             Revision = revision;
             Collaborators = new List<Collaborator>();
         }
@@ -28,6 +31,11 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
+        /// Gets the date when collaboration is intended to start.
+        /// </summary>
+        public DateTime StartDate { get; private set; }
+
+        /// <summary>
         /// Gets the date when collaboration is intended to end
         /// </summary>
         public DateTime TargetEndDate { get; private set; }
@@ -36,6 +44,23 @@ namespace Nato.Cms.Domain.Models
         /// Gets or sets the date when collaboration ends
         /// </summary>
         public DateTime? EndDate { get; set; }
+
+        /// <summary>
+        /// Gets the status of the collaboration.
+        /// </summary>
+        public DocumentCollaborationStatus Status
+        {
+            get
+            {
+                var status = DocumentCollaborationStatus.Open;
+                if (EndDate != null || TargetEndDate <= DateTime.UtcNow)
+                {
+                    status = DocumentCollaborationStatus.Closed;
+                }
+
+                return status;
+            }
+        }
 
         /// <summary>
         /// Gets the revision of the document being collaborated on.

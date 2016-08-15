@@ -2,7 +2,7 @@
 @using Nato.Cms.App.Web.Models.Documents
 @using Nato.Cms.App.Web.Models.Documents.Enums
 @using Nato.Cms.Domain.Models
-@model Nato.Cms.App.Web.Models.Documents.DocumentsDraftViewModel
+@model DocumentsDraftViewModel
 
 <div class="panel panel-primary">
     <div class="panel-heading">
@@ -137,22 +137,42 @@
         {
             <button id="stopCollaboration-button" class="btn btn-default">Stop Collaboration</button>
         }
+        @if (Model.DraftButtons.HasFlag(DocumentDraftButtons.CollaborationHistory))
+        {
+            <a class="btn btn-default" id="collaborationHistory-button">Collaboration History</a>
+        }
 
     </div>
 </div>
 
 <div id="collaborationModal-Target"></div>
+@{ Html.RenderPartial("~/Views/Collaboration/_CollaborationHistoryModal.cshtml", Model.CollaborationHistory);}
 
 @Scripts.Render("~/bundles/jqueryajax")
 @Scripts.Render("~/bundles/downloadpromptjs")
+@Scripts.Render("~/bundles/DataTables-Basic")
+
 <script type="text/javascript">
 
     $(function () {
 
-        @if (Model.CheckedOutTo != null)
+    @if (Model.CheckedOutTo != null)
         {
             @:$(".btn-view-draft").DownloadPrompt();
         }
+
+        $("#collaborationHistory-table").dataTable({
+            paging: false,
+            searching: false,
+            "order": [[ 1, "asc" ]],
+            columnDefs: [
+                { "targets": "dt-no-sort", "orderable": false }
+            ]
+        });
+
+        $("#collaborationHistory-button").click(function () {
+            $("#collaborationHistory-modal").modal();
+        });
 
         $("#startCollaboration-button").click(function() {
             $("#collaborationModal-Target").load(encodeURI("@Url.Action("Start", "Collaboration", new { id = Model.DocumentId })"), function() {
@@ -165,7 +185,6 @@
                 $("#stopCollaboration-modal").modal("show");
                 });
             });
-
         });
 
     $("#PublishButton").click(function(event) {

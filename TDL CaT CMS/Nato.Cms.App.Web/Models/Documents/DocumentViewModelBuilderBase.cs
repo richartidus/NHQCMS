@@ -16,6 +16,7 @@ using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using CmsUser = Nato.Cms.Domain.Models.User;
 using SharePointFile = Microsoft.SharePoint.Client.File;
+using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -176,10 +177,7 @@ namespace Nato.Cms.App.Web.Models.Documents
                 SharePointFileExists = SharePointDraftExists()
             };
 
-            if (draftRevision.Status == RevisionStatus.UnderCollaboration)
-            {
-                AddCollaboratorDataToViewModel(draftRevision, draftViewModel);
-            }
+            AddCollaboratorDataToViewModel(draftRevision, draftViewModel);
 
             if (SharePointDraftExists())
             {
@@ -268,6 +266,8 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             var buttonsToShow = default(DocumentDraftButtons);
 
+            buttonsToShow |= GetViewCollaborationButtons(draftRevision);
+
             if (draftRevision.Status != RevisionStatus.UnderCollaboration)
             {
                 buttonsToShow |= GetDraftNotCollaboratingButtons(draftRevision);
@@ -297,6 +297,26 @@ namespace Nato.Cms.App.Web.Models.Documents
             else
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.RequestPublish);
+            }
+
+            return buttonsToShow;
+        }
+
+        /// <summary>
+        /// Gets the draft button to show if a document has a collaboration history.
+        /// </summary>
+        /// <param name="draftRevision">The draft revision to get the button of.</param>
+        /// <returns>Button to show if a document has a collaboration history.</returns>
+        private DocumentDraftButtons GetViewCollaborationButtons(Revision draftRevision)
+        {
+            var buttonsToShow = DocumentDraftButtons.None;
+            if (draftRevision.Collaborations.Any())
+            {
+                // Do not show the button if it is the first collaboration, and is open.
+                if (draftRevision.Collaborations.First().Status == DocumentCollaborationStatus.Closed)
+                {
+                    buttonsToShow |= DocumentDraftButtons.CollaborationHistory;
+                }
             }
 
             return buttonsToShow;
@@ -493,26 +513,31 @@ namespace Nato.Cms.App.Web.Models.Documents
 
         private void AddCollaboratorDataToViewModel(Revision draftRevision, DocumentsDraftViewModel draftViewModel)
         {
-            var collaboration = draftRevision.ActiveCollaboration;
+            var previousCollaborations = new List<DocumentCollaboration>(draftRevision.Collaborations);
 
-            draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
-
-            foreach (var collaborator in collaboration.Collaborators)
+            if (draftRevision.Status == RevisionStatus.UnderCollaboration)
             {
-                draftViewModel.Collaborators.Add(
-                    new CollaboratorViewModel()
-                    {
-                        UserId = collaborator.User.Id,
-                        DisplayName =
-                            string.Format(
-                                "{0} {1} {2}, {3}",
-                                collaborator.User.NatoRankTitle.Name,
-                                collaborator.User.FirstName,
-                                collaborator.User.LastName,
-                                collaborator.User.Nationality.Abbreviation),
-                        CollaborationRight = collaborator.CollaborationRight
-                    });
+                var collaboration = draftRevision.ActiveCollaboration;
+
+                draftViewModel.CollaborationTargetEndDate = collaboration.TargetEndDate;
+
+                foreach (var collaborator in collaboration.Collaborators)
+                {
+                    var collaborationUser = collaborator.User;
+                    draftViewModel.Collaborators.Add(
+                        new CollaboratorViewModel()
+                        {
+                            UserId = collaborationUser.Id,
+                            DisplayName = collaborationUser.DisplayName,
+                            CollaborationRight = collaborator.CollaborationRight
+                        });
+                }
+
+                // Remove the currently open collaboration, as it is not part of the history.
+                previousCollaborations.Remove(draftRevision.ActiveCollaboration);
             }
+
+            draftViewModel.CollaborationHistory = new CollaborationHistoryViewModel(previousCollaborations);
         }
 
         private void AddUserInformationToViewModel()

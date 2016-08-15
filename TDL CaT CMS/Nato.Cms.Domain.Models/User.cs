@@ -238,6 +238,11 @@ namespace Nato.Cms.Domain.Models
         public string FullName => $"{FirstName} {LastName}";
 
         /// <summary>
+        /// Gets the users display name.
+        /// </summary>
+        public string DisplayName => $"{NatoRankTitle?.Name} {FirstName} {LastName}, {Nationality.Abbreviation}";
+
+        /// <summary>
         /// Gets or sets the status the user belongs to.
         /// </summary>
         public Statuses Status { get; set; }

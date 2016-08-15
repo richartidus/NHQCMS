@@ -205,6 +205,7 @@
     <Compile Include="Models\Ac322ViewModel.cs" />
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
+    <Compile Include="Models\CollaborationHistoryViewModel.cs" />
     <Compile Include="Models\CollaborationSummaryViewModel.cs" />
     <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
@@ -834,7 +835,7 @@
     <Content Include="Views\DocumentGeneration\_NewNhqc3sDocumentPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewPresentationPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewWorkingPaperPartial.cshtml" />
-    <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_CollaborationMessagesPanel.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NewCollaborationMessageModal.cshtml" />
     <Content Include="Views\Documents\StandardImsDocument.cshtml" />
     <Content Include="Views\Documents\Paper.cshtml" />
@@ -879,6 +880,9 @@
     <Content Include="Views\Group\Archive.cshtml" />
     <Content Include="Views\Group\Reinstate.cshtml" />
     <Content Include="Views\Notification\Delete.cshtml" />
+    <Content Include="Views\Collaboration\_CollaborationHistoryModal.cshtml" />
+    <Content Include="Views\Collaboration\CollaborationHistory.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
     <Content Include="Views\Navigation\_Notifications.cshtml" />
   </ItemGroup>
   <ItemGroup>
