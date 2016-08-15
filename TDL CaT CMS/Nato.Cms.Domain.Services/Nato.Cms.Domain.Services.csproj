@@ -195,6 +195,7 @@
     <Compile Include="DocumentService\TemplateCreators\ITemplateCreator.cs" />
     <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
     <Compile Include="DocumentService\TemplateCreators\TemplateCreatorBase.cs" />
+    <Compile Include="EntityServices\OfficeSymbolService.cs" />
     <Compile Include="Exceptions\ModelInvalidException.cs" />
     <Compile Include="GroupLogoService\GroupLogoFileSystemService.cs" />
     <Compile Include="GroupLogoService\IGroupLogoService.cs" />
@@ -209,7 +210,6 @@
     <Compile Include="LogServices\ILogEntryQuery.cs" />
     <Compile Include="LogServices\LogService.cs" />
     <Compile Include="MilitaryServiceServices\MilitaryServiceService.cs" />
-    <Compile Include="OfficeSymbolService.cs" />
     <Compile Include="PermissionService\Documents\BaseDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\CapabilityTeamDocumentPermissionService.cs" />
     <Compile Include="PermissionService\Documents\DocumentPermissionServiceFactory.cs" />
