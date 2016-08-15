@@ -3,7 +3,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 
-namespace Nato.Cms.Domain.Services.Tests.ClassificationServices
+namespace Nato.Cms.Domain.Services.Tests.EntityServices
 {
     /// <summary>
     /// Tests for the <see cref="ClassificationService"/> class.

@@ -9,7 +9,7 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.Exceptions;
 
-namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceServices
+namespace Nato.Cms.Domain.Services.Tests.EntityServices
 {
     /// <summary>
     /// Tests for the <see cref="MilitaryServiceServiceTests"/> class.

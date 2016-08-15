@@ -10,7 +10,7 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
-namespace Nato.Cms.Domain.Services.Tests.GroupServices
+namespace Nato.Cms.Domain.Services.Tests.EntityServices
 {
     /// <summary>
     /// Tests for the <see cref="GroupService"/> class.

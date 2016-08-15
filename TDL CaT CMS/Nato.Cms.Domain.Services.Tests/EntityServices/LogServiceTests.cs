@@ -12,7 +12,7 @@ using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 
-namespace Nato.Cms.Domain.Services.Tests.LogServices
+namespace Nato.Cms.Domain.Services.Tests.EntityServices
 {
     /// <summary>
     /// Tests for the <see cref="LogService"/> class.

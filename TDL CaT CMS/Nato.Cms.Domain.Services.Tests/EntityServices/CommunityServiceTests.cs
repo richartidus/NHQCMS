@@ -10,7 +10,7 @@ using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
-namespace Nato.Cms.Domain.Services.Tests.CommunityServices
+namespace Nato.Cms.Domain.Services.Tests.EntityServices
 {
     /// <summary>
     /// Test class for the <see cref="CommunityService"/> class.

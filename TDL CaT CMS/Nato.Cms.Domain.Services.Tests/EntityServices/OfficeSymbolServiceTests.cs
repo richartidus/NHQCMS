@@ -11,7 +11,7 @@ using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 
-namespace Nato.Cms.Domain.Services.Tests
+namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Tests for the <see cref="OfficeSymbolService"/> class.
