@@ -1,10 +1,10 @@
-﻿using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.Exceptions;
-using Nato.Cms.Domain.Models;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.Exceptions;
 
-namespace Nato.Cms.Domain.Services.MilitaryServiceServices
+namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Service for the interaction with a <see cref="MilitaryService"/> entity.
