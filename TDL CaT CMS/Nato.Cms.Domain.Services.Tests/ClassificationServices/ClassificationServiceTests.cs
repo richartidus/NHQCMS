@@ -1,7 +1,7 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.ClassificationServices;
+using Nato.Cms.Domain.Services.EntityServices;
 
 namespace Nato.Cms.Domain.Services.Tests.ClassificationServices
 {

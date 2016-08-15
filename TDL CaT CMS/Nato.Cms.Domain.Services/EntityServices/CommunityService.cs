@@ -5,7 +5,7 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.Domain.Services.CommunityServices
+namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
     /// Service for the interaction with a <see cref="CommunityService"/> entity.
