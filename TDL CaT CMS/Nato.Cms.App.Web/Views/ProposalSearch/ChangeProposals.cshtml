@@ -140,19 +140,36 @@
                     columns: [
                         {
                             "data": "ChangeProposalNumber",
+                            "width": "26%",
                             "render": renderHyperLink
                         },
-                        { "data": "Title" },
+                        {
+                            "data": "Title",
+                            "width": "26%"
+                        },
                         {
                             "data": "DateSubmitted",
+                            "width": "10%",
                             "render": function(data) {
                                 return moment(data).format("DD/MM/YYYY");
                             }
                         },
-                        { "data": "SubmittingNation" },
-                        { "data": "MeetingNumber" },
-                        { "data": "Classification" },
-                        { "data": "Section" }
+                        {
+                            "data": "SubmittingNation",
+                            "width": "8%"
+                        },
+                        {
+                            "data": "MeetingNumber",
+                            "width": "8%"
+                        },
+                        {
+                            "data": "Classification",
+                            "width": "15%"
+                        },
+                        {
+                            "data": "Section",
+                            "width": "8%"
+                        }
                     ],
                     deferRender: true,
                     order: []
