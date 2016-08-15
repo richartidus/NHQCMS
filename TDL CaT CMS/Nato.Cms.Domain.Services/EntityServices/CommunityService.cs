@@ -10,25 +10,15 @@ namespace Nato.Cms.Domain.Services.EntityServices
     /// <summary>
     /// Service for the interaction with a <see cref="CommunityService"/> entity.
     /// </summary>
-    public class CommunityService
+    public class CommunityService : BaseDbEntityService<Community>
     {
-        /// <summary>
-        /// Unit of work for interaction with the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
         /// <summary>
         /// Initializes a new instance of the <see cref="CommunityService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public CommunityService(UnitOfWork unitOfWork)
+            : base(unitOfWork)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), "Unit Of Work cannot be null.");
-            }
-
-            _unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -38,7 +28,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         public void SaveCommunity(Community community)
         {
             ValidateCommunityModel(community);
-            _unitOfWork.GetRepository<Community>().Save(community);
+            UnitOfWork.GetRepository<Community>().Save(community);
         }
 
         /// <summary>
@@ -48,7 +38,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>Boolean value indicating whether a name exists within the database.</returns>
         private bool NameExists(Community communityToExclude)
         {
-            return _unitOfWork.GetRepository<Community>()
+            return UnitOfWork.GetRepository<Community>()
                 .Get(community => community.Name.ToLower() == communityToExclude.Name.ToLower())
                 .Any(community => community.Id != communityToExclude.Id);
         }
@@ -60,7 +50,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>Boolean value indicating whether a community with the abbreviation exists within the database.</returns>
         private bool AbbreviationExists(Community communityToExclude)
         {
-            return _unitOfWork.GetRepository<Community>()
+            return UnitOfWork.GetRepository<Community>()
                 .Get(community => community.Abbreviation.ToLower() == communityToExclude.Abbreviation.ToLower())
                 .Any(community => community.Id != communityToExclude.Id);
         }

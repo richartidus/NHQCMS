@@ -1,6 +1,7 @@
 ﻿using System;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Common.Extensions;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -17,11 +18,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public BaseDbEntityService(UnitOfWork unitOfWork)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), "Unit of Work cannot be null.");
-            }
-
+            unitOfWork.EnsureNotNull(nameof(unitOfWork));
             UnitOfWork = unitOfWork;
         }
 

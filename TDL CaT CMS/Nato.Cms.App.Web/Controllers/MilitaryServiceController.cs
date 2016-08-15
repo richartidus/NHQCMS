@@ -181,7 +181,7 @@ namespace Nato.Cms.App.Web.Controllers
             var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
             if (militaryService != null)
             {
-                _militaryService_Service.UnArchive(militaryService);
+                _militaryService_Service.Archive(militaryService, false);
             }
 
             return RedirectToAction("Index");

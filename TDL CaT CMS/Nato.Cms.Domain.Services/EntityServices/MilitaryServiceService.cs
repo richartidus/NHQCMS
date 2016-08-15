@@ -9,20 +9,15 @@ namespace Nato.Cms.Domain.Services.EntityServices
     /// <summary>
     /// Service for the interaction with a <see cref="MilitaryService"/> entity.
     /// </summary>
-    public class MilitaryServiceService
+    public class MilitaryServiceService : BaseDbEntityService<MilitaryService>
     {
-        /// <summary>
-        /// Unit of work, used for database interaction.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
         /// <summary>
         /// Initializes a new instance of the <see cref="MilitaryServiceService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work, used for database interaction.</param>
         public MilitaryServiceService(UnitOfWork unitOfWork)
+            : base(unitOfWork)
         {
-            _unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -36,25 +31,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             {
                 Archived = militaryService.Archived
             };
-            _unitOfWork.GetRepository<MilitaryService>().Save(militaryServiceDomainModel);
-        }
-
-        /// <summary>
-        /// Set the <see cref="MilitaryService"/> to archived.
-        /// </summary>
-        /// <param name="militaryService">The <see cref="MilitaryService"/> to archive.</param>
-        public void Archive(MilitaryService militaryService)
-        {
-            ModifyArchive(militaryService, true);
-        }
-
-        /// <summary>
-        /// Unarchive a <see cref="MilitaryService"/>.
-        /// </summary>
-        /// <param name="militaryService">The <see cref="MilitaryService"/> to un-archive.</param>
-        public void UnArchive(MilitaryService militaryService)
-        {
-            ModifyArchive(militaryService, false);
+            UnitOfWork.GetRepository<MilitaryService>().Save(militaryServiceDomainModel);
         }
 
         /// <summary>
@@ -65,7 +42,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         private void ModifyArchive(MilitaryService militaryService, bool status)
         {
             militaryService.Archived = status;
-            _unitOfWork.GetRepository<MilitaryService>()
+            UnitOfWork.GetRepository<MilitaryService>()
                 .Save(militaryService);
         }
 
@@ -76,7 +53,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>Boolean value indicating whether an abbreviation exists within the database.</returns>
         private bool AbbreviationExists(MilitaryService militaryServiceToExclude)
         {
-            return _unitOfWork.GetRepository<MilitaryService>()
+            return UnitOfWork.GetRepository<MilitaryService>()
                 .Get(militaryService => militaryService.Id != militaryServiceToExclude.Id, true)
                 .Where(militaryService => militaryService.Abbreviation.ToLower() == militaryServiceToExclude.Abbreviation.ToLower())
                 .Any();
@@ -89,7 +66,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>Boolean value indicating whether a name exists within the database.</returns>
         private bool NameExists(MilitaryService militaryServiceToExclude)
         {
-            return _unitOfWork.GetRepository<MilitaryService>()
+            return UnitOfWork.GetRepository<MilitaryService>()
                   .Get(militaryService => militaryService.Id != militaryServiceToExclude.Id, true)
                   .Where(militaryService => militaryService.Name.ToLower() == militaryServiceToExclude.Name.ToLower())
                   .Any();

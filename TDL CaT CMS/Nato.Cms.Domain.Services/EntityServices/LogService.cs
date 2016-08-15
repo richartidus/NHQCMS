@@ -13,13 +13,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
     /// <summary>
     /// Service for working with <see cref="LogEntry"/> entities.
     /// </summary>
-    public class LogService
+    public class LogService : BaseDbEntityService<LogEntry>
     {
-        /// <summary>
-        /// Unit of work for interaction with the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfwork;
-
         /// <summary>
         /// Log entry query builder for retrieving <see cref="LogEntry"/> entities based on a query.
         /// </summary>
@@ -30,13 +25,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// </summary>
         /// <param name="unitOfWork">Unit of work used for interaction with the database.</param>
         public LogService(UnitOfWork unitOfWork)
+            : base(unitOfWork)
         {
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException(nameof(unitOfWork), "Unit of work cannot be null.");
-            }
-
-            _unitOfwork = unitOfWork;
             _logEntryQueryBuilder = new LogEntryQueryBuilder(unitOfWork);
         }
 

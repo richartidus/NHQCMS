@@ -9,21 +9,15 @@ namespace Nato.Cms.Domain.Services.EntityServices
     /// <summary>
     /// Service for the interaction with <see cref="Group"/> entities.
     /// </summary>
-    public class GroupService
+    public class GroupService : BaseDbEntityService<Group>
     {
-        /// <summary>
-        /// Unit of work for interaction with the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
         /// <summary>
         /// Initializes a new instance of the <see cref="GroupService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public GroupService(UnitOfWork unitOfWork)
+            : base(unitOfWork)
         {
-            unitOfWork.EnsureNotNull(nameof(unitOfWork));
-            _unitOfWork = unitOfWork;
         }
 
         /// <summary>
@@ -45,7 +39,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 RecieveEmailNotifications = true
             };
 
-            _unitOfWork.GetRepository<Account>().Save(account);
+            UnitOfWork.GetRepository<Account>().Save(account);
         }
 
         /// <summary>
@@ -55,7 +49,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>Retrieved entity.</returns>
         public Group GetActiveGroup(int id)
         {
-            var activeEntity = _unitOfWork.GetRepository<Group>().Get(id);
+            var activeEntity = UnitOfWork.GetRepository<Group>().Get(id);
 
             if (activeEntity.Archived)
             {
@@ -73,7 +67,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>All archived groups.</returns>
         public IEnumerable<Group> GetInactiveGroups()
         {
-            return _unitOfWork
+            return UnitOfWork
                 .GetRepository<Group>()
                 .Get(group => group.Archived, true);
         }
@@ -85,7 +79,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="archive">True to archive, false to unarchive.</param>
         public void Archive(Group group, bool archive = true)
         {
-            _unitOfWork.GetRepository<Group>().Archive(group, archive);
+            UnitOfWork.GetRepository<Group>().Archive(group, archive);
         }
     }
 }
