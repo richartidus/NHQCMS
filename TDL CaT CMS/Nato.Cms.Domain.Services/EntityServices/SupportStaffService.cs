@@ -8,10 +8,10 @@ using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Group = Nato.Cms.Domain.Models.Group;
 
-namespace Nato.Cms.Domain.Services.SupportStaffServices
+namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
-    /// Responsible for retrieving Support Group entities.
+    /// Responsible for retrieving <see cref="SupportStaff"/> entities.
     /// </summary>
     public class SupportStaffService
     {

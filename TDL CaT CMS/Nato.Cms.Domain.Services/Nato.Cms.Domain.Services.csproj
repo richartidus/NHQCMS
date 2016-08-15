@@ -230,7 +230,7 @@
     <Compile Include="SharePointServices\Exceptions\WebCreationException.cs" />
     <Compile Include="SharePointServices\ISharePointWebService.cs" />
     <Compile Include="SharePointServices\SharePointWebService.cs" />
-    <Compile Include="SupportStaffServices\SupportStaffService.cs" />
+    <Compile Include="EntityServices\SupportStaffService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\IMembershipService.cs" />
     <Compile Include="UserService\AspNet\MembershipService\AspMembershipService.cs" />
     <Compile Include="UrlService\MvcUrlService.cs" />

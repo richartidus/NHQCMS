@@ -8,7 +8,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices;
-using Nato.Cms.Domain.Services.SupportStaffServices;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
