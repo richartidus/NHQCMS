@@ -189,7 +189,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Reinstate(int id)
         {
-            var archivedSymbol = GetRepository<OfficeSymbol>().Get(id);
+            var archivedSymbol = _officeSymbolService.Get(id, true);
             return View(new ArchiveOfficeSymbolViewModel(archivedSymbol));
         }
 
@@ -202,7 +202,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Reinstate(ArchiveOfficeSymbolViewModel model)
         {
-            var officeSymbol = GetRepository<OfficeSymbol>().Get(model.Id);
+            var officeSymbol = _officeSymbolService.Get(model.Id, true);
             _officeSymbolService.Archive(officeSymbol, false);
 
             return RedirectToAction("Archived");
