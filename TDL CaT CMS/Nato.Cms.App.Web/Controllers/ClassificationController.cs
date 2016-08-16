@@ -49,10 +49,10 @@ namespace Nato.Cms.App.Web.Controllers
             return View("Index", classifications);
         }
 
-        // <summary>
-        // Creates a view with a blank form to create a new Classification.
-        // </summary>
-        // <returns>View with a blank new form.</returns>
+        /// <summary>
+        /// Creates a view with a blank form to create a new Classification.
+        /// </summary>
+        /// <returns>View with a blank new form.</returns>
         [HttpGet]
         public ActionResult New()
         {
@@ -73,8 +73,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var domainModel = viewModel.ToDomainModel();
-                    _classificationService.Save(domainModel);
+                    _classificationService.Save(viewModel.ToDomainModel());
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)
@@ -109,6 +108,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Archive(int id)
         {
             var unarchivedClassification = _classificationService.Get(id);
+
             return View(new ClassificationViewModel(unarchivedClassification));
         }
 
@@ -125,6 +125,73 @@ namespace Nato.Cms.App.Web.Controllers
             _classificationService.Archive(classification);
 
             return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Reinstate an existing <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="Classification"/> to reinstate.</param>
+        /// <returns>Confirmation view to reinstate symbol.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedClassification = _classificationService.Get(id, true);
+
+            return View(new ClassificationViewModel(archivedClassification));
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the <see cref="Classification"/> to reinstate.</param>
+        /// <returns>Redirect to Archived view on success.</returns>
+        [HttpPost]
+        public ActionResult Reinstate(ClassificationViewModel viewModel)
+        {
+            var classification = _classificationService.Get(viewModel.Id, true);
+            _classificationService.Archive(classification, false);
+
+            return RedirectToAction("Archived");
+        }
+
+        /// <summary>
+        /// Gets the view to update an <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="Classification"/> to update.</param>
+        /// <returns>Form to update the requested <see cref="Classification"/>.</returns>
+        [HttpGet]
+        public ActionResult Update (int id)
+        {
+            var classification = _classificationService.Get(id);
+
+            return View(new ClassificationViewModel(classification));
+        }
+
+        /// <summary>
+        /// Processes a request to update a <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="viewModel">Details to update the requested <see cref="Classification"/> with.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(ClassificationViewModel viewModel)
+        {
+            ActionResult result = View(viewModel);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _classificationService.Save(viewModel.ToDomainModel());
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return result;
         }
     }
 }
