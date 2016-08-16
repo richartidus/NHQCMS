@@ -41,6 +41,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
             {
                 throw new ModelInvalidException(modelErrors);
             }
+
+            base.Validate(community);
         }
 
         /// <summary>
