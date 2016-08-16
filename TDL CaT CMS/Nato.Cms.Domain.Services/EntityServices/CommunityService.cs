@@ -26,7 +26,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="community">Domain model to validate.</param>
         protected override void Validate(Community community)
         {
-
             base.Validate(community);
 
             var modelErrors = new Dictionary<string, string>();
