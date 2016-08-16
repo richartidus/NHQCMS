@@ -46,5 +46,21 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return UnitOfWork.GetRepository<T>().Get(entity => entity.Archived, true);
         }
+
+        /// <summary>
+        /// Saves change to a new or modified entity.
+        /// </summary>
+        /// <param name="entityToSave">Entity to save.</param>
+        public void Save(T entityToSave)
+        {
+            ValidateEntity(entityToSave);
+            UnitOfWork.GetRepository<T>().Save(entityToSave);
+        }
+
+        /// <summary>
+        /// Validate an entity.
+        /// </summary>
+        /// <param name="entity">Entity to validate.</param>
+        protected abstract void ValidateEntity(T entity);
     }
 }
