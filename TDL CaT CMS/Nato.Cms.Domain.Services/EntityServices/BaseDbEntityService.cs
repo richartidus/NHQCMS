@@ -3,6 +3,8 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Common.Extensions;
 using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Services.Exceptions;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -66,7 +68,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
             var modelErrors = new Dictionary<string, string>();
             if (entity == null)
             {
-                throw new ArgumentNullException(nameof(entity), "The provided entity cannot be null.");
+                modelErrors.Add(nameof(entity), $"The provided entry cannot be null.");
+            }
+
+            if (modelErrors.Any())
+            {
+                throw new ModelInvalidException(modelErrors);
             }
         }
     }
