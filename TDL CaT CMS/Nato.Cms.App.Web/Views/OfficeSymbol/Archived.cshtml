@@ -3,9 +3,9 @@
     ViewBag.Title = "Archived NATO Office Symbol Management";
 }
 
-<h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    <div class="btn-toolbar">
+    <h2 class="inline-block">@ViewBag.Title</h2>
+    <div class="pull-right btn-toolbar">
         <div class="btn-group">
             @Html.ActionLink("View Active", "Index", null, new { @class = "btn btn-default" })
         </div>
