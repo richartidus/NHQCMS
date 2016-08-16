@@ -145,6 +145,27 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         }
 
         /// <summary>
+        /// Ensures that when a null Community is provided to the <see cref="BaseDbEntityService{T}.Save(T)"/> method,
+        /// a <see cref="ModelInvalidException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void Save_GivenNUll_ThrowsModelInvalidException()
+        {
+            var mockUnitOfWork = GetTestUnitOfWork();
+            var service = new CommunityService(mockUnitOfWork.Object);
+
+            try
+            {
+                service.Save(null);
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                Assert.IsTrue(exception.ModelErrors.Any(error => error.Key == "entity"));
+            }
+        }
+
+        /// <summary>
         /// Create and return a test unit of work for use within tests.
         /// </summary>
         /// <returns>Test unit of work for use within tests.</returns>
