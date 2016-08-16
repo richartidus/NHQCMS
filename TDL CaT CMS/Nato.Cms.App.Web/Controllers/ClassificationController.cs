@@ -146,6 +146,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Details of the <see cref="Classification"/> to reinstate.</param>
         /// <returns>Redirect to Archived view on success.</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Reinstate(ClassificationViewModel viewModel)
         {
             var classification = _classificationService.Get(viewModel.Id, true);
