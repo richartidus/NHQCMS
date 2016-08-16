@@ -79,13 +79,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="sharePointWebService">Service for working with SharePoint <see cref="Web"/>s.</param>
         public void Save(SupportStaff supportStaff, ISharePointWebService sharePointWebService)
         {
-            ValidateModel(supportStaff);
-
             using (var transaction = SupportStaffRepository.BeginTransaction())
             {
                 try
                 {
-                    SupportStaffRepository.Save(supportStaff);
+                    Save(supportStaff);
                     sharePointWebService.CreateDocumentOwnerWeb(supportStaff);
 
                     transaction.Commit();
@@ -103,7 +101,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// to a data store.
         /// </summary>
         /// <param name="supportStaff">The entity to validate.</param>
-        private void ValidateModel(SupportStaff supportStaff)
+        protected override void Validate(SupportStaff supportStaff)
         {
             var modelErrors = new Dictionary<string, string>();
 
