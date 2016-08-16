@@ -57,7 +57,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             var service = new MilitaryServiceService(_mockUnitOfWork.Object);
             try
             {
-                service.SaveMilitaryService(militaryServiceToSave.ToDomainModel());
+                service.Save(militaryServiceToSave.ToDomainModel());
                 Assert.Fail("Invalid Model Exception not thrown.");
             }
             catch (ModelInvalidException ex)
@@ -77,7 +77,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             var service = new MilitaryServiceService(_mockUnitOfWork.Object);
             try
             {
-                service.SaveMilitaryService(militaryServiceToSave.ToDomainModel());
+                service.Save(militaryServiceToSave.ToDomainModel());
                 Assert.Fail("Invalid Model Exception not thrown.");
             }
             catch (ModelInvalidException ex)
@@ -99,7 +99,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 .Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>().Save(It.IsAny<MilitaryService>()))
                 .Callback<MilitaryService>((mService) => savedMilitaryService = mService);
 
-            service.SaveMilitaryService(militaryServiceToSave.ToDomainModel());
+            service.Save(militaryServiceToSave.ToDomainModel());
 
             Assert.AreEqual(savedMilitaryService.Id, militaryServiceToSave.Id);
             Assert.AreEqual(savedMilitaryService.Name, militaryServiceToSave.Name);

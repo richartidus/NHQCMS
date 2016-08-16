@@ -21,17 +21,29 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Saves a military service object to the database.
+        /// Validate that the military service model does not contain values that already exist.
+        /// If they do, add model errors to the model state.
         /// </summary>
-        /// <param name="militaryService">Military service to save to the database.</param>
-        public void SaveMilitaryService(MilitaryService militaryService)
+        /// <param name="domainModel">Domain model to validate.</param>
+        protected override void Validate(MilitaryService domainModel)
         {
-            ValidateMilitaryServiceModel(militaryService);
-            var militaryServiceDomainModel = new MilitaryService(militaryService.Name, militaryService.Abbreviation, militaryService.Id)
+            base.Validate(domainModel);
+
+            var modelErrors = new Dictionary<string, string>();
+            if (NameExists(domainModel))
             {
-                Archived = militaryService.Archived
-            };
-            UnitOfWork.GetRepository<MilitaryService>().Save(militaryServiceDomainModel);
+                modelErrors.Add(nameof(domainModel.Name), $"The Name {domainModel.Name} already exists.");
+            }
+
+            if (AbbreviationExists(domainModel))
+            {
+                modelErrors.Add(nameof(domainModel.Abbreviation), $"The Abbreviation {domainModel.Abbreviation} already exists.");
+            }
+
+            if (modelErrors.Any())
+            {
+                throw new ModelInvalidException(modelErrors);
+            }
         }
 
         /// <summary>
@@ -58,30 +70,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
                   .Get(militaryService => militaryService.Id != militaryServiceToExclude.Id, true)
                   .Where(militaryService => militaryService.Name.ToLower() == militaryServiceToExclude.Name.ToLower())
                   .Any();
-        }
-
-        /// <summary>
-        /// Validate that the military service model does not contain values that already exist.
-        /// If they do, add model errors to the model state.
-        /// </summary>
-        /// <param name="domainModel">Domain model to validate.</param>
-        private void ValidateMilitaryServiceModel(MilitaryService domainModel)
-        {
-            var modelErrors = new Dictionary<string, string>();
-            if (NameExists(domainModel))
-            {
-                modelErrors.Add(nameof(domainModel.Name), $"The Name {domainModel.Name} already exists.");
-            }
-
-            if (AbbreviationExists(domainModel))
-            {
-                modelErrors.Add(nameof(domainModel.Abbreviation), $"The Abbreviation {domainModel.Abbreviation} already exists.");
-            }
-
-            if (modelErrors.Any())
-            {
-                throw new ModelInvalidException(modelErrors);
-            }
         }
     }
 }

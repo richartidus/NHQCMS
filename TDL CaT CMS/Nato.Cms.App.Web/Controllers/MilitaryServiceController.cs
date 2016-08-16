@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    _militaryService_Service.SaveMilitaryService(viewModel.ToDomainModel());
+                    _militaryService_Service.Save(viewModel.ToDomainModel());
                     returnResult = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException ex)
@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    _militaryService_Service.SaveMilitaryService(viewModel.ToDomainModel());
+                    _militaryService_Service.Save(viewModel.ToDomainModel());
                     returnResult = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException ex)
