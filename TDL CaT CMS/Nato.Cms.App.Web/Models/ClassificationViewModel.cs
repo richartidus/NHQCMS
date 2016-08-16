@@ -19,6 +19,13 @@ namespace Nato.Cms.App.Web.Models
         }
 
         /// <summary>
+        /// Initializes a new instance of the <see cref="ClassificationViewModel"/> class.
+        /// </summary>
+        public ClassificationViewModel()
+        {
+        }
+
+        /// <summary>
         /// Gets or sets the ID of the Classification.
         /// </summary>
         public int Id { get; set; }
