@@ -4,6 +4,7 @@ using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 
@@ -539,6 +540,83 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
+        /// Ensures <see cref="BaseActionItem.IncludeAllActionees"/> can be set when changed to false.
+        /// </summary>
+        [TestMethod]
+        public void IncludeAllActionees_False_Stores()
+        {
+            var actionItem = GetDerivedBaseActionItem();
+
+            actionItem.IncludeAllActionees = false;
+
+            Assert.IsFalse(actionItem.IncludeAllActionees);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="BaseActionItem.IncludeAllActionees"/> removes all explicitly included actionees from
+        /// <see cref="BaseActionItem.Actionees"/> when set to true.
+        /// </summary>
+        [TestMethod]
+        public void IncludeAllActionees_True_ClearsIncludedActionees()
+        {
+            // Get an action item to test against.
+            var actionItem = GetDerivedBaseActionItem();
+
+            // Add an explicitly included actionee to the item. This actionee should be removed when
+            // IncludeAllActionees is changed to true.
+            actionItem.IncludeActionee(NationModels.GetValidNation());
+
+            // Change the property to true.
+            actionItem.IncludeAllActionees = true;
+
+            // Assert that the explicitly included actionees are cleared.
+            Assert.IsFalse(actionItem.Actionees.Any(actionee =>
+                actionee.InclusionType == ActioneeInclusionType.Included));
+        }
+
+        /// <summary>
+        /// Ensures <see cref="BaseActionItem.IncludedActionees"/> throws if
+        /// <see cref="BaseActionItem.IncludeAllActionees"/> is set to true.
+        /// </summary>
+        [TestMethod]
+        public void IncludedActionees_IncludeAllActioneesTrue_Throws()
+        {
+            var actionItem = GetDerivedBaseActionItem();
+            actionItem.IncludeAllActionees = true;
+
+            try
+            {
+                var includedActionees = actionItem.IncludedActionees;
+                Assert.Fail($"{nameof(IncludesAllActioneesException)} not thrown.");
+            }
+            catch (IncludesAllActioneesException exception)
+            {
+                Assert.IsInstanceOfType(exception, typeof(IncludesAllActioneesException));
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="BaseActionItem.IncludeActionee"/> throws if
+        /// <see cref="BaseActionItem.IncludeAllActionees"/> is true.
+        /// </summary>
+        [TestMethod]
+        public void IncludeActionee_IncludeAllActioneesTrue_Throws()
+        {
+            var actionItem = GetDerivedBaseActionItem();
+            actionItem.IncludeAllActionees = true;
+
+            try
+            {
+                actionItem.IncludeActionee(NationModels.GetValidNation());
+                Assert.Fail($"{nameof(IncludesAllActioneesException)} not thrown.");
+            }
+            catch (IncludesAllActioneesException exception)
+            {
+                Assert.IsInstanceOfType(exception, typeof(IncludesAllActioneesException));
+            }
+        }
+
+        /// <summary>
         /// Gets a <see cref="BaseActionItem"/> derived using Moq for testing the abstract class.
         /// </summary>
         /// <returns>Derived <see cref="BaseActionItem"/>.</returns>
@@ -558,6 +636,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Set up virtual properties so they are not null and can be changed.
             baseActionItemMock.Object.Status = ActionItemStatus.Open;
             baseActionItemMock.SetupProperty(baseActionItem => baseActionItem.Actionees);
+            baseActionItemMock.Object.Actionees = new List<ActionItemActionee>();
 
             // Assign a sample meeting to the derived base.
             baseActionItemMock

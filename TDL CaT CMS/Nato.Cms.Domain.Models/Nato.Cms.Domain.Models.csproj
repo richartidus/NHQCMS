@@ -72,6 +72,7 @@
     <Compile Include="Enums\RankTitle.cs" />
     <Compile Include="Enums\Statuses.cs" />
     <Compile Include="Enums\SubStatuses.cs" />
+    <Compile Include="Exceptions\IncludesAllActioneesException.cs" />
     <Compile Include="Extensions\RevisionStatusExtensions.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItem.cs" />

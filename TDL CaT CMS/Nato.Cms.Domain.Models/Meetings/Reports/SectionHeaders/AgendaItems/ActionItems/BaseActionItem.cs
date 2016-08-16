@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 {
@@ -19,6 +20,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// Member variable for <see cref="Deadline"/>.
         /// </summary>
         private DateTimeOffset _deadline;
+
+        /// <summary>
+        /// Member variable for <see cref="IncludeAllActionees"/>.
+        /// </summary>
+        private bool _includeAllActionees;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="BaseActionItem"/> class.
@@ -112,6 +118,27 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         public ActionItemStatus Status { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether all actionees are included.
+        /// </summary>
+        public bool IncludeAllActionees
+        {
+            get
+            {
+                return _includeAllActionees;
+            }
+
+            set
+            {
+                if (value)
+                {
+                    RemoveAllIncludedActionees();
+                }
+
+                _includeAllActionees = value;
+            }
+        }
+
+        /// <summary>
         /// Gets or sets the list of all actionees associated with the item.
         /// </summary>
         public virtual ICollection<ActionItemActionee> Actionees { get; set; }
@@ -124,6 +151,14 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         {
             get
             {
+                if (IncludeAllActionees)
+                {
+                    // Can't calculate all actionees here (NatoBody models need to be queried and added to the list),
+                    // so throw an exception.
+                    throw new IncludesAllActioneesException(
+                        $"Cannot use {nameof(IncludedActionees)} when {nameof(IncludeAllActionees)} is true.");
+                }
+
                 return Actionees
                     .Where(actionee => actionee.InclusionType == ActioneeInclusionType.Included)
                     .Select(actionee => actionee.Actionee);
@@ -240,6 +275,17 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             var actionItemActioneeToRemove = Actionees.Single(actionItemActionee =>
                 actionItemActionee.Actionee.Id == actionee.Id);
             Actionees.Remove(actionItemActioneeToRemove);
+        }
+
+        /// <summary>
+        /// Removes all <see cref="IncludedActionees"/> from <see cref="Actionees"/>.
+        /// </summary>
+        private void RemoveAllIncludedActionees()
+        {
+            foreach (var includedActionee in IncludedActionees.ToList())
+            {
+                RemoveActionee(includedActionee);
+            }
         }
     }
 }
