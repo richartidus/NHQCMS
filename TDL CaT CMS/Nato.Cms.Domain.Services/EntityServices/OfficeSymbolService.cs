@@ -33,6 +33,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="officeSymbol">The symbol to validate.</param>
         protected override void Validate(OfficeSymbol officeSymbol)
         {
+            base.Validate(officeSymbol);
+
             var modelErrors = new Dictionary<string, string>();
 
             if (DuplicateExists(officeSymbol))
