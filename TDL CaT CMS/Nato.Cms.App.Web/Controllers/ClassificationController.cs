@@ -4,8 +4,10 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Logging;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Logging;
+using Nato.Cms.Domain.Services.Exceptions;
+using Nato.Cms.App.Web.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -51,9 +53,37 @@ namespace Nato.Cms.App.Web.Controllers
         // Creates a view with a blank form to create a new Classification.
         // </summary>
         // <returns>View with a blank new form.</returns>
+        [HttpGet]
         public ActionResult New()
         {
             return View("New", new ClassificationViewModel());
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details to create the new <see cref="Classification"/> from.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult New(ClassificationViewModel viewModel)
+        {
+            ActionResult result = View(viewModel);
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var domainModel = viewModel.ToDomainModel();
+                    _classificationService.Save(domainModel);
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return result;
         }
 
         /// <summary>

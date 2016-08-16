@@ -35,5 +35,14 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [Required]
         public string Name { get; set; }
+
+        /// <summary>
+        /// Returns the view model represented as a domain model.
+        /// </summary>
+        /// <returns>Domain model, constructed via the view model.</returns>
+        public Classification ToDomainModel()
+        {
+            return new Classification(Name, Id);
+        }
     }
 }
