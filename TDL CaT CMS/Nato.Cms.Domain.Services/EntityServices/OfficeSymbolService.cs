@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -11,7 +12,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
     /// </summary>
     public class OfficeSymbolService : BaseDbEntityService<OfficeSymbol>
     {
-
         /// <summary>
         /// Initializes a new instance of the <see cref="OfficeSymbolService"/> class.
         /// </summary>
@@ -45,21 +45,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Saves changes to a new or modified <see cref="OfficeSymbol"/> to the repository.
-        /// </summary>
-        /// <param name="officeSymbol">The new or modified symbol.</param>
-        public void Save(OfficeSymbol officeSymbol)
-        {
-            ValidateModel(officeSymbol);
-            OfficeSymbolRepository.Save(officeSymbol);
-        }
-
-        /// <summary>
         /// Ensures that a <see cref="OfficeSymbol"/> is in a valid state to be committed
         /// to a data store.
         /// </summary>
         /// <param name="officeSymbol">The symbol to validate.</param>
-        private void ValidateModel(OfficeSymbol officeSymbol)
+        protected override void Validate(OfficeSymbol officeSymbol)
         {
             var modelErrors = new Dictionary<string, string>();
 

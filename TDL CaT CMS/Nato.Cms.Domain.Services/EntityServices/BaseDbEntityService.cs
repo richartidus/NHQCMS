@@ -53,7 +53,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="entityToSave">Entity to save.</param>
         public void Save(T entityToSave)
         {
-            ValidateEntity(entityToSave);
+            Validate(entityToSave);
             UnitOfWork.GetRepository<T>().Save(entityToSave);
         }
 
@@ -61,6 +61,13 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// Validate an entity.
         /// </summary>
         /// <param name="entity">Entity to validate.</param>
-        protected abstract void ValidateEntity(T entity);
+        protected virtual void Validate(T entity)
+        {
+            var modelErrors = new Dictionary<string, string>();
+            if (entity == null)
+            {
+                throw new ArgumentNullException(nameof(entity), "The provided entity cannot be null.");
+            }
+        }
     }
 }
