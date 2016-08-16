@@ -232,7 +232,7 @@ namespace Nato.Cms.App.Web.Controllers
             var domainModel = ConvertToDomainModel(viewModel);
             try
             {
-                _communityService.SaveCommunity(domainModel);
+                _communityService.Save(domainModel);
                 returnResult = RedirectToAction("Index");
             }
             catch (ModelInvalidException exception)

@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
 
             try
             {
-                service.SaveCommunity(communityToSave);
+                service.Save(communityToSave);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -70,7 +70,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
 
             try
             {
-                service.SaveCommunity(communityToSave);
+                service.Save(communityToSave);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -92,7 +92,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
 
             try
             {
-                service.SaveCommunity(communityToSave);
+                service.Save(communityToSave);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -114,7 +114,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
 
             try
             {
-                service.SaveCommunity(communityToSave);
+                service.Save(communityToSave);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -139,7 +139,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 .Save(It.IsAny<Community>()))
                 .Callback<Community>((community) => savedCommunity = community);
 
-            service.SaveCommunity(communityToSave);
+            service.Save(communityToSave);
 
             Assert.AreEqual(communityToSave.Id, savedCommunity.Id);
         }
