@@ -240,7 +240,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Ensures that the <see cref="OfficeSymbolService.GetInactiveSymbols"/> method
+        /// Ensures that the <see cref="BaseDbEntityService{T}.GetArchivedEntities"/> method
         /// only returns archived entities.
         /// </summary>
         [TestMethod]
