@@ -884,6 +884,7 @@
     <Content Include="Views\Collaboration\CollaborationHistory.cshtml" />
     <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
     <Content Include="Views\Navigation\_Notifications.cshtml" />
+    <Content Include="Views\Classification\Archived.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
