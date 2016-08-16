@@ -3,6 +3,7 @@ using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.Exceptions;
+using System;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -50,7 +51,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return UnitOfWork.GetRepository<Classification>()
                 .Get(
-                    repoClassification => repoClassification.Id != classification.Id && repoClassification.Name == classification.Name,
+                    repoClassification => repoClassification.Id != classification.Id
+                        && string.Equals(repoClassification.Name, classification.Name, StringComparison.CurrentCultureIgnoreCase),
                     true)
                 .Any();
         }
