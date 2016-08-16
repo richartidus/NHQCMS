@@ -60,6 +60,17 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
+        /// Retrieve an entity, dependent on whether it is archived or not.
+        /// </summary>
+        /// <param name="id">Id of the entity to retrieve.</param>
+        /// <param name="includeArchived">Boolean value indicating whether the entity can be archived or not.</param>
+        /// <returns>Entity retrieved from the database.</returns>
+        public T Get(int id, bool includeArchived = false)
+        {
+            return UnitOfWork.GetRepository<T>().Get(id, includeArchived);
+        }
+
+        /// <summary>
         /// Validate an entity.
         /// </summary>
         /// <param name="entity">Entity to validate.</param>
