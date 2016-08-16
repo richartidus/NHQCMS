@@ -99,5 +99,32 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View(archivedClassifications);
         }
+
+        /// <summary>
+        /// Archives an existing <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the  </param>
+        /// <returns>Confirmation view to archive the <see cref="Classification"/>.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
+        {
+            var unarchivedClassification = _classificationService.Get(id);
+            return View(new ClassificationViewModel(unarchivedClassification));
+        }
+
+        /// <summary>
+        /// Processes a request to archive a <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the <see cref="Classification"/> to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(ClassificationViewModel viewModel)
+        {
+            var classification = _classificationService.Get(viewModel.Id);
+            _classificationService.Archive(classification);
+
+            return RedirectToAction("Index");
+        }
     }
 }
