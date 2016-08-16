@@ -140,5 +140,25 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 repo => repo
                 .Archive(It.IsAny<MilitaryService>(), false), Times.Once);
         }
+
+        /// <summary>
+        /// Ensures that when a null Military Service is provided to the <see cref="BaseDbEntityService{T}.Save(T)"/> method,
+        /// a <see cref="ModelInvalidException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void Save_GivenNull_ThrowsModelInvalidException()
+        {
+            var service = new MilitaryServiceService(_mockUnitOfWork.Object);
+
+            try
+            {
+                service.Save(null);
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                Assert.IsTrue(exception.ModelErrors.Any(error => error.Key == "entity"));
+            }
+        }
     }
 }
