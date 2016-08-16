@@ -166,7 +166,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// the symbol when an unarchived ID is provided.
         /// </summary>
         [TestMethod]
-        public void GetActiveSymbol_ActiveId_Returns()
+        public void Get_ActiveId_Returns()
         {
             var mockUnitOfWork = new Mock<UnitOfWork>();
             var expectedSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
@@ -177,7 +177,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
 
             var officeSymbolService = new OfficeSymbolService(mockUnitOfWork.Object);
 
-            var officeSymbol = officeSymbolService.GetActiveSymbol(expectedSymbol.Id);
+            var officeSymbol = officeSymbolService.Get(expectedSymbol.Id);
 
             Assert.AreEqual(expectedSymbol, officeSymbol);
         }
@@ -187,7 +187,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// the ID of an archived symbol is provided.
         /// </summary>
         [TestMethod]
-        public void GetActiveSymbol_InactiveId_Throws()
+        public void Get_InactiveId_Throws()
         {
             var mockUnitOfWork = new Mock<UnitOfWork>();
             var inactiveSymbol = OfficeSymbolModels.GetValidOfficeSymbol();
@@ -201,14 +201,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
 
             try
             {
-                officeSymbolService.GetActiveSymbol(inactiveSymbol.Id);
+                officeSymbolService.Get(inactiveSymbol.Id);
                 Assert.Fail($"{nameof(EntityNotFoundException)} not thrown.");
             }
-            catch (EntityNotFoundException entityNotFoundException)
+            catch (EntityNotFoundException)
             {
-                Assert.AreEqual(
-                    $"Unable to find an unarchived {nameof(OfficeSymbol)} with the ID {inactiveSymbol.Id}.",
-                    entityNotFoundException.Message);
+               // Expected.
             }
         }
 
@@ -217,7 +215,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// a non-existent ID is provided.
         /// </summary>
         [TestMethod]
-        public void GetActiveSymbol_NonExistentId_Throws()
+        public void Get_NonExistentId_Throws()
         {
             const int nonExistentId = 1234;
             var mockRepository = RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<OfficeSymbol>, OfficeSymbol>(
@@ -230,7 +228,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
 
             try
             {
-                officeSymbolService.GetActiveSymbol(nonExistentId);
+                officeSymbolService.Get(nonExistentId);
                 Assert.Fail($"{nameof(EntityNotFoundException)} not thrown.");
             }
             catch (EntityNotFoundException)

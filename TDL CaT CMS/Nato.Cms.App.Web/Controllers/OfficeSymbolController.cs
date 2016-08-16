@@ -100,7 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Update(int id)
         {
-            var officeSymbol = _officeSymbolService.GetActiveSymbol(id);
+            var officeSymbol = _officeSymbolService.Get(id);
             var updateViewModel = new UpdateOfficeSymbolViewModelBuilder(UnitOfWork)
                 .SetDomainModel(officeSymbol)
                 .Build();
@@ -148,7 +148,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Archive(int id)
         {
-            var unarchivedSymbol = _officeSymbolService.GetActiveSymbol(id);
+            var unarchivedSymbol = _officeSymbolService.Get(id);
             return View(new ArchiveOfficeSymbolViewModel(unarchivedSymbol));
         }
 
@@ -161,7 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Archive(ArchiveOfficeSymbolViewModel model)
         {
-            var officeSymbol = _officeSymbolService.GetActiveSymbol(model.Id);
+            var officeSymbol = _officeSymbolService.Get(model.Id);
             _officeSymbolService.Archive(officeSymbol);
 
             return RedirectToAction("Index");

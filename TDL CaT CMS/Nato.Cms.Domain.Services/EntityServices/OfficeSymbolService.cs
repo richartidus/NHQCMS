@@ -27,24 +27,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
         private GenericRepository<OfficeSymbol> OfficeSymbolRepository => UnitOfWork.GetRepository<OfficeSymbol>();
 
         /// <summary>
-        /// Gets an active (unarchived) <see cref="OfficeSymbol"/> from the repository.
-        /// </summary>
-        /// <param name="id">Data store ID of the symbol to retrieve.</param>
-        /// <returns>Retrieved symbol.</returns>
-        public OfficeSymbol GetActiveSymbol(int id)
-        {
-            var activeSymbol = OfficeSymbolRepository.Get(id);
-
-            if (activeSymbol.Archived)
-            {
-                throw new EntityNotFoundException(
-                    $"Unable to find an unarchived {nameof(OfficeSymbol)} with the ID {id}.");
-            }
-
-            return activeSymbol;
-        }
-
-        /// <summary>
         /// Ensures that a <see cref="OfficeSymbol"/> is in a valid state to be committed
         /// to a data store.
         /// </summary>
