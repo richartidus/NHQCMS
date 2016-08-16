@@ -9,7 +9,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
     /// </summary>
     public class ClassificationService : BaseDbEntityService<Classification>
     {
-
         /// <summary>
         /// Initializes a new instance of the <see cref="ClassificationService"/> class.
         /// </summary>
