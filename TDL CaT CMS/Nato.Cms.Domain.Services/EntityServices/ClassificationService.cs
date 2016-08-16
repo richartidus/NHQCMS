@@ -1,6 +1,8 @@
-﻿using System;
+﻿using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.Exceptions;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -16,6 +18,41 @@ namespace Nato.Cms.Domain.Services.EntityServices
         public ClassificationService(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="Classification"/> is in a valid state to be committed to a data store.
+        /// </summary>
+        /// <param name="classification">The classification to validate.</param>
+        protected override void Validate(Classification classification)
+        {
+            base.Validate(classification);
+
+            var modelErrors = new Dictionary<string, string>();
+
+            if (DuplicateExists(classification))
+            {
+                modelErrors.Add(nameof(classification.Name), $"The {nameof(classification.Name)} '{classification.Name}' already exists.");
+            }
+
+            if (modelErrors.Any())
+            {
+                throw new ModelInvalidException(modelErrors);
+            }
+        }
+
+        /// <summary>
+        /// Checks if the <see cref="Classification.Name"/> is unique within the data store.
+        /// </summary>
+        /// <param name="classification">Classification to check for.</param>
+        /// <returns>True if there is already a usage of the <see cref="Classification.Name"/> value, false otherwise.</returns>
+        private bool DuplicateExists(Classification classification)
+        {
+            return UnitOfWork.GetRepository<Classification>()
+                .Get(
+                    repoClassification => repoClassification.Id != classification.Id && repoClassification.Name == classification.Name,
+                    true)
+                .Any();
         }
     }
 }
