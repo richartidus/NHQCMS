@@ -78,6 +78,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns all archived <see cref="Community"/> entities within a view.
+        /// </summary>
+        /// <returns>All archived <see cref="Community"/> entities within a view.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedCommunities = _communityService
+                .GetArchivedEntities()
+                .Select(archivedCommunity => new CommunityViewModel(archivedCommunity));
+
+            return View(archivedCommunities);
+        }
+
+        /// <summary>
         /// Deletes a community if it is not a NATO community.
         /// </summary>
         /// <param name="model">Community to delete.</param>
