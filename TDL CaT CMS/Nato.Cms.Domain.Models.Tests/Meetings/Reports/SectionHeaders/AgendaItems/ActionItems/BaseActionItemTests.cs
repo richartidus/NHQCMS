@@ -202,7 +202,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         /// <see cref="ActioneeInclusionType.ExplictlyIncluded"/>.
         /// </summary>
         [TestMethod]
-        public void IncludedActionees_IncludedAndExemeptActionees_OnlyIncluded()
+        public void ExplictlyIncludedActionees_IncludedAndExemeptActionees_OnlyIncluded()
         {
             // Create list of actionees we expect the method to return.
             var expectedIncludedActionees = new DocumentOwner[]
@@ -243,7 +243,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         /// <see cref="ActioneeInclusionType.SelfExempt"/>.
         /// </summary>
         [TestMethod]
-        public void ExemptActionees_IncludedAndExemptActionees_OnlyExempt()
+        public void SelfExemptedActionees_IncludedAndExemptActionees_OnlyExempt()
         {
             // Create list of actionees we expect the method to return.
             var expectedExemptActionees = new DocumentOwner[]
@@ -280,12 +280,12 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> correctly exempts the provided actionee when the
-        /// actionee is not currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> or
+        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> correctly exempts the provided actionee when
+        /// the actionee is not currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> or
         /// <see cref="BaseActionItem.SelfExemptedActionees"/>.
         /// </summary>
         [TestMethod]
-        public void ExemptActionee_NonExisting_Exempts()
+        public void SelfExemptActionee_NonExisting_Exempts()
         {
             // Gets the action item to run the test on along with the actionee that will be exempt later.
             var actionItem = GetDerivedBaseActionItem();
@@ -303,11 +303,11 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> correctly exempts the provided actionee when the
-        /// actionee is currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/>.
+        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> correctly exempts the provided actionee when
+        /// the actionee is currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/>.
         /// </summary>
         [TestMethod]
-        public void ExemptActionee_CurrentlyIncluded_Exempts()
+        public void SelfExemptActionee_CurrentlyIncluded_Exempts()
         {
             // Gets the action item to run the test on along with the actionee that will be exempt later.
             var actionItem = GetDerivedBaseActionItem();
@@ -328,10 +328,11 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> does nothing if the actionee is already exempt.
+        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> does nothing if the actionee has already
+        /// self-exempted.
         /// </summary>
         [TestMethod]
-        public void ExemptActionee_AlreadyExempt_DoesNotDuplicate()
+        public void SelfExemptActionee_AlreadyExempt_DoesNotDuplicate()
         {
             // Gets the action item to run the test on along with the actionee that will be exempt later.
             var actionItem = GetDerivedBaseActionItem();
@@ -359,7 +360,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> throws if a null actionee is provided.
         /// </summary>
         [TestMethod]
-        public void ExemptActionee_Null_Throws()
+        public void SelfExemptActionee_Null_Throws()
         {
             var actionItem = GetDerivedBaseActionItem();
 
@@ -380,7 +381,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         /// <see cref="BaseActionItem.SelfExemptedActionees"/>.
         /// </summary>
         [TestMethod]
-        public void IncludeActionee_NonExisting_Includes()
+        public void ExplicitlyIncludedActionee_NonExisting_Includes()
         {
             // Gets the action item to run the test on along with the actionee that will be included later.
             var actionItem = GetDerivedBaseActionItem();
@@ -402,7 +403,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         /// actionee is currently in <see cref="BaseActionItem.SelfExemptedActionees"/>.
         /// </summary>
         [TestMethod]
-        public void IncludeActionee_CurrentlyExempt_Includes()
+        public void ExplicitlyIncludeActionee_CurrentlyExempt_Includes()
         {
             // Gets the action item to run the test on along with the actionee that will be included later.
             var actionItem = GetDerivedBaseActionItem();
@@ -426,7 +427,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         /// Ensures that <see cref="BaseActionItem.ExplictlyIncludeActionee"/> does nothing if the actionee is already included.
         /// </summary>
         [TestMethod]
-        public void IncludeActionee_AlreadyIncluded_DoesNotDuplicate()
+        public void ExplicitlyIncludeActionee_AlreadyIncluded_DoesNotDuplicate()
         {
             // Gets the action item to run the test on along with the actionee that will be included later.
             var actionItem = GetDerivedBaseActionItem();
@@ -454,7 +455,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         /// Ensures that <see cref="BaseActionItem.ExplictlyIncludeActionee"/> throws if a null actionee is provided.
         /// </summary>
         [TestMethod]
-        public void IncludeActionee_Null_Throws()
+        public void ExplicitlyIncludeActionee_Null_Throws()
         {
             var actionItem = GetDerivedBaseActionItem();
 
@@ -579,7 +580,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         /// <see cref="BaseActionItem.IncludeAllActionees"/> is set to true.
         /// </summary>
         [TestMethod]
-        public void IncludedActionees_IncludeAllActioneesTrue_Throws()
+        public void ExplicitlyIncludedActionees_IncludeAllActioneesTrue_Throws()
         {
             var actionItem = GetDerivedBaseActionItem();
             actionItem.IncludeAllActionees = true;
@@ -600,7 +601,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         /// <see cref="BaseActionItem.IncludeAllActionees"/> is true.
         /// </summary>
         [TestMethod]
-        public void IncludeActionee_IncludeAllActioneesTrue_Throws()
+        public void ExplicitlyIncludeActionee_IncludeAllActioneesTrue_Throws()
         {
             var actionItem = GetDerivedBaseActionItem();
             actionItem.IncludeAllActionees = true;
