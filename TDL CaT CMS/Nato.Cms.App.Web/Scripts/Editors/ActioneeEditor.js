@@ -60,9 +60,6 @@ function ActioneeEditor(editor) {
             listTableCells.removeClass('disabled');
         }
 
-        // Fire the change events manually, since programatically changing the checked property does not raise the
-        // change event.
-        listCheckboxes.change();
     }
 }
 
