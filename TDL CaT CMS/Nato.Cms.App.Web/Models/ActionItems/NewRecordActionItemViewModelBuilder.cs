@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.Models.ActionItems
             // Convert actionees to view models and re-order.
             var listItems = actionees
                 .Select(actionee => new ActioneeListViewModelItem(actionee))
-                .OrderBy(actionee => actionee.Value)
+                .OrderBy(actionee => actionee.Label)
                 .ToList();
 
             // Assign actionees to view model.
