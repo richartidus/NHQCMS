@@ -3,13 +3,27 @@ function ActioneeEditor(editor) {
     /// <summary>Functions needed for the ActioneeViewModel editors.</summary>
     /// <param name="editor">The editor to enabled JavaScript on.</param>
 
+    /// <field name="_self" type="Object">Reference to this object for use in event callbacks.</field>
+    var _self = this;
+
     /// <field name="_editor" type="Object">jQuery object of the editor.</field>
     var _editor = editor;
 
     this.initialiseEditor = function () {
-        /// <summary>Initialises event handlers.</summary>
+        /// <summary>Initialises initial values and adds event handlers.</summary>
 
+        this.setInitialValues();
         this.addEventHandlers();
+    }
+
+    this.setInitialValues = function () {
+        /// <summary>Sets up the Included actionees list depending on the value of Include All Actionees.</summary>
+
+        var includeAllActioneesChecked = $(_editor).find('.include-all-actionees-checkbox').prop('checked');
+        if (includeAllActioneesChecked) {
+            // If Include All Actionees is checked, we need to check and disable every actionee in the Included list.
+            this.toggleIncludedActioneesList(includeAllActioneesChecked);
+        }
     }
 
     this.addEventHandlers = function () {
@@ -22,15 +36,28 @@ function ActioneeEditor(editor) {
         /// <summary>Event handler for when the Include All Actionees checkbox is changed.</summary>
 
         var includeAll = $(this).prop('checked');
+        _self.toggleIncludedActioneesList(includeAll);
+    }
 
-        // Get all checkboxes within the included editor and mark them as checked.
+    this.toggleIncludedActioneesList = function (checkAndDisable) {
+        /// <summary>Checks or unchecks all actionees in the Included list.</summary>
+        /// <param name="checkAndDisable" type="Boolean">
+        /// True to check and disable all actioneees. False to uncheck and enable actionees.
+        /// </param>
+
+        // Get all checkboxes (actionees) within the included list.
         var listCheckboxes = _editor.find('.included-actionees-container :checkbox');
-        listCheckboxes.prop('checked', includeAll);
-        listCheckboxes.prop('disabled', includeAll);
-        if (includeAll) {
-            listCheckboxes.closest('td').addClass('disabled');
+
+        // Set the checked / disabled state depending on the parameter passed in to the method.
+        listCheckboxes.prop('checked', checkAndDisable);
+        listCheckboxes.prop('disabled', checkAndDisable);
+
+        // Update CSS classes / styling on the table cell containing the actionee.
+        var listTableCells = listCheckboxes.closest('td');
+        if (checkAndDisable) {
+            listTableCells.addClass('disabled');
         } else {
-            listCheckboxes.closest('td').removeClass('disabled');
+            listTableCells.removeClass('disabled');
         }
 
         // Fire the change events manually, since programatically changing the checked property does not raise the
