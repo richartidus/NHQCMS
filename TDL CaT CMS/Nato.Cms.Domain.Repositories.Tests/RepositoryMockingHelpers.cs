@@ -40,9 +40,10 @@ namespace Nato.Cms.Domain.Repositories.Tests
                 .Returns<Expression<Func<TModel, bool>>, bool, bool>(
                     (expression, includeArchived, trackChanges) => samples.Where(expression.Compile()));
 
-            repository.Setup(repo => repo.Get(It.IsAny<int>(), It.IsAny<bool>())).Returns<int, bool>((id, isArchived) =>
+            repository.Setup(repo => repo.Get(It.IsAny<int>(), It.IsAny<bool>())).Returns<int, bool>((id, allowArchived) =>
                 {
-                    var sampleToReturn = samples.FirstOrDefault(sample => sample.Id == id && sample.Archived == isArchived);
+                    var sampleToReturn = samples
+                        .FirstOrDefault(sample => sample.Id == id && (sample.Archived || sample.Archived == allowArchived));
                     if (sampleToReturn == null)
                     {
                         throw new EntityNotFoundException();
