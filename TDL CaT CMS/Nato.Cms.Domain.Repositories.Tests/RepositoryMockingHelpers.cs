@@ -43,7 +43,7 @@ namespace Nato.Cms.Domain.Repositories.Tests
             repository.Setup(repo => repo.Get(It.IsAny<int>(), It.IsAny<bool>())).Returns<int, bool>((id, allowArchived) =>
                 {
                     var sampleToReturn = samples
-                        .FirstOrDefault(sample => sample.Id == id && (sample.Archived || sample.Archived == allowArchived));
+                        .FirstOrDefault(sample => sample.Id == id && (sample.Archived == false || sample.Archived == allowArchived));
                     if (sampleToReturn == null)
                     {
                         throw new EntityNotFoundException();
