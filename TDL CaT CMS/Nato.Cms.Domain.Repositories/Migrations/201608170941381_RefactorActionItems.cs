@@ -35,6 +35,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Deadline = c.DateTimeOffset(nullable: false, precision: 7),
                         SilentProcedure = c.Boolean(nullable: false),
                         Status = c.Int(nullable: false),
+                        IncludeAllActionees = c.Boolean(nullable: false),
                         Archived = c.Boolean(nullable: false),
                         MeetingRaisedAt_Id = c.Int(),
                     })
@@ -144,8 +145,8 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.AgendaActionItem", "AgendaItemId", "dbo.AgendaItem");
             DropForeignKey("dbo.AgendaActionItem", "Id", "dbo.BaseActionItem");
             DropForeignKey("dbo.ActionItemResponse", "RecordActionItem_Id", "dbo.RecordActionItem");
-            DropForeignKey("dbo.BaseActionItem", "MeetingRaisedAt_Id", "dbo.Meeting");
             DropForeignKey("dbo.ActionItemActionee", "ActionItemId", "dbo.BaseActionItem");
+            DropForeignKey("dbo.BaseActionItem", "MeetingRaisedAt_Id", "dbo.Meeting");
             DropForeignKey("dbo.ActionItemActionee", "ActioneeId", "dbo.DocumentOwner");
             DropIndex("dbo.RecordActionItem", new[] { "ReportAgendaItemId" });
             DropIndex("dbo.RecordActionItem", new[] { "Id" });

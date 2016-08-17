@@ -113,9 +113,9 @@
     <Compile Include="Migrations\201607251457029_RemoveInternetTransmittedFromClassifications.Designer.cs">
       <DependentUpon>201607251457029_RemoveInternetTransmittedFromClassifications.cs</DependentUpon>
     </Compile>
-    <Compile Include="Migrations\201608021559422_RefactorActionItems.cs" />
-    <Compile Include="Migrations\201608021559422_RefactorActionItems.Designer.cs">
-      <DependentUpon>201608021559422_RefactorActionItems.cs</DependentUpon>
+    <Compile Include="Migrations\201608170941381_RefactorActionItems.cs" />
+    <Compile Include="Migrations\201608170941381_RefactorActionItems.Designer.cs">
+      <DependentUpon>201608170941381_RefactorActionItems.cs</DependentUpon>
     </Compile>
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Migrations\Operation\ChangeIdentityOperation.cs" />
@@ -239,8 +239,8 @@
     <EmbeddedResource Include="Migrations\201607251457029_RemoveInternetTransmittedFromClassifications.resx">
       <DependentUpon>201607251457029_RemoveInternetTransmittedFromClassifications.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Migrations\201608021559422_RefactorActionItems.resx">
-      <DependentUpon>201608021559422_RefactorActionItems.cs</DependentUpon>
+    <EmbeddedResource Include="Migrations\201608170941381_RefactorActionItems.resx">
+      <DependentUpon>201608170941381_RefactorActionItems.cs</DependentUpon>
     </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
