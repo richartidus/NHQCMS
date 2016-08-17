@@ -287,6 +287,8 @@
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />
     <Content Include="Scripts\AjaxPanel.js" />
     <Content Include="Views\Report\_RecordActionItemPanelPartial.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\ActioneeListViewModel.cshtml" />
+    <Content Include="Views\Shared\DisplayTemplates\ActioneeListViewModelItem.cshtml" />
     <None Include="Views\Shared\EditorTemplates\ActioneeViewModel.cshtml" />
     <Content Include="Content\bootstrap-datetimepicker.css" />
     <Content Include="Content\bootstrap-datetimepicker.min.css" />

@@ -459,18 +459,19 @@ input[type=file] {
     margin-bottom: 0;
 }
 
-/* Actionee list editor styles */
-.actionee-chooser {
+/* Actionee list styles */
+.actionee-editor,
+.actionee-display {
     max-height: 300px;
     overflow: auto;
 }
 
-    .actionee-chooser > table {
+    .actionee-editor > table,
+    .actionee-display > table {
         margin: 0;
     }
 
-    .actionee-chooser td {
-        cursor: pointer;
+    .actionee-editor td {
         -webkit-touch-callout: none;
         -webkit-user-select: none;
         -khtml-user-select: none;
@@ -479,7 +480,18 @@ input[type=file] {
         user-select: none;
     }
 
-    .actionee-chooser input[type=checkbox] {
+    .actionee-editor td,
+    .actionee-editor input[type=checkbox] {
         cursor: pointer;
     }
-/* End actionee list editor styles */
+
+        .actionee-editor td.disabled {
+            background-color: #f5f5f5;
+        }
+
+            .actionee-editor td.disabled,
+            .actionee-editor td.disabled label,
+            .actionee-editor td.disabled input[type=checkbox] {
+                cursor: not-allowed;
+            }
+/* End actionee list styles */

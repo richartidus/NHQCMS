@@ -16,7 +16,6 @@ function ActioneeListEditor(editor) {
         /// <summary>Attaches event handlers to the editor.</summary>
 
         $(_editor).find('td').click(this.onCheckboxCellClick);
-        $(_editor).find('.select-all').click(this.onSelectAllClick);
     }
 
     this.onCheckboxCellClick = function (event) {
@@ -27,7 +26,8 @@ function ActioneeListEditor(editor) {
         var checkbox = $(this).find(':checkbox');
 
         // Only continue if the label or check box itself hasn't been clicked (click will be handled twice otherwise).
-        if (event.target !== checkbox[0]
+        if (checkbox.prop('disabled') === false
+            && event.target !== checkbox[0]
             && event.target !== label[0]) {
             if (checkbox.prop('checked')) {
                 checkbox.prop('checked', false);
@@ -39,18 +39,6 @@ function ActioneeListEditor(editor) {
             // change event.
             checkbox.change();
         }
-    }
-
-    this.onSelectAllClick = function () {
-        /// <summary>Event handler for when the Select All button is clicked.</summary>
-
-        // Get all checkboxes within the editor and mark them as checked.
-        var listCheckboxes = _editor.find(':checkbox');
-        listCheckboxes.prop('checked', true);
-
-        // Fire the change event manually, since programatically changing the checked property does not raise the
-        // change event.
-        listCheckboxes.change();
     }
 }
 

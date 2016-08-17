@@ -1,12 +1,22 @@
 ﻿@model Nato.Cms.App.Web.Models.Editors.ActioneeList.ActioneeViewModel
 
-<div id="@Html.IdForModel()" class="row">
-    <div class="col-md-6 included-actionees-container">
-        @Html.EditorFor(model => model.IncludedActionees)
+<div id="@Html.IdForModel()">
+    <div class="checkbox">
+        <label>
+            @Html.CheckBoxFor(model => model.IncludeAllActionees, new { @class = "include-all-actionees-checkbox" })
+            @Html.DisplayNameFor(model => model.IncludeAllActionees)
+        </label>
+        @Html.ValidationMessageFor(model => model.IncludeAllActionees)
     </div>
 
-    <div class="col-md-6 exempt-actionees-container">
-        @Html.EditorFor(model => model.ExemptActionees)
+    <div class="row">
+        <div class="col-md-6 included-actionees-container">
+            @Html.EditorFor(model => model.ExplicitlyIncludedActionees)
+        </div>
+
+        <div class="col-md-6 exempt-actionees-container">
+            @Html.DisplayFor(model => model.SelfExemptedActionees)
+        </div>
     </div>
 </div>
 

@@ -1,0 +1,28 @@
+﻿@model Nato.Cms.App.Web.Models.Editors.ActioneeList.ActioneeListViewModel
+
+<div id="@Html.IdForModel()">
+    <table class="table table-middle no-margin-bottom">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameForModel()</th>
+            </tr>
+        </thead>
+    </table>
+
+    <div class="actionee-display">
+        <table class="table">
+            <tbody>
+                @if (Model.Items.Any() == false)
+                {
+                    <tr>
+                        <td>None</td>
+                    </tr>
+                }
+                else
+                {
+                    @Html.DisplayFor(model => model.Items)
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
