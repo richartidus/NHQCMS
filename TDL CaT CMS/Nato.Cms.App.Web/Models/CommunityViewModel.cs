@@ -44,5 +44,14 @@ namespace Nato.Cms.App.Web.Models
         [Required]
         [MaxLength(Community.ABBREVIATION_MAX_LENGTH, ErrorMessage = "Abbreviation cannot exceed {1} characters.")]
         public string Abbreviation { get; set; }
+
+        /// <summary>
+        /// Convert the view model to a <see cref="Community"/>.
+        /// </summary>
+        /// <returns>A <see cref="Community"/>, derived from the view model.</returns>
+        public Community ToDomainModel()
+        {
+            return new Community(Name, Abbreviation, Id);
+        }
     }
 }
