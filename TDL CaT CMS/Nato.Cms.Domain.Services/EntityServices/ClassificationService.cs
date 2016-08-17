@@ -50,10 +50,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
         private bool DuplicateExists(Classification classification)
         {
             return UnitOfWork.GetRepository<Classification>()
-                .Get(
-                    repoClassification => repoClassification.Id != classification.Id
-                        && string.Equals(repoClassification.Name, classification.Name, StringComparison.CurrentCultureIgnoreCase),
-                    true)
+                .Get(repoClassification => repoClassification.Id != classification.Id, true)
+                .Where(repoClassification => string.Equals(repoClassification.Name, classification.Name, StringComparison.CurrentCultureIgnoreCase))
                 .Any();
         }
     }
