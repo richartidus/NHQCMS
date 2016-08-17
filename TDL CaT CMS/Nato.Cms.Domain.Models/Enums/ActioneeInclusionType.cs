@@ -6,13 +6,13 @@
     public enum ActioneeInclusionType
     {
         /// <summary>
-        /// The actionee is included.
+        /// The actionee is explicitly included.
         /// </summary>
-        Included,
+        ExplictlyIncluded,
 
         /// <summary>
-        /// The actionee is exempt.
+        /// The actionee has exempt themselves.
         /// </summary>
-        Exempt
+        SelfExempt
     }
 }

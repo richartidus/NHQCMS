@@ -128,11 +128,11 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         {
             // TODO: POPULATE IncludeAll PROPERTY
             _viewModel.IncludedActionees = _recordActionItem
-                .IncludedActionees
+                .ExplicitlyIncludedActionees
                 .Select(actionee => new ActioneeViewModel(actionee));
 
             _viewModel.ExemptActionees = _recordActionItem
-                .ExemptActionees
+                .SelfExemptedActionees
                 .Select(actionee => new ActioneeViewModel(actionee));
         }
 
@@ -174,7 +174,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
             }
 
             // Ensure the user's participating entity is an included actionee.
-            if (_recordActionItem.IncludedActionees.Contains(_currentUser.GetParticipatingEntity()) == false)
+            if (_recordActionItem.ExplicitlyIncludedActionees.Contains(_currentUser.GetParticipatingEntity()) == false)
             {
                 canRespond = false;
             }

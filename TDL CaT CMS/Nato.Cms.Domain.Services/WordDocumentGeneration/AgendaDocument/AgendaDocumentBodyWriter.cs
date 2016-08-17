@@ -357,7 +357,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
                     m_wordDocument.AppendParagraph(paragraph);
 
                     List<Paragraph> agendaItemParagraphs = new List<Paragraph>();
-                    foreach (var actionee in actionItem.IncludedActionees)
+                    foreach (var actionee in actionItem.ExplicitlyIncludedActionees)
                     {
                         var includedActionee =
                             WordprocessingMLHelper.QuickParagraphCreateWithStyle(

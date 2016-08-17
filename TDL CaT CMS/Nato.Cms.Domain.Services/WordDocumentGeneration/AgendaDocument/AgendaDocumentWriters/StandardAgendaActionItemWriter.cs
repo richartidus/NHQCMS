@@ -24,7 +24,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaD
 
             // Add Actionees (nations) to each of the meeting action items
             agendaItemParagraphs.Add(agendaItemParagraph);
-            foreach (var nation in agendaActionItem.IncludedActionees)
+            foreach (var nation in agendaActionItem.ExplicitlyIncludedActionees)
             {
                 var includedNation =
                     WordprocessingMLHelper.QuickParagraphCreateWithStyle(

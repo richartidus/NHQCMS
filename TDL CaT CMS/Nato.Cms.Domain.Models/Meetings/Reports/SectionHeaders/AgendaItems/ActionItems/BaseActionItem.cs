@@ -131,7 +131,8 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             {
                 if (value)
                 {
-                    RemoveAllIncludedActionees();
+                    // If setting to true, remove the explicitly included actionees.
+                    RemoveAllExplicitlyIncludedActionees();
                 }
 
                 _includeAllActionees = value;
@@ -145,35 +146,35 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             = new List<ActionItemActionee>();
 
         /// <summary>
-        /// Gets <see cref="Actionees"/> that are included.
+        /// Gets <see cref="Actionees"/> that are included explicitly (not via <see cref="IncludeAllActionees"/>).
         /// </summary>
-        public IEnumerable<DocumentOwner> IncludedActionees
+        public IEnumerable<DocumentOwner> ExplicitlyIncludedActionees
         {
             get
             {
                 if (IncludeAllActionees)
                 {
-                    // Can't calculate all actionees here (NatoBody models need to be queried and added to the list),
-                    // so throw an exception.
+                    // If all actionees are included there are no explicit inclusions and this property should not be
+                    // used, so throw.
                     throw new IncludesAllActioneesException(
-                        $"Cannot use {nameof(IncludedActionees)} when {nameof(IncludeAllActionees)} is true.");
+                        $"Cannot use {nameof(ExplicitlyIncludedActionees)} when {nameof(IncludeAllActionees)} is true.");
                 }
 
                 return Actionees
-                    .Where(actionee => actionee.InclusionType == ActioneeInclusionType.Included)
+                    .Where(actionee => actionee.InclusionType == ActioneeInclusionType.ExplictlyIncluded)
                     .Select(actionee => actionee.Actionee);
             }
         }
 
         /// <summary>
-        /// Gets <see cref="Actionees"/> that are exempt.
+        /// Gets <see cref="Actionees"/> that have self-exempted themselves from the item.
         /// </summary>
-        public IEnumerable<DocumentOwner> ExemptActionees
+        public IEnumerable<DocumentOwner> SelfExemptedActionees
         {
             get
             {
                 return Actionees
-                    .Where(actionee => actionee.InclusionType == ActioneeInclusionType.Exempt)
+                    .Where(actionee => actionee.InclusionType == ActioneeInclusionType.SelfExempt)
                     .Select(actionee => actionee.Actionee);
             }
         }
@@ -220,33 +221,35 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// Includes the passed actionee (<see cref="DocumentOwner"/>) in the item.
         /// </summary>
         /// <param name="actionee">Actionee to include.</param>
-        /// <remarks>If actionee is currently in <see cref="ExemptActionees"/> they will be removed.</remarks>
-        public void IncludeActionee(DocumentOwner actionee)
+        /// <remarks>If actionee is currently in <see cref="SelfExemptedActionees"/> they will be removed.</remarks>
+        public void ExplictlyIncludeActionee(DocumentOwner actionee)
         {
             if (actionee == null)
             {
                 throw new ArgumentNullException(nameof(actionee));
             }
 
-            // Check if actionee is currently exempt. Remove if they are.
-            if (ExemptActionees.Contains(actionee))
+            // Check if actionee is currently self-exempt. Remove from actionees if they have.
+            if (SelfExemptedActionees.Contains(actionee))
             {
                 RemoveActionee(actionee);
             }
 
-            // Only include if not already included.
-            if (IncludedActionees.Contains(actionee) == false)
+            // Only include if not already explicitly included.
+            if (ExplicitlyIncludedActionees.Contains(actionee) == false)
             {
-                Actionees.Add(new ActionItemActionee(this, actionee, ActioneeInclusionType.Included));
+                Actionees.Add(new ActionItemActionee(this, actionee, ActioneeInclusionType.ExplictlyIncluded));
             }
         }
 
         /// <summary>
-        /// Exempts the passed actionee (<see cref="DocumentOwner"/>) from the item.
+        /// Self-exempts the passed actionee (<see cref="DocumentOwner"/>) from the item.
         /// </summary>
-        /// <param name="actionee">Actionee to exempt.</param>
-        /// <remarks>If actionee is currently in <see cref="IncludedActionees"/> they will be removed.</remarks>
-        public void ExemptActionee(DocumentOwner actionee)
+        /// <param name="actionee">Actionee that is self-exempting.</param>
+        /// <remarks>
+        /// If actionee is currently in <see cref="ExplicitlyIncludedActionees"/> they will be removed.
+        /// </remarks>
+        public void SelfExemptActionee(DocumentOwner actionee)
         {
             if (actionee == null)
             {
@@ -254,15 +257,15 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             }
 
             // Check if actionee is currently included. Remove if they are.
-            if (IncludedActionees.Contains(actionee))
+            if (ExplicitlyIncludedActionees.Contains(actionee))
             {
                 RemoveActionee(actionee);
             }
 
             // Only exempt if not already exempt.
-            if (ExemptActionees.Contains(actionee) == false)
+            if (SelfExemptedActionees.Contains(actionee) == false)
             {
-                Actionees.Add(new ActionItemActionee(this, actionee, ActioneeInclusionType.Exempt));
+                Actionees.Add(new ActionItemActionee(this, actionee, ActioneeInclusionType.SelfExempt));
             }
         }
 
@@ -278,13 +281,13 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Removes all <see cref="IncludedActionees"/> from <see cref="Actionees"/>.
+        /// Removes all <see cref="ExplicitlyIncludedActionees"/> from <see cref="Actionees"/>.
         /// </summary>
-        private void RemoveAllIncludedActionees()
+        private void RemoveAllExplicitlyIncludedActionees()
         {
-            foreach (var includedActionee in IncludedActionees.ToList())
+            foreach (var explicitlyIncludedActionee in ExplicitlyIncludedActionees.ToList())
             {
-                RemoveActionee(includedActionee);
+                RemoveActionee(explicitlyIncludedActionee);
             }
         }
     }

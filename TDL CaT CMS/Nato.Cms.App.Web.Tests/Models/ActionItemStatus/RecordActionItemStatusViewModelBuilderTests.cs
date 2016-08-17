@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             };
             foreach (var expectedActionee in expectedActionees)
             {
-                domainModel.IncludeActionee(expectedActionee);
+                domainModel.ExplictlyIncludeActionee(expectedActionee);
             }
 
             // Get the builder that will populate the view model.
@@ -165,7 +165,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             };
             foreach (var expectedActionee in expectedActionees)
             {
-                domainModel.ExemptActionee(expectedActionee);
+                domainModel.SelfExemptActionee(expectedActionee);
             }
 
             // Get the builder that will populate the view model.
@@ -246,7 +246,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 
             // Get a user to use in the test, and exempt that users entity from the action item.
             var exemptUser = UserModels.GetValidUser();
-            actionItem.ExemptActionee(exemptUser.GetParticipatingEntity());
+            actionItem.SelfExemptActionee(exemptUser.GetParticipatingEntity());
 
             // Build the view model.
             var viewModel = builder

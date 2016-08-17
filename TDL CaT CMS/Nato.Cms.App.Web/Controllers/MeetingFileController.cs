@@ -444,12 +444,12 @@ namespace Nato.Cms.App.Web.Controllers
             //}
             //else
             //{
-                foreach (var actionee in recordActionItem.IncludedActionees)
+                foreach (var actionee in recordActionItem.ExplicitlyIncludedActionees)
                 {
                     Actionees.Add(new XElement("Nation", actionee.Abbreviation));
                 }
 
-                foreach (var actionee in recordActionItem.ExemptActionees)
+                foreach (var actionee in recordActionItem.SelfExemptedActionees)
                 {
                     exemptElement.Add(new XElement("Nation", actionee.Abbreviation));
                 }

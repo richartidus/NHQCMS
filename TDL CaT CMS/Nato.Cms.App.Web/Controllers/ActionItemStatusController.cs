@@ -176,7 +176,7 @@ namespace Nato.Cms.App.Web.Controllers
             var response = new SaveResultViewModel();
 
             var actionItemExemptingFrom = GetRepository<RecordActionItem>().Get(id);
-            actionItemExemptingFrom.ExemptActionee(GetCurrentUser().GetParticipatingEntity());
+            actionItemExemptingFrom.SelfExemptActionee(GetCurrentUser().GetParticipatingEntity());
 
             return Json(response, JsonRequestBehavior.AllowGet);
         }
@@ -568,7 +568,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Boolean value as to whether included nations can view the document, and excluded cannot.</returns>
         private bool UserNationCanView(RecordActionItem item)
         {
-            return item.IncludedActionees.Contains(GetCurrentUser().GetParticipatingEntity());
+            return item.ExplicitlyIncludedActionees.Contains(GetCurrentUser().GetParticipatingEntity());
         }
     }
 }

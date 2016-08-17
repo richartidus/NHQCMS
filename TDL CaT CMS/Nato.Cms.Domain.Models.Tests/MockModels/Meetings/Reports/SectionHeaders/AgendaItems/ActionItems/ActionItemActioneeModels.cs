@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
 
             mockActionItemActionee.Setup(actionItemActionee => actionItemActionee.ActionItem).Returns(() => RecordActionItemModels.GetValidRecordActionItem());
             mockActionItemActionee.Setup(actionItemActionee => actionItemActionee.Actionee).Returns(() => NationModels.GetValidNation());
-            mockActionItemActionee.Object.InclusionType = ActioneeInclusionType.Included;
+            mockActionItemActionee.Object.InclusionType = ActioneeInclusionType.ExplictlyIncluded;
 
             return mockActionItemActionee.Object;
         }

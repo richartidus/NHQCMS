@@ -124,10 +124,10 @@ namespace Nato.Cms.App.Web.Controllers
                         if (nationItem == null)
                         {
                             var actionee = GetRepository<DocumentOwner>().Get(nation.Id);
-                            var inclusionType = ActioneeInclusionType.Exempt;
+                            var inclusionType = ActioneeInclusionType.SelfExempt;
                             if (nation.IsIncluded)
                             {
-                                inclusionType = ActioneeInclusionType.Included;
+                                inclusionType = ActioneeInclusionType.ExplictlyIncluded;
                             }
 
                             nationItem = new ActionItemActionee(meetingActionItem, actionee, inclusionType);
@@ -135,11 +135,11 @@ namespace Nato.Cms.App.Web.Controllers
 
                         if (nation.IsIncluded)
                         {
-                            nationItem.InclusionType = ActioneeInclusionType.Included;
+                            nationItem.InclusionType = ActioneeInclusionType.ExplictlyIncluded;
                         }
                         else
                         {
-                            nationItem.InclusionType = ActioneeInclusionType.Exempt;
+                            nationItem.InclusionType = ActioneeInclusionType.SelfExempt;
                         }
 
                         GetRepository<ActionItemActionee>().Save(nationItem);
@@ -224,7 +224,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 nationsViewModel.Add(new ActioneeInclusionViewModel(nation.Actionee)
                 {
-                    IsIncluded = nation.InclusionType == ActioneeInclusionType.Included
+                    IsIncluded = nation.InclusionType == ActioneeInclusionType.ExplictlyIncluded
                 });
             }
 
@@ -344,7 +344,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var nationViewModel = new ActioneeInclusionViewModel(nation.Actionee)
                 {
-                    IsIncluded = nation.InclusionType == ActioneeInclusionType.Included
+                    IsIncluded = nation.InclusionType == ActioneeInclusionType.ExplictlyIncluded
                 };
                 nationsViewModel.Add(nationViewModel);
             }

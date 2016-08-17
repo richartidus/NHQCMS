@@ -198,8 +198,8 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.IncludedActionees"/> only returns actionees which are
-        /// <see cref="ActioneeInclusionType.Included"/>.
+        /// Ensures that <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> only returns actionees which are
+        /// <see cref="ActioneeInclusionType.ExplictlyIncluded"/>.
         /// </summary>
         [TestMethod]
         public void IncludedActionees_IncludedAndExemeptActionees_OnlyIncluded()
@@ -224,23 +224,23 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Convert above lists of DocumentOwner to ActionItemActionees.
             var actionItemActionees = new List<ActionItemActionee>();
             actionItemActionees.AddRange(expectedIncludedActionees.Select(actionee =>
-                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.Included)));
+                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.ExplictlyIncluded)));
             actionItemActionees.AddRange(exemptActionees.Select(actionee =>
-                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.Exempt)));
+                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.SelfExempt)));
 
             // Assign all the actionees to the action item.
             actionItemMock.Setup(actionItem => actionItem.Actionees).Returns(actionItemActionees);
 
             // Call the property to get the actionees.
-            var includedActionees = actionItemObject.IncludedActionees;
+            var includedActionees = actionItemObject.ExplicitlyIncludedActionees;
 
             // Assert only the included actionees are returned.
             CollectionAssert.AreEqual(expectedIncludedActionees, includedActionees.ToList());
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.ExemptActionees"/> only returns actionees which are
-        /// <see cref="ActioneeInclusionType.Exempt"/>.
+        /// Ensures that <see cref="BaseActionItem.SelfExemptedActionees"/> only returns actionees which are
+        /// <see cref="ActioneeInclusionType.SelfExempt"/>.
         /// </summary>
         [TestMethod]
         public void ExemptActionees_IncludedAndExemptActionees_OnlyExempt()
@@ -265,24 +265,24 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Convert above lists of DocumentOwner to ActionItemActionees.
             var actionItemActionees = new List<ActionItemActionee>();
             actionItemActionees.AddRange(expectedExemptActionees.Select(actionee =>
-                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.Exempt)));
+                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.SelfExempt)));
             actionItemActionees.AddRange(includedActionees.Select(actionee =>
-                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.Included)));
+                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.ExplictlyIncluded)));
 
             // Assign all the actionees to the action item.
             actionItemMock.Setup(actionItem => actionItem.Actionees).Returns(actionItemActionees);
 
             // Call the property to get the actionees.
-            var exemptActionees = actionItemObject.ExemptActionees;
+            var exemptActionees = actionItemObject.SelfExemptedActionees;
 
             // Assert only the included actionees are returned.
             CollectionAssert.AreEqual(expectedExemptActionees, exemptActionees.ToList());
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.ExemptActionee"/> correctly exempts the provided actionee when the
-        /// actionee is not currently in <see cref="BaseActionItem.IncludedActionees"/> or
-        /// <see cref="BaseActionItem.ExemptActionees"/>.
+        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> correctly exempts the provided actionee when the
+        /// actionee is not currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> or
+        /// <see cref="BaseActionItem.SelfExemptedActionees"/>.
         /// </summary>
         [TestMethod]
         public void ExemptActionee_NonExisting_Exempts()
@@ -295,16 +295,16 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             actionItem.Actionees = new List<ActionItemActionee>();
 
             // Exempt the actionee.
-            actionItem.ExemptActionee(actioneeBeingExempted);
+            actionItem.SelfExemptActionee(actioneeBeingExempted);
 
             // Assert that the actionee only appears in the exempt list.
-            CollectionAssert.Contains(actionItem.ExemptActionees.ToList(), actioneeBeingExempted);
-            CollectionAssert.DoesNotContain(actionItem.IncludedActionees.ToList(), actioneeBeingExempted);
+            CollectionAssert.Contains(actionItem.SelfExemptedActionees.ToList(), actioneeBeingExempted);
+            CollectionAssert.DoesNotContain(actionItem.ExplicitlyIncludedActionees.ToList(), actioneeBeingExempted);
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.ExemptActionee"/> correctly exempts the provided actionee when the
-        /// actionee is currently in <see cref="BaseActionItem.IncludedActionees"/>.
+        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> correctly exempts the provided actionee when the
+        /// actionee is currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/>.
         /// </summary>
         [TestMethod]
         public void ExemptActionee_CurrentlyIncluded_Exempts()
@@ -316,19 +316,19 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Add the actionee to be exempted to the included list.
             actionItem.Actionees = new List<ActionItemActionee>
             {
-                new ActionItemActionee(actionItem, actioneeBeingExempted, ActioneeInclusionType.Included)
+                new ActionItemActionee(actionItem, actioneeBeingExempted, ActioneeInclusionType.ExplictlyIncluded)
             };
 
             // Exempt the actionee.
-            actionItem.ExemptActionee(actioneeBeingExempted);
+            actionItem.SelfExemptActionee(actioneeBeingExempted);
 
             // Assert that the actionee only appears in the exempt list.
-            CollectionAssert.Contains(actionItem.ExemptActionees.ToList(), actioneeBeingExempted);
-            CollectionAssert.DoesNotContain(actionItem.IncludedActionees.ToList(), actioneeBeingExempted);
+            CollectionAssert.Contains(actionItem.SelfExemptedActionees.ToList(), actioneeBeingExempted);
+            CollectionAssert.DoesNotContain(actionItem.ExplicitlyIncludedActionees.ToList(), actioneeBeingExempted);
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.ExemptActionee"/> does nothing if the actionee is already exempt.
+        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> does nothing if the actionee is already exempt.
         /// </summary>
         [TestMethod]
         public void ExemptActionee_AlreadyExempt_DoesNotDuplicate()
@@ -340,23 +340,23 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Add the actionee to be exempted to the exempt list.
             actionItem.Actionees = new List<ActionItemActionee>
             {
-                new ActionItemActionee(actionItem, actioneeBeingExempted, ActioneeInclusionType.Exempt)
+                new ActionItemActionee(actionItem, actioneeBeingExempted, ActioneeInclusionType.SelfExempt)
             };
 
             // Exempt the exempted actionee.
-            actionItem.ExemptActionee(actioneeBeingExempted);
+            actionItem.SelfExemptActionee(actioneeBeingExempted);
 
             // Assert that the actionee is only in exempt list once.
-            var alreadyExemptActionee = actionItem.ExemptActionees.Single(actionee =>
+            var alreadyExemptActionee = actionItem.SelfExemptedActionees.Single(actionee =>
                 actionee.Id == actioneeBeingExempted.Id);
             Assert.AreEqual(actioneeBeingExempted, alreadyExemptActionee);
 
             // Assert that the actionee only appears in the exempt list.
-            CollectionAssert.DoesNotContain(actionItem.IncludedActionees.ToList(), actioneeBeingExempted);
+            CollectionAssert.DoesNotContain(actionItem.ExplicitlyIncludedActionees.ToList(), actioneeBeingExempted);
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.ExemptActionee"/> throws if a null actionee is provided.
+        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> throws if a null actionee is provided.
         /// </summary>
         [TestMethod]
         public void ExemptActionee_Null_Throws()
@@ -365,7 +365,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
             try
             {
-                actionItem.ExemptActionee(null);
+                actionItem.SelfExemptActionee(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -375,9 +375,9 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.IncludeActionee"/> correctly includes the provided actionee when the
-        /// actionee is not currently in <see cref="BaseActionItem.IncludedActionees"/> or
-        /// <see cref="BaseActionItem.ExemptActionees"/>.
+        /// Ensures that <see cref="BaseActionItem.ExplictlyIncludeActionee"/> correctly includes the provided actionee when the
+        /// actionee is not currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> or
+        /// <see cref="BaseActionItem.SelfExemptedActionees"/>.
         /// </summary>
         [TestMethod]
         public void IncludeActionee_NonExisting_Includes()
@@ -390,16 +390,16 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             actionItem.Actionees = new List<ActionItemActionee>();
 
             // Include the actionee.
-            actionItem.IncludeActionee(actioneeBeingIncluded);
+            actionItem.ExplictlyIncludeActionee(actioneeBeingIncluded);
 
             // Assert that the actionee only appears in the included list.
-            CollectionAssert.Contains(actionItem.IncludedActionees.ToList(), actioneeBeingIncluded);
-            CollectionAssert.DoesNotContain(actionItem.ExemptActionees.ToList(), actioneeBeingIncluded);
+            CollectionAssert.Contains(actionItem.ExplicitlyIncludedActionees.ToList(), actioneeBeingIncluded);
+            CollectionAssert.DoesNotContain(actionItem.SelfExemptedActionees.ToList(), actioneeBeingIncluded);
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.IncludeActionee"/> correctly includes the provided actionee when the
-        /// actionee is currently in <see cref="BaseActionItem.ExemptActionees"/>.
+        /// Ensures that <see cref="BaseActionItem.ExplictlyIncludeActionee"/> correctly includes the provided actionee when the
+        /// actionee is currently in <see cref="BaseActionItem.SelfExemptedActionees"/>.
         /// </summary>
         [TestMethod]
         public void IncludeActionee_CurrentlyExempt_Includes()
@@ -411,19 +411,19 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Add the actionee to be included to the exempt list.
             actionItem.Actionees = new List<ActionItemActionee>
             {
-                new ActionItemActionee(actionItem, actioneeBeingIncluded, ActioneeInclusionType.Exempt)
+                new ActionItemActionee(actionItem, actioneeBeingIncluded, ActioneeInclusionType.SelfExempt)
             };
 
             // Include the actionee.
-            actionItem.IncludeActionee(actioneeBeingIncluded);
+            actionItem.ExplictlyIncludeActionee(actioneeBeingIncluded);
 
             // Assert that the actionee only appears in the included list.
-            CollectionAssert.Contains(actionItem.IncludedActionees.ToList(), actioneeBeingIncluded);
-            CollectionAssert.DoesNotContain(actionItem.ExemptActionees.ToList(), actioneeBeingIncluded);
+            CollectionAssert.Contains(actionItem.ExplicitlyIncludedActionees.ToList(), actioneeBeingIncluded);
+            CollectionAssert.DoesNotContain(actionItem.SelfExemptedActionees.ToList(), actioneeBeingIncluded);
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.IncludeActionee"/> does nothing if the actionee is already included.
+        /// Ensures that <see cref="BaseActionItem.ExplictlyIncludeActionee"/> does nothing if the actionee is already included.
         /// </summary>
         [TestMethod]
         public void IncludeActionee_AlreadyIncluded_DoesNotDuplicate()
@@ -435,23 +435,23 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Add the actionee to be included to the included list.
             actionItem.Actionees = new List<ActionItemActionee>
             {
-                new ActionItemActionee(actionItem, actioneeBeingIncluded, ActioneeInclusionType.Included)
+                new ActionItemActionee(actionItem, actioneeBeingIncluded, ActioneeInclusionType.ExplictlyIncluded)
             };
 
             // Include the included actionee.
-            actionItem.IncludeActionee(actioneeBeingIncluded);
+            actionItem.ExplictlyIncludeActionee(actioneeBeingIncluded);
 
             // Assert that the actionee is only in included list once.
-            var alreadyIncludedActionee = actionItem.IncludedActionees.Single(actionee =>
+            var alreadyIncludedActionee = actionItem.ExplicitlyIncludedActionees.Single(actionee =>
                 actionee.Id == actioneeBeingIncluded.Id);
             Assert.AreEqual(actioneeBeingIncluded, alreadyIncludedActionee);
 
             // Assert that the actionee only appears in the included list.
-            CollectionAssert.DoesNotContain(actionItem.ExemptActionees.ToList(), actioneeBeingIncluded);
+            CollectionAssert.DoesNotContain(actionItem.SelfExemptedActionees.ToList(), actioneeBeingIncluded);
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.IncludeActionee"/> throws if a null actionee is provided.
+        /// Ensures that <see cref="BaseActionItem.ExplictlyIncludeActionee"/> throws if a null actionee is provided.
         /// </summary>
         [TestMethod]
         public void IncludeActionee_Null_Throws()
@@ -460,7 +460,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
             try
             {
-                actionItem.IncludeActionee(null);
+                actionItem.ExplictlyIncludeActionee(null);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -564,18 +564,18 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
             // Add an explicitly included actionee to the item. This actionee should be removed when
             // IncludeAllActionees is changed to true.
-            actionItem.IncludeActionee(NationModels.GetValidNation());
+            actionItem.ExplictlyIncludeActionee(NationModels.GetValidNation());
 
             // Change the property to true.
             actionItem.IncludeAllActionees = true;
 
             // Assert that the explicitly included actionees are cleared.
             Assert.IsFalse(actionItem.Actionees.Any(actionee =>
-                actionee.InclusionType == ActioneeInclusionType.Included));
+                actionee.InclusionType == ActioneeInclusionType.ExplictlyIncluded));
         }
 
         /// <summary>
-        /// Ensures <see cref="BaseActionItem.IncludedActionees"/> throws if
+        /// Ensures <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> throws if
         /// <see cref="BaseActionItem.IncludeAllActionees"/> is set to true.
         /// </summary>
         [TestMethod]
@@ -586,7 +586,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
             try
             {
-                var includedActionees = actionItem.IncludedActionees;
+                var includedActionees = actionItem.ExplicitlyIncludedActionees;
                 Assert.Fail($"{nameof(IncludesAllActioneesException)} not thrown.");
             }
             catch (IncludesAllActioneesException exception)
@@ -596,7 +596,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures <see cref="BaseActionItem.IncludeActionee"/> throws if
+        /// Ensures <see cref="BaseActionItem.ExplictlyIncludeActionee"/> throws if
         /// <see cref="BaseActionItem.IncludeAllActionees"/> is true.
         /// </summary>
         [TestMethod]
@@ -607,7 +607,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
             try
             {
-                actionItem.IncludeActionee(NationModels.GetValidNation());
+                actionItem.ExplictlyIncludeActionee(NationModels.GetValidNation());
                 Assert.Fail($"{nameof(IncludesAllActioneesException)} not thrown.");
             }
             catch (IncludesAllActioneesException exception)
