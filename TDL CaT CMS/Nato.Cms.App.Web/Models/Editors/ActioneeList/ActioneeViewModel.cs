@@ -11,7 +11,15 @@ namespace Nato.Cms.App.Web.Models.Editors.ActioneeList
     public class ActioneeViewModel
     {
         /// <summary>
-        /// Gets or sets the list of actionees to be included.
+        /// Gets or sets a value indicating whether all actionees are included or not.
+        /// </summary>
+        [Required]
+        [DisplayName("Include All Nations and SCs")]
+        public bool IncludeAllActionees { get; set; }
+
+        /// <summary>
+        /// Gets or sets the list of actionees to be explicitly included (not included via
+        /// <see cref="IncludeAllActionees"/>).
         /// </summary>
         [Required]
         [DisplayName("Included")]
