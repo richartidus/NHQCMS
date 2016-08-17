@@ -1,21 +1,11 @@
 ﻿@model Nato.Cms.App.Web.Models.Editors.ActioneeList.ActioneeListViewModel
 
-<div id="@Html.IdForModel()">
-    <table class="table table-middle no-margin-bottom">
-        <thead>
-            <tr>
-                <th>@Html.DisplayNameForModel()</th>
-            </tr>
-        </thead>
+<div id="@Html.IdForModel()" class="actionee-editor">
+    <table class="table table-hover">
+        <tbody>
+            @Html.EditorFor(model => model.Items)
+        </tbody>
     </table>
-
-    <div id="@Html.IdForModel()" class="actionee-editor">
-        <table class="table table-hover">
-            <tbody>
-                @Html.EditorFor(model => model.Items)
-            </tbody>
-        </table>
-    </div>
 </div>
 
 <script type="text/javascript">

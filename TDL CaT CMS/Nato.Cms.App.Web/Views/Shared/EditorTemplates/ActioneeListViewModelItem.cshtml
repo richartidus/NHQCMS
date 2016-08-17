@@ -3,9 +3,10 @@
 <tr>
     <td>
         <div class="checkbox" style="margin: 0;">
-            @Html.HiddenFor(model => model.Value, new { data_associatedCheckboxInput = Html.IdFor(model => model.Checked) })
+            @Html.HiddenFor(model => model.Value)
             <label class="checkbox-inline">
-                @Html.CheckBoxFor(model => model.Checked, new { data_associatedIdInput = Html.IdFor(model => model.Value) }) @Model.Label
+                @Html.CheckBoxFor(model => model.Checked, new { data_label_text = Model.Label })
+                @Model.Label
             </label>
         </div>
     </td>

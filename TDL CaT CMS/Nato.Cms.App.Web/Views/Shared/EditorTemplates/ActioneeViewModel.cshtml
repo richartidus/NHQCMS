@@ -14,8 +14,12 @@
             @Html.EditorFor(model => model.ExplicitlyIncludedActionees)
         </div>
 
-        <div class="col-md-6 exempt-actionees-container">
-            @Html.DisplayFor(model => model.SelfExemptedActionees)
+        <div class="col-md-6">
+            <label>Included</label>
+            <p class="actionee-summary-included">None</p>
+
+            <label>Self Exempt</label>
+            <p>None</p>
         </div>
     </div>
 </div>
