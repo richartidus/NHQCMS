@@ -65,6 +65,19 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns the view for archiving a <see cref="Community"/>.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="Community"/> to archive. </param>
+        /// <returns>Confirmation view to archive the requested <see cref="Community"/>.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
+        {
+            var unarchivedCommunity = _communityService.Get(id);
+
+            return View(new CommunityViewModel(unarchivedCommunity));
+        }
+
+        /// <summary>
         /// Deletes a community if it is not a NATO community.
         /// </summary>
         /// <param name="model">Community to delete.</param>
