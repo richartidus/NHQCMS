@@ -2,13 +2,13 @@
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.SupportStaffServices;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.Domain.Services.Tests.SupportStaffServiceTests
+namespace Nato.Cms.Domain.Services.Tests.EntityServices
 {
     /// <summary>
     /// Test class for the <see cref="SupportStaffService"/> class.

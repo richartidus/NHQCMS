@@ -207,6 +207,7 @@
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\ActioneeInclusionViewModel.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
+    <Compile Include="Models\CollaborationHistoryViewModel.cs" />
     <Compile Include="Models\ActionItemStatusList\RecordActionItemStatusViewModelBuilder.cs" />
     <Compile Include="Models\ActionItems\NewRecordActionItemViewModel.cs" />
     <Compile Include="Models\ActionItems\NewRecordActionItemViewModelBuilder.cs" />
@@ -851,7 +852,7 @@
     <Content Include="Views\DocumentGeneration\_NewNhqc3sDocumentPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewPresentationPartial.cshtml" />
     <Content Include="Views\DocumentGeneration\_NewWorkingPaperPartial.cshtml" />
-    <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_CollaborationMessagesPanel.cshtml" />
     <Content Include="Views\Collaboration\Messages\_NewCollaborationMessageModal.cshtml" />
     <Content Include="Views\Documents\StandardImsDocument.cshtml" />
     <Content Include="Views\Documents\Paper.cshtml" />
@@ -889,14 +890,19 @@
     <Content Include="Views\ConfigurationItem\Update.cshtml" />
     <Content Include="Views\Community\Update.cshtml" />
     <Content Include="Views\Classification\Update.cshtml" />
-    <Content Include="Views\Classification\Delete.cshtml" />
+    <Content Include="Views\Classification\Archive.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\MultipleChoiceSelectListModel.cshtml" />
     <Content Include="Views\Group\Activate.cshtml" />
     <Content Include="Views\Group\Archived.cshtml" />
     <Content Include="Views\Group\Archive.cshtml" />
     <Content Include="Views\Group\Reinstate.cshtml" />
     <Content Include="Views\Notification\Delete.cshtml" />
+    <Content Include="Views\Collaboration\_CollaborationHistoryModal.cshtml" />
+    <Content Include="Views\Collaboration\CollaborationHistory.cshtml" />
+    <Content Include="Views\Collaboration\Messages\_CollaborationMessages.cshtml" />
     <Content Include="Views\Navigation\_Notifications.cshtml" />
+    <Content Include="Views\Classification\Archived.cshtml" />
+    <Content Include="Views\Classification\Reinstate.cshtml" />
     <Content Include="Views\Report\_NewRecordActionItemModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModelItem.cshtml" />

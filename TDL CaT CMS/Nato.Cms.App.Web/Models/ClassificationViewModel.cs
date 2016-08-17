@@ -1,19 +1,48 @@
-﻿using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models
 {
+    /// <summary>
+    /// View model representing the details of a <see cref="Classification"/>.
+    /// </summary>
     public class ClassificationViewModel
     {
         /// <summary>
-        /// The ID of the Classification.
+        /// Initializes a new instance of the <see cref="ClassificationViewModel"/> class.
+        /// </summary>
+        /// <param name="classification">Classification to construct view model from.</param>
+        public ClassificationViewModel(Classification classification)
+        {
+            Id = classification.Id;
+            Name = classification.Name;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ClassificationViewModel"/> class.
+        /// </summary>
+        public ClassificationViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the ID of the Classification.
         /// </summary>
         public int Id { get; set; }
 
         /// <summary>
-        /// The name of the Classification.
+        /// Gets or sets the name of the Classification.
         /// </summary>
         [Required]
         public string Name { get; set; }
+
+        /// <summary>
+        /// Returns the view model represented as a domain model.
+        /// </summary>
+        /// <returns>Domain model, constructed via the view model.</returns>
+        public Classification ToDomainModel()
+        {
+            return new Classification(Name, Id);
+        }
     }
 }

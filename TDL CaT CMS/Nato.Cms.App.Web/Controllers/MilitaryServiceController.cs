@@ -7,8 +7,8 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.Exceptions;
-using Nato.Cms.Domain.Services.MilitaryServiceServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -89,7 +89,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    _militaryService_Service.SaveMilitaryService(viewModel.ToDomainModel());
+                    _militaryService_Service.Save(viewModel.ToDomainModel());
                     returnResult = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException ex)
@@ -125,7 +125,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    _militaryService_Service.SaveMilitaryService(viewModel.ToDomainModel());
+                    _militaryService_Service.Save(viewModel.ToDomainModel());
                     returnResult = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException ex)
@@ -181,7 +181,7 @@ namespace Nato.Cms.App.Web.Controllers
             var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
             if (militaryService != null)
             {
-                _militaryService_Service.UnArchive(militaryService);
+                _militaryService_Service.Archive(militaryService, false);
             }
 
             return RedirectToAction("Index");

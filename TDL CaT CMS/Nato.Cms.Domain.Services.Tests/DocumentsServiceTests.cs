@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Moq.Language.Flow;
+using Nato.Cms.Common;
 
 namespace Nato.Cms.Domain.Services.Tests
 {
@@ -33,7 +34,7 @@ namespace Nato.Cms.Domain.Services.Tests
                 Collaborators,
                 user);
 
-            Assert.AreEqual(EndDateForCollaboration, collaboration.TargetEndDate);
+            Assert.AreEqual(EndDateForCollaboration.ToEndOfDay(), collaboration.TargetEndDate);
         }
 
         /// <summary>

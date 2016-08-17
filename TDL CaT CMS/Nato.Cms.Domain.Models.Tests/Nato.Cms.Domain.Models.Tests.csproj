@@ -83,6 +83,7 @@
     <Compile Include="ChangeProposal_Tests.cs" />
     <Compile Include="ConfigurationItemEdition_Tests.cs" />
     <Compile Include="DgwmWorkflowTests.cs" />
+    <Compile Include="DocumentCollaborationTests.cs" />
     <Compile Include="DocumentTests.cs" />
     <Compile Include="DocumentVotingLinkTests.cs" />
     <Compile Include="CapabilityTeam_Tests.cs" />

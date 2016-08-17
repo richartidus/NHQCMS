@@ -3,14 +3,14 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.CommunityServices;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
-using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.Domain.Services.Tests.CommunityServices
+namespace Nato.Cms.Domain.Services.Tests.EntityServices
 {
     /// <summary>
     /// Test class for the <see cref="CommunityService"/> class.
@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Services.Tests.CommunityServices
 
             try
             {
-                service.SaveCommunity(communityToSave);
+                service.Save(communityToSave);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -70,7 +70,7 @@ namespace Nato.Cms.Domain.Services.Tests.CommunityServices
 
             try
             {
-                service.SaveCommunity(communityToSave);
+                service.Save(communityToSave);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -92,7 +92,7 @@ namespace Nato.Cms.Domain.Services.Tests.CommunityServices
 
             try
             {
-                service.SaveCommunity(communityToSave);
+                service.Save(communityToSave);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -114,7 +114,7 @@ namespace Nato.Cms.Domain.Services.Tests.CommunityServices
 
             try
             {
-                service.SaveCommunity(communityToSave);
+                service.Save(communityToSave);
                 Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
             }
             catch (ModelInvalidException exception)
@@ -139,9 +139,30 @@ namespace Nato.Cms.Domain.Services.Tests.CommunityServices
                 .Save(It.IsAny<Community>()))
                 .Callback<Community>((community) => savedCommunity = community);
 
-            service.SaveCommunity(communityToSave);
+            service.Save(communityToSave);
 
             Assert.AreEqual(communityToSave.Id, savedCommunity.Id);
+        }
+
+        /// <summary>
+        /// Ensures that when a null Community is provided to the <see cref="BaseDbEntityService{T}.Save(T)"/> method,
+        /// a <see cref="ModelInvalidException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void Save_GivenNUll_ThrowsModelInvalidException()
+        {
+            var mockUnitOfWork = GetTestUnitOfWork();
+            var service = new CommunityService(mockUnitOfWork.Object);
+
+            try
+            {
+                service.Save(null);
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                Assert.IsTrue(exception.ModelErrors.Any(error => error.Key == "entity"));
+            }
         }
 
         /// <summary>

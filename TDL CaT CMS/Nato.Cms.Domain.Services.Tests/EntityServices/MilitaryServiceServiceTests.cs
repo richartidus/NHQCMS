@@ -1,15 +1,15 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Models;
-using System.Collections.Generic;
-using System.Linq;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.MilitaryServiceServices;
+using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.Exceptions;
 
-namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceServices
+namespace Nato.Cms.Domain.Services.Tests.EntityServices
 {
     /// <summary>
     /// Tests for the <see cref="MilitaryServiceServiceTests"/> class.
@@ -18,18 +18,46 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceServices
     public class MilitaryServiceServiceTests
     {
         /// <summary>
+        /// Mock Unit Of Work for testing interaction with the database.
+        /// </summary>
+        private Mock<UnitOfWork> _mockUnitOfWork = new Mock<UnitOfWork>();
+
+        /// <summary>
+        /// Repository containing the <see cref="MilitaryService"/> entities within the <see cref="UnitOfWork"/>.
+        /// </summary>
+        private Mock<GenericRepository<MilitaryService>> _mockMilitaryServiceRepo;
+
+        /// <summary>
+        /// Constructs the enviornment for testing.
+        /// </summary>
+        [TestInitialize]
+        public void TestIntiatilize()
+        {
+            var militaryServices = new List<MilitaryService>
+            {
+                new MilitaryService("Test Service A", "TE", 1),
+                new MilitaryService("Test Service B", "PO", 2),
+                new MilitaryService("Test Service C", "HI", 3)
+            };
+            _mockMilitaryServiceRepo = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<MilitaryService>, MilitaryService>(militaryServices);
+            _mockUnitOfWork
+                .Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>())
+                .Returns(_mockMilitaryServiceRepo.Object);
+        }
+
+        /// <summary>
         /// Test that saving with an incorrect abbreviation within the model state
         /// throws a <see cref="ModelInvalidException"/>.
         /// </summary>
         [TestMethod]
         public void SaveMilitaryService_GivenAbbreviationThatExists_ThrowsModelStateException()
         {
-            var mockUnitOfWork = GetTestUnitOfWork();
             var militaryServiceToSave = new MilitaryServiceViewModel { Id = 1, Name = "Test Service", Abbreviation = "PO" };
-            var service = new MilitaryServiceService(mockUnitOfWork.Object);
+            var service = new MilitaryServiceService(_mockUnitOfWork.Object);
             try
             {
-                service.SaveMilitaryService(militaryServiceToSave.ToDomainModel());
+                service.Save(militaryServiceToSave.ToDomainModel());
                 Assert.Fail("Invalid Model Exception not thrown.");
             }
             catch (ModelInvalidException ex)
@@ -45,12 +73,11 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceServices
         [TestMethod]
         public void SaveMilitaryService_GivenNameThatExists_ThrowsModelStateException()
         {
-            var mockUnitOfwork = GetTestUnitOfWork();
             var militaryServiceToSave = new MilitaryServiceViewModel { Id = 1, Abbreviation = "BL", Name = "Test Service B" };
-            var service = new MilitaryServiceService(mockUnitOfwork.Object);
+            var service = new MilitaryServiceService(_mockUnitOfWork.Object);
             try
             {
-                service.SaveMilitaryService(militaryServiceToSave.ToDomainModel());
+                service.Save(militaryServiceToSave.ToDomainModel());
                 Assert.Fail("Invalid Model Exception not thrown.");
             }
             catch (ModelInvalidException ex)
@@ -66,14 +93,13 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceServices
         public void SaveMilitaryService_GivenService_ServiceContainsProperty()
         {
             var savedMilitaryService = default(MilitaryService);
-            var mockUnitOfwork = GetTestUnitOfWork();
             var militaryServiceToSave = new MilitaryServiceViewModel { Id = 5, Name = "Test Service", Abbreviation = "TE" };
-            var service = new MilitaryServiceService(mockUnitOfwork.Object);
-            mockUnitOfwork
+            var service = new MilitaryServiceService(_mockUnitOfWork.Object);
+            _mockUnitOfWork
                 .Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>().Save(It.IsAny<MilitaryService>()))
                 .Callback<MilitaryService>((mService) => savedMilitaryService = mService);
 
-            service.SaveMilitaryService(militaryServiceToSave.ToDomainModel());
+            service.Save(militaryServiceToSave.ToDomainModel());
 
             Assert.AreEqual(savedMilitaryService.Id, militaryServiceToSave.Id);
             Assert.AreEqual(savedMilitaryService.Name, militaryServiceToSave.Name);
@@ -88,17 +114,14 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceServices
         [TestMethod]
         public void Archive_GivenMilitaryService_SaveAsArchived()
         {
-            var savedMilitaryService = default(MilitaryService);
-            var mockUnitOfwork = GetTestUnitOfWork();
             var militaryServiceToSave = new MilitaryServiceViewModel { Id = 5, Name = "Test Service", Abbreviation = "TE" };
-            var service = new MilitaryServiceService(mockUnitOfwork.Object);
-            mockUnitOfwork.Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>()
-                .Save(It.IsAny<MilitaryService>()))
-                .Callback<MilitaryService>((mService) => savedMilitaryService = mService);
+            var service = new MilitaryServiceService(_mockUnitOfWork.Object);
 
             service.Archive(militaryServiceToSave.ToDomainModel());
 
-            Assert.IsTrue(savedMilitaryService.Archived);
+            _mockMilitaryServiceRepo.Verify(
+                repo => repo
+                .Archive(It.IsAny<MilitaryService>(), true), Times.Once);
         }
 
         /// <summary>
@@ -108,38 +131,34 @@ namespace Nato.Cms.Domain.Services.Tests.MilitaryServiceServices
         [TestMethod]
         public void UnArchive_GivenMilitaryService_SaveAsArchived()
         {
-            var savedMilitaryService = default(MilitaryService);
-            var mockUnitOfwork = GetTestUnitOfWork();
             var militaryServiceToSave = new MilitaryServiceViewModel { Id = 5, Name = "Test Service", Abbreviation = "TE" };
-            var service = new MilitaryServiceService(mockUnitOfwork.Object);
-            mockUnitOfwork.Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>()
-                .Save(It.IsAny<MilitaryService>()))
-                .Callback<MilitaryService>((mService) => savedMilitaryService = mService);
+            var service = new MilitaryServiceService(_mockUnitOfWork.Object);
 
-            service.UnArchive(militaryServiceToSave.ToDomainModel());
+            service.Archive(militaryServiceToSave.ToDomainModel(), false);
 
-            Assert.IsFalse(savedMilitaryService.Archived);
+            _mockMilitaryServiceRepo.Verify(
+                repo => repo
+                .Archive(It.IsAny<MilitaryService>(), false), Times.Once);
         }
 
         /// <summary>
-        /// Return a test <see cref="UnitOfWork"/> object for use in tests.
+        /// Ensures that when a null Military Service is provided to the <see cref="BaseDbEntityService{T}.Save(T)"/> method,
+        /// a <see cref="ModelInvalidException"/> is thrown.
         /// </summary>
-        /// <returns>Test <see cref="UnitOfWork"/> object.</returns>
-        private Mock<UnitOfWork> GetTestUnitOfWork()
+        [TestMethod]
+        public void Save_GivenNull_ThrowsModelInvalidException()
         {
-            var militaryServices = new List<MilitaryService>
+            var service = new MilitaryServiceService(_mockUnitOfWork.Object);
+
+            try
             {
-                new MilitaryService("Test Service A", "TE", 1),
-                new MilitaryService("Test Service B", "PO", 2),
-                new MilitaryService("Test Service C", "HI", 3)
-            };
-            var mockMilitaryServiceRepo = RepositoryMockingHelpers
-                .GetMockedRepositoryWithSamples<GenericRepository<MilitaryService>, MilitaryService>(militaryServices);
-            var mockUnitOfWork = new Mock<UnitOfWork>();
-            mockUnitOfWork
-                .Setup(unitOfWork => unitOfWork.GetRepository<MilitaryService>())
-                .Returns(mockMilitaryServiceRepo.Object);
-            return mockUnitOfWork;
+                service.Save(null);
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                Assert.IsTrue(exception.ModelErrors.Any(error => error.Key == "entity"));
+            }
         }
     }
 }
