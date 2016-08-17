@@ -1,9 +1,8 @@
-﻿using System;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Common.Extensions;
-using System.Collections.Generic;
-using System.Linq;
 using Nato.Cms.Domain.Services.Exceptions;
 
 namespace Nato.Cms.Domain.Services.EntityServices
@@ -41,7 +40,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Get all  entities that are set to archived.
+        /// Get all entities that are set to archived.
         /// </summary>
         /// <returns>All archived entities.</returns>
         public IEnumerable<T> GetArchivedEntities()
