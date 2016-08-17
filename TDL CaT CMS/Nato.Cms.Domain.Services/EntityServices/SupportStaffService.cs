@@ -4,36 +4,29 @@ using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Group = Nato.Cms.Domain.Models.Group;
 
-namespace Nato.Cms.Domain.Services.SupportStaffServices
+namespace Nato.Cms.Domain.Services.EntityServices
 {
     /// <summary>
-    /// Responsible for retrieving Support Group entities.
+    /// Responsible for retrieving <see cref="SupportStaff"/> entities.
     /// </summary>
-    public class SupportStaffService
+    public class SupportStaffService : BaseDbEntityService<SupportStaff>
     {
-        /// <summary>
-        /// Pipeline to the database.
-        /// </summary>
-        private readonly UnitOfWork _unitOfWork;
-
-        /// <summary>
-        /// The repository for <see cref="SupportStaff"/> entities.
-        /// </summary>
-        private readonly GenericRepository<SupportStaff> _supportStaffRepository;
-
         /// <summary>
         /// Initializes a new instance of the <see cref="SupportStaffService"/> class.
         /// </summary>
         /// <param name="unitOfWork">Pipeline to the database.</param>
         public SupportStaffService(UnitOfWork unitOfWork)
+            : base(unitOfWork)
         {
-            _unitOfWork = unitOfWork;
-            _supportStaffRepository = _unitOfWork.GetRepository<SupportStaff>();
         }
+
+        /// <summary>
+        /// Gets the repository for <see cref="SupportStaff"/> entities.
+        /// </summary>
+        private GenericRepository<SupportStaff> SupportStaffRepository => UnitOfWork.GetRepository<SupportStaff>();
 
         /// <summary>
         /// Get all the Support Staff that do not have an association to a Group.
@@ -43,7 +36,7 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         {
             var supportStaffWithGroups = GetSupportStaffWithGroups();
 
-            var supportStaffWithoutGroups = _supportStaffRepository
+            var supportStaffWithoutGroups = SupportStaffRepository
                 .Get()
                 .Where(supportStaff => !supportStaffWithGroups.Any(group => group.Id == supportStaff.Id))
                 .ToList();
@@ -57,7 +50,7 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         /// <returns>List of Support Staff that have an association to a Group.</returns>
         public IEnumerable<SupportStaff> GetSupportStaffWithGroups()
         {
-            var supportStaffWithGroups = _unitOfWork.GetRepository<Group>()
+            var supportStaffWithGroups = UnitOfWork.GetRepository<Group>()
                 .Get()
                 .Select(group => new SupportStaff(group.SupportStaff.Name, group.SupportStaff.Abbreviation, group.SupportStaff.Id));
 
@@ -85,13 +78,11 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         /// <param name="sharePointWebService">Service for working with SharePoint <see cref="Web"/>s.</param>
         public void Save(SupportStaff supportStaff, ISharePointWebService sharePointWebService)
         {
-            ValidateModel(supportStaff);
-
-            using (var transaction = _supportStaffRepository.BeginTransaction())
+            using (var transaction = SupportStaffRepository.BeginTransaction())
             {
                 try
                 {
-                    _supportStaffRepository.Save(supportStaff);
+                    Save(supportStaff);
                     sharePointWebService.CreateDocumentOwnerWeb(supportStaff);
 
                     transaction.Commit();
@@ -109,10 +100,9 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         /// to a data store.
         /// </summary>
         /// <param name="supportStaff">The entity to validate.</param>
-        private void ValidateModel(SupportStaff supportStaff)
+        /// <param name="modelErrors">Model errors raised.</param>
+        protected override void Validate(SupportStaff supportStaff, Dictionary<string, string> modelErrors)
         {
-            var modelErrors = new Dictionary<string, string>();
-
             if (DuplicateNameExists(supportStaff))
             {
                 modelErrors.Add(
@@ -126,11 +116,6 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
                     nameof(supportStaff.Name),
                     $"The {nameof(supportStaff.Abbreviation)} '{supportStaff.Abbreviation}' already exists.");
             }
-
-            if (modelErrors.Any())
-            {
-                throw new ModelInvalidException(modelErrors);
-            }
         }
 
         /// <summary>
@@ -142,7 +127,7 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         {
             // Check for any existing entity with same name.
             // Ignores the current entity (using Id) since it is allowed the same name.
-            return _supportStaffRepository
+            return SupportStaffRepository
                 .Get(
                     existingSupportStaff =>
                         existingSupportStaff.Id != modifiedSupportStaff.Id
@@ -160,7 +145,7 @@ namespace Nato.Cms.Domain.Services.SupportStaffServices
         {
             // Check for any existing entity with same abbreviation.
             // Ignores the current entity (using Id) since it is allowed the same abbreviation.
-            return _supportStaffRepository
+            return SupportStaffRepository
                 .Get(
                     existingSupportStaff =>
                         existingSupportStaff.Id != modifiedSupportStaff.Id

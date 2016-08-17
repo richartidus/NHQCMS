@@ -1,9 +1,12 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -12,13 +15,24 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for Classification actions.
     /// </summary>
     [RequireSuperUser]
-    public class ClassificationController : StandardMvcControllerBase<ClassificationViewModel, Classification>
+    public class ClassificationController : CmsController
     {
+        /// <summary>
+        /// Service for interacting with <see cref="Classification"/> entities.
+        /// </summary>
+        private readonly ClassificationService _classificationService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ClassificationController"/> class.
+        /// </summary>
+        /// <param name="logger">Service to write log messages with.</param>
+        /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         public ClassificationController(
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _classificationService = new ClassificationService(unitOfWork);
         }
 
         /// <summary>
@@ -29,110 +43,156 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var classifications = GetRepository<Classification>().Get()
                 .Select(
-                    classification => new ClassificationViewModel
-                    {
-                        Id = classification.Id,
-                        Name = classification.Name
-                    })
+                    classification => new ClassificationViewModel(classification))
                 .OrderBy(classification => classification.Name);
 
             return View("Index", classifications);
         }
 
-        // <summary>
-        // Creates a view with a blank form to create a new Classification.
-        // </summary>
-        // <returns>View with a blank new form.</returns>
+        /// <summary>
+        /// Creates a view with a blank form to create a new Classification.
+        /// </summary>
+        /// <returns>View with a blank new form.</returns>
+        [HttpGet]
         public ActionResult New()
         {
             return View("New", new ClassificationViewModel());
         }
 
         /// <summary>
-        /// Prepares the New view.
+        /// Processes a request to create a new <see cref="Classification"/>.
         /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareNewView(ClassificationViewModel model)
+        /// <param name="viewModel">View model containing details to create the new <see cref="Classification"/> from.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult New(ClassificationViewModel viewModel)
         {
-            return View(model);
-        }
-
-        /// <summary>
-        /// Actions to perform on a successful New action.
-        /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(ClassificationViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Prepares the Update view.
-        /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareUpdateView(ClassificationViewModel model)
-        {
-            return View(model);
-        }
-
-        /// <summary>
-        /// Actions to perform on a successful Update action.
-        /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(ClassificationViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Prepares the Delete view.
-        /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareDeleteView(ClassificationViewModel model)
-        {
-            return View(model);
-        }
-
-        /// <summary>
-        /// Actions to perform on a successful Delete action.
-        /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(ClassificationViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Converts a ClassificationViewModel to a Classification model.
-        /// </summary>
-        /// <param name="viewModel">The view model to convert from.</param>
-        /// <returns>Classification model.</returns>
-        protected override Classification ConvertToDomainModel(ClassificationViewModel viewModel)
-        {
-            var classification = new Classification(viewModel.Name, viewModel.Id);
-            return classification;
-        }
-
-        /// <summary>
-        /// Converts a Classification entity to a ClassificationViewModel.
-        /// </summary>
-        /// <param name="entity">The entity to convert from.</param>
-        /// <returns>Classification view model.</returns>
-        protected override ClassificationViewModel ConvertToViewModel(Classification entity)
-        {
-            var viewModel = new ClassificationViewModel
+            ActionResult result = View(viewModel);
+            if (ModelState.IsValid)
             {
-                Id = entity.Id,
-                Name = entity.Name
-            };
+                try
+                {
+                    _classificationService.Save(viewModel.ToDomainModel());
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
 
-            return viewModel;
+            return result;
+        }
+
+        /// <summary>
+        /// Returns all archived <see cref="Classification"/> entities within a view.
+        /// </summary>
+        /// <returns>All archived <see cref="Classification"/> entities within a view.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedClassifications = _classificationService
+                .GetArchivedEntities()
+                .Select(archivedClassification => new ClassificationViewModel(archivedClassification));
+
+            return View(archivedClassifications);
+        }
+
+        /// <summary>
+        /// Archives an existing <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the  </param>
+        /// <returns>Confirmation view to archive the <see cref="Classification"/>.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
+        {
+            var unarchivedClassification = _classificationService.Get(id);
+
+            return View(new ClassificationViewModel(unarchivedClassification));
+        }
+
+        /// <summary>
+        /// Processes a request to archive a <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the <see cref="Classification"/> to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(ClassificationViewModel viewModel)
+        {
+            var classification = _classificationService.Get(viewModel.Id);
+            _classificationService.Archive(classification);
+
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Reinstate an existing <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="id">The Id of the <see cref="Classification"/> to reinstate.</param>
+        /// <returns>Confirmation view to reinstate symbol.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedClassification = _classificationService.Get(id, true);
+
+            return View(new ClassificationViewModel(archivedClassification));
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the <see cref="Classification"/> to reinstate.</param>
+        /// <returns>Redirect to Archived view on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(ClassificationViewModel viewModel)
+        {
+            var classification = _classificationService.Get(viewModel.Id, true);
+            _classificationService.Archive(classification, false);
+
+            return RedirectToAction("Archived");
+        }
+
+        /// <summary>
+        /// Gets the view to update an <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="Classification"/> to update.</param>
+        /// <returns>Form to update the requested <see cref="Classification"/>.</returns>
+        [HttpGet]
+        public ActionResult Update (int id)
+        {
+            var classification = _classificationService.Get(id);
+
+            return View(new ClassificationViewModel(classification));
+        }
+
+        /// <summary>
+        /// Processes a request to update a <see cref="Classification"/>.
+        /// </summary>
+        /// <param name="viewModel">Details to update the requested <see cref="Classification"/> with.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(ClassificationViewModel viewModel)
+        {
+            ActionResult result = View(viewModel);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _classificationService.Save(viewModel.ToDomainModel());
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return result;
         }
     }
 }

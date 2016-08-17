@@ -7,12 +7,12 @@ using Nato.Cms.App.Web.Builders.BuilderQueries;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.LogServices;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 
-namespace Nato.Cms.Domain.Services.Tests.LogServices
+namespace Nato.Cms.Domain.Services.Tests.EntityServices
 {
     /// <summary>
     /// Tests for the <see cref="LogService"/> class.

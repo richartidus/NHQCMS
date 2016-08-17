@@ -63,6 +63,25 @@ namespace Nato.Cms.Domain.Repositories
         }
 
         /// <summary>
+        /// Returns the entity that matches the supplied Id, including archived values depending on
+        /// the boolean value provided.
+        /// </summary>
+        /// <param name="id">Id of the entity.</param>
+        /// <param name="includeArchive">Whether results should include archived entities.</param>
+        /// <exception cref="EntityNotFoundException">Throw when an entity matching the Id and archive value is not found.</exception>
+        /// <returns>Retrieved entity.</returns>
+        public virtual TEntity Get(int id, bool includeArchive = false)
+        {
+            var entity = Get(id);
+            if (includeArchive == false && entity.Archived)
+            {
+                throw new EntityNotFoundException($"Unable to find an unarchived {nameof(TEntity)} with the ID {id}.");
+            }
+
+            return entity;
+        }
+
+        /// <summary>
         /// Returns all entities of type from the database.
         /// </summary>
         /// <param name="includeArchive">Whether results should include archived entities.</param>

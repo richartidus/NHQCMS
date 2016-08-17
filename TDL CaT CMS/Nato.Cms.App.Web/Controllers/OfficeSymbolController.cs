@@ -5,7 +5,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.OfficeSymbols;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Logging;
 
@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
-            _officeSymbolService = new OfficeSymbolService(GetRepository<OfficeSymbol>());
+            _officeSymbolService = new OfficeSymbolService(UnitOfWork);
         }
 
         /// <summary>
@@ -100,7 +100,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Update(int id)
         {
-            var officeSymbol = _officeSymbolService.GetActiveSymbol(id);
+            var officeSymbol = _officeSymbolService.Get(id);
             var updateViewModel = new UpdateOfficeSymbolViewModelBuilder(UnitOfWork)
                 .SetDomainModel(officeSymbol)
                 .Build();
@@ -148,7 +148,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Archive(int id)
         {
-            var unarchivedSymbol = _officeSymbolService.GetActiveSymbol(id);
+            var unarchivedSymbol = _officeSymbolService.Get(id);
             return View(new ArchiveOfficeSymbolViewModel(unarchivedSymbol));
         }
 
@@ -161,7 +161,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Archive(ArchiveOfficeSymbolViewModel model)
         {
-            var officeSymbol = _officeSymbolService.GetActiveSymbol(model.Id);
+            var officeSymbol = _officeSymbolService.Get(model.Id);
             _officeSymbolService.Archive(officeSymbol);
 
             return RedirectToAction("Index");
@@ -175,7 +175,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Archived()
         {
             var archivedSymbols = _officeSymbolService
-                .GetInactiveSymbols()
+                .GetArchivedEntities()
                 .Select(archivedSymbol => new OfficeSymbolViewModel(archivedSymbol));
 
             return View(archivedSymbols);
@@ -189,7 +189,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Reinstate(int id)
         {
-            var archivedSymbol = GetRepository<OfficeSymbol>().Get(id);
+            var archivedSymbol = _officeSymbolService.Get(id, true);
             return View(new ArchiveOfficeSymbolViewModel(archivedSymbol));
         }
 
@@ -202,7 +202,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Reinstate(ArchiveOfficeSymbolViewModel model)
         {
-            var officeSymbol = GetRepository<OfficeSymbol>().Get(model.Id);
+            var officeSymbol = _officeSymbolService.Get(model.Id, true);
             _officeSymbolService.Archive(officeSymbol, false);
 
             return RedirectToAction("Archived");

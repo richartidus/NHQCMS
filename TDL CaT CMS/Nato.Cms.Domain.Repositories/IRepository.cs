@@ -64,6 +64,15 @@ namespace Nato.Cms.Domain.Repositories
         TEntity Get(int id);
 
         /// <summary>
+        /// Returns the entity that matches the supplied Id, including archived values depending on
+        /// the boolean value provided.
+        /// </summary>
+        /// <param name="id">Id of the entity.</param>
+        /// <param name="includeArchive">Whether results should include archived entities.</param>
+        /// <returns>Retrieved entity.</returns>
+        TEntity Get(int id, bool includeArchive = false);
+
+        /// <summary>
         /// Archives the object
         /// </summary>
         /// <param name="id"></param>
