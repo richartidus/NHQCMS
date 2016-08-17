@@ -40,16 +40,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Default action
         /// </summary>
         /// <returns>View with all communities listed</returns>
+        [HttpGet]
         public ActionResult Index()
         {
             var communities = UnitOfWork.GetRepository<Community>().Get()
-                .Select(
-                    community => new CommunityViewModel
-                    {
-                        Id = community.Id,
-                        Name = community.Name,
-                        Abbreviation = community.Abbreviation
-                    })
+                .Select(community => new CommunityViewModel(community))
                 .OrderBy(community => community.Name);
 
             return View("Index", communities);
@@ -59,9 +54,36 @@ namespace Nato.Cms.App.Web.Controllers
         /// Creates a view with a blank form to create a new Classification.
         /// </summary>
         /// <returns>View with a blank new form.</returns>
+        [HttpGet]
         public ActionResult New()
         {
             return View("New", new CommunityViewModel());
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="Community"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containnig detailst to create the new <see cref="Community"/> from.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult New(CommunityViewModel viewModel)
+        {
+            ActionResult result = View(viewModel);
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    _communityService.Save(viewModel.ToDomainModel());
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return result;
         }
 
         /// <summary>
