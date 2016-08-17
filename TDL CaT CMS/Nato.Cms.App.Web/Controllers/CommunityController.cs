@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for Community actions
     /// </summary>
     [RequireSuperUser]
-    public class CommunityController : StandardMvcControllerBase<CommunityViewModel, Community>
+    public class CommunityController : CmsController
     {
         /// <summary>
         /// Service for interaction with <see cref="Community"/> entities.
@@ -100,6 +100,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request to archive a <see cref="Community"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details of the <see cref="Community"/> to archive.</param>
+        /// <returns>Redirects to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(CommunityViewModel viewModel)
+        {
+            var community = _communityService.Get(viewModel.Id);
+            _communityService.Archive(community);
+
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
         /// Returns all archived <see cref="Community"/> entities within a view.
         /// </summary>
         /// <returns>All archived <see cref="Community"/> entities within a view.</returns>
@@ -139,189 +154,6 @@ namespace Nato.Cms.App.Web.Controllers
             _communityService.Archive(community, false);
 
             return RedirectToAction("Archived");
-        }
-
-        /// <summary>
-        /// Deletes a community if it is not a NATO community.
-        /// </summary>
-        /// <param name="model">Community to delete.</param>
-        /// <returns>View containing result of deletion.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public override ActionResult Delete(CommunityViewModel model)
-        {
-            var result = default(ActionResult);
-
-            var isNatoCommunity = GetRepository<Community>().Get(
-                community =>
-                    community.Id == model.Id &&
-                    community.IsNatoCommunity)
-                .Any();
-
-            if (isNatoCommunity)
-            {
-                ModelState.AddModelError(
-                    string.Empty,
-                    "This community is required by the system and cannot be deleted.");
-                result = View("Delete", model);
-            }
-            else
-            {
-                result = base.Delete(model);
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Post back action for adding a new <see cref="Community"/>.
-        /// </summary>
-        /// <param name="viewModel">Data from the view.</param>
-        /// <returns>Back to the Index page if the operation was successful. If not, the New page is shown
-        /// once more, with model errors.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public override ActionResult New(CommunityViewModel viewModel)
-        {
-            return SaveCommunity(viewModel);
-        }
-
-        /// <summary>
-        /// Post back action for updating an existing <see cref="Community"/>.
-        /// </summary>
-        /// <param name="viewModel">Data from the view.</param>
-        /// <returns>Back to the Index page if the operation was successful. If not, the Update page is shown
-        /// once more, with model errors.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public override ActionResult Update(CommunityViewModel viewModel)
-        {
-            return SaveCommunity(viewModel);
-        }
-
-        /// <summary>
-        /// Prepares the New view.
-        /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareNewView(CommunityViewModel model)
-        {
-            return View(model);
-        }
-
-        /// <summary>
-        /// Actions to perform on a successful New action.
-        /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(CommunityViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Prepares the Update view.
-        /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareUpdateView(CommunityViewModel model)
-        {
-            return View(model);
-        }
-
-        /// <summary>
-        /// Actions to perform on a successful Update action.
-        /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(CommunityViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Prepares the Delete view.
-        /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareDeleteView(CommunityViewModel model)
-        {
-            return View(model);
-        }
-
-        /// <summary>
-        /// Actions to perform on a successful Delete action.
-        /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(CommunityViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Converts a CommunityViewModel to a Community entity.
-        /// </summary>
-        /// <param name="viewModel">CommunityViewModel to convert.</param>
-        /// <returns>Community entity.</returns>
-        protected override Community ConvertToDomainModel(CommunityViewModel viewModel)
-        {
-            var community = default(Community);
-            try
-            {
-                community = UnitOfWork.GetRepository<Community>().Get(viewModel.Id);
-                community.Name = viewModel.Name;
-                community.Abbreviation = viewModel.Abbreviation;
-            }
-            catch (EntityNotFoundException)
-            {
-                community = new Community(viewModel.Name, viewModel.Abbreviation, viewModel.Id);
-            }
-
-            return community;
-        }
-
-        /// <summary>
-        /// Converts a community entity to a CommunityViewModel.
-        /// </summary>
-        /// <param name="entity">Entity to convert.</param>
-        /// <returns>View model of converted entity.</returns>
-        protected override CommunityViewModel ConvertToViewModel(Community entity)
-        {
-            var viewModel = new CommunityViewModel
-            {
-                Id = entity.Id,
-                Name = entity.Name,
-                Abbreviation = entity.Abbreviation
-            };
-
-            return viewModel;
-        }
-
-        /// <summary>
-        /// Save the community, returning the result of the operation.
-        /// </summary>
-        /// <param name="viewModel">View model containing new or existing community to update.</param>
-        /// <returns>Result of the save operation.</returns>
-        private ActionResult SaveCommunity(CommunityViewModel viewModel)
-        {
-            ActionResult returnResult = View(viewModel);
-            var domainModel = ConvertToDomainModel(viewModel);
-            try
-            {
-                _communityService.Save(domainModel);
-                returnResult = RedirectToAction("Index");
-            }
-            catch (ModelInvalidException exception)
-            {
-                ModelState.AddModelErrors(exception.ModelErrors);
-            }
-            catch (Exception exception)
-            {
-                ModelState.AddModelError(string.Empty, exception.Message);
-            }
-
-            return returnResult;
         }
     }
 }
