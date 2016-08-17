@@ -2,7 +2,6 @@
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.Exceptions;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -24,11 +23,9 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// Validate that the community model does not contain values that are invalid.
         /// </summary>
         /// <param name="community">Domain model to validate.</param>
-        protected override void Validate(Community community)
+        /// <param name="modelErrors">Model errors raised.</param>
+        protected override void Validate(Community community, Dictionary<string, string> modelErrors)
         {
-            base.Validate(community);
-
-            var modelErrors = new Dictionary<string, string>();
             if (NameExists(community))
             {
                 modelErrors.Add(nameof(community.Name), $"A Community with the name '{community.Name}' already exists.");
@@ -37,11 +34,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
             if (AbbreviationExists(community))
             {
                 modelErrors.Add(nameof(community.Abbreviation), $"A Community with the abbreviation '{community.Abbreviation}' already exists.");
-            }
-
-            if (modelErrors.Any())
-            {
-                throw new ModelInvalidException(modelErrors);
             }
         }
 

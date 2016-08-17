@@ -30,13 +30,14 @@ namespace Nato.Cms.Domain.Services.EntityServices
         protected UnitOfWork UnitOfWork { get; private set; }
 
         /// <summary>
-        /// Archives the supplied entity.
+        /// Retrieve an entity, dependent on whether it is archived or not.
         /// </summary>
-        /// <param name="entityToArchive">The entity to archive.</param>
-        /// <param name="archive">True to archive, false to unarchive.</param>
-        public void Archive(T entityToArchive, bool archive = true)
+        /// <param name="id">Id of the entity to retrieve.</param>
+        /// <param name="includeArchived">Boolean value indicating whether the entity can be archived or not.</param>
+        /// <returns>Entity retrieved from the database.</returns>
+        public T Get(int id, bool includeArchived = false)
         {
-            UnitOfWork.GetRepository<T>().Archive(entityToArchive, archive);
+            return UnitOfWork.GetRepository<T>().Get(id, includeArchived);
         }
 
         /// <summary>
@@ -59,28 +60,42 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Retrieve an entity, dependent on whether it is archived or not.
+        /// Archives the supplied entity.
         /// </summary>
-        /// <param name="id">Id of the entity to retrieve.</param>
-        /// <param name="includeArchived">Boolean value indicating whether the entity can be archived or not.</param>
-        /// <returns>Entity retrieved from the database.</returns>
-        public T Get(int id, bool includeArchived = false)
+        /// <param name="entityToArchive">The entity to archive.</param>
+        /// <param name="archive">True to archive, false to unarchive.</param>
+        public void Archive(T entityToArchive, bool archive = true)
         {
-            return UnitOfWork.GetRepository<T>().Get(id, includeArchived);
+            UnitOfWork.GetRepository<T>().Archive(entityToArchive, archive);
         }
 
         /// <summary>
         /// Validate an entity.
         /// </summary>
         /// <param name="entity">Entity to validate.</param>
-        protected virtual void Validate(T entity)
+        /// <param name="modelErrors">Model errors raised.</param>
+        protected virtual void Validate(T entity, Dictionary<string, string> modelErrors)
+        {
+        }
+
+        /// <summary>
+        /// Validate an entity.
+        /// </summary>
+        /// <param name="entity">Entity to validate.</param>
+        private void Validate(T entity)
         {
             var modelErrors = new Dictionary<string, string>();
+
+            // Check whether the entity is null.
             if (entity == null)
             {
                 modelErrors.Add(nameof(entity), $"The provided entry cannot be null.");
             }
 
+            // Check any service-specific validation.
+            Validate(entity, modelErrors);
+
+            // If any model errors found, throw!
             if (modelErrors.Any())
             {
                 throw new ModelInvalidException(modelErrors);

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.Exceptions;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -25,20 +24,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// Ensures that a <see cref="Classification"/> is in a valid state to be committed to a data store.
         /// </summary>
         /// <param name="classification">The classification to validate.</param>
-        protected override void Validate(Classification classification)
+        /// <param name="modelErrors">Model errors raised.</param>
+        protected override void Validate(Classification classification, Dictionary<string, string> modelErrors)
         {
-            base.Validate(classification);
-
-            var modelErrors = new Dictionary<string, string>();
-
             if (DuplicateExists(classification))
             {
                 modelErrors.Add(nameof(classification.Name), $"The {nameof(classification.Name)} '{classification.Name}' already exists.");
-            }
-
-            if (modelErrors.Any())
-            {
-                throw new ModelInvalidException(modelErrors);
             }
         }
 

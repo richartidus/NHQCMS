@@ -2,7 +2,6 @@
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.Exceptions;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
@@ -25,11 +24,9 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// If they do, add model errors to the model state.
         /// </summary>
         /// <param name="domainModel">Domain model to validate.</param>
-        protected override void Validate(MilitaryService domainModel)
+        /// <param name="modelErrors">Model errors raised.</param>
+        protected override void Validate(MilitaryService domainModel, Dictionary<string, string> modelErrors)
         {
-            base.Validate(domainModel);
-
-            var modelErrors = new Dictionary<string, string>();
             if (NameExists(domainModel))
             {
                 modelErrors.Add(nameof(domainModel.Name), $"The Name {domainModel.Name} already exists.");
@@ -38,11 +35,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
             if (AbbreviationExists(domainModel))
             {
                 modelErrors.Add(nameof(domainModel.Abbreviation), $"The Abbreviation {domainModel.Abbreviation} already exists.");
-            }
-
-            if (modelErrors.Any())
-            {
-                throw new ModelInvalidException(modelErrors);
             }
         }
 

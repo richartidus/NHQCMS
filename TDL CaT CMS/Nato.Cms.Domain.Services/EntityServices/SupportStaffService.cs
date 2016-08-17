@@ -4,7 +4,6 @@ using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Group = Nato.Cms.Domain.Models.Group;
 
@@ -101,10 +100,9 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// to a data store.
         /// </summary>
         /// <param name="supportStaff">The entity to validate.</param>
-        protected override void Validate(SupportStaff supportStaff)
+        /// <param name="modelErrors">Model errors raised.</param>
+        protected override void Validate(SupportStaff supportStaff, Dictionary<string, string> modelErrors)
         {
-            var modelErrors = new Dictionary<string, string>();
-
             if (DuplicateNameExists(supportStaff))
             {
                 modelErrors.Add(
@@ -117,11 +115,6 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 modelErrors.Add(
                     nameof(supportStaff.Name),
                     $"The {nameof(supportStaff.Abbreviation)} '{supportStaff.Abbreviation}' already exists.");
-            }
-
-            if (modelErrors.Any())
-            {
-                throw new ModelInvalidException(modelErrors);
             }
         }
 

@@ -30,20 +30,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// to a data store.
         /// </summary>
         /// <param name="officeSymbol">The symbol to validate.</param>
-        protected override void Validate(OfficeSymbol officeSymbol)
+        /// <param name="modelErrors">Model errors raised.</param>
+        protected override void Validate(OfficeSymbol officeSymbol, Dictionary<string, string> modelErrors)
         {
-            base.Validate(officeSymbol);
-
-            var modelErrors = new Dictionary<string, string>();
-
             if (DuplicateExists(officeSymbol))
             {
                 modelErrors.Add(nameof(officeSymbol.Name), $"The {nameof(officeSymbol.Name)} '{officeSymbol.Name}' already exists.");
-            }
-
-            if (modelErrors.Any())
-            {
-                throw new ModelInvalidException(modelErrors);
             }
         }
 
