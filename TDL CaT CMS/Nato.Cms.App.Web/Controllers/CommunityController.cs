@@ -155,5 +155,45 @@ namespace Nato.Cms.App.Web.Controllers
 
             return RedirectToAction("Archived");
         }
+
+        /// <summary>
+        /// Gets the view to update a <see cref="Community"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="Community"/> to update.</param>
+        /// <returns>Form to update the requested <see cref="Community"/>.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var community = _communityService.Get(id);
+
+            return View(new CommunityViewModel(community));
+        }
+
+        /// <summary>
+        /// Processes a request to update a <see cref="Community"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details to update a <see cref="Community"/> with.</param>
+        /// <returns>Redirect to index page on success, view with errors on failure.</returns>
+        [HttpPost]
+        public ActionResult Update(CommunityViewModel viewModel)
+        {
+            ActionResult result = View(viewModel);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var existingCommunity = _communityService.Get(viewModel.Id);
+                    _communityService.Save(viewModel.ToExistingDomainModel(existingCommunity));
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return result;
+        }
     }
 }
