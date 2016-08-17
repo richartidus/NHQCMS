@@ -1,11 +1,12 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.App.Web.Models.Editors.ActioneeList
 {
     /// <summary>
-    /// View model for editing actionees (<see cref="DocumentOwner"/>) associated with an <see cref="ActionItem"/>.
+    /// View model for editing actionees (<see cref="DocumentOwner"/>) associated with an <see cref="BaseActionItem"/>.
     /// </summary>
     public class ActioneeViewModel
     {
@@ -14,15 +15,15 @@ namespace Nato.Cms.App.Web.Models.Editors.ActioneeList
         /// </summary>
         [Required]
         [DisplayName("Included")]
-        public ActioneeListViewModel IncludedActionees { get; set; }
+        public ActioneeListViewModel ExplicitlyIncludedActionees { get; set; }
             = new ActioneeListViewModel();
 
         /// <summary>
-        /// Gets or sets the list of actionees that are exempt.
+        /// Gets or sets the list of actionees that have self-exempted.
         /// </summary>
         [Required]
-        [DisplayName("Exempt")]
-        public ActioneeListViewModel ExemptActionees { get; set; }
+        [DisplayName("Self Exempted")]
+        public ActioneeListViewModel SelfExemptedActionees { get; set; }
             = new ActioneeListViewModel();
     }
 }

@@ -117,12 +117,12 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
                 .Build();
 
             // Ensure included actionees are set.
-            var returnedIncludedActioneeValues = returnedModel.Actionees.IncludedActionees
+            var returnedIncludedActioneeValues = returnedModel.Actionees.ExplicitlyIncludedActionees
                 .Items.Select(item => item.Value);
             CollectionAssert.AreEqual(expectedActioneeIds.ToList(), returnedIncludedActioneeValues.ToList());
 
             // Ensure exempt actionees are set.
-            var returnedExemptActioneeValues = returnedModel.Actionees.ExemptActionees
+            var returnedExemptActioneeValues = returnedModel.Actionees.SelfExemptedActionees
                 .Items.Select(item => item.Value);
             CollectionAssert.AreEqual(expectedActioneeIds.ToList(), returnedExemptActioneeValues.ToList());
         }
