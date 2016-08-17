@@ -12,5 +12,6 @@ namespace Nato.Cms.App.Web.Models.Editors.ActioneeList
         /// Gets or sets the items to show in the list.
         /// </summary>
         public IEnumerable<ActioneeListViewModelItem> Items { get; set; }
+            = new List<ActioneeListViewModelItem>();
     }
 }

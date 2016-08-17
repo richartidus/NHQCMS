@@ -120,11 +120,6 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
             var returnedIncludedActioneeValues = returnedModel.Actionees.ExplicitlyIncludedActionees
                 .Items.Select(item => item.Value);
             CollectionAssert.AreEqual(expectedActioneeIds.ToList(), returnedIncludedActioneeValues.ToList());
-
-            // Ensure exempt actionees are set.
-            var returnedExemptActioneeValues = returnedModel.Actionees.SelfExemptedActionees
-                .Items.Select(item => item.Value);
-            CollectionAssert.AreEqual(expectedActioneeIds.ToList(), returnedExemptActioneeValues.ToList());
         }
 
         /// <summary>

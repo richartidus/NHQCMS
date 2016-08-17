@@ -108,7 +108,6 @@ namespace Nato.Cms.App.Web.Models.ActionItems
 
             // Assign actionees to view model.
             _viewModel.Actionees.ExplicitlyIncludedActionees.Items = listItems;
-            _viewModel.Actionees.SelfExemptedActionees.Items = listItems;
         }
 
         /// <summary>
