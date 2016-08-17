@@ -51,8 +51,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return UnitOfWork.GetRepository<Classification>()
                 .Get(repoClassification => repoClassification.Id != classification.Id, true)
-                .Where(repoClassification => string.Equals(repoClassification.Name, classification.Name, StringComparison.CurrentCultureIgnoreCase))
-                .Any();
+                .Any(repoClassification => string.Equals(repoClassification.Name, classification.Name, StringComparison.CurrentCultureIgnoreCase));
         }
     }
 }
