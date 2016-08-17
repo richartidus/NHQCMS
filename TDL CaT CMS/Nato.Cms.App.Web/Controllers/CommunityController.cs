@@ -92,6 +92,34 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns a view for reinstating a <see cref="Community"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="Community"/> to reinstate.</param>
+        /// <returns>View for reinstating a <see cref="Community"/>.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedCommunity = _communityService.Get(id, true);
+
+            return View(new CommunityViewModel(archivedCommunity));
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a specified <see cref="Community"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the <see cref="Community"/> to reinstate.</param>
+        /// <returns>Redirect to Archived view on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(CommunityViewModel viewModel)
+        {
+            var community = _communityService.Get(viewModel.Id, true);
+            _communityService.Archive(community, false);
+
+            return RedirectToAction("Archived");
+        }
+
+        /// <summary>
         /// Deletes a community if it is not a NATO community.
         /// </summary>
         /// <param name="model">Community to delete.</param>
