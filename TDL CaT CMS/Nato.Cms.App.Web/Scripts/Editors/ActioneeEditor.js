@@ -22,7 +22,7 @@ function ActioneeEditor(editor) {
         var includeAllActioneesChecked = $(_editor).find('.include-all-actionees-checkbox').prop('checked');
         if (includeAllActioneesChecked) {
             // If Include All Actionees is checked, we need to check and disable every actionee in the Included list.
-            this.toggleIncludedActioneesList(includeAllActioneesChecked);
+            _self.toggleIncludedActioneesList(includeAllActioneesChecked);
         }
     }
 
