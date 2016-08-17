@@ -9,7 +9,7 @@
     {
         InsertionMode = InsertionMode.ReplaceWith,
         UpdateTargetId = formId,
-        OnSuccess = "rebindValidator"
+        OnBegin = "onBeginFormAjax",
     };
 }
 
@@ -86,7 +86,7 @@
             }
         }
 
-        function rebindValidator() {
+        function onSuccessFormAjax() {
             /// <summary>Rebinds jQuery unobtrusive validation to the form.</summary>
             /// <remarks>Required to enable client-side validation when the form is re-loaded via AJAX.</remarks>
 
