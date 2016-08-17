@@ -131,7 +131,8 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             {
                 if (value)
                 {
-                    // If setting to true, remove the explicitly included actionees.
+                    // If setting to true, remove the explicitly included actionees since they will now be included via
+                    // this property.
                     RemoveAllExplicitlyIncludedActionees();
                 }
 
