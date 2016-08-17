@@ -91,9 +91,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
             {
                 modelErrors.Add(nameof(entity), $"The provided entry cannot be null.");
             }
-
-            // Check any service-specific validation.
-            Validate(entity, modelErrors);
+            else
+            {
+                // Check any service-specific validation.
+                Validate(entity, modelErrors);
+            }
 
             // If any model errors found, throw!
             if (modelErrors.Any())
