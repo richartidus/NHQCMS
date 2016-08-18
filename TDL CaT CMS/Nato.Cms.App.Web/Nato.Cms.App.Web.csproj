@@ -207,6 +207,7 @@
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\ActioneeInclusionViewModel.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
+    <Compile Include="Models\ActionItems\NewRecordActionItemDomainModelBuilder.cs" />
     <Compile Include="Models\CollaborationHistoryViewModel.cs" />
     <Compile Include="Models\ActionItemStatusList\RecordActionItemStatusViewModelBuilder.cs" />
     <Compile Include="Models\ActionItems\NewRecordActionItemViewModel.cs" />

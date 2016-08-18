@@ -143,6 +143,7 @@
     <Compile Include="Filters\SharePointAuthorizeFilter_Tests.cs" />
     <Compile Include="MockModels\MilitaryServiceViewModels.cs" />
     <Compile Include="Models\AccessRequestViewModelBuilderTests.cs" />
+    <Compile Include="Models\ActionItems\NewRecordActionItemDomainModelBuilderTests.cs" />
     <Compile Include="Models\ActionItems\NewRecordActionItemViewModelBuilderTests.cs" />
     <Compile Include="Models\ActionItemStatus\RecordActionItemStatusViewModelBuilderTests.cs" />
     <Compile Include="Models\ActionItems\RecordActionItemPartialItemViewModelTests.cs" />
