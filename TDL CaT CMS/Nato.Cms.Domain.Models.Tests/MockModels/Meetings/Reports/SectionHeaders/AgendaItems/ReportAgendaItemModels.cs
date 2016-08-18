@@ -1,4 +1,7 @@
-﻿namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems
+﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+
+namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems
 {
     /// <summary>
     /// Sample <see cref="ReportAgendaItem"/> models for use in tests.
@@ -14,7 +17,8 @@
         {
             return new ReportAgendaItem(id)
             {
-                Report_Section_Header = ReportSectionHeaderModels.GetValidReportSectionHeader()
+                Report_Section_Header = ReportSectionHeaderModels.GetValidReportSectionHeader(),
+                RecordActionItems = new List<RecordActionItem>()
             };
         }
     }

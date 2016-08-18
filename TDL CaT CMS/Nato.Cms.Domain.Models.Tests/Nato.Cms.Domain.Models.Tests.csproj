@@ -94,6 +94,7 @@
     <Compile Include="MeetingDateValidator_Tests.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemTests.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemTests.cs" />
+    <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemTests.cs" />
     <Compile Include="Meeting_Tests.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemModels.cs" />
     <Compile Include="MockModels\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\ActionItemActioneeModels.cs" />
