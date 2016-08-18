@@ -3,14 +3,17 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Builders;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
-using Nato.Cms.App.Web.Builders;
+using Nato.Cms.Domain.Services.EntityServices;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -26,9 +29,14 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ISharePointWebService _sharePointWebService;
 
         /// <summary>
-        /// Builder for building _
+        /// Builder for building <see cref="NationViewModel"/> objects.
         /// </summary>
         private NationViewModelBuilder _nationViewModelBuilder;
+
+        /// <summary>
+        /// Service for interacting with <see cref="Nation"/> entities.
+        /// </summary>
+        private NationService _nationService;
 
         /// <summary>
         /// Has this been disposed
@@ -43,6 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _sharePointWebService = sharePointWebService;
             _nationViewModelBuilder = new NationViewModelBuilder(unitOfWork);
+            _nationService = new NationService(unitOfWork);
         }
 
         /// <summary>
@@ -51,8 +60,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>
         public ActionResult Index()
         {
-
-            var nations = GetRepository<Nation>().Get(true)
+            var nations = GetRepository<Nation>().Get()
                 .Select(nation => _nationViewModelBuilder.WithDomainModel(nation).Build())
                 .OrderBy(nation => nation.Name);
 
@@ -73,10 +81,8 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public void Reinstate(int id)
         {
-            var nationToReinstate = GetRepository<Nation>().Get(nation => nation.Id == id, true)
-                .FirstOrDefault();
-            nationToReinstate.Archived = false;
-            GetRepository<Nation>().Save(nationToReinstate);
+            var nationToReinstate = _nationService.Get(id, true);
+            _nationService.Archive(nationToReinstate, false);
         }
 
         /// <summary>
@@ -138,14 +144,16 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        CheckForNameCollisions(model);
                         var entity = ConvertToDomainModel(model);
-                        GetRepository<Nation>().Save(entity);
-
+                        _nationService.Save(entity);
                         _sharePointWebService.CreateDocumentOwnerWeb(entity);
 
                         transaction.Commit();
                         view = RedirectToAction("Index");
+                    }
+                    catch (ModelInvalidException exception)
+                    {
+                        ModelState.AddModelErrors(exception.ModelErrors);
                     }
                     catch (Exception ex)
                     {
@@ -224,19 +232,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public virtual ActionResult Update(int id)
         {
-            ActionResult view;
-            try
-            {
-                var entity = GetRepository<Nation>().Get(id);
-                var model = _nationViewModelBuilder.WithDomainModel(entity).Build();
-                view = View(model);
-            }
-            catch (EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
-            }
+            var entity = _nationService.Get(id);
+            var model = _nationViewModelBuilder.WithDomainModel(entity).Build();
 
-            return view;
+            return View(model);
         }
 
         /// <summary>
@@ -249,13 +248,19 @@ namespace Nato.Cms.App.Web.Controllers
         public virtual ActionResult Update(NationViewModel model)
         {
             ActionResult returnView = View(model);
-            ValidateCommunitySelected(model);
 
             if (ModelState.IsValid)
             {
+                try
+                {
                     var nationToUpdate = GetNationToUpdate(model);
-                    GetRepository<Nation>().Save(nationToUpdate);
+                    _nationService.Save(nationToUpdate);
                     returnView = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
             }
 
             return returnView;
@@ -286,7 +291,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public virtual ActionResult Archive(int id)
         {
-            var entity = GetRepository<Nation>().Get(id);
+            var entity = _nationService.Get(id);
             var model = _nationViewModelBuilder.WithDomainModel(entity).Build();
 
             return View(model);
@@ -299,7 +304,7 @@ namespace Nato.Cms.App.Web.Controllers
             if (ModelState.IsValid)
             {
                 var entity = ConvertToDomainModel(model);
-                GetRepository<Nation>().Archive(entity.Id);
+                _nationService.Archive(entity);
             }
 
             return RedirectToAction("Index");
