@@ -1,0 +1,40 @@
+﻿@model Nato.Cms.App.Web.Models.MilitaryServiceViewModel
+@{
+    ViewBag.Title = "Reinstate Military Service";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="row-fluid">
+    <p>Are you sure you want to reinstate this Military Service?</p>
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true)
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.Id)
+
+        <table class="table table-bordered table-striped">
+            <colgroup>
+                <col class="col-xs-2" />
+                <col class="col-xs-6" />
+            </colgroup>
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayNameFor(item => item.Name)</td>
+                    <td>@Html.DisplayFor(item => item.Name)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(item => item.Abbreviation)</td>
+                    <td>
+                        @Html.DisplayFor(item => item.Abbreviation)
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="pull-right">
+            @Html.ActionLink("Cancel", "Archived", null, new { @class = "btn btn-default" })
+            <button type="submit" class="btn btn-primary">Reinstate</button>
+        </div>
+    }
+</div>

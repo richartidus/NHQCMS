@@ -156,20 +156,32 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Unarchive a <see cref="MilitaryService"/> entity.
+        /// Return the confirmation view for reinstating a <see cref="MilitaryService"/>.
         /// </summary>
-        /// <param name="id">Id of the military service to unarchive.</param>
-        /// <returns>Index page for view <see cref="MilitaryService"/> entities.</returns>
+        /// <param name="id">Id of the military service to reinstate.</param>
+        /// <returns>Confirmation view for reinstating a <see cref="MilitaryService"/>.</returns>
         [HttpGet]
-        public ActionResult UnArchive(int id)
+        public ActionResult Reinstate(int id)
         {
-            var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
-            if (militaryService != null)
-            {
-                _militaryService_Service.Archive(militaryService, false);
-            }
+            var archivedMilitaryService = _militaryService_Service.Get(id, true);
 
-            return RedirectToAction("Index");
+            return View(new MilitaryServiceViewModel(archivedMilitaryService));
+        }
+
+        /// <summary>
+        /// Process the request to reinstate a <see cref="MilitaryService"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details to reinstate a <see cref="MilitaryService"/> with.</param>
+        /// <returns>Redirection to Archived on success.</returns>
+        [HttpPost]
+        public ActionResult Reinstate(MilitaryServiceViewModel viewModel)
+        {
+            var militaryService = _militaryService_Service.Get(viewModel.Id, true);
+            _militaryService_Service.Archive(militaryService, false);
+
+            return RedirectToAction("Archived");
+        }
+
         /// <summary>
         /// Returns the view for all archived <see cref="MilitaryService"/> entities.
         /// </summary>
