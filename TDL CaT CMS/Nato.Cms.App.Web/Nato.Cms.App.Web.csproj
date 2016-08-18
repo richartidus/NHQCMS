@@ -282,7 +282,6 @@
     <Compile Include="Models\NewDocument\NewImsDocumentViewModel.cs" />
     <Compile Include="Models\ReviewViewModel.cs" />
     <Compile Include="Models\StandardImsDocumentViewModel.cs" />
-    <Compile Include="Ninject\ReportAgendaItemServiceResolver.cs" />
     <Compile Include="Ninject\SharePointDocumentServiceDependancyResolver.cs" />
     <Compile Include="Ninject\SharePointWebServiceDependancyResolver.cs" />
     <Compile Include="NTDLIP\Models\DataLinkViewModel.cs" />

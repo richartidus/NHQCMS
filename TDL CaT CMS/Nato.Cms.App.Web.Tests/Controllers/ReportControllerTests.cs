@@ -7,7 +7,6 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services.MeetingServices.ReportServices.SectionHeaderServices.AgendaItemServices;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
 
@@ -59,7 +58,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockFacade.RegisterMockRepository(mockReportRepository.Object);
             mockFacade.RegisterMockRepository(mockReportSectionHeader.Object);
             var controller = new ReportController(
-                MockObject.Get<IReportAgendaItemService>(),
                 MockObject.Get<ILogger>(),
                 mockFacade.Object);
 
@@ -83,7 +81,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var expected = "[]";
             var reportViewModel = new ReportViewModel { Id = 123456789 };
             var controller = new ReportController(
-                MockObject.Get<IReportAgendaItemService>(),
                 MockObject.Get<ILogger>(),
                 mockFacade);
 
@@ -108,7 +105,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var expected = "{\"Success\":true,\"Id\":0,\"ExceptionMessage\":null}";
             var controller = new ReportController(
-                MockObject.Get<IReportAgendaItemService>(),
                 MockObject.Get<ILogger>(),
                 mockFacade);
 
@@ -133,7 +129,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be null\"}";
             var controller = new ReportController(
-                MockObject.Get<IReportAgendaItemService>(),
                 MockObject.Get<ILogger>(),
                 mockFacade);
 
@@ -158,7 +153,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockFacade = UnitOfWorkMocker.MockUnitOfWork().Object;
             var expected = "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be white space\"}";
             var controller = new ReportController(
-                MockObject.Get<IReportAgendaItemService>(),
                 MockObject.Get<ILogger>(),
                 mockFacade);
 
@@ -190,7 +184,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var expected =
                 "{\"Success\":false,\"Id\":0,\"ExceptionMessage\":\"Name cannot be greater than 256 characters\"}";
             var controller = new ReportController(
-                MockObject.Get<IReportAgendaItemService>(),
                 MockObject.Get<ILogger>(),
                 mockFacade.Object);
 
@@ -222,7 +215,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
 
             var expected = "{\"Success\":true,\"Id\":0,\"ExceptionMessage\":null}";
             var controller = new ReportController(
-                MockObject.Get<IReportAgendaItemService>(),
                 MockObject.Get<ILogger>(),
                 mockFacade.Object);
 
@@ -273,7 +265,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             mockFacade.RegisterMockRepository(mockReportSectionHeader.Object);
             mockFacade.RegisterMockRepository(mockReportAgendaItems.Object);
             var controller = new ReportController(
-                MockObject.Get<IReportAgendaItemService>(),
                 MockObject.Get<ILogger>(),
                 mockFacade.Object);
 

@@ -27,23 +27,19 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Service to use when working with <see cref="ReportAgendaItem"/> entities.
         /// </summary>
-        private readonly IReportAgendaItemService _reportAgendaItemService;
+        private readonly ReportAgendaItemService _reportAgendaItemService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ReportController"/> class.
         /// </summary>
-        /// <param name="reportAgendaItemService">
-        /// Service to use when working with <see cref="ReportAgendaItem"/> entities.
-        /// </param>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         public ReportController(
-            IReportAgendaItemService reportAgendaItemService,
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
-            _reportAgendaItemService = reportAgendaItemService;
+            _reportAgendaItemService = new ReportAgendaItemService(unitOfWork);
         }
 
         /// <summary>
@@ -94,7 +90,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult RecordActionItemPanel(int reportAgendaItemId)
         {
             var viewModel = new RecordActionItemPartialViewModel(
-                _reportAgendaItemService.GetActiveReportAgendaItem(reportAgendaItemId));
+                _reportAgendaItemService.Get(reportAgendaItemId));
 
             return PartialView("_RecordActionItemPanelPartial", viewModel);
         }
@@ -111,7 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
         public PartialViewResult NewRecordActionItemModal(int reportAgendaItemId)
         {
             var viewModel = new NewRecordActionItemViewModelBuilder(UnitOfWork)
-                .SetReportAgendaItem(_reportAgendaItemService.GetActiveReportAgendaItem(reportAgendaItemId))
+                .SetReportAgendaItem(_reportAgendaItemService.Get(reportAgendaItemId))
                 .Build();
 
             return PartialView("_NewRecordActionItemModal", viewModel);
