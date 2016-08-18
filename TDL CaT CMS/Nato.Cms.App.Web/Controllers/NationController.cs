@@ -136,7 +136,6 @@ namespace Nato.Cms.App.Web.Controllers
         public virtual ActionResult New([Bind(Exclude = "Id")] NationViewModel model)
         {
             ActionResult view = View(model);
-            ValidateCommunitySelected(model);
 
             if (ModelState.IsValid)
             {
@@ -164,64 +163,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return view;
-        }
-
-        /// <summary>
-        /// Validate that a <see cref="Community"/> has been selected within the view model, and add
-        /// <see cref="ModelState"/> errors if not.
-        /// </summary>
-        /// <param name="model">View model containing information provided from the view.</param>
-        private void ValidateCommunitySelected(NationViewModel model)
-        {
-            if (model == null || model.Communities.All(community => community.Checked == false))
-            {
-                ModelState.AddModelError(nameof(model.Communities), "A nation must have at least one Community associated.");
-            }
-        }
-
-        /// <summary>
-        /// Check if the nation already exists in the system
-        /// </summary>
-        /// <param name="model">Data back from the view</param>
-        private void CheckForNameCollisions(NationViewModel model)
-        {
-            // Return a Nation if the Nations name is already in the database
-            var nationAlreadyExistsByName = GetRepository<Nation>().Get(true)
-                .Where(nation => nation.Name == model.Name).FirstOrDefault();
-
-            // Return a Nation if the nations abbreviation already exists in the database
-            var nationAlreadyExistsByAbbreviation = GetRepository<Nation>().Get(true)
-                .Where(nation => nation.Abbreviation == model.Abbreviation).FirstOrDefault();
-
-            // Return a Nation if the nations short abbrevisation already exists in the database
-            var nationAlreadyExistsByShortAbbreviation = GetRepository<Nation>().Get(true)
-                .Where(nation => nation.ShortAbbreviation == model.ShortAbbreviation).FirstOrDefault();
-
-            if (nationAlreadyExistsByName != null)
-            {
-                throw new ArgumentException(
-                    string.Format(
-                        "Nation {0} already exists",
-                        nationAlreadyExistsByName.Name));
-            }
-
-            if (nationAlreadyExistsByAbbreviation != null)
-            {
-                throw new ArgumentException(
-                    string.Format(
-                        "The abbreviation {0} is already in use by the nation {1}",
-                        nationAlreadyExistsByAbbreviation.Abbreviation,
-                        nationAlreadyExistsByAbbreviation.Name));
-            }
-
-            if (nationAlreadyExistsByShortAbbreviation != null)
-            {
-                throw new ArgumentException(
-                    string.Format(
-                        "The short abbreviation {0} is already in use by the nation {1}",
-                        nationAlreadyExistsByShortAbbreviation.ShortAbbreviation,
-                        nationAlreadyExistsByShortAbbreviation.Name));
-            }
         }
 
         /// <summary>
