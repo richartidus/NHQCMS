@@ -93,6 +93,7 @@
     <Compile Include="..\SharedAssemblyInfo.cs">
       <Link>Properties\SharedAssemblyInfo.cs</Link>
     </Compile>
+    <Compile Include="EntityServices\DocumentOwnerService.cs" />
     <Compile Include="Exceptions\EntityArchivedException.cs" />
     <Compile Include="EntityServices\BaseDbEntityService.cs" />
     <Compile Include="MeetingServices\ReportServices\SectionHeaderServices\AgendaItemServices\RecordActionItemServices\IRecordActionItemService.cs" />
