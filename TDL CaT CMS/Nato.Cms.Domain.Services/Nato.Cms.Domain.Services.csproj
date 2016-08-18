@@ -195,6 +195,7 @@
     <Compile Include="DocumentService\TemplateCreators\ITemplateCreator.cs" />
     <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
     <Compile Include="DocumentService\TemplateCreators\TemplateCreatorBase.cs" />
+    <Compile Include="EntityServices\NationService.cs" />
     <Compile Include="EntityServices\OfficeSymbolService.cs" />
     <Compile Include="Exceptions\ModelInvalidException.cs" />
     <Compile Include="GroupLogoService\GroupLogoFileSystemService.cs" />
