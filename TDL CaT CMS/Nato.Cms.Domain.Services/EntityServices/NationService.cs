@@ -56,7 +56,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// </returns>
         private bool IsCommunitySelected(Nation nation)
         {
-            return nation.Communities.Any() == false;
+            return nation.Communities.Any();
         }
 
         /// <summary>
