@@ -170,6 +170,18 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return RedirectToAction("Index");
+        /// <summary>
+        /// Returns the view for all archived <see cref="MilitaryService"/> entities.
+        /// </summary>
+        /// <returns>View for all archived <see cref="MilitaryService"/> entities.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var militaryServices = _militaryService_Service
+                .GetArchivedEntities()
+                .Select(militaryService => new MilitaryServiceViewModel(militaryService));
+
+            return View(militaryServices);
         }
     }
 }
