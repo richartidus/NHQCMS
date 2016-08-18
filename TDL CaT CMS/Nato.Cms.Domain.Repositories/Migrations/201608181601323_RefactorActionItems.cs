@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Id = c.Int(nullable: false, identity: true),
                         Number = c.Int(nullable: false),
                         Action = c.String(nullable: false),
-                        Deadline = c.DateTimeOffset(nullable: false, precision: 7),
+                        Deadline = c.DateTimeOffset(nullable: false, precision: 0),
                         SilentProcedure = c.Boolean(nullable: false),
                         Status = c.Int(nullable: false),
                         IncludeAllActionees = c.Boolean(nullable: false),
