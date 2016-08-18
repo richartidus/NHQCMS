@@ -79,6 +79,27 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
             Assert.AreEqual(viewModel.Status, recordActionItem.Status);
         }
 
+        [TestMethod]
+        public void Build_Valid_SetsNumber()
+        {
+            // Create a report agenda item and get the next expected number from it.
+            var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
+            var expectedNumber = reportAgendaItem.GetNextRecordActionItemNumber();
+
+            // Create the view model and ensure the report agenda item created above is used.
+            var viewModel = GetValidViewModel();
+            viewModel.ReportAgendaItemId = reportAgendaItem.Id;
+
+            // Build the domain model.
+            var builder = GetBuilderWithMocks();
+            var recordActionItem = builder
+                .SetViewModel(viewModel)
+                .Build();
+
+            // Ensure the Number property was set.
+            Assert.AreEqual(expectedNumber, recordActionItem.Number);
+        }
+
         /// <summary>
         /// Ensures <see cref="NewRecordActionItemDomainModelBuilder.Build"/> sets the
         /// <see cref="RecordActionItem.ReportAgendaItem"/> property.
