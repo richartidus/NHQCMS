@@ -47,8 +47,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return UnitOfWork.GetRepository<MilitaryService>()
                 .Get(militaryService => militaryService.Id != militaryServiceToExclude.Id, true)
-                .Where(militaryService => militaryService.Abbreviation.ToLower() == militaryServiceToExclude.Abbreviation.ToLower())
-                .Any();
+                .Any(militaryService => militaryService.Abbreviation.ToLower() == militaryServiceToExclude.Abbreviation.ToLower())
         }
 
         /// <summary>
@@ -60,8 +59,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return UnitOfWork.GetRepository<MilitaryService>()
                   .Get(militaryService => militaryService.Id != militaryServiceToExclude.Id, true)
-                  .Where(militaryService => militaryService.Name.ToLower() == militaryServiceToExclude.Name.ToLower())
-                  .Any();
+                  .Any(militaryService => militaryService.Name.ToLower() == militaryServiceToExclude.Name.ToLower())
         }
     }
 }
