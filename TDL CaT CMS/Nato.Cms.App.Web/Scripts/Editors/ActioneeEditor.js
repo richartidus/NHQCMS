@@ -51,7 +51,7 @@ function ActioneeEditor(editor) {
     this.toggleIncludedActioneesList = function (checkAndDisable) {
         /// <summary>Checks or unchecks all actionees in the Included list.</summary>
         /// <param name="checkAndDisable" type="Boolean">
-        /// True to check and disable all actioneees. False to uncheck and enable actionees.
+        /// True to check and disable all actionees. False to uncheck and enable actionees.
         /// </param>
 
         // Get all checkboxes (actionees) within the included list.
@@ -73,7 +73,7 @@ function ActioneeEditor(editor) {
     }
 
     this.updateSummary = function () {
-        /// <summary>Updates the summary lists for actioneees that are included / self-exempt.</summary>
+        /// <summary>Updates the summary lists for actionees that are included / self-exempt.</summary>
 
         var includedSummaryElement = _editor.find('.actionee-summary-included');
         includedSummaryElement.empty();
