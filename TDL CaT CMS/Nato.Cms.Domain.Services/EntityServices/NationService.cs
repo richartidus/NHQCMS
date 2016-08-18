@@ -87,11 +87,18 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 .Any(nation => nation.Abbreviation.ToLower() == nationToExclude.Abbreviation.ToLower());
         }
 
+        /// <summary>
+        /// Validate that a short abbreviation for a <see cref="Nation"/> does not already exist within the database.
+        /// </summary>
+        /// <param name="nationToExclude"><see cref="Nation"/> to exclude from searching.</param>
+        /// <returns>
+        /// Boolean value as to whether a short abbreviation for a <see cref="Nation"/> already exists within the database.
+        /// </returns>
         private bool ShortAbbreviationExists(Nation nationToExclude)
         {
             return UnitOfWork.GetRepository<Nation>()
                 .Get(nation => nation.Id != nationToExclude.Id, true)
-                .Any(nation => nation.Abbreviation.ToLower() == nationToExclude.Abbreviation.ToLower());
+                .Any(nation => nation.ShortAbbreviation.ToLower() == nationToExclude.ShortAbbreviation.ToLower());
         }
     }
 }
