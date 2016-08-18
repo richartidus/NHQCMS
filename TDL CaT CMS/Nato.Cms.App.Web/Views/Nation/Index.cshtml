@@ -4,15 +4,29 @@
     ViewBag.Title = "Nation Management";
 }
 
-@using (Html.BeginForm(null, null, FormMethod.Post, new { id = "__AjaxAntiForgeryForm" }))
-{
-    @Html.AntiForgeryToken()
-}
-
-<h2>@ViewBag.Title</h2>
 <div class="row-fluid">
-    <p>@Html.ActionLink("New...", "New")</p>
+    <h2 class="inline-block">@ViewBag.Title</h2>
 
+    <div class="pull-right btn-toolbar">
+        <div class="btn-group">
+            @Html.ActionLink("New", "New", null, new { @class = "btn btn-primary" })
+        </div>
+        <div class="btn-group">
+            @Html.ActionLink("View Archived", "Archived", null, new { @class = "btn btn-default" })
+        </div>
+    </div>
+</div>
+<div class="row-fluid">
+@if (Model.Any() == false)
+{
+    <div class="alert alert-info" role="alert">
+        <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+        <span class="sr-only">Information:</span>
+        No active Nations exist.
+    </div>
+}
+else
+{
     <table class="table table-hover table-middle sortable-table">
         <thead>
         <tr>
@@ -27,31 +41,17 @@
         <tbody>
         @foreach (var item in Model)
         {
-            if (item.IsArchived)
-            {
-                <tr class="text-muted">
-                    <td class="grayout">@item.Name</td>
-                    <td class="grayout">@Html.DisplayFor(modelItem => item.Abbreviation)</td>
-                    <td class="grayout">@Html.DisplayFor(modelItem => item.ShortAbbreviation)</td>
-                    <td class="grayout">@Html.DisplayFor(modelItem => item.CommunityNames, "_StringList")</td>
-                    <td class="grayout text-right">
-                        <button class="btn btn-sm btn-default reInstate" data-url="@Url.Action("Reinstate", "Nation", new { id = item.Id })">Reinstate</button>
-                    </td>
-                </tr>
-            }
-            else
-            {
-                <tr>
-                    <td>@Html.ActionLink(item.Name, "Update", "Nation", new { item.Id }, null)</td>
-                    <td>@Html.DisplayFor(modelItem => item.Abbreviation)</td>
-                    <td>@Html.DisplayFor(modelItem => item.ShortAbbreviation)</td>
-                    <td>@Html.DisplayFor(modelItem => item.CommunityNames, "_StringList")</td>
-                    <td class="text-right">@Html.ActionLink("Archive", "Archive", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
-                </tr>
-            }
+            <tr>
+                <td>@Html.ActionLink(item.Name, "Update", "Nation", new { item.Id }, null)</td>
+                <td>@Html.DisplayFor(modelItem => item.Abbreviation)</td>
+                <td>@Html.DisplayFor(modelItem => item.ShortAbbreviation)</td>
+                <td>@Html.DisplayFor(modelItem => item.CommunityNames, "_StringList")</td>
+                <td class="text-right">@Html.ActionLink("Archive", "Archive", new { Id = item.Id }, new { @class = "btn btn-sm btn-default" })</td>
+            </tr>
         }
         </tbody>
     </table>
+}
 </div>
 
 
@@ -61,20 +61,3 @@
 @section scripts{
     @Scripts.Render("~/bundles/DataTables-Generic")
 }
-
-<script type="text/javascript">
-    $('.reInstate').click(function() {
-        var form = $('#__AjaxAntiForgeryForm');
-        var token = $('input[name="__RequestVerificationToken"]', form).val();
-        $.ajax({
-            url: $(this).data('url'),
-            type: 'POST',
-            data: {
-                __RequestVerificationToken: token
-            },
-            success: function() {
-                location.reload();
-            }
-        });
-    });
-</script>
