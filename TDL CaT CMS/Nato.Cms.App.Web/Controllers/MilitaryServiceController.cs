@@ -44,17 +44,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var militaryServiceViewModels = new List<MilitaryServiceViewModel>();
-            var militaryServices = UnitOfWork.GetRepository<MilitaryService>().Get(true);
-            var builder = new MilitaryServiceViewModelBuilder();
-            foreach (var model in militaryServices)
-            {
-                var viewModel = builder.SetDomainModel(model)
-                    .Build();
-                militaryServiceViewModels.Add(viewModel);
-            }
+            var militaryServices = GetRepository<MilitaryService>().Get()
+                .Select(militaryService => new MilitaryServiceViewModel(militaryService));
 
-            return View(militaryServiceViewModels);
+            return View(militaryServices);
         }
 
         /// <summary>
@@ -65,12 +58,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Update(int id)
         {
-            var militaryService = UnitOfWork.GetRepository<MilitaryService>()
-                .Get(ms => (ms.Id == id))
-                .FirstOrDefault();
-            var builder = new MilitaryServiceViewModelBuilder();
-            var viewModel = builder.SetDomainModel(militaryService)
-                .Build();
+            var militaryService = _militaryService_Service.Get(id);
+            var viewModel = new MilitaryServiceViewModel(militaryService);
 
             return View(viewModel);
         }
@@ -145,9 +134,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Archive(int id)
         {
-            var viewModelBuilder = new MilitaryServiceViewModelBuilder();
-            var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
-            var viewModel = viewModelBuilder.SetDomainModel(militaryService).Build();
+            var militaryService = _militaryService_Service.Get(id, true);
+            var viewModel = new MilitaryServiceViewModel(militaryService);
 
             return View(viewModel);
         }
@@ -161,11 +149,8 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Archive(MilitaryServiceViewModel viewModel)
         {
-            var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(viewModel.Id);
-            if (militaryService != null)
-            {
-                _militaryService_Service.Archive(militaryService);
-            }
+            var militaryService = _militaryService_Service.Get(viewModel.Id, true);
+            _militaryService_Service.Archive(militaryService);
 
             return RedirectToAction("Index");
         }
