@@ -1,5 +1,5 @@
-﻿using Nato.Cms.Domain.Models;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -8,6 +8,24 @@ namespace Nato.Cms.App.Web.Models
     /// </summary>
     public class MilitaryServiceViewModel
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MilitaryServiceViewModel"/> class.
+        /// </summary>
+        /// <param name="militaryService">Military service to construct view model from.</param>
+        public MilitaryServiceViewModel(MilitaryService militaryService)
+        {
+            Id = militaryService.Id;
+            Name = militaryService.Name;
+            Abbreviation = militaryService.Abbreviation;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MilitaryServiceViewModel"/> class.
+        /// </summary>
+        public MilitaryServiceViewModel()
+        {
+        }
+
         /// <summary>
         /// Gets or sets the unique identifier for the view model.
         /// </summary>
@@ -35,20 +53,12 @@ namespace Nato.Cms.App.Web.Models
         public string Abbreviation { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the view model is archived.
-        /// </summary>
-        public bool Archived { get; set; }
-
-        /// <summary>
         /// Convert this view model to it's corresponding domain model.
         /// </summary>
         /// <returns>Domain model.</returns>
         public MilitaryService ToDomainModel()
         {
-            return new MilitaryService(Name, Abbreviation, Id)
-            {
-                Archived = Archived
-            };
+            return new MilitaryService(Name, Abbreviation, Id) { };
         }
     }
 }

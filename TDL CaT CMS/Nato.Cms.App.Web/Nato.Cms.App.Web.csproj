@@ -177,7 +177,6 @@
     <Compile Include="Builders\BuilderQueries\LogEntryQuery.cs" />
     <Compile Include="Builders\DraftSubmissionsViewModelBuilder.cs" />
     <Compile Include="Builders\Exceptions\TimeComparisonException.cs" />
-    <Compile Include="Builders\MilitaryServiceViewModelBuilder.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
     <Compile Include="Controllers\ActionItemController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
@@ -888,6 +887,8 @@
     <Content Include="Views\Classification\Reinstate.cshtml" />
     <Content Include="Views\Community\Archived.cshtml" />
     <Content Include="Views\Community\Reinstate.cshtml" />
+    <Content Include="Views\MilitaryService\Archived.cshtml" />
+    <Content Include="Views\MilitaryService\Reinstate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
@@ -1140,7 +1141,7 @@
     <Content Include="Views\Meeting\Update.cshtml" />
     <Content Include="Views\Meeting\_MeetingList.cshtml" />
     <Content Include="Views\MilitaryService\Archive.cshtml" />
-    <Content Include="Views\MilitaryService\Details.cshtml" />
+    <Content Include="Views\MilitaryService\Update.cshtml" />
     <Content Include="Views\MilitaryService\Index.cshtml" />
     <Content Include="Views\MilitaryService\New.cshtml" />
     <Content Include="Views\MovementRecord\MovementRecord.cshtml" />

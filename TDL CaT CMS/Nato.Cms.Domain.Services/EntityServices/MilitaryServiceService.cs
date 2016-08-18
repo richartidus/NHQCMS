@@ -29,12 +29,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             if (NameExists(domainModel))
             {
-                modelErrors.Add(nameof(domainModel.Name), $"The Name {domainModel.Name} already exists.");
+                modelErrors.Add(nameof(domainModel.Name), $"The {nameof(domainModel.Name)} '{domainModel.Name}' already exists.");
             }
 
             if (AbbreviationExists(domainModel))
             {
-                modelErrors.Add(nameof(domainModel.Abbreviation), $"The Abbreviation {domainModel.Abbreviation} already exists.");
+                modelErrors.Add(nameof(domainModel.Abbreviation), $"The {nameof(domainModel.Abbreviation)} '{domainModel.Abbreviation}' already exists.");
             }
         }
 
@@ -47,8 +47,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return UnitOfWork.GetRepository<MilitaryService>()
                 .Get(militaryService => militaryService.Id != militaryServiceToExclude.Id, true)
-                .Where(militaryService => militaryService.Abbreviation.ToLower() == militaryServiceToExclude.Abbreviation.ToLower())
-                .Any();
+                .Any(militaryService => militaryService.Abbreviation.ToLower() == militaryServiceToExclude.Abbreviation.ToLower());
         }
 
         /// <summary>
@@ -60,8 +59,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return UnitOfWork.GetRepository<MilitaryService>()
                   .Get(militaryService => militaryService.Id != militaryServiceToExclude.Id, true)
-                  .Where(militaryService => militaryService.Name.ToLower() == militaryServiceToExclude.Name.ToLower())
-                  .Any();
+                  .Any(militaryService => militaryService.Name.ToLower() == militaryServiceToExclude.Name.ToLower());
         }
     }
 }
