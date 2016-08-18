@@ -102,7 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Archives an existing <see cref="Classification"/>.
         /// </summary>
-        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the  </param>
+        /// <param name="id"><see cref="DataStoreEntityBase.Id"/> of the  <see cref="Classification"/> to archive.</param>
         /// <returns>Confirmation view to archive the <see cref="Classification"/>.</returns>
         [HttpGet]
         public ActionResult Archive(int id)

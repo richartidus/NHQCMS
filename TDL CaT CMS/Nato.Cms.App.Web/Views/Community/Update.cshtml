@@ -1,7 +1,7 @@
 ﻿@model Nato.Cms.App.Web.Models.CommunityViewModel
 
 @{
-    ViewBag.Title = "Update";
+    ViewBag.Title = "Update Community";
 }
 
 <h2>@ViewBag.Title</h2>
@@ -14,8 +14,6 @@
         @Html.HiddenFor(model => model.Id)
 
         <div class="form-horizontal">
-            <h4>Community</h4>
-            <hr/>
             @Html.ValidationSummary(true)
 
             <div class="form-group">
