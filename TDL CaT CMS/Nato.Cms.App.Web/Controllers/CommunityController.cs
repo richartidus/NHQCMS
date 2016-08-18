@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -184,7 +183,8 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var existingCommunity = _communityService.Get(viewModel.Id);
-                    _communityService.Save(viewModel.ToExistingDomainModel(existingCommunity));
+                    viewModel.UpdateDomainModel(existingCommunity);
+                    _communityService.Save(existingCommunity);
                     result = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)

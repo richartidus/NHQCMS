@@ -58,13 +58,10 @@ namespace Nato.Cms.App.Web.Models
         /// Convert the view model to a <see cref="Community"/>, updating an existing domain model.
         /// </summary>
         /// <param name="community">Domain model to update.</param>
-        /// <returns>A <see cref="Community"/>, derived from the view model and existing domain model.</returns>
-        public Community ToExistingDomainModel(Community community)
+        public void UpdateDomainModel(Community community)
         {
             community.Name = Name;
             community.Abbreviation = Abbreviation;
-
-            return community;
         }
     }
 }
