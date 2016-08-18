@@ -886,6 +886,8 @@
     <Content Include="Views\Navigation\_Notifications.cshtml" />
     <Content Include="Views\Classification\Archived.cshtml" />
     <Content Include="Views\Classification\Reinstate.cshtml" />
+    <Content Include="Views\Community\Archived.cshtml" />
+    <Content Include="Views\Community\Reinstate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
@@ -1079,7 +1081,7 @@
     <Content Include="Views\Collaboration\_StartCollaborationModalBody.cshtml" />
     <Content Include="Views\Collaboration\_StopCollaborationRevisionCheckedOutModal.cshtml" />
     <Content Include="Views\Collaboration\_StopCollaborationRevisionNotCheckedOutModal.cshtml" />
-    <Content Include="Views\Community\Delete.cshtml" />
+    <Content Include="Views\Community\Archive.cshtml" />
     <Content Include="Views\Community\Index.cshtml" />
     <Content Include="Views\Community\New.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Index.cshtml" />
