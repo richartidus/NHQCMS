@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the entity to be viewed.</param>
         /// <returns>Details page containing requested <see cref="MilitaryService"/> entity.</returns>
         [HttpGet]
-        public ActionResult Details(int id)
+        public ActionResult Update(int id)
         {
             var militaryService = UnitOfWork.GetRepository<MilitaryService>()
                 .Get(ms => (ms.Id == id))
@@ -82,7 +82,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Details page containing model errors, or the index page for a <see cref="MilitaryService"/> object.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Details(MilitaryServiceViewModel viewModel)
+        public ActionResult Update(MilitaryServiceViewModel viewModel)
         {
             ActionResult returnResult = View(viewModel);
             if (ModelState.IsValid)
