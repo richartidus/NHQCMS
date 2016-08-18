@@ -66,9 +66,9 @@ namespace Nato.Cms.App.Web.Builders
                 viewModel.Id = _nation.Id;
                 viewModel.Abbreviation = _nation.Abbreviation;
                 viewModel.Name = _nation.Name;
-                viewModel.ShortAbbreviation = _nation.Abbreviation;
+                viewModel.ShortAbbreviation = _nation.ShortAbbreviation;
                 viewModel.Communities = GetCommunitiesForExistingNation();
-                viewModel.CommunityNames = _nation.Communities.Select(community => community.Name;
+                viewModel.CommunityNames = _nation.Communities.Select(community => community.Name);
             }
 
             return viewModel;
