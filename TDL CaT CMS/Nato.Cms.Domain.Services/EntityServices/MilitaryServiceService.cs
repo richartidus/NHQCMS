@@ -29,12 +29,12 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             if (NameExists(domainModel))
             {
-                modelErrors.Add(nameof(domainModel.Name), $"The Name {domainModel.Name} already exists.");
+                modelErrors.Add(nameof(domainModel.Name), $"The {nameof(domainModel.Name)} '{domainModel.Name}' already exists.");
             }
 
             if (AbbreviationExists(domainModel))
             {
-                modelErrors.Add(nameof(domainModel.Abbreviation), $"The Abbreviation {domainModel.Abbreviation} already exists.");
+                modelErrors.Add(nameof(domainModel.Abbreviation), $"The {nameof(domainModel.Abbreviation)} '{domainModel.Abbreviation}' already exists.");
             }
         }
 
