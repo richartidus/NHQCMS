@@ -39,6 +39,7 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// Gets the formatted number for the item.
         /// </summary>
         /// <remarks>See <see cref="BaseActionItem.FormattedNumber"/> for format.</remarks>
+        [DisplayName("Number")]
         public string FormattedNumber { get; private set; }
 
         /// <summary>
