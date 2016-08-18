@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Filters.GroupResolver;
@@ -13,7 +14,9 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Services.MeetingServices.ReportServices.SectionHeaderServices.AgendaItemServices;
+using Nato.Cms.Domain.Services.MeetingServices.ReportServices.SectionHeaderServices.AgendaItemServices.RecordActionItemServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -30,6 +33,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ReportAgendaItemService _reportAgendaItemService;
 
         /// <summary>
+        /// Service to use when working with <see cref="RecordActionItem"/> entities.
+        /// </summary>
+        private readonly RecordActionItemService _recordActionItemService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ReportController"/> class.
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
@@ -40,6 +48,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _reportAgendaItemService = new ReportAgendaItemService(unitOfWork);
+            _recordActionItemService = new RecordActionItemService(unitOfWork);
         }
 
         /// <summary>
@@ -111,6 +120,37 @@ namespace Nato.Cms.App.Web.Controllers
                 .Build();
 
             return PartialView("_NewRecordActionItemModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to create.</param>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "ReportAgendaItemId", GroupIdSource.ReportAgendaItemId)]
+        public PartialViewResult NewRecordActionItemModal(NewRecordActionItemViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var newRecordActionItem = new NewRecordActionItemDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _recordActionItemService.Save(newRecordActionItem);
+            }
+            catch (ModelInvalidException exception)
+            {
+                viewModel = new NewRecordActionItemViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                result = PartialView("_NewRecordActionItemModal", viewModel);
+            }
+
+            return result;
         }
 
         /// <summary>

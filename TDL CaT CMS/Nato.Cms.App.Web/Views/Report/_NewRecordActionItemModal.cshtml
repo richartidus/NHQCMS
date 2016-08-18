@@ -14,7 +14,7 @@
     };
 }
 
-@using (Ajax.BeginForm("TestEndpoint", null, ajaxOptions, new { id = formId }))
+@using (Ajax.BeginForm("NewRecordActionItemModal", null, ajaxOptions, new { id = formId }))
 {
     <div class="modal-body">
         @Html.AntiForgeryToken()
