@@ -104,7 +104,6 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             Assert.AreEqual(savedMilitaryService.Id, militaryServiceToSave.Id);
             Assert.AreEqual(savedMilitaryService.Name, militaryServiceToSave.Name);
             Assert.AreEqual(savedMilitaryService.Abbreviation, militaryServiceToSave.Abbreviation);
-            Assert.AreEqual(savedMilitaryService.Archived, militaryServiceToSave.Archived);
         }
 
         /// <summary>
