@@ -1138,7 +1138,7 @@
     <Content Include="Views\Meeting\Update.cshtml" />
     <Content Include="Views\Meeting\_MeetingList.cshtml" />
     <Content Include="Views\MilitaryService\Archive.cshtml" />
-    <Content Include="Views\MilitaryService\Details.cshtml" />
+    <Content Include="Views\MilitaryService\Update.cshtml" />
     <Content Include="Views\MilitaryService\Index.cshtml" />
     <Content Include="Views\MilitaryService\New.cshtml" />
     <Content Include="Views\MovementRecord\MovementRecord.cshtml" />
