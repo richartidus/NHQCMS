@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
+using Nato.Cms.App.Web.Builders;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -25,6 +26,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ISharePointWebService _sharePointWebService;
 
         /// <summary>
+        /// Builder for building _
+        /// </summary>
+        private NationViewModelBuilder _nationViewModelBuilder;
+
+        /// <summary>
         /// Has this been disposed
         /// </summary>
         private bool m_disposed;
@@ -36,6 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _sharePointWebService = sharePointWebService;
+            _nationViewModelBuilder = new NationViewModelBuilder(unitOfWork);
         }
 
         /// <summary>
@@ -44,17 +51,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all nations</returns>
         public ActionResult Index()
         {
+
             var nations = GetRepository<Nation>().Get(true)
-                .Select(
-                    nation => new NationViewModel
-                    {
-                        Id = nation.Id,
-                        Name = nation.Name,
-                        Abbreviation = nation.Abbreviation,
-                        ShortAbbreviation = nation.ShortAbbreviation,
-                        CommunityNames = nation.Communities.Select(community => community.Name),
-                        IsArchived = nation.Archived
-                    }).OrderBy(nation => nation.Name);
+                .Select(nation => _nationViewModelBuilder.WithDomainModel(nation).Build())
+                .OrderBy(nation => nation.Name);
 
             return View("Index", nations);
         }
@@ -66,11 +66,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            var model = new NationViewModel();
-            var communities = GetRepository<Community>().Get();
-            model.Communities = CheckableListTableHelpers.EntitiesToCheckableList(communities, community => community.Name);
-
-            return View("New", model);
+            return View("New", _nationViewModelBuilder.Build());
         }
 
         [HttpPost]
@@ -81,45 +77,6 @@ namespace Nato.Cms.App.Web.Controllers
                 .FirstOrDefault();
             nationToReinstate.Archived = false;
             GetRepository<Nation>().Save(nationToReinstate);
-        }
-
-        /// <summary>
-        /// convert to NationViewModel
-        /// </summary>
-        /// <param name="nation"></param>
-        /// <returns></returns>
-        protected NationViewModel ConvertToViewModel(Nation nation)
-        {
-            var model = new NationViewModel
-            {
-                Id = nation.Id,
-                Name = nation.Name,
-                Abbreviation = nation.Abbreviation,
-                ShortAbbreviation = nation.ShortAbbreviation,
-                Communities = GetCommunitiesListForViewModel(nation)
-            };
-
-            return model;
-        }
-
-        /// <summary>
-        /// Retrieve the list of communities for a view model, derived from a domain model.
-        /// </summary>
-        /// <param name="nation">Nation to retrieve communities from.</param>
-        /// <returns>List of communities for a view model, derived from a domain model.</returns>
-        private IEnumerable<CheckableListTableViewModel> GetCommunitiesListForViewModel(Nation nation)
-        {
-            var communities = GetRepository<Community>().Get();
-            var checkedListTable = CheckableListTableHelpers.EntitiesToCheckableList(communities, community => community.Name);
-            foreach (var checkedListItem in checkedListTable)
-            {
-                if (nation.Communities.Any(community => community.Id == checkedListItem.Id))
-                {
-                    checkedListItem.Checked = true;
-                }
-            }
-
-            return checkedListTable;
         }
 
         /// <summary>
@@ -164,59 +121,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Prepares a redirect action following successful creation of new entity in datastore
-        /// </summary>
-        /// <param name="model">Model that can be used in the redirect</param>
-        /// <returns>Redirect to route action</returns>
-        protected RedirectToRouteResult PrepareNewActionSuccessRedirect(NationViewModel model)
-        {
-            return RedirectToAction("index");
-        }
-
-        /// <summary>
-        /// Prepares a view for creating a new entity using the supplied view model
-        /// </summary>
-        /// <param name="model">The model to  use in the view</param>
-        /// <returns>The prepared view</returns>
-        protected ActionResult PrepareNewView(NationViewModel model)
-        {
-            return View(model);
-        }
-
-        /// <summary>
-        /// Prepares the redirect following successful update of an entity
-        /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
-        protected RedirectToRouteResult PrepareUpdateActionSuccessRedirect(NationViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Prepares a view for updating an entity
-        /// </summary>
-        /// <param name="model"></param>
-        /// <returns></returns>
-        protected ActionResult PrepareUpdateView(NationViewModel model)
-        {
-            return View(model);
-        }
-
-        protected ActionResult PrepareArchiveView(NationViewModel model)
-        {
-            var nation = GetRepository<Nation>().Get(model.Id);
-            model.CommunityNames = nation.Communities.Select(community => community.Name);
-
-            return View(model);
-        }
-
-        protected RedirectToRouteResult PrepareArchiveActionSuccessRedirect(NationViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
         /// Action for creating a new object of type <see cref="TEntity"/> in the data store
         /// </summary>
         /// <param name="model">Model containing details of new entity</param>
@@ -225,7 +129,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public virtual ActionResult New([Bind(Exclude = "Id")] NationViewModel model)
         {
-            ActionResult view;
+            ActionResult view = View(model);
             ValidateCommunitySelected(model);
 
             if (ModelState.IsValid)
@@ -241,19 +145,14 @@ namespace Nato.Cms.App.Web.Controllers
                         _sharePointWebService.CreateDocumentOwnerWeb(entity);
 
                         transaction.Commit();
-                        view = PrepareNewActionSuccessRedirect(model);
+                        view = RedirectToAction("Index");
                     }
                     catch (Exception ex)
                     {
                         transaction.Rollback();
-                        view = PrepareNewView(model);
                         ModelState.AddModelError(string.Empty, ex.Message);
                     }
                 }
-            }
-            else
-            {
-                view = PrepareNewView(model);
             }
 
             return view;
@@ -329,8 +228,8 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var entity = GetRepository<Nation>().Get(id);
-                var model = ConvertToViewModel(entity);
-                view = PrepareUpdateView(model);
+                var model = _nationViewModelBuilder.WithDomainModel(entity).Build();
+                view = View(model);
             }
             catch (EntityNotFoundException)
             {
@@ -349,26 +248,14 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public virtual ActionResult Update(NationViewModel model)
         {
-            ActionResult returnView;
+            ActionResult returnView = View(model);
             ValidateCommunitySelected(model);
 
             if (ModelState.IsValid)
             {
-                try
-                {
                     var nationToUpdate = GetNationToUpdate(model);
                     GetRepository<Nation>().Save(nationToUpdate);
-                    returnView = PrepareUpdateActionSuccessRedirect(model);
-                }
-                catch (Exception ex)
-                {
-                    returnView = PrepareUpdateView(model);
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                }
-            }
-            else
-            {
-                returnView = PrepareUpdateView(model);
+                    returnView = RedirectToAction("Index");
             }
 
             return returnView;
@@ -399,80 +286,23 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public virtual ActionResult Archive(int id)
         {
-            ActionResult view;
-            var model = default(NationViewModel);
+            var entity = GetRepository<Nation>().Get(id);
+            var model = _nationViewModelBuilder.WithDomainModel(entity).Build();
 
-            try
-            {
-                var entity = GetRepository<Nation>().Get(id);
-                model = ConvertToViewModel(entity);
-
-                view = PrepareArchiveView(model);
-            }
-            catch (EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
-            }
-            catch (Exception ex)
-            {
-                ModelState.AddModelError(string.Empty, ex.Message);
-                view = PrepareArchiveView(model);
-            }
-
-            return view;
+            return View(model);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public virtual ActionResult Archive(NationViewModel model)
         {
-            ActionResult view;
-
             if (ModelState.IsValid)
             {
-                try
-                {
-                    var entity = ConvertToDomainModel(model);
-                    GetRepository<Nation>().Archive(entity.Id);
-
-                    view = PrepareArchiveActionSuccessRedirect(model);
-                }
-                catch (EntityNotFoundException)
-                {
-                    view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                    view = PrepareArchiveView(model);
-                }
-            }
-            else
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
+                var entity = ConvertToDomainModel(model);
+                GetRepository<Nation>().Archive(entity.Id);
             }
 
-            return view;
-        }
-
-        /// <summary>
-        /// Disposes of the object
-        /// </summary>
-        /// <param name="disposing"></param>
-        protected override void Dispose(bool disposing)
-        {
-            if (m_disposed)
-            {
-                return;
-            }
-
-            if (disposing)
-            {
-                GetRepository<Nation>().Dispose();
-            }
-
-            m_disposed = true;
-            base.Dispose(disposing);
+            return RedirectToAction("Index");
         }
     }
 }

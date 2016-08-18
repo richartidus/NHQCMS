@@ -43,7 +43,7 @@ namespace Nato.Cms.App.Web.Builders
         /// </summary>
         /// <param name="nation">The model to set.</param>
         /// <returns>The builder, with the <see cref="Nation"/> model set.</returns>
-        public NationViewModelBuilder SetDomainModel(Nation nation)
+        public NationViewModelBuilder WithDomainModel(Nation nation)
         {
             _nation = nation;
 
@@ -56,26 +56,44 @@ namespace Nato.Cms.App.Web.Builders
         /// <returns>View model constructed from the values provided.</returns>
         public NationViewModel Build()
         {
-            Validate();
-            return new NationViewModel
+            var viewModel = new NationViewModel();
+            if (_nation == null)
             {
-                Id = _nation.Id,
-                Abbreviation = _nation.Abbreviation,
-                Name = _nation.Name,
-                ShortAbbreviation = _nation.Abbreviation,
-                Communities = GetCommunitiesList(),
-                CommunityNames = _nation.Communities.Select(community => community.Name)
-            };
+                viewModel.Communities = GetCommunitiesList();
+            }
+            else
+            {
+                viewModel.Id = _nation.Id;
+                viewModel.Abbreviation = _nation.Abbreviation;
+                viewModel.Name = _nation.Name;
+                viewModel.ShortAbbreviation = _nation.Abbreviation;
+                viewModel.Communities = GetCommunitiesForExistingNation();
+                viewModel.CommunityNames = _nation.Communities.Select(community => community.Name;
+            }
+
+            return viewModel;
         }
 
         /// <summary>
-        /// Retrieve the list of communities for a view model.
+        /// Retrieve the list of all communities for a view model.
         /// </summary>
         /// <returns>List of communities for a view model, derived from a domain model.</returns>
         private IEnumerable<CheckableListTableViewModel> GetCommunitiesList()
         {
             var communities = _unitOfWork.GetRepository<Community>().Get();
             var checkedListTable = CheckableListTableHelpers.EntitiesToCheckableList(communities, community => community.Name);
+
+            return checkedListTable;
+        }
+
+        /// <summary>
+        /// Retrieve the list of all <see cref="Community"/>s for a view model, setting the <see cref="CheckableListTableViewModel.Checked"/>
+        /// to true if necessary.
+        /// </summary>
+        /// <returns>List of all <see cref="Community"/>s for a view model, containing checked elements.</returns>
+        private IEnumerable<CheckableListTableViewModel> GetCommunitiesForExistingNation()
+        {
+            var checkedListTable = GetCommunitiesList();
             foreach (var checkedListItem in checkedListTable)
             {
                 if (_nation.Communities.Any(community => community.Id == checkedListItem.Id))
@@ -85,17 +103,6 @@ namespace Nato.Cms.App.Web.Builders
             }
 
             return checkedListTable;
-        }
-
-        /// <summary>
-        /// Validate the setup before building.
-        /// </summary>
-        private void Validate()
-        {
-            if (_nation == null)
-            {
-                throw new BuilderException("The Nation was null", nameof(_nation));
-            }
         }
     }
 }
