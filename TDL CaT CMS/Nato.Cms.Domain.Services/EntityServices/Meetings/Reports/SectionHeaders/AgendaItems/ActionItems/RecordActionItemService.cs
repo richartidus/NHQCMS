@@ -1,8 +1,7 @@
 ﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.EntityServices;
 
-namespace Nato.Cms.Domain.Services.MeetingServices.ReportServices.SectionHeaderServices.AgendaItemServices.RecordActionItemServices
+namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 {
     /// <summary>
     /// Service for working with <see cref="RecordActionItem"/>.
