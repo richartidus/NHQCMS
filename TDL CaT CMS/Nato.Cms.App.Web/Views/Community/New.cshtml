@@ -1,7 +1,7 @@
 ﻿@model Nato.Cms.App.Web.Models.CommunityViewModel
 
 @{
-    ViewBag.Title = "New";
+    ViewBag.Title = "New Community";
 }
 
 <h2>@ViewBag.Title</h2>
@@ -11,8 +11,6 @@
         @Html.AntiForgeryToken()
 
         <div class="form-horizontal">
-            <h4>Community</h4>
-            <hr/>
             @Html.ValidationSummary(true)
 
             <div class="form-group">
