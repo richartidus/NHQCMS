@@ -31,12 +31,17 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Builder for building <see cref="NationViewModel"/> objects.
         /// </summary>
-        private NationViewModelBuilder _nationViewModelBuilder;
+        private readonly NationViewModelBuilder _nationViewModelBuilder;
+
+        /// <summary>
+        /// Builder for building <see cref="Nation"/> objects.
+        /// </summary>
+        private readonly NationDomainModelBuilder _nationDomainModelBuilder;
 
         /// <summary>
         /// Service for interacting with <see cref="Nation"/> entities.
         /// </summary>
-        private NationService _nationService;
+        private readonly NationService _nationService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NationController"/> class.
@@ -52,6 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _sharePointWebService = sharePointWebService;
             _nationViewModelBuilder = new NationViewModelBuilder(unitOfWork);
+            _nationDomainModelBuilder = new NationDomainModelBuilder(unitOfWork);
             _nationService = new NationService(unitOfWork);
         }
 
@@ -124,7 +130,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var entity = ConvertToDomainModel(model);
+                        var entity = _nationDomainModelBuilder.WithViewModel(model).Build();
                         _nationService.Save(entity);
                         _sharePointWebService.CreateDocumentOwnerWeb(entity);
 
@@ -175,8 +181,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var nationToUpdate = GetNationToUpdate(model);
-                    _nationService.Save(nationToUpdate);
+                    var nationToUpdate = _nationService.Get(model.Id);
+                    var updatedNation = _nationDomainModelBuilder
+                        .WithViewModel(model)
+                        .WithDomainModel(nationToUpdate)
+                        .Build();
+
+                    _nationService.Save(updatedNation);
                     returnView = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException exception)
@@ -213,7 +224,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (ModelState.IsValid)
             {
-                var entity = ConvertToDomainModel(model);
+                var entity = _nationService.Get(model.Id);
                 _nationService.Archive(entity);
             }
 
