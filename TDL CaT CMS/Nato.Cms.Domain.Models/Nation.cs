@@ -81,7 +81,9 @@ namespace Nato.Cms.Domain.Models
                     AbbreviationValidRegex);
                 if (!abbreviationValidator.Validate(value))
                 {
-                    throw new ArgumentException(nameof(ShortAbbreviation));
+                    throw new ModelInvalidException(
+                        nameof(ShortAbbreviation),
+                        $"Short Abbreviation cannot contain illegal characters.");
                 }
 
                 _shortAbbreviation = value;

@@ -66,7 +66,7 @@ namespace Nato.Cms.Domain.Models
 
                 if (NameContainsIllegalCharacters(value, NameValidRegex))
                 {
-                    throw new ArgumentException(nameof(Name));
+                    throw new ModelInvalidException(nameof(Name), $"{nameof(Name)} cannot contain illegal characters.");
                 }
 
                 _name = value;
@@ -93,7 +93,9 @@ namespace Nato.Cms.Domain.Models
                     AbbreviationValidRegex);
                 if (!abbreviationValidator.Validate(value))
                 {
-                    throw new ArgumentException(nameof(Abbreviation));
+                    throw new ModelInvalidException(
+                        nameof(Abbreviation),
+                        $"{nameof(Abbreviation)} cannot contain illegal characters.");
                 }
 
                 _abbreviation = value;
