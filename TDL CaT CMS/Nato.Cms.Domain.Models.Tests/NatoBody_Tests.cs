@@ -8,8 +8,9 @@ namespace Nato.Cms.Domain.Models.Tests
     [TestClass]
     public class NatoBody_Tests : DocumentOwner_TestsBase<NatoBody>
     {
+
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="NatoBody_Tests"/> class.
         /// </summary>
         public NatoBody_Tests()
             : base(
