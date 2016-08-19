@@ -5,7 +5,7 @@ using System.Linq;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Nations
 {
     /// <summary>
     /// Represents a simplified model of the Nation domain object for use between controller and view

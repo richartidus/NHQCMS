@@ -226,6 +226,7 @@
     <Compile Include="Models\McmDocumentViewModel.cs" />
     <Compile Include="Models\MilitaryServiceViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsChangeProposalViewModel.cs" />
+    <Compile Include="Models\Nations\NationViewModel.cs" />
     <Compile Include="Models\NavBarNotificationsViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsCommentSheetViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsDocumentViewModelBase.cs" />
@@ -815,7 +816,6 @@
     <Compile Include="Models\Meetings\MeetingListViewModel.cs" />
     <Compile Include="Models\Meetings\MeetingViewModel.cs" />
     <Compile Include="Models\MovementHistoryViewModel.cs" />
-    <Compile Include="Models\NationViewModel.cs" />
     <Compile Include="Models\PendingAccountsViewModel.cs" />
     <Compile Include="Models\PendingAccountActionViewModel.cs" />
     <Compile Include="Models\NatoRankTitleViewModel.cs" />
