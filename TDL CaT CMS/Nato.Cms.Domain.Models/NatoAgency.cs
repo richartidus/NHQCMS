@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Models
         public const int NameMaxLength = 60;
 
         /// <summary>
-        /// Regular expression to validate <see cref="NatoWorkingStructureEntity.Name"/>.
+        /// Regular expression to validate <see cref="Name"/>.
         /// </summary>
         public const string NameCharactersRegex = "^[a-zA-Z1-9-& ]+$";
 
@@ -108,7 +108,7 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<OfficeSymbol> OfficeSymbols { get; set; }
 
         /// <summary>
-        /// Gets the regex to check for a valid <see cref="NatoAgency.Name"/>.
+        /// Gets the regex to check for a valid <see cref="Name"/>.
         /// </summary>
         public string NameValidRegex => NameCharactersRegex;
 
