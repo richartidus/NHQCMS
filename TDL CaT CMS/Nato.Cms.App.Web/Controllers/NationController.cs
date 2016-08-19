@@ -228,7 +228,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
-        public virtual ActionResult Archive(int id)
+        public ActionResult Archive(int id)
         {
             var entity = _nationService.Get(id);
             var model = _nationViewModelBuilder.WithDomainModel(entity).Build();
@@ -238,7 +238,7 @@ namespace Nato.Cms.App.Web.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public virtual ActionResult Archive(NationViewModel model)
+        public ActionResult Archive(NationViewModel model)
         {
             if (ModelState.IsValid)
             {
