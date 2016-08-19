@@ -888,6 +888,7 @@
     <Content Include="Views\Classification\Archived.cshtml" />
     <Content Include="Views\Classification\Reinstate.cshtml" />
     <Content Include="Views\Nation\Archived.cshtml" />
+    <Content Include="Views\Nation\Reinstate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

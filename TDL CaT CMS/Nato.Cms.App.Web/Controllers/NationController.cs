@@ -75,12 +75,32 @@ namespace Nato.Cms.App.Web.Controllers
             return View("New", _nationViewModelBuilder.Build());
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public void Reinstate(int id)
+        /// <summary>
+        /// Returns a view for reinstating a <see cref="Nation"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="Nation"/> to reinstate. </param>
+        /// <returns>View for reinstating a <see cref="Nation"/>.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
         {
             var nationToReinstate = _nationService.Get(id, true);
-            _nationService.Archive(nationToReinstate, false);
+
+            return View(_nationViewModelBuilder.WithDomainModel(nationToReinstate).Build());
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="Nation"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details to reinstate a <see cref="Nation"/>.</param>
+        /// <returns>Redirect to archived success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(NationViewModel viewModel)
+        {
+            var nationToReinstate = _nationService.Get(viewModel.Id, true);
+            _nationService.Archive(nationToReinstate);
+
+            return RedirectToAction("Archived");
         }
 
         /// <summary>
