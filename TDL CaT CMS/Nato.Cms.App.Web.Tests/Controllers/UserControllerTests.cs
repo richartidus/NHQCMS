@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Models.Users;
 using Nato.Cms.Common.Mail;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
@@ -65,6 +66,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockMembershipService = new Mock<IMembershipService>();
             var mockMailHandler = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
+            var mockSharePointService = new Mock<ISharePointWebService>();
 
             var userRepository = new Mock<GenericRepository<User>>();
             userRepository.Setup(a => a.Get(It.IsAny<int>()))
@@ -83,7 +85,8 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mock.Object,
                 mockMembershipService.Object,
                 mockUrlService.Object,
-                mockMailHandler.Object);
+                mockMailHandler.Object,
+                mockSharePointService.Object);
             return controller;
         }
     }
