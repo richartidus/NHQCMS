@@ -248,5 +248,19 @@ namespace Nato.Cms.App.Web.Controllers
 
             return RedirectToAction("Index");
         }
+
+        /// <summary>
+        /// Retrieve the view for viewing archived <see cref="Nation"/> entities.
+        /// </summary>
+        /// <returns>View for viewing archived <see cref="Nation"/> entities.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedNations = _nationService.GetArchivedEntities();
+            var models = archivedNations.Select(nation =>
+                _nationViewModelBuilder.WithDomainModel(nation).Build());
+
+            return View(models);
+        }
     }
 }
