@@ -37,10 +37,11 @@ namespace Nato.Cms.App.Web.Controllers
         private NationService _nationService;
 
         /// <summary>
-        /// Has this been disposed
+        /// Initializes a new instance of the <see cref="NationController"/> class.
         /// </summary>
-        private bool m_disposed;
-
+        /// <param name="logger">Logger to log information.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        /// <param name="sharePointWebService">SharePoint service for interaction with SharePoint.</param>
         public NationController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -56,6 +57,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Default action.
         /// </summary>
         /// <returns>Returns view with all nations</returns>
+        [HttpGet]
         public ActionResult Index()
         {
             var nations = GetRepository<Nation>().Get()
@@ -104,11 +106,138 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Action for creating a new object of type <see cref="TEntity"/> in the data store
+        /// </summary>
+        /// <param name="model">Model containing details of new entity</param>
+        /// <returns>Action result</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult New([Bind(Exclude = "Id")] NationViewModel model)
+        {
+            ActionResult view = View(model);
+
+            if (ModelState.IsValid)
+            {
+                using (var transaction = UnitOfWork.GetRepository<Nation>().BeginTransaction())
+                {
+                    try
+                    {
+                        var entity = ConvertToDomainModel(model);
+                        _nationService.Save(entity);
+                        _sharePointWebService.CreateDocumentOwnerWeb(entity);
+
+                        transaction.Commit();
+                        view = RedirectToAction("Index");
+                    }
+                    catch (ModelInvalidException exception)
+                    {
+                        ModelState.AddModelErrors(exception.ModelErrors);
+                    }
+                    catch (Exception ex)
+                    {
+                        transaction.Rollback();
+                        ModelState.AddModelError(string.Empty, ex.Message);
+                    }
+                }
+            }
+
+            return view;
+        }
+
+        /// <summary>
+        /// Returns a view for updating a <see cref="Nation"/>
+        /// </summary>
+        /// <param name="id">Id of the entity to update</param>
+        /// <returns>View for updating a <see cref="Nation"/>.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var entity = _nationService.Get(id);
+            var model = _nationViewModelBuilder.WithDomainModel(entity).Build();
+
+            return View(model);
+        }
+
+        /// <summary>
+        /// Updates an entity matching the id of the supplied view model with the new values supplied in the model
+        /// </summary>
+        /// <param name="model">Model with updated values</param>
+        /// <returns>Action result appropriate to the result of the action</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Update(NationViewModel model)
+        {
+            ActionResult returnView = View(model);
+
+            if (ModelState.IsValid)
+            {
+                try
+                {
+                    var nationToUpdate = GetNationToUpdate(model);
+                    _nationService.Save(nationToUpdate);
+                    returnView = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return returnView;
+        }
+
+        /// <summary>
+        /// Retrieves the view for archiving a <see cref="Nation"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="Nation"/> to archive.</param>
+        /// <returns>View for archiving a <see cref="Nation"/>.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
+        {
+            var entity = _nationService.Get(id);
+            var model = _nationViewModelBuilder.WithDomainModel(entity).Build();
+
+            return View(model);
+        }
+
+        /// <summary>
+        /// Processes a request to archive a <see cref="Nation"/>.
+        /// </summary>
+        /// <param name="model">Model containing details of the <see cref="Nation"/> to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(NationViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                var entity = ConvertToDomainModel(model);
+                _nationService.Archive(entity);
+            }
+
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
+        /// Retrieve the view for viewing archived <see cref="Nation"/> entities.
+        /// </summary>
+        /// <returns>View for viewing archived <see cref="Nation"/> entities.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedNations = _nationService.GetArchivedEntities();
+            var models = archivedNations.Select(nation =>
+                _nationViewModelBuilder.WithDomainModel(nation).Build());
+
+            return View(models);
+        }
+
+        /// <summary>
         /// Converts a NationViewModel to a Nation model.
         /// </summary>
         /// <param name="model">The ViewModel to convert from.</param>
         /// <returns>The resulting Nation model.</returns>
-        protected Nation ConvertToDomainModel(NationViewModel model)
+        private Nation ConvertToDomainModel(NationViewModel model)
         {
             var nation = new Nation(model.Name, model.Id)
             {
@@ -145,87 +274,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Action for creating a new object of type <see cref="TEntity"/> in the data store
-        /// </summary>
-        /// <param name="model">Model containing details of new entity</param>
-        /// <returns>Action result</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public virtual ActionResult New([Bind(Exclude = "Id")] NationViewModel model)
-        {
-            ActionResult view = View(model);
-
-            if (ModelState.IsValid)
-            {
-                using (var transaction = UnitOfWork.GetRepository<Nation>().BeginTransaction())
-                {
-                    try
-                    {
-                        var entity = ConvertToDomainModel(model);
-                        _nationService.Save(entity);
-                        _sharePointWebService.CreateDocumentOwnerWeb(entity);
-
-                        transaction.Commit();
-                        view = RedirectToAction("Index");
-                    }
-                    catch (ModelInvalidException exception)
-                    {
-                        ModelState.AddModelErrors(exception.ModelErrors);
-                    }
-                    catch (Exception ex)
-                    {
-                        transaction.Rollback();
-                        ModelState.AddModelError(string.Empty, ex.Message);
-                    }
-                }
-            }
-
-            return view;
-        }
-
-        /// <summary>
-        /// Returns a view for updating an entity
-        /// </summary>
-        /// <param name="id">Id of the entity to update</param>
-        /// <returns></returns>
-        [HttpGet]
-        public virtual ActionResult Update(int id)
-        {
-            var entity = _nationService.Get(id);
-            var model = _nationViewModelBuilder.WithDomainModel(entity).Build();
-
-            return View(model);
-        }
-
-        /// <summary>
-        /// Updates an entity matching the id of the supplied view model with the new values supplied in the model
-        /// </summary>
-        /// <param name="model">Model with updated values</param>
-        /// <returns>Action result appropriate to the result of the action</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public virtual ActionResult Update(NationViewModel model)
-        {
-            ActionResult returnView = View(model);
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    var nationToUpdate = GetNationToUpdate(model);
-                    _nationService.Save(nationToUpdate);
-                    returnView = RedirectToAction("Index");
-                }
-                catch (ModelInvalidException exception)
-                {
-                    ModelState.AddModelErrors(exception.ModelErrors);
-                }
-            }
-
-            return returnView;
-        }
-
-        /// <summary>
         /// Retrieve the <see cref="Nation"/> to update, constructed from a view model.
         /// </summary>
         /// <param name="model">View model containing information to update the entity with.</param>
@@ -245,42 +293,6 @@ namespace Nato.Cms.App.Web.Controllers
             nationToUpdate.Communities = ConvertCommunitiesListToDomainModel(model.Communities);
 
             return nationToUpdate;
-        }
-
-        [HttpGet]
-        public ActionResult Archive(int id)
-        {
-            var entity = _nationService.Get(id);
-            var model = _nationViewModelBuilder.WithDomainModel(entity).Build();
-
-            return View(model);
-        }
-
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public ActionResult Archive(NationViewModel model)
-        {
-            if (ModelState.IsValid)
-            {
-                var entity = ConvertToDomainModel(model);
-                _nationService.Archive(entity);
-            }
-
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Retrieve the view for viewing archived <see cref="Nation"/> entities.
-        /// </summary>
-        /// <returns>View for viewing archived <see cref="Nation"/> entities.</returns>
-        [HttpGet]
-        public ActionResult Archived()
-        {
-            var archivedNations = _nationService.GetArchivedEntities();
-            var models = archivedNations.Select(nation =>
-                _nationViewModelBuilder.WithDomainModel(nation).Build());
-
-            return View(models);
         }
     }
 }
