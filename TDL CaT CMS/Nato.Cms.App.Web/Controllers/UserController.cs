@@ -19,16 +19,17 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
+using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
 using User = Nato.Cms.Domain.Models.User;
-using Nato.Cms.Domain.Workflows.AccessRequests;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -48,6 +49,21 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IMembershipService _membershipService;
 
         /// <summary>
+        /// URL service for resolving URLs.
+        /// </summary>
+        private readonly IUrlService _urlService;
+
+        /// <summary>
+        /// Mail handler for sending emails.
+        /// </summary>
+        private readonly IMailHandler _mailHandler;
+
+        /// <summary>
+        /// SharePoint service for communicating with SharePoint.
+        /// </summary>
+        private readonly ISharePointWebService _sharePointWebService;
+
+        /// <summary>
         /// Access request factory for generating work flows.
         /// </summary>
         private readonly AccessRequestWorkflowFactory _accessRequestWorkflowFactory;
@@ -60,15 +76,20 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="membershipService">Service to access ASP.NET membership data.</param>
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
+        /// <param name="sharePointWebService">Service for communicating with SharePoint.</param>
         public UserController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IMembershipService membershipService,
             IUrlService urlService,
-            IMailHandler mailHandler)
+            IMailHandler mailHandler,
+            ISharePointWebService sharePointWebService)
             : base(logger, unitOfWork)
         {
             _membershipService = membershipService;
+            _urlService = urlService;
+            _mailHandler = mailHandler;
+            _sharePointWebService = sharePointWebService;
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
         }
 
@@ -626,6 +647,91 @@ namespace Nato.Cms.App.Web.Controllers
             else
             {
                 result = base.Update(id);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Checks the user status.
+        /// </summary>
+        /// <param name="id">Database ID of the user to get the details for.</param>
+        /// <param name="resendCreationEmail">Whether to resend a user's creation token email.</param>
+        /// <returns>View containing the users details.</returns>
+        [HttpGet]
+        [RequireSuperUser]
+        public ActionResult CheckUserStatus(int id, bool resendCreationEmail = false)
+        {
+            ActionResult result;
+
+            try
+            {
+                var user = GetRepository<User>().Get(id);
+                var viewModel = new CheckUserStatusViewModel(id, user.Email);
+
+                // Has the user clicked the creation link?
+                if (string.IsNullOrWhiteSpace(user.CreationToken) == false)
+                {
+                    viewModel.HasNoCreationToken = false;
+
+                    // Send user creation email.
+                    if (resendCreationEmail)
+                    {
+                        var creationLink = _urlService.GetAbsoluteUrl("User", "CreateFromEmailVerification", new { token = user.CreationToken });
+                        var email = _mailHandler.NewMailMessageFromSystem(user.Email, user.AdditionalEmail);
+                        email.Subject = "Activate CMS Account";
+                        email.Body = string.Format(
+                            "Your request for access has been activated. " +
+                            "You can finish creating your account using the following link: {0}",
+                            creationLink);
+                        _mailHandler.SendMessage(email);
+
+                        viewModel.CreationEmailResent = true;
+                    }
+                }
+                else
+                {
+                    // Check that they have ASP.NET Memebership set (IE: they have an associated extranet account).
+                    if (user.AspNetMembershipId == null)
+                    {
+                        viewModel.HasExtranetAccount = false;
+                    }
+                    else
+                    {
+                        // Fetch the extranet user details.
+                        viewModel.ExtranetUser = _membershipService.GetUser(user.AspNetMembershipId);
+
+                        // Check SharePoint site users.
+                        if (_sharePointWebService.CheckSiteUser(user.Email) == false)
+                        {
+                            viewModel.IsInSharePointSiteUsers = false;
+
+                            // Autofix!
+                            _sharePointWebService.AddSiteUser(user.Email);
+                        }
+
+                        // Check SharePoint owner group.
+                        if (_sharePointWebService.CheckOwnerGroup(user.Email) == false)
+                        {
+                            viewModel.IsInSharePointOwnerGroup = false;
+
+                            // Autofix!
+                            _sharePointWebService.AddOwnerGroup(user.Email);
+                        }
+                    }
+                }
+
+                result = View("CheckUserStatus", viewModel);
+            }
+            catch (EntityNotFoundException)
+            {
+                var error = new ErrorAlertView
+                {
+                    Title = "User not found",
+                    Message = "The requested user could not be found."
+                };
+
+                result = error.ErrorViewResult;
             }
 
             return result;

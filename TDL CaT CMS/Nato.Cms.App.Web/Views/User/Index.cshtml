@@ -23,9 +23,11 @@
                     <td>@user.LastName</td>
                     <td>@user.FirstName</td>
                     <td>@user.Organisation</td>
-                    <td>@Html.ActionLink(user.Email, "Details", "User", new { user.Id }, null)</td>
+                    <td>@user.Email</td>
                     <td class="text-right">
-                        @Html.ActionLink("Edit", "Update", new { user.Id }, new { @class = "btn btn-sm btn-default" })
+                        @Html.ActionLink("Status Check", "CheckUserStatus", new { user.Id }, new { @class = "btn btn-sm btn-default" })
+                        @Html.ActionLink("Edit", "Update", new { user.Id }, new { @class = "btn btn-sm btn-warning" })
+                        @Html.ActionLink("Details", "Details", new { user.Id }, new { @class = "btn btn-sm btn-info" })
                     </td>
                 </tr>
             }
