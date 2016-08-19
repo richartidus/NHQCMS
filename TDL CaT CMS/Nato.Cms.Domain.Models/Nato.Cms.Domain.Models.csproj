@@ -160,6 +160,7 @@
     <Compile Include="NTDLIP\DataLinkImplementationPriority.cs" />
     <Compile Include="NTDLIP\DataLinkImplementationStatus.cs" />
     <Compile Include="NTDLIP\Service.cs" />
+    <Compile Include="NatoWorkingStructureEntity.cs" />
     <Compile Include="DocumentOwner.cs" />
     <Compile Include="FileType.cs" />
     <Compile Include="GroupType.cs" />
