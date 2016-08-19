@@ -4,6 +4,7 @@ using System.Linq.Expressions;
 using System.Reflection;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -89,7 +90,7 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var invalidNames = _workingStructureSpecification.InvalidNameExamples;
             var particiaptingEntity = _workingStructureSpecification.NatoWorkingStructureExampleFactoryMethod();
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<NatoAgency, ArgumentException, string>(
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<NatoAgency, ModelInvalidException, string>(
                 particiaptingEntity,
                 invalidNames,
                 x => x.Name);
