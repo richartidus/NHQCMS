@@ -212,9 +212,7 @@ namespace Nato.Cms.Domain.Models
                 if (Collaborations != null)
                 {
                     activeCollaboration = Collaborations.FirstOrDefault(
-                        collaboration =>
-                            collaboration.TargetEndDate.Date >= DateTime.UtcNow.Date
-                            && collaboration.EndDate == null);
+                        collaboration => collaboration.Status == Enums.DocumentCollaborationStatus.Open);
                 }
 
                 return activeCollaboration;

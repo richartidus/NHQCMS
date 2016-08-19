@@ -1,0 +1,65 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+
+namespace Nato.Cms.Domain.Services.EntityServices
+{
+    /// <summary>
+    /// Service for the interaction with a <see cref="MilitaryService"/> entity.
+    /// </summary>
+    public class MilitaryServiceService : BaseDbEntityService<MilitaryService>
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MilitaryServiceService"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work, used for database interaction.</param>
+        public MilitaryServiceService(UnitOfWork unitOfWork)
+            : base(unitOfWork)
+        {
+        }
+
+        /// <summary>
+        /// Validate that the military service model does not contain values that already exist.
+        /// If they do, add model errors to the model state.
+        /// </summary>
+        /// <param name="domainModel">Domain model to validate.</param>
+        /// <param name="modelErrors">Model errors raised.</param>
+        protected override void Validate(MilitaryService domainModel, Dictionary<string, string> modelErrors)
+        {
+            if (NameExists(domainModel))
+            {
+                modelErrors.Add(nameof(domainModel.Name), $"The {nameof(domainModel.Name)} '{domainModel.Name}' already exists.");
+            }
+
+            if (AbbreviationExists(domainModel))
+            {
+                modelErrors.Add(nameof(domainModel.Abbreviation), $"The {nameof(domainModel.Abbreviation)} '{domainModel.Abbreviation}' already exists.");
+            }
+        }
+
+        /// <summary>
+        /// Boolean value indicating whether an abbreviation value exists within the database.
+        /// </summary>
+        /// <param name="militaryServiceToExclude">The military service object to exclude from searching.</param>
+        /// <returns>Boolean value indicating whether an abbreviation exists within the database.</returns>
+        private bool AbbreviationExists(MilitaryService militaryServiceToExclude)
+        {
+            return UnitOfWork.GetRepository<MilitaryService>()
+                .Get(militaryService => militaryService.Id != militaryServiceToExclude.Id, true)
+                .Any(militaryService => militaryService.Abbreviation.ToLower() == militaryServiceToExclude.Abbreviation.ToLower());
+        }
+
+        /// <summary>
+        /// Boolean value indicating whether a name for a military service exists within the database.
+        /// </summary>
+        /// <param name="militaryServiceToExclude">The military service object to exclude from searching.</param>
+        /// <returns>Boolean value indicating whether a name exists within the database.</returns>
+        private bool NameExists(MilitaryService militaryServiceToExclude)
+        {
+            return UnitOfWork.GetRepository<MilitaryService>()
+                  .Get(militaryService => militaryService.Id != militaryServiceToExclude.Id, true)
+                  .Any(militaryService => militaryService.Name.ToLower() == militaryServiceToExclude.Name.ToLower());
+        }
+    }
+}

@@ -50,11 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Groups =
                         groups.Select(group => new NavBarGroupModel { Id = @group.Id, Name = @group.Name })
                             .OrderBy(x => x.Name),
-                    UnreadNotifications =
-                        GetRepository<Notification>()
-                            .Get()
-                            .Where(x => x.User.Id == currentUser.Id && x.Read == false)
-                            .OrderByDescending(x => x.Time),
+                    UnreadNotifications = GetNotificationsForUser(currentUser.Id),
                     CurrentUserIsSuperUser = currentUser.SuperUser,
                     CurrentUserIsNatoHqStaff = currentUser.IsNatoSupportStaff(),
                     CurrentUserId = currentUser.Id
@@ -88,6 +84,18 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets the notifications partial view.
+        /// </summary>
+        /// <returns>The notifications partial view.</returns>
+        [HttpGet]
+        public PartialViewResult Notifications()
+        {
+            var notifications = GetNotificationsForUser(GetCurrentUser().Id);
+
+            return PartialView("_Notifications", notifications);
+        }
+
+        /// <summary>
         /// Produces the partial view model that is to be returned
         /// </summary>
         /// <param name="groupId">Id of the group the side bar is for</param>
@@ -108,6 +116,21 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return returnValue;
+        }
+
+        /// <summary>
+        /// Create and return the unread notifications for a user.
+        /// </summary>
+        /// <param name="userId">Id of the user to retrieve the unread notifications for.</param>
+        /// <returns>The unread notifications for a user.</returns>
+        private NavBarNotificationsViewModel GetNotificationsForUser(int userId)
+        {
+            return new NavBarNotificationsViewModel(
+                        GetRepository<Notification>()
+                            .Get()
+                            .Where(x => x.User.Id == userId && x.Read == false)
+                            .OrderByDescending(x => x.Time),
+                        userId);
         }
 
         /// <summary>

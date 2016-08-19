@@ -14,7 +14,6 @@ namespace Nato.Cms.App.Web.Models
         public NavBarModel()
         {
             Groups = new List<NavBarGroupModel>();
-            UnreadNotifications = new List<Notification>();
             CurrentUserIsSuperUser = false;
             CurrentUserIsNatoHqStaff = false;
         }
@@ -25,9 +24,9 @@ namespace Nato.Cms.App.Web.Models
         public IEnumerable<NavBarGroupModel> Groups { get; set; }
 
         /// <summary>
-        /// List of unread notifications for the current user
+        /// Gets or sets the view model for unread notifications for the current user
         /// </summary>
-        public IEnumerable<Notification> UnreadNotifications { get; set; }
+        public NavBarNotificationsViewModel UnreadNotifications {get; set;}
 
         /// <summary>
         /// Whether the current user is a super user or not. Used to show/hide Administration options

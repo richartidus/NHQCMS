@@ -16,5 +16,22 @@ namespace Nato.Cms.Common
         {
             return DateTime.SpecifyKind(dateTime, DateTimeKind.Utc);
         }
+
+        /// <summary>
+        /// Sets date to the end of the day.
+        /// </summary>
+        /// <param name="date">The date to modify.</param>
+        /// <returns>The modified date.</returns>
+        public static DateTime ToEndOfDay(this DateTime date)
+        {
+            // Remove any time element to the dates first.
+            var returnDate = date.Date;
+
+            // Set the time element to the end of the day.
+            returnDate = returnDate.AddDays(1).AddSeconds(-1);
+
+            // Return the modified date.
+            return returnDate;
+        }
     }
 }

@@ -1,0 +1,64 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+
+namespace Nato.Cms.Domain.Services.EntityServices
+{
+    /// <summary>
+    /// Service for the interaction with a <see cref="CommunityService"/> entity.
+    /// </summary>
+    public class CommunityService : BaseDbEntityService<Community>
+    {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CommunityService"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        public CommunityService(UnitOfWork unitOfWork)
+            : base(unitOfWork)
+        {
+        }
+
+        /// <summary>
+        /// Validate that the community model does not contain values that are invalid.
+        /// </summary>
+        /// <param name="community">Domain model to validate.</param>
+        /// <param name="modelErrors">Model errors raised.</param>
+        protected override void Validate(Community community, Dictionary<string, string> modelErrors)
+        {
+            if (NameExists(community))
+            {
+                modelErrors.Add(nameof(community.Name), $"A Community with the name '{community.Name}' already exists.");
+            }
+
+            if (AbbreviationExists(community))
+            {
+                modelErrors.Add(nameof(community.Abbreviation), $"A Community with the abbreviation '{community.Abbreviation}' already exists.");
+            }
+        }
+
+        /// <summary>
+        /// Boolean value indicating whether a community with the name value exists within the database.
+        /// </summary>
+        /// <param name="communityToExclude">The community object to exclude from searching.</param>
+        /// <returns>Boolean value indicating whether a name exists within the database.</returns>
+        private bool NameExists(Community communityToExclude)
+        {
+            return UnitOfWork.GetRepository<Community>()
+                .Get(community => community.Name.ToLower() == communityToExclude.Name.ToLower())
+                .Any(community => community.Id != communityToExclude.Id);
+        }
+
+        /// <summary>
+        /// Boolean value indicating whether a community with the abbreviation value exists within the database.
+        /// </summary>
+        /// <param name="communityToExclude">The community object to exclude from searching.</param>
+        /// <returns>Boolean value indicating whether a community with the abbreviation exists within the database.</returns>
+        private bool AbbreviationExists(Community communityToExclude)
+        {
+            return UnitOfWork.GetRepository<Community>()
+                .Get(community => community.Abbreviation.ToLower() == communityToExclude.Abbreviation.ToLower())
+                .Any(community => community.Id != communityToExclude.Id);
+        }
+    }
+}

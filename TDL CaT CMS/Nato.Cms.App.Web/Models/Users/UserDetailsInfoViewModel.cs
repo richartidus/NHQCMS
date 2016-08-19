@@ -43,6 +43,11 @@ namespace Nato.Cms.App.Web.Models.Users
             State = user.State;
             ZipCode = user.ZipCode;
             CountryName = user.Country.Name;
+
+            if (user.AssociatedBody != null && user.AssociatedBody is SupportStaff)
+            {
+                OrganisationName = "NHQC3S";
+            }
         }
 
         /// <summary>

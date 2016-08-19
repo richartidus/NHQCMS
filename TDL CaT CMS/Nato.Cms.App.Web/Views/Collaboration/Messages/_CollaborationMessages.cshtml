@@ -1,42 +1,20 @@
-﻿@using Nato.Cms.App.Web.Helpers
-@model Nato.Cms.App.Web.Models.CollaborationSummaryViewModel
-<div class="panel panel-primary">
-    <div class="panel-heading">
-        <h3 class="panel-title">Collaboration Messages</h3>
-    </div>
-    <div class="panel-body">
-        @if (!Model.Messages.Any())
-        {
-            <div class="alert alert-info" role="alert">
-                <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
-                <span>No messages to show. Add a message to show to other members of the collaboration.</span>
-            </div>
-        }
-        @foreach (var message in Model.Messages)
-        {
-            <div class="well">
-                <p>
-                    <strong>@UserHelper.GetFullUserName(message.Author)</strong>
-                    <small class="pull-right">@message.TimeSubmitted.ToString("dd-MMM-yyyy HH:mm")</small>
-                </p>
-                <span>@message.Message</span>
-            </div>
-        }
-    </div>
-    <div class="panel-footer">
-        <button class="btn btn-default" data-toggle="modal" data-target="#addMessageModal">Add Message</button>
-    </div>
-</div>
-@{Html.RenderPartial("~/Views/Collaboration/Messages/_NewCollaborationMessageModal.cshtml", Model);}
-<script type="text/javascript">
-    function closeModalOnSuccess(data) {
-        /// <summary>Hides the modal when the request for a new message has been successful.</summary>
-        /// <param name="data" type="Object">Result returned from the server after the request.</param>
+﻿@using Nato.Cms.Domain.Models
+@model IEnumerable<CollaborationMessage>
 
-        if (data.success) {
-            $("#addMessageModal").modal("hide");
-            location.reload(true);
-        }
-    }
-</script>
-
+@if (!Model.Any())
+{
+    <div class="alert alert-info" role="alert">
+        <span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>
+        <span>No messages to show. Add a message to show to other members of the collaboration.</span>
+    </div>
+}
+@foreach (var message in Model)
+{
+    <div class="well">
+        <p>
+            <strong>@message.Author.DisplayName</strong>
+            <small class="pull-right">@message.TimeSubmitted.ToString("dd-MMM-yyyy HH:mm")</small>
+        </p>
+        <span>@message.Message</span>
+    </div>
+}

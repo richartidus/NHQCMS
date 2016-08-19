@@ -10,6 +10,21 @@ namespace Nato.Cms.App.Web.Filters.Authorization
     public abstract class BaseAuthorizeAttribute : AuthorizeAttribute
     {
         /// <summary>
+        /// Gets a view informing the user that access is denied.
+        /// </summary>
+        /// <returns>Result containing error message that user does not have permission.</returns>
+        public static ActionResult GetAccessDeniedResult()
+        {
+            var errorAlert = new ErrorAlertView
+            {
+                Title = "Access Denied",
+                Message = "You do not have the required permission(s) to view this page."
+            };
+
+            return errorAlert.ErrorViewResult;
+        }
+
+        /// <summary>
         /// Gets the ID property value from the context..
         /// </summary>
         /// <param name="context">The context to get the ID property from.</param>
@@ -25,21 +40,6 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             }
 
             return returnValue;
-        }
-
-        /// <summary>
-        /// Gets a view informing the user that access is denied.
-        /// </summary>
-        /// <returns>Result containing error message that user does not have permission.</returns>
-        protected ActionResult GetAccessDeniedResult()
-        {
-            var errorAlert = new ErrorAlertView
-            {
-                Title = "Access Denied",
-                Message = "You do not have the required permission(s) to view this page."
-            };
-
-            return errorAlert.ErrorViewResult;
         }
     }
 }

@@ -7,8 +7,8 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.Exceptions;
-using Nato.Cms.Domain.Services.MilitaryServiceServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -44,17 +44,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var militaryServiceViewModels = new List<MilitaryServiceViewModel>();
-            var militaryServices = UnitOfWork.GetRepository<MilitaryService>().Get(true);
-            var builder = new MilitaryServiceViewModelBuilder();
-            foreach (var model in militaryServices)
-            {
-                var viewModel = builder.SetDomainModel(model)
-                    .Build();
-                militaryServiceViewModels.Add(viewModel);
-            }
+            var militaryServices = GetRepository<MilitaryService>().Get()
+                .Select(militaryService => new MilitaryServiceViewModel(militaryService));
 
-            return View(militaryServiceViewModels);
+            return View(militaryServices);
         }
 
         /// <summary>
@@ -63,14 +56,10 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the entity to be viewed.</param>
         /// <returns>Details page containing requested <see cref="MilitaryService"/> entity.</returns>
         [HttpGet]
-        public ActionResult Details(int id)
+        public ActionResult Update(int id)
         {
-            var militaryService = UnitOfWork.GetRepository<MilitaryService>()
-                .Get(ms => (ms.Id == id))
-                .FirstOrDefault();
-            var builder = new MilitaryServiceViewModelBuilder();
-            var viewModel = builder.SetDomainModel(militaryService)
-                .Build();
+            var militaryService = _militaryService_Service.Get(id);
+            var viewModel = new MilitaryServiceViewModel(militaryService);
 
             return View(viewModel);
         }
@@ -82,14 +71,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Details page containing model errors, or the index page for a <see cref="MilitaryService"/> object.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Details(MilitaryServiceViewModel viewModel)
+        public ActionResult Update(MilitaryServiceViewModel viewModel)
         {
             ActionResult returnResult = View(viewModel);
             if (ModelState.IsValid)
             {
                 try
                 {
-                    _militaryService_Service.SaveMilitaryService(viewModel.ToDomainModel());
+                    _militaryService_Service.Save(viewModel.ToDomainModel());
                     returnResult = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException ex)
@@ -125,7 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    _militaryService_Service.SaveMilitaryService(viewModel.ToDomainModel());
+                    _militaryService_Service.Save(viewModel.ToDomainModel());
                     returnResult = RedirectToAction("Index");
                 }
                 catch (ModelInvalidException ex)
@@ -145,9 +134,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Archive(int id)
         {
-            var viewModelBuilder = new MilitaryServiceViewModelBuilder();
-            var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
-            var viewModel = viewModelBuilder.SetDomainModel(militaryService).Build();
+            var militaryService = _militaryService_Service.Get(id, true);
+            var viewModel = new MilitaryServiceViewModel(militaryService);
 
             return View(viewModel);
         }
@@ -161,30 +149,51 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Archive(MilitaryServiceViewModel viewModel)
         {
-            var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(viewModel.Id);
-            if (militaryService != null)
-            {
-                _militaryService_Service.Archive(militaryService);
-            }
+            var militaryService = _militaryService_Service.Get(viewModel.Id, true);
+            _militaryService_Service.Archive(militaryService);
 
             return RedirectToAction("Index");
         }
 
         /// <summary>
-        /// Unarchive a <see cref="MilitaryService"/> entity.
+        /// Return the confirmation view for reinstating a <see cref="MilitaryService"/>.
         /// </summary>
-        /// <param name="id">Id of the military service to unarchive.</param>
-        /// <returns>Index page for view <see cref="MilitaryService"/> entities.</returns>
+        /// <param name="id">Id of the military service to reinstate.</param>
+        /// <returns>Confirmation view for reinstating a <see cref="MilitaryService"/>.</returns>
         [HttpGet]
-        public ActionResult UnArchive(int id)
+        public ActionResult Reinstate(int id)
         {
-            var militaryService = UnitOfWork.GetRepository<MilitaryService>().Get(id);
-            if (militaryService != null)
-            {
-                _militaryService_Service.UnArchive(militaryService);
-            }
+            var archivedMilitaryService = _militaryService_Service.Get(id, true);
 
-            return RedirectToAction("Index");
+            return View(new MilitaryServiceViewModel(archivedMilitaryService));
+        }
+
+        /// <summary>
+        /// Process the request to reinstate a <see cref="MilitaryService"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details to reinstate a <see cref="MilitaryService"/> with.</param>
+        /// <returns>Redirection to Archived on success.</returns>
+        [HttpPost]
+        public ActionResult Reinstate(MilitaryServiceViewModel viewModel)
+        {
+            var militaryService = _militaryService_Service.Get(viewModel.Id, true);
+            _militaryService_Service.Archive(militaryService, false);
+
+            return RedirectToAction("Archived");
+        }
+
+        /// <summary>
+        /// Returns the view for all archived <see cref="MilitaryService"/> entities.
+        /// </summary>
+        /// <returns>View for all archived <see cref="MilitaryService"/> entities.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var militaryServices = _militaryService_Service
+                .GetArchivedEntities()
+                .Select(militaryService => new MilitaryServiceViewModel(militaryService));
+
+            return View(militaryServices);
         }
     }
 }

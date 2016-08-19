@@ -1,0 +1,82 @@
+﻿.navbar-nato {
+    background: url("img/nato_compass.png") no-repeat center bottom;
+    background-color: #4798C5;
+    background: url("img/nato_compass.png") no-repeat center bottom, -moz-linear-gradient(top, #4798C5, #C7E1EE);
+    background: url("img/nato_compass.png") no-repeat center bottom, -o-linear-gradient(top, #4798C5, #C7E1EE);
+    background: url("img/nato_compass.png") no-repeat center bottom, -webkit-gradient(linear, left top, left bottom, from(#4798C5), to(#C7E1EE));
+    background: url("img/nato_compass.png") no-repeat center bottom, -webkit-linear-gradient(top, #4798C5, #C7E1EE);
+    background: url("img/nato_compass.png") no-repeat center bottom, linear-gradient(to bottom, #4798C5, #C7E1EE);
+    border-bottom: 3px solid #07B2EA;
+    font-size: 18px;
+    min-height: 73px;
+    margin-bottom: 0;
+}
+
+    .navbar-nato .navbar-header {
+        min-height: 70px;
+    }
+
+    .navbar-nato .navbar-toggle {
+        border: 2px solid #337ab7;
+        margin-top: 15px;
+    }
+
+        .navbar-nato .navbar-toggle .icon-bar {
+            background-color: #337ab7;
+        }
+
+        .navbar-nato .navbar-toggle:hover {
+            border: 2px solid white;
+            background-color: #337ab7 !important;
+        }
+
+            .navbar-nato .navbar-toggle:hover .icon-bar {
+                background-color: white;
+            }
+
+    .navbar-nato .navbar-brand {
+        padding: 5px;
+    }
+
+    .navbar-nato a {
+        color: #0C3A6B;
+    }
+
+    .navbar-nato .navbar-nav > li > a {
+        padding-top: 25px;
+        padding-bottom: 25px;
+    }
+
+    .navbar-nato .navbar-nav > .nav-notification > a {
+        padding-top: 25px;
+        padding-bottom: 25px;
+        font-size: 18px;
+    }
+
+    .navbar-nato .nav > li > a:hover,
+    .navbar-nato .nav > li > a:focus,
+    .navbar-nato .nav .open > a {
+        color: #FFFFFF;
+        background-color: #337ab7;
+    }
+
+    .navbar-nato .dropdown li a:hover {
+        background-color: #337ab7;
+        color: white;
+    }
+
+    .navbar-nato .nav-icon {
+        font-size: 1.5em;
+        vertical-align: middle;
+    }
+
+    .navbar-nato .badge {
+        position: absolute;
+        top: 18px;
+        margin-left: 16px;
+        left: 13px;
+    }
+
+#navBarContainer{
+    margin-top: -10px;
+}

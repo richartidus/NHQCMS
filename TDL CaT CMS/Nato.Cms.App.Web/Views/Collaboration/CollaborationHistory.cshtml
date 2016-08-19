@@ -1,0 +1,45 @@
+﻿@model Nato.Cms.Domain.Models.DocumentCollaboration
+
+@{
+    ViewBag.Title = "Collaboration History Details";
+}
+
+<h2>@ViewBag.Title</h2>
+
+<div class="form-horizontal">
+    <div class="form-group">
+        <label class="col-sm-2 control-label">Originating User</label>
+        <div class="col-sm-10">
+            <p class="form-control-static">@Model.OriginatorUser.FullName</p>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-sm-2 control-label">Start Date</label>
+        <div class="col-sm-10">
+            <p class="form-control-static">@Model.StartDate</p>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-sm-2 control-label">End Date</label>
+        <div class="col-sm-10">
+            <p class="form-control-static">@Model.EndDate</p>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="col-sm-2 control-label">Collaborators</label>
+        <div class="col-sm-10">
+            <ul class="basic-list">
+                @foreach (var collaborator in Model.Collaborators)
+                {
+                    <li><strong><small>@collaborator.User.DisplayName</small></strong></li>
+                }
+            </ul>
+        </div>
+    </div>
+    <h3>Messages</h3>
+    <div class="form-group">
+        <div class="col-sm-7">
+            @{ Html.RenderPartial("~/Views/Collaboration/Messages/_CollaborationMessages.cshtml", Model.CollaborationMessages);}
+        </div>
+    </div>
+</div>

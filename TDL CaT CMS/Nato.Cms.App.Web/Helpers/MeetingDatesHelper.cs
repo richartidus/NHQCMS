@@ -5,6 +5,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Interfaces;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.Exceptions;
+using Nato.Cms.Common;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -51,7 +52,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <returns>Model containing both End Voting and Voting Association dates.</returns>
         public MeetingDatesViewModel GetDefaultDates()
         {
-            var votingPeriodEnd = DateToEndOfDay(CalculateDefaultVotingPeriodEnd());
+            var votingPeriodEnd = CalculateDefaultVotingPeriodEnd().ToEndOfDay();
 
             return new MeetingDatesViewModel
             {
@@ -68,8 +69,8 @@ namespace Nato.Cms.App.Web.Helpers
         public void Check(INewMeetingDateViewModel model)
         {
             // Ensure dates provided are set to the end of day.
-            model.VotingPeriodEndDate = DateToEndOfDay(model.VotingPeriodEndDate);
-            model.VotingAssociationEndDate = DateToEndOfDay(model.VotingAssociationEndDate);
+            model.VotingPeriodEndDate = model.VotingPeriodEndDate.ToEndOfDay();
+            model.VotingAssociationEndDate = model.VotingAssociationEndDate.ToEndOfDay();
 
             // Check for errors.
             var modelErrors = new Dictionary<string, string>();
@@ -123,23 +124,6 @@ namespace Nato.Cms.App.Web.Helpers
 
             // Return the adjusted date.
             return returnDate.AddDays(daysToAlterBy);
-        }
-
-        /// <summary>
-        /// Sets date to the end of the day.
-        /// </summary>
-        /// <param name="date">The date to modify.</param>
-        /// <returns>The modified date.</returns>
-        private DateTime DateToEndOfDay(DateTime date)
-        {
-            // Remove any time element to the dates first.
-            var returnDate = date.Date;
-
-            // Set the time element to the end of the day.
-            returnDate = returnDate.AddDays(1).AddSeconds(-1);
-
-            // Return the modified date.
-            return returnDate;
         }
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -12,12 +13,13 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Creates a view builder for the supplied document
         /// </summary>
         /// <param name="document">Document to get the builder for.</param>
+        /// <param name="sharePointDocumentService">Service for interacting with SharePoint files.</param>
         /// <returns>Builder for the provided document.</returns>
-        public IDocumentViewModelBuilder GetBuilder(Document document)
+        public IDocumentViewModelBuilder GetBuilder(Document document, IDocumentService sharePointDocumentService)
         {
             if (document is ChangeProposal)
             {
-                return new ChangeProposalDocumentViewModelBuilder();
+                return new ChangeProposalDocumentViewModelBuilder(sharePointDocumentService);
             }
 
             if (document is Paper)
