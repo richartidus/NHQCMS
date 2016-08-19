@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Nato.Cms.App.Web.Models.Nations;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models

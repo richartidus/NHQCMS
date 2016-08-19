@@ -2,12 +2,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Helpers;
-using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Nations;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.App.Web.Builders
+namespace Nato.Cms.App.Web.Models.Nations
 {
     /// <summary>
     /// Builder for constructing a <see cref="NationViewModel"/>.
@@ -57,6 +55,8 @@ namespace Nato.Cms.App.Web.Builders
         public NationViewModel Build()
         {
             var viewModel = new NationViewModel();
+
+            // If the domain model has not been provided, construct a new model.
             if (_nation == null)
             {
                 viewModel.Communities = GetCommunitiesList();
