@@ -126,6 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Processes a request to create a new <see cref="RecordActionItem"/>.
         /// </summary>
         /// <param name="viewModel">Details of the item to create.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "ReportAgendaItemId", GroupIdSource.ReportAgendaItemId)]
@@ -147,6 +148,8 @@ namespace Nato.Cms.App.Web.Controllers
                     .Build();
                 ModelState.AddModelErrors(exception.ModelErrors);
 
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
                 result = PartialView("_NewRecordActionItemModal", viewModel);
             }
 

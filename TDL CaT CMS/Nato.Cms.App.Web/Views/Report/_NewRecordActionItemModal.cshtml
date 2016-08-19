@@ -7,10 +7,9 @@
     // Definition for how the form should be sent via AJAX, as well as how the response should be handled.
     var ajaxOptions = new AjaxOptions
     {
-        InsertionMode = InsertionMode.ReplaceWith,
-        UpdateTargetId = formId,
         OnBegin = "onBeginFormAjax",
-        OnSuccess = "onSuccessFormAjax"
+        OnSuccess = "onSuccessFormAjax",
+        OnFailure = "onFailureFormAjax"
     };
 }
 
@@ -94,11 +93,17 @@
             inputHelpers.setButtonProcessingState(submitButton, true);
         }
 
-        function onSuccessFormAjax() {
-            /// <summary>Rebinds jQuery unobtrusive validation to the form.</summary>
-            /// <remarks>Required to enable client-side validation when the form is re-loaded via AJAX.</remarks>
+        function onFailureFormAjax(responseDetails) {
+            /// <summary>Updates the modal with the response from the server on creation failure.</summary>
 
-            $.validator.unobtrusive.parse('#@formId');
+            $("#@formId").replaceWith(responseDetails.responseText);
+        }
+
+        function onSuccessFormAjax() {
+            /// <summary>Closes the modal and reloads the action item panel on successful creation.</summary>
+            
+            $('#ajaxModal').modal('hide');
+            loadRecordActionItemPanel();
         }
     </script>
 }
