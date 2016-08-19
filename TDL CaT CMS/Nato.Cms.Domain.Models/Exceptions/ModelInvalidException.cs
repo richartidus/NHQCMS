@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Nato.Cms.Domain.Services.Exceptions
+namespace Nato.Cms.Domain.Models.Exceptions
 {
     /// <summary>
     /// An exception representing when a model is in an incorrect state.
