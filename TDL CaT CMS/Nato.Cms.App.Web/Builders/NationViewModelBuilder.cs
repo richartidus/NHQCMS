@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.Common.Exceptions;
+using Nato.Cms.App.Web.Models.Nations;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
