@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 
@@ -69,6 +70,8 @@ namespace Nato.Cms.App.Web.Models.Nations
         /// <returns>View model constructed from the values provided.</returns>
         public Nation Build()
         {
+            Validate();
+
             var nation = default(Nation);
 
             // If the domain model has not been provided, create a new one.
@@ -89,6 +92,17 @@ namespace Nato.Cms.App.Web.Models.Nations
             nation.Communities = ConvertCommunitiesListToDomainModel(_viewModel.Communities);
 
             return nation;
+        }
+
+        /// <summary>
+        /// Validate that the builder is in a state to build.
+        /// </summary>
+        private void Validate()
+        {
+            if (_viewModel == null)
+            {
+                throw new BuilderException("View Model cannot be null", nameof(_viewModel));
+            }
         }
 
         /// <summary>

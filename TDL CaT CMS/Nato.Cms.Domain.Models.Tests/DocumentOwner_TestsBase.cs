@@ -3,6 +3,7 @@ using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System.Linq.Expressions;
 using System.Reflection;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -48,7 +49,7 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var invalidNames = _documentOwnerSpecification.InvalidNameExamples;
             var particiaptingEntity = _documentOwnerSpecification.NatoWorkingStructureExampleFactoryMethod();
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<TDocumentOwner, ArgumentException, string>(
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<TDocumentOwner, ModelInvalidException, string>(
                 particiaptingEntity,
                 invalidNames,
                 x => x.Name);
@@ -83,7 +84,7 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var invalidAbbreviations = _documentOwnerSpecification.InvalidAbbreviationExamples;
             var participatingEntity = _documentOwnerSpecification.NatoWorkingStructureExampleFactoryMethod();
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<TDocumentOwner, ArgumentException, string>(
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<TDocumentOwner, ModelInvalidException, string>(
                 participatingEntity,
                 invalidAbbreviations,
                 x => x.Abbreviation);
