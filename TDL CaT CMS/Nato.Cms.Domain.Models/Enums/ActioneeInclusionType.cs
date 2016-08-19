@@ -8,11 +8,11 @@
         /// <summary>
         /// The actionee is explicitly included.
         /// </summary>
-        ExplictlyIncluded,
+        ExplictlyIncluded = 1,
 
         /// <summary>
         /// The actionee has exempt themselves.
         /// </summary>
-        SelfExempt
+        SelfExempt = 2
     }
 }
