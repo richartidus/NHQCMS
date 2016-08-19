@@ -1,0 +1,17 @@
+﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+
+namespace Nato.Cms.App.Web.Models.ActionItems
+{
+    /// <summary>
+    /// View model for updating an existing <see cref="RecordActionItem"/>.
+    /// </summary>
+    public class UpdateRecordActionItemViewModel : BaseRecordActionItemViewModel
+    {
+        /// <summary>
+        /// Gets or sets the database ID of the <see cref="RecordActionItem"/> being edited.
+        /// </summary>
+        [Required]
+        public int Id { get; set; }
+    }
+}
