@@ -95,7 +95,7 @@ namespace Nato.Cms.Domain.Models
                 {
                     throw new ModelInvalidException(
                         nameof(Abbreviation),
-                        $"{nameof(Abbreviation)} cannot contain illegal characters.");
+                        $"Incorrect {nameof(Abbreviation)} format.");
                 }
 
                 _abbreviation = value;
