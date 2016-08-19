@@ -13,7 +13,6 @@ namespace Nato.Cms.Domain.Models.Tests
     [TestClass]
     public class NatoAgency_Tests
     {
-
         /// <summary>
         /// Specification for running tests.
         /// </summary>
@@ -112,7 +111,7 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <param name="propertyExpression">Property to assign untrimmed values to</param>
         /// <param name="expectedValue">The expected value</param>
         protected void AssertWhiteSpaceTrimmedOnPropertySet_Helper(
-            Expression<Func<NatoBody, string>> propertyExpression,
+            Expression<Func<NatoAgency, string>> propertyExpression,
             string expectedValue)
         {
             var untrimmedValues = new[]
