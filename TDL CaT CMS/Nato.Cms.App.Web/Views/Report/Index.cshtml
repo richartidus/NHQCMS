@@ -42,10 +42,6 @@
     </div><!-- /.modal-dialog -->
 </div><!-- /.modal -->
 <!--End Modlas-->
-<!--The Ajax warning message-->
-<div id="message" class="alert alert-danger" role="alert" hidden>
-    <!--Any Ajax messages will appear here.-->
-</div>
 
 <div class="modal fade" id="freeTextModal">
     <div class="modal-dialog">
@@ -509,18 +505,6 @@
         $("#agendaItemUnDeleteButton").hide();
         $("#sectionHeaderUnDeleteButton").hide();
 
-        // If any Ajax call fails hard, this saves the day by displaying in div #error.
-        $(document).ajaxError(function (event, jqxhr, settings, thrownError) {
-            $("#message").show();
-            $("#message").append("Error requesting item " + settings.url);
-        });
-
-        // If Ajax fails (i.e. network failure) but somehow a second attempt works, remove any errors.
-        $(document).ajaxSuccess(function () {
-            $("#message").empty();
-            $("#message").hide();
-        });
-
         // [Generic Exception Message From Ajax]
         // The Response is passed, and the exception is extracted.
         function ProcessExceptionMessage(response) {
@@ -893,7 +877,6 @@
                 data: reportViewModel,
                 success: function (response) {
                     ProcessExceptionMessage(response);
-                    $("#message").hide();
                     if (response[0] != null) {
                         SectionHeadersExist();
                         var firstRun = false;
@@ -941,7 +924,6 @@
                 data: data,
                 success: function (response) {
                     ProcessExceptionMessage(response);
-                    $("#message").hide();
                     if (response[0] != null) {
                         AgendaItemsExist();
                         var firstRun = false;
