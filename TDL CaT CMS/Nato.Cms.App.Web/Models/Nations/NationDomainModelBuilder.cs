@@ -87,8 +87,6 @@ namespace Nato.Cms.App.Web.Models.Nations
             nation.Name = _viewModel.Name;
             nation.Abbreviation = _viewModel.Abbreviation;
             nation.ShortAbbreviation = _viewModel.ShortAbbreviation;
-            nation.Communities.Clear();
-
             nation.Communities = ConvertCommunitiesListToDomainModel(_viewModel.Communities);
 
             return nation;
