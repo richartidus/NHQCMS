@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// <returns>This builder.</returns>
         /// <remarks>
         /// Setting the agenda item is optional if using <see cref="SetViewModel"/> (it will be set using the value of
-        /// <see cref="NewRecordActionItemViewModel.ReportAgendaItemId"/>.
+        /// <see cref="NewRecordActionItemViewModel.ReportAgendaItemId"/>).
         /// </remarks>
         public NewRecordActionItemViewModelBuilder SetReportAgendaItem(ReportAgendaItem reportAgendaItem)
         {
