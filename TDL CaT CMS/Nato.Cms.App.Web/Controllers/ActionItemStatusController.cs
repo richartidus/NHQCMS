@@ -174,10 +174,12 @@ namespace Nato.Cms.App.Web.Controllers
         public JsonResult ExemptSelf(int id)
         {
             var response = new SaveResultViewModel();
-
             var actionItemExemptingFrom = GetRepository<RecordActionItem>().Get(id);
-            actionItemExemptingFrom.SelfExemptActionee(GetCurrentUser().GetParticipatingEntity());
 
+            actionItemExemptingFrom.SelfExemptActionee(GetCurrentUser().GetParticipatingEntity());
+            GetRepository<RecordActionItem>().Save(actionItemExemptingFrom);
+
+            response.Success = true;
             return Json(response, JsonRequestBehavior.AllowGet);
         }
 
