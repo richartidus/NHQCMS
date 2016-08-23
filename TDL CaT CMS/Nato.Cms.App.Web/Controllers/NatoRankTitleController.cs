@@ -9,6 +9,8 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Logging;
+using Nato.Cms.Domain.Services.Exceptions;
+using Nato.Cms.App.Web.Extensions;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -42,11 +44,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all NATO Ranks and Titles</returns>
         public ActionResult Index()
         {
-            var ranks = GetRepository<NatoRankTitle>()
+            var rankOrTitles = GetRepository<NatoRankTitle>()
                 .Get()
                 .OrderBy(natoRankTitle => natoRankTitle.Name)
                 .Select(natoRankTitle => new NatoRankTitleViewModel(natoRankTitle));
-            return View("Index", ranks);
+
+            return View("Index", rankOrTitles);
         }
 
         /// <summary>
@@ -76,36 +79,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    if (!CheckNameIsUnique(model.Name))
-                    {
-                        ModelState.AddModelError("Name", "Name must be unique.");
-                        throw new NotUniqueException(string.Format("The name \"{0}\" already exists.", model.Name));
-                    }
-
-                    if (CheckNameIsArchived(model.Name))
-                    {
-                        var archivedEntity =
-                            GetRepository<NatoRankTitle>()
-                                .Get(true)
-                                .First(
-                                    rankTitle => rankTitle.Name.Equals(model.Name, StringComparison.OrdinalIgnoreCase));
-
-                        archivedEntity.Name = model.Name;
-                        archivedEntity.Archived = false;
-                        archivedEntity.RankOrTitle = model.RankOrTitle.Value;
-
-                        GetRepository<NatoRankTitle>().Save(archivedEntity);
-                    }
-                    else
-                    {
-                        GetRepository<NatoRankTitle>().Save(model.ToDomainModel());
-                    }
-
+                    var domainModel = model.ToDomainModel();
+                    _natoRankTitleService.Save(domainModel);
                     returnResult = RedirectToAction("Index");
                 }
-                catch (Exception ex)
+                catch (ModelInvalidException modelInvalidException)
                 {
-                    ModelState.AddModelError(string.Empty, ex.Message);
+                    ModelState.AddModelErrors(modelInvalidException.ModelErrors);
                 }
             }
 
