@@ -41,7 +41,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         private bool NameExists(NatoRankTitle natoRankTitle)
         {
             var nameIsUnique = UnitOfWork.GetRepository<NatoRankTitle>()
-                    .Get()
+                    .Get(rankTitle => rankTitle.Id != natoRankTitle.Id)
                     .Any(rankTitle => rankTitle.Name.Equals(natoRankTitle.Name, StringComparison.OrdinalIgnoreCase));
 
             return nameIsUnique;
