@@ -185,7 +185,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the rank/title to delete.</param>
         /// <returns>View containing confirmation form if rank/title is found.</returns>
         [HttpGet]
-        public ActionResult Delete(int id)
+        public ActionResult Archive(int id)
         {
             ActionResult view;
             var model = default(NatoRankTitleViewModel);
@@ -217,7 +217,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to rank/title index page on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(NatoRankTitleViewModel model)
+        public ActionResult Archive(NatoRankTitleViewModel model)
         {
             ActionResult view;
 
