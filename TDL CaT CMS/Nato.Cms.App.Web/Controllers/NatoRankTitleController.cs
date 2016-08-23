@@ -7,6 +7,7 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -18,6 +19,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class NatoRankTitleController : CmsController
     {
         /// <summary>
+        /// Service for interacting with <see cref="NatoRankTitle"/> entities.
+        /// </summary>
+        private readonly NatoRankTitleService _natoRankTitleService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="NatoRankTitleController"/> class.
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
@@ -27,6 +33,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _natoRankTitleService = new NatoRankTitleService(unitOfWork);
         }
 
         /// <summary>
