@@ -17,6 +17,11 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class NatoRankTitleController : CmsController
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NatoRankTitleController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger for logging information.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public NatoRankTitleController(
             ILogger logger,
             UnitOfWork unitOfWork)
