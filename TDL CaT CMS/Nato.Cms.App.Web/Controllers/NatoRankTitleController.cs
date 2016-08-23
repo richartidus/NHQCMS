@@ -262,6 +262,38 @@ namespace Nato.Cms.App.Web.Controllers
 
             return View(archivedRankTitles);
         }
+
+        /// <summary>
+        /// Retrieve the view for reinstating a <see cref="NatoRankTitle"/> entity.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="NatoRankTitle"/> to reinstate.</param>
+        /// <returns>The view for reinstating a <see cref="NatoRankTitle"/> entity.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedNatoRankTitle = GetRepository<NatoRankTitle>()
+                .Get(id, true);
+
+            return View(new NatoRankTitleViewModel(archivedNatoRankTitle));
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="NatoRankTitle"/> entity.
+        /// </summary>
+        /// <param name="viewModel">View model containing details of the </param>
+        /// <returns>Redircet to <see cref="Archived"/> on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(NatoRankTitleViewModel viewModel)
+        {
+            var natoRankTitle = GetRepository<NatoRankTitle>()
+                .Get(viewModel.Id, true);
+            GetRepository<NatoRankTitle>().Archive(viewModel.Id);
+
+            return RedirectToAction("Archived");
+        }
+
+        /// <summary>
         /// Converts a NatoRankTitleViewModel to a NatoRankTitle entity
         /// </summary>
         /// <param name="model">NatoRankTitleViewModel to convert</param>

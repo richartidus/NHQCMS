@@ -1,4 +1,6 @@
-﻿@model Nato.Cms.App.Web.Models.NatoRankTitleViewModel
+﻿@using Nato.Cms.Domain.Models.Enums
+@using EnumHelper = Nato.Cms.Common.Helpers.EnumHelper
+@model Nato.Cms.App.Web.Models.NatoRankTitleViewModel
 
 @{
     ViewBag.Title = "Archive NATO Rank, Title or Grade";
@@ -13,6 +15,7 @@
         @Html.ValidationSummary(true)
         @Html.AntiForgeryToken()
         @Html.HiddenFor(item => item.Id)
+        var rankOrTitleDisplayName = EnumHelper.GetValueDisplayName<RankTitle>(Model.RankOrTitle);
 
         <table class="table table-bordered table-striped">
             <colgroup>
@@ -26,7 +29,7 @@
                 </tr>
                 <tr>
                     <td>@Html.DisplayNameFor(item => item.RankOrTitle)</td>
-                    <td>@Html.DisplayTextFor(item => item.RankOrTitle) @Html.HiddenFor(item => item.RankOrTitle)</td>
+                    <td>@rankOrTitleDisplayName @Html.HiddenFor(item => item.RankOrTitle)</td>
                 </tr>
             </tbody>
         </table>

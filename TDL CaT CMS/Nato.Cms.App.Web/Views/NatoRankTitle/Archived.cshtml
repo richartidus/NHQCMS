@@ -1,4 +1,6 @@
-﻿@model IEnumerable<Nato.Cms.App.Web.Models.NatoRankTitleViewModel>
+﻿@using Nato.Cms.Domain.Models.Enums
+@using EnumHelper = Nato.Cms.Common.Helpers.EnumHelper
+@model IEnumerable<Nato.Cms.App.Web.Models.NatoRankTitleViewModel>
 @{
     ViewBag.Title = "Archived Nato Rank, Title or Grade Management";
 }
@@ -22,6 +24,7 @@
     }
     else
     {
+
         <table class="table table-hover table-middle sortable-table">
             <thead>
                 <tr>
@@ -33,9 +36,10 @@
             <tbody>
                 @foreach (var rankTitle in Model)
                 {
+                    var rankOrTitleDisplayName = EnumHelper.GetValueDisplayName<RankTitle>(rankTitle.RankOrTitle);
                     <tr>
                         <td>@rankTitle.Name</td>
-                        <td>@rankTitle.RankOrTitle</td>
+                        <td>@rankOrTitleDisplayName</td>
                         <td class="text-right">
                             @Html.ActionLink(
                             "Reinstate",
