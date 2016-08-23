@@ -91,7 +91,7 @@ namespace Nato.Cms.App.Web.Controllers
                     }
                     else
                     {
-                        GetRepository<NatoRankTitle>().Save(ConvertToEntity(model));
+                        GetRepository<NatoRankTitle>().Save(model.ToDomainModel());
                     }
 
                     returnResult = RedirectToAction("Index");
@@ -225,7 +225,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var entity = ConvertToEntity(model);
+                    var entity = model.ToDomainModel();
                     GetRepository<NatoRankTitle>().Archive(entity.Id);
 
                     view = RedirectToAction("Index");
@@ -291,16 +291,6 @@ namespace Nato.Cms.App.Web.Controllers
             GetRepository<NatoRankTitle>().Archive(natoRankTitle, false);
 
             return RedirectToAction("Archived");
-        }
-
-        /// <summary>
-        /// Converts a NatoRankTitleViewModel to a NatoRankTitle entity
-        /// </summary>
-        /// <param name="model">NatoRankTitleViewModel to convert</param>
-        /// <returns>NatoRankTitle entity</returns>
-        private static NatoRankTitle ConvertToEntity(NatoRankTitleViewModel model)
-        {
-            return new NatoRankTitle(model.Name, model.RankOrTitle.Value, model.Id);
         }
 
         /// <summary>
