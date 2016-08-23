@@ -249,6 +249,19 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Returns a view displaying all archived <see cref="NatoRankTitle"/> entities.
+        /// </summary>
+        /// <returns>A view displaying all archived <see cref="NatoRankTitle"/> entities.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedRankTitles = GetRepository<NatoRankTitle>()
+                .Get(true)
+                .Where(rankTitle => rankTitle.Archived)
+                .Select(rankTitle => new NatoRankTitleViewModel(rankTitle));
+
+            return View(archivedRankTitles);
+        }
         /// Converts a NatoRankTitleViewModel to a NatoRankTitle entity
         /// </summary>
         /// <param name="model">NatoRankTitleViewModel to convert</param>
