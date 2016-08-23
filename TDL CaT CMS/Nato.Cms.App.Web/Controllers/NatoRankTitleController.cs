@@ -288,7 +288,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var natoRankTitle = GetRepository<NatoRankTitle>()
                 .Get(viewModel.Id, true);
-            GetRepository<NatoRankTitle>().Archive(viewModel.Id);
+            GetRepository<NatoRankTitle>().Archive(natoRankTitle, false);
 
             return RedirectToAction("Archived");
         }
