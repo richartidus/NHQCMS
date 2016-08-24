@@ -64,7 +64,11 @@
         $(document).ready(function () {
             /// <summary>Initialises JS once the DOM is ready.</summary>
 
+            // Initialise the date/time picker on the Deadline input.
             initializeDeadlineDateTimePicker();
+
+            // Place cursor in the Action box ready for use to input.
+            $('#@Html.IdFor(model => model.Action)').focus();
         });
 
         function initializeDeadlineDateTimePicker() {
