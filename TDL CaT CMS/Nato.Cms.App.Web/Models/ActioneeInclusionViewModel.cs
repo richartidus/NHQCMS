@@ -16,14 +16,16 @@ namespace Nato.Cms.App.Web.Models
         /// Initializes a new instance of the <see cref="ActioneeInclusionViewModel"/> class.
         /// </summary>
         /// <param name="actionee">Domain object this view model represents.</param>
-        public ActioneeInclusionViewModel(DocumentOwner actionee)
+        /// <param name="isIncluded">Whether the actionee is included or not.</param>
+        public ActioneeInclusionViewModel(DocumentOwner actionee, bool isIncluded)
             : base(actionee)
         {
+            IsIncluded = isIncluded;
         }
 
         /// <summary>
-        /// Gets or sets a value indicating whether the actionee is included or not.
+        /// Gets a value indicating whether the actionee is included or not.
         /// </summary>
-        public bool IsIncluded { get; set; }
+        public bool IsIncluded { get; private set; }
     }
 }
