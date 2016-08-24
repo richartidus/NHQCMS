@@ -892,6 +892,7 @@
     <Content Include="Views\MilitaryService\Reinstate.cshtml" />
     <Content Include="Views\User\CheckUserStatus.cshtml" />
     <Content Include="Views\Releasability\Archived.cshtml" />
+    <Content Include="Views\Releasability\Reinstate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

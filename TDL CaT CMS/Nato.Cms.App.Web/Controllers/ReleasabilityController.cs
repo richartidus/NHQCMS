@@ -158,6 +158,35 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Return the view for reinstating a <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="Releasability"/> to reinstate.</param>
+        /// <returns>View for reinstating a <see cref="Releasability"/>.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var releasabilityToReinstate = GetRepository<Releasability>().Get(id, true);
+            var viewModel = ConvertToViewModel(releasabilityToReinstate);
+
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details of the <see cref="Releasability"/> to update.</param>
+        /// <returns>Redirect to Archived on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(ReleasabilityViewModel viewModel)
+        {
+            var releasabilityToReinstate = GetRepository<Releasability>().Get(viewModel.Id, true);
+            GetRepository<Releasability>().Archive(releasabilityToReinstate, false);
+
+            return RedirectToAction("Archived");
+        }
+
+        /// <summary>
         /// Converts a ReleasabilityViewModel to a Releasability entity
         /// </summary>
         /// <param name="viewModel">ReleasabilityViewModel to convert</param>
