@@ -59,6 +59,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the New view.
         /// </summary>
         /// <returns>View containing the New page.</returns>
+        [HttpGet]
         public ActionResult New()
         {
             var viewModel = new ReleasabilityViewModel();
