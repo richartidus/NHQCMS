@@ -165,11 +165,9 @@ namespace Nato.Cms.App.Web.Controllers
             var archivedReleasabilities = GetRepository<Releasability>()
                 .Get(true)
                 .Where(releasability => releasability.Archived == true)
-                .Select(releasabilty => new ReleasabilityViewModel()
-                {
-                    Id = releasabilty.Id,
-                    Name = releasabilty.Name
-                });
+                .Select(releasability => _releasabilityViewModelBuilder
+                    .WithDomainModel(releasability)
+                    .Build());
 
             return View(archivedReleasabilities);
         }
