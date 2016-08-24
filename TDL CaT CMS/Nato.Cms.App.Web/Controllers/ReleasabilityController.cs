@@ -41,6 +41,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the Index view.
         /// </summary>
         /// <returns>View containing the Index page.</returns>
+        [HttpGet]
         public ActionResult Index()
         {
             var releasabilities = GetRepository<Releasability>().GetDisplayableReleasabilities()
