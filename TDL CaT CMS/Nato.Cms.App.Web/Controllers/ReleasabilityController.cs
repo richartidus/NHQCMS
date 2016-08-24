@@ -139,7 +139,7 @@ namespace Nato.Cms.App.Web.Controllers
                         }
                     }
 
-                    GetRepository<Releasability>().Save(releasability);
+                    _releasabilityService.Save(releasability);
 
                     returnView = RedirectToAction("Index");
                 }
@@ -194,7 +194,8 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Archive(ReleasabilityViewModel viewModel)
         {
-            GetRepository<Releasability>().Archive(viewModel.Id);
+            var domainModel = ConvertToDomainModel(viewModel);
+            _releasabilityService.Archive(domainModel, true);
             return RedirectToAction("Index");
         }
 
@@ -206,7 +207,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Reinstate(int id)
         {
-            var releasabilityToReinstate = GetRepository<Releasability>().Get(id, true);
+            var releasabilityToReinstate = _releasabilityService.Get(id, true);
             var viewModel = ConvertToViewModel(releasabilityToReinstate);
 
             return View(viewModel);
@@ -222,7 +223,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Reinstate(ReleasabilityViewModel viewModel)
         {
             var releasabilityToReinstate = GetRepository<Releasability>().Get(viewModel.Id, true);
-            GetRepository<Releasability>().Archive(releasabilityToReinstate, false);
+           _releasabilityService.Archive(releasabilityToReinstate, false);
 
             return RedirectToAction("Archived");
         }
