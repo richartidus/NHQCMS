@@ -865,7 +865,7 @@
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModelModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\Upload.cshtml" />
-    <Content Include="Views\Releasability\Delete.cshtml" />
+    <Content Include="Views\Releasability\Archive.cshtml" />
     <Content Include="Views\Nation\Archive.cshtml" />
     <Content Include="Views\Nation\Update.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />

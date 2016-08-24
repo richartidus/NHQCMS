@@ -16,7 +16,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for Releasability actions
     /// </summary>
     [RequireSuperUser]
-    public class ReleasabilityController : StandardMvcControllerBase<ReleasabilityViewModel, Releasability>
+    public class ReleasabilityController : CmsController
     {
         public ReleasabilityController(
             ILogger logger,
@@ -66,7 +66,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index on success, view with errors otherwise</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public override ActionResult Update(ReleasabilityViewModel model)
+        public ActionResult Update(ReleasabilityViewModel model)
         {
             ActionResult returnView = View(model);
 
@@ -131,62 +131,29 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Prepares the New view.
+        /// Gets a view for archiving a <see cref="Releasability"/> entity.
         /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareNewView(ReleasabilityViewModel model)
+        /// <param name="id">Id of the <see cref="Releasability"/> entity to archive.</param>
+        /// <returns>View for archiving a <see cref="Releasability"/> entity.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
         {
-            return View(model);
+            var unarchivedReleasability = GetRepository<Releasability>().Get(id);
+            var viewModel = ConvertToViewModel(unarchivedReleasability);
+
+            return View(viewModel);
         }
 
         /// <summary>
-        /// Actions to perform on a successful New action.
+        /// Processes a request to archive a <see cref="Releasability"/>.
         /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(ReleasabilityViewModel model)
+        /// <param name="viewModel">View model containing details of the <see cref="Releasability"/> to archive.</param>
+        /// <returns>Redirects to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(ReleasabilityViewModel viewModel)
         {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Prepares the Update view.
-        /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareUpdateView(ReleasabilityViewModel model)
-        {
-            return View(model);
-        }
-
-        /// <summary>
-        /// Actions to perform on a successful Update action.
-        /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(ReleasabilityViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Prepares the Delete view.
-        /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareDeleteView(ReleasabilityViewModel model)
-        {
-            return View(model);
-        }
-
-        /// <summary>
-        /// Actions to perform on a successful Delete action.
-        /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(ReleasabilityViewModel model)
-        {
+            GetRepository<Releasability>().Archive(viewModel.Id);
             return RedirectToAction("Index");
         }
 
@@ -195,7 +162,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">ReleasabilityViewModel to convert</param>
         /// <returns>Releasability entity</returns>
-        protected override Releasability ConvertToDomainModel(ReleasabilityViewModel viewModel)
+        private Releasability ConvertToDomainModel(ReleasabilityViewModel viewModel)
         {
             var releasability = new Releasability(viewModel.Name, viewModel.Id)
             {
@@ -219,7 +186,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="entity">The entity to convert from.</param>
         /// <returns>Classification view model.</returns>
-        protected override ReleasabilityViewModel ConvertToViewModel(Releasability entity)
+        private ReleasabilityViewModel ConvertToViewModel(Releasability entity)
         {
             var releasabilityMembersHelper = new ReleasabilityMembersHelper(
                 GetRepository<Community>(),
