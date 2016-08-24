@@ -470,14 +470,12 @@ input[type=file] {
 }
 
 /* Actionee list styles */
-.actionee-editor,
-.actionee-display {
+.actionee-editor {
     max-height: 300px;
     overflow: auto;
 }
 
-    .actionee-editor > table,
-    .actionee-display > table {
+    .actionee-editor > table {
         margin: 0;
     }
 
