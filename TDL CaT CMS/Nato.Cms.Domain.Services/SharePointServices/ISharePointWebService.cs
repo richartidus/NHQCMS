@@ -9,6 +9,32 @@ namespace Nato.Cms.Domain.Services.SharePointServices
     public interface ISharePointWebService
     {
         /// <summary>
+        /// Checks whether a user is correctly associated to the site users.
+        /// </summary>
+        /// <param name="email">The user's email to check.</param>
+        /// <returns>Whether they are associated.</returns>
+        bool CheckSiteUser(string email);
+
+        /// <summary>
+        /// Adds a user to the site users.
+        /// </summary>
+        /// <param name="email">The user's email to add.</param>
+        void AddSiteUser(string email);
+
+        /// <summary>
+        /// Checks whether a user is correctly associated to the owners group.
+        /// </summary>
+        /// <param name="email">The user's email to check.</param>
+        /// <returns>Whether they are associated.</returns>
+        bool CheckOwnerGroup(string email);
+
+        /// <summary>
+        /// Adds a user to the owners group.
+        /// </summary>
+        /// <param name="email">The user's email to add.</param>
+        void AddOwnerGroup(string email);
+
+        /// <summary>
         /// Creates a <see cref="Web"/> for the provided <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="documentOwner">Owner to create web for.</param>

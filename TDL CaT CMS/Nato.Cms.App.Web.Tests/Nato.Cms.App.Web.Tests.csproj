@@ -124,7 +124,6 @@
     </Compile>
     <Compile Include="Builders\BuilderQueries\LogEntryQueryTests.cs" />
     <Compile Include="Builders\DraftSubmissionsViewModelBuilderTests.cs" />
-    <Compile Include="Builders\MilitaryServiceViewModelBuilderTests.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilderTests.cs" />
     <Compile Include="CollaborationSummaryViewModelTests.cs" />
     <Compile Include="Controllers\ConfigurationItemControllerTests.cs" />
