@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Models.ActionItems;
 using Nato.Cms.App.Web.Models.ActionItemStatusList;
 using Nato.Cms.Domain.Models;
 
