@@ -23,7 +23,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         /// <summary>
         /// Mock Unit of Work for use in tests.
         /// </summary>
-        private Mock<UnitOfWork> _mockUnitOfWork = new Mock<UnitOfWork>();
+        private readonly Mock<UnitOfWork> _mockUnitOfWork = new Mock<UnitOfWork>();
 
         /// <summary>
         /// Mock repository containing <see cref="NatoRankTitle"/> entities.
@@ -31,7 +31,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         private Mock<GenericRepository<NatoRankTitle>> _mockNatoRankTitleRepo;
 
         /// <summary>
-        /// Initializes the test enviornment.
+        /// Initializes the test environment.
         /// </summary>
         [TestInitialize]
         public void TestInitialize()
@@ -95,6 +95,38 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var natoRankTitle = new NatoRankTitle("a1", RankTitle.NatoGrade);
             var natoRankTitleService = new NatoRankTitleService(_mockUnitOfWork.Object);
+            try
+            {
+                natoRankTitleService.Save(natoRankTitle);
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                Assert.IsTrue(exception.ModelErrors.Any(error => error.Key == nameof(natoRankTitle.Name)));
+            }
+        }
+
+        /// <summary>
+        /// Ensures that a <see cref="ModelInvalidException"/> is thrown when a <see cref="NatoRankTitle"/> is provided
+        /// that has the same <see cref="NatoRankTitle.Name"/> value as an existing archived entity.
+        /// </summary>
+        [TestMethod]
+        public void Save_GivenExistingNameArchived_ThrowsModelInvalidException()
+        {
+            var natoRankTitle = new NatoRankTitle("A1", RankTitle.NatoGrade);
+
+            // Create an archived grade with the same name as above.
+            var archivedNatoRankTitle = NatoRankTitleModels.GetValidNatoGrade();
+            archivedNatoRankTitle.Name = "A1";
+            archivedNatoRankTitle.Archived = true;
+
+            // Add the archived grade to the repository.
+            _mockNatoRankTitleRepo = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<NatoRankTitle>, NatoRankTitle>(new[] { archivedNatoRankTitle });
+            _mockUnitOfWork.RegisterMockRepository(_mockNatoRankTitleRepo.Object);
+
+            var natoRankTitleService = new NatoRankTitleService(_mockUnitOfWork.Object);
+
             try
             {
                 natoRankTitleService.Save(natoRankTitle);
