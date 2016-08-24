@@ -83,7 +83,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
         public void Constructor_ValidRecordActionItem_SetsDeadline()
         {
             var validRecordActionItem = RecordActionItemModels.GetValidRecordActionItem();
-            var expectedDeadline = validRecordActionItem.Deadline.ToString();
+            var expectedDeadline = validRecordActionItem.Deadline;
 
             var viewModel = new RecordActionItemPartialItemViewModel(validRecordActionItem);
 
