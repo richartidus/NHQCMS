@@ -29,9 +29,7 @@ namespace Nato.Cms.App.Web.Models.Editors.ActioneeList
         /// <summary>
         /// Gets or sets the list of actionees that have self-exempted.
         /// </summary>
-        [Required]
         [DisplayName("Self Exempted")]
-        public ActioneeListViewModel SelfExemptedActionees { get; set; }
-            = new ActioneeListViewModel();
+        public string SelfExemptedActionees { get; set; } = "None";
     }
 }
