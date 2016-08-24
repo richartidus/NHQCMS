@@ -1,14 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices;
+using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -30,6 +29,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ReleasabilityViewModelBuilder _releasabilityViewModelBuilder;
 
         /// <summary>
+        /// Builder for constructing <see cref="Releasability"/> models.
+        /// </summary>
+        private readonly ReleasabilityDomainModelBuilder _releasabilityDomainModelBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityController"/> class.
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
@@ -41,6 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             _releasabilityService = new ReleasabilityService(unitOfWork);
             _releasabilityViewModelBuilder = new ReleasabilityViewModelBuilder(unitOfWork);
+            _releasabilityDomainModelBuilder = new ReleasabilityDomainModelBuilder(unitOfWork);
         }
 
         /// <summary>
@@ -52,11 +57,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var releasabilities = GetRepository<Releasability>().GetDisplayableReleasabilities()
                 .Select(
-                    releasability => new ReleasabilityViewModel
-                    {
-                        Id = releasability.Id,
-                        Name = releasability.Name
-                    })
+                    releasability => _releasabilityViewModelBuilder
+                        .WithDomainModel(releasability)
+                        .Build())
                 .OrderBy(releasability => releasability.Name);
 
             return View("Index", releasabilities);
@@ -81,7 +84,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success.</returns>
         public ActionResult New(ReleasabilityViewModel viewModel)
         {
-            var domainModel = ConvertToDomainModel(viewModel);
+            var domainModel = _releasabilityDomainModelBuilder
+                .WithViewModel(viewModel)
+                .Build();
             _releasabilityService.Save(domainModel);
 
             return RedirectToAction("Index");
@@ -118,37 +123,19 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var releasability = GetRepository<Releasability>().Get(model.Id);
-                    ClearExistingCommunitiesAndNations(releasability);
-
-                    // Set new name & communities and nations
-                    releasability.Name = model.Name;
-
-                    foreach (var community in model.Members.CommunitiesList)
-                    {
-                        if (community.Checked)
-                        {
-                            var communityObject = GetRepository<Community>().Get(community.Id);
-                            releasability.Communities.Add(communityObject);
-                        }
-                    }
-
-                    foreach (var nation in model.Members.NationsList)
-                    {
-                        if (nation.Checked)
-                        {
-                            var nationObject = GetRepository<Nation>().Get(nation.Id);
-                            releasability.Nations.Add(nationObject);
-                        }
-                    }
+                    var releasabilityToUpdate = GetRepository<Releasability>().Get(model.Id);
+                    var releasability = _releasabilityDomainModelBuilder
+                        .WithViewModel(model)
+                        .WithDomainModel(releasabilityToUpdate)
+                        .Build();
 
                     _releasabilityService.Save(releasability);
 
                     returnView = RedirectToAction("Index");
                 }
-                catch (Exception ex)
+                catch (ModelInvalidException exception)
                 {
-                    ModelState.AddModelError(string.Empty, ex.Message);
+                    ModelState.AddModelErrors(exception.ModelErrors);
                 }
             }
 
@@ -197,8 +184,11 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Archive(ReleasabilityViewModel viewModel)
         {
-            var domainModel = ConvertToDomainModel(viewModel);
+            var domainModel = _releasabilityDomainModelBuilder
+                .WithViewModel(viewModel)
+                .Build();
             _releasabilityService.Archive(domainModel, true);
+
             return RedirectToAction("Index");
         }
 
@@ -231,47 +221,6 @@ namespace Nato.Cms.App.Web.Controllers
            _releasabilityService.Archive(releasabilityToReinstate, false);
 
             return RedirectToAction("Archived");
-        }
-
-        /// <summary>
-        /// Converts a ReleasabilityViewModel to a Releasability entity
-        /// </summary>
-        /// <param name="viewModel">ReleasabilityViewModel to convert</param>
-        /// <returns>Releasability entity</returns>
-        private Releasability ConvertToDomainModel(ReleasabilityViewModel viewModel)
-        {
-            var releasability = new Releasability(viewModel.Name, viewModel.Id)
-            {
-                Communities = new List<Community>(),
-                Nations = new List<Nation>()
-            };
-
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
-            releasabilityMembersHelper.AddCheckedCommunitiesToReleasability(
-                releasability,
-                viewModel.Members.CommunitiesList);
-            releasabilityMembersHelper.AddCheckedNationsToReleasability(releasability, viewModel.Members.NationsList);
-
-            return releasability;
-        }
-
-        /// <summary>
-        /// Removes any existing communities and/or nations from a releasability model.
-        /// </summary>
-        /// <param name="releasability">The releasability object to remove from.</param>
-        private void ClearExistingCommunitiesAndNations(Releasability releasability)
-        {
-            foreach (var community in releasability.Communities.ToList())
-            {
-                releasability.Communities.Remove(community);
-            }
-
-            foreach (var nation in releasability.Nations.ToList())
-            {
-                releasability.Nations.Remove(nation);
-            }
         }
     }
 }
