@@ -38,6 +38,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// <remarks>Not set if <see cref="IncludeAll"/> is true.</remarks>
         [DisplayName("Actionees")]
         public IEnumerable<ActioneeViewModel> IncludedActionees { get; set; }
+            = new List<ActioneeViewModel>();
 
         /// <summary>
         /// Gets or sets the actionees that are exempt from the item.
