@@ -177,7 +177,6 @@
     <Compile Include="Builders\BuilderQueries\LogEntryQuery.cs" />
     <Compile Include="Builders\DraftSubmissionsViewModelBuilder.cs" />
     <Compile Include="Builders\Exceptions\TimeComparisonException.cs" />
-    <Compile Include="Builders\MilitaryServiceViewModelBuilder.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
     <Compile Include="Controllers\ActionItemController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
@@ -207,6 +206,7 @@
     <Compile Include="Models\ActionItemListViewModel.cs" />
     <Compile Include="Models\CollaborationHistoryViewModel.cs" />
     <Compile Include="Models\CollaborationSummaryViewModel.cs" />
+    <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
     <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
     <Compile Include="Models\Documents\Ac322DocumentViewModelBuilder.cs" />
@@ -888,6 +888,11 @@
     <Content Include="Views\Navigation\_Notifications.cshtml" />
     <Content Include="Views\Classification\Archived.cshtml" />
     <Content Include="Views\Classification\Reinstate.cshtml" />
+    <Content Include="Views\Community\Archived.cshtml" />
+    <Content Include="Views\Community\Reinstate.cshtml" />
+    <Content Include="Views\MilitaryService\Archived.cshtml" />
+    <Content Include="Views\MilitaryService\Reinstate.cshtml" />
+    <Content Include="Views\User\CheckUserStatus.cshtml" />
     <Content Include="Views\Nation\Archived.cshtml" />
     <Content Include="Views\Nation\Reinstate.cshtml" />
   </ItemGroup>
@@ -1083,7 +1088,7 @@
     <Content Include="Views\Collaboration\_StartCollaborationModalBody.cshtml" />
     <Content Include="Views\Collaboration\_StopCollaborationRevisionCheckedOutModal.cshtml" />
     <Content Include="Views\Collaboration\_StopCollaborationRevisionNotCheckedOutModal.cshtml" />
-    <Content Include="Views\Community\Delete.cshtml" />
+    <Content Include="Views\Community\Archive.cshtml" />
     <Content Include="Views\Community\Index.cshtml" />
     <Content Include="Views\Community\New.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Index.cshtml" />
@@ -1142,7 +1147,7 @@
     <Content Include="Views\Meeting\Update.cshtml" />
     <Content Include="Views\Meeting\_MeetingList.cshtml" />
     <Content Include="Views\MilitaryService\Archive.cshtml" />
-    <Content Include="Views\MilitaryService\Details.cshtml" />
+    <Content Include="Views\MilitaryService\Update.cshtml" />
     <Content Include="Views\MilitaryService\Index.cshtml" />
     <Content Include="Views\MilitaryService\New.cshtml" />
     <Content Include="Views\MovementRecord\MovementRecord.cshtml" />

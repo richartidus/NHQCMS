@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -16,7 +15,7 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for Community actions
     /// </summary>
     [RequireSuperUser]
-    public class CommunityController : StandardMvcControllerBase<CommunityViewModel, Community>
+    public class CommunityController : CmsController
     {
         /// <summary>
         /// Service for interaction with <see cref="Community"/> entities.
@@ -40,16 +39,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// Default action
         /// </summary>
         /// <returns>View with all communities listed</returns>
+        [HttpGet]
         public ActionResult Index()
         {
             var communities = UnitOfWork.GetRepository<Community>().Get()
-                .Select(
-                    community => new CommunityViewModel
-                    {
-                        Id = community.Id,
-                        Name = community.Name,
-                        Abbreviation = community.Abbreviation
-                    })
+                .Select(community => new CommunityViewModel(community))
                 .OrderBy(community => community.Name);
 
             return View("Index", communities);
@@ -59,192 +53,147 @@ namespace Nato.Cms.App.Web.Controllers
         /// Creates a view with a blank form to create a new Classification.
         /// </summary>
         /// <returns>View with a blank new form.</returns>
+        [HttpGet]
         public ActionResult New()
         {
             return View("New", new CommunityViewModel());
         }
 
         /// <summary>
-        /// Deletes a community if it is not a NATO community.
+        /// Processes a request to create a new <see cref="Community"/>.
         /// </summary>
-        /// <param name="model">Community to delete.</param>
-        /// <returns>View containing result of deletion.</returns>
+        /// <param name="viewModel">View model containnig detailst to create the new <see cref="Community"/> from.</param>
+        /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public override ActionResult Delete(CommunityViewModel model)
+        public ActionResult New(CommunityViewModel viewModel)
         {
-            var result = default(ActionResult);
-
-            var isNatoCommunity = GetRepository<Community>().Get(
-                community =>
-                    community.Id == model.Id &&
-                    community.IsNatoCommunity)
-                .Any();
-
-            if (isNatoCommunity)
+            ActionResult result = View(viewModel);
+            if (ModelState.IsValid)
             {
-                ModelState.AddModelError(
-                    string.Empty,
-                    "This community is required by the system and cannot be deleted.");
-                result = View("Delete", model);
-            }
-            else
-            {
-                result = base.Delete(model);
+                try
+                {
+                    _communityService.Save(viewModel.ToDomainModel());
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
             }
 
             return result;
         }
 
         /// <summary>
-        /// Post back action for adding a new <see cref="Community"/>.
+        /// Returns the view for archiving a <see cref="Community"/>.
         /// </summary>
-        /// <param name="viewModel">Data from the view.</param>
-        /// <returns>Back to the Index page if the operation was successful. If not, the New page is shown
-        /// once more, with model errors.</returns>
+        /// <param name="id">The Id of the <see cref="Community"/> to archive. </param>
+        /// <returns>Confirmation view to archive the requested <see cref="Community"/>.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
+        {
+            var unarchivedCommunity = _communityService.Get(id);
+
+            return View(new CommunityViewModel(unarchivedCommunity));
+        }
+
+        /// <summary>
+        /// Processes a request to archive a <see cref="Community"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details of the <see cref="Community"/> to archive.</param>
+        /// <returns>Redirects to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public override ActionResult New(CommunityViewModel viewModel)
+        public ActionResult Archive(CommunityViewModel viewModel)
         {
-            return SaveCommunity(viewModel);
+            var community = _communityService.Get(viewModel.Id);
+            _communityService.Archive(community);
+
+            return RedirectToAction("Index");
         }
 
         /// <summary>
-        /// Post back action for updating an existing <see cref="Community"/>.
+        /// Returns all archived <see cref="Community"/> entities within a view.
         /// </summary>
-        /// <param name="viewModel">Data from the view.</param>
-        /// <returns>Back to the Index page if the operation was successful. If not, the Update page is shown
-        /// once more, with model errors.</returns>
+        /// <returns>All archived <see cref="Community"/> entities within a view.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedCommunities = _communityService
+                .GetArchivedEntities()
+                .Select(archivedCommunity => new CommunityViewModel(archivedCommunity));
+
+            return View(archivedCommunities);
+        }
+
+        /// <summary>
+        /// Returns a view for reinstating a <see cref="Community"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="Community"/> to reinstate.</param>
+        /// <returns>View for reinstating a <see cref="Community"/>.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedCommunity = _communityService.Get(id, true);
+
+            return View(new CommunityViewModel(archivedCommunity));
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a specified <see cref="Community"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the <see cref="Community"/> to reinstate.</param>
+        /// <returns>Redirect to Archived view on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public override ActionResult Update(CommunityViewModel viewModel)
+        public ActionResult Reinstate(CommunityViewModel viewModel)
         {
-            return SaveCommunity(viewModel);
+            var community = _communityService.Get(viewModel.Id, true);
+            _communityService.Archive(community, false);
+
+            return RedirectToAction("Archived");
         }
 
         /// <summary>
-        /// Prepares the New view.
+        /// Gets the view to update a <see cref="Community"/>.
         /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareNewView(CommunityViewModel model)
+        /// <param name="id">Id of the <see cref="Community"/> to update.</param>
+        /// <returns>Form to update the requested <see cref="Community"/>.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
         {
-            return View(model);
+            var community = _communityService.Get(id);
+
+            return View(new CommunityViewModel(community));
         }
 
         /// <summary>
-        /// Actions to perform on a successful New action.
+        /// Processes a request to update a <see cref="Community"/>.
         /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(CommunityViewModel model)
+        /// <param name="viewModel">View model containing details to update a <see cref="Community"/> with.</param>
+        /// <returns>Redirect to index page on success, view with errors on failure.</returns>
+        [HttpPost]
+        public ActionResult Update(CommunityViewModel viewModel)
         {
-            return RedirectToAction("Index");
-        }
+            ActionResult result = View(viewModel);
 
-        /// <summary>
-        /// Prepares the Update view.
-        /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareUpdateView(CommunityViewModel model)
-        {
-            return View(model);
-        }
-
-        /// <summary>
-        /// Actions to perform on a successful Update action.
-        /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(CommunityViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Prepares the Delete view.
-        /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareDeleteView(CommunityViewModel model)
-        {
-            return View(model);
-        }
-
-        /// <summary>
-        /// Actions to perform on a successful Delete action.
-        /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(CommunityViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Converts a CommunityViewModel to a Community entity.
-        /// </summary>
-        /// <param name="viewModel">CommunityViewModel to convert.</param>
-        /// <returns>Community entity.</returns>
-        protected override Community ConvertToDomainModel(CommunityViewModel viewModel)
-        {
-            var community = default(Community);
-            try
+            if (ModelState.IsValid)
             {
-                community = UnitOfWork.GetRepository<Community>().Get(viewModel.Id);
-                community.Name = viewModel.Name;
-                community.Abbreviation = viewModel.Abbreviation;
-            }
-            catch (EntityNotFoundException)
-            {
-                community = new Community(viewModel.Name, viewModel.Abbreviation, viewModel.Id);
+                try
+                {
+                    var existingCommunity = _communityService.Get(viewModel.Id);
+                    viewModel.UpdateDomainModel(existingCommunity);
+                    _communityService.Save(existingCommunity);
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
             }
 
-            return community;
-        }
-
-        /// <summary>
-        /// Converts a community entity to a CommunityViewModel.
-        /// </summary>
-        /// <param name="entity">Entity to convert.</param>
-        /// <returns>View model of converted entity.</returns>
-        protected override CommunityViewModel ConvertToViewModel(Community entity)
-        {
-            var viewModel = new CommunityViewModel
-            {
-                Id = entity.Id,
-                Name = entity.Name,
-                Abbreviation = entity.Abbreviation
-            };
-
-            return viewModel;
-        }
-
-        /// <summary>
-        /// Save the community, returning the result of the operation.
-        /// </summary>
-        /// <param name="viewModel">View model containing new or existing community to update.</param>
-        /// <returns>Result of the save operation.</returns>
-        private ActionResult SaveCommunity(CommunityViewModel viewModel)
-        {
-            ActionResult returnResult = View(viewModel);
-            var domainModel = ConvertToDomainModel(viewModel);
-            try
-            {
-                _communityService.Save(domainModel);
-                returnResult = RedirectToAction("Index");
-            }
-            catch (ModelInvalidException exception)
-            {
-                ModelState.AddModelErrors(exception.ModelErrors);
-            }
-            catch (Exception exception)
-            {
-                ModelState.AddModelError(string.Empty, exception.Message);
-            }
-
-            return returnResult;
+            return result;
         }
     }
 }

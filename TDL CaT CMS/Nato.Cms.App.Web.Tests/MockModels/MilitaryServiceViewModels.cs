@@ -18,8 +18,7 @@ namespace Nato.Cms.App.Web.Tests.MockModels
             {
                 Id = id,
                 Abbreviation = "AT",
-                Name = "A Test Service",
-                Archived = true
+                Name = "A Test Service"
             };
         }
     }

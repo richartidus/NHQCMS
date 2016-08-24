@@ -1,13 +1,13 @@
 ﻿@model Nato.Cms.App.Web.Models.CommunityViewModel
 
 @{
-    ViewBag.Title = "Delete Community";
+    ViewBag.Title = "Archive Community";
 }
 
 <h2>@ViewBag.Title</h2>
 
 <div class="row-fluid">
-    <p>Are you sure you want to delete this?</p>
+    <p>Are you sure you want to archive this Community?</p>
     @using (Html.BeginForm())
     {
         @Html.ValidationSummary(true)
@@ -16,8 +16,8 @@
 
         <table class="table table-bordered table-striped">
             <colgroup>
-                <col class="col-xs-1"/>
-                <col class="col-xs-7"/>
+                <col class="col-xs-2"/>
+                <col class="col-xs-6"/>
             </colgroup>
             <tbody>
             <tr>
@@ -33,7 +33,7 @@
 
         <div class="pull-right">
             @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-default" })
-            <button type="submit" class="btn btn-danger">Delete</button>
+            <button type="submit" class="btn btn-warning">Archive</button>
         </div>
     }
 </div>

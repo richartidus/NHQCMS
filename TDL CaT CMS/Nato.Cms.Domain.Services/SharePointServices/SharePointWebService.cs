@@ -27,6 +27,57 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Checks whether a user is correctly associated to the site users.
+        /// </summary>
+        /// <param name="email">The user's email to check.</param>
+        /// <returns>Whether they are associated.</returns>
+        public bool CheckSiteUser(string email)
+        {
+            var siteUsers = _sharePointContext.Web.SiteUsers;
+            _sharePointContext.Load(siteUsers);
+            _sharePointContext.ExecuteQuery();
+
+            return siteUsers.Any(siteUser => siteUser.UserId != null && siteUser.UserId.NameId == email);
+        }
+
+        /// <summary>
+        /// Adds a user to the site users.
+        /// </summary>
+        /// <param name="email">The user's email to add.</param>
+        public void AddSiteUser(string email)
+        {
+            var user = _sharePointContext.Web.EnsureUser(email);
+            _sharePointContext.Web.SiteUsers.AddUser(user);
+            _sharePointContext.ExecuteQuery();
+        }
+
+        /// <summary>
+        /// Checks whether a user is correctly associated to the owners group.
+        /// </summary>
+        /// <param name="email">The user's email to check.</param>
+        /// <returns>Whether they are associated.</returns>
+        public bool CheckOwnerGroup(string email)
+        {
+            var ownerGroupUsers = _sharePointContext.Web.AssociatedOwnerGroup.Users;
+            _sharePointContext.Load(ownerGroupUsers);
+            _sharePointContext.ExecuteQuery();
+
+            return ownerGroupUsers.Any(ownerGroupUser => ownerGroupUser.UserId != null && ownerGroupUser.UserId.NameId == email);
+        }
+
+        /// <summary>
+        /// Adds a user to the owners group.
+        /// </summary>
+        /// <param name="email">The user's email to add.</param>
+        public void AddOwnerGroup(string email)
+        {
+            var user = _sharePointContext.Web.EnsureUser(email);
+            var ownerGroup = _sharePointContext.Web.AssociatedOwnerGroup;
+            ownerGroup.Users.AddUser(user);
+            _sharePointContext.ExecuteQuery();
+        }
+
+        /// <summary>
         /// Creates a <see cref="Web"/> for the provided <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="documentOwner">Owner to create web for.</param>
