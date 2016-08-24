@@ -18,6 +18,11 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class ReleasabilityController : CmsController
     {
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReleasabilityController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger for logging information.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public ReleasabilityController(
             ILogger logger,
             UnitOfWork unitOfWork)
