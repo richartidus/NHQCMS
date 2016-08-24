@@ -110,10 +110,15 @@ namespace Nato.Cms.App.Web.Filters
             return votingPeriodRepo.Get(votingPeriodId).Meeting.Group.Id;
         }
 
-        private int GetGroupId_ViaBaseActionItemId(int meetingActionItemId)
+        /// <summary>
+        /// Retrieve a Group ID via a <see cref="BaseActionItem"/>.
+        /// </summary>
+        /// <param name="baseActionItemId">ID of <see cref="BaseActionItem"/> to retrieve a group for.</param>
+        /// <returns>Id of the group related to the meeting action item</returns>
+        private int GetGroupId_ViaBaseActionItemId(int baseActionItemId)
         {
             var meetingRepo = m_kernel.Get<GenericRepository<BaseActionItem>>();
-            return meetingRepo.Get(meetingActionItemId).Meeting.GroupId;
+            return meetingRepo.Get(baseActionItemId).Meeting.GroupId;
         }
 
         private int GetGroupId_ViaMovementId(int movementId)
