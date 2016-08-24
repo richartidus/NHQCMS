@@ -20,6 +20,11 @@ namespace Nato.Cms.App.Web.Controllers
     public class ReleasabilityController : CmsController
     {
         /// <summary>
+        /// Service for interacting with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly ReleasabilityService _releasabilityService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityController"/> class.
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
@@ -29,6 +34,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _releasabilityService = new ReleasabilityService(unitOfWork);
         }
 
         /// <summary>
