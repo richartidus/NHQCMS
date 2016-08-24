@@ -156,6 +156,58 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
+        ///// <summary>
+        ///// Gets the modal contents for creating a new <see cref="RecordActionItem"/>.
+        ///// </summary>
+        ///// <param name="reportAgendaItemId">
+        ///// ID of the <see cref="ReportAgendaItem"/> to raise the <see cref="RecordActionItem"/> against.
+        ///// </param>
+        ///// <returns>Modal contents with form to create new <see cref="RecordActionItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.BaseActionItemId)]
+        public PartialViewResult UpdateRecordActionItemModal(int id)
+        {
+            var viewModel = new UpdateRecordActionItemViewModelBuilder(UnitOfWork)
+                .SetRecordActionItem(_recordActionItemService.Get(id))
+                .Build();
+
+            return PartialView("_UpdateRecordActionItemModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an existing <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to update.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", GroupIdSource.BaseActionItemId)]
+        public PartialViewResult UpdateRecordActionItemModal(UpdateRecordActionItemViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var updatingRecordActionItem = new UpdateRecordActionItemDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _recordActionItemService.Save(updatingRecordActionItem);
+            }
+            catch (ModelInvalidException exception)
+            {
+                viewModel = new UpdateRecordActionItemViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_UpdateRecordActionItemModal", viewModel);
+            }
+
+            return result;
+        }
+
         /// <summary>
         /// Given an Agenda Item, check if all the child elements have been deleted, and if so
         /// mark the Agenda Item as deleted.
