@@ -33,13 +33,13 @@ else
     <td class="col-md-4">@Model.ActionItem.Action</td>
     <td class="col-md-1">
         <strong>
-            @*@if (Model.ActionItem.NationsAndSCs)
+            @if (Model.ActionItem.IncludeAll)
             {
                 <span>Nations and SCs</span>
             }
             else
-            {*@
-                @foreach (var actionee in Model.ActionItem.IncludedActionees)
+            {
+                foreach (var actionee in Model.ActionItem.IncludedActionees)
                 {
                     if (Model.ActionItem.IncludedActionees.Count() == 1 || actionee == Model.ActionItem.IncludedActionees.Last())
                     {
@@ -50,7 +50,7 @@ else
                         <span>@actionee.Abbreviation, </span>
                     }
                 }
-            @*}*@
+            }
         </strong>
     </td>
     <td class="col-md-1">
