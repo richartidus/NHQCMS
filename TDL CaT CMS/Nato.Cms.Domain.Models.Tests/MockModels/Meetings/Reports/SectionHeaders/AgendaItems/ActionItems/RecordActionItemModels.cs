@@ -23,11 +23,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
                 Deadline = DateTimeOffset.UtcNow.AddDays(7),
                 Status = ActionItemStatus.Open,
                 ReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem(),
-                MeetingRaisedAt = MeetingModels.GetValidMeeting(),
-                Actionees = new List<ActionItemActionee>
-                {
-                    ActionItemActioneeModels.GetValidActionItemActioneeModel()
-                }
+                MeetingRaisedAt = MeetingModels.GetValidMeeting()
             };
         }
     }

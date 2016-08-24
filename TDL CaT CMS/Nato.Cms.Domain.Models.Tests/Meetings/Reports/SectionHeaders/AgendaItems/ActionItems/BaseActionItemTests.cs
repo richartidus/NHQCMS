@@ -198,88 +198,6 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> only returns actionees which are
-        /// <see cref="ActioneeInclusionType.ExplictlyIncluded"/>.
-        /// </summary>
-        [TestMethod]
-        public void ExplictlyIncludedActionees_IncludedAndExemeptActionees_OnlyIncluded()
-        {
-            // Create list of actionees we expect the method to return.
-            var expectedIncludedActionees = new DocumentOwner[]
-            {
-                DocumentOwnerModels.GetValidSupportStaff(1),
-                DocumentOwnerModels.GetValidNatoBody(2)
-            };
-
-            // Create list of actionees we don't expect the method to return (to ensure method filters correctly).
-            var exemptActionees = new DocumentOwner[]
-            {
-                NationModels.GetValidNation(3)
-            };
-
-            // Create the action item that will be used in the test.
-            var actionItemMock = GetBaseActionItemMock();
-            var actionItemObject = actionItemMock.Object;
-
-            // Convert above lists of DocumentOwner to ActionItemActionees.
-            var actionItemActionees = new List<ActionItemActionee>();
-            actionItemActionees.AddRange(expectedIncludedActionees.Select(actionee =>
-                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.ExplictlyIncluded)));
-            actionItemActionees.AddRange(exemptActionees.Select(actionee =>
-                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.SelfExempt)));
-
-            // Assign all the actionees to the action item.
-            actionItemMock.Setup(actionItem => actionItem.Actionees).Returns(actionItemActionees);
-
-            // Call the property to get the actionees.
-            var includedActionees = actionItemObject.ExplicitlyIncludedActionees;
-
-            // Assert only the included actionees are returned.
-            CollectionAssert.AreEqual(expectedIncludedActionees, includedActionees.ToList());
-        }
-
-        /// <summary>
-        /// Ensures that <see cref="BaseActionItem.SelfExemptedActionees"/> only returns actionees which are
-        /// <see cref="ActioneeInclusionType.SelfExempt"/>.
-        /// </summary>
-        [TestMethod]
-        public void SelfExemptedActionees_IncludedAndExemptActionees_OnlyExempt()
-        {
-            // Create list of actionees we expect the method to return.
-            var expectedExemptActionees = new DocumentOwner[]
-            {
-                DocumentOwnerModels.GetValidNatoBody(1),
-                NationModels.GetValidNation(2)
-            };
-
-            // Create list of actionees we don't expect the method to return (to ensure method filters correctly).
-            var includedActionees = new DocumentOwner[]
-            {
-                NationModels.GetValidNation(3)
-            };
-
-            // Create the action item that will be used in the test.
-            var actionItemMock = GetBaseActionItemMock();
-            var actionItemObject = actionItemMock.Object;
-
-            // Convert above lists of DocumentOwner to ActionItemActionees.
-            var actionItemActionees = new List<ActionItemActionee>();
-            actionItemActionees.AddRange(expectedExemptActionees.Select(actionee =>
-                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.SelfExempt)));
-            actionItemActionees.AddRange(includedActionees.Select(actionee =>
-                new ActionItemActionee(actionItemObject, actionee, ActioneeInclusionType.ExplictlyIncluded)));
-
-            // Assign all the actionees to the action item.
-            actionItemMock.Setup(actionItem => actionItem.Actionees).Returns(actionItemActionees);
-
-            // Call the property to get the actionees.
-            var exemptActionees = actionItemObject.SelfExemptedActionees;
-
-            // Assert only the included actionees are returned.
-            CollectionAssert.AreEqual(expectedExemptActionees, exemptActionees.ToList());
-        }
-
-        /// <summary>
         /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> correctly exempts the provided actionee when
         /// the actionee is not currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> or
         /// <see cref="BaseActionItem.SelfExemptedActionees"/>.
@@ -291,15 +209,14 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var actionItem = GetDerivedBaseActionItem();
             var actioneeBeingExempted = NationModels.GetValidNation();
 
-            // Set property to an empty list to ensure actionee is not already in the lists.
-            actionItem.Actionees = new List<ActionItemActionee>();
+            // Set property to an empty list to ensure actionee is not already in the list.
+            actionItem.SelfExemptedActionees = new List<DocumentOwner>();
 
             // Exempt the actionee.
             actionItem.SelfExemptActionee(actioneeBeingExempted);
 
-            // Assert that the actionee only appears in the exempt list.
+            // Assert that the actionee appears in the exempt list.
             CollectionAssert.Contains(actionItem.SelfExemptedActionees.ToList(), actioneeBeingExempted);
-            CollectionAssert.DoesNotContain(actionItem.ExplicitlyIncludedActionees.ToList(), actioneeBeingExempted);
         }
 
         /// <summary>
@@ -314,10 +231,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var actioneeBeingExempted = NationModels.GetValidNation();
 
             // Add the actionee to be exempted to the included list.
-            actionItem.Actionees = new List<ActionItemActionee>
-            {
-                new ActionItemActionee(actionItem, actioneeBeingExempted, ActioneeInclusionType.ExplictlyIncluded)
-            };
+            actionItem.ExplictlyIncludeActionee(actioneeBeingExempted);
 
             // Exempt the actionee.
             actionItem.SelfExemptActionee(actioneeBeingExempted);
@@ -339,10 +253,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var actioneeBeingExempted = NationModels.GetValidNation();
 
             // Add the actionee to be exempted to the exempt list.
-            actionItem.Actionees = new List<ActionItemActionee>
-            {
-                new ActionItemActionee(actionItem, actioneeBeingExempted, ActioneeInclusionType.SelfExempt)
-            };
+            actionItem.SelfExemptActionee(actioneeBeingExempted);
 
             // Exempt the exempted actionee.
             actionItem.SelfExemptActionee(actioneeBeingExempted);
@@ -387,34 +298,6 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var actionItem = GetDerivedBaseActionItem();
             var actioneeBeingIncluded = NationModels.GetValidNation();
 
-            // Set property to an empty list to ensure actionee is not already in the lists.
-            actionItem.Actionees = new List<ActionItemActionee>();
-
-            // Include the actionee.
-            actionItem.ExplictlyIncludeActionee(actioneeBeingIncluded);
-
-            // Assert that the actionee only appears in the included list.
-            CollectionAssert.Contains(actionItem.ExplicitlyIncludedActionees.ToList(), actioneeBeingIncluded);
-            CollectionAssert.DoesNotContain(actionItem.SelfExemptedActionees.ToList(), actioneeBeingIncluded);
-        }
-
-        /// <summary>
-        /// Ensures that <see cref="BaseActionItem.ExplictlyIncludeActionee"/> correctly includes the provided actionee when the
-        /// actionee is currently in <see cref="BaseActionItem.SelfExemptedActionees"/>.
-        /// </summary>
-        [TestMethod]
-        public void ExplicitlyIncludeActionee_CurrentlyExempt_Includes()
-        {
-            // Gets the action item to run the test on along with the actionee that will be included later.
-            var actionItem = GetDerivedBaseActionItem();
-            var actioneeBeingIncluded = NationModels.GetValidNation();
-
-            // Add the actionee to be included to the exempt list.
-            actionItem.Actionees = new List<ActionItemActionee>
-            {
-                new ActionItemActionee(actionItem, actioneeBeingIncluded, ActioneeInclusionType.SelfExempt)
-            };
-
             // Include the actionee.
             actionItem.ExplictlyIncludeActionee(actioneeBeingIncluded);
 
@@ -434,10 +317,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var actioneeBeingIncluded = NationModels.GetValidNation();
 
             // Add the actionee to be included to the included list.
-            actionItem.Actionees = new List<ActionItemActionee>
-            {
-                new ActionItemActionee(actionItem, actioneeBeingIncluded, ActioneeInclusionType.ExplictlyIncluded)
-            };
+            actionItem.ExplictlyIncludeActionee(actioneeBeingIncluded);
 
             // Include the included actionee.
             actionItem.ExplictlyIncludeActionee(actioneeBeingIncluded);
@@ -571,8 +451,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             actionItem.IncludeAllActionees = true;
 
             // Assert that the explicitly included actionees are cleared.
-            Assert.IsFalse(actionItem.Actionees.Any(actionee =>
-                actionee.InclusionType == ActioneeInclusionType.ExplictlyIncluded));
+            Assert.IsFalse(actionItem.ExplicitlyIncludedActioneesStorage.Any());
         }
 
         /// <summary>
@@ -635,9 +514,13 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var baseActionItemMock = new Mock<BaseActionItem>();
 
             // Set up virtual properties so they are not null and can be changed.
+            baseActionItemMock.SetupProperty(
+                baseActionItem => baseActionItem.ExplicitlyIncludedActioneesStorage,
+                new List<DocumentOwner>());
+            baseActionItemMock.SetupProperty(
+                baseActionItem => baseActionItem.SelfExemptedActionees,
+                new List<DocumentOwner>());
             baseActionItemMock.Object.Status = ActionItemStatus.Open;
-            baseActionItemMock.SetupProperty(baseActionItem => baseActionItem.Actionees);
-            baseActionItemMock.Object.Actionees = new List<ActionItemActionee>();
 
             // Assign a sample meeting to the derived base.
             baseActionItemMock
