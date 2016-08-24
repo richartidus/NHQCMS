@@ -25,6 +25,11 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly ReleasabilityService _releasabilityService;
 
         /// <summary>
+        /// Builder for constructing <see cref="ReleasabilityViewModel"/>s.
+        /// </summary>
+        private readonly ReleasabilityViewModelBuilder _releasabilityViewModelBuilder;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="ReleasabilityController"/> class.
         /// </summary>
         /// <param name="logger">Logger for logging information.</param>
@@ -35,6 +40,7 @@ namespace Nato.Cms.App.Web.Controllers
             : base(logger, unitOfWork)
         {
             _releasabilityService = new ReleasabilityService(unitOfWork);
+            _releasabilityViewModelBuilder = new ReleasabilityViewModelBuilder(unitOfWork);
         }
 
         /// <summary>
@@ -63,12 +69,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            var viewModel = new ReleasabilityViewModel();
-
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
-            viewModel.Members = releasabilityMembersHelper.PopulateCommunityNations(viewModel.Members);
+            var viewModel = _releasabilityViewModelBuilder.Build();
 
             return View("New", viewModel);
         }
@@ -95,7 +96,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Update(int id)
         {
             var releasabilityToUpdate = GetRepository<Releasability>().Get(id);
-            var viewModel = ConvertToViewModel(releasabilityToUpdate);
+            var viewModel = _releasabilityViewModelBuilder
+                .WithDomainModel(releasabilityToUpdate)
+                .Build();
 
             return View(viewModel);
         }
@@ -180,7 +183,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Archive(int id)
         {
             var unarchivedReleasability = GetRepository<Releasability>().Get(id);
-            var viewModel = ConvertToViewModel(unarchivedReleasability);
+            var viewModel = _releasabilityViewModelBuilder
+                .WithDomainModel(unarchivedReleasability)
+                .Build();
 
             return View(viewModel);
         }
@@ -208,7 +213,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Reinstate(int id)
         {
             var releasabilityToReinstate = _releasabilityService.Get(id, true);
-            var viewModel = ConvertToViewModel(releasabilityToReinstate);
+            var viewModel = _releasabilityViewModelBuilder
+                .WithDomainModel(releasabilityToReinstate)
+                .Build();
 
             return View(viewModel);
         }
@@ -250,37 +257,6 @@ namespace Nato.Cms.App.Web.Controllers
             releasabilityMembersHelper.AddCheckedNationsToReleasability(releasability, viewModel.Members.NationsList);
 
             return releasability;
-        }
-
-        /// <summary>
-        /// Converts a Classification entity to a ReleasabilityViewModel.
-        /// </summary>
-        /// <param name="entity">The entity to convert from.</param>
-        /// <returns>Classification view model.</returns>
-        private ReleasabilityViewModel ConvertToViewModel(Releasability entity)
-        {
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
-
-            var model = new ReleasabilityViewModel
-            {
-                Id = entity.Id,
-                Name = entity.Name,
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
-            };
-
-            foreach (var community in entity.Communities)
-            {
-                model.Members.CommunitiesList.First(listItem => listItem.Id == community.Id).Checked = true;
-            }
-
-            foreach (var nation in entity.Nations)
-            {
-                model.Members.NationsList.First(listItem => listItem.Id == nation.Id).Checked = true;
-            }
-
-            return model;
         }
 
         /// <summary>
