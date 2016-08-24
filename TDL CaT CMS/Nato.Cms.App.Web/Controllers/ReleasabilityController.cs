@@ -112,6 +112,25 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Return the view for showing all archived <see cref="Releasability"/> entities.
+        /// </summary>
+        /// <returns>View for showing all archived <see cref="Releasability"/> entities.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedReleasabilities = GetRepository<Releasability>()
+                .Get(true)
+                .Where(releasability => releasability.Archived == true)
+                .Select(releasabilty => new ReleasabilityViewModel()
+                {
+                    Id = releasabilty.Id,
+                    Name = releasabilty.Name
+                });
+
+            return View(archivedReleasabilities);
+        }
+
+        /// <summary>
         /// Prepares the New view.
         /// </summary>
         /// <param name="model">View model to use when preparing the view.</param>
