@@ -1,7 +1,7 @@
-﻿using Nato.Cms.App.Web.Helpers;
+﻿using System.Linq;
+using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using System.Linq;
 
 namespace Nato.Cms.App.Web.Models.Releasabilities
 {
