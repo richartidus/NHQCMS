@@ -2,9 +2,18 @@
 var ajaxModalHelpers = {
     // Helper methods for working with a modal loaded via AJAX. Used in conjunction with AjaxHelperExtensions.
 
-    onBegin: function (modalTitle) {
+    /// <param name="xhrLastRequest" type="Object">The last AjaxModal XHR request to be made.</param>
+    xhrLastRequest: null,
+
+    onBegin: function (xhr, modalTitle) {
         /// <summary>Event handler to run before the AJAX request for a modal is sent.</summary>
+        /// <param name="xhr" type="Object">
+        /// The XMLHttpRequest that will be executed after this method. Provided via MVC's AjaxHelpers.
+        /// </param>
         /// <param name="modalTitle" type="string">The title to display on the model.</param>
+
+        // Abort any existing AjaxModal requests.
+        this.abortLastRequest();
 
         // Reset the modal to ensure the DOM contains the correct elements.
         this.resetContentStructure();
@@ -15,12 +24,26 @@ var ajaxModalHelpers = {
         // Add a loading message to the modal and show it.
         modalHelpers.setModalProcessing($('#ajaxModal'));
         $('#ajaxModal').modal('show');
+
+        // Set the last request property to the request that is about to be started.
+        this.xhrLastRequest = xhr;
     },
 
     onFailure: function (responseDetails) {
         /// <summary>Adds the response from the server to the modal-body element on failure.</summary>
 
         $('#ajaxModal').find('.modal-body').html(responseDetails.responseText);
+    },
+
+    abortLastRequest: function() {
+        /// <summary>Aborts the last XHR request to be made.</summary>
+        /// <remarks>
+        /// This prevents the modal from loading over itself if a user clicks an AjaxModal link repeatedly.
+        /// </remarks>
+
+        if (this.xhrLastRequest !== null) {
+            this.xhrLastRequest.abort();
+        }
     },
 
     resetContentStructure: function () {
