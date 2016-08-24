@@ -85,7 +85,6 @@
     <Compile Include="Ac322Document.cs" />
     <Compile Include="Ac322DocumentSubType.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItem.cs" />
-    <Compile Include="ActionItemActionee.cs" />
     <Compile Include="ActionItemResponse.cs" />
     <Compile Include="Agenda.cs" />
     <Compile Include="AgendaAction.cs" />

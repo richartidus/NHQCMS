@@ -34,6 +34,16 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping.Meetings.Reports.SectionHead
 
             Property(actionItem => actionItem.IncludeAllActionees)
                 .IsRequired();
+
+            HasMany(actionItem => actionItem.SelfExemptedActionees)
+                .WithMany()
+                .Map(mappingConfiguration => mappingConfiguration
+                    .ToTable("BaseActionItemDocumentOwnerSelfExempt"));
+
+            HasMany(actionItem => actionItem.ExplicitlyIncludedActioneesStorage)
+                .WithMany()
+                .Map(mappingConfiguration => mappingConfiguration
+                    .ToTable("BaseActionItemDocumentOwnerExplicitlyIncluded"));
         }
     }
 }

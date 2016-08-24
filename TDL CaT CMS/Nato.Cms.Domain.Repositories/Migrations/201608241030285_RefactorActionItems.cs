@@ -44,19 +44,30 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .Index(t => t.MeetingRaisedAt_Id);
             
             CreateTable(
-                "dbo.ActionItemActionee",
+                "dbo.BaseActionItemDocumentOwnerExplicitlyIncluded",
                 c => new
                     {
-                        Id = c.Int(nullable: false, identity: true),
-                        ActionItemId = c.Int(nullable: false),
-                        ActioneeId = c.Int(nullable: false),
-                        InclusionType = c.Int(nullable: false),
-                        Archived = c.Boolean(nullable: false),
+                        BaseActionItem_Id = c.Int(nullable: false),
+                        DocumentOwner_Id = c.Int(nullable: false),
                     })
-                .PrimaryKey(t => t.Id)
-                .ForeignKey("dbo.DocumentOwner", t => t.ActioneeId, cascadeDelete: true)
-                .ForeignKey("dbo.BaseActionItem", t => t.ActionItemId, cascadeDelete: true)
-                .Index(t => new { t.ActionItemId, t.ActioneeId }, unique: true, name: "ix_actionitemactionee_actionitem_actionee_unique");
+                .PrimaryKey(t => new { t.BaseActionItem_Id, t.DocumentOwner_Id })
+                .ForeignKey("dbo.BaseActionItem", t => t.BaseActionItem_Id, cascadeDelete: true)
+                .ForeignKey("dbo.DocumentOwner", t => t.DocumentOwner_Id, cascadeDelete: true)
+                .Index(t => t.BaseActionItem_Id)
+                .Index(t => t.DocumentOwner_Id);
+            
+            CreateTable(
+                "dbo.BaseActionItemDocumentOwnerSelfExempt",
+                c => new
+                    {
+                        BaseActionItem_Id = c.Int(nullable: false),
+                        DocumentOwner_Id = c.Int(nullable: false),
+                    })
+                .PrimaryKey(t => new { t.BaseActionItem_Id, t.DocumentOwner_Id })
+                .ForeignKey("dbo.BaseActionItem", t => t.BaseActionItem_Id, cascadeDelete: true)
+                .ForeignKey("dbo.DocumentOwner", t => t.DocumentOwner_Id, cascadeDelete: true)
+                .Index(t => t.BaseActionItem_Id)
+                .Index(t => t.DocumentOwner_Id);
             
             CreateTable(
                 "dbo.AgendaActionItem",
@@ -144,21 +155,27 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.RecordActionItem", "Id", "dbo.BaseActionItem");
             DropForeignKey("dbo.AgendaActionItem", "AgendaItemId", "dbo.AgendaItem");
             DropForeignKey("dbo.AgendaActionItem", "Id", "dbo.BaseActionItem");
-            DropForeignKey("dbo.ActionItemResponse", "RecordActionItem_Id", "dbo.RecordActionItem");
-            DropForeignKey("dbo.ActionItemActionee", "ActionItemId", "dbo.BaseActionItem");
+            DropForeignKey("dbo.BaseActionItemDocumentOwnerSelfExempt", "DocumentOwner_Id", "dbo.DocumentOwner");
+            DropForeignKey("dbo.BaseActionItemDocumentOwnerSelfExempt", "BaseActionItem_Id", "dbo.BaseActionItem");
             DropForeignKey("dbo.BaseActionItem", "MeetingRaisedAt_Id", "dbo.Meeting");
-            DropForeignKey("dbo.ActionItemActionee", "ActioneeId", "dbo.DocumentOwner");
+            DropForeignKey("dbo.BaseActionItemDocumentOwnerExplicitlyIncluded", "DocumentOwner_Id", "dbo.DocumentOwner");
+            DropForeignKey("dbo.BaseActionItemDocumentOwnerExplicitlyIncluded", "BaseActionItem_Id", "dbo.BaseActionItem");
+            DropForeignKey("dbo.ActionItemResponse", "RecordActionItem_Id", "dbo.RecordActionItem");
             DropIndex("dbo.RecordActionItem", new[] { "ReportAgendaItemId" });
             DropIndex("dbo.RecordActionItem", new[] { "Id" });
             DropIndex("dbo.AgendaActionItem", new[] { "AgendaItemId" });
             DropIndex("dbo.AgendaActionItem", new[] { "Id" });
+            DropIndex("dbo.BaseActionItemDocumentOwnerSelfExempt", new[] { "DocumentOwner_Id" });
+            DropIndex("dbo.BaseActionItemDocumentOwnerSelfExempt", new[] { "BaseActionItem_Id" });
+            DropIndex("dbo.BaseActionItemDocumentOwnerExplicitlyIncluded", new[] { "DocumentOwner_Id" });
+            DropIndex("dbo.BaseActionItemDocumentOwnerExplicitlyIncluded", new[] { "BaseActionItem_Id" });
             DropIndex("dbo.ActionItemResponse", new[] { "RecordActionItem_Id" });
-            DropIndex("dbo.ActionItemActionee", "ix_actionitemactionee_actionitem_actionee_unique");
             DropIndex("dbo.BaseActionItem", new[] { "MeetingRaisedAt_Id" });
             DropColumn("dbo.ActionItemResponse", "RecordActionItem_Id");
             DropTable("dbo.RecordActionItem");
             DropTable("dbo.AgendaActionItem");
-            DropTable("dbo.ActionItemActionee");
+            DropTable("dbo.BaseActionItemDocumentOwnerSelfExempt");
+            DropTable("dbo.BaseActionItemDocumentOwnerExplicitlyIncluded");
             DropTable("dbo.BaseActionItem");
             CreateIndex("dbo.ActionItemResponse", "MeetingActionItemId");
             CreateIndex("dbo.ActionItemNations", "NationId");

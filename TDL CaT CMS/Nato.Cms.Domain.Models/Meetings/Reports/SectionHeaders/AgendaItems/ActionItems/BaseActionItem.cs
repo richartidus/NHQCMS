@@ -141,10 +141,10 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Gets or sets the list of all actionees associated with the item.
+        /// Gets or sets a list of actionees (<see cref="DocumentOwner"/>) which have self-exempted from this item.
         /// </summary>
-        public virtual ICollection<ActionItemActionee> Actionees { get; set; }
-            = new List<ActionItemActionee>();
+        public virtual ICollection<DocumentOwner> SelfExemptedActionees { get; set; }
+            = new List<DocumentOwner>();
 
         /// <summary>
         /// Gets <see cref="Actionees"/> that are included explicitly (not via <see cref="IncludeAllActionees"/>).
@@ -161,24 +161,16 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
                         $"Cannot use {nameof(ExplicitlyIncludedActionees)} when {nameof(IncludeAllActionees)} is true.");
                 }
 
-                return Actionees
-                    .Where(actionee => actionee.InclusionType == ActioneeInclusionType.ExplictlyIncluded)
-                    .Select(actionee => actionee.Actionee);
+                return ExplicitlyIncludedActioneesStorage;
             }
         }
 
         /// <summary>
-        /// Gets <see cref="Actionees"/> that have self-exempted themselves from the item.
+        /// Gets or sets a list of actionees (<see cref="DocumentOwner"/>) which have been explicitly included to this item.
         /// </summary>
-        public IEnumerable<DocumentOwner> SelfExemptedActionees
-        {
-            get
-            {
-                return Actionees
-                    .Where(actionee => actionee.InclusionType == ActioneeInclusionType.SelfExempt)
-                    .Select(actionee => actionee.Actionee);
-            }
-        }
+        /// <remarks>Only used for model-mapping, use <see cref="ExplicitlyIncludedActionees"/> instead.</remarks>
+        public virtual ICollection<DocumentOwner> ExplicitlyIncludedActioneesStorage { get; protected set; }
+            = new List<DocumentOwner>();
 
         /// <summary>
         /// Gets the <see cref="Meeting"/> this instance of the item belongs to.
