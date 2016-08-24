@@ -435,7 +435,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
         /// <summary>
         /// Ensures <see cref="BaseActionItem.IncludeAllActionees"/> removes all explicitly included actionees from
-        /// <see cref="BaseActionItem.Actionees"/> when set to true.
+        /// <see cref="BaseActionItem.ExplicitlyIncludedActioneesStorage"/> when set to true.
         /// </summary>
         [TestMethod]
         public void IncludeAllActionees_True_ClearsIncludedActionees()
