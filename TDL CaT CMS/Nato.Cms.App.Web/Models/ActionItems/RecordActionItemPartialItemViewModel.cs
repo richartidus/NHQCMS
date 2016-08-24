@@ -1,5 +1,6 @@
 ﻿using System;
 using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
@@ -25,7 +26,7 @@ namespace Nato.Cms.App.Web.Models.ActionItems
             Id = recordActionItem.Id;
             FormattedNumber = recordActionItem.FormattedNumber;
             Action = recordActionItem.Action;
-            Deadline = recordActionItem.Deadline.ToString();
+            Deadline = recordActionItem.Deadline;
             SilentProcedure = recordActionItem.SilentProcedure;
             Status = recordActionItem.Status;
         }
@@ -50,7 +51,8 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// <summary>
         /// Gets the deadline for the item.
         /// </summary>
-        public string Deadline { get; private set; }
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy HH:mm:ss} +00:00")]
+        public DateTimeOffset Deadline { get; private set; }
 
         /// <summary>
         /// Gets a value indicating whether the item is under a silent procedure.

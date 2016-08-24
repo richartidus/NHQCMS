@@ -27,7 +27,7 @@
 
         <div class="form-group">
             @Html.LabelFor(model => model.Deadline)
-            @Html.TextBoxFor(model => model.Deadline, new { @class = "form-control" })
+            @Html.TextBoxFor(model => model.Deadline, "{0:dd/MM/yyyy HH:mm:ss} +00:00", new { @class = "form-control" })
             @Html.ValidationMessageFor(model => model.Deadline)
         </div>
 
