@@ -57,20 +57,30 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
                 Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
             };
 
+            CheckSelectedCommunitiesAndNations(model);
+
+            return model;
+        }
+
+        /// <summary>
+        /// Check the <see cref="Community"/>  and <see cref="Nation"/> entities that have already been selected
+        /// for a <see cref="ReleasabilityViewModel"/>.
+        /// </summary>
+        /// <param name="viewModel">View model to check existing <see cref="Community"/> and <see cref="Nation"/> entities for.</param>
+        private void CheckSelectedCommunitiesAndNations(ReleasabilityViewModel viewModel)
+        {
             if (_releasability != null)
             {
                 foreach (var community in _releasability.Communities)
                 {
-                    model.Members.CommunitiesList.First(listItem => listItem.Id == community.Id).Checked = true;
+                    viewModel.Members.CommunitiesList.Single(listItem => listItem.Id == community.Id).Checked = true;
                 }
 
                 foreach (var nation in _releasability.Nations)
                 {
-                    model.Members.NationsList.First(listItem => listItem.Id == nation.Id).Checked = true;
+                    viewModel.Members.NationsList.Single(listItem => listItem.Id == nation.Id).Checked = true;
                 }
             }
-
-            return model;
         }
     }
 }
