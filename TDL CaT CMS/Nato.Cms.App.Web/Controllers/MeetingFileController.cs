@@ -437,13 +437,12 @@ namespace Nato.Cms.App.Web.Controllers
             XElement Actionees = new XElement("Actionees");
             XElement exemptElement = new XElement("Exemptions");
 
-            // TODO: Re-implement logic for All property.
-            //if (recordActionItem.All == true)
-            //{
-            //    Actionees.Add(new XElement("Nation", "Nations and SCs"));
-            //}
-            //else
-            //{
+            if (recordActionItem.IncludeAllActionees)
+            {
+                Actionees.Add(new XElement("Nation", "Nations and SCs"));
+            }
+            else
+            {
                 foreach (var actionee in recordActionItem.ExplicitlyIncludedActionees)
                 {
                     Actionees.Add(new XElement("Nation", actionee.Abbreviation));
@@ -453,7 +452,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     exemptElement.Add(new XElement("Nation", actionee.Abbreviation));
                 }
-            //}
+            }
 
             XElement Responses = new XElement("RecievedResponses");
             var responses = GetRepository<ActionItemResponse>()
