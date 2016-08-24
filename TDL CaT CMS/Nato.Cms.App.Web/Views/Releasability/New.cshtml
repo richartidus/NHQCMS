@@ -10,12 +10,9 @@
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true)
 
         <div class="form-horizontal">
-            <h4>Releasability</h4>
-            <hr/>
-            @Html.ValidationSummary(true)
-
             <div class="form-group">
                 @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-1" })
                 <div class="col-md-3">
