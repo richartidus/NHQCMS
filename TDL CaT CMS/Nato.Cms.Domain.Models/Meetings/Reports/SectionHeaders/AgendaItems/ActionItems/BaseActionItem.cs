@@ -129,10 +129,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
 
             set
             {
-                if (value)
+                if (_includeAllActionees == false
+                    && value)
                 {
-                    // If setting to true, remove the explicitly included actionees since they will now be included via
-                    // this property.
+                    // If currently false and changing to true, remove the explicitly included actionees since they
+                    // will now be included via this property.
                     RemoveAllExplicitlyIncludedActionees();
                 }
 
