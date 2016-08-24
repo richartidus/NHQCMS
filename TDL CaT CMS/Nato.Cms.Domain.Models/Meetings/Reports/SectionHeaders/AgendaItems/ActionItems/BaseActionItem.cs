@@ -212,31 +212,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             && Meeting.Status == MeetingStatus.Open;
 
         /// <summary>
-        /// Includes the passed actionee (<see cref="DocumentOwner"/>) in the item.
-        /// </summary>
-        /// <param name="actionee">Actionee to include.</param>
-        /// <remarks>If actionee is currently in <see cref="SelfExemptedActionees"/> they will be removed.</remarks>
-        public void ExplictlyIncludeActionee(DocumentOwner actionee)
-        {
-            if (actionee == null)
-            {
-                throw new ArgumentNullException(nameof(actionee));
-            }
-
-            // Check if actionee is currently self-exempt. Remove from actionees if they have.
-            if (SelfExemptedActionees.Contains(actionee))
-            {
-                RemoveActionee(actionee);
-            }
-
-            // Only include if not already explicitly included.
-            if (ExplicitlyIncludedActionees.Contains(actionee) == false)
-            {
-                Actionees.Add(new ActionItemActionee(this, actionee, ActioneeInclusionType.ExplictlyIncluded));
-            }
-        }
-
-        /// <summary>
         /// Self-exempts the passed actionee (<see cref="DocumentOwner"/>) from the item.
         /// </summary>
         /// <param name="actionee">Actionee that is self-exempting.</param>
@@ -251,15 +226,34 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             }
 
             // Check if actionee is currently included. Remove if they are.
-            if (ExplicitlyIncludedActionees.Contains(actionee))
+            if (IncludeAllActionees == false && ExplicitlyIncludedActionees.Contains(actionee))
             {
-                RemoveActionee(actionee);
+                RemoveExplicitlyIncludedActionee(actionee);
             }
 
             // Only exempt if not already exempt.
             if (SelfExemptedActionees.Contains(actionee) == false)
             {
-                Actionees.Add(new ActionItemActionee(this, actionee, ActioneeInclusionType.SelfExempt));
+                SelfExemptedActionees.Add(actionee);
+            }
+        }
+
+        /// <summary>
+        /// Includes the passed actionee (<see cref="DocumentOwner"/>) in the item.
+        /// </summary>
+        /// <param name="actionee">Actionee to include.</param>
+        /// <remarks>If actionee is currently in <see cref="SelfExemptedActionees"/> they will be removed.</remarks>
+        public void ExplictlyIncludeActionee(DocumentOwner actionee)
+        {
+            if (actionee == null)
+            {
+                throw new ArgumentNullException(nameof(actionee));
+            }
+
+            // Only include if not already explicitly included.
+            if (ExplicitlyIncludedActionees.Contains(actionee) == false)
+            {
+                ExplicitlyIncludedActioneesStorage.Add(actionee);
             }
         }
 
@@ -267,11 +261,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// Removes an actionee from <see cref="Actionees"/>.
         /// </summary>
         /// <param name="actionee">The actionee to remove.</param>
-        private void RemoveActionee(DocumentOwner actionee)
+        public void RemoveExplicitlyIncludedActionee(DocumentOwner actionee)
         {
-            var actionItemActioneeToRemove = Actionees.Single(actionItemActionee =>
-                actionItemActionee.Actionee.Id == actionee.Id);
-            Actionees.Remove(actionItemActioneeToRemove);
+            ExplicitlyIncludedActioneesStorage.Remove(actionee);
         }
 
         /// <summary>
@@ -281,7 +273,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         {
             foreach (var explicitlyIncludedActionee in ExplicitlyIncludedActionees.ToList())
             {
-                RemoveActionee(explicitlyIncludedActionee);
+                RemoveExplicitlyIncludedActionee(explicitlyIncludedActionee);
             }
         }
     }
