@@ -72,6 +72,19 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request to create a new <see cref="Releasability"/> entity.
+        /// </summary>
+        /// <param name="viewModel">View model containing details for the new <see cref="Releasability"/>.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        public ActionResult New(ReleasabilityViewModel viewModel)
+        {
+            var domainModel = ConvertToDomainModel(viewModel);
+            _releasabilityService.Save(domainModel);
+
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
         /// Retrieves the view for updating a <see cref="Releasability"/>.
         /// </summary>
         /// <param name="id">Id of the <see cref="Releasability"/> to update.</param>
