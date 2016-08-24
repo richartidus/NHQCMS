@@ -37,7 +37,8 @@ namespace Nato.Cms.App.Web.Extensions
                 {
                     InsertionMode = InsertionMode.Replace,
                     UpdateTargetId = "ajaxModalContent", // Element ID that will be updated once the AJAX is loaded.
-                    OnBegin = $"ajaxModalHelpers.onBegin(\"{modalTitle}\")" // JS method that will show the loading modal.
+                    OnBegin = $"ajaxModalHelpers.onBegin(\"{modalTitle}\")", // JS method that will show the loading modal.
+                    OnFailure = "ajaxModalHelpers.onFailure" // JS method that will be used to show errors.
                 },
                 htmlAttributes);
         }
