@@ -177,6 +177,12 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
                 canRespond = false;
             }
 
+            // Ensure the user's participating entity has not self-exempted.
+            if (_recordActionItem.SelfExemptedActionees.Contains(_currentUser.GetParticipatingEntity()))
+            {
+                canRespond = false;
+            }
+
             // Ensure the user's participating entity is an included actionee.
             if (_recordActionItem.IncludeAllActionees == false
                 && _recordActionItem.ExplicitlyIncludedActionees.Contains(_currentUser.GetParticipatingEntity()) == false)
