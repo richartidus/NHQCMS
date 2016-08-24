@@ -118,7 +118,13 @@ namespace Nato.Cms.App.Web.Models.ActionItems
 
             // Assign actionees to view model.
             _viewModel.Actionees.ExplicitlyIncludedActionees.Items = listItems;
-            _viewModel.Actionees.SelfExemptedActionees = string.Join(", ", _recordActionItem.SelfExemptedActionees.Select(actionee => actionee.Abbreviation));
+
+            if (_recordActionItem.SelfExemptedActionees.Any())
+            {
+                _viewModel.Actionees.SelfExemptedActionees = string.Join(
+                    ", ",
+                    _recordActionItem.SelfExemptedActionees.Select(actionee => actionee.Abbreviation));
+            }
 
             _viewModel.Actionees.IncludeAllActionees = _recordActionItem.IncludeAllActionees;
 
