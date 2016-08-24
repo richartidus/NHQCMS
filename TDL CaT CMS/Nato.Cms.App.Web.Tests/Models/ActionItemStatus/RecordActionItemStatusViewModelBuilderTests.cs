@@ -113,10 +113,8 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
         [TestMethod]
         public void Build_Valid_SetsIncludedActionees()
         {
-            // Gets the domain model and sets actionees to a blank list, to ensure no existing actionees interfere with
-            // the test.
+            // Get the domain model.
             var domainModel = RecordActionItemModels.GetValidRecordActionItem();
-            domainModel.Actionees = new List<ActionItemActionee>();
 
             // Create a list of actionees we expect to be in the view model, and add them to the domain model.
             var expectedActionees = new DocumentOwner[]
@@ -152,10 +150,8 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
         [TestMethod]
         public void Build_Valid_SetsExemptActionees()
         {
-            // Gets the domain model and sets actionees to a blank list, to ensure no existing actionees interfere with
-            // the test.
+            // Get the domain model.
             var domainModel = RecordActionItemModels.GetValidRecordActionItem();
-            domainModel.Actionees = new List<ActionItemActionee>();
 
             // Create a list of actionees we expect to be in the view model, and add them to the domain model.
             var expectedActionees = new DocumentOwner[]
@@ -193,9 +189,13 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
         {
             var builder = NewValidBuilder();
 
+            // Gets the record action item and sets include all actionees to true, making it so the user can respond.
+            var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
+            recordActionItem.IncludeAllActionees = true;
+
             var viewModel = builder
                 .SetCurrentUser(UserModels.GetValidUser())
-                .SetRecordActionItem(RecordActionItemModels.GetValidRecordActionItem())
+                .SetRecordActionItem(recordActionItem)
                 .Build();
 
             Assert.IsTrue(viewModel.CanRespond);
@@ -240,9 +240,6 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             // Create the builder and action item that will be used in the test.
             var builder = NewValidBuilder();
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
-
-            // Reset actionees to ensure only actionee added below exists.
-            actionItem.Actionees = new List<ActionItemActionee>();
 
             // Get a user to use in the test, and exempt that users entity from the action item.
             var exemptUser = UserModels.GetValidUser();
