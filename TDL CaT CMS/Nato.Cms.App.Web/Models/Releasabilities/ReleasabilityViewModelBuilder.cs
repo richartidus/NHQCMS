@@ -1,0 +1,76 @@
+﻿using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+using System.Linq;
+
+namespace Nato.Cms.App.Web.Models.Releasabilities
+{
+    /// <summary>
+    /// Builder for constructing <see cref="ReleasabilityViewModel"/> entities.
+    /// </summary>
+    public class ReleasabilityViewModelBuilder
+    {
+        /// <summary>
+        /// Unit of Work for interaction with the database.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
+
+        /// <summary>
+        /// The releasability that the view model will be constructed with.
+        /// </summary>
+        private Releasability _releasability;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReleasabilityViewModelBuilder"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
+        public ReleasabilityViewModelBuilder(UnitOfWork unitOfWork)
+        {
+            _unitOfWork = unitOfWork;
+        }
+
+        /// <summary>
+        /// Sets the domain model to create the view model from.
+        /// </summary>
+        /// <param name="releasability">Domain model to use.</param>
+        /// <returns>The current builder object.</returns>
+        public ReleasabilityViewModelBuilder WithDomainModel(Releasability releasability)
+        {
+            _releasability = releasability;
+            return this;
+        }
+
+        /// <summary>
+        /// Builds a new <see cref="ReleasabilityViewModel"/>.
+        /// </summary>
+        /// <returns>A new <see cref="ReleasabilityViewModel"/>.</returns>
+        public ReleasabilityViewModel Build()
+        {
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
+                _unitOfWork.GetRepository<Community>(),
+                _unitOfWork.GetRepository<Nation>());
+
+            var model = new ReleasabilityViewModel
+            {
+                Id = _releasability == null ? default(int) : _releasability.Id,
+                Name = _releasability == null ? string.Empty : _releasability.Name,
+                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
+            };
+
+            if (_releasability != null)
+            {
+                foreach (var community in _releasability.Communities)
+                {
+                    model.Members.CommunitiesList.First(listItem => listItem.Id == community.Id).Checked = true;
+                }
+
+                foreach (var nation in _releasability.Nations)
+                {
+                    model.Members.NationsList.First(listItem => listItem.Id == nation.Id).Checked = true;
+                }
+            }
+
+            return model;
+        }
+    }
+}
