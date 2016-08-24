@@ -60,6 +60,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Retrieves the view for updating a <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="Releasability"/> to update.</param>
+        /// <returns>The view for updating a <see cref="Releasability"/>.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var releasabilityToUpdate = GetRepository<Releasability>().Get(id);
+            var viewModel = ConvertToViewModel(releasabilityToUpdate);
+
+            return View(viewModel);
+        }
+
+        /// <summary>
         /// Updates the Releasability within the database
         /// </summary>
         /// <param name="model">View model the form will bind to</param>
