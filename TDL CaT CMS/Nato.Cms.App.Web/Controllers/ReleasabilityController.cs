@@ -87,7 +87,14 @@ namespace Nato.Cms.App.Web.Controllers
             var domainModel = _releasabilityDomainModelBuilder
                 .WithViewModel(viewModel)
                 .Build();
-            _releasabilityService.Save(domainModel);
+            try
+            {
+                _releasabilityService.Save(domainModel);
+            }
+            catch (ModelInvalidException exception)
+            {
+                ModelState.AddModelErrors(exception.ModelErrors);
+            }
 
             return RedirectToAction("Index");
         }
@@ -100,7 +107,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Update(int id)
         {
-            var releasabilityToUpdate = GetRepository<Releasability>().Get(id);
+            var releasabilityToUpdate = _releasabilityService.Get(id);
             var viewModel = _releasabilityViewModelBuilder
                 .WithDomainModel(releasabilityToUpdate)
                 .Build();
@@ -123,7 +130,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var releasabilityToUpdate = GetRepository<Releasability>().Get(model.Id);
+                    var releasabilityToUpdate = _releasabilityService.Get(model.Id);
                     var releasability = _releasabilityDomainModelBuilder
                         .WithViewModel(model)
                         .WithDomainModel(releasabilityToUpdate)
@@ -149,9 +156,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Archived()
         {
-            var archivedReleasabilities = GetRepository<Releasability>()
-                .Get(true)
-                .Where(releasability => releasability.Archived == true)
+            var archivedReleasabilities = _releasabilityService.GetArchivedEntities()
                 .Select(releasability => _releasabilityViewModelBuilder
                     .WithDomainModel(releasability)
                     .Build());
@@ -167,7 +172,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Archive(int id)
         {
-            var unarchivedReleasability = GetRepository<Releasability>().Get(id);
+            var unarchivedReleasability = _releasabilityService.Get(id, true);
             var viewModel = _releasabilityViewModelBuilder
                 .WithDomainModel(unarchivedReleasability)
                 .Build();
@@ -217,7 +222,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Reinstate(ReleasabilityViewModel viewModel)
         {
-            var releasabilityToReinstate = GetRepository<Releasability>().Get(viewModel.Id, true);
+            var releasabilityToReinstate = _releasabilityService.Get(viewModel.Id, true);
            _releasabilityService.Archive(releasabilityToReinstate, false);
 
             return RedirectToAction("Archived");
