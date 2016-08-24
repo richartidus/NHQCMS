@@ -415,7 +415,8 @@ namespace Nato.Cms.App.Web.Controllers
             var userParticipatingEntity = GetCurrentUser().GetParticipatingEntity();
             actionItemListViewModel.ActionItems = actionItemListViewModel.ActionItems
                 .Where(actionItem =>
-                    actionItem.IncludedActionees.Any(actionee => actionee.Id == userParticipatingEntity.Id)
+                    actionItem.IncludeAll
+                    || actionItem.IncludedActionees.Any(actionee => actionee.Id == userParticipatingEntity.Id)
                     || actionItem.ExemptActionees.Any(actionee => actionee.Id == userParticipatingEntity.Id));
 
             if (currentMeeting != null)
@@ -570,7 +571,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Boolean value as to whether included nations can view the document, and excluded cannot.</returns>
         private bool UserNationCanView(RecordActionItem item)
         {
-            return item.ExplicitlyIncludedActionees.Contains(GetCurrentUser().GetParticipatingEntity());
+            return item.IncludeAllActionees
+                || item.ExplicitlyIncludedActionees.Contains(GetCurrentUser().GetParticipatingEntity());
         }
     }
 }
