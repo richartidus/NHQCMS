@@ -65,7 +65,6 @@
     <Compile Include="CollaborationMessage.cs" />
     <Compile Include="Enums\AbbreviationLengthType.cs" />
     <Compile Include="Enums\DocumentCollaborationStatus.cs" />
-    <Compile Include="Enums\ActioneeInclusionType.cs" />
     <Compile Include="Enums\ActionItemStatus.cs" />
     <Compile Include="Enums\PermissionRole.cs" />
     <Compile Include="Enums\AccountStatus.cs" />
