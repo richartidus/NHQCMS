@@ -85,6 +85,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="viewModel">View model containing details for the new <see cref="Releasability"/>.</param>
         /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult New(ReleasabilityViewModel viewModel)
         {
             ActionResult result = View(viewModel);
