@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -46,7 +47,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return UnitOfWork.GetRepository<MilitaryService>()
                   .Get(repoMilitaryService => repoMilitaryService.Id != militaryService.Id, true)
-                  .Any(repoMilitaryService => repoMilitaryService.Name.ToLower() == militaryService.Name.ToLower());
+                  .Any(repoMilitaryService => string.Equals(repoMilitaryService.Name, militaryService.Name, StringComparison.CurrentCultureIgnoreCase));
         }
 
         /// <summary>
@@ -58,7 +59,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         {
             return UnitOfWork.GetRepository<MilitaryService>()
                 .Get(repoMilitaryService => repoMilitaryService.Id != militaryService.Id, true)
-                .Any(repoMilitaryService => repoMilitaryService.Abbreviation.ToLower() == militaryService.Abbreviation.ToLower());
+                .Any(repoMilitaryService => string.Equals(repoMilitaryService.Abbreviation, militaryService.Abbreviation, StringComparison.CurrentCultureIgnoreCase));
         }
     }
 }
