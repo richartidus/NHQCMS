@@ -893,6 +893,8 @@
     <Content Include="Views\MilitaryService\Archived.cshtml" />
     <Content Include="Views\MilitaryService\Reinstate.cshtml" />
     <Content Include="Views\User\CheckUserStatus.cshtml" />
+    <Content Include="Views\NatoRankTitle\Archived.cshtml" />
+    <Content Include="Views\NatoRankTitle\Reinstate.cshtml" />
     <Content Include="Views\Releasability\Archived.cshtml" />
     <Content Include="Views\Releasability\Reinstate.cshtml" />
   </ItemGroup>
@@ -1178,7 +1180,7 @@
     <Content Include="Views\NatoBody\Index.cshtml" />
     <Content Include="Views\NatoBody\New.cshtml" />
     <Content Include="Views\NatoBody\Update.cshtml" />
-    <Content Include="Views\NatoRankTitle\Delete.cshtml" />
+    <Content Include="Views\NatoRankTitle\Archive.cshtml" />
     <Content Include="Views\NatoRankTitle\Index.cshtml" />
     <Content Include="Views\NatoRankTitle\New.cshtml" />
     <Content Include="Views\NatoRankTitle\Update.cshtml" />

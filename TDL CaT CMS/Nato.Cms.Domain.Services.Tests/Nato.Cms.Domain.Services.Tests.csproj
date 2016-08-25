@@ -121,6 +121,7 @@
     <Compile Include="EntityServices\GroupServiceTests.cs" />
     <Compile Include="EntityServices\LogServiceTests.cs" />
     <Compile Include="EntityServices\MilitaryServiceServiceTests.cs" />
+    <Compile Include="EntityServices\NatoRankTitleServiceTests.cs" />
     <Compile Include="EntityServices\ReleasabilityServiceTests.cs" />
     <Compile Include="MvcUrlServiceTests.cs" />
     <Compile Include="NotificationServiceTests.cs" />

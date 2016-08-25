@@ -51,5 +51,14 @@ namespace Nato.Cms.App.Web.Models
         [DisplayName("Type")]
         [EnumDataType(typeof(RankTitle))]
         public RankTitle? RankOrTitle { get; set; }
+
+        /// <summary>
+        /// Converts the view model to a <see cref="NatoRankTitle"/>.
+        /// </summary>
+        /// <returns>Newly constructed <see cref="NatoRankTitle"/>, constructed from the view model.</returns>
+        public NatoRankTitle ToDomainModel()
+        {
+            return new NatoRankTitle(Name, RankOrTitle.Value, Id);
+        }
     }
 }
