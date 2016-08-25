@@ -10,6 +10,7 @@ using Nato.Cms.Domain.Repositories.Tests;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.Domain.Services.Tests.EntityServices
 {
@@ -42,7 +43,8 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 new Releasability("Example Archived Releasability", 4)
                 {
                     Archived = true
-                }
+                },
+                new Releasability("Originators Choice", 5)
             };
 
             _mockReleasabilityRepo = RepositoryMockingHelpers
@@ -228,6 +230,21 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             releasabilityService.Save(releasabilityToSave);
 
             _mockReleasabilityRepo.Verify(repo => repo.Save(releasabilityToSave), Times.Once);
+        }
+
+        [TestMethod]
+        public void Get_IfOriginatorsChoice_ThrowsEntityNotFoundException()
+        {
+            var releasabilityService = new ReleasabilityService(_mockUnitOfWork.Object);
+            try
+            {
+                var originatorsChoice = releasabilityService.Get(5);
+                Assert.Fail($"{nameof(EntityNotFoundException)} not thrown.");
+            }
+            catch (EntityNotFoundException)
+            {
+                // Expected
+            }
         }
     }
 }

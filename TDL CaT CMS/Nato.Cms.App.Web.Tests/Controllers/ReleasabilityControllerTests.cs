@@ -26,7 +26,14 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void IndexActionReturnsIndexView_Test()
         {
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
-            mockContext.RegisterMockRepository(new Mock<GenericRepository<Releasability>>().Object);
+            var existingReleasabilities = new List<Releasability>()
+            {
+                new Releasability("Originators Choice", 1)
+            };
+            var mockReleasabilityRepo = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<Releasability>, Releasability>(existingReleasabilities);
+            mockContext.RegisterMockRepository(mockReleasabilityRepo.Object);
+
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
                 mockContext.Object);
