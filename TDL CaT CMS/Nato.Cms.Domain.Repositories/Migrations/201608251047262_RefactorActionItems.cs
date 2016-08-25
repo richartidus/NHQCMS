@@ -74,26 +74,26 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 c => new
                     {
                         Id = c.Int(nullable: false),
-                        AgendaItemId = c.Int(nullable: false),
+                        AgendaItem_Id = c.Int(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.BaseActionItem", t => t.Id)
-                .ForeignKey("dbo.AgendaItem", t => t.AgendaItemId, cascadeDelete: true)
+                .ForeignKey("dbo.AgendaItem", t => t.AgendaItem_Id, cascadeDelete: true)
                 .Index(t => t.Id)
-                .Index(t => t.AgendaItemId);
+                .Index(t => t.AgendaItem_Id);
             
             CreateTable(
                 "dbo.RecordActionItem",
                 c => new
                     {
                         Id = c.Int(nullable: false),
-                        ReportAgendaItemId = c.Int(nullable: false),
+                        ReportAgendaItem_Id = c.Int(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.BaseActionItem", t => t.Id)
-                .ForeignKey("dbo.ReportAgendaItem", t => t.ReportAgendaItemId, cascadeDelete: true)
+                .ForeignKey("dbo.ReportAgendaItem", t => t.ReportAgendaItem_Id, cascadeDelete: true)
                 .Index(t => t.Id)
-                .Index(t => t.ReportAgendaItemId);
+                .Index(t => t.ReportAgendaItem_Id);
             
             AddColumn("dbo.ActionItemResponse", "RecordActionItem_Id", c => c.Int(nullable: false));
             CreateIndex("dbo.ActionItemResponse", "RecordActionItem_Id");
@@ -151,9 +151,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                 .PrimaryKey(t => t.Id);
             
             AddColumn("dbo.ActionItemResponse", "MeetingActionItemId", c => c.Int(nullable: false));
-            DropForeignKey("dbo.RecordActionItem", "ReportAgendaItemId", "dbo.ReportAgendaItem");
+            DropForeignKey("dbo.RecordActionItem", "ReportAgendaItem_Id", "dbo.ReportAgendaItem");
             DropForeignKey("dbo.RecordActionItem", "Id", "dbo.BaseActionItem");
-            DropForeignKey("dbo.AgendaActionItem", "AgendaItemId", "dbo.AgendaItem");
+            DropForeignKey("dbo.AgendaActionItem", "AgendaItem_Id", "dbo.AgendaItem");
             DropForeignKey("dbo.AgendaActionItem", "Id", "dbo.BaseActionItem");
             DropForeignKey("dbo.BaseActionItemDocumentOwnerSelfExempt", "DocumentOwner_Id", "dbo.DocumentOwner");
             DropForeignKey("dbo.BaseActionItemDocumentOwnerSelfExempt", "BaseActionItem_Id", "dbo.BaseActionItem");
@@ -161,9 +161,9 @@ namespace Nato.Cms.Domain.Repositories.Migrations
             DropForeignKey("dbo.BaseActionItemDocumentOwnerExplicitlyIncluded", "DocumentOwner_Id", "dbo.DocumentOwner");
             DropForeignKey("dbo.BaseActionItemDocumentOwnerExplicitlyIncluded", "BaseActionItem_Id", "dbo.BaseActionItem");
             DropForeignKey("dbo.ActionItemResponse", "RecordActionItem_Id", "dbo.RecordActionItem");
-            DropIndex("dbo.RecordActionItem", new[] { "ReportAgendaItemId" });
+            DropIndex("dbo.RecordActionItem", new[] { "ReportAgendaItem_Id" });
             DropIndex("dbo.RecordActionItem", new[] { "Id" });
-            DropIndex("dbo.AgendaActionItem", new[] { "AgendaItemId" });
+            DropIndex("dbo.AgendaActionItem", new[] { "AgendaItem_Id" });
             DropIndex("dbo.AgendaActionItem", new[] { "Id" });
             DropIndex("dbo.BaseActionItemDocumentOwnerSelfExempt", new[] { "DocumentOwner_Id" });
             DropIndex("dbo.BaseActionItemDocumentOwnerSelfExempt", new[] { "BaseActionItem_Id" });

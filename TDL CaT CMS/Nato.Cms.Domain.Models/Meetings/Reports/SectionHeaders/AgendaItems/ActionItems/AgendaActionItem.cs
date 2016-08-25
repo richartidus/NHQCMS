@@ -23,12 +23,6 @@
         }
 
         /// <summary>
-        /// Gets or sets the ID of the <see cref="AgendaItem"/> this item belongs to.
-        /// </summary>
-        /// <remarks>Used for column annotations only.</remarks>
-        public int AgendaItemId { get; protected set; }
-
-        /// <summary>
         /// Gets or sets the <see cref="AgendaItem"/> the item was raised against.
         /// </summary>
         public virtual AgendaItem AgendaItem { get; set; }

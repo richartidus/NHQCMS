@@ -158,7 +158,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
 
             foreach (var actionItem in _agendaActionItems)
             {
-                if (actionItem.AgendaItemId == agendaItem.Id)
+                if (actionItem.AgendaItem.Id == agendaItem.Id)
                 {
                     containsActionItem = true;
                 }
@@ -281,7 +281,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument
             // iterate meeting actions
             foreach (var actionItem in actionItems)
             {
-                if (actionItem.AgendaItemId == agendaitem.Id)
+                if (actionItem.AgendaItem.Id == agendaitem.Id)
                 {
                     var paragraph = default(Paragraph);
                     if (WithLinks)

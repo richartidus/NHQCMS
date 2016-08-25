@@ -158,7 +158,7 @@ namespace Nato.Cms.App.Web.Controllers
                 .Get(mai => mai.Meeting.Id == meetingId);
             if (agendaItemId != 0)
             {
-                meetingActionItems = meetingActionItems.Where(m => m.AgendaItemId == agendaItemId);
+                meetingActionItems = meetingActionItems.Where(m => m.AgendaItem.Id == agendaItemId);
             }
 
             return meetingActionItems;

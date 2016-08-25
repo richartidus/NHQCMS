@@ -200,7 +200,7 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             var meetingActionItems =
-                GetRepository<AgendaActionItem>().Get(mai => mai.Meeting.Id == meeting.Id && mai.AgendaItemId != null);
+                GetRepository<AgendaActionItem>().Get(mai => mai.Meeting.Id == meeting.Id && mai.AgendaItem != null);
 
             document.SectionHeaders = GetAgendaMeeting(id).ToList();
 
