@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -48,57 +49,49 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Validate that a <see cref="Community"/> has been associated to the <see cref="Nation"/>.
+        /// Checks if a <see cref="Community"/> has been associated to the <see cref="Nation"/>.
         /// </summary>
-        /// <param name="nation">The nation to valdidate.</param>
-        /// <returns>
-        /// Boolean value indicating whether the <see cref="Nation"/> has an associated <see cref="Community"/>.
-        /// </returns>
+        /// <param name="nation"><see cref="Nation"/> to check for.</param>
+        /// <returns>True if there is an associated <see cref="Community"/>, false otherwise.</returns>
         private bool IsCommunitySelected(Nation nation)
         {
             return nation.Communities.Any();
         }
 
         /// <summary>
-        /// Validate that a name for a <see cref="Nation"/> does not already exist within the database.
+        /// Checks if the <see cref="DocumentOwner.Name"/> is unique within the data store.
         /// </summary>
-        /// <param name="nationToExclude"><see cref="Nation"/> to exclude from searching.</param>
-        /// <returns>
-        /// Boolean value as to whether a name for a <see cref="Nation"/> already exists within the database.
-        /// </returns>
-        private bool NameExists(Nation nationToExclude)
+        /// <param name="nation"><see cref="Nation"/> to check for.</param>
+        /// <returns>True if there is already a usage of the <see cref="DocumentOwner.Name"/> value, false otherwise.</returns>
+        private bool NameExists(Nation nation)
         {
             return UnitOfWork.GetRepository<Nation>()
-                  .Get(nation => nation.Id != nationToExclude.Id, true)
-                  .Any(nation => nation.Name.ToLower() == nationToExclude.Name.ToLower());
+                  .Get(repoNation => repoNation.Id != nation.Id, true)
+                  .Any(repoNation => string.Equals(repoNation.Name, nation.Name, StringComparison.CurrentCultureIgnoreCase));
         }
 
         /// <summary>
-        /// Validate that an abbreviation for a <see cref="Nation"/> does not already exist within the database.
+        /// Checks if the <see cref="DocumentOwner.Abbreviation"/> is unique within the data store.
         /// </summary>
-        /// <param name="nationToExclude"><see cref="Nation"/> to exclude from searching.</param>
-        /// <returns>
-        /// Boolean value as to whether an abbreviation for a <see cref="Nation"/> already exists within the database.
-        /// </returns>
-        private bool AbbreviationExists(Nation nationToExclude)
+        /// <param name="nation"><see cref="Nation"/> to check for.</param>
+        /// <returns>True if there is already a usage of the <see cref="DocumentOwner.Abbreviation"/> value, false otherwise.</returns>
+        private bool AbbreviationExists(Nation nation)
         {
             return UnitOfWork.GetRepository<Nation>()
-                .Get(nation => nation.Id != nationToExclude.Id, true)
-                .Any(nation => nation.Abbreviation.ToLower() == nationToExclude.Abbreviation.ToLower());
+                .Get(repoNation => repoNation.Id != nation.Id, true)
+                .Any(repoNation => string.Equals(repoNation.Abbreviation, nation.Abbreviation, StringComparison.CurrentCultureIgnoreCase));
         }
 
         /// <summary>
-        /// Validate that a short abbreviation for a <see cref="Nation"/> does not already exist within the database.
+        /// Checks if the <see cref="Nation.ShortAbbreviation"/> is unique within the data store.
         /// </summary>
-        /// <param name="nationToExclude"><see cref="Nation"/> to exclude from searching.</param>
-        /// <returns>
-        /// Boolean value as to whether a short abbreviation for a <see cref="Nation"/> already exists within the database.
-        /// </returns>
-        private bool ShortAbbreviationExists(Nation nationToExclude)
+        /// <param name="nation"><see cref="Nation"/> to check for.</param>
+        /// <returns>True if there is already a usage of the <see cref="Nation.ShortAbbreviation"/> value, false otherwise.</returns>
+        private bool ShortAbbreviationExists(Nation nation)
         {
             return UnitOfWork.GetRepository<Nation>()
-                .Get(nation => nation.Id != nationToExclude.Id, true)
-                .Any(nation => nation.ShortAbbreviation.ToLower() == nationToExclude.ShortAbbreviation.ToLower());
+                .Get(repoNation => repoNation.Id != nation.Id, true)
+                .Any(repoNation => string.Equals(repoNation.ShortAbbreviation, nation.ShortAbbreviation, StringComparison.CurrentCultureIgnoreCase));
         }
     }
 }
