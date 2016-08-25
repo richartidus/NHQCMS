@@ -208,6 +208,10 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             _mockReleasabilityRepo.Verify(repo => repo.Save(releasabilityToSave), Times.Once);
         }
 
+        /// <summary>
+        /// Ensures that if a <see cref="Community"/> has been selected, but a <see cref="Nation"/> has not,
+        /// the entity is saved successfully.
+        /// </summary>
         [TestMethod]
         public void Save_NoNationsButCommunitySelected_Saves()
         {
