@@ -1,19 +1,22 @@
-﻿@model Nato.Cms.App.Web.Models.NatoRankTitleViewModel
+﻿@using Nato.Cms.Domain.Models.Enums
+@using EnumHelper = Nato.Cms.Common.Helpers.EnumHelper
+@model Nato.Cms.App.Web.Models.NatoRankTitleViewModel
 
 @{
-    ViewBag.Title = "Delete NATO Rank, Title or Grade";
+    ViewBag.Title = "Archive NATO Rank, Title or Grade";
 }
 
 <h2>@ViewBag.Title</h2>
 
 <div class="row-fluid">
-    <p>Are you sure you want to delete this?</p>
+    <p>Are you sure you want to archive this NATO Rank, Title or Grade?</p>
     @using (Html.BeginForm())
     {
         @Html.ValidationSummary(true)
         @Html.AntiForgeryToken()
         @Html.HiddenFor(item => item.Id)
-        
+        var rankOrTitleDisplayName = EnumHelper.GetValueDisplayName<RankTitle>(Model.RankOrTitle);
+
         <table class="table table-bordered table-striped">
             <colgroup>
                 <col class="col-xs-1" />
@@ -26,14 +29,14 @@
                 </tr>
                 <tr>
                     <td>@Html.DisplayNameFor(item => item.RankOrTitle)</td>
-                    <td>@Html.DisplayTextFor(item => item.RankOrTitle) @Html.HiddenFor(item => item.RankOrTitle)</td>
+                    <td>@rankOrTitleDisplayName @Html.HiddenFor(item => item.RankOrTitle)</td>
                 </tr>
             </tbody>
         </table>
-        
+
         <div class="pull-right">
             @Html.ActionLink("Cancel", "Index", null, new { @class = "btn btn-default" })
-            <button type="submit" class="btn btn-danger">Delete</button>
+            <button type="submit" class="btn btn-warning">Archive</button>
         </div>
     }
 </div>

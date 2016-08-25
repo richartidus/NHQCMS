@@ -895,6 +895,8 @@
     <Content Include="Views\User\CheckUserStatus.cshtml" />
     <Content Include="Views\Nation\Archived.cshtml" />
     <Content Include="Views\Nation\Reinstate.cshtml" />
+    <Content Include="Views\NatoRankTitle\Archived.cshtml" />
+    <Content Include="Views\NatoRankTitle\Reinstate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
@@ -1178,7 +1180,7 @@
     <Content Include="Views\NatoBody\Index.cshtml" />
     <Content Include="Views\NatoBody\New.cshtml" />
     <Content Include="Views\NatoBody\Update.cshtml" />
-    <Content Include="Views\NatoRankTitle\Delete.cshtml" />
+    <Content Include="Views\NatoRankTitle\Archive.cshtml" />
     <Content Include="Views\NatoRankTitle\Index.cshtml" />
     <Content Include="Views\NatoRankTitle\New.cshtml" />
     <Content Include="Views\NatoRankTitle\Update.cshtml" />
