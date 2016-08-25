@@ -88,6 +88,9 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New(ReleasabilityViewModel viewModel)
         {
             ActionResult result = View(viewModel);
+
+            if (ModelState.IsValid)
+            {
             var domainModel = _releasabilityDomainModelBuilder
                 .WithViewModel(viewModel)
                 .Build();
@@ -99,6 +102,7 @@ namespace Nato.Cms.App.Web.Controllers
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
+            }
             }
 
             return result;
