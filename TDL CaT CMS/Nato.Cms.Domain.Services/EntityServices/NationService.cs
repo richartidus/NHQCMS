@@ -65,7 +65,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>True if there is already a usage of the <see cref="DocumentOwner.Name"/> value, false otherwise.</returns>
         private bool NameExists(Nation nation)
         {
-            return UnitOfWork.GetRepository<Nation>()
+            return UnitOfWork.GetRepository<DocumentOwner>()
                   .Get(repoNation => repoNation.Id != nation.Id, true)
                   .Any(repoNation => string.Equals(repoNation.Name, nation.Name, StringComparison.CurrentCultureIgnoreCase));
         }
@@ -77,7 +77,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>True if there is already a usage of the <see cref="DocumentOwner.Abbreviation"/> value, false otherwise.</returns>
         private bool AbbreviationExists(Nation nation)
         {
-            return UnitOfWork.GetRepository<Nation>()
+            return UnitOfWork.GetRepository<DocumentOwner>()
                 .Get(repoNation => repoNation.Id != nation.Id, true)
                 .Any(repoNation => string.Equals(repoNation.Abbreviation, nation.Abbreviation, StringComparison.CurrentCultureIgnoreCase));
         }
