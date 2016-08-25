@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
             }
             else
             {
-                releasability = _unitOfWork.GetRepository<Releasability>().Get(_viewModel.Id);
+                releasability = _unitOfWork.GetRepository<Releasability>().Get(_releasability.Id);
             }
 
             releasability.Name = _viewModel.Name;
