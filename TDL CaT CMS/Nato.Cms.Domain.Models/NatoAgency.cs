@@ -69,7 +69,7 @@ namespace Nato.Cms.Domain.Models
             {
                 value = value.Trim();
 
-                if (NameContainsIllegalCharacters(value, NameValidRegex))
+                if (NameContainsIllegalCharacters(value, NameCharactersRegex))
                 {
                     throw new ArgumentException(nameof(Name));
                 }
@@ -106,11 +106,6 @@ namespace Nato.Cms.Domain.Models
         /// Required for EF to solve the many to many to <see cref="OfficeSymbols"/>.
         /// </remarks>
         public virtual ICollection<OfficeSymbol> OfficeSymbols { get; set; }
-
-        /// <summary>
-        /// Gets the regex to check for a valid <see cref="Name"/>.
-        /// </summary>
-        public string NameValidRegex => NameCharactersRegex;
 
         /// <summary>
         /// Gets the <see cref="Name"/> of the entity.
