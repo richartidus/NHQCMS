@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.App.Web.Models.ActionItems
@@ -13,5 +14,12 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// </summary>
         [Required]
         public int Id { get; set; }
+
+        /// <summary>
+        /// Gets or sets the state of the <see cref="RecordActionItem"/>.
+        /// </summary>
+        [Required]
+        [EnumDataType(typeof(RecordActionItemState))]
+        public RecordActionItemState State { get; set; }
     }
 }
