@@ -21,6 +21,7 @@ else
             <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().Deadline)</th>
             <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().SilentProcedure)</th>
             <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().Status)</th>
+            <th>@Html.DisplayNameFor(model => model.RecordActionItems.First().State)</th>
             <th></th>
         </tr>
         </thead>
@@ -34,6 +35,7 @@ else
                     <td>@Html.DisplayFor(model => recordActionItem.Deadline)</td>
                     <td>@Html.DisplayFor(model => recordActionItem.SilentProcedure)</td>
                     <td>@Html.DisplayFor(model => recordActionItem.Status)</td>
+                    <td>@Html.DisplayFor(model => recordActionItem.State)</td>
                     <td class="text-right">
                         @Ajax.ModalLink(
                             "Update",

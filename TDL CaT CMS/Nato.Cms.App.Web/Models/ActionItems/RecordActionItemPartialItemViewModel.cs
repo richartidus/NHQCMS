@@ -29,6 +29,7 @@ namespace Nato.Cms.App.Web.Models.ActionItems
             Deadline = recordActionItem.Deadline;
             SilentProcedure = recordActionItem.SilentProcedure;
             Status = recordActionItem.Status;
+            State = recordActionItem.State;
         }
 
         /// <summary>
@@ -64,5 +65,10 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// Gets the current status of the item.
         /// </summary>
         public ActionItemStatus Status { get; private set; }
+
+        /// <summary>
+        /// Gets the current state of the item.
+        /// </summary>
+        public RecordActionItemState State { get; private set; }
     }
 }
