@@ -88,6 +88,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                     {
                         Id = c.Int(nullable: false),
                         ReportAgendaItem_Id = c.Int(nullable: false),
+                        State = c.Int(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
                 .ForeignKey("dbo.BaseActionItem", t => t.Id)
