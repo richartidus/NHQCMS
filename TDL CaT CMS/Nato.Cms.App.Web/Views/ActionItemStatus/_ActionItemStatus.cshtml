@@ -160,13 +160,13 @@ else
                     </td>
 
 
-                    @if (actionItem.Status == ActionItemStatus.Open)
+                    @if (actionItem.Status == ActionItemStatus.NotDiscussed)
                     {
                         <td class="col-md-1 text-center warning">
                             <strong class="alert-warning">Open</strong>
                         </td>
                     }
-                    else if(actionItem.Status == ActionItemStatus.Closed)
+                    else if(actionItem.Status == ActionItemStatus.Discussed)
                     {
                         <td class="col-md-1 text-center success">
                             <strong class="alert-success">Closed</strong>

@@ -266,7 +266,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 
             // Create an action item and set it to closed (this marks it as not accepting responses).
             var closedActionItem = RecordActionItemModels.GetValidRecordActionItem();
-            closedActionItem.Status = Domain.Models.Enums.ActionItemStatus.Closed;
+            closedActionItem.Status = Domain.Models.Enums.ActionItemStatus.Discussed;
 
             var viewModel = builder
                 .SetCurrentUser(UserModels.GetValidUser())

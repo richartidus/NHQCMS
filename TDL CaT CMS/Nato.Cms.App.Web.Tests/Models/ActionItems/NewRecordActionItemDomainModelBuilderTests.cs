@@ -253,7 +253,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
                 Action = "Test Action",
                 Deadline = DateTimeOffset.UtcNow.AddDays(1),
                 SilentProcedure = true,
-                Status = Domain.Models.Enums.ActionItemStatus.Open
+                Status = Domain.Models.Enums.ActionItemStatus.NotDiscussed
             };
         }
 

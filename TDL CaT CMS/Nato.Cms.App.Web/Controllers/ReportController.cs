@@ -222,7 +222,7 @@ namespace Nato.Cms.App.Web.Controllers
             var meetingActionItems =
                 GetRepository<RecordActionItem>()
                     .Get(mai => mai.ReportAgendaItem.Id == id)
-                    .Where(mai => mai.Status != ActionItemStatus.Discussed);
+                    .Where(mai => mai.Status != ActionItemStatus.ToBeRevisited);
             var reportAgendaItem = GetRepository<ReportAgendaItem>().Get(rai => rai.Id == id).FirstOrDefault();
             if (actions.Count() == 0 && meetingActionItems.Count() == 0)
             {

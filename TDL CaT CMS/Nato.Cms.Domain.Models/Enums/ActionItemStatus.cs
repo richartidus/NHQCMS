@@ -8,18 +8,18 @@ namespace Nato.Cms.Domain.Models.Enums
     public enum ActionItemStatus
     {
         /// <summary>
-        /// Open <see cref="BaseActionItem"/>.
+        /// <see cref="BaseActionItem"/> that has not been discussed.
         /// </summary>
-        Open = 1,
+        NotDiscussed = 1,
 
         /// <summary>
-        /// Closed <see cref="BaseActionItem"/>.
+        /// <see cref="BaseActionItem"/> that has been discussed.
         /// </summary>
-        Closed = 2,
+        Discussed = 2,
 
         /// <summary>
-        /// Discussed <see cref="BaseActionItem"/>.
+        /// <see cref="BaseActionItem"/> that is to be revisited.
         /// </summary>
-        Discussed = 3
+        ToBeRevisited = 3
     }
 }

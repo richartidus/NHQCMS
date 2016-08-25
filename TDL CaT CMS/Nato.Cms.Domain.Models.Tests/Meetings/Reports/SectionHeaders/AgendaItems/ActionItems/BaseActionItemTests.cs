@@ -172,15 +172,15 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="BaseActionItem.Status"/> defaults to <see cref="ActionItemStatus.Closed"/> for a new
-        /// item.
+        /// Ensures that <see cref="BaseActionItem.Status"/> defaults to <see cref="ActionItemStatus.NotDiscussed"/>
+        /// for a new item.
         /// </summary>
         [TestMethod]
-        public void Status_NewActionItem_Open()
+        public void Status_NewActionItem_NotDiscussed()
         {
             var actionItem = GetDerivedBaseActionItem();
 
-            Assert.AreEqual(ActionItemStatus.Open, actionItem.Status);
+            Assert.AreEqual(ActionItemStatus.NotDiscussed, actionItem.Status);
         }
 
         /// <summary>
@@ -189,7 +189,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         [TestMethod]
         public void Status_Valid_Stores()
         {
-            const ActionItemStatus expectedStatus = ActionItemStatus.Closed;
+            const ActionItemStatus expectedStatus = ActionItemStatus.Discussed;
             var actionItem = GetDerivedBaseActionItem();
 
             actionItem.Status = expectedStatus;
@@ -360,9 +360,9 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             // Get a mock action item to test against.
             var actionItemMock = GetBaseActionItemMock();
 
-            // Ensure the action item is in a state where it can accept responses (open, before deadline and has open
-            // meeting).
-            actionItemMock.Object.Status = ActionItemStatus.Open;
+            // Ensure the action item is in a state where it can accept responses (not discussed, before deadline and
+            // has open meeting).
+            actionItemMock.Object.Status = ActionItemStatus.NotDiscussed;
             actionItemMock.Object.Deadline = DateTimeOffset.UtcNow.AddDays(1);
             var openMeeting = MeetingModels.GetValidMeeting();
             openMeeting.Status = MeetingStatus.Open;
@@ -374,14 +374,14 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
         /// <summary>
         /// Ensures <see cref="BaseActionItem.AcceptingResponses"/> returns false if
-        /// <see cref="BaseActionItem.Status"/> is not open.
+        /// <see cref="BaseActionItem.Status"/> is not <see cref="ActionItemStatus.NotDiscussed"/>.
         /// </summary>
         [TestMethod]
-        public void AcceptingResponses_NotOpen_False()
+        public void AcceptingResponses_NotNotDiscussed_False()
         {
             var actionItem = GetDerivedBaseActionItem();
 
-            actionItem.Status = ActionItemStatus.Closed;
+            actionItem.Status = ActionItemStatus.Discussed;
 
             Assert.IsFalse(actionItem.AcceptingResponses);
         }
@@ -520,7 +520,6 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             baseActionItemMock.SetupProperty(
                 baseActionItem => baseActionItem.SelfExemptedActionees,
                 new List<DocumentOwner>());
-            baseActionItemMock.Object.Status = ActionItemStatus.Open;
 
             // Assign a sample meeting to the derived base.
             baseActionItemMock

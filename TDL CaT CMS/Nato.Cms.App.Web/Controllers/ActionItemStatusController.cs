@@ -495,7 +495,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Boolean value as to whether the action is currently open</returns>
         private bool IsActionOpen(RecordActionItem item)
         {
-            return item.Status == ActionItemStatus.Open;
+            return item.Status == ActionItemStatus.NotDiscussed;
         }
 
         /// <summary>

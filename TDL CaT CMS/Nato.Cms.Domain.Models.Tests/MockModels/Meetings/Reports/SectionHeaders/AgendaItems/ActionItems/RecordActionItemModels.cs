@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
             {
                 Number = 1,
                 Deadline = DateTimeOffset.UtcNow.AddDays(7),
-                Status = ActionItemStatus.Open,
+                Status = ActionItemStatus.NotDiscussed,
                 ReportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem(),
                 MeetingRaisedAt = MeetingModels.GetValidMeeting()
             };
