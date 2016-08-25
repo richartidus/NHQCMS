@@ -28,8 +28,9 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>Entity retrieved from the database.</returns>
         public override Releasability Get(int id, bool includeArchived = false)
         {
-            var originatorsChoice = UnitOfWork.GetRepository<Releasability>().GetOriginatorsChoice();
             var entity = base.Get(id, includeArchived);
+
+            var originatorsChoice = UnitOfWork.GetRepository<Releasability>().GetOriginatorsChoice();
             if (entity.Id == originatorsChoice.Id)
             {
                 throw new EntityNotFoundException($"Unable to find an unarchived {nameof(Releasability)} with the ID {id}.");
@@ -39,17 +40,15 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Validate the <see cref="Releasability"/> that is being saved, and add model errors where necessary.
+        /// Ensures that a <see cref="Releasability"/> is in a valid state to be committed to a data store.
         /// </summary>
-        /// <param name="releasability">Releasabilty to validate.</param>
-        /// <param name="modelErrors">Existing model errors for the current model.</param>
+        /// <param name="releasability">The <see cref="Releasability"/> to validate.</param>
+        /// <param name="modelErrors">Model errors raised.</param>
         protected override void Validate(Releasability releasability, Dictionary<string, string> modelErrors)
         {
             if (NameExists(releasability))
             {
-                modelErrors.Add(
-                    nameof(Releasability.Name),
-                    $"{nameof(Releasability.Name)} '{releasability.Name}' already exists.");
+                modelErrors.Add(nameof(releasability.Name), $"The {nameof(releasability.Name)} '{releasability.Name}' already exists.");
             }
 
             if (NationOrCommunitySelected(releasability) == false)
@@ -59,18 +58,15 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Returns a boolean value as to whether the name of the <see cref="Releasability"/> already exists.
+        /// Checks if the <see cref="Releasability.Name"/> is unique within the data store.
         /// </summary>
-        /// <param name="releasability">Releasability containing the <see cref="Releasability.Name"/> property to check.</param>
-        /// <returns>Boolean value as to whether the name of the <see cref="Releasability"/> already exists.</returns>
+        /// <param name="releasability"><see cref="Releasability"/> to check for.</param>
+        /// <returns>True if there is already a usage of the <see cref="Releasability.Name"/> value, false otherwise.</returns>
         private bool NameExists(Releasability releasability)
         {
             return UnitOfWork.GetRepository<Releasability>()
-                .Get(existingReleasability => existingReleasability.Id != releasability.Id, true)
-                .Any(existingReleasability => string.Equals(
-                    existingReleasability.Name,
-                    releasability.Name,
-                    System.StringComparison.CurrentCultureIgnoreCase));
+                .Get(repoReleasability => repoReleasability.Id != releasability.Id, true)
+                .Any(repoReleasability => string.Equals(repoReleasability.Name, releasability.Name, System.StringComparison.CurrentCultureIgnoreCase));
         }
 
         /// <summary>
