@@ -212,7 +212,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
 
         /// <summary>
         /// Ensures <see cref="NewRecordActionItemDomainModelBuilder.Build"/> ignores the
-        /// <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> property when
+        /// <see cref="RecordActionItem.ExplicitlyIncludedActionees"/> property when
         /// <see cref="BaseActionItem.IncludeAllActionees"/> is true.
         /// </summary>
         [TestMethod]
@@ -236,7 +236,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
             catch (IncludesAllActioneesException)
             {
                 Assert.Fail(
-                    $"Attempted to call {nameof(BaseActionItem.ExplictlyIncludeActionee)} when" +
+                    $"Attempted to call {nameof(RecordActionItem.ExplictlyIncludeActionee)} when" +
                     $" {nameof(ActioneeViewModel.IncludeAllActionees)} was set to true.");
             }
         }

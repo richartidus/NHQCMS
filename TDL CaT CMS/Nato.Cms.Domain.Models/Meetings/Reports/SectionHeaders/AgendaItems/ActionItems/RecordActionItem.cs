@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
@@ -31,6 +33,40 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         public virtual ReportAgendaItem ReportAgendaItem { get; set; }
 
         /// <summary>
+        /// Gets or sets a value indicating whether all actionees are included.
+        /// </summary>
+        /// <remarks>
+        /// Override base property to include additional validation logic that only applies to
+        /// <see cref="RecordActionItem"/>.
+        /// </remarks>
+        public override bool IncludeAllActionees
+        {
+            get
+            {
+                return base.IncludeAllActionees;
+            }
+
+            set
+            {
+                if (base.IncludeAllActionees == false
+                    && value)
+                {
+                    // If currently false and changing to true, remove the explicitly included actionees since they
+                    // will now be included via this property.
+                    RemoveAllExplicitlyIncludedActionees();
+                }
+
+                base.IncludeAllActionees = value;
+            }
+        }
+
+        /// <summary>
+        /// Gets or sets the status of the item.
+        /// </summary>
+        public ActionItemStatus Status { get; set; }
+            = ActionItemStatus.NotDiscussed;
+
+        /// <summary>
         /// Gets or sets the <see cref="RecordActionItemState"/> of the item.
         /// </summary>
         public RecordActionItemState State { get; set; }
@@ -46,5 +82,89 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// </summary>
         public override Meeting Meeting =>
             ReportAgendaItem.Report_Section_Header.Report.Meeting;
+
+        /// <summary>
+        /// Gets a value indicating whether the action item can have responses added to it.
+        /// </summary>
+        /// <remarks>
+        /// - This only checks if the item itself can accept responses. It does not check if the user performing the
+        ///   action has permission to respond.
+        /// - An action item is accepting responses if:
+        ///     1) <see cref="Status"/> is open.
+        ///     2) <see cref="BaseActionItem.Deadline"/> has not passed.
+        ///     3) Associated <see cref="Meeting"/> is open.
+        /// </remarks>
+        public bool AcceptingResponses =>
+            Status == ActionItemStatus.NotDiscussed
+            && Deadline >= DateTimeOffset.UtcNow
+            && Meeting.Status == MeetingStatus.Open;
+
+        /// <summary>
+        /// Self-exempts the passed actionee (<see cref="DocumentOwner"/>) from the item.
+        /// </summary>
+        /// <param name="actionee">Actionee that is self-exempting.</param>
+        /// <remarks>
+        /// If actionee is currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> they will be removed.
+        /// </remarks>
+        public void SelfExemptActionee(DocumentOwner actionee)
+        {
+            if (actionee == null)
+            {
+                throw new ArgumentNullException(nameof(actionee));
+            }
+
+            // Check if actionee is currently included. Remove if they are.
+            if (IncludeAllActionees == false && ExplicitlyIncludedActionees.Contains(actionee))
+            {
+                RemoveExplicitlyIncludedActionee(actionee);
+            }
+
+            // Only exempt if not already exempt.
+            if (SelfExemptedActionees.Contains(actionee) == false)
+            {
+                SelfExemptedActionees.Add(actionee);
+            }
+        }
+
+        /// <summary>
+        /// Includes the passed actionee (<see cref="DocumentOwner"/>) in the item.
+        /// </summary>
+        /// <param name="actionee">Actionee to include.</param>
+        /// <remarks>
+        /// If actionee is currently in <see cref="BaseActionItem.SelfExemptedActionees"/> they will be removed.
+        /// </remarks>
+        public void ExplictlyIncludeActionee(DocumentOwner actionee)
+        {
+            if (actionee == null)
+            {
+                throw new ArgumentNullException(nameof(actionee));
+            }
+
+            // Only include if not already explicitly included.
+            if (ExplicitlyIncludedActionees.Contains(actionee) == false)
+            {
+                ExplicitlyIncludedActioneesStorage.Add(actionee);
+            }
+        }
+
+        /// <summary>
+        /// Removes an actionee from <see cref="BaseActionItem.ExplicitlyIncludedActionees"/>.
+        /// </summary>
+        /// <param name="actionee">The actionee to remove.</param>
+        public void RemoveExplicitlyIncludedActionee(DocumentOwner actionee)
+        {
+            ExplicitlyIncludedActioneesStorage.Remove(actionee);
+        }
+
+        /// <summary>
+        /// Removes all actionees in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/>.
+        /// </summary>
+        private void RemoveAllExplicitlyIncludedActionees()
+        {
+            foreach (var explicitlyIncludedActionee in ExplicitlyIncludedActionees.ToList())
+            {
+                RemoveExplicitlyIncludedActionee(explicitlyIncludedActionee);
+            }
+        }
     }
 }

@@ -120,8 +120,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Deadline = Convert.ToDateTime(meetingActionItem.Deadline).ToShortDateString(),
                 Nations = CreateNationsViewModel(meetingActionItem),
                 SilenceProcedure = meetingActionItem.SilentProcedure,
-                MeetingNumber = meetingActionItem.Meeting.Number,
-                Status = meetingActionItem.Status.ToString()
+                MeetingNumber = meetingActionItem.Meeting.Number
             };
             return actionItemViewModel;
         }

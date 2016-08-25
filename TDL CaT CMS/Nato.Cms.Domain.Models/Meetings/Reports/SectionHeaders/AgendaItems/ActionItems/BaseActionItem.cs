@@ -1,13 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 {
     /// <summary>
-    /// Represents an Action Item raised at a <see cref="Meeting"/>.
+    /// Represents shared properties between all Action Items.
     /// </summary>
     public abstract class BaseActionItem : DataStoreEntityBase
     {
@@ -20,11 +18,6 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// Member variable for <see cref="Deadline"/>.
         /// </summary>
         private DateTimeOffset _deadline;
-
-        /// <summary>
-        /// Member variable for <see cref="IncludeAllActionees"/>.
-        /// </summary>
-        private bool _includeAllActionees;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="BaseActionItem"/> class.
@@ -113,34 +106,9 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         public bool SilentProcedure { get; set; }
 
         /// <summary>
-        /// Gets or sets the status of the item.
-        /// </summary>
-        public ActionItemStatus Status { get; set; }
-            = ActionItemStatus.NotDiscussed;
-
-        /// <summary>
         /// Gets or sets a value indicating whether all actionees are included.
         /// </summary>
-        public bool IncludeAllActionees
-        {
-            get
-            {
-                return _includeAllActionees;
-            }
-
-            set
-            {
-                if (_includeAllActionees == false
-                    && value)
-                {
-                    // If currently false and changing to true, remove the explicitly included actionees since they
-                    // will now be included via this property.
-                    RemoveAllExplicitlyIncludedActionees();
-                }
-
-                _includeAllActionees = value;
-            }
-        }
+        public virtual bool IncludeAllActionees { get; set; }
 
         /// <summary>
         /// Gets or sets a list of actionees (<see cref="DocumentOwner"/>) which have self-exempted from this item.
@@ -149,7 +117,8 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             = new List<DocumentOwner>();
 
         /// <summary>
-        /// Gets <see cref="Actionees"/> that are included explicitly (not via <see cref="IncludeAllActionees"/>).
+        /// Gets actionees (<see cref="DocumentOwner"/>) that are included explicitly (not via
+        /// <see cref="IncludeAllActionees"/>).
         /// </summary>
         public IEnumerable<DocumentOwner> ExplicitlyIncludedActionees
         {
@@ -195,87 +164,5 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// item is a copy of an item from an earlier item.
         /// </remarks>
         public bool IsInitialRaising => Meeting.Id == MeetingRaisedAt.Id;
-
-        /// <summary>
-        /// Gets a value indicating whether the action item can have responses added to it.
-        /// </summary>
-        /// <remarks>
-        /// - This only checks if the item itself can accept responses. It does not check if the user performing the
-        ///   action has permission to respond.
-        /// - An action item is accepting responses if:
-        ///     1) <see cref="Status"/> is open.
-        ///     2) <see cref="Deadline"/> has not passed.
-        ///     3) Associated <see cref="Meeting"/> is open.
-        /// </remarks>
-        public bool AcceptingResponses =>
-            Status == ActionItemStatus.NotDiscussed
-            && Deadline >= DateTimeOffset.UtcNow
-            && Meeting.Status == MeetingStatus.Open;
-
-        /// <summary>
-        /// Self-exempts the passed actionee (<see cref="DocumentOwner"/>) from the item.
-        /// </summary>
-        /// <param name="actionee">Actionee that is self-exempting.</param>
-        /// <remarks>
-        /// If actionee is currently in <see cref="ExplicitlyIncludedActionees"/> they will be removed.
-        /// </remarks>
-        public void SelfExemptActionee(DocumentOwner actionee)
-        {
-            if (actionee == null)
-            {
-                throw new ArgumentNullException(nameof(actionee));
-            }
-
-            // Check if actionee is currently included. Remove if they are.
-            if (IncludeAllActionees == false && ExplicitlyIncludedActionees.Contains(actionee))
-            {
-                RemoveExplicitlyIncludedActionee(actionee);
-            }
-
-            // Only exempt if not already exempt.
-            if (SelfExemptedActionees.Contains(actionee) == false)
-            {
-                SelfExemptedActionees.Add(actionee);
-            }
-        }
-
-        /// <summary>
-        /// Includes the passed actionee (<see cref="DocumentOwner"/>) in the item.
-        /// </summary>
-        /// <param name="actionee">Actionee to include.</param>
-        /// <remarks>If actionee is currently in <see cref="SelfExemptedActionees"/> they will be removed.</remarks>
-        public void ExplictlyIncludeActionee(DocumentOwner actionee)
-        {
-            if (actionee == null)
-            {
-                throw new ArgumentNullException(nameof(actionee));
-            }
-
-            // Only include if not already explicitly included.
-            if (ExplicitlyIncludedActionees.Contains(actionee) == false)
-            {
-                ExplicitlyIncludedActioneesStorage.Add(actionee);
-            }
-        }
-
-        /// <summary>
-        /// Removes an actionee from <see cref="Actionees"/>.
-        /// </summary>
-        /// <param name="actionee">The actionee to remove.</param>
-        public void RemoveExplicitlyIncludedActionee(DocumentOwner actionee)
-        {
-            ExplicitlyIncludedActioneesStorage.Remove(actionee);
-        }
-
-        /// <summary>
-        /// Removes all <see cref="ExplicitlyIncludedActionees"/> from <see cref="Actionees"/>.
-        /// </summary>
-        private void RemoveAllExplicitlyIncludedActionees()
-        {
-            foreach (var explicitlyIncludedActionee in ExplicitlyIncludedActionees.ToList())
-            {
-                RemoveExplicitlyIncludedActionee(explicitlyIncludedActionee);
-            }
-        }
     }
 }

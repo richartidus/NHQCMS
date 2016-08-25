@@ -34,7 +34,6 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                         Action = c.String(nullable: false),
                         Deadline = c.DateTimeOffset(nullable: false, precision: 0),
                         SilentProcedure = c.Boolean(nullable: false),
-                        Status = c.Int(nullable: false),
                         IncludeAllActionees = c.Boolean(nullable: false),
                         Archived = c.Boolean(nullable: false),
                         MeetingRaisedAt_Id = c.Int(),
@@ -88,6 +87,7 @@ namespace Nato.Cms.Domain.Repositories.Migrations
                     {
                         Id = c.Int(nullable: false),
                         ReportAgendaItem_Id = c.Int(nullable: false),
+                        Status = c.Int(nullable: false),
                         State = c.Int(nullable: false),
                     })
                 .PrimaryKey(t => t.Id)
