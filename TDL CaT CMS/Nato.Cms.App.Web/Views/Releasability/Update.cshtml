@@ -3,19 +3,18 @@
 @{
     ViewBag.Title = "Update Releasability";
 }
-
 <h2>@ViewBag.Title</h2>
 <div class="row-fluid">
     @using (Html.BeginForm())
     {
         @Html.AntiForgeryToken()
         @Html.HiddenFor(model => model.Id)
+        @Html.ValidationSummary(true, "Unable to create Releasability", new { @class = "alert alert-danger" }, "strong")
+
 
         <div class="form-horizontal">
-            @Html.ValidationSummary(true)
-
             <div class="form-group">
-                @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-2" })
+                @Html.LabelFor(model => model.Name, new { @class = "control-label col-md-1" })
                 <div class="col-md-3">
                     @Html.TextBoxFor(model => model.Name, new { @class = "form-control", @autofocus = "autofocus" })
                     @Html.ValidationMessageFor(model => model.Name)
