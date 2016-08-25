@@ -32,6 +32,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
                     nameof(Releasability.Name),
                     $"{nameof(Releasability.Name)} '{releasability.Name}' already exists.");
             }
+
+            if (NationOrCommunitySelected(releasability) == false)
+            {
+                modelErrors.Add(string.Empty, "A Community or Nation must be selected.");
+            }
         }
 
         /// <summary>
@@ -47,6 +52,19 @@ namespace Nato.Cms.Domain.Services.EntityServices
                     existingReleasability.Name,
                     releasability.Name,
                     System.StringComparison.CurrentCultureIgnoreCase));
+        }
+
+        /// <summary>
+        /// Returns a boolean value as to whether a <see cref="Community"/> or <see cref="Nation"/>
+        /// has been selected.
+        /// </summary>
+        /// <param name="releasability">Releasability to validate.</param>
+        /// <returns>
+        /// Boolean value as to whether a <see cref="Community"/> or <see cref="Nation"/> has been selected.
+        /// </returns>
+        private bool NationOrCommunitySelected(Releasability releasability)
+        {
+            return releasability.Communities.Any() || releasability.Nations.Any();
         }
     }
 }
