@@ -43,12 +43,6 @@
             </label>
             @Html.ValidationMessageFor(model => model.SilentProcedure)
         </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.Status)
-            @Html.EnumDropDownListFor(model => model.Status, new { @class = "form-control" })
-            @Html.ValidationMessageFor(model => model.Status)
-        </div>
     </div>
 
     <div class="modal-footer">
