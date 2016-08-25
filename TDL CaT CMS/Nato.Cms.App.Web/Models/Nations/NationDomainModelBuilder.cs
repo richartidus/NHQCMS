@@ -81,7 +81,7 @@ namespace Nato.Cms.App.Web.Models.Nations
             }
             else
             {
-                nation = _unitOfWork.GetRepository<Nation>().Get(_viewModel.Id);
+                nation = _unitOfWork.GetRepository<Nation>().Get(_domainModel.Id);
             }
 
             nation.Name = _viewModel.Name;
