@@ -114,19 +114,16 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void Save_GivenExistingEntity_Updates()
         {
-            var updatedReleasability = default(Releasability);
             var releasabilityService = new ReleasabilityService(_mockUnitOfWork.Object);
             var releasabilityToSave = new Releasability("Unique Releasability", 1)
             {
                 Nations = new List<Nation>() { NationModels.GetValidNation() },
                 Communities = new List<Community> { CommunityModels.GetValidCommunity() }
             };
-            _mockReleasabilityRepo.Setup(repo => repo.Save(releasabilityToSave))
-                .Callback<Releasability>(releasability => updatedReleasability = releasability);
 
             releasabilityService.Save(releasabilityToSave);
 
-            Assert.AreEqual(releasabilityToSave, updatedReleasability);
+            _mockReleasabilityRepo.Verify(repo => repo.Save(releasabilityToSave));
         }
 
         /// <summary>
@@ -136,19 +133,16 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         [TestMethod]
         public void Save_GivenExistingEntityWithSameName_Updates()
         {
-            var updatedReleasability = default(Releasability);
             var releasabilityService = new ReleasabilityService(_mockUnitOfWork.Object);
             var releasabilityToSave = new Releasability("Valid Releasability", 1)
             {
                 Nations = new List<Nation>() { NationModels.GetValidNation() },
                 Communities = new List<Community> { CommunityModels.GetValidCommunity() }
             };
-            _mockReleasabilityRepo.Setup(repo => repo.Save(releasabilityToSave))
-                .Callback<Releasability>(releasability => updatedReleasability = releasability);
 
             releasabilityService.Save(releasabilityToSave);
 
-            Assert.AreEqual(releasabilityToSave, updatedReleasability);
+            _mockReleasabilityRepo.Verify(repo => repo.Save(releasabilityToSave));
         }
 
         /// <summary>
@@ -169,6 +163,67 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             {
                 Assert.IsTrue(exception.ModelErrors.Any(error => error.Key == nameof(releasabilityToSave.Name)));
             }
+        }
+
+        /// <summary>
+        /// Ensures that if no <see cref="Community"/> or <see cref="Nation"/> entities are selected,
+        /// a <see cref="ModelInvalidException"/> is thrown.
+        /// </summary>
+        [TestMethod]
+        public void Save_NoNationsOrCommunitiesSelected_ThrowsModelInvalidException()
+        {
+            var releasabilityService = new ReleasabilityService(_mockUnitOfWork.Object);
+            var releasabilityToSave = new Releasability("Example Releasability")
+            {
+                Communities = new List<Community>(),
+                Nations = new List<Nation>()
+            };
+            try
+            {
+                releasabilityService.Save(releasabilityToSave);
+                Assert.Fail($"{nameof(ModelInvalidException)} not thrown.");
+            }
+            catch (ModelInvalidException exception)
+            {
+                Assert.IsTrue(exception.ModelErrors.Any(error => error.Key == string.Empty));
+            }
+        }
+
+        /// <summary>
+        /// Ensures that if a <see cref="Nation"/> has been selected, but a <see cref="Community"/> has not,
+        /// the entity is saved successfully.
+        /// </summary>
+        [TestMethod]
+        public void Save_NoCommunitiesButNationSelected_Saves()
+        {
+            var releasabilityService = new ReleasabilityService(_mockUnitOfWork.Object);
+            var releasabilityToSave = new Releasability("Example Releasability")
+            {
+                Communities = new List<Community>(),
+                Nations = new List<Nation>() { NationModels.GetValidNation() }
+            };
+
+            releasabilityService.Save(releasabilityToSave);
+
+            _mockReleasabilityRepo.Verify(repo => repo.Save(releasabilityToSave), Times.Once);
+        }
+
+        [TestMethod]
+        public void Save_NoNationsButCommunitySelected_Saves()
+        {
+            var releasabilityService = new ReleasabilityService(_mockUnitOfWork.Object);
+            var releasabilityToSave = new Releasability("Example Releasability")
+            {
+                Communities = new List<Community>()
+                {
+                    CommunityModels.GetValidCommunity()
+                },
+                Nations = new List<Nation>()
+            };
+
+            releasabilityService.Save(releasabilityToSave);
+
+            _mockReleasabilityRepo.Verify(repo => repo.Save(releasabilityToSave), Times.Once);
         }
     }
 }

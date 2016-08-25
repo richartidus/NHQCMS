@@ -72,8 +72,26 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var testViewModels = new[]
             {
-                new ReleasabilityViewModel() { Name = "EAPC" },
-                new ReleasabilityViewModel() { Name = "PfP" }
+                new ReleasabilityViewModel()
+                {
+                    Name = "EAPC", Members = new ReleasabilityMembersViewModel()
+                        {
+                            CommunitiesList = new List<CheckableListTableViewModel>()
+                            {
+                                new CheckableListTableViewModel() { Id = 1, Checked = true }
+                            }
+                        }
+                },
+                new ReleasabilityViewModel()
+                {
+                    Name = "Pfp", Members = new ReleasabilityMembersViewModel()
+                        {
+                            CommunitiesList = new List<CheckableListTableViewModel>()
+                            {
+                                new CheckableListTableViewModel() { Id = 1, Checked = true }
+                            }
+                        },
+                }
             };
 
             var mockReleasabilityContext = new Mock<GenericRepository<Releasability>>();
