@@ -55,7 +55,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var releasabilities = GetRepository<Releasability>().GetDisplayableReleasabilities()
+            var originatorsChoice = GetRepository<Releasability>().GetOriginatorsChoice();
+            var releasabilities = GetRepository<Releasability>()
+                .GetDisplayableReleasabilities()
+                .Where(releasability => releasability.Id != originatorsChoice.Id)
                 .Select(
                     releasability => _releasabilityViewModelBuilder
                         .WithDomainModel(releasability)
