@@ -42,7 +42,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         private bool NameExists(Releasability releasability)
         {
             return UnitOfWork.GetRepository<Releasability>()
-                .Get(existingReleasability => existingReleasability.Id != releasability.Id)
+                .Get(existingReleasability => existingReleasability.Id != releasability.Id, true)
                 .Any(existingReleasability => string.Equals(
                     existingReleasability.Name,
                     releasability.Name,
