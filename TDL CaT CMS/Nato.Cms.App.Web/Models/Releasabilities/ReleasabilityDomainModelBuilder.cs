@@ -63,10 +63,11 @@ namespace Nato.Cms.App.Web.Models.Releasabilities
         public Releasability Build()
         {
             Validate();
+
             var releasability = default(Releasability);
             if (_releasability == null)
             {
-                releasability = new Releasability(_viewModel.Name, _viewModel.Id);
+                releasability = new Releasability(_viewModel.Name);
             }
             else
             {

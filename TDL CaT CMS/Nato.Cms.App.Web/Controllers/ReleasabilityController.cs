@@ -194,10 +194,8 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Archive(ReleasabilityViewModel viewModel)
         {
-            var domainModel = _releasabilityDomainModelBuilder
-                .WithViewModel(viewModel)
-                .Build();
-            _releasabilityService.Archive(domainModel, true);
+            var entity = _releasabilityService.Get(viewModel.Id);
+            _releasabilityService.Archive(entity, true);
 
             return RedirectToAction("Index");
         }
