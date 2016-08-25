@@ -911,6 +911,8 @@
     <Content Include="Views\MilitaryService\Archived.cshtml" />
     <Content Include="Views\MilitaryService\Reinstate.cshtml" />
     <Content Include="Views\User\CheckUserStatus.cshtml" />
+    <Content Include="Views\NatoRankTitle\Archived.cshtml" />
+    <Content Include="Views\NatoRankTitle\Reinstate.cshtml" />
     <Content Include="Views\Report\_NewRecordActionItemModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModelItem.cshtml" />
@@ -1198,7 +1200,7 @@
     <Content Include="Views\NatoBody\Index.cshtml" />
     <Content Include="Views\NatoBody\New.cshtml" />
     <Content Include="Views\NatoBody\Update.cshtml" />
-    <Content Include="Views\NatoRankTitle\Delete.cshtml" />
+    <Content Include="Views\NatoRankTitle\Archive.cshtml" />
     <Content Include="Views\NatoRankTitle\Index.cshtml" />
     <Content Include="Views\NatoRankTitle\New.cshtml" />
     <Content Include="Views\NatoRankTitle\Update.cshtml" />
