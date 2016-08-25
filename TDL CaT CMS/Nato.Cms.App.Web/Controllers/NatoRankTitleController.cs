@@ -1,12 +1,12 @@
-﻿using System;
-using System.Linq;
-using System.Net;
+﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -17,11 +17,22 @@ namespace Nato.Cms.App.Web.Controllers
     [RequireSuperUser]
     public class NatoRankTitleController : CmsController
     {
+        /// <summary>
+        /// Service for interacting with <see cref="NatoRankTitle"/> entities.
+        /// </summary>
+        private readonly NatoRankTitleService _natoRankTitleService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NatoRankTitleController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger for logging information.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public NatoRankTitleController(
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _natoRankTitleService = new NatoRankTitleService(unitOfWork);
         }
 
         /// <summary>
@@ -30,11 +41,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Returns view with all NATO Ranks and Titles</returns>
         public ActionResult Index()
         {
-            var ranks = GetRepository<NatoRankTitle>()
+            var rankOrTitles = GetRepository<NatoRankTitle>()
                 .Get()
                 .OrderBy(natoRankTitle => natoRankTitle.Name)
                 .Select(natoRankTitle => new NatoRankTitleViewModel(natoRankTitle));
-            return View("Index", ranks);
+
+            return View("Index", rankOrTitles);
         }
 
         /// <summary>
@@ -64,36 +76,13 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    if (!CheckNameIsUnique(model.Name))
-                    {
-                        ModelState.AddModelError("Name", "Name must be unique.");
-                        throw new NotUniqueException(string.Format("The name \"{0}\" already exists.", model.Name));
-                    }
-
-                    if (CheckNameIsArchived(model.Name))
-                    {
-                        var archivedEntity =
-                            GetRepository<NatoRankTitle>()
-                                .Get(true)
-                                .First(
-                                    rankTitle => rankTitle.Name.Equals(model.Name, StringComparison.OrdinalIgnoreCase));
-
-                        archivedEntity.Name = model.Name;
-                        archivedEntity.Archived = false;
-                        archivedEntity.RankOrTitle = model.RankOrTitle.Value;
-
-                        GetRepository<NatoRankTitle>().Save(archivedEntity);
-                    }
-                    else
-                    {
-                        GetRepository<NatoRankTitle>().Save(ConvertToEntity(model));
-                    }
-
+                    var domainModel = model.ToDomainModel();
+                    _natoRankTitleService.Save(domainModel);
                     returnResult = RedirectToAction("Index");
                 }
-                catch (Exception ex)
+                catch (ModelInvalidException modelInvalidException)
                 {
-                    ModelState.AddModelError(string.Empty, ex.Message);
+                    ModelState.AddModelErrors(modelInvalidException.ModelErrors);
                 }
             }
 
@@ -108,22 +97,10 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Update(int id)
         {
-            ActionResult view;
+            var natoRankTitle = _natoRankTitleService.Get(id);
+            var model = new NatoRankTitleViewModel(natoRankTitle);
 
-            try
-            {
-                var natoRankTitle = GetRepository<NatoRankTitle>().Get(id);
-
-                var model = new NatoRankTitleViewModel(natoRankTitle);
-
-                view = View(model);
-            }
-            catch (EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
-            return view;
+            return View(model);
         }
 
         /// <summary>
@@ -141,33 +118,14 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var existingNatoRankTitle = GetRepository<NatoRankTitle>().Get(model.Id);
+                    var domainModel = model.ToDomainModel();
 
-                    if (!existingNatoRankTitle.Name.Equals(model.Name, StringComparison.OrdinalIgnoreCase)
-                        && !CheckNameIsUnique(model.Name))
-                    {
-                        ModelState.AddModelError("Name", "Name must be unique.");
-                        throw new NotUniqueException(string.Format("The name \"{0}\" already exists.", model.Name));
-                    }
-
-                    if (CheckNameIsArchived(model.Name))
-                    {
-                        throw new NotUniqueException(
-                            string.Format(
-                                "The name \"{0}\" already exists but has been deleted. " +
-                                "To re-create it create a new Rank / Title with the same name.",
-                                model.Name));
-                    }
-
-                    existingNatoRankTitle.Name = model.Name;
-                    existingNatoRankTitle.RankOrTitle = model.RankOrTitle.Value;
-
-                    GetRepository<NatoRankTitle>().Save(existingNatoRankTitle);
+                    _natoRankTitleService.Save(domainModel);
                     returnView = RedirectToAction("Index");
                 }
-                catch (Exception ex)
+                catch (ModelInvalidException exception)
                 {
-                    ModelState.AddModelError(string.Empty, ex.Message);
+                    ModelState.AddModelErrors(exception.ModelErrors);
                 }
             }
 
@@ -180,29 +138,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the rank/title to delete.</param>
         /// <returns>View containing confirmation form if rank/title is found.</returns>
         [HttpGet]
-        public ActionResult Delete(int id)
+        public ActionResult Archive(int id)
         {
-            ActionResult view;
-            var model = default(NatoRankTitleViewModel);
+            var unarchivedNatoRankTitle = _natoRankTitleService.Get(id);
 
-            try
-            {
-                var entity = GetRepository<NatoRankTitle>().Get(id);
-                model = new NatoRankTitleViewModel(entity);
-
-                view = View(model);
-            }
-            catch (EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
-            }
-            catch (Exception ex)
-            {
-                ModelState.AddModelError(string.Empty, ex.Message);
-                view = View(model);
-            }
-
-            return view;
+            return View(new NatoRankTitleViewModel(unarchivedNatoRankTitle));
         }
 
         /// <summary>
@@ -212,73 +152,54 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to rank/title index page on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(NatoRankTitleViewModel model)
+        public ActionResult Archive(NatoRankTitleViewModel model)
         {
-            ActionResult view;
+            var natoRankTitle = _natoRankTitleService.Get(model.Id);
+            _natoRankTitleService.Archive(natoRankTitle);
 
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    var entity = ConvertToEntity(model);
-                    GetRepository<NatoRankTitle>().Archive(entity.Id);
-
-                    view = RedirectToAction("Index");
-                }
-                catch (EntityNotFoundException)
-                {
-                    view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
-                }
-                catch (Exception ex)
-                {
-                    ModelState.AddModelError(string.Empty, ex.Message);
-                    view = View(model);
-                }
-            }
-            else
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            }
-
-            return view;
+            return RedirectToAction("Index");
         }
 
         /// <summary>
-        /// Converts a NatoRankTitleViewModel to a NatoRankTitle entity
+        /// Returns a view displaying all archived <see cref="NatoRankTitle"/> entities.
         /// </summary>
-        /// <param name="model">NatoRankTitleViewModel to convert</param>
-        /// <returns>NatoRankTitle entity</returns>
-        private static NatoRankTitle ConvertToEntity(NatoRankTitleViewModel model)
+        /// <returns>A view displaying all archived <see cref="NatoRankTitle"/> entities.</returns>
+        [HttpGet]
+        public ActionResult Archived()
         {
-            return new NatoRankTitle(model.Name, model.RankOrTitle.Value, model.Id);
+            var archivedRankTitles = _natoRankTitleService
+                .GetArchivedEntities()
+                .Select(rankTitle => new NatoRankTitleViewModel(rankTitle));
+
+            return View(archivedRankTitles);
         }
 
         /// <summary>
-        /// Checks to see if the passed name is unique in the database.
+        /// Retrieve the view for reinstating a <see cref="NatoRankTitle"/> entity.
         /// </summary>
-        /// <param name="name">The name to check for.</param>
-        /// <returns>True if the name is unique, false otherwise.</returns>
-        private bool CheckNameIsUnique(string name)
+        /// <param name="id">Id of the <see cref="NatoRankTitle"/> to reinstate.</param>
+        /// <returns>The view for reinstating a <see cref="NatoRankTitle"/> entity.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
         {
-            var nameIsUnique =
-                !GetRepository<NatoRankTitle>()
-                    .Get()
-                    .Any(rankTitle => rankTitle.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
-            return nameIsUnique;
+            var archivedNatoRankTitle = _natoRankTitleService.Get(id, true);
+
+            return View(new NatoRankTitleViewModel(archivedNatoRankTitle));
         }
 
         /// <summary>
-        /// Checks to see if the passed name already exists, but is in an archived state.
+        /// Processes a request to reinstate a <see cref="NatoRankTitle"/> entity.
         /// </summary>
-        /// <param name="name">The name to check for.</param>
-        /// <returns>True if the name exists in the DB in an archived state, false otherwise.</returns>
-        private bool CheckNameIsArchived(string name)
+        /// <param name="viewModel">View model containing details of the </param>
+        /// <returns>Redircet to <see cref="Archived"/> on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(NatoRankTitleViewModel viewModel)
         {
-            var nameIsArchived = GetRepository<NatoRankTitle>().Get(true).Any(
-                rankTitle =>
-                    rankTitle.Name.Equals(name, StringComparison.OrdinalIgnoreCase)
-                    && rankTitle.Archived);
-            return nameIsArchived;
+            var natoRankTitle = _natoRankTitleService.Get(viewModel.Id, true);
+            _natoRankTitleService.Archive(natoRankTitle, false);
+
+            return RedirectToAction("Archived");
         }
     }
 }

@@ -23,11 +23,11 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <summary>
         /// Ensures that a <see cref="Classification"/> is in a valid state to be committed to a data store.
         /// </summary>
-        /// <param name="classification">The classification to validate.</param>
+        /// <param name="classification">The <see cref="Classification"/> to validate.</param>
         /// <param name="modelErrors">Model errors raised.</param>
         protected override void Validate(Classification classification, Dictionary<string, string> modelErrors)
         {
-            if (DuplicateExists(classification))
+            if (NameExists(classification))
             {
                 modelErrors.Add(nameof(classification.Name), $"The {nameof(classification.Name)} '{classification.Name}' already exists.");
             }
@@ -36,9 +36,9 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <summary>
         /// Checks if the <see cref="Classification.Name"/> is unique within the data store.
         /// </summary>
-        /// <param name="classification">Classification to check for.</param>
+        /// <param name="classification"><see cref="Classification"/> to check for.</param>
         /// <returns>True if there is already a usage of the <see cref="Classification.Name"/> value, false otherwise.</returns>
-        private bool DuplicateExists(Classification classification)
+        private bool NameExists(Classification classification)
         {
             return UnitOfWork.GetRepository<Classification>()
                 .Get(repoClassification => repoClassification.Id != classification.Id, true)

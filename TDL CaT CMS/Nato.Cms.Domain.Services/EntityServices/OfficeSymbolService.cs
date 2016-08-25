@@ -1,7 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.Domain.Services.EntityServices
@@ -21,19 +21,13 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Gets the repository to use for data access of <see cref="OfficeSymbol"/>.
+        /// Ensures that a <see cref="OfficeSymbol"/> is in a valid state to be committed to a data store.
         /// </summary>
-        private GenericRepository<OfficeSymbol> OfficeSymbolRepository => UnitOfWork.GetRepository<OfficeSymbol>();
-
-        /// <summary>
-        /// Ensures that a <see cref="OfficeSymbol"/> is in a valid state to be committed
-        /// to a data store.
-        /// </summary>
-        /// <param name="officeSymbol">The symbol to validate.</param>
+        /// <param name="officeSymbol">The <see cref="OfficeSymbol"/> to validate.</param>
         /// <param name="modelErrors">Model errors raised.</param>
         protected override void Validate(OfficeSymbol officeSymbol, Dictionary<string, string> modelErrors)
         {
-            if (DuplicateExists(officeSymbol))
+            if (NameExists(officeSymbol))
             {
                 modelErrors.Add(nameof(officeSymbol.Name), $"The {nameof(officeSymbol.Name)} '{officeSymbol.Name}' already exists.");
             }
@@ -42,15 +36,13 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <summary>
         /// Checks if the <see cref="OfficeSymbol.Name"/> is unique within the data store.
         /// </summary>
-        /// <param name="modifiedSymbol">The symbol with the name to check for.</param>
-        /// <returns>True if there is already a usage of the name, false otherwise.</returns>
-        private bool DuplicateExists(OfficeSymbol modifiedSymbol)
+        /// <param name="officeSymbol"><see cref="OfficeSymbol"/> to check for.</param>
+        /// <returns>True if there is already a usage of the <see cref="OfficeSymbol.Name"/> value, false otherwise.</returns>
+        private bool NameExists(OfficeSymbol officeSymbol)
         {
-            return OfficeSymbolRepository
-                .Get(
-                    existingSymbol => existingSymbol.Id != modifiedSymbol.Id && existingSymbol.Name == modifiedSymbol.Name,
-                    true)
-                .Any();
+            return UnitOfWork.GetRepository<OfficeSymbol>()
+                .Get(repoOfficeSymbol => repoOfficeSymbol.Id != officeSymbol.Id, true)
+                .Any(repoOfficeSymbol => string.Equals(repoOfficeSymbol.Name, officeSymbol.Name, StringComparison.CurrentCultureIgnoreCase));
         }
     }
 }

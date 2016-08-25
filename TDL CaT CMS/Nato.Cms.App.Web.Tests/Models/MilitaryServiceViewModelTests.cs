@@ -23,7 +23,6 @@ namespace Nato.Cms.App.Web.Tests.Models
             Assert.AreEqual(viewModel.Id, domainModel.Id);
             Assert.AreEqual(viewModel.Abbreviation, domainModel.Abbreviation);
             Assert.AreEqual(viewModel.Name, domainModel.Name);
-            Assert.AreEqual(viewModel.Archived, domainModel.Archived);
         }
     }
 }

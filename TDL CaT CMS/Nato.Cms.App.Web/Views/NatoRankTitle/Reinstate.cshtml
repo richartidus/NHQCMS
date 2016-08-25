@@ -1,0 +1,40 @@
+﻿@using Nato.Cms.Domain.Models.Enums
+@using EnumHelper = Nato.Cms.Common.Helpers.EnumHelper
+@model Nato.Cms.App.Web.Models.NatoRankTitleViewModel
+@{
+    ViewBag.Title = "Reinstate NATO Rank, Title or Grade";
+}
+
+<h2>@ViewBag.Title</h2>
+<div class="row-fluid">
+    <p>Are you sure you want to reinstate this NATO Rank, Title or Grade?</p>
+    @using (Html.BeginForm())
+    {
+        @Html.ValidationSummary(true)
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(model => model.Id)
+        var rankOrTitleDisplayName = EnumHelper.GetValueDisplayName<RankTitle>(Model.RankOrTitle);
+
+        <table class="table table-bordered table-striped">
+            <colgroup>
+                <col class="col-xs-2"/>
+                <col class="col-xs-6"/>
+            </colgroup>
+            <tbody>
+                <tr>
+                    <td>@Html.DisplayNameFor(item => item.Name)</td>
+                    <td>@Html.DisplayFor(item => item.Name)</td>
+                </tr>
+                <tr>
+                    <td>@Html.DisplayNameFor(item => item.RankOrTitle)</td>
+                    <td>@rankOrTitleDisplayName</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="pull-right">
+            @Html.ActionLink("Cancel", "Archived", null, new { @class = "btn btn-default" })
+            <button type="submit" class="btn btn-primary">Reinstate</button>
+        </div>
+    }
+</div>
+

@@ -1,0 +1,112 @@
+﻿@model Nato.Cms.App.Web.Models.Users.CheckUserStatusViewModel
+@{
+    ViewBag.Title = "User Status Check";
+}
+
+@Html.ActionLink("Back", "Index", null, new { @class = "btn btn-default pull-right" })
+<h2>@ViewBag.Title</h2>
+
+<div class="row-fluid">
+    @if (Model.CreationEmailResent)
+    {
+        <div class="row-fluid">
+            <div class="alert alert-success" role="alert">
+                <span class="glyphicon glyphicon-check"></span> Creation Email Resent.
+            </div>
+        </div>
+    }
+    <table class="table table-bordered">
+        <tbody>
+            <tr>
+                <td>Email</td>
+                <td>@Model.Email</td>
+            </tr>
+            <tr>
+                <td>Creation Email Completed</td>
+                @if (Model.HasNoCreationToken)
+                {
+                    <td>Yes</td>
+                }
+                else
+                {
+                    <td>No (@Html.ActionLink("Resend Creation Email", "CheckUserStatus", new { id = Model.Id, resendCreationEmail = true }))</td>
+                }
+            </tr>
+
+            @if (Model.HasNoCreationToken)
+            {
+                <tr>
+                    <td>Extranet Account Associated</td>
+                    <td>@(Model.HasExtranetAccount ? "Yes" : "No. Please contact an administrator.")</td>
+                </tr>
+
+                if (Model.HasExtranetAccount)
+                {
+                    <tr>
+                        <td>Extranet Account</td>
+                        <td>
+                            <table class="table table-bordered">
+                                <tr>
+                                    <td>UserName</td>
+                                    <td>@Model.ExtranetUser.UserName</td>
+                                </tr>
+                                <tr>
+                                    <td>Email</td>
+                                    <td>@Model.ExtranetUser.Email</td>
+                                </tr>
+                                <tr>
+                                    <td>Creation Date</td>
+                                    <td>@Model.ExtranetUser.CreationDate</td>
+                                </tr>
+                                <tr>
+                                    <td>Approved</td>
+                                    <td>@(Model.ExtranetUser.IsApproved ? "Yes" : "No")</td>
+                                </tr>
+                                <tr>
+                                    <td>Locked Out</td>
+                                    <td>@(Model.ExtranetUser.IsLockedOut ? "Yes" : "No")</td>
+                                </tr>
+                                <tr>
+                                    <td>Online</td>
+                                    <td>@(Model.ExtranetUser.IsOnline ? "Yes" : "No")</td>
+                                </tr>
+                                <tr>
+                                    <td>Last Active</td>
+                                    <td>@Model.ExtranetUser.LastActivityDate</td>
+                                </tr>
+                                <tr>
+                                    <td>Last Log In</td>
+                                    <td>@Model.ExtranetUser.LastLoginDate</td>
+                                </tr>
+                                <tr>
+                                    <td>Last Password Change</td>
+                                    <td>@Model.ExtranetUser.LastPasswordChangedDate</td>
+                                </tr>
+                                <tr>
+                                    <td>Last Locked Out</td>
+                                    @if (Model.ExtranetUser.LastLockoutDate > new DateTime(1754, 1, 1))
+                                    {
+                                        <td>@Model.ExtranetUser.LastLockoutDate</td>
+                                    }
+                                    else
+                                    {
+                                        <td>Never</td>
+                                    }
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>SharePoint Site User Assocation</td>
+                        <td>@(Model.IsInSharePointSiteUsers ? "Yes" : "Fixed")</td>
+                    </tr>
+                    <tr>
+                        <td>SharePoint Group Assocation</td>
+                        <td>@(Model.IsInSharePointOwnerGroup ? "Yes" : "Fixed")</td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+</div>
