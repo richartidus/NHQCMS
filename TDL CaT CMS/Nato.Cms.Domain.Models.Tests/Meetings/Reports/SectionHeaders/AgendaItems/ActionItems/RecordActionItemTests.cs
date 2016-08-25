@@ -1,4 +1,5 @@
 ﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems;
@@ -72,6 +73,32 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
             // Make sure this is the initial meeting.
             Assert.IsFalse(actionItem.IsInitialRaising);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="RecordActionItem.State"/> stores if a valid value is provided.
+        /// </summary>
+        [TestMethod]
+        public void State_Valid_Stores()
+        {
+            const RecordActionItemState expectedState = RecordActionItemState.Closed;
+            var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
+
+            recordActionItem.State = expectedState;
+
+            Assert.AreEqual(expectedState, recordActionItem.State);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="RecordActionItem.State"/> defaults to <see cref="RecordActionItemState.Open"/> for
+        /// a new item.
+        /// </summary>
+        [TestMethod]
+        public void State_NewActionItem_NotDiscussed()
+        {
+            var actionItem = new RecordActionItem();
+
+            Assert.AreEqual(RecordActionItemState.Open, actionItem.State);
         }
     }
 }

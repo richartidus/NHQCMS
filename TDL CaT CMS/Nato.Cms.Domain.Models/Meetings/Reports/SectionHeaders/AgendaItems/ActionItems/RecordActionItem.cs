@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using Nato.Cms.Domain.Models.Enums;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 {
@@ -28,6 +29,12 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// Gets or sets the <see cref="ReportAgendaItem"/> the item was raised against.
         /// </summary>
         public virtual ReportAgendaItem ReportAgendaItem { get; set; }
+
+        /// <summary>
+        /// Gets or sets the <see cref="RecordActionItemState"/> of the item.
+        /// </summary>
+        public RecordActionItemState State { get; set; }
+            = RecordActionItemState.Open;
 
         /// <summary>
         /// Gets or sets the responses received by this item.
