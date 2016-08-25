@@ -114,7 +114,7 @@
     <Compile Include="MockModels\RevisionModels.cs" />
     <Compile Include="MockModels\UserModels.cs" />
     <Compile Include="Mocks\DatabaseEntityBaseMock.cs" />
-    <Compile Include="NatoWorkingStructureSpecification.cs" />
+    <Compile Include="NatoAgencySpecification.cs" />
     <Compile Include="NTDLIP\CategoryTests.cs" />
     <Compile Include="NTDLIP\DataLinkTests.cs" />
     <Compile Include="NTDLIP\PlatformDataLinkPriorityTests.cs" />

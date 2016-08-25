@@ -24,9 +24,14 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         private Mock<UnitOfWork> _mockUnitOfWork = new Mock<UnitOfWork>();
 
         /// <summary>
-        /// Repository containg the <see cref="Nation"/> entities within the <see cref="Nation"/>.
+        /// Repository containing the <see cref="DocumentOwner"/> entities.
         /// </summary>
-        private Mock<GenericRepository<Nation>> _mockNationRepo;
+        private Mock<GenericRepository<DocumentOwner>> _mockDocumentOwnerRepo;
+
+        /// <summary>
+        /// Repository containing the  <see cref="Nation"/> entities.
+        /// </summary>
+        private Mock<GenericRepository<Nation>> _nationRepo;
 
         /// <summary>
         /// Constructs the enviornment for testing.
@@ -74,9 +79,12 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
                 }
             };
 
-            _mockNationRepo = RepositoryMockingHelpers
+            _mockDocumentOwnerRepo = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<DocumentOwner>, DocumentOwner>(nations);
+            _nationRepo = RepositoryMockingHelpers
                 .GetMockedRepositoryWithSamples<GenericRepository<Nation>, Nation>(nations);
-            _mockUnitOfWork.RegisterMockRepository(_mockNationRepo.Object);
+            _mockUnitOfWork.RegisterMockRepository(_mockDocumentOwnerRepo.Object);
+            _mockUnitOfWork.RegisterMockRepository(_nationRepo.Object);
         }
 
         /// <summary>
@@ -180,10 +188,10 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         public void Save_GivenExistingNation_UpdatesNation()
         {
             var savedNation = default(Nation);
-            var nationToSave = _mockNationRepo.Object.Get(1);
+            var nationToSave = _nationRepo.Object.Get(1) as Nation;
             nationToSave.Name = "Unique Test Nation";
 
-            _mockNationRepo.Setup(repo => repo.Save(nationToSave))
+            _nationRepo.Setup(repo => repo.Save(nationToSave))
                 .Callback<Nation>(nation => savedNation = nation);
 
             var nationService = new NationService(_mockUnitOfWork.Object);
@@ -211,7 +219,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
             var nationService = new NationService(_mockUnitOfWork.Object);
             nationService.Save(nationToSave);
 
-            _mockNationRepo.Verify(repo => repo.Save(nationToSave), Times.Once);
+            _nationRepo.Verify(repo => repo.Save(nationToSave), Times.Once);
         }
     }
 }
