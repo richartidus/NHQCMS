@@ -84,19 +84,21 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to Index on success.</returns>
         public ActionResult New(ReleasabilityViewModel viewModel)
         {
+            ActionResult result = View(viewModel);
             var domainModel = _releasabilityDomainModelBuilder
                 .WithViewModel(viewModel)
                 .Build();
             try
             {
                 _releasabilityService.Save(domainModel);
+                result = RedirectToAction("Index");
             }
             catch (ModelInvalidException exception)
             {
                 ModelState.AddModelErrors(exception.ModelErrors);
             }
 
-            return RedirectToAction("Index");
+            return result;
         }
 
         /// <summary>
