@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 (
                 new DocumentOwnerSpecification<Nation>()
                 {
-                    NatoWorkingStructureExampleFactoryMethod = () => new Nation("Portugal"),
+                    ExampleFactoryMethod = () => new Nation("Portugal"),
                     ValidNameExamples =
                         new[] { "United States", "United Kingdom", "Germany", "France", "The United States Of America" },
                     InvalidNameExamples =

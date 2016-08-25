@@ -37,7 +37,7 @@ namespace Nato.Cms.Domain.Models.Tests
         public void AssertValidNameValuesAccepted_Test()
         {
             var validNames = _documentOwnerSpecification.ValidNameExamples;
-            var partcipatingEntity = _documentOwnerSpecification.NatoWorkingStructureExampleFactoryMethod();
+            var partcipatingEntity = _documentOwnerSpecification.ExampleFactoryMethod();
             TestHelpers.AssignValidValuesToProperty_TestHelper(partcipatingEntity, validNames, x => x.Name);
         }
 
@@ -48,7 +48,7 @@ namespace Nato.Cms.Domain.Models.Tests
         public void AssertInvalidNameValuesRejected_Test()
         {
             var invalidNames = _documentOwnerSpecification.InvalidNameExamples;
-            var particiaptingEntity = _documentOwnerSpecification.NatoWorkingStructureExampleFactoryMethod();
+            var particiaptingEntity = _documentOwnerSpecification.ExampleFactoryMethod();
             TestHelpers.AssignInvalidValuesToProperty_TestHelper<TDocumentOwner, ModelInvalidException, string>(
                 particiaptingEntity,
                 invalidNames,
@@ -72,7 +72,7 @@ namespace Nato.Cms.Domain.Models.Tests
         public void AssertValidAbbreviationValuesAccepted_Test()
         {
             var abbreviations = _documentOwnerSpecification.ValidAbbreviationExamples;
-            var particiaptingEntity = _documentOwnerSpecification.NatoWorkingStructureExampleFactoryMethod();
+            var particiaptingEntity = _documentOwnerSpecification.ExampleFactoryMethod();
             TestHelpers.AssignValidValuesToProperty_TestHelper(particiaptingEntity, abbreviations, x => x.Abbreviation);
         }
 
@@ -83,7 +83,7 @@ namespace Nato.Cms.Domain.Models.Tests
         public void AssertInvalidAbbreviationValuesRejected_Test()
         {
             var invalidAbbreviations = _documentOwnerSpecification.InvalidAbbreviationExamples;
-            var participatingEntity = _documentOwnerSpecification.NatoWorkingStructureExampleFactoryMethod();
+            var participatingEntity = _documentOwnerSpecification.ExampleFactoryMethod();
             TestHelpers.AssignInvalidValuesToProperty_TestHelper<TDocumentOwner, ModelInvalidException, string>(
                 participatingEntity,
                 invalidAbbreviations,
@@ -119,7 +119,7 @@ namespace Nato.Cms.Domain.Models.Tests
 
             foreach (var untrimmedValue in untrimmedValues)
             {
-                var participatingEntity = _documentOwnerSpecification.NatoWorkingStructureExampleFactoryMethod();
+                var participatingEntity = _documentOwnerSpecification.ExampleFactoryMethod();
                 var memberExpression = (MemberExpression)propertyExpression.Body;
                 var member = (PropertyInfo)memberExpression.Member;
                 member.SetValue(participatingEntity, untrimmedValue, null);

@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Models.Tests
             : base(
                 new DocumentOwnerSpecification<NatoBody>()
                 {
-                    NatoWorkingStructureExampleFactoryMethod = () => new NatoBody("Allied Command Operations"),
+                    ExampleFactoryMethod = () => new NatoBody("Allied Command Operations"),
                     ValidNameExamples = new[] { "Allied Command Transformation", "Allied Command Operations" },
                     InvalidNameExamples = new[] { "Allied Command Tr!nsformation", " " },
                     ValidAbbreviationExamples = new[] { "ACO", "ACT" },

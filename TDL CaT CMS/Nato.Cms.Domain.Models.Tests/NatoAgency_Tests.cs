@@ -17,14 +17,14 @@ namespace Nato.Cms.Domain.Models.Tests
         /// <summary>
         /// Specification for running tests.
         /// </summary>
-        private NatoWorkingStructureSpecification<NatoAgency> _workingStructureSpecification;
+        private NatoAgencySpecification _workingStructureSpecification;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="NatoAgency_Tests"/> class.
         /// </summary>
         public NatoAgency_Tests()
         {
-            _workingStructureSpecification = new NatoWorkingStructureSpecification<NatoAgency>()
+            _workingStructureSpecification = new NatoAgencySpecification()
             {
                 NatoWorkingStructureExampleFactoryMethod = () => new NatoAgency("NATO HQ", NatoBodyModels.GetValidNatoBody()),
                 ValidNameExamples = new[]
