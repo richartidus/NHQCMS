@@ -177,7 +177,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Archive(int id)
         {
-            var unarchivedReleasability = _releasabilityService.Get(id, true);
+            var unarchivedReleasability = _releasabilityService.Get(id);
             var viewModel = _releasabilityViewModelBuilder
                 .WithDomainModel(unarchivedReleasability)
                 .Build();
