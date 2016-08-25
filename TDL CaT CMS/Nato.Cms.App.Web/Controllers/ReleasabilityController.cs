@@ -93,18 +93,18 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-            var domainModel = _releasabilityDomainModelBuilder
-                .WithViewModel(viewModel)
-                .Build();
-            try
-            {
-                _releasabilityService.Save(domainModel);
-                result = RedirectToAction("Index");
-            }
-            catch (ModelInvalidException exception)
-            {
-                ModelState.AddModelErrors(exception.ModelErrors);
-            }
+                var domainModel = _releasabilityDomainModelBuilder
+                    .WithViewModel(viewModel)
+                    .Build();
+                try
+                {
+                    _releasabilityService.Save(domainModel);
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
             }
 
             return result;
