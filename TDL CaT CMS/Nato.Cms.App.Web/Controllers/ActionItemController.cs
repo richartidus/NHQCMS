@@ -155,7 +155,8 @@ namespace Nato.Cms.App.Web.Controllers
         private IEnumerable<AgendaActionItem> GetAgendaActionItems(int? meetingId, int? agendaItemId)
         {
             var meetingActionItems = GetRepository<AgendaActionItem>()
-                .Get(mai => mai.Meeting.Id == meetingId);
+                .Get()
+                .Where(mai => mai.Meeting.Id == meetingId);
             if (agendaItemId != 0)
             {
                 meetingActionItems = meetingActionItems.Where(m => m.AgendaItem.Id == agendaItemId);
