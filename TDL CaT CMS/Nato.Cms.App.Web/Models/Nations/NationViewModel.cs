@@ -1,8 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models.Nations
@@ -12,19 +10,6 @@ namespace Nato.Cms.App.Web.Models.Nations
     /// </summary>
     public class NationViewModel
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="NationViewModel"/> class.
-        /// </summary>
-        /// <param name="nation">Nation to construct the view model rom.</param>
-        public NationViewModel(Nation nation)
-        {
-            Id = nation.Id;
-            Name = nation.Name;
-            Abbreviation = nation.Abbreviation;
-            CommunityNames = nation.Communities.Select(community => community.Name);
-            Communities = CheckableListTableHelpers.EntitiesToCheckableList(nation.Communities, community => community.Name);
-        }
-
         /// <summary>
         /// Initializes a new instance of the <see cref="NationViewModel"/> class.
         /// </summary>
