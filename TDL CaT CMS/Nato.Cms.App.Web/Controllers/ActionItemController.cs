@@ -39,6 +39,29 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Changes a Meeting Action Item's Status.
+        /// </summary>
+        /// <param name="id">The Id of the Meeting Action Item.</param>
+        /// <returns>Whether or not the update was successful</returns>
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.ReportActionId)]
+        public JsonResult UpdateActionStatus(int id, string status)
+        {
+            var response = new SaveResultViewModel();
+            try
+            {
+                var meetingAction = GetRepository<ReportAction>().Get(mai => mai.Id == id).FirstOrDefault();
+                meetingAction.Status = status;
+                GetRepository<ReportAction>().Save(meetingAction);
+                response.Success = true;
+            }
+            catch (DbUpdateException ex)
+            {
+                response.ExceptionMessage = ex.Message;
+            }
+
+            return Json(response, JsonRequestBehavior.AllowGet);
+        }
+
         /// Delete a Meeting Action Item
         /// </summary>
         /// <param name="viewModel">View model containing the Meeting Action Item Id to delete</param>
