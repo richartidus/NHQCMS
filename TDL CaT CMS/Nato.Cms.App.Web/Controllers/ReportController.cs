@@ -229,27 +229,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// Given an Agenda Item, check if all the child elements have been deleted, and if so
         /// mark the Agenda Item as deleted.
         /// </summary>
-        /// <param name="id">
+        /// <param name="reportAgendaId">
         /// The Id of the Agenda Item
         /// </param>
-        private void ShouldAgendaItemBeDeleted(int id)
+        private void ShouldAgendaItemBeDeleted(int reportAgendaId)
         {
-            var actions =
-                GetRepository<ReportAction>().Get(ra => ra.ReportAgendaItemId == id).Where(ra => ra.IsDeleted == false);
-            var meetingActionItems =
-                GetRepository<RecordActionItem>()
-                    .Get(mai => mai.ReportAgendaItem.Id == id)
-                    .Where(mai => mai.Status != RecordActionItemStatus.ToBeRevisited);
-            var reportAgendaItem = GetRepository<ReportAgendaItem>().Get(rai => rai.Id == id).FirstOrDefault();
-            if (actions.Count() == 0 && meetingActionItems.Count() == 0)
-            {
-                MarkAgenaItemAsStrikedThrough(id, true);
-            }
-            else
-            {
-                MarkAgenaItemAsStrikedThrough(id, false);
-            }
-
+            var reportAgendaItem = GetRepository<ReportAgendaItem>().Get(reportAgendaId);
+            MarkAgenaItemAsStrikedThrough(reportAgendaId, reportAgendaItem.AllDiscussed);
             ShouldSectionHeaderBeDeleted(reportAgendaItem.ReportSectionHeaderId);
         }
 
