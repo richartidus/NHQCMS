@@ -11,18 +11,19 @@ namespace Nato.Cms.Domain.Models.Enums
         /// <summary>
         /// <see cref="BaseActionItem"/> that has not been discussed.
         /// </summary>
-        [Display(Name = "Not Discussed")]
+        [Display(Name = "Open")]
         NotDiscussed = 1,
 
         /// <summary>
         /// <see cref="BaseActionItem"/> that has been discussed.
         /// </summary>
+        [Display(Name = "Closed")]
         Discussed = 2,
 
         /// <summary>
         /// <see cref="BaseActionItem"/> that is to be revisited.
         /// </summary>
-        [Display(Name = "To Be Revisited")]
+        [Display(Name = "Revisit")]
         ToBeRevisited = 3
     }
 }
