@@ -95,6 +95,7 @@ else
         // Post the data to the server, and re-enable the dropdowns on success.
         $.post('@Url.Action("UpdateRecordActionItemStatus")', postData).done(function () {
             $('.recordActionItemStatusDropdown').removeAttr('disabled');
+            getPreview();
         }).fail(function () {
             // Something went wrong with the post, show an error so the user isn't left wondering.
             alert('Update failed. The page may need to be refreshed.');
