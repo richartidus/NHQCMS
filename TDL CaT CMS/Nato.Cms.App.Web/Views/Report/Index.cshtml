@@ -486,6 +486,17 @@
 <!--             Contains all the JavaScript for manipulating the DOM and AJAX            -->
 <!------------------------------------------------------------------------------------------>
 <script>
+
+    function getPreview() {
+        var data = {
+            id: '@Model.MeetingId'
+        };
+
+        $.get('@Url.Action("GetRecordOfMeetingDocumentPartial", "MeetingDocument")', data, function (response) {
+            $('#previewWindow').empty().append(response);
+        });
+    };
+
     (function () {
         /* ==================================================================================
          * General setup.
@@ -516,16 +527,6 @@
                 $("#reportSectionHeaderException").append(response.ExceptionMessage);
             };
 
-        };
-
-        function getPreview() {
-            var data = {
-                id: '@Model.MeetingId'
-            };
-
-            $.get('@Url.Action("GetRecordOfMeetingDocumentPartial", "MeetingDocument")', data, function (response) {
-                $('#previewWindow').empty().append(response);
-            });
         };
 
         /* ==================================================================================
