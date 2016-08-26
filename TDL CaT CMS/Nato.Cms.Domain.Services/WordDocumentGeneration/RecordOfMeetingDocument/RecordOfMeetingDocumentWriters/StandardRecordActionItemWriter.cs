@@ -36,7 +36,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
             returnValue.Add(
                 CreateParagraph(
-                    meetingActionItem.Status == RecordActionItemStatus.ToBeRevisited,
+                    meetingActionItem.Discussed,
                     meetingActionItem.IsInitialRaising));
 
             return returnValue;

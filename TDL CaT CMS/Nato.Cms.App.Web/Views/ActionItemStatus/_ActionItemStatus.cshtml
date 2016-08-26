@@ -28,7 +28,7 @@ else
                 <th class="col-md-1">Deadline</th>
                 <th class="col-md-3">Responses Received</th>
                 <th class="col-md-1">Action</th>
-                <th class="col-md-1">Status</th>
+                <th class="col-md-1">State</th>
             </tr>
             </thead>
         </table>
@@ -161,13 +161,13 @@ else
                     </td>
 
 
-                    @if (actionItem.Status == RecordActionItemStatus.NotDiscussed)
+                    @if (actionItem.State == RecordActionItemState.Open)
                     {
                         <td class="col-md-1 text-center warning">
                             <strong class="alert-warning">Open</strong>
                         </td>
                     }
-                    else if(actionItem.Status == RecordActionItemStatus.Discussed)
+                    else if(actionItem.State == RecordActionItemState.Closed)
                     {
                         <td class="col-md-1 text-center success">
                             <strong class="alert-success">Closed</strong>

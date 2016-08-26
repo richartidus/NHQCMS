@@ -68,9 +68,9 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         public bool CanRespond { get; set; }
 
         /// <summary>
-        /// Gets or sets the status of the item.
+        /// Gets or sets the state of the item.
         /// </summary>
-        public RecordActionItemStatus Status { get; set; }
+        public RecordActionItemState State { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="Meeting"/> the item was originally raised at.

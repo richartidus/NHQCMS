@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
             Assert.AreEqual(domainModel.Action, viewModel.Action);
             Assert.AreEqual(domainModel.Deadline.ToString(), viewModel.Deadline);
             Assert.AreEqual(domainModel.SilentProcedure, viewModel.SilentProcedure);
-            Assert.AreEqual(domainModel.Status, viewModel.Status);
+            Assert.AreEqual(domainModel.State, viewModel.State);
             Assert.AreEqual(domainModel.MeetingRaisedAt.Id, viewModel.MeetingRaisedAtId);
         }
 
@@ -267,7 +267,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 
             // Create an action item and set it to closed (this marks it as not accepting responses).
             var closedActionItem = RecordActionItemModels.GetValidRecordActionItem();
-            closedActionItem.Status = RecordActionItemStatus.Discussed;
+            closedActionItem.State = RecordActionItemState.Closed;
 
             var viewModel = builder
                 .SetCurrentUser(UserModels.GetValidUser())

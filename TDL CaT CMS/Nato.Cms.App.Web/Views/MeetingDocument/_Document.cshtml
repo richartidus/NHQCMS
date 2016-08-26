@@ -196,7 +196,7 @@
                     {
                         foreach (var actionItem in agendaItem.RecordActionItems)
                         {
-                            if (actionItem.Status == RecordActionItemStatus.ToBeRevisited)
+                            if (actionItem.Discussed)
                             {
                                 if (actionItem.IsInitialRaising)
                                 {
