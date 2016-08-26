@@ -252,16 +252,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Return a boolean value as to whether the action has an open meeting
-        /// </summary>
-        /// <param name="item">Meeting Action Item to check whether an open meeting exists</param>
-        /// <returns>Boolean value as to wehther the Action has an open meeting</returns>
-        private bool ActionHasOpenMeeting(RecordActionItem item)
-        {
-            return item.Meeting.Status == MeetingStatus.Open;
-        }
-
-        /// <summary>
         /// Contains a list of all Action Items for the given meeting and any other data related to the Meeting Action Item Status List view.
         /// </summary>
         /// <param name="actionItemsForMeeting">The list of Action Items.</param>
@@ -486,26 +476,6 @@ namespace Nato.Cms.App.Web.Controllers
                 .Select(m => m.Group)
                 .FirstOrDefault();
             return group;
-        }
-
-        /// <summary>
-        /// Return a boolean value as to whether the action is currently open
-        /// </summary>
-        /// <param name="item">Action to determine whether is open</param>
-        /// <returns>Boolean value as to whether the action is currently open</returns>
-        private bool IsActionOpen(RecordActionItem item)
-        {
-            return item.Status == RecordActionItemStatus.NotDiscussed;
-        }
-
-        /// <summary>
-        /// Return a boolean value as to whether the deadline for the Meeting Action Item is before the current date and time
-        /// </summary>
-        /// <param name="item">Item to determine whether the deadline is before the current date</param>
-        /// <returns>Boolean value as to whether the deadline for the Meeting Action Item is before the current date and time</returns>
-        private bool IsBeforeDeadline(RecordActionItem item)
-        {
-            return item.Deadline >= DateTime.UtcNow;
         }
 
         /// <summary>
