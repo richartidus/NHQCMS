@@ -8,6 +8,7 @@ using Nato.Cms.App.Web.Models.ActionItemStatusList;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.PermissionService;
@@ -266,7 +267,7 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItemStatus
 
             // Create an action item and set it to closed (this marks it as not accepting responses).
             var closedActionItem = RecordActionItemModels.GetValidRecordActionItem();
-            closedActionItem.Status = Domain.Models.Enums.ActionItemStatus.Discussed;
+            closedActionItem.Status = RecordActionItemStatus.Discussed;
 
             var viewModel = builder
                 .SetCurrentUser(UserModels.GetValidUser())

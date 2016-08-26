@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// Gets or sets the new status for the <see cref="RecordActionItem"/>.
         /// </summary>
         [Required]
-        [EnumDataType(typeof(ActionItemStatus))]
-        public ActionItemStatus Status { get; set; }
+        [EnumDataType(typeof(RecordActionItemStatus))]
+        public RecordActionItemStatus Status { get; set; }
     }
 }

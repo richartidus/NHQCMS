@@ -30,7 +30,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
             // Act and Assert
             try
             {
-                service.UpdateStatus(null, ActionItemStatus.Discussed);
+                service.UpdateStatus(null, RecordActionItemStatus.Discussed);
                 Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
             }
             catch (ArgumentNullException exception)
@@ -57,10 +57,10 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
             var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
 
             // Act
-            service.UpdateStatus(recordActionItem, ActionItemStatus.ToBeRevisited);
+            service.UpdateStatus(recordActionItem, RecordActionItemStatus.ToBeRevisited);
 
             // Assert
-            Assert.AreEqual(ActionItemStatus.ToBeRevisited, updatedDomainObject.Status);
+            Assert.AreEqual(RecordActionItemStatus.ToBeRevisited, updatedDomainObject.Status);
         }
     }
 }

@@ -63,8 +63,8 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets or sets the status of the item.
         /// </summary>
-        public ActionItemStatus Status { get; set; }
-            = ActionItemStatus.NotDiscussed;
+        public RecordActionItemStatus Status { get; set; }
+            = RecordActionItemStatus.NotDiscussed;
 
         /// <summary>
         /// Gets or sets the <see cref="RecordActionItemState"/> of the item.
@@ -95,7 +95,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         ///     3) Associated <see cref="Meeting"/> is open.
         /// </remarks>
         public bool AcceptingResponses =>
-            Status == ActionItemStatus.NotDiscussed
+            Status == RecordActionItemStatus.NotDiscussed
             && Deadline >= DateTimeOffset.UtcNow
             && Meeting.Status == MeetingStatus.Open;
 

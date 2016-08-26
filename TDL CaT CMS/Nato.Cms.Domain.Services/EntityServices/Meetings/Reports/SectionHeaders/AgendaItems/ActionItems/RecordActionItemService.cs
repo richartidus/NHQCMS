@@ -24,7 +24,7 @@ namespace Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeader
         /// </summary>
         /// <param name="recordActionItem">The item to update.</param>
         /// <param name="newStatus">The new status for the item.</param>
-        public void UpdateStatus(RecordActionItem recordActionItem, ActionItemStatus newStatus)
+        public void UpdateStatus(RecordActionItem recordActionItem, RecordActionItemStatus newStatus)
         {
             if (recordActionItem == null)
             {

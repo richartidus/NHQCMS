@@ -1,6 +1,4 @@
-﻿using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
-
-namespace Nato.Cms.Domain.Models.Enums
+﻿namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 {
     /// <summary>
     /// Represents the state of an <see cref="RecordActionItem"/> within the context of a <see cref="Report"/>.

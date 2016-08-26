@@ -70,7 +70,7 @@ namespace Nato.Cms.App.Web.Models.ActionItemStatusList
         /// <summary>
         /// Gets or sets the status of the item.
         /// </summary>
-        public Domain.Models.Enums.ActionItemStatus Status { get; set; }
+        public RecordActionItemStatus Status { get; set; }
 
         /// <summary>
         /// Gets or sets the ID of the <see cref="Meeting"/> the item was originally raised at.

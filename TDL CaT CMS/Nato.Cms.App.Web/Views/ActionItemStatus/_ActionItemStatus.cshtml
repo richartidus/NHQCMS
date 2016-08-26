@@ -1,4 +1,5 @@
 ﻿@using Nato.Cms.Domain.Models.Enums
+@using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 @model Nato.Cms.App.Web.Models.ActionItemListViewModel
 @if (Model == null)
 {
@@ -160,13 +161,13 @@ else
                     </td>
 
 
-                    @if (actionItem.Status == ActionItemStatus.NotDiscussed)
+                    @if (actionItem.Status == RecordActionItemStatus.NotDiscussed)
                     {
                         <td class="col-md-1 text-center warning">
                             <strong class="alert-warning">Open</strong>
                         </td>
                     }
-                    else if(actionItem.Status == ActionItemStatus.Discussed)
+                    else if(actionItem.Status == RecordActionItemStatus.Discussed)
                     {
                         <td class="col-md-1 text-center success">
                             <strong class="alert-success">Closed</strong>

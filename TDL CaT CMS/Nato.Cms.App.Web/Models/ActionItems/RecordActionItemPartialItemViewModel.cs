@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// <summary>
         /// Gets the current status of the item.
         /// </summary>
-        public ActionItemStatus Status { get; private set; }
+        public RecordActionItemStatus Status { get; private set; }
 
         /// <summary>
         /// Gets the current state of the item.

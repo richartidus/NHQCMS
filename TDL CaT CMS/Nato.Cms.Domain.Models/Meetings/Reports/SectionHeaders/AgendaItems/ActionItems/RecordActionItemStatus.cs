@@ -1,12 +1,11 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
-namespace Nato.Cms.Domain.Models.Enums
+namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 {
     /// <summary>
-    /// Status for an <see cref="BaseActionItem"/>.
+    /// Status for an <see cref="RecordActionItem"/>.
     /// </summary>
-    public enum ActionItemStatus
+    public enum RecordActionItemStatus
     {
         /// <summary>
         /// <see cref="BaseActionItem"/> that has not been discussed.

@@ -106,7 +106,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
-        /// Ensures that <see cref="RecordActionItem.Status"/> defaults to <see cref="ActionItemStatus.NotDiscussed"/>
+        /// Ensures that <see cref="RecordActionItem.Status"/> defaults to <see cref="RecordActionItemStatus.NotDiscussed"/>
         /// for a new item.
         /// </summary>
         [TestMethod]
@@ -114,7 +114,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         {
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
 
-            Assert.AreEqual(ActionItemStatus.NotDiscussed, actionItem.Status);
+            Assert.AreEqual(RecordActionItemStatus.NotDiscussed, actionItem.Status);
         }
 
         /// <summary>
@@ -123,7 +123,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         [TestMethod]
         public void Status_Valid_Stores()
         {
-            const ActionItemStatus expectedStatus = ActionItemStatus.Discussed;
+            const RecordActionItemStatus expectedStatus = RecordActionItemStatus.Discussed;
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
 
             actionItem.Status = expectedStatus;
@@ -297,7 +297,7 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
             // Ensure the action item is in a state where it can accept responses (not discussed, before deadline and
             // has open meeting).
-            actionItemMock.Status = ActionItemStatus.NotDiscussed;
+            actionItemMock.Status = RecordActionItemStatus.NotDiscussed;
             actionItemMock.Deadline = DateTimeOffset.UtcNow.AddDays(1);
 
             // Assert returns correct value.
@@ -306,14 +306,14 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
         /// <summary>
         /// Ensures <see cref="RecordActionItem.AcceptingResponses"/> returns false if
-        /// <see cref="RecordActionItem.Status"/> is not <see cref="ActionItemStatus.NotDiscussed"/>.
+        /// <see cref="RecordActionItem.Status"/> is not <see cref="RecordActionItemStatus.NotDiscussed"/>.
         /// </summary>
         [TestMethod]
         public void AcceptingResponses_NotNotDiscussed_False()
         {
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
 
-            actionItem.Status = ActionItemStatus.Discussed;
+            actionItem.Status = RecordActionItemStatus.Discussed;
 
             Assert.IsFalse(actionItem.AcceptingResponses);
         }
