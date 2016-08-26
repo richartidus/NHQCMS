@@ -52,7 +52,7 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// <summary>
         /// Gets the deadline for the item.
         /// </summary>
-        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy HH:mm:ss} +00:00")]
+        [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy HH:mm:ss}Z")]
         public DateTimeOffset Deadline { get; private set; }
 
         /// <summary>
