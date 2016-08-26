@@ -519,9 +519,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var targetGroup = recordActionItem.Meeting.Group;
             var hasPermission = CurrentUserHasGroupPermission(targetGroup, Permission.MeetingsActionItemResponse);
-            return hasPermission && IsActionOpen(recordActionItem) && IsBeforeDeadline(recordActionItem)
-                   && UserNationCanView(recordActionItem)
-                   && ActionHasOpenMeeting(recordActionItem);
+            return recordActionItem.AcceptingResponses
+                && hasPermission
+                && UserNationCanView(recordActionItem);
         }
 
         /// <summary>
