@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -204,6 +205,202 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
         }
 
         /// <summary>
+        /// Ensures <see cref="BaseActionItem.IncludeAllActionees"/> removes all explicitly included actionees from
+        /// <see cref="BaseActionItem.ExplicitlyIncludedActioneesStorage"/> when set to true.
+        /// </summary>
+        [TestMethod]
+        public void IncludeAllActionees_True_ClearsIncludedActionees()
+        {
+            // Get an action item to test against.
+            var actionItem = GetDerivedBaseActionItem();
+
+            // Add an explicitly included actionee to the item. This actionee should be removed when
+            // IncludeAllActionees is changed to true.
+            actionItem.ExplictlyIncludeActionee(NationModels.GetValidNation());
+
+            // Change the property to true.
+            actionItem.IncludeAllActionees = true;
+
+            // Assert that the explicitly included actionees are cleared.
+            Assert.IsFalse(actionItem.ExplicitlyIncludedActioneesStorage.Any());
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> correctly exempts the provided actionee when
+        /// the actionee is not currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> or
+        /// <see cref="BaseActionItem.SelfExemptedActionees"/>.
+        /// </summary>
+        [TestMethod]
+        public void SelfExemptActionee_NonExisting_Exempts()
+        {
+            // Gets the action item to run the test on along with the actionee that will be exempt later.
+            var actionItem = GetDerivedBaseActionItem();
+            var actioneeBeingExempted = NationModels.GetValidNation();
+
+            // Set property to an empty list to ensure actionee is not already in the list.
+            actionItem.SelfExemptedActionees = new List<DocumentOwner>();
+
+            // Exempt the actionee.
+            actionItem.SelfExemptActionee(actioneeBeingExempted);
+
+            // Assert that the actionee appears in the exempt list.
+            CollectionAssert.Contains(actionItem.SelfExemptedActionees.ToList(), actioneeBeingExempted);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> correctly exempts the provided actionee when
+        /// the actionee is currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/>.
+        /// </summary>
+        [TestMethod]
+        public void SelfExemptActionee_CurrentlyIncluded_Exempts()
+        {
+            // Gets the action item to run the test on along with the actionee that will be exempt later.
+            var actionItem = GetDerivedBaseActionItem();
+            var actioneeBeingExempted = NationModels.GetValidNation();
+
+            // Add the actionee to be exempted to the included list.
+            actionItem.ExplictlyIncludeActionee(actioneeBeingExempted);
+
+            // Exempt the actionee.
+            actionItem.SelfExemptActionee(actioneeBeingExempted);
+
+            // Assert that the actionee only appears in the exempt list.
+            CollectionAssert.Contains(actionItem.SelfExemptedActionees.ToList(), actioneeBeingExempted);
+            CollectionAssert.DoesNotContain(actionItem.ExplicitlyIncludedActionees.ToList(), actioneeBeingExempted);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> does nothing if the actionee has already
+        /// self-exempted.
+        /// </summary>
+        [TestMethod]
+        public void SelfExemptActionee_AlreadyExempt_DoesNotDuplicate()
+        {
+            // Gets the action item to run the test on along with the actionee that will be exempt later.
+            var actionItem = GetDerivedBaseActionItem();
+            var actioneeBeingExempted = NationModels.GetValidNation();
+
+            // Add the actionee to be exempted to the exempt list.
+            actionItem.SelfExemptActionee(actioneeBeingExempted);
+
+            // Exempt the exempted actionee.
+            actionItem.SelfExemptActionee(actioneeBeingExempted);
+
+            // Assert that the actionee is only in exempt list once.
+            var alreadyExemptActionee = actionItem.SelfExemptedActionees.Single(actionee =>
+                actionee.Id == actioneeBeingExempted.Id);
+            Assert.AreEqual(actioneeBeingExempted, alreadyExemptActionee);
+
+            // Assert that the actionee only appears in the exempt list.
+            CollectionAssert.DoesNotContain(actionItem.ExplicitlyIncludedActionees.ToList(), actioneeBeingExempted);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="BaseActionItem.SelfExemptActionee"/> throws if a null actionee is provided.
+        /// </summary>
+        [TestMethod]
+        public void SelfExemptActionee_Null_Throws()
+        {
+            var actionItem = GetDerivedBaseActionItem();
+
+            try
+            {
+                actionItem.SelfExemptActionee(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("actionee", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="BaseActionItem.ExplictlyIncludeActionee"/> correctly includes the provided
+        /// actionee when the actionee is not currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> or
+        /// <see cref="BaseActionItem.SelfExemptedActionees"/>.
+        /// </summary>
+        [TestMethod]
+        public void ExplicitlyIncludedActionee_NonExisting_Includes()
+        {
+            // Gets the action item to run the test on along with the actionee that will be included later.
+            var actionItem = GetDerivedBaseActionItem();
+            var actioneeBeingIncluded = NationModels.GetValidNation();
+
+            // Include the actionee.
+            actionItem.ExplictlyIncludeActionee(actioneeBeingIncluded);
+
+            // Assert that the actionee only appears in the included list.
+            CollectionAssert.Contains(actionItem.ExplicitlyIncludedActionees.ToList(), actioneeBeingIncluded);
+            CollectionAssert.DoesNotContain(actionItem.SelfExemptedActionees.ToList(), actioneeBeingIncluded);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="BaseActionItem.ExplictlyIncludeActionee"/> does nothing if the actionee is
+        /// already included.
+        /// </summary>
+        [TestMethod]
+        public void ExplicitlyIncludeActionee_AlreadyIncluded_DoesNotDuplicate()
+        {
+            // Gets the action item to run the test on along with the actionee that will be included later.
+            var actionItem = GetDerivedBaseActionItem();
+            var actioneeBeingIncluded = NationModels.GetValidNation();
+
+            // Add the actionee to be included to the included list.
+            actionItem.ExplictlyIncludeActionee(actioneeBeingIncluded);
+
+            // Include the included actionee.
+            actionItem.ExplictlyIncludeActionee(actioneeBeingIncluded);
+
+            // Assert that the actionee is only in included list once.
+            var alreadyIncludedActionee = actionItem.ExplicitlyIncludedActionees.Single(actionee =>
+                actionee.Id == actioneeBeingIncluded.Id);
+            Assert.AreEqual(actioneeBeingIncluded, alreadyIncludedActionee);
+
+            // Assert that the actionee only appears in the included list.
+            CollectionAssert.DoesNotContain(actionItem.SelfExemptedActionees.ToList(), actioneeBeingIncluded);
+        }
+
+        /// <summary>
+        /// Ensures that <see cref="BaseActionItem.ExplictlyIncludeActionee"/> throws if a null actionee is provided.
+        /// </summary>
+        [TestMethod]
+        public void ExplicitlyIncludeActionee_Null_Throws()
+        {
+            var actionItem = GetDerivedBaseActionItem();
+
+            try
+            {
+                actionItem.ExplictlyIncludeActionee(null);
+                Assert.Fail($"{nameof(ArgumentNullException)} not thrown.");
+            }
+            catch (ArgumentNullException exception)
+            {
+                Assert.AreEqual("actionee", exception.ParamName);
+            }
+        }
+
+        /// <summary>
+        /// Ensures <see cref="BaseActionItem.ExplictlyIncludeActionee"/> throws if
+        /// <see cref="BaseActionItem.IncludeAllActionees"/> is true.
+        /// </summary>
+        [TestMethod]
+        public void ExplicitlyIncludeActionee_IncludeAllActioneesTrue_Throws()
+        {
+            var actionItem = GetDerivedBaseActionItem();
+            actionItem.IncludeAllActionees = true;
+
+            try
+            {
+                actionItem.ExplictlyIncludeActionee(NationModels.GetValidNation());
+                Assert.Fail($"{nameof(IncludesAllActioneesException)} not thrown.");
+            }
+            catch (IncludesAllActioneesException exception)
+            {
+                Assert.IsInstanceOfType(exception, typeof(IncludesAllActioneesException));
+            }
+        }
+
+        /// <summary>
         /// Gets a <see cref="BaseActionItem"/> derived using Moq for testing the abstract class.
         /// </summary>
         /// <returns>Derived <see cref="BaseActionItem"/>.</returns>
@@ -212,7 +409,6 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var baseActionItemMock = new Mock<BaseActionItem>();
 
             // Set up virtual properties so they are not null and can be changed.
-            baseActionItemMock.SetupProperty(baseActionItem => baseActionItem.IncludeAllActionees);
             baseActionItemMock.SetupProperty(
                 baseActionItem => baseActionItem.ExplicitlyIncludedActioneesStorage,
                 new List<DocumentOwner>());

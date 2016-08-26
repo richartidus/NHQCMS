@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
@@ -20,6 +21,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         private DateTimeOffset _deadline;
 
         /// <summary>
+        /// Member variable for <see cref="IncludeAllActionees"/>.
+        /// </summary>
+        private bool _includeAllActionees;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="BaseActionItem"/> class.
         /// </summary>
         /// <param name="id">Database ID for the Action Item.</param>
@@ -37,8 +43,7 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         }
 
         /// <summary>
-        /// Gets or sets the number of this item within the <see cref="Report"/> of the <see cref="Meeting"/> the item
-        /// was raised at.
+        /// Gets or sets the number of this item within the <see cref="Report"/> of the <see cref="MeetingRaisedAt"/>.
         /// </summary>
         public int Number { get; set; }
 
@@ -108,7 +113,26 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// <summary>
         /// Gets or sets a value indicating whether all actionees are included.
         /// </summary>
-        public virtual bool IncludeAllActionees { get; set; }
+        public bool IncludeAllActionees
+        {
+            get
+            {
+                return _includeAllActionees;
+            }
+
+            set
+            {
+                if (_includeAllActionees == false
+                    && value)
+                {
+                    // If currently false and changing to true, remove the explicitly included actionees since they
+                    // will now be included via this property.
+                    RemoveAllExplicitlyIncludedActionees();
+                }
+
+                _includeAllActionees = value;
+            }
+        }
 
         /// <summary>
         /// Gets or sets a list of actionees (<see cref="DocumentOwner"/>) which have self-exempted from this item.
@@ -164,5 +188,73 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// item is a copy of an item from an earlier item.
         /// </remarks>
         public bool IsInitialRaising => Meeting.Id == MeetingRaisedAt.Id;
+
+        /// <summary>
+        /// Self-exempts the passed actionee (<see cref="DocumentOwner"/>) from the item.
+        /// </summary>
+        /// <param name="actionee">Actionee that is self-exempting.</param>
+        /// <remarks>
+        /// If actionee is currently in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/> they will be removed.
+        /// </remarks>
+        public void SelfExemptActionee(DocumentOwner actionee)
+        {
+            if (actionee == null)
+            {
+                throw new ArgumentNullException(nameof(actionee));
+            }
+
+            // Check if actionee is currently included. Remove if they are.
+            if (IncludeAllActionees == false && ExplicitlyIncludedActionees.Contains(actionee))
+            {
+                RemoveExplicitlyIncludedActionee(actionee);
+            }
+
+            // Only exempt if not already exempt.
+            if (SelfExemptedActionees.Contains(actionee) == false)
+            {
+                SelfExemptedActionees.Add(actionee);
+            }
+        }
+
+        /// <summary>
+        /// Includes the passed actionee (<see cref="DocumentOwner"/>) in the item.
+        /// </summary>
+        /// <param name="actionee">Actionee to include.</param>
+        /// <remarks>
+        /// If actionee is currently in <see cref="BaseActionItem.SelfExemptedActionees"/> they will be removed.
+        /// </remarks>
+        public void ExplictlyIncludeActionee(DocumentOwner actionee)
+        {
+            if (actionee == null)
+            {
+                throw new ArgumentNullException(nameof(actionee));
+            }
+
+            // Only include if not already explicitly included.
+            if (ExplicitlyIncludedActionees.Contains(actionee) == false)
+            {
+                ExplicitlyIncludedActioneesStorage.Add(actionee);
+            }
+        }
+
+        /// <summary>
+        /// Removes an actionee from <see cref="BaseActionItem.ExplicitlyIncludedActionees"/>.
+        /// </summary>
+        /// <param name="actionee">The actionee to remove.</param>
+        public void RemoveExplicitlyIncludedActionee(DocumentOwner actionee)
+        {
+            ExplicitlyIncludedActioneesStorage.Remove(actionee);
+        }
+
+        /// <summary>
+        /// Removes all actionees in <see cref="BaseActionItem.ExplicitlyIncludedActionees"/>.
+        /// </summary>
+        private void RemoveAllExplicitlyIncludedActionees()
+        {
+            foreach (var explicitlyIncludedActionee in ExplicitlyIncludedActionees.ToList())
+            {
+                RemoveExplicitlyIncludedActionee(explicitlyIncludedActionee);
+            }
+        }
     }
 }
