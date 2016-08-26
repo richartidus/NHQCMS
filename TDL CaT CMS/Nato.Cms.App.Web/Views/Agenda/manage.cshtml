@@ -206,7 +206,7 @@
                 $.each(response, function(key, value) {
                         console.log(value);
                         var template = $("#actionItemsTemplate").clone().html();
-                        var description = value.MeetingNumber + "/" + value.ActionItemNumber + " " + value.ActionDescription;
+                        var description = value.FormattedNumber + " " + value.ActionDescription;
                         var silentProcedure = "No";
                         if (value.SilenceProcedure) {
                             silentProcedure = "Yes";
