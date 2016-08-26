@@ -209,6 +209,7 @@
     <Compile Include="Models\ActionItems\BaseRecordActionItemViewModel.cs" />
     <Compile Include="Models\ActionItems\UpdateRecordActionItemDomainModelBuilder.cs" />
     <Compile Include="Models\ActionItems\NewRecordActionItemDomainModelBuilder.cs" />
+    <Compile Include="Models\ActionItems\UpdateRecordActionItemStatusViewModel.cs" />
     <Compile Include="Models\ActionItems\UpdateRecordActionItemViewModelBuilder.cs" />
     <Compile Include="Models\ActionItems\UpdateRecordActionItemViewModel.cs" />
     <Compile Include="Models\CollaborationHistoryViewModel.cs" />

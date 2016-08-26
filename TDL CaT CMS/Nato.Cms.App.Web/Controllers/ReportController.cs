@@ -209,6 +209,23 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request to update the <see cref="RecordActionItem.Status"/> of an existing
+        /// <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item and status to update.</param>
+        /// <returns>Empty view with 200 status code on success.</returns>
+        [HttpPost]
+        [ValidateAjaxAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", GroupIdSource.BaseActionItemId)]
+        public EmptyResult UpdateRecordActionItemStatus(UpdateRecordActionItemStatusViewModel viewModel)
+        {
+            var recordActionItem = _recordActionItemService.Get(viewModel.Id);
+            _recordActionItemService.UpdateStatus(recordActionItem, viewModel.Status);
+
+            return new EmptyResult();
+        }
+
+        /// <summary>
         /// Given an Agenda Item, check if all the child elements have been deleted, and if so
         /// mark the Agenda Item as deleted.
         /// </summary>

@@ -122,6 +122,7 @@
     <Compile Include="EntityServices\CommunityServiceTests.cs" />
     <Compile Include="EntityServices\GroupServiceTests.cs" />
     <Compile Include="EntityServices\LogServiceTests.cs" />
+    <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemServiceTests.cs" />
     <Compile Include="EntityServices\MilitaryServiceServiceTests.cs" />
     <Compile Include="EntityServices\NatoRankTitleServiceTests.cs" />
     <Compile Include="MvcUrlServiceTests.cs" />
