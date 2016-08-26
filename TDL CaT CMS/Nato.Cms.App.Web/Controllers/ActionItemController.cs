@@ -140,7 +140,7 @@ namespace Nato.Cms.App.Web.Controllers
                 MeetingId = meetingActionItem.Meeting.Id,
                 ActionItemNumber = meetingActionItem.Number,
                 ActionDescription = meetingActionItem.Action,
-                Deadline = Convert.ToDateTime(meetingActionItem.Deadline).ToShortDateString(),
+                Deadline = meetingActionItem.Deadline.ToString(),
                 Nations = CreateNationsViewModel(meetingActionItem),
                 SilenceProcedure = meetingActionItem.SilentProcedure,
                 FormattedNumber = meetingActionItem.FormattedNumber
