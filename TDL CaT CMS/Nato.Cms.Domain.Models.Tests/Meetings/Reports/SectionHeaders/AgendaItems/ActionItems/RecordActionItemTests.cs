@@ -374,5 +374,59 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
                 Assert.IsInstanceOfType(exception, typeof(IncludesAllActioneesException));
             }
         }
+
+        /// <summary>
+        /// Ensures <see cref="RecordActionItem.Discussed"/> returns true when <see cref="RecordActionItem.Status"/>
+        /// is set to <see cref="RecordActionItemStatus.Discussed"/>.
+        /// </summary>
+        [TestMethod]
+        public void Discussed_Discussed_True()
+        {
+            // Arrange.
+            var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
+
+            // Act.
+            recordActionItem.Status = RecordActionItemStatus.Discussed;
+            var actual = recordActionItem.Discussed;
+
+            // Assert.
+            Assert.IsTrue(actual);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="RecordActionItem.Discussed"/> returns false when <see cref="RecordActionItem.Status"/>
+        /// is set to <see cref="RecordActionItemStatus.NotDiscussed"/>.
+        /// </summary>
+        [TestMethod]
+        public void Discussed_NotDiscussed_False()
+        {
+            // Arrange.
+            var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
+
+            // Act.
+            recordActionItem.Status = RecordActionItemStatus.NotDiscussed;
+            var actual = recordActionItem.Discussed;
+
+            // Assert.
+            Assert.IsFalse(actual);
+        }
+
+        /// <summary>
+        /// Ensures <see cref="RecordActionItem.Discussed"/> returns false when <see cref="RecordActionItem.Status"/>
+        /// is set to <see cref="RecordActionItemStatus.ToBeRevisited"/>.
+        /// </summary>
+        [TestMethod]
+        public void Discussed_ToBeRevisited_False()
+        {
+            // Arrange.
+            var recordActionItem = RecordActionItemModels.GetValidRecordActionItem();
+
+            // Act.
+            recordActionItem.Status = RecordActionItemStatus.ToBeRevisited;
+            var actual = recordActionItem.Discussed;
+
+            // Assert.
+            Assert.IsFalse(actual);
+        }
     }
 }

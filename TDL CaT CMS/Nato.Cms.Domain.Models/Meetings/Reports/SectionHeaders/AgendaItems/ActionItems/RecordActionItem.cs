@@ -100,6 +100,11 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
             && Meeting.Status == MeetingStatus.Open;
 
         /// <summary>
+        /// Gets a value indicating whether item has been discussed.
+        /// </summary>
+        public bool Discussed => Status == RecordActionItemStatus.Discussed;
+
+        /// <summary>
         /// Self-exempts the passed actionee (<see cref="DocumentOwner"/>) from the item.
         /// </summary>
         /// <param name="actionee">Actionee that is self-exempting.</param>

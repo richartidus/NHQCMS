@@ -18,6 +18,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeader
             return new ReportAgendaItem(id)
             {
                 Report_Section_Header = ReportSectionHeaderModels.GetValidReportSectionHeader(),
+                ReportActions = new List<ReportAction>(),
                 RecordActionItems = new List<RecordActionItem>()
             };
         }

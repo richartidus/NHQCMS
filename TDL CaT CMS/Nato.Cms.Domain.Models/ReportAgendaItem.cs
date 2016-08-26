@@ -121,6 +121,14 @@ namespace Nato.Cms.Domain.Models
         public virtual ICollection<RecordActionItem> RecordActionItems { get; set; }
 
         /// <summary>
+        /// Gets a value indicating whether all <see cref="ReportAction"/>s and <see cref="RecordActionItem"/>s have
+        /// been discussed.
+        /// </summary>
+        public bool AllDiscussed =>
+            (ReportActions.Any(reportAction => reportAction.Discussed == false) ||
+             RecordActionItems.Any(recordActionItem => recordActionItem.Discussed == false)) == false;
+
+        /// <summary>
         /// Gets the next <see cref="BaseActionItem.Number"/> for a new item being added to
         /// <see cref="RecordActionItem"/>.
         /// </summary>
