@@ -90,12 +90,12 @@ namespace Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.Act
         /// - This only checks if the item itself can accept responses. It does not check if the user performing the
         ///   action has permission to respond.
         /// - An action item is accepting responses if:
-        ///     1) <see cref="Status"/> is open.
+        ///     1) <see cref="State"/> is open.
         ///     2) <see cref="BaseActionItem.Deadline"/> has not passed.
         ///     3) Associated <see cref="Meeting"/> is open.
         /// </remarks>
         public bool AcceptingResponses =>
-            Status == RecordActionItemStatus.NotDiscussed
+            State == RecordActionItemState.Open
             && Deadline >= DateTimeOffset.UtcNow
             && Meeting.Status == MeetingStatus.Open;
 

@@ -306,14 +306,14 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
 
         /// <summary>
         /// Ensures <see cref="RecordActionItem.AcceptingResponses"/> returns false if
-        /// <see cref="RecordActionItem.Status"/> is not <see cref="RecordActionItemStatus.NotDiscussed"/>.
+        /// <see cref="RecordActionItem.State"/> is <see cref="RecordActionItemState.Closed"/>.
         /// </summary>
         [TestMethod]
-        public void AcceptingResponses_NotNotDiscussed_False()
+        public void AcceptingResponses_Closed_False()
         {
             var actionItem = RecordActionItemModels.GetValidRecordActionItem();
 
-            actionItem.Status = RecordActionItemStatus.Discussed;
+            actionItem.State = RecordActionItemState.Closed;
 
             Assert.IsFalse(actionItem.AcceptingResponses);
         }
