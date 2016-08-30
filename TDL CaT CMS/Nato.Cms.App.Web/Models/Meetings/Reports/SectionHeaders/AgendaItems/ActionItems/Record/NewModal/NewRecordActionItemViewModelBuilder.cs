@@ -7,7 +7,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 
-namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
+namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal
 {
     /// <summary>
     /// Builder to populate a <see cref="NewRecordActionItemViewModel"/>.

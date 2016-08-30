@@ -3,32 +3,30 @@ using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
-namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
+namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.PanelPartial
 {
     /// <summary>
-    /// View model for an individual <see cref="RecordActionItem"/> within a
-    /// <see cref="RecordActionItemPartialViewModel"/>.
+    /// View model for an individual <see cref="AgendaActionItem"/> within a
+    /// <see cref="AgendaActionItemPartialViewModel"/>.
     /// </summary>
-    public class RecordActionItemPartialItemViewModel
+    public class AgendaActionItemPartialItemViewModel
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="RecordActionItemPartialItemViewModel"/> class.
+        /// Initializes a new instance of the <see cref="AgendaActionItemPartialItemViewModel"/> class.
         /// </summary>
-        /// <param name="recordActionItem">Item the view model will represent.</param>
-        public RecordActionItemPartialItemViewModel(RecordActionItem recordActionItem)
+        /// <param name="agendaActionItem">Item the view model will represent.</param>
+        public AgendaActionItemPartialItemViewModel(AgendaActionItem agendaActionItem)
         {
-            if (recordActionItem == null)
+            if (agendaActionItem == null)
             {
-                throw new ArgumentNullException(nameof(recordActionItem));
+                throw new ArgumentNullException(nameof(agendaActionItem));
             }
 
-            Id = recordActionItem.Id;
-            FormattedNumber = recordActionItem.FormattedNumber;
-            Action = recordActionItem.Action;
-            Deadline = recordActionItem.Deadline;
-            SilentProcedure = recordActionItem.SilentProcedure;
-            Status = recordActionItem.Status;
-            State = recordActionItem.State;
+            Id = agendaActionItem.Id;
+            FormattedNumber = agendaActionItem.FormattedNumber;
+            Action = agendaActionItem.Action;
+            Deadline = agendaActionItem.Deadline;
+            SilentProcedure = agendaActionItem.SilentProcedure;
         }
 
         /// <summary>
@@ -59,15 +57,5 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         /// </summary>
         [DisplayName("Silent Procedure")]
         public bool SilentProcedure { get; private set; }
-
-        /// <summary>
-        /// Gets the current status of the item.
-        /// </summary>
-        public RecordActionItemStatus Status { get; private set; }
-
-        /// <summary>
-        /// Gets the current state of the item.
-        /// </summary>
-        public RecordActionItemState State { get; private set; }
     }
 }

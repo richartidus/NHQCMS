@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
-namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
+namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.UpdateModal
 {
     /// <summary>
     /// View model for updating an existing <see cref="RecordActionItem"/>.
