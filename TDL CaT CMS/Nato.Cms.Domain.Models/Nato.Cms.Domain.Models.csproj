@@ -74,6 +74,7 @@
     <Compile Include="Enums\Statuses.cs" />
     <Compile Include="Enums\SubStatuses.cs" />
     <Compile Include="Exceptions\IncludesAllActioneesException.cs" />
+    <Compile Include="Exceptions\ModelInvalidException.cs" />
     <Compile Include="Extensions\RevisionStatusExtensions.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItem.cs" />
     <Compile Include="Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItem.cs" />
@@ -163,7 +164,6 @@
     <Compile Include="NTDLIP\DataLinkImplementationPriority.cs" />
     <Compile Include="NTDLIP\DataLinkImplementationStatus.cs" />
     <Compile Include="NTDLIP\Service.cs" />
-    <Compile Include="NatoWorkingStructureEntity.cs" />
     <Compile Include="DocumentOwner.cs" />
     <Compile Include="FileType.cs" />
     <Compile Include="GroupType.cs" />
@@ -210,9 +210,6 @@
       <Project>{FC8F83C4-443B-4665-ACB8-935B1066E8AA}</Project>
       <Name>Nato.Cms.SharePoint</Name>
     </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <Analyzer Include="..\packages\StyleCop.Analyzers.1.0.0\analyzers\dotnet\cs\Newtonsoft.Json.dll" />

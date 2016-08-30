@@ -20,7 +20,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
             HasRequired(agency => agency.SeniorNatoBody);
             Property(agency => agency.Name)
                 .IsRequired()
-                .HasMaxLength(NatoWorkingStructureEntity.NameMaxLength)
+                .HasMaxLength(NatoAgency.NameMaxLength)
                 .HasColumnAnnotation(
                     "Index",
                     new IndexAnnotation(new IndexAttribute("unique_Name") { IsUnique = true }));

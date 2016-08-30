@@ -38,7 +38,7 @@ namespace Nato.Cms.App.Web.Models
         /// Gets or sets the name of the <see cref="SupportStaff"/>.
         /// </summary>
         [Required]
-        [MaxLength(NatoWorkingStructureEntity.NameMaxLength, ErrorMessage = "Name cannot exceed {1} characters.")]
+        [MaxLength(DocumentOwner.NameMaxLength, ErrorMessage = "Name cannot exceed {1} characters.")]
         [RegularExpression(
             SupportStaff.NameCharactersRegex,
             ErrorMessage = "Name can only contain letters, numbers, spaces, /, - and &.")]

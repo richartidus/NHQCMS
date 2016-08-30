@@ -1,10 +1,9 @@
-﻿using System.ComponentModel;
+﻿using System.Collections.Generic;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using System.Web.Mvc;
 using Nato.Cms.Domain.Models;
-using System.Collections.Generic;
 
-namespace Nato.Cms.App.Web.Models
+namespace Nato.Cms.App.Web.Models.Nations
 {
     /// <summary>
     /// Represents a simplified model of the Nation domain object for use between controller and view
@@ -12,12 +11,19 @@ namespace Nato.Cms.App.Web.Models
     public class NationViewModel
     {
         /// <summary>
-        /// Database Id of the Nation
+        /// Initializes a new instance of the <see cref="NationViewModel"/> class.
+        /// </summary>
+        public NationViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the database Id of the Nation
         /// </summary>
         public int Id { get; set; }
 
         /// <summary>
-        /// Name of the Nation
+        /// Gets or sets the name of the Nation
         /// </summary>
         [Required]
         [RegularExpression(
@@ -26,7 +32,7 @@ namespace Nato.Cms.App.Web.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// Abbreviation of the nation
+        /// Gets or sets the abbreviation of the nation
         /// </summary>
         [Required]
         [StringLength(
@@ -39,7 +45,7 @@ namespace Nato.Cms.App.Web.Models
         public string Abbreviation { get; set; }
 
         /// <summary>
-        /// Short Abbreviation of the nation
+        /// Gets or sets the short Abbreviation of the nation
         /// </summary>
         [Required]
         [DisplayName("Short Abbreviation")]
@@ -53,7 +59,7 @@ namespace Nato.Cms.App.Web.Models
         public string ShortAbbreviation { get; set; }
 
         /// <summary>
-        /// The <see cref="Community"/> entities that the <see cref="Nation"/> is part of.
+        /// Gets or sets the <see cref="Community"/> entities that the <see cref="Nation"/> is part of.
         /// </summary>
         public IEnumerable<CheckableListTableViewModel> Communities { get; set; }
 
@@ -62,10 +68,5 @@ namespace Nato.Cms.App.Web.Models
         /// </summary>
         [DisplayName("Communities")]
         public IEnumerable<string> CommunityNames { get; set; }
-
-        /// <summary>
-        /// Status of the Archive entry for the Nation in the database.
-        /// </summary>
-        public bool IsArchived { get; set; }
     }
 }

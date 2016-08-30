@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace Nato.Cms.Domain.Services.Exceptions
+namespace Nato.Cms.Domain.Models.Exceptions
 {
     /// <summary>
     /// An exception representing when a model is in an incorrect state.
@@ -26,6 +26,19 @@ namespace Nato.Cms.Domain.Services.Exceptions
             : base(message)
         {
             ModelErrors = modelErrors;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ModelInvalidException"/> class.
+        /// </summary>
+        /// <param name="key">The key of the model error.</param>
+        /// <param name="value">The value of the model error message.</param>
+        public ModelInvalidException(string key, string value)
+        {
+            ModelErrors = new Dictionary<string, string>()
+            {
+                { key, value }
+            };
         }
 
         /// <summary>

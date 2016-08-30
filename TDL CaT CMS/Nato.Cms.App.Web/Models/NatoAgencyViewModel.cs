@@ -13,7 +13,7 @@ namespace Nato.Cms.App.Web.Models
         public int Id { get; set; }
 
         [Required]
-        [MaxLength(NatoWorkingStructureEntity.NameMaxLength)]
+        [MaxLength(NatoAgency.NameMaxLength)]
         public string Name { get; set; }
 
         [Required]
