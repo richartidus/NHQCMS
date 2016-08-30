@@ -225,6 +225,9 @@
     <Compile Include="Models\McmDocumentViewModel.cs" />
     <Compile Include="Models\MilitaryServiceViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsChangeProposalViewModel.cs" />
+    <Compile Include="Models\Nations\NationDomainModelBuilder.cs" />
+    <Compile Include="Models\Nations\NationViewModel.cs" />
+    <Compile Include="Models\Nations\NationViewModelBuilder.cs" />
     <Compile Include="Models\NavBarNotificationsViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsCommentSheetViewModel.cs" />
     <Compile Include="Models\MySubmissions\MySubmissionsDocumentViewModelBase.cs" />
@@ -814,7 +817,6 @@
     <Compile Include="Models\Meetings\MeetingListViewModel.cs" />
     <Compile Include="Models\Meetings\MeetingViewModel.cs" />
     <Compile Include="Models\MovementHistoryViewModel.cs" />
-    <Compile Include="Models\NationViewModel.cs" />
     <Compile Include="Models\PendingAccountsViewModel.cs" />
     <Compile Include="Models\PendingAccountActionViewModel.cs" />
     <Compile Include="Models\NatoRankTitleViewModel.cs" />
@@ -891,6 +893,8 @@
     <Content Include="Views\MilitaryService\Archived.cshtml" />
     <Content Include="Views\MilitaryService\Reinstate.cshtml" />
     <Content Include="Views\User\CheckUserStatus.cshtml" />
+    <Content Include="Views\Nation\Archived.cshtml" />
+    <Content Include="Views\Nation\Reinstate.cshtml" />
     <Content Include="Views\NatoRankTitle\Archived.cshtml" />
     <Content Include="Views\NatoRankTitle\Reinstate.cshtml" />
   </ItemGroup>

@@ -15,7 +15,7 @@ namespace Nato.Cms.Domain.Models.Tests
             : base(
                 new DocumentOwnerSpecification<SupportStaff>()
                 {
-                    NatoWorkingStructureExampleFactoryMethod = () => new SupportStaff("CaP/2 Nav/Ident Support Staff", "CP2"),
+                    ExampleFactoryMethod = () => new SupportStaff("CaP/2 Nav/Ident Support Staff", "CP2"),
                     ValidNameExamples =
                         new[]
                         {

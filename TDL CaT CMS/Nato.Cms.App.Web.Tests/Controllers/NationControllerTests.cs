@@ -7,6 +7,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.App.Web.Controllers;
 using Nato.Cms.App.Web.Models;
+using Nato.Cms.App.Web.Models.Nations;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
@@ -119,7 +120,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             {
                 Abbreviation = "GBR",
                 ShortAbbreviation = "UK",
-                Name = "United Kingdom",
+                Name = "Test Nation",
                 Communities = new List<CheckableListTableViewModel>()
                 {
                     new CheckableListTableViewModel()
@@ -176,7 +177,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 nato
             };
 
-            mockNationRepo.Setup(m => m.Get(true)).Returns(
+            mockNationRepo.Setup(m => m.Get(false)).Returns(
                     new List<Nation>()
                     {
                         new Nation("United States") { Abbreviation = "USA", ShortAbbreviation = "US", Communities = communities },
@@ -195,22 +196,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var model = view.Model as IEnumerable<NationViewModel>;
             Assert.IsNotNull(model);
             Assert.AreEqual(7, model.Count());
-        }
-
-        /// <summary>
-        /// Test to ensure if a nation does not exist that update action returns bad request status code
-        /// </summary>
-        [TestMethod]
-        public void UpdatingNationNotExistRequest()
-        {
-            var mockNationRepo = new Mock<GenericRepository<Nation>>();
-            mockNationRepo.Setup(repo => repo.Get(It.IsAny<int>())).Throws<EntityNotFoundException>();
-            mockRepositoryFacade.RegisterMockRepository(mockNationRepo.Object);
-            var controller = NewNationController(mockRepositoryFacade.Object);
-            var httpStatusErrorResult = controller.Update(1) as HttpStatusCodeResult;
-
-            Assert.IsNotNull(httpStatusErrorResult);
-            Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
         }
 
         /// <summary>
@@ -360,6 +345,9 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = NewNationController(mockRepositoryFacade.Object);
             var viewModel = new NationViewModel()
             {
+                Name = "Test Name",
+                Abbreviation = "TES",
+                ShortAbbreviation = "SA",
                 Communities = new List<CheckableListTableViewModel>()
                 {
                     new CheckableListTableViewModel(),
@@ -382,6 +370,10 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var controller = NewNationController(mockRepositoryFacade.Object);
             var viewModel = new NationViewModel()
             {
+                Id = 1,
+                Name = "Test Nation",
+                Abbreviation = "TES",
+                ShortAbbreviation = "TS",
                 Communities = new List<CheckableListTableViewModel>()
                 {
                     new CheckableListTableViewModel(),

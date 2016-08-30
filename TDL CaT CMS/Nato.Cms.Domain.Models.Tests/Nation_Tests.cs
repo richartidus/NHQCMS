@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.Domain.Models.Tests.MockModels;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -19,7 +20,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 (
                 new DocumentOwnerSpecification<Nation>()
                 {
-                    NatoWorkingStructureExampleFactoryMethod = () => new Nation("Portugal"),
+                    ExampleFactoryMethod = () => new Nation("Portugal"),
                     ValidNameExamples =
                         new[] { "United States", "United Kingdom", "Germany", "France", "The United States Of America" },
                     InvalidNameExamples =
@@ -83,7 +84,7 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var invalidShortAbbreviations = new[] { "U", "K", "GBR", "USA" };
             var nation = new Nation("Test");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException, string>(
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ModelInvalidException, string>(
                 nation,
                 invalidShortAbbreviations,
                 x => nation.ShortAbbreviation);
@@ -97,7 +98,7 @@ namespace Nato.Cms.Domain.Models.Tests
         {
             var invalidShortAbbreviations = new[] { "U!", " K", "uk", "uK", "1K" };
             var nation = new Nation("Test");
-            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ArgumentException, string>(
+            TestHelpers.AssignInvalidValuesToProperty_TestHelper<Nation, ModelInvalidException, string>(
                 nation,
                 invalidShortAbbreviations,
                 x => x.ShortAbbreviation);

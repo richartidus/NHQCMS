@@ -1,0 +1,108 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using Nato.Cms.App.Web.Helpers;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
+
+namespace Nato.Cms.App.Web.Models.Nations
+{
+    /// <summary>
+    /// Builder for constructing a <see cref="NationViewModel"/>.
+    /// </summary>
+    public class NationViewModelBuilder
+    {
+        /// <summary>
+        /// Unit of work for access to the database.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
+
+        /// <summary>
+        /// The nation that will construct the view model.
+        /// </summary>
+        private Nation _nation;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NationViewModelBuilder"/> class.
+        /// </summary>
+        /// <param name="unitOfWork">Unit of work for access to the database.</param>
+        public NationViewModelBuilder(UnitOfWork unitOfWork)
+        {
+            if (unitOfWork == null)
+            {
+                throw new ArgumentNullException(nameof(unitOfWork), $"The unit of work cannot be null.");
+            }
+
+            _unitOfWork = unitOfWork;
+        }
+
+        /// <summary>
+        /// Set the <see cref="Nation"/> model.
+        /// </summary>
+        /// <param name="nation">The model to set.</param>
+        /// <returns>The builder, with the <see cref="Nation"/> model set.</returns>
+        public NationViewModelBuilder WithDomainModel(Nation nation)
+        {
+            _nation = nation;
+
+            return this;
+        }
+
+        /// <summary>
+        /// Construct a new <see cref="NationViewModel"/> from the values provided.
+        /// </summary>
+        /// <returns>View model constructed from the values provided.</returns>
+        public NationViewModel Build()
+        {
+            var viewModel = new NationViewModel();
+
+            // If the domain model has not been provided, construct a new model.
+            if (_nation == null)
+            {
+                viewModel.Communities = GetCommunitiesList();
+            }
+            else
+            {
+                viewModel.Id = _nation.Id;
+                viewModel.Abbreviation = _nation.Abbreviation;
+                viewModel.Name = _nation.Name;
+                viewModel.ShortAbbreviation = _nation.ShortAbbreviation;
+                viewModel.Communities = GetCommunitiesForExistingNation();
+                viewModel.CommunityNames = _nation.Communities.Select(community => community.Name);
+            }
+
+            return viewModel;
+        }
+
+        /// <summary>
+        /// Retrieve the list of all communities for a view model.
+        /// </summary>
+        /// <returns>List of communities for a view model, derived from a domain model.</returns>
+        private IEnumerable<CheckableListTableViewModel> GetCommunitiesList()
+        {
+            var communities = _unitOfWork.GetRepository<Community>().Get();
+            var checkedListTable = CheckableListTableHelpers.EntitiesToCheckableList(communities, community => community.Name);
+
+            return checkedListTable;
+        }
+
+        /// <summary>
+        /// Retrieve the list of all <see cref="Community"/>s for a view model, setting the <see cref="CheckableListTableViewModel.Checked"/>
+        /// to true if necessary.
+        /// </summary>
+        /// <returns>List of all <see cref="Community"/>s for a view model, containing checked elements.</returns>
+        private IEnumerable<CheckableListTableViewModel> GetCommunitiesForExistingNation()
+        {
+            var checkedListTable = GetCommunitiesList();
+            foreach (var checkedListItem in checkedListTable)
+            {
+                if (_nation.Communities.Any(community => community.Id == checkedListItem.Id))
+                {
+                    checkedListItem.Checked = true;
+                }
+            }
+
+            return checkedListTable;
+        }
+    }
+}

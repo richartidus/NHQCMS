@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Interfaces;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.Exceptions;
 using Nato.Cms.Common;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 
 namespace Nato.Cms.App.Web.Helpers
 {

@@ -1,7 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Validators;
 
 namespace Nato.Cms.Domain.Models
@@ -27,7 +27,7 @@ namespace Nato.Cms.Domain.Models
         public const ushort ShortAbbreviationLength = 2;
 
         /// <summary>
-        /// Regular expression to validate <see cref="NatoWorkingStructureEntity.Name"/>.
+        /// Regular expression to validate <see cref="DocumentOwner.Name"/>.
         /// </summary>
         private const string NameCharactersRegex = "^[a-zA-Z ]+$";
 
@@ -81,7 +81,9 @@ namespace Nato.Cms.Domain.Models
                     AbbreviationValidRegex);
                 if (!abbreviationValidator.Validate(value))
                 {
-                    throw new ArgumentException(nameof(ShortAbbreviation));
+                    throw new ModelInvalidException(
+                        nameof(ShortAbbreviation),
+                        $"Incorrect Short Abbreviation format.");
                 }
 
                 _shortAbbreviation = value;
@@ -107,7 +109,7 @@ namespace Nato.Cms.Domain.Models
         public bool IsNatoNation => Communities.Any(community => community.IsNatoCommunity);
 
         /// <summary>
-        /// Gets the regex to check for a valid <see cref="NatoWorkingStructureEntity.Name"/>.
+        /// Gets the regex to check for a valid <see cref="DocumentOwner.Name"/>.
         /// </summary>
         protected override string NameValidRegex => NameCharactersRegex;
 
@@ -137,7 +139,7 @@ namespace Nato.Cms.Domain.Models
         }
 
         /// <summary>
-        /// Returns <see cref="NatoWorkingStructureEntity.Name"/>.
+        /// Returns <see cref="DocumentOwner.Name"/>.
         /// </summary>
         /// <returns>The name of the <see cref="Nation"/>.</returns>
         public override string ToString()

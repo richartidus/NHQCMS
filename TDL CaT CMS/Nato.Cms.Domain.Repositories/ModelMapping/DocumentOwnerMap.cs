@@ -22,7 +22,7 @@ namespace Nato.Cms.Domain.Repositories.ModelMapping
                 .HasColumnAnnotation(
                     "Index",
                     new IndexAnnotation(new IndexAttribute("unique_name") { IsUnique = true }))
-                .HasMaxLength(NatoWorkingStructureEntity.NameMaxLength);
+                .HasMaxLength(DocumentOwner.NameMaxLength);
 
             Property(entity => entity.Abbreviation)
                 .IsRequired()
