@@ -918,6 +918,7 @@ namespace Nato.Cms.App.Web.Controllers
                     Position = agendaItem.Position,
                     ReportReferences = PopulateReferences(agendaReferences).ToList(),
                     ReportActions = PopulateActions(agendaActions).ToList(),
+                    RecordActionItems = ConvertToRecordActionItems(agendaItem.AgendaActionItems),
                     AddToNextAgenda = true,
                     AgendaItemId = agendaItem.Id,
                 };
@@ -926,6 +927,48 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return reportAgendaItems;
+        }
+
+        /// <summary>
+        /// Converts <see cref="AgendaActionItem"/>s to <see cref="RecordActionItem"/>s.
+        /// </summary>
+        /// <param name="agendaActionItems">The items to convert from.</param>
+        /// <returns>Converted items.</returns>
+        private ICollection<RecordActionItem> ConvertToRecordActionItems(IEnumerable<AgendaActionItem> agendaActionItems)
+        {
+            var convertedRecordActionItems = new List<RecordActionItem>();
+
+            foreach (var agendaActionItem in agendaActionItems)
+            {
+                var convertedRecordActionItem = new RecordActionItem
+                {
+                    Number = agendaActionItem.Number,
+                    Action = agendaActionItem.Action,
+                    Deadline = agendaActionItem.Deadline,
+                    SilentProcedure = agendaActionItem.SilentProcedure,
+                    IncludeAllActionees = agendaActionItem.IncludeAllActionees,
+                    MeetingRaisedAt = agendaActionItem.MeetingRaisedAt
+                };
+
+                // Copy any explicitly included actionees if include all is false.
+                if (agendaActionItem.IncludeAllActionees == false)
+                {
+                    foreach (var explicitlyIncludedActionee in agendaActionItem.ExplicitlyIncludedActionees)
+                    {
+                        convertedRecordActionItem.ExplictlyIncludeActionee(explicitlyIncludedActionee);
+                    }
+                }
+
+                // Copy self exempt actionees.
+                foreach (var selfExemptActionee in agendaActionItem.SelfExemptedActionees)
+                {
+                    convertedRecordActionItem.SelfExemptActionee(selfExemptActionee);
+                }
+
+                convertedRecordActionItems.Add(convertedRecordActionItem);
+            }
+
+            return convertedRecordActionItems;
         }
 
         private IEnumerable<ReportReference> PopulateReferences(IEnumerable<AgendaReferences> agendaReferences)
