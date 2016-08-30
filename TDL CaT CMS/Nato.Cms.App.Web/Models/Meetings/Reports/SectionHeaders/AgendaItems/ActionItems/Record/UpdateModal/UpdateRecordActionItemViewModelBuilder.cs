@@ -102,7 +102,7 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
         }
 
         /// <summary>
-        /// Populates <see cref="BaseRecordActionItemViewModel.Actionees"/>.
+        /// Populates <see cref="BaseActionItemViewModel.Actionees"/>.
         /// </summary>
         private void PopulateActionees()
         {
