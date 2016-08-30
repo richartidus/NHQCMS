@@ -130,17 +130,6 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult ActionPartial(int id)
         {
             var sectionHeaders = GetRepository<SectionHeader>().Get(s => s.Meeting.Id == id);
-
-            if (sectionHeaders != null)
-            {
-                sectionHeaders.ToList()
-                    .ForEach(
-                        section => section.AgendaItems.ToList()
-                            .ForEach(
-                                agendaItem => agendaItem.AgendActionItems = GetRepository<AgendaActionItem>()
-                                    .Get(m => m.AgendaItem.Id == agendaItem.Id).ToList()));
-            }
-
             return PartialView("_AgendaDocument", sectionHeaders);
         }
 
