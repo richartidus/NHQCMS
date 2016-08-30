@@ -1,23 +1,19 @@
 ﻿using System;
-using System.Linq;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
-using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
-namespace Nato.Cms.App.Web.Models.ActionItems
+namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems
 {
     /// <summary>
-    /// Builder to populate a <see cref="RecordActionItem"/> from a <see cref="NewRecordActionItemViewModel"/>.
+    /// Builder to populate a <see cref="RecordActionItem"/> from a <see cref="UpdateRecordActionItemViewModel"/>.
     /// </summary>
-    public class NewRecordActionItemDomainModelBuilder
+    public class UpdateRecordActionItemDomainModelBuilder
     {
-        /// <summary>
-        /// Service to use when working with <see cref="ReportAgendaItem"/> entities.
-        /// </summary>
-        private readonly ReportAgendaItemService _reportAgendaItemService;
+        private readonly RecordActionItemService _recordActionItemService;
 
         /// <summary>
         /// Service to use when working with <see cref="DocumentOwner"/> entities.
@@ -27,7 +23,7 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         /// <summary>
         /// View model to populate the domain model from.
         /// </summary>
-        private NewRecordActionItemViewModel _viewModel;
+        private UpdateRecordActionItemViewModel _viewModel;
 
         /// <summary>
         /// Domain model being built.
@@ -35,26 +31,26 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         private RecordActionItem _recordActionItem;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="NewRecordActionItemDomainModelBuilder"/> class.
+        /// Initializes a new instance of the <see cref="UpdateRecordActionItemDomainModelBuilder"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        public NewRecordActionItemDomainModelBuilder(UnitOfWork unitOfWork)
+        public UpdateRecordActionItemDomainModelBuilder(UnitOfWork unitOfWork)
         {
             if (unitOfWork == null)
             {
                 throw new ArgumentNullException(nameof(unitOfWork));
             }
 
-            _reportAgendaItemService = new ReportAgendaItemService(unitOfWork);
+            _recordActionItemService = new RecordActionItemService(unitOfWork);
             _documentOwnerService = new DocumentOwnerService(unitOfWork);
         }
 
         /// <summary>
         /// Sets the view model to populate from.
         /// </summary>
-        /// <param name="viewModel"><see cref="NewRecordActionItemViewModel"/> to populate from.</param>
+        /// <param name="viewModel"><see cref="UpdateRecordActionItemViewModel"/> to populate from.</param>
         /// <returns>This builder.</returns>
-        public NewRecordActionItemDomainModelBuilder SetViewModel(NewRecordActionItemViewModel viewModel)
+        public UpdateRecordActionItemDomainModelBuilder SetViewModel(UpdateRecordActionItemViewModel viewModel)
         {
             _viewModel = viewModel;
             return this;
@@ -68,10 +64,9 @@ namespace Nato.Cms.App.Web.Models.ActionItems
         {
             Validate();
 
-            _recordActionItem = new RecordActionItem();
+            _recordActionItem = _recordActionItemService.Get(_viewModel.Id);
 
             PopulateProperties();
-            PopulateAssociations();
             PopulateActionees();
 
             return _recordActionItem;
@@ -98,19 +93,7 @@ namespace Nato.Cms.App.Web.Models.ActionItems
             _recordActionItem.Action = _viewModel.Action;
             _recordActionItem.Deadline = _viewModel.Deadline.Value;
             _recordActionItem.SilentProcedure = _viewModel.SilentProcedure;
-        }
-
-        /// <summary>
-        /// Populates properties which associate the item with a <see cref="ReportAgendaItem"/> and
-        /// <see cref="Meeting"/>.
-        /// </summary>
-        private void PopulateAssociations()
-        {
-            var reportAgendaItemRaisedAgainst = _reportAgendaItemService.Get(_viewModel.ReportAgendaItemId);
-
-            _recordActionItem.ReportAgendaItem = reportAgendaItemRaisedAgainst;
-            _recordActionItem.MeetingRaisedAt = reportAgendaItemRaisedAgainst.Report_Section_Header.Report.Meeting;
-            _recordActionItem.Number = reportAgendaItemRaisedAgainst.GetNextRecordActionItemNumber();
+            _recordActionItem.State = _viewModel.State;
         }
 
         /// <summary>
@@ -123,22 +106,28 @@ namespace Nato.Cms.App.Web.Models.ActionItems
             // Only attempt to add explicitly included actionees when include all is false.
             if (_recordActionItem.IncludeAllActionees == false)
             {
-                AddExplicitlyIncludedActionees();
+                UpdateExplicitlyIncludedActionees();
             }
         }
 
         /// <summary>
         /// Populates entity with actionees that have been explicitly included.
         /// </summary>
-        private void AddExplicitlyIncludedActionees()
+        private void UpdateExplicitlyIncludedActionees()
         {
-            var checkedActioneeItems = _viewModel.Actionees.ExplicitlyIncludedActionees.Items
-                .Where(item => item.Checked);
+            var actioneeItems = _viewModel.Actionees.ExplicitlyIncludedActionees.Items;
 
-            foreach (var actioneeListViewModelItem in checkedActioneeItems)
+            foreach (var actioneeListViewModelItem in actioneeItems)
             {
                 var actionee = _documentOwnerService.Get(actioneeListViewModelItem.Value);
-                _recordActionItem.ExplictlyIncludeActionee(actionee);
+                if (actioneeListViewModelItem.Checked)
+                {
+                    _recordActionItem.ExplictlyIncludeActionee(actionee);
+                }
+                else
+                {
+                    _recordActionItem.RemoveExplicitlyIncludedActionee(actionee);
+                }
             }
         }
     }
