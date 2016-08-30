@@ -9,11 +9,11 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     public interface IDocumentService
     {
         /// <summary>
-        /// Return the user that currently has the revision checked out.
+        /// Gets the <see cref="User"/> that currently has the draft <see cref="Revision"/> checked out.
         /// </summary>
-        /// <param name="revision">Revision to determine the user that has it checked out.</param>
-        /// <returns>User that currently has the revision checked out.</returns>
-        User GetCheckedOutToUser(Revision revision);
+        /// <param name="revision"><see cref="Revision"/> to lookup.</param>
+        /// <returns><see cref="User"/> that currently has the draft <see cref="Revision"/> checked out.</returns>
+        User DraftCheckedOutTo(Revision revision);
 
         /// <summary>
         /// Retrieve the check out status for a revision.

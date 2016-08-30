@@ -114,7 +114,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     return new MySubmissionsChangeProposalViewModel(
                         changeProposal,
-                        _sharePointDocumentService.GetCheckedOutToUser(revision),
+                        _sharePointDocumentService.DraftCheckedOutTo(revision),
                         _sharePointDocumentService.GetDraftCheckOutStatus(revision));
                 });
 
@@ -149,7 +149,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                      return new MySubmissionsCommentSheetViewModel(
                          commentSheet,
-                         _sharePointDocumentService.GetCheckedOutToUser(revision),
+                         _sharePointDocumentService.DraftCheckedOutTo(revision),
                          _sharePointDocumentService.GetDraftCheckOutStatus(revision));
                  });
 
@@ -177,7 +177,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                     return new MySubmissionsPaperViewModel(
                         paper,
-                        _sharePointDocumentService.GetCheckedOutToUser(revision),
+                        _sharePointDocumentService.DraftCheckedOutTo(revision),
                         _sharePointDocumentService.GetDraftCheckOutStatus(revision));
                 });
 

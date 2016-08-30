@@ -186,7 +186,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
             {
-                var checkedOutUser = _sharePointDocumentService.GetCheckedOutToUser(Document.GetUnpublishedRevision());
+                var checkedOutUser = _sharePointDocumentService.DraftCheckedOutTo(Document.GetUnpublishedRevision());
                 draftViewModel.CheckedOutToCmsId = checkedOutUser.Id;
                 draftViewModel.CheckedOutTo = checkedOutUser.FullName;
             }
@@ -447,7 +447,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             var viewingUserHasCheckout = false;
 
-            var userCheckedOutTo = _sharePointDocumentService.GetCheckedOutToUser(Document.GetUnpublishedRevision());
+            var userCheckedOutTo = _sharePointDocumentService.DraftCheckedOutTo(Document.GetUnpublishedRevision());
             if (userCheckedOutTo != null)
             {
                 viewingUserHasCheckout = userCheckedOutTo.Id == User.Id;
