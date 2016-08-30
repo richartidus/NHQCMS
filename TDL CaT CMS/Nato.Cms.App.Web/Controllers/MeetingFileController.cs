@@ -106,10 +106,6 @@ namespace Nato.Cms.App.Web.Controllers
                 UnitOfWork);
             var meeting = GetRepository<Meeting>().Get(id);
             var changeProposals = movementRecordController.GetChangeProposalsForMovementRecord(meeting);
-            var documentSharePointConnector = new DocumentSharePointConnector(
-                GetSharePointContext(),
-                UnitOfWork,
-                Logger);
             foreach (var changeProposal in changeProposals)
             {
                 var revisionLocation = MeetingZipDirectoryStructure.SubmissionDirectory_SlDlcps;
@@ -123,7 +119,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var documentStream = documentSharePointConnector.GetRevisionStream(revision, revision.PublishedFile, GetCurrentUser());
+                        var documentStream = GetDocumentFromSharepoint(revision);
                         var agendaLocationInZip = string.Format(
                             @"{0}\{1}",
                             revisionLocation,
@@ -150,10 +146,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
-                            var documentStream = documentSharePointConnector.GetRevisionStream(
-                                revision,
-                                revision.PublishedFile,
-                                GetCurrentUser());
+                            var documentStream = GetDocumentFromSharepoint(revision);
                             var agendaLocationInZip = string.Format(
                                 @"{0}\{1}",
                                 MeetingZipDirectoryStructure.SubmissionDirectory_Dcs,
@@ -197,14 +190,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     string directory = FileLocationHelper.DetermineDocumentType(response, currentMeeting);
-                    var documentSharePointConnector = new DocumentSharePointConnector(
-                        GetSharePointContext(),
-                        UnitOfWork,
-                        Logger);
-                    var documentStream = documentSharePointConnector.GetRevisionStream(
-                        response.Revision,
-                        response.Revision.PublishedFile,
-                        GetCurrentUser());
+                    var documentStream = GetDocumentFromSharepoint(response.Revision);
 
                     var file = new FileStreamResult(documentStream, response.Revision.PublishedFile.Type.ContentType)
                     {
