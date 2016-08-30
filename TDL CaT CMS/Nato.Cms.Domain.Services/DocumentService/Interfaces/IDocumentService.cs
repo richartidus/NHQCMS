@@ -9,17 +9,17 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     public interface IDocumentService
     {
         /// <summary>
+        /// Gets the <see cref="DraftSharePointFileStatus"/> of the draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision"><see cref="Revision"/> to lookup.</param>
+        /// <returns>The <see cref="DraftSharePointFileStatus"/> of the draft <see cref="Revision"/></returns>
+        DraftSharePointFileStatus DraftCheckedOutStatus(Revision revision);
+
+        /// <summary>
         /// Gets the <see cref="User"/> that currently has the draft <see cref="Revision"/> checked out.
         /// </summary>
         /// <param name="revision"><see cref="Revision"/> to lookup.</param>
-        /// <returns><see cref="User"/> that currently has the draft <see cref="Revision"/> checked out.</returns>
+        /// <returns>The <see cref="User"/> that currently has the draft <see cref="Revision"/> checked out.</returns>
         User DraftCheckedOutTo(Revision revision);
-
-        /// <summary>
-        /// Retrieve the check out status for a revision.
-        /// </summary>
-        /// <param name="revision">The revision to retrieve the check out status for.</param>
-        /// <returns>Check status for</returns>
-        DraftSharePointFileStatus GetDraftCheckOutStatus(Revision revision);
     }
 }

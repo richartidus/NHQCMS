@@ -40,11 +40,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly SharePointWebService _sharePointWebService;
 
         /// <summary>
-        /// Document loader for loading SharePoint files.
-        /// </summary>
-        private readonly DocumentLoader _documentLoader;
-
-        /// <summary>
         /// Initializes a new instance of the <see cref="SharePointDocumentService"/> class.
         /// </summary>
         /// <param name="sharePointContext">Current SharePoint context.</param>
@@ -71,15 +66,49 @@ namespace Nato.Cms.Domain.Services.DocumentService
             _unitOfWork = unitOfWork;
             _logger = logger;
             _sharePointWebService = new SharePointWebService(_sharePointContext);
+        }
 
-            _documentLoader = new DocumentLoader(_sharePointContext, _unitOfWork, _logger);
+        /// <summary>
+        /// Gets the <see cref="DraftSharePointFileStatus"/> of the draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision"><see cref="Revision"/> to lookup.</param>
+        /// <returns>The <see cref="DraftSharePointFileStatus"/> of the draft <see cref="Revision"/></returns>
+        public DraftSharePointFileStatus DraftCheckedOutStatus(Revision revision)
+        {
+            var checkedOutStatus = DraftSharePointFileStatus.CheckedIn;
+
+            try
+            {
+                // Fetch the revision draft file from SharePoint.
+                var sharePointFile = GetDraftFile(revision);
+
+                // Check whether the file is checked out.
+                if (FileIsCheckedOut(sharePointFile))
+                {
+                    checkedOutStatus = DraftSharePointFileStatus.CheckedOut;
+                }
+            }
+            catch (ServerException exception)
+            {
+                // Ignore if the file could not be found, as it has not been checked in yet.
+                if (exception.ServerErrorCode == SharePointErrorCode.FileNotFound)
+                {
+                    checkedOutStatus = DraftSharePointFileStatus.FileNotFound;
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            return checkedOutStatus;
         }
 
         /// <summary>
         /// Gets the <see cref="CmsUser"/> that currently has the draft <see cref="Revision"/> checked out.
         /// </summary>
         /// <param name="revision"><see cref="Revision"/> to lookup.</param>
-        /// <returns><see cref="CmsUser"/> that currently has the draft <see cref="Revision"/> checked out.</returns>
+        /// <returns>The <see cref="CmsUser"/> that currently has the draft <see cref="Revision"/> checked out.</returns>
         public CmsUser DraftCheckedOutTo(Revision revision)
         {
             var user = default(CmsUser);
@@ -119,37 +148,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             return user;
-        }
-
-        /// <summary>
-        /// Retrieve the draft SharePoint file check out status for a revision.
-        /// </summary>
-        /// <param name="revision">Revision to retrieve file status for.</param>
-        /// <returns>The draft SharePoint file check out status for the provided revision.</returns>
-        public DraftSharePointFileStatus GetDraftCheckOutStatus(Revision revision)
-        {
-            var status = DraftSharePointFileStatus.CheckedIn;
-            try
-            {
-                var sharePointFile = _documentLoader.GetRevisionDraftSharePointFile(revision);
-                if (FileIsCheckedOut(sharePointFile))
-                {
-                    status = DraftSharePointFileStatus.CheckedOut;
-                }
-            }
-            catch (ServerException exception)
-            {
-                if (exception.ServerErrorCode == SharePointErrorCode.FileNotFound)
-                {
-                    status = DraftSharePointFileStatus.FileNotFound;
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
-            return status;
         }
 
         /// <summary>
