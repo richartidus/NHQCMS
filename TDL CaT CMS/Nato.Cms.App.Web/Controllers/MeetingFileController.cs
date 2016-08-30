@@ -372,16 +372,11 @@ namespace Nato.Cms.App.Web.Controllers
             var meeting = GetRepository<Meeting>().Get(m => m.Id == meetingId).FirstOrDefault();
             var meetingActionItems = GetActionItemsForMeeting(meetingId);
             var xmlDocument = GenerateXMLForActionList(meetingActionItems, meeting);
-            var documentSharePointConnector = new DocumentSharePointConnector(
-                GetSharePointContext(),
-                UnitOfWork,
-                Logger);
 
             AiStatusListWordDocument wordDoc = ActionItemDocumentFactory.GenerateStandardWordDocument(
                 xmlDocument,
                 meeting.Group,
                 meeting.Releasability.DisplayName,
-                documentSharePointConnector,
                 GetCurrentUser(),
                 unitOfWork,
                 withLinks);

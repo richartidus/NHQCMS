@@ -1,12 +1,10 @@
 ﻿using System.Xml.Linq;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.UserService;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
-using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
 {
@@ -20,7 +18,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
             XDocument actionItemReportXml,
             Group group,
             string releasability,
-            DocumentSharePointConnector sharePoint,
             User currentUser,
             UnitOfWork unitOfWork = default(UnitOfWork),
             bool withLinks = false)
@@ -33,7 +30,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem
                 refWriter,
                 resWriter,
                 unitOfWork,
-                sharePoint,
                 currentUser,
                 withLinks);
             AiStatusListWordDocument aiReport = new AiStatusListWordDocument(
