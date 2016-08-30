@@ -3,19 +3,23 @@ using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
-using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.DeleteModal;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.PanelPartial;
+using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Agenda.UpdateModal;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Constants;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems;
+using Nato.Cms.Domain.Services.EntityServices.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -28,12 +32,18 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly AgendaAgendaItemService _agendaAgendaItemService;
 
+        /// <summary>
+        /// Service to use when working with <see cref="AgendaActionItem"/> entities.
+        /// </summary>
+        private readonly AgendaActionItemService _agendaActionItemService;
+
         public AgendaController(
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
             _agendaAgendaItemService = new AgendaAgendaItemService(unitOfWork);
+            _agendaActionItemService = new AgendaActionItemService(unitOfWork);
         }
 
         /// <summary>
@@ -359,6 +369,83 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var viewModel = new AgendaActionItemPartialViewModel(_agendaAgendaItemService.Get(agendaAgendaItemId));
             return PartialView("_AgendaActionItemPanelPartial", viewModel);
+        }
+
+        /// <summary>
+        /// Gets the modal contents for updating an <see cref="AgendaActionItem"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="AgendaActionItem"/> to update.</param>
+        /// <returns>Modal contents with form to update an <see cref="AgendaActionItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.BaseActionItemId)]
+        public PartialViewResult UpdateAgendaActionItemModal(int id)
+        {
+            var viewModel = new UpdateAgendaActionItemViewModelBuilder(UnitOfWork)
+                .SetAgendaActionItem(_agendaActionItemService.Get(id))
+                .Build();
+
+            return PartialView("_UpdateAgendaActionItemModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to update an <see cref="AgendaActionItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to update.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", GroupIdSource.BaseActionItemId)]
+        public PartialViewResult UpdateAgendaActionItemModal(UpdateAgendaActionItemViewModel viewModel)
+        {
+            var result = default(PartialViewResult);
+
+            try
+            {
+                var updatingAgendaActionItem = new UpdateAgendaActionItemDomainModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                _agendaActionItemService.Save(updatingAgendaActionItem);
+            }
+            catch (ModelInvalidException exception)
+            {
+                viewModel = new UpdateAgendaActionItemViewModelBuilder(UnitOfWork)
+                    .SetViewModel(viewModel)
+                    .Build();
+                ModelState.AddModelErrors(exception.ModelErrors);
+
+                // Set HTTP response to Bad Request to allow handling on client side.
+                Response.StatusCode = 400;
+                result = PartialView("_UpdateAgendaActionItemModal", viewModel);
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Gets the modal contents for deleting an <see cref="AgendaActionItem"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="AgendaActionItem"/> to delete.</param>
+        /// <returns>Modal contents with form to delete an <see cref="AgendaActionItem"/>.</returns>
+        [HttpGet]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.BaseActionItemId)]
+        public PartialViewResult DeleteAgendaActionItemModal(int id)
+        {
+            var viewModel = new DeleteAgendaActionItemViewModel(_agendaActionItemService.Get(id));
+            return PartialView("_DeleteAgendaActionItemModal", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to delete an <see cref="AgendaActionItem"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the item to delete.</param>
+        /// <returns>200 on success, 400 and form view on model error.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "Id", GroupIdSource.BaseActionItemId)]
+        public PartialViewResult DeleteAgendaActionItemModal(DeleteAgendaActionItemViewModel viewModel)
+        {
+            _agendaActionItemService.Delete(_agendaActionItemService.Get(viewModel.Id));
+            return default(PartialViewResult);
         }
 
         /// <summary>

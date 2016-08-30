@@ -206,6 +206,10 @@
     <Compile Include="Controllers\DocumentReviewController.cs" />
     <Compile Include="Models\ActioneeInclusionViewModel.cs" />
     <Compile Include="Models\ActionItemListViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\DeleteModal\DeleteAgendaActionItemViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\UpdateModal\UpdateAgendaActionItemDomainModelBuilder.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\UpdateModal\UpdateAgendaActionItemViewModel.cs" />
+    <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\UpdateModal\UpdateAgendaActionItemViewModelBuilder.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\BaseActionItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\PanelPartial\AgendaActionItemPartialItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Agenda\PanelPartial\AgendaActionItemPartialViewModel.cs" />
@@ -300,6 +304,8 @@
     <Content Include="Views\Report\_RecordActionItemPanelPartial.cshtml" />
     <Content Include="Views\Report\_UpdateRecordActionItemModal.cshtml" />
     <Content Include="Views\Agenda\_AgendaActionItemPanelPartial.cshtml" />
+    <Content Include="Views\Agenda\_UpdateAgendaActionItemModal.cshtml" />
+    <Content Include="Views\Agenda\_DeleteAgendaActionItemModal.cshtml" />
     <None Include="Views\Shared\EditorTemplates\ActioneeViewModel.cshtml" />
     <Content Include="Content\bootstrap-datetimepicker.css" />
     <Content Include="Content\bootstrap-datetimepicker.min.css" />
