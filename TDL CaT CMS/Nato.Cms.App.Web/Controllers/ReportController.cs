@@ -160,13 +160,11 @@ namespace Nato.Cms.App.Web.Controllers
             return result;
         }
 
-        ///// <summary>
-        ///// Gets the modal contents for creating a new <see cref="RecordActionItem"/>.
-        ///// </summary>
-        ///// <param name="reportAgendaItemId">
-        ///// ID of the <see cref="ReportAgendaItem"/> to raise the <see cref="RecordActionItem"/> against.
-        ///// </param>
-        ///// <returns>Modal contents with form to create new <see cref="RecordActionItem"/>.</returns>
+        /// <summary>
+        /// Gets the modal contents for updating an existing <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="id">ID of the <see cref="RecordActionItem"/> to update.</param>
+        /// <returns>Modal contents with form to update an existing <see cref="RecordActionItem"/>.</returns>
         [HttpGet]
         [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.BaseActionItemId)]
         public PartialViewResult UpdateRecordActionItemModal(int id)
