@@ -116,7 +116,7 @@ namespace Nato.Cms.Domain.Models
         public AgendaItem AgendaItem { get; set; }
 
         /// <summary>
-        /// Gets or sets the list of <see cref="RecordActionItems"/> that belong to this agenda item.
+        /// Gets or sets the list of <see cref="RecordActionItem"/> that belong to this agenda item.
         /// </summary>
         public virtual ICollection<RecordActionItem> RecordActionItems { get; set; }
 
