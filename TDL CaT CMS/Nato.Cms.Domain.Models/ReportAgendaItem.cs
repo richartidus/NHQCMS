@@ -12,12 +12,6 @@ namespace Nato.Cms.Domain.Models
     public class ReportAgendaItem : DataStoreEntityBase
     {
         /// <summary>
-        /// <see cref="BaseActionItem.Number"/> to use for the first <see cref="RecordActionItem"/> added to
-        /// <see cref="RecordActionItems"/>.
-        /// </summary>
-        private const int StartingRecordActionItemNumber = 1;
-
-        /// <summary>
         /// Member variable for <see cref="Name"/>
         /// </summary>
         private string m_Name = string.Empty;
@@ -127,26 +121,5 @@ namespace Nato.Cms.Domain.Models
         public bool AllDiscussed =>
             (ReportActions.Any(reportAction => reportAction.Discussed == false) ||
              RecordActionItems.Any(recordActionItem => recordActionItem.Discussed == false)) == false;
-
-        /// <summary>
-        /// Gets the next <see cref="BaseActionItem.Number"/> for a new item being added to
-        /// <see cref="RecordActionItem"/>.
-        /// </summary>
-        /// <param name="meetingRaisingAt">The <see cref="Meeting"/> the item is being raised at.</param>
-        /// <returns>Number to use for a new <see cref="RecordActionItem"/>.</returns>
-        public int GetNextRecordActionItemNumber(Meeting meetingRaisingAt)
-        {
-            var nextActionItemNumber = StartingRecordActionItemNumber;
-            var itemsRaisedAtSameMeeting = RecordActionItems
-                .Where(recordActionItem => recordActionItem.MeetingRaisedAt.Id == meetingRaisingAt.Id)
-                .ToList();
-
-            if (itemsRaisedAtSameMeeting.Any())
-            {
-                nextActionItemNumber = itemsRaisedAtSameMeeting.Max(recordActionItem => recordActionItem.Number) + 1;
-            }
-
-            return nextActionItemNumber;
-        }
     }
 }

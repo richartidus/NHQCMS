@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports
+﻿using System.Collections.Generic;
+
+namespace Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports
 {
     /// <summary>
     /// Sample <see cref="Report"/> models for use in tests.
@@ -14,7 +16,8 @@
         {
             return new Report(id)
             {
-                Meeting = MeetingModels.GetValidMeeting()
+                Meeting = MeetingModels.GetValidMeeting(),
+                ReportSectionHeaders = new List<ReportSectionHeader>()
             };
         }
     }
