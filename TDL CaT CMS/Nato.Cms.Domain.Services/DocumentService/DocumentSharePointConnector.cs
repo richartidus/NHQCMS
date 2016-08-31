@@ -4,7 +4,9 @@ using System.Linq;
 using System.Threading;
 using System.Web;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
@@ -12,15 +14,13 @@ using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Services.SharePointServices;
+using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
+using CmsUser = Nato.Cms.Domain.Models.User;
 using File = Nato.Cms.Domain.Models.File;
 using Group = Nato.Cms.Domain.Models.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
-using Nato.Cms.Domain.Models.Extensions;
-using Nato.Cms.Domain.Services.SharePointServices;
-using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -216,25 +216,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return libraryList.RootFolder.Files;
         }
 
-        public void DraftDiscardCheckOut(Document document, CmsUser userDiscarding)
-        {
-            var revision = GetDraftRevision(document);
-            var file = GetDraftRevisionFile(revision);
-
-            m_context.Load(file);
-            m_context.ExecuteQuery();
-            m_logger.Trace("Discarding checkout on file: " + file.ServerRelativeUrl);
-
-            if (!FileIsCheckedOutToUser(file, userDiscarding))
-            {
-                throw new UnauthorizedAccessException(
-                    "File is not checked out to the user attempting to discard the check out.");
-            }
-
-            file.UndoCheckOut();
-            m_context.ExecuteQuery();
-        }
-
         private bool IsCollaboratorOriginator(Revision revision, CmsUser User)
         {
             var returnValue = false;
@@ -279,25 +260,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             file.UndoCheckOut();
             m_context.ExecuteQuery();
-        }
-
-        private bool FileIsCheckedOutToUser(SharePointFile file, CmsUser user)
-        {
-            var checkedOutToUser = false;
-
-            var checkedOutToSpUser = file.CheckedOutByUser;
-            m_context.Load(checkedOutToSpUser, spUser => spUser.UserId);
-            m_context.ExecuteQuery();
-
-            if (string.Equals(
-                checkedOutToSpUser.UserId.NameId,
-                user.Email,
-                StringComparison.CurrentCultureIgnoreCase))
-            {
-                checkedOutToUser = true;
-            }
-
-            return checkedOutToUser;
         }
 
         private Revision GetDraftRevision(Document document)

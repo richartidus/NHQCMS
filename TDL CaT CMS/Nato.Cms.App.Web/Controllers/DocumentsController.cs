@@ -21,6 +21,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
@@ -30,7 +31,6 @@ using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
-using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -376,11 +376,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var currentUser = GetCurrentUser();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(),
-                    UnitOfWork,
-                    Logger);
-                documentSharePointConnector.DraftDiscardCheckOut(documentDiscarding, GetCurrentUser());
+                _sharePointDocumentService.DraftCheckOutDiscard(documentDiscarding.GetUnpublishedRevision(), currentUser);
 
                 var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
                 notificationService.NotifyDraftCheckOutDiscarded(documentDiscarding, currentUser);

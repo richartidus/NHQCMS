@@ -1,5 +1,19 @@
 ﻿using Nato.Cms.Domain.Models;
 
+/**
+ * DraftCheckIn()
+ * DraftCheckOut()
+ * +DraftCheckOutDiscard()
+ * DraftCheckOutForceDiscard()
+ * +DraftCheckedOut()
+ * +DraftCheckedOutTo()
+ *
+ * DraftPublish()
+ *
+ * DraftFile()
+ * PublishedFile()
+ * OriginalPublishedFile()
+ */
 namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
 {
     /// <summary>
@@ -7,6 +21,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     /// </summary>
     public interface IDocumentService
     {
+        /// <summary>
+        /// Discards the check out of the draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to discard check out.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        void DraftCheckOutDiscard(Revision revision, User userPerformingAction);
+
         /// <summary>
         /// Gets whether the draft <see cref="Revision"/> is checked out.
         /// </summary>

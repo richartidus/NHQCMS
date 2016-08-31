@@ -68,6 +68,42 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Discards the check out of the draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to discard check out.</param>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        public void DraftCheckOutDiscard(Revision revision, CmsUser userPerformingAction)
+        {
+            try
+            {
+                // Fetch the revision draft file from SharePoint.
+                var sharePointFile = GetDraftFile(revision);
+
+                // Ensure that the user performing the action has the file checked out.
+                var checkedOutUser = GetFileCheckedOutUser(sharePointFile);
+                if (checkedOutUser == null || checkedOutUser.Id != userPerformingAction.Id)
+                {
+                    throw new UnauthorizedAccessException("File is not checked out to the user attempting to discard the check out.");
+                }
+
+                // Discard the check out.
+                FileCheckOutDiscard(sharePointFile);
+            }
+            catch (RevisionFileNotFoundException)
+            {
+                // Ignore.
+            }
+            catch (ServerException exception)
+            {
+                // Ignore if the file could not be found, as it has not been checked in yet.
+                if (exception.ServerErrorCode != SharePointErrorCode.FileNotFound)
+                {
+                    throw;
+                }
+            }
+        }
+
+        /// <summary>
         /// Gets whether the draft <see cref="Revision"/> is checked out.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
@@ -109,6 +145,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             return user;
+        }
+
+        /// <summary>
+        /// Discards the check out of the <see cref="SharePointFile"/>.
+        /// </summary>
+        /// <param name="file">The <see cref="SharePointFile"/> to discard check out.</param>
+        private void FileCheckOutDiscard(SharePointFile file)
+        {
+            file.UndoCheckOut();
+            _sharePointContext.ExecuteQuery();
         }
 
         /// <summary>
