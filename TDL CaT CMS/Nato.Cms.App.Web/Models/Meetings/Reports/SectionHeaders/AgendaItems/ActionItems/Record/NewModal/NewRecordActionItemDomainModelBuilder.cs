@@ -110,7 +110,8 @@ namespace Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.Ac
 
             _recordActionItem.ReportAgendaItem = reportAgendaItemRaisedAgainst;
             _recordActionItem.MeetingRaisedAt = reportAgendaItemRaisedAgainst.Report_Section_Header.Report.Meeting;
-            _recordActionItem.Number = reportAgendaItemRaisedAgainst.GetNextRecordActionItemNumber();
+            _recordActionItem.Number = reportAgendaItemRaisedAgainst.GetNextRecordActionItemNumber(
+                _recordActionItem.MeetingRaisedAt);
         }
 
         /// <summary>

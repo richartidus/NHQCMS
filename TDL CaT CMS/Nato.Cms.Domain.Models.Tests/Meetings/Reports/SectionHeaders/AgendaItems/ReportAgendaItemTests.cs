@@ -24,7 +24,8 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
             var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
             reportAgendaItem.RecordActionItems = new List<RecordActionItem>();
 
-            var nextActionItemNumber = reportAgendaItem.GetNextRecordActionItemNumber();
+            var nextActionItemNumber = reportAgendaItem.GetNextRecordActionItemNumber(
+                reportAgendaItem.Report_Section_Header.Report.Meeting);
 
             Assert.AreEqual(expectedNextActionItemNumber, nextActionItemNumber);
         }
@@ -47,7 +48,8 @@ namespace Nato.Cms.Domain.Models.Tests.Meetings.Reports.SectionHeaders.AgendaIte
                 reportAgendaItem.RecordActionItems.Add(highestRecordActionItem);
 
                 var expectedNextActionItemNumber = actionItemCount + 1;
-                var nextActionItemNumber = reportAgendaItem.GetNextRecordActionItemNumber();
+                var nextActionItemNumber = reportAgendaItem.GetNextRecordActionItemNumber(
+                    reportAgendaItem.Report_Section_Header.Report.Meeting);
                 Assert.AreEqual(expectedNextActionItemNumber, nextActionItemNumber);
             }
         }

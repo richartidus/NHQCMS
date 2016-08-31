@@ -132,14 +132,18 @@ namespace Nato.Cms.Domain.Models
         /// Gets the next <see cref="BaseActionItem.Number"/> for a new item being added to
         /// <see cref="RecordActionItem"/>.
         /// </summary>
+        /// <param name="meetingRaisingAt">The <see cref="Meeting"/> the item is being raised at.</param>
         /// <returns>Number to use for a new <see cref="RecordActionItem"/>.</returns>
-        public int GetNextRecordActionItemNumber()
+        public int GetNextRecordActionItemNumber(Meeting meetingRaisingAt)
         {
             var nextActionItemNumber = StartingRecordActionItemNumber;
+            var itemsRaisedAtSameMeeting = RecordActionItems
+                .Where(recordActionItem => recordActionItem.MeetingRaisedAt.Id == meetingRaisingAt.Id)
+                .ToList();
 
-            if (RecordActionItems.Any())
+            if (itemsRaisedAtSameMeeting.Any())
             {
-                nextActionItemNumber = RecordActionItems.Max(recordActionItem => recordActionItem.Number) + 1;
+                nextActionItemNumber = itemsRaisedAtSameMeeting.Max(recordActionItem => recordActionItem.Number) + 1;
             }
 
             return nextActionItemNumber;

@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Nato.Cms.App.Web.Models.Editors.ActioneeList;
-using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.App.Web.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems.Record.NewModal;
 using Nato.Cms.Common.Exceptions;
 using Nato.Cms.Domain.Models.Exceptions;
@@ -84,7 +83,8 @@ namespace Nato.Cms.App.Web.Tests.Models.ActionItems
         {
             // Create a report agenda item and get the next expected number from it.
             var reportAgendaItem = ReportAgendaItemModels.GetValidReportAgendaItem();
-            var expectedNumber = reportAgendaItem.GetNextRecordActionItemNumber();
+            var expectedNumber = reportAgendaItem.GetNextRecordActionItemNumber(
+                reportAgendaItem.Report_Section_Header.Report.Meeting);
 
             // Create the view model and ensure the report agenda item created above is used.
             var viewModel = GetValidViewModel();
