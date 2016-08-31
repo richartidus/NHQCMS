@@ -193,8 +193,8 @@ namespace Nato.Cms.App.Web.Models.Documents
                     if (comment.GetUnpublishedRevision() != null)
                     {
                         var revision = comment.GetUnpublishedRevision();
-                        var revisionStatus = _sharePointDocumentService.DraftCheckedOutStatus(revision);
-                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(revision, revisionStatus);
+                        var revisionCheckedOut = _sharePointDocumentService.DraftCheckedOut(revision);
+                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(revision, revisionCheckedOut);
                     }
 
                     if (comment.GetLatestPublishedRevision() != null)
@@ -218,8 +218,8 @@ namespace Nato.Cms.App.Web.Models.Documents
                     if (comment.GetUnpublishedRevision() != null)
                     {
                         var revision = comment.GetUnpublishedRevision();
-                        var revisionStatus = _sharePointDocumentService.DraftCheckedOutStatus(revision);
-                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(revision, revisionStatus);
+                        var revisionCheckedOut = _sharePointDocumentService.DraftCheckedOut(revision);
+                        commentViewModel.LatestUnpublishedRevision = new RevisionViewModel(revision, revisionCheckedOut);
                     }
 
                     if (comment.GetLatestPublishedRevision() != null)

@@ -1,5 +1,4 @@
 ﻿using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
 
 namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
 {
@@ -9,16 +8,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     public interface IDocumentService
     {
         /// <summary>
-        /// Gets the <see cref="DraftSharePointFileStatus"/> of the draft <see cref="Revision"/>.
+        /// Gets whether the draft <see cref="Revision"/> is checked out.
         /// </summary>
-        /// <param name="revision"><see cref="Revision"/> to lookup.</param>
-        /// <returns>The <see cref="DraftSharePointFileStatus"/> of the draft <see cref="Revision"/></returns>
-        DraftSharePointFileStatus DraftCheckedOutStatus(Revision revision);
+        /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
+        /// <returns>Whether the draft <see cref="Revision"/> is checked out</returns>
+        bool DraftCheckedOut(Revision revision);
 
         /// <summary>
         /// Gets the <see cref="User"/> that currently has the draft <see cref="Revision"/> checked out.
         /// </summary>
-        /// <param name="revision"><see cref="Revision"/> to lookup.</param>
+        /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
         /// <returns>The <see cref="User"/> that currently has the draft <see cref="Revision"/> checked out.</returns>
         User DraftCheckedOutTo(Revision revision);
     }

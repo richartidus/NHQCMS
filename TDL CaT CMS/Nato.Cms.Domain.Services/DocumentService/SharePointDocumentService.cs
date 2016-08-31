@@ -3,7 +3,6 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.DocumentService.Enums;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.SharePointServices;
@@ -69,45 +68,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Gets the <see cref="DraftSharePointFileStatus"/> of the draft <see cref="Revision"/>.
+        /// Gets whether the draft <see cref="Revision"/> is checked out.
         /// </summary>
-        /// <param name="revision"><see cref="Revision"/> to lookup.</param>
-        /// <returns>The <see cref="DraftSharePointFileStatus"/> of the draft <see cref="Revision"/></returns>
-        public DraftSharePointFileStatus DraftCheckedOutStatus(Revision revision)
+        /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
+        /// <returns>Whether the draft <see cref="Revision"/> is checked out</returns>
+        public bool DraftCheckedOut(Revision revision)
         {
-            var checkedOutStatus = DraftSharePointFileStatus.CheckedIn;
-
-            try
-            {
-                // Fetch the revision draft file from SharePoint.
-                var sharePointFile = GetDraftFile(revision);
-
-                // Check whether the file is checked out.
-                if (FileIsCheckedOut(sharePointFile))
-                {
-                    checkedOutStatus = DraftSharePointFileStatus.CheckedOut;
-                }
-            }
-            catch (ServerException exception)
-            {
-                // Ignore if the file could not be found, as it has not been checked in yet.
-                if (exception.ServerErrorCode == SharePointErrorCode.FileNotFound)
-                {
-                    checkedOutStatus = DraftSharePointFileStatus.FileNotFound;
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
-            return checkedOutStatus;
+            // Return whether the file is checked out based whether there is currently a checked out user.
+            return DraftCheckedOutTo(revision) != null;
         }
 
         /// <summary>
         /// Gets the <see cref="CmsUser"/> that currently has the draft <see cref="Revision"/> checked out.
         /// </summary>
-        /// <param name="revision"><see cref="Revision"/> to lookup.</param>
+        /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
         /// <returns>The <see cref="CmsUser"/> that currently has the draft <see cref="Revision"/> checked out.</returns>
         public CmsUser DraftCheckedOutTo(Revision revision)
         {
@@ -118,21 +92,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 // Fetch the revision draft file from SharePoint.
                 var sharePointFile = GetDraftFile(revision);
 
-                // Check whether the file is checked out.
-                if (FileIsCheckedOut(sharePointFile))
-                {
-                    _logger.Trace("SP file is checked out. Getting user with checkout...");
-
-                    // Fetch the checked out user.
-                    var checkedOutUser = sharePointFile.CheckedOutByUser;
-                    _sharePointContext.Load(checkedOutUser);
-                    _sharePointContext.ExecuteQuery();
-
-                    _logger.Trace($"Checked out user is: {checkedOutUser.LoginName} | Email: {checkedOutUser.UserId.NameId}");
-
-                    // Fetch the checked out CMS user details to return.
-                    user = _unitOfWork.GetRepository<CmsUser>().GetByUsername(checkedOutUser.UserId.NameId);
-                }
+                // Get the user that has the file checked out.
+                user = GetFileCheckedOutUser(sharePointFile);
             }
             catch (RevisionFileNotFoundException)
             {
@@ -151,13 +112,38 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Return a boolean value indicating whether the provided SharePoint file is checked out.
+        /// Gets whether a <see cref="SharePointFile"/> is checked out.
         /// </summary>
-        /// <param name="file">File to determine whether is checked out.</param>
-        /// <returns>Boolean value as to whether the provided SharePoint file is checked out.</returns>
-        private bool FileIsCheckedOut(SharePointFile file)
+        /// <param name="file">The <see cref="SharePointFile"/> to loookup.</param>
+        /// <returns>Whether a <see cref="SharePointFile"/> is checked out.</returns>
+        private bool GetFileCheckedOut(SharePointFile file)
         {
             return file.CheckOutType != CheckOutType.None;
+        }
+
+
+        /// <summary>
+        /// Gets the <see cref="CmsUser"/> that has the <see cref="SharePointFile"/> checked out.
+        /// </summary>
+        /// <param name="file">The <see cref="SharePointFile"/> to loookup.</param>
+        /// <returns>The <see cref="CmsUser"/> that has the <see cref="SharePointFile"/> checked out, or return null when checked out.</returns>
+        private CmsUser GetFileCheckedOutUser(SharePointFile file)
+        {
+            var user = default(CmsUser);
+
+            // Check whether the file is checked out.
+            if (GetFileCheckedOut(file))
+            {
+                // Fetch the checked out user.
+                var checkedOutUser = file.CheckedOutByUser;
+                _sharePointContext.Load(checkedOutUser);
+                _sharePointContext.ExecuteQuery();
+
+                // Fetch the CMS user details.
+                user = _unitOfWork.GetRepository<CmsUser>().GetByUsername(checkedOutUser.UserId.NameId);
+            }
+
+            return user;
         }
 
         /// <summary>
@@ -182,15 +168,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Get the document owner web where the revision draft file will be located.
             var documentOwnerWeb = _sharePointWebService.GetDocumentOwnerWeb(revision.Document.Originator);
 
-            // Generate the revision draft file
+            // Generate the revision draft file url.
             var serverRelativeUrl = _sharePointWebService.GetServerRelativeUrl(documentOwnerWeb);
             var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetDraftListTitle(revision));
             var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName);
             var fileUrl = $"{documentOwnerWeb.ServerRelativeUrl}/{groupDraftLibraryUrl}/{fileNameUrl}";
             _logger.Debug($"Generated revision draft file URL: {fileUrl}");
 
-            // Return the revision draft file.
+            // Fetch the revision draft file.
             var revisionDraftFile = documentOwnerWeb.GetFileByServerRelativeUrl(fileUrl);
+            _sharePointContext.Load(revisionDraftFile);
+            _sharePointContext.ExecuteQuery();
+
             return revisionDraftFile;
         }
 

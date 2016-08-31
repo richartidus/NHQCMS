@@ -159,7 +159,7 @@
                                     }
                                     else if (comment.LatestUnpublishedRevision != null)
                                     {
-                                        if (comment.LatestUnpublishedRevision.DraftStatus == Nato.Cms.Domain.Services.DocumentService.Enums.DraftSharePointFileStatus.CheckedOut)
+                                        if (comment.LatestUnpublishedRevision.DraftCheckedOut)
                                         {
                                             @Html.ActionLink(comment.LatestUnpublishedRevision.DocumentNumberForRevision, "ViewDraft", new { id = comment.Id }, new { @class = "link-download" }) <small>(Draft)</small>
                                         }
@@ -225,7 +225,7 @@
                                         }
                                         else if (comment.LatestUnpublishedRevision != null)
                                         {
-                                            if (comment.LatestUnpublishedRevision.DraftStatus == Nato.Cms.Domain.Services.DocumentService.Enums.DraftSharePointFileStatus.CheckedOut)
+                                            if (comment.LatestUnpublishedRevision.DraftCheckedOut)
                                             {
                                                 @Html.ActionLink(comment.LatestUnpublishedRevision.DocumentNumberForRevision, "ViewDraft", new { id = comment.Id }, new { @class = "link-download" }) <small>(Draft)</small>
                                             }
