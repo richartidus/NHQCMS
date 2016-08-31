@@ -195,27 +195,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Gets the files from the specified list
-        /// </summary>
-        /// <param name="documentOwnerWeb">SharePoint web containing the library</param>
-        /// <param name="libraryUrl">The url of the library</param>
-        /// <returns></returns>
-        private FileCollection GetFilesFromLibraryList(Web documentOwnerWeb, string libraryUrl)
-        {
-            var libraryList =
-                documentOwnerWeb.GetList(
-                    string.Format(
-                        "{0}/{1}",
-                        documentOwnerWeb.ServerRelativeUrl,
-                        libraryUrl));
-
-            m_context.Load(libraryList, list => list.RootFolder.Files);
-            m_context.ExecuteQuery();
-
-            return libraryList.RootFolder.Files;
-        }
-
-        /// <summary>
         /// Gets the draft SharePoint file of a published/draft revision.
         /// </summary>
         /// <param name="revision">The revision to find the draft file of.</param>
