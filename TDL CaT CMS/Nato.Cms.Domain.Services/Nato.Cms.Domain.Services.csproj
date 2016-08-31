@@ -96,7 +96,6 @@
     <Compile Include="EntityServices\DocumentOwnerService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\AgendaActionItemService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\AgendaAgendaItemService.cs" />
-    <Compile Include="Exceptions\EntityArchivedException.cs" />
     <Compile Include="EntityServices\BaseDbEntityService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ReportAgendaItemService.cs" />
     <Compile Include="EntityServices\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\RecordActionItemService.cs" />
