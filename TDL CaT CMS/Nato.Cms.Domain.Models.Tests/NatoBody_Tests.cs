@@ -8,14 +8,15 @@ namespace Nato.Cms.Domain.Models.Tests
     [TestClass]
     public class NatoBody_Tests : DocumentOwner_TestsBase<NatoBody>
     {
+
         /// <summary>
-        /// Constructor
+        /// Initializes a new instance of the <see cref="NatoBody_Tests"/> class.
         /// </summary>
         public NatoBody_Tests()
             : base(
                 new DocumentOwnerSpecification<NatoBody>()
                 {
-                    NatoWorkingStructureExampleFactoryMethod = () => new NatoBody("Allied Command Operations"),
+                    ExampleFactoryMethod = () => new NatoBody("Allied Command Operations"),
                     ValidNameExamples = new[] { "Allied Command Transformation", "Allied Command Operations" },
                     InvalidNameExamples = new[] { "Allied Command Tr!nsformation", " " },
                     ValidAbbreviationExamples = new[] { "ACO", "ACT" },

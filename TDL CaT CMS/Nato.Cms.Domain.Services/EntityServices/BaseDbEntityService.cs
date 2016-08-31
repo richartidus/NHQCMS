@@ -2,8 +2,8 @@
 using System.Linq;
 using Nato.Cms.Common.Extensions;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.Exceptions;
 
 namespace Nato.Cms.Domain.Services.EntityServices
 {
