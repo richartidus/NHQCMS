@@ -320,18 +320,19 @@
 
         function loadAgendaActionItemPanel() {
             /// <summary>Populates the Agenda Action Items partial panel.</summary>
+            if ($('#dropDownAgenda').val() !== null) {
+                // Display the panel and show a processing indicator for the user.
+                agendaActionItemAjaxPanel.showPanel();
+                agendaActionItemAjaxPanel.setProcessingState();
 
-            // Display the panel and show a processing indicator for the user.
-            agendaActionItemAjaxPanel.showPanel();
-            agendaActionItemAjaxPanel.setProcessingState();
+                var requestData = {
+                    // Get the currently selected Agenda Item ID from the dropdown.
+                    agendaAgendaItemId: $('#dropDownAgenda').val()
+                }
 
-            var requestData = {
-                // Get the currently selected Agenda Item ID from the dropdown.
-                agendaAgendaItemId: $('#dropDownAgenda').val()
+                // Start the AJAX request to update the panel.
+                $.get('@Url.Action("AgendaActionItemPanel")', requestData, onLoadAgendaActionItemPanelAjaxSuccess);
             }
-
-            // Start the AJAX request to update the panel.
-            $.get('@Url.Action("AgendaActionItemPanel")', requestData, onLoadAgendaActionItemPanelAjaxSuccess);
         }
 
         function onLoadAgendaActionItemPanelAjaxSuccess(response) {
