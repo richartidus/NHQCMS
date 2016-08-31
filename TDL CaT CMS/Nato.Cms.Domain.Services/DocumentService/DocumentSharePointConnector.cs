@@ -215,41 +215,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return libraryList.RootFolder.Files;
         }
 
-        private Revision GetDraftRevision(Document document)
-        {
-            var revision = document.GetUnpublishedRevision();
-
-            if (revision == null)
-            {
-                throw new RevisionNotFoundException("No draft revision.");
-            }
-
-            return revision;
-        }
-
-        /// <summary>
-        /// Checks out a draft to a user.
-        /// </summary>
-        /// <param name="document">The document containing the draft to check out.</param>
-        /// <param name="user">The user to check the draft out to.</param>
-        public void DraftCheckOut(Document document, CmsUser user)
-        {
-            var revision = GetDraftRevision(document);
-
-            var documentPermissionFactory = new DocumentPermissionServiceFactory(
-                m_unitOfWork,
-                m_permissionChecker);
-            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(document, user);
-
-            if (!documentPermissionService.CanEditDraft(document))
-            {
-                throw new UnauthorizedAccessException(
-                    "User does not have the correct permissions to check out the draft.");
-            }
-
-            DraftCheckOut(revision);
-        }
-
         /// <summary>
         /// Gets the draft SharePoint file of a published/draft revision.
         /// </summary>
@@ -310,13 +275,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var file = groupWeb.GetFileByServerRelativeUrl(fileUrl);
             return file;
-        }
-
-        private void DraftCheckOut(Revision draftRevision)
-        {
-            var file = GetDraftRevisionFile(draftRevision);
-            file.CheckOut();
-            m_context.ExecuteQuery();
         }
 
         /// <summary>

@@ -6,6 +6,8 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.PermissionService;
+using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
@@ -40,6 +42,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly SharePointWebService _sharePointWebService;
 
         /// <summary>
+        /// Document permission service factory.
+        /// </summary>
+        private readonly DocumentPermissionServiceFactory _documentPermissionServiceFactory;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="SharePointDocumentService"/> class.
         /// </summary>
         /// <param name="sharePointContext">Current SharePoint context.</param>
@@ -66,6 +73,31 @@ namespace Nato.Cms.Domain.Services.DocumentService
             _unitOfWork = unitOfWork;
             _logger = logger;
             _sharePointWebService = new SharePointWebService(_sharePointContext);
+
+            var permissionChecker = new PermissionChecker(_unitOfWork.GetRepository<GlobalPermission>(), _unitOfWork.GetRepository<AccountPermission>());
+            _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker);
+        }
+
+        /// <summary>
+        /// Checks out the draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to check out.</param>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        public void DraftCheckOut(Revision revision, CmsUser userPerformingAction)
+        {
+            // Ensure user is allowed to check out a draft revision.
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(revision.Document, userPerformingAction);
+            if (documentPermissionService.CanEditDraft(revision.Document) == false)
+            {
+                throw new UnauthorizedAccessException("File cannot be checked out as user does not have the required permission.");
+            }
+
+            // Fetch the revision draft file from SharePoint.
+            var sharePointFile = GetDraftFile(revision);
+
+            // Check out the file.
+            sharePointFile.CheckOut();
+            _sharePointContext.ExecuteQuery();
         }
 
         /// <summary>

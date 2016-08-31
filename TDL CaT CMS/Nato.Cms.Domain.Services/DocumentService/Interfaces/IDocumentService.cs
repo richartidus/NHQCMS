@@ -2,7 +2,7 @@
 
 /**
  * DraftCheckIn()
- * DraftCheckOut()
+ * +DraftCheckOut()
  * +DraftCheckOutDiscard()
  * +DraftCheckOutForceDiscard()
  * +DraftCheckedOut()
@@ -21,6 +21,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     /// </summary>
     public interface IDocumentService
     {
+        /// <summary>
+        /// Checks out the draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to check out.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        void DraftCheckOut(Revision revision, User userPerformingAction);
+
         /// <summary>
         /// Discards the check out of the draft <see cref="Revision"/>.
         /// </summary>

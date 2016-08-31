@@ -312,11 +312,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var currentUser = GetCurrentUser();
 
-                var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(),
-                    UnitOfWork,
-                    Logger);
-                documentSharePointConnector.DraftCheckOut(documentCheckingOut, currentUser);
+                _sharePointDocumentService.DraftCheckOut(documentCheckingOut.GetUnpublishedRevision(), currentUser);
 
                 var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
                 notificationService.NotifyDraftCheckedOut(documentCheckingOut, currentUser);
