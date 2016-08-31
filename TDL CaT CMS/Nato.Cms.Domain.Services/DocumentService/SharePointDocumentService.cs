@@ -85,15 +85,18 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
         public void DraftCheckOut(Revision revision, CmsUser userPerformingAction)
         {
+            // Fetch the revision draft file from SharePoint.
+            var sharePointFile = GetDraftFile(revision);
+
+            // Check the user can access the revision due to security requirements.
+            CheckRevisionSecurityRequirements(revision, userPerformingAction);
+
             // Ensure user is allowed to check out a draft revision.
             var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(revision.Document, userPerformingAction);
             if (documentPermissionService.CanEditDraft(revision.Document) == false)
             {
                 throw new UnauthorizedAccessException("File cannot be checked out as user does not have the required permission.");
             }
-
-            // Fetch the revision draft file from SharePoint.
-            var sharePointFile = GetDraftFile(revision);
 
             // Check out the file.
             sharePointFile.CheckOut();
@@ -112,7 +115,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 // Fetch the revision draft file from SharePoint.
                 var sharePointFile = GetDraftFile(revision);
 
-                // Ensure tat the file is checked out.
+                // Check the user can access the revision due to security requirements.
+                CheckRevisionSecurityRequirements(revision, userPerformingAction);
+
+                // Ensure that the file is checked out.
                 var checkedOutUser = GetFileCheckedOutUser(sharePointFile);
                 if (checkedOutUser == null)
                 {
@@ -154,7 +160,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 // Fetch the revision draft file from SharePoint.
                 var sharePointFile = GetDraftFile(revision);
 
-                // Ensure tat the file is checked out.
+                // Check the user can access the revision due to security requirements.
+                CheckRevisionSecurityRequirements(revision, userPerformingAction);
+
+                // Ensure that the file is checked out.
                 var checkedOutUser = GetFileCheckedOutUser(sharePointFile);
                 if (checkedOutUser == null)
                 {
@@ -226,6 +235,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             return user;
+        }
+
+        /// <summary>
+        /// <summary>
+        /// Checks whether a <see cref="Revision"/> can be access by a <see cref="CmsUser"/> based on the security requirements.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        private static void CheckRevisionSecurityRequirements(Revision revision, CmsUser userPerformingAction)
+        {
+            if (revision.Releasability.ContainsNation(userPerformingAction.Nationality) == false)
+            {
+                throw new ReleasabilityException("File cannot be accessed as user does not meet the security requirements.");
+            }
         }
 
         /// <summary>
