@@ -1,6 +1,7 @@
 ﻿using System;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
@@ -79,11 +80,59 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 // Fetch the revision draft file from SharePoint.
                 var sharePointFile = GetDraftFile(revision);
 
-                // Ensure that the user performing the action has the file checked out.
+                // Ensure tat the file is checked out.
                 var checkedOutUser = GetFileCheckedOutUser(sharePointFile);
-                if (checkedOutUser == null || checkedOutUser.Id != userPerformingAction.Id)
+                if (checkedOutUser == null)
+                {
+                    throw new UnauthorizedAccessException("File is not checked out.");
+                }
+
+                // Ensure that the user performing the action has the file checked out.
+                if (checkedOutUser.Id != userPerformingAction.Id)
                 {
                     throw new UnauthorizedAccessException("File is not checked out to the user attempting to discard the check out.");
+                }
+
+                // Discard the check out.
+                FileCheckOutDiscard(sharePointFile);
+            }
+            catch (RevisionFileNotFoundException)
+            {
+                // Ignore.
+            }
+            catch (ServerException exception)
+            {
+                // Ignore if the file could not be found, as it has not been checked in yet.
+                if (exception.ServerErrorCode != SharePointErrorCode.FileNotFound)
+                {
+                    throw;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Force discards the check out of the draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to force discard check out.</param>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        public void DraftCheckOutForceDiscard(Revision revision, CmsUser userPerformingAction)
+        {
+            try
+            {
+                // Fetch the revision draft file from SharePoint.
+                var sharePointFile = GetDraftFile(revision);
+
+                // Ensure tat the file is checked out.
+                var checkedOutUser = GetFileCheckedOutUser(sharePointFile);
+                if (checkedOutUser == null)
+                {
+                    throw new UnauthorizedAccessException("File is not checked out.");
+                }
+
+                // Ensure that the user performing the action is allowed to force discard check out.
+                if (CanForceDiscardCheckOut(revision, userPerformingAction) == false)
+                {
+                    throw new UnauthorizedAccessException("File is not associated to the user attempting to discard the check out.");
                 }
 
                 // Discard the check out.
@@ -155,6 +204,39 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             file.UndoCheckOut();
             _sharePointContext.ExecuteQuery();
+        }
+
+        /// <summary>
+        /// Gets whether a <see cref="CmsUser"/> can force discards the check out of the draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to force discard check out.</param>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        /// <returns>Whether a <see cref="CmsUser"/> can force discards the check out of the draft <see cref="Revision"/>.</returns>
+        private bool CanForceDiscardCheckOut(Revision revision, CmsUser userPerformingAction)
+        {
+            var returnValue = false;
+
+            // Ensure that the revision has an active collaboration.
+            if (revision.ActiveCollaboration != null)
+            {
+                if (revision.Document is CapabilityTeamDocument)
+                {
+                    // Check the user is assocaited group and document owner.
+                    if (revision.Document.SubmittedTo().IsActive(userPerformingAction)
+                        && revision.Document.Originator.Id == userPerformingAction.GetParticipatingEntity().Id)
+                    {
+                        returnValue = true;
+                    }
+                }
+                else if (revision.Document is ImsDocument)
+                {
+                    // Check the user own the document.
+                    var imsDocument = revision.Document as ImsDocument;
+                    returnValue = imsDocument.OriginatingUser.Id == userPerformingAction.Id;
+                }
+            }
+
+            return returnValue;
         }
 
         /// <summary>

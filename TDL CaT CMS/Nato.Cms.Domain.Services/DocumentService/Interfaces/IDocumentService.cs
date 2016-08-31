@@ -4,7 +4,7 @@
  * DraftCheckIn()
  * DraftCheckOut()
  * +DraftCheckOutDiscard()
- * DraftCheckOutForceDiscard()
+ * +DraftCheckOutForceDiscard()
  * +DraftCheckedOut()
  * +DraftCheckedOutTo()
  *
@@ -27,6 +27,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         /// <param name="revision">The <see cref="Revision"/> to discard check out.</param>
         /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         void DraftCheckOutDiscard(Revision revision, User userPerformingAction);
+
+        /// <summary>
+        /// Force discards the check out of the draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to force discard check out.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        void DraftCheckOutForceDiscard(Revision revision, User userPerformingAction);
 
         /// <summary>
         /// Gets whether the draft <see cref="Revision"/> is checked out.

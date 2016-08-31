@@ -6,7 +6,6 @@ using System.Web;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
-using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
@@ -214,52 +213,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
 
             return libraryList.RootFolder.Files;
-        }
-
-        private bool IsCollaboratorOriginator(Revision revision, CmsUser User)
-        {
-            var returnValue = false;
-            if (revision.ActiveCollaboration != null)
-            {
-                if (revision.Document is CapabilityTeamDocument)
-                {
-                    if (revision.Document.SubmittedTo().IsActive(User)
-                        && User.GetParticipatingEntity().Id == revision.Document.Originator.Id)
-                    {
-                        returnValue = true;
-                    }
-                }
-                else if (revision.Document is ImsDocument)
-                {
-                    var imsDocument = revision.Document as ImsDocument;
-                    returnValue = imsDocument.OriginatingUser.Equals(User);
-                }
-            }
-
-            return returnValue;
-        }
-
-        /// <summary>
-        /// Disgard the checkout without, discarding any changes made by others
-        /// </summary>
-        /// <param name="document"></param>
-        /// <param name="discardingUser"></param>
-        public void ForceDiscardCheckout(Document document, CmsUser discardingUser)
-        {
-            var revision = GetDraftRevision(document);
-            var file = GetDraftRevisionFile(revision);
-
-            m_context.Load(file);
-            m_context.ExecuteQuery();
-            m_logger.Trace("Discarding checkout on file: " + file.ServerRelativeUrl);
-
-            if (!IsCollaboratorOriginator(revision, discardingUser))
-            {
-                throw new UnauthorizedAccessException("User is not a collaboration originator.");
-            }
-
-            file.UndoCheckOut();
-            m_context.ExecuteQuery();
         }
 
         private Revision GetDraftRevision(Document document)
