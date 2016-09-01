@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Models.Tests.MockModels
             mockMeeting.Object.Status = MeetingStatus.Open;
             mockMeeting.SetupGet(meeting => meeting.Group).Returns(GroupModels.GetValidCapabilityTeam);
             mockMeeting.SetupGet(meeting => meeting.Host).Returns(() => NationModels.GetValidNation());
-            mockMeeting.SetupGet(meeting => meeting.Releasability).Returns(ReleasabilityModels.GetValidReleasability);
+            mockMeeting.SetupGet(meeting => meeting.Releasability).Returns(() => ReleasabilityModels.GetValidReleasability());
 
             return mockMeeting.Object;
         }

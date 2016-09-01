@@ -225,6 +225,8 @@
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\PanelPartial\RecordActionItemPartialItemViewModel.cs" />
     <Compile Include="Models\Meetings\Reports\SectionHeaders\AgendaItems\ActionItems\Record\PanelPartial\RecordActionItemPartialViewModel.cs" />
     <Compile Include="Models\CollaborationSummaryViewModel.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityDomainModelBuilder.cs" />
+    <Compile Include="Models\Releasabilities\ReleasabilityViewModelBuilder.cs" />
     <Compile Include="Models\Users\CheckUserStatusViewModel.cs" />
     <Compile Include="Models\DeleteHeaderLogoViewModel.cs" />
     <Compile Include="Models\DgwmNewContributerViewModel.cs" />
@@ -897,7 +899,7 @@
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ReleasabilityMembersViewModelModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\Upload.cshtml" />
-    <Content Include="Views\Releasability\Delete.cshtml" />
+    <Content Include="Views\Releasability\Archive.cshtml" />
     <Content Include="Views\Nation\Archive.cshtml" />
     <Content Include="Views\Nation\Update.cshtml" />
     <Content Include="Views\ConfigurationItemEdition\Delete.cshtml" />
@@ -927,6 +929,8 @@
     <Content Include="Views\Nation\Reinstate.cshtml" />
     <Content Include="Views\NatoRankTitle\Archived.cshtml" />
     <Content Include="Views\NatoRankTitle\Reinstate.cshtml" />
+    <Content Include="Views\Releasability\Archived.cshtml" />
+    <Content Include="Views\Releasability\Reinstate.cshtml" />
     <Content Include="Views\Report\_NewRecordActionItemModal.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModel.cshtml" />
     <Content Include="Views\Shared\EditorTemplates\ActioneeListViewModelItem.cshtml" />

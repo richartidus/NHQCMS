@@ -1,13 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -16,28 +16,53 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller for Releasability actions
     /// </summary>
     [RequireSuperUser]
-    public class ReleasabilityController : StandardMvcControllerBase<ReleasabilityViewModel, Releasability>
+    public class ReleasabilityController : CmsController
     {
+        /// <summary>
+        /// Service for interacting with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly ReleasabilityService _releasabilityService;
+
+        /// <summary>
+        /// Builder for constructing <see cref="ReleasabilityViewModel"/>s.
+        /// </summary>
+        private readonly ReleasabilityViewModelBuilder _releasabilityViewModelBuilder;
+
+        /// <summary>
+        /// Builder for constructing <see cref="Releasability"/> models.
+        /// </summary>
+        private readonly ReleasabilityDomainModelBuilder _releasabilityDomainModelBuilder;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ReleasabilityController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger for logging information.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         public ReleasabilityController(
             ILogger logger,
             UnitOfWork unitOfWork)
             : base(logger, unitOfWork)
         {
+            _releasabilityService = new ReleasabilityService(unitOfWork);
+            _releasabilityViewModelBuilder = new ReleasabilityViewModelBuilder(unitOfWork);
+            _releasabilityDomainModelBuilder = new ReleasabilityDomainModelBuilder(unitOfWork);
         }
 
         /// <summary>
         /// Gets the Index view.
         /// </summary>
         /// <returns>View containing the Index page.</returns>
+        [HttpGet]
         public ActionResult Index()
         {
-            var releasabilities = GetRepository<Releasability>().GetDisplayableReleasabilities()
+            var originatorsChoice = GetRepository<Releasability>().GetOriginatorsChoice();
+            var releasabilities = GetRepository<Releasability>()
+                .GetDisplayableReleasabilities()
+                .Where(releasability => releasability.Id != originatorsChoice.Id)
                 .Select(
-                    releasability => new ReleasabilityViewModel
-                    {
-                        Id = releasability.Id,
-                        Name = releasability.Name
-                    })
+                    releasability => _releasabilityViewModelBuilder
+                        .WithDomainModel(releasability)
+                        .Build())
                 .OrderBy(releasability => releasability.Name);
 
             return View("Index", releasabilities);
@@ -47,16 +72,58 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets the New view.
         /// </summary>
         /// <returns>View containing the New page.</returns>
+        [HttpGet]
         public ActionResult New()
         {
-            var viewModel = new ReleasabilityViewModel();
-
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
-            viewModel.Members = releasabilityMembersHelper.PopulateCommunityNations(viewModel.Members);
+            var viewModel = _releasabilityViewModelBuilder.Build();
 
             return View("New", viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to create a new <see cref="Releasability"/> entity.
+        /// </summary>
+        /// <param name="viewModel">View model containing details for the new <see cref="Releasability"/>.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult New(ReleasabilityViewModel viewModel)
+        {
+            ActionResult result = View(viewModel);
+
+            if (ModelState.IsValid)
+            {
+                var domainModel = _releasabilityDomainModelBuilder
+                    .WithViewModel(viewModel)
+                    .Build();
+                try
+                {
+                    _releasabilityService.Save(domainModel);
+                    result = RedirectToAction("Index");
+                }
+                catch (ModelInvalidException exception)
+                {
+                    ModelState.AddModelErrors(exception.ModelErrors);
+                }
+            }
+
+            return result;
+        }
+
+        /// <summary>
+        /// Retrieves the view for updating a <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="Releasability"/> to update.</param>
+        /// <returns>The view for updating a <see cref="Releasability"/>.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var releasabilityToUpdate = _releasabilityService.Get(id);
+            var viewModel = _releasabilityViewModelBuilder
+                .WithDomainModel(releasabilityToUpdate)
+                .Build();
+
+            return View(viewModel);
         }
 
         /// <summary>
@@ -66,7 +133,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index on success, view with errors otherwise</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public override ActionResult Update(ReleasabilityViewModel model)
+        public ActionResult Update(ReleasabilityViewModel model)
         {
             ActionResult returnView = View(model);
 
@@ -74,37 +141,19 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var releasability = GetRepository<Releasability>().Get(model.Id);
-                    ClearExistingCommunitiesAndNations(releasability);
+                    var releasabilityToUpdate = _releasabilityService.Get(model.Id);
+                    var releasability = _releasabilityDomainModelBuilder
+                        .WithViewModel(model)
+                        .WithDomainModel(releasabilityToUpdate)
+                        .Build();
 
-                    // Set new name & communities and nations
-                    releasability.Name = model.Name;
-
-                    foreach (var community in model.Members.CommunitiesList)
-                    {
-                        if (community.Checked)
-                        {
-                            var communityObject = GetRepository<Community>().Get(community.Id);
-                            releasability.Communities.Add(communityObject);
-                        }
-                    }
-
-                    foreach (var nation in model.Members.NationsList)
-                    {
-                        if (nation.Checked)
-                        {
-                            var nationObject = GetRepository<Nation>().Get(nation.Id);
-                            releasability.Nations.Add(nationObject);
-                        }
-                    }
-
-                    GetRepository<Releasability>().Save(releasability);
+                    _releasabilityService.Save(releasability);
 
                     returnView = RedirectToAction("Index");
                 }
-                catch (Exception ex)
+                catch (ModelInvalidException exception)
                 {
-                    ModelState.AddModelError(string.Empty, ex.Message);
+                    ModelState.AddModelErrors(exception.ModelErrors);
                 }
             }
 
@@ -112,135 +161,80 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Prepares the New view.
+        /// Return the view for showing all archived <see cref="Releasability"/> entities.
         /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareNewView(ReleasabilityViewModel model)
+        /// <returns>View for showing all archived <see cref="Releasability"/> entities.</returns>
+        [HttpGet]
+        public ActionResult Archived()
         {
-            return View(model);
+            var archivedReleasabilities = _releasabilityService.GetArchivedEntities()
+                .Select(releasability => _releasabilityViewModelBuilder
+                    .WithDomainModel(releasability)
+                    .Build());
+
+            return View(archivedReleasabilities);
         }
 
         /// <summary>
-        /// Actions to perform on a successful New action.
+        /// Gets a view for archiving a <see cref="Releasability"/> entity.
         /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareNewActionSuccessRedirect(ReleasabilityViewModel model)
+        /// <param name="id">Id of the <see cref="Releasability"/> entity to archive.</param>
+        /// <returns>View for archiving a <see cref="Releasability"/> entity.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
         {
+            var unarchivedReleasability = _releasabilityService.Get(id);
+            var viewModel = _releasabilityViewModelBuilder
+                .WithDomainModel(unarchivedReleasability)
+                .Build();
+
+            return View(viewModel);
+        }
+
+        /// <summary>
+        /// Processes a request to archive a <see cref="Releasability"/>.
+        /// </summary>
+        /// <param name="viewModel">View model containing details of the <see cref="Releasability"/> to archive.</param>
+        /// <returns>Redirects to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(ReleasabilityViewModel viewModel)
+        {
+            var entity = _releasabilityService.Get(viewModel.Id);
+            _releasabilityService.Archive(entity, true);
+
             return RedirectToAction("Index");
         }
 
         /// <summary>
-        /// Prepares the Update view.
+        /// Return the view for reinstating a <see cref="Releasability"/>.
         /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareUpdateView(ReleasabilityViewModel model)
+        /// <param name="id">Id of the <see cref="Releasability"/> to reinstate.</param>
+        /// <returns>View for reinstating a <see cref="Releasability"/>.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
         {
-            return View(model);
+            var releasabilityToReinstate = _releasabilityService.Get(id, true);
+            var viewModel = _releasabilityViewModelBuilder
+                .WithDomainModel(releasabilityToReinstate)
+                .Build();
+
+            return View(viewModel);
         }
 
         /// <summary>
-        /// Actions to perform on a successful Update action.
+        /// Processes a request to reinstate a <see cref="Releasability"/>.
         /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareUpdateActionSuccessRedirect(ReleasabilityViewModel model)
+        /// <param name="viewModel">View model containing details of the <see cref="Releasability"/> to update.</param>
+        /// <returns>Redirect to Archived on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(ReleasabilityViewModel viewModel)
         {
-            return RedirectToAction("Index");
-        }
+            var releasabilityToReinstate = _releasabilityService.Get(viewModel.Id, true);
+           _releasabilityService.Archive(releasabilityToReinstate, false);
 
-        /// <summary>
-        /// Prepares the Delete view.
-        /// </summary>
-        /// <param name="model">View model to use when preparing the view.</param>
-        /// <returns>The requested view.</returns>
-        protected override ActionResult PrepareDeleteView(ReleasabilityViewModel model)
-        {
-            return View(model);
-        }
-
-        /// <summary>
-        /// Actions to perform on a successful Delete action.
-        /// </summary>
-        /// <param name="model">View model to use when creating the result.</param>
-        /// <returns>Redirect to Index page.</returns>
-        protected override RedirectToRouteResult PrepareDeleteActionSuccessRedirect(ReleasabilityViewModel model)
-        {
-            return RedirectToAction("Index");
-        }
-
-        /// <summary>
-        /// Converts a ReleasabilityViewModel to a Releasability entity
-        /// </summary>
-        /// <param name="viewModel">ReleasabilityViewModel to convert</param>
-        /// <returns>Releasability entity</returns>
-        protected override Releasability ConvertToDomainModel(ReleasabilityViewModel viewModel)
-        {
-            var releasability = new Releasability(viewModel.Name, viewModel.Id)
-            {
-                Communities = new List<Community>(),
-                Nations = new List<Nation>()
-            };
-
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
-            releasabilityMembersHelper.AddCheckedCommunitiesToReleasability(
-                releasability,
-                viewModel.Members.CommunitiesList);
-            releasabilityMembersHelper.AddCheckedNationsToReleasability(releasability, viewModel.Members.NationsList);
-
-            return releasability;
-        }
-
-        /// <summary>
-        /// Converts a Classification entity to a ReleasabilityViewModel.
-        /// </summary>
-        /// <param name="entity">The entity to convert from.</param>
-        /// <returns>Classification view model.</returns>
-        protected override ReleasabilityViewModel ConvertToViewModel(Releasability entity)
-        {
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
-
-            var model = new ReleasabilityViewModel
-            {
-                Id = entity.Id,
-                Name = entity.Name,
-                Members = releasabilityMembersHelper.PopulateCommunityNations(new ReleasabilityMembersViewModel())
-            };
-
-            foreach (var community in entity.Communities)
-            {
-                model.Members.CommunitiesList.First(listItem => listItem.Id == community.Id).Checked = true;
-            }
-
-            foreach (var nation in entity.Nations)
-            {
-                model.Members.NationsList.First(listItem => listItem.Id == nation.Id).Checked = true;
-            }
-
-            return model;
-        }
-
-        /// <summary>
-        /// Removes any existing communities and/or nations from a releasability model.
-        /// </summary>
-        /// <param name="releasability">The releasability object to remove from.</param>
-        private void ClearExistingCommunitiesAndNations(Releasability releasability)
-        {
-            foreach (var community in releasability.Communities.ToList())
-            {
-                releasability.Communities.Remove(community);
-            }
-
-            foreach (var nation in releasability.Nations.ToList())
-            {
-                releasability.Nations.Remove(nation);
-            }
+            return RedirectToAction("Archived");
         }
     }
 }

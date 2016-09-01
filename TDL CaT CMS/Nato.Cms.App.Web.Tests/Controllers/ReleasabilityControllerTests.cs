@@ -26,7 +26,14 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void IndexActionReturnsIndexView_Test()
         {
             var mockContext = UnitOfWorkMocker.MockUnitOfWork();
-            mockContext.RegisterMockRepository(new Mock<GenericRepository<Releasability>>().Object);
+            var existingReleasabilities = new List<Releasability>()
+            {
+                new Releasability("Originators Choice", 1)
+            };
+            var mockReleasabilityRepo = RepositoryMockingHelpers
+                .GetMockedRepositoryWithSamples<GenericRepository<Releasability>, Releasability>(existingReleasabilities);
+            mockContext.RegisterMockRepository(mockReleasabilityRepo.Object);
+
             var controller = new ReleasabilityController(
                 MockObject.Get<ILogger>(),
                 mockContext.Object);
@@ -72,8 +79,26 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var testViewModels = new[]
             {
-                new ReleasabilityViewModel() { Name = "EAPC" },
-                new ReleasabilityViewModel() { Name = "PfP" }
+                new ReleasabilityViewModel()
+                {
+                    Name = "EAPC", Members = new ReleasabilityMembersViewModel()
+                        {
+                            CommunitiesList = new List<CheckableListTableViewModel>()
+                            {
+                                new CheckableListTableViewModel() { Id = 1, Checked = true }
+                            }
+                        }
+                },
+                new ReleasabilityViewModel()
+                {
+                    Name = "Pfp", Members = new ReleasabilityMembersViewModel()
+                        {
+                            CommunitiesList = new List<CheckableListTableViewModel>()
+                            {
+                                new CheckableListTableViewModel() { Id = 1, Checked = true }
+                            }
+                        },
+                }
             };
 
             var mockReleasabilityContext = new Mock<GenericRepository<Releasability>>();
@@ -233,106 +258,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             {
                 controller.New(model);
 
-                AssertIfNationExists(passedObject, model);
-            }
-        }
-
-        /// <summary>
-        /// Makes sure that the model that gets saved is the same as the one passed to the action
-        /// </summary>
-        [TestMethod]
-        public void UpdateActionModelSaving_Test()
-        {
-            var testViewModels = new[]
-            {
-                new ReleasabilityViewModel()
-                {
-                    Id = 1,
-                    Name = "EAPC",
-                    Members =
-                    {
-                        CommunitiesList = new List<CheckableListTableViewModel>()
-                        {
-                            new CheckableListTableViewModel() { Id = 1, Label = "PfP" },
-                            new CheckableListTableViewModel() { Id = 2, Label = "Full NATO", Checked = true }
-                        },
-                        NationsList = new List<LinkedCheckableListTableViewModel>()
-                        {
-                            new LinkedCheckableListTableViewModel()
-                            {
-                                Id = 1,
-                                Label = "United Kingdom",
-                                LinkedIds = new int[] { 2 },
-                                Checked = true
-                            },
-                            new LinkedCheckableListTableViewModel() { Id = 2, Label = "Belgium", LinkedIds = new int[] { 1 } }
-                        }
-                    }
-                },
-                new ReleasabilityViewModel()
-                {
-                    Id = 2,
-                    Name = "PfP",
-                    Members =
-                    {
-                        CommunitiesList = new List<CheckableListTableViewModel>()
-                        {
-                            new CheckableListTableViewModel() { Id = 1, Label = "PfP", Checked = true },
-                            new CheckableListTableViewModel() { Id = 2, Label = "Full NATO", Checked = true }
-                        },
-                        NationsList = new List<LinkedCheckableListTableViewModel>()
-                        {
-                            new LinkedCheckableListTableViewModel()
-                            {
-                                Id = 1,
-                                Label = "United Kingdom",
-                                LinkedIds = new int[] { 2 },
-                                Checked = true
-                            },
-                            new LinkedCheckableListTableViewModel()
-                            {
-                                Id = 2,
-                                Label = "Belgium",
-                                LinkedIds = new int[] { 1 },
-                                Checked = true
-                            }
-                        }
-                    }
-                },
-            };
-
-            var mockReleasabilityContext = new Mock<GenericRepository<Releasability>>();
-            var mockCommunityContext = new Mock<GenericRepository<Community>>();
-            var mockNationContext = new Mock<GenericRepository<Nation>>();
-            var mockFacade = UnitOfWorkMocker.MockUnitOfWork();
-            var passedObject = new Releasability("TemporaryName"); // Will hold the object passed to repository.Save()
-
-            // When m_repository.Save is called using a Releasability object, run the callback.
-            // Callback captures parameter passed to m_repository.Save and stores it in local variable.
-            mockReleasabilityContext.Setup(repository => repository.Save(It.IsAny<Releasability>()))
-                .Callback<Releasability>(passedToMethod => passedObject = passedToMethod);
-
-            // Mock a object on repository Get() calls
-            mockReleasabilityContext.Setup(repository => repository.Get(It.IsAny<int>()))
-                .Returns((int id) => new Releasability("test", id));
-            mockCommunityContext.Setup(repository => repository.Get(It.IsAny<int>()))
-                .Returns((int id) => new Community("test", "test", id));
-            mockNationContext.Setup(repository => repository.Get(It.IsAny<int>()))
-                .Returns((int id) => new Nation("test", id));
-            mockFacade.RegisterMockRepository(mockNationContext.Object);
-            mockFacade.RegisterMockRepository(mockReleasabilityContext.Object);
-            mockFacade.RegisterMockRepository(mockCommunityContext.Object);
-            var controller = new ReleasabilityController(
-                MockObject.Get<ILogger>(),
-                mockFacade.Object);
-            foreach (var model in testViewModels)
-            {
-                controller.Update(model);
-
-                Assert.AreEqual(model.Id, passedObject.Id);
-                Assert.AreEqual(model.Name, passedObject.Name);
-
-                AssertIfCommunityExists(passedObject, model);
                 AssertIfNationExists(passedObject, model);
             }
         }
