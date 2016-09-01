@@ -12,8 +12,8 @@ using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.WordDocumentGeneration;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
@@ -24,21 +24,28 @@ namespace Nato.Cms.App.Web.Controllers
     public class MeetingFileController : CmsController
     {
         /// <summary>
-        /// Contains each line of the error log file contained within the root of the .zip file.
+        /// Service for interacting with SharePoint files.
         /// </summary>
-        private List<string> ErrorLogLines = new List<string>();
-
-        private UnitOfWork unitOfWork;
+        private readonly IDocumentService _sharePointDocumentService;
 
         /// <summary>
-        /// Constructor with simple repository pattern.
+        /// Contains each line of the error log file contained within the root of the .zip file.
         /// </summary>
+        private readonly List<string> _errrorLogLines = new List<string>();
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="MeetingFileController"/> class.
+        /// </summary>
+        /// <param name="logger">Logger to write log messages to.</param>
+        /// <param name="unitOfWork">Unit of Work to use for working with DB data.</param>
+        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
         public MeetingFileController(
             ILogger logger,
-            UnitOfWork unitOfWork)
+            UnitOfWork unitOfWork,
+            IDocumentService sharePointDocumentService)
             : base(logger, unitOfWork)
         {
-            this.unitOfWork = unitOfWork;
+            _sharePointDocumentService = sharePointDocumentService;
         }
 
         /// <summary>
@@ -119,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var documentStream = GetDocumentFromSharepoint(revision);
+                        var documentStream = _sharePointDocumentService.PublishedFileStream(revision, revision.PublishedFile, GetCurrentUser());
                         var agendaLocationInZip = string.Format(
                             @"{0}\{1}",
                             revisionLocation,
@@ -146,7 +153,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
-                            var documentStream = GetDocumentFromSharepoint(revision);
+                            var documentStream = _sharePointDocumentService.PublishedFileStream(revision, revision.PublishedFile, GetCurrentUser());
                             var agendaLocationInZip = string.Format(
                                 @"{0}\{1}",
                                 MeetingZipDirectoryStructure.SubmissionDirectory_Dcs,
@@ -190,7 +197,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     string directory = FileLocationHelper.DetermineDocumentType(response, currentMeeting);
-                    var documentStream = GetDocumentFromSharepoint(response.Revision);
+                    var documentStream = _sharePointDocumentService.PublishedFileStream(response.Revision, response.Revision.PublishedFile, GetCurrentUser());
 
                     var file = new FileStreamResult(documentStream, response.Revision.PublishedFile.Type.ContentType)
                     {
@@ -234,13 +241,13 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Once the <see cref="ErrorLogLines"/> has been populated, write out the
+        /// Once the <see cref="_errrorLogLines"/> has been populated, write out the
         /// error .txt file to the .zip file.
         /// </summary>
         /// <param name="zipFile">To be downloaded to the user.</param>
         private void WriteOutErrors(DotNetZipWrapper zipFile)
         {
-            var errors = ErrorLogLines.ToArray();
+            var errors = _errrorLogLines.ToArray();
             var documentPath = "Error log.txt";
             var memoryStream = new MemoryStream();
             var sw = new StreamWriter(memoryStream);
@@ -266,12 +273,12 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var wordDoc = GetDocumentFromSharepoint(reference.Revision);
+                    var documentStream = _sharePointDocumentService.PublishedFileStream(reference.Revision, reference.Revision.PublishedFile, GetCurrentUser());
                     string agendaLocationInZip = string.Format(
                         @"{0}\{1}",
                         MeetingZipDirectoryStructure.ReferenceDirectory,
                         reference.Revision.PublishedFile.FullFileName);
-                    zipFile.AddFile(wordDoc, agendaLocationInZip);
+                    zipFile.AddFile(documentStream, agendaLocationInZip);
                 }
                 catch (RevisionFileNotFoundException ex)
                 {
@@ -293,7 +300,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void ErrorLogger(ZipFileErrorLogViewModel data)
         {
             var error = data.ExceptionMessage + ". Unable to add file to path " + data.Path;
-            ErrorLogLines.Add(error);
+            _errrorLogLines.Add(error);
         }
 
         private void PopulateAgendaFolder(int meetingId, DotNetZipWrapper zipFile)
@@ -320,7 +327,7 @@ namespace Nato.Cms.App.Web.Controllers
                     var meeting = GetRepository<Meeting>().Get(meetingId);
                     var wordDocument = AgendaDocumentFactory.CreateRecordOfMeetingWordDocument(
                         meeting,
-                        unitOfWork,
+                        UnitOfWork,
                         true);
                     string reportLocationInZip = string.Format(
                         @"{0}\{1}.docx",
@@ -364,7 +371,7 @@ namespace Nato.Cms.App.Web.Controllers
                 meeting.Group,
                 meeting.Releasability.DisplayName,
                 GetCurrentUser(),
-                unitOfWork,
+                UnitOfWork,
                 withLinks);
             return wordDoc;
         }
@@ -541,30 +548,6 @@ namespace Nato.Cms.App.Web.Controllers
             zipFile.CreateDirectory(MeetingZipDirectoryStructure.SubmissionDirectory_Default);
             zipFile.CreateDirectory(MeetingZipDirectoryStructure.DLCPsNoRevisions_SL);
             zipFile.CreateDirectory(MeetingZipDirectoryStructure.DLCPsNoRevisions_ML);
-        }
-
-        /// <summary>
-        /// Used for getting documents from the SharePoint server.
-        /// </summary>
-        /// <param name="revision">The Document Revision that is stored within the CMS database.</param>
-        /// <returns>A Stream containing the Word Document.</returns>
-        private Stream GetDocumentFromSharepoint(Revision revision)
-        {
-            var document = default(Stream);
-            try
-            {
-                var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(),
-                    UnitOfWork,
-                    Logger);
-                document = documentSharePointConnector.GetRevisionStream(revision, revision.PublishedFile, GetCurrentUser());
-            }
-            catch (RevisionFileNotFoundException)
-            {
-                throw;
-            }
-
-            return document;
         }
     }
 }

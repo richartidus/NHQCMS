@@ -4,6 +4,7 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Enums;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.DocumentService.Models.IMS;
 using Nato.Cms.Domain.Services.DocumentService.TemplateCreators;
@@ -45,6 +46,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
+        /// Service for interacting with SharePoint files.
+        /// </summary>
+        private readonly IDocumentService _sharePointDocumentService;
+
+        /// <summary>
         /// Document model the service is currently working on.
         /// </summary>
         private DocumentModel _documentModel;
@@ -56,16 +62,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="logger">Logger this service will use</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
+        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
         public DocumentsService(
             UnitOfWork unitOfWork,
             ILogger logger,
             IImsHeaderLogoService imsHeaderLogoService,
-            IGroupLogoService groupLogoService)
+            IGroupLogoService groupLogoService,
+            IDocumentService sharePointDocumentService)
         {
             _unitOfWork = unitOfWork;
             _logger = logger;
             _imsHeaderLogoService = imsHeaderLogoService;
             _groupLogoService = groupLogoService;
+            _sharePointDocumentService = sharePointDocumentService;
         }
 
         /// <summary>
@@ -727,12 +736,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var baseDocument = repo.Get(details.BaseDocumentId);
 
             var ac322Document = ConstructAc322Extension(details, baseDocument);
-            var connector = new DocumentSharePointConnector(sharePointContext, _unitOfWork, _logger);
-            var sharePointFile = connector.GetDraftRevisionFile(baseDocument.GetLatestPublishedRevision());
-            var sharePointStream = sharePointFile.OpenBinaryStream();
-            sharePointContext.Load(sharePointFile);
-            sharePointContext.ExecuteQuery();
-            var stream = sharePointStream.Value;
+
+            var stream = _sharePointDocumentService.DraftFileStream(baseDocument.GetLatestPublishedRevision(), currentUser);
 
             using (var transaction = repo.BeginTransaction())
             {

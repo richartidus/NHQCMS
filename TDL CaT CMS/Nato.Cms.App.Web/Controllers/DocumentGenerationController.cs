@@ -17,11 +17,11 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.DocumentService.Models;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Logging;
-using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.Exceptions;
 
 namespace Nato.Cms.App.Web.Controllers
@@ -48,11 +48,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger to write event messages to.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
+        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
         public DocumentGenerationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IImsHeaderLogoService imsHeaderLogoService,
-            IGroupLogoService groupLogoService)
+            IGroupLogoService groupLogoService,
+            IDocumentService sharePointDocumentService)
             : base(logger, unitOfWork)
         {
             _imsHeaderLogoService = imsHeaderLogoService;
@@ -60,7 +62,8 @@ namespace Nato.Cms.App.Web.Controllers
                 unitOfWork,
                 logger,
                 _imsHeaderLogoService,
-                groupLogoService);
+                groupLogoService,
+                sharePointDocumentService);
         }
 
         /// <summary>

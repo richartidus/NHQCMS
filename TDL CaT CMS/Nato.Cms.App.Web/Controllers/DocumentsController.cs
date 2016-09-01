@@ -102,7 +102,8 @@ namespace Nato.Cms.App.Web.Controllers
                 UnitOfWork,
                 Logger,
                 imsHeaderLogoService,
-                groupLogoService);
+                groupLogoService,
+                sharePointDocumentService);
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
                 unitOfWork,
                 PermissionChecker);
@@ -753,11 +754,11 @@ namespace Nato.Cms.App.Web.Controllers
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
                 var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
                 var documentRevisioner = new DocumentRevisioner(
-                    documentBeingRevised,
                     UnitOfWork,
                     GetSharePointContext(),
-                    Logger);
-                documentRevisioner.NewRevisionAtCurrentMeeting(classification, releasability, GetCurrentUser());
+                    Logger,
+                    _sharePointDocumentService);
+                documentRevisioner.NewRevisionAtCurrentMeeting(documentBeingRevised, classification, releasability, GetCurrentUser());
 
                 result = RedirectToAction("Document", new { id = model.DocumentId });
             }
@@ -951,11 +952,7 @@ namespace Nato.Cms.App.Web.Controllers
                         "User does not have permission to view draft of document ID: " + id);
                 }
 
-                var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(),
-                    UnitOfWork,
-                    Logger);
-                var documentStream = documentSharePointConnector.GetDraftStream(revision, GetCurrentUser());
+                var documentStream = _sharePointDocumentService.DraftFileStream(revision, GetCurrentUser());
 
                 result = new FileStreamResult(documentStream, revision.DraftFile.Type.ContentType)
                 {
@@ -984,6 +981,7 @@ namespace Nato.Cms.App.Web.Controllers
             try
             {
                 var revision = GetRepository<Revision>().Get(id);
+
                 var revisionFile = revision.PublishedFile;
                 if (original)
                 {
@@ -996,11 +994,7 @@ namespace Nato.Cms.App.Web.Controllers
                     revision.Document,
                     document => document.ViewPublishedRevisionPermission);
 
-                var documentSharePointConnector = new DocumentSharePointConnector(
-                    GetSharePointContext(),
-                    UnitOfWork,
-                    Logger);
-                var documentStream = documentSharePointConnector.GetRevisionStream(revision, revisionFile, GetCurrentUser());
+                var documentStream = _sharePointDocumentService.PublishedFileStream(revision, revisionFile, GetCurrentUser());
 
                 result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
                 {

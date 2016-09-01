@@ -4,12 +4,13 @@ using System.Linq.Expressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Models.Tests.MockModels;
-using Nato.Cms.Logging;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.Domain.Models.Tests
 {
@@ -147,7 +148,8 @@ namespace Nato.Cms.Domain.Models.Tests
                 unitOfWorkMock.Object,
                 mockLogger.Object,
                 new Mock<IImsHeaderLogoService>().Object,
-                new Mock<IGroupLogoService>().Object);
+                new Mock<IGroupLogoService>().Object,
+                new Mock<IDocumentService>().Object);
 
             CollaborationService = new CollaborationService(
                 unitOfWorkMock.Object,
