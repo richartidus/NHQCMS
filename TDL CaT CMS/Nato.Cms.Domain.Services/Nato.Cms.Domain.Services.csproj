@@ -196,6 +196,7 @@
     <Compile Include="DocumentService\Extensions\XDocumentExtensions.cs" />
     <Compile Include="DocumentService\TemplateCreators\TemplateCreatorBase.cs" />
     <Compile Include="EntityServices\NationService.cs" />
+    <Compile Include="EntityServices\NatoBodyService.cs" />
     <Compile Include="EntityServices\NatoRankTitleService.cs" />
     <Compile Include="EntityServices\OfficeSymbolService.cs" />
     <Compile Include="EntityServices\ReleasabilityService.cs" />
