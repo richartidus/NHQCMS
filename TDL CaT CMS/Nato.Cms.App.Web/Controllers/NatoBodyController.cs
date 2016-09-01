@@ -240,6 +240,20 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a list of all archived <see cref="NatoBody"/> entities.
+        /// </summary>
+        /// <returns>View containing all of the archived <see cref="NatoBody"/> entities. </returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedNatoBodies = _natoBodyService
+                .GetArchivedEntities()
+                .Select(natoBody => new NatoBodyViewModel(natoBody));
+
+            return View(archivedNatoBodies);
+        }
+
+        /// <summary>
         /// Validate a <see cref="NatoBodyViewModel"/>, and attach <see cref="ModelState"/> errors if necessary.
         /// </summary>
         /// <param name="viewModel">View model to validate and populate modelstate with.</param>
