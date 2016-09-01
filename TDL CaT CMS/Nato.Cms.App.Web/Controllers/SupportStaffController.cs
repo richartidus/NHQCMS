@@ -143,6 +143,21 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Processes a request to archive a <see cref="OfficeSymbol"/>.
+        /// </summary>
+        /// <param name="model">Details of the symbol to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(SupportStaffViewModel model)
+        {
+            var supportStaff = _supportStaffService.Get(model.Id);
+            _supportStaffService.Archive(supportStaff);
+
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
         /// Processes an update to a SupportStaff entity.
         /// </summary>
         /// <param name="viewModel">The form data to use for the update.</param>
