@@ -8,8 +8,9 @@ namespace Nato.Cms.Domain.Services.UserService.Exceptions.PasswordValidation
     public class PasswordRequirementException : Exception
     {
         /// <summary>
-        /// Exception thrown when a password does not meet password requirements.
+        /// Initializes a new instance of the <see cref="PasswordRequirementException"/> class.
         /// </summary>
+        /// <param name="message">Description of what caused the exception.</param>
         public PasswordRequirementException(string message)
             : base(message)
         {
