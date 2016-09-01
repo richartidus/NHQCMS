@@ -64,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            return View("New");
+            return View(new SupportStaffViewModel());
         }
 
         /// <summary>
