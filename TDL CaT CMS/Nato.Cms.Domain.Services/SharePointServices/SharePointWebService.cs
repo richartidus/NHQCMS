@@ -4,6 +4,7 @@ using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.SharePointServices.Exceptions;
 using Nato.Cms.SharePoint;
+using Group = Nato.Cms.Domain.Models.Group;
 
 namespace Nato.Cms.Domain.Services.SharePointServices
 {
@@ -134,21 +135,6 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
-        /// Gets the container <see cref="Web"/> for a specific type of <see cref="DocumentOwner"/>.
-        /// </summary>
-        /// <param name="entityType">Type of the <see cref="DocumentOwner"/> to get the container of.</param>
-        /// <returns>Container <see cref="Web"/> for provided type.</returns>
-        public Web GetContainerWeb(Type entityType)
-        {
-            var containerWebs = _sharePointContext.Web.Webs;
-
-            _sharePointContext.Load(containerWebs);
-            _sharePointContext.ExecuteQuery();
-
-            return containerWebs.First(web => web.Title == GetDocumentOwnerContainerTitle(entityType));
-        }
-
-        /// <summary>
         /// Gets the <see cref="Web"/> for a <see cref="Group"/>.
         /// </summary>
         /// <param name="group"><see cref="Group"/> to get the web for.</param>
@@ -174,6 +160,57 @@ namespace Nato.Cms.Domain.Services.SharePointServices
             _sharePointContext.ExecuteQuery();
 
             return siteWeb.ServerRelativeUrl;
+        }
+
+        /// <summary>
+        /// Gets the container <see cref="Web"/> for a specific type of <see cref="DocumentOwner"/>.
+        /// </summary>
+        /// <param name="entityType">Type of the <see cref="DocumentOwner"/> to get the container of.</param>
+        /// <returns>Container <see cref="Web"/> for provided type.</returns>
+        private Web GetContainerWeb(Type entityType)
+        {
+            var containerWebs = _sharePointContext.Web.Webs;
+
+            _sharePointContext.Load(containerWebs);
+            _sharePointContext.ExecuteQuery();
+
+            var containerTitle = GetContainerTitle(entityType);
+            return containerWebs.First(web => web.Title == containerTitle);
+        }
+
+        /// <summary>
+        /// Gets the title of the container <see cref="Web"/> for the passed type.
+        /// </summary>
+        /// <param name="containerType">Type of container to get the SharePoint web title of.</param>
+        /// <returns>The title of the container <see cref="Web"/> for the entity.</returns>
+        private string GetContainerTitle(Type containerType)
+        {
+            if (containerType.IsSubclassOf(typeof(Group)) == false && containerType.IsSubclassOf(typeof(DocumentOwner)) == false)
+            {
+                throw new ArgumentException($"Type must be child of {nameof(Group)} or {nameof(DocumentOwner)}.");
+            }
+
+            if (containerType.IsSubclassOf(typeof(Group)))
+            {
+                return "Groups";
+            }
+
+            if (containerType == typeof(Nation) || containerType.BaseType == typeof(Nation))
+            {
+                return "Nations";
+            }
+
+            if (containerType == typeof(SupportStaff) || containerType.BaseType == typeof(SupportStaff))
+            {
+                return "Support Staffs";
+            }
+
+            if (containerType == typeof(NatoBody) || containerType.BaseType == typeof(NatoBody))
+            {
+                return "NATO Bodies";
+            }
+
+            throw new NotImplementedException($"Getting container site name for '{containerType}' is not implemented.");
         }
 
         /// <summary>
