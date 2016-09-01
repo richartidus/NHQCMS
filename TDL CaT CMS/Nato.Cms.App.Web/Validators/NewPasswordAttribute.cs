@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Validators
                 _passwordValidationService.ValidatePassword(password);
                 validPassword = true;
             }
-            catch (PasswordRequirementException exception)
+            catch (BasePasswordRequirementException exception)
             {
                 ErrorMessage = exception.Message;
             }

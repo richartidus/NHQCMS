@@ -5,7 +5,7 @@ namespace Nato.Cms.Domain.Services.UserService.Exceptions.PasswordValidation
     /// <summary>
     /// Exception thrown when a password does not match the strength regular expression.
     /// </summary>
-    public class PasswordRegexStrengthException : PasswordRequirementException
+    public class PasswordRegexStrengthException : BasePasswordRequirementException
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="PasswordRegexStrengthException"/> class.

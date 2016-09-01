@@ -3,7 +3,7 @@
     /// <summary>
     /// Exception thrown when a password does not contain the minimum number of non-alphanumeric characters.
     /// </summary>
-    public class PasswordMinimumNonAlphaNumericException : PasswordRequirementException
+    public class PasswordMinimumNonAlphaNumericException : BasePasswordRequirementException
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="PasswordMinimumNonAlphaNumericException"/> class.

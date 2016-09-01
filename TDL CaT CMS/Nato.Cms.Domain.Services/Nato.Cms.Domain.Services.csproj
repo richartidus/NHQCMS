@@ -245,7 +245,7 @@
     <Compile Include="UserService\Exceptions\PasswordValidation\PasswordRegexStrengthException.cs" />
     <Compile Include="UserService\Exceptions\PasswordValidation\PasswordMinimumNonAlphaNumericException.cs" />
     <Compile Include="UserService\Exceptions\PasswordValidation\PasswordMinimumLengthException.cs" />
-    <Compile Include="UserService\Exceptions\PasswordValidation\PasswordRequirementException.cs" />
+    <Compile Include="UserService\Exceptions\PasswordValidation\BasePasswordRequirementException.cs" />
     <Compile Include="UserService\Exceptions\UserNotFoundException.cs" />
     <Compile Include="UserService\PasswordValidationService.cs" />
     <Compile Include="UserService\UserPasswordReset.cs" />

@@ -3,7 +3,7 @@
     /// <summary>
     /// Exception thrown when a password does not meet minimum length requirements.
     /// </summary>
-    public class PasswordMinimumLengthException : PasswordRequirementException
+    public class PasswordMinimumLengthException : BasePasswordRequirementException
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="PasswordMinimumLengthException"/> class.
