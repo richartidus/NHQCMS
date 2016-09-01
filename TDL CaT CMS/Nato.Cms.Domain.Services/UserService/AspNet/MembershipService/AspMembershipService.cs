@@ -94,17 +94,9 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         /// </exception>
         public void ChangePassword(MembershipUser membershipUser, string oldPassword, string newPassword)
         {
-            try
+            if (!membershipUser.ChangePassword(oldPassword, newPassword))
             {
-                if (!membershipUser.ChangePassword(oldPassword, newPassword))
-                {
-                    throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
-                }
-            }
-            catch (ArgumentException exception)
-            {
-                // Appears to be thrown on password requirements not being met.
-                throw new PasswordRequirementException(exception.Message);
+                throw new MembershipPasswordException("ASP.NET membership was unable to change the password.");
             }
         }
 
