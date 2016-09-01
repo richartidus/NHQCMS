@@ -149,6 +149,21 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Gets the <see cref="Web"/> for a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group"><see cref="Group"/> to get the web for.</param>
+        /// <returns>The web for the <see cref="Group"/>.</returns>
+        public Web GetGroupWeb(Group group)
+        {
+            var groupWeb = GetContainerWeb(group.GetType());
+
+            _sharePointContext.Load(groupWeb, web => web.Webs);
+            _sharePointContext.ExecuteQuery();
+
+            return groupWeb.Webs.First(web => web.Title == group.Name);
+        }
+
+        /// <summary>
         /// Gets the server relative URL for the <see cref="Web"/>.
         /// </summary>
         /// <param name="siteWeb">The <see cref="Web"/> to lookup.</param>
