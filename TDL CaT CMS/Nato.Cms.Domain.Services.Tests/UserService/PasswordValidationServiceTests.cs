@@ -16,7 +16,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         /// <summary>
         /// Minimum password length to use in tests.
         /// </summary>
-        private const int MinimumPasswordLength = 8;
+        private const int MinimumPasswordLength = 7;
 
         /// <summary>
         /// Password considered valid in tests.
