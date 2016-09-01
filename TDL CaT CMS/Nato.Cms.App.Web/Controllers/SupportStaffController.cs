@@ -53,7 +53,9 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Index()
         {
-            var supportStaffs = GetRepository<SupportStaff>().Get();
+            var supportStaffs = GetRepository<SupportStaff>()
+                .Get()
+                .Select(supportStaff => new SupportStaffViewModel(supportStaff));
             return View("Index", supportStaffs);
         }
 
