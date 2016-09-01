@@ -10,7 +10,7 @@
         /// </summary>
         /// <param name="minimumLength">Required minimum length that a password must meet.</param>
         public PasswordMinimumLengthException(int minimumLength)
-            : base($"Password does not meet the minimum length of '{minimumLength}' characters.")
+            : base($"Password does not meet the minimum length of {minimumLength} characters.")
         {
             MinimumLength = minimumLength;
         }

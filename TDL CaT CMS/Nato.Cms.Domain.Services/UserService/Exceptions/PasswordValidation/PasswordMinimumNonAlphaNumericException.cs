@@ -12,7 +12,7 @@
         /// Minimum number of non-alphanumeric characters that a password must contain.
         /// </param>
         public PasswordMinimumNonAlphaNumericException(int minimumNonAlphaCharacters)
-            : base($"Password does not contain at least '{minimumNonAlphaCharacters}' non-alphanumeric characters.")
+            : base($"Password does not contain at least {minimumNonAlphaCharacters} non-alphanumeric characters.")
         {
             MinimumNonAlphaCharacters = minimumNonAlphaCharacters;
         }
