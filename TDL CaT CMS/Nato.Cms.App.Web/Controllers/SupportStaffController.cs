@@ -101,19 +101,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Update(int id)
         {
-            var result = default(ActionResult);
-
-            try
-            {
-                var entity = GetRepository<SupportStaff>().Get(id);
-                result = View("Update", new SupportStaffViewModel(entity));
-            }
-            catch (EntityNotFoundException)
-            {
-                result = new HttpStatusCodeResult(HttpStatusCode.NotFound);
-            }
-
-            return result;
+            var supportStaff = _supportStaffService.Get(id);
+            return View(new SupportStaffViewModel(supportStaff));
         }
 
         /// <summary>
@@ -143,9 +132,9 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Processes a request to archive a <see cref="OfficeSymbol"/>.
+        /// Processes a request to archive a <see cref="SupportStaff"/>.
         /// </summary>
-        /// <param name="model">Details of the symbol to archive.</param>
+        /// <param name="model">Details of the Support Staff to archive.</param>
         /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
