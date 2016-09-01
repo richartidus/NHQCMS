@@ -35,7 +35,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <param name="id">Id of the entity to retrieve.</param>
         /// <param name="includeArchived">Boolean value indicating whether the entity can be archived or not.</param>
         /// <returns>Entity retrieved from the database.</returns>
-        public T Get(int id, bool includeArchived = false)
+        public virtual T Get(int id, bool includeArchived = false)
         {
             return UnitOfWork.GetRepository<T>().Get(id, includeArchived);
         }
