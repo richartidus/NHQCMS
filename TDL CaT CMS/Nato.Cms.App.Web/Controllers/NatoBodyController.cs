@@ -174,69 +174,30 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a view for deleting the specified NATO Body
+        /// Returns a view for archiving the specified <see cref="NatoBody"/>.
         /// </summary>
-        /// <param name="id">Id of the NATO body to delete</param>
-        /// <returns>Result of the action.</returns>
+        /// <param name="id">Id of the NATO body to archive.</param>
+        /// <returns>Confirmation view to archive the specified <see cref="NatoBody"/>.</returns>
         [HttpGet]
-        public ActionResult Delete(int id)
+        public ActionResult Archive(int id)
         {
-            ActionResult returnView = default(ActionResult);
-
-            try
-            {
-                var natoBody = UnitOfWork.GetRepository<NatoBody>().Get(id);
-                var viewModel = new NatoBodyViewModel()
-                {
-                    Id = natoBody.Id,
-                    Name = natoBody.Name,
-                    Abbreviation = natoBody.Abbreviation,
-                };
-
-                returnView = View(viewModel);
-            }
-            catch (EntityNotFoundException)
-            {
-                returnView = new HttpStatusCodeResult(HttpStatusCode.NotFound);
-            }
-            catch (Exception ex)
-            {
-                var errorMessage = new ErrorAlertView()
-                {
-                    Description = "There was an error deleting the NATO body",
-                    Message = ex.Message,
-                    Title = "Delete Error",
-                };
-
-                returnView = errorMessage.ErrorViewResult;
-            }
-
-            return returnView;
+            var unarchivedNatoBody = _natoBodyService.Get(id);
+            return View(new NatoBodyViewModel(unarchivedNatoBody));
         }
 
         /// <summary>
-        /// Deletes the supplied models from the system views
+        /// Archives the supplied <see cref="NatoBody"/>.
         /// </summary>
-        /// <param name="model">NATO body to delete</param>
-        /// <returns>Result dependant on the view</returns>
+        /// <param name="model">NATO body to delete.</param>
+        /// <returns>Redirect to Index on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(NatoBodyViewModel model)
+        public ActionResult Archive(NatoBodyViewModel model)
         {
-            var returnView = default(ActionResult);
+            var unarchivedNatoBody = _natoBodyService.Get(model.Id);
+            _natoBodyService.Archive(unarchivedNatoBody);
 
-            try
-            {
-                UnitOfWork.GetRepository<NatoBody>().Archive(model.Id);
-                returnView = RedirectToAction("Index");
-            }
-            catch (Exception ex)
-            {
-                ModelState.AddModelError(string.Empty, ex.Message);
-                returnView = View(model);
-            }
-
-            return returnView;
+            return RedirectToAction("Index");
         }
 
         /// <summary>

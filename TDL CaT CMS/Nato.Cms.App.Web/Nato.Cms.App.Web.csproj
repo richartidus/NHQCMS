@@ -1181,7 +1181,7 @@
     <Content Include="Views\NatoAgency\Index.cshtml" />
     <Content Include="Views\NatoAgency\New.cshtml" />
     <Content Include="Views\NatoAgency\Update.cshtml" />
-    <Content Include="Views\NatoBody\Delete.cshtml" />
+    <Content Include="Views\NatoBody\Archive.cshtml" />
     <Content Include="Views\NatoBody\Index.cshtml" />
     <Content Include="Views\NatoBody\New.cshtml" />
     <Content Include="Views\NatoBody\Update.cshtml" />
