@@ -126,16 +126,16 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         /// <returns>Prepared service.</returns>
         private static PasswordValidationService GetPasswordValidationService()
         {
-            var mockMembershipSerivce = new Mock<IMembershipService>();
+            var mockMembershipService = new Mock<IMembershipService>();
 
-            mockMembershipSerivce
+            mockMembershipService
                 .Setup(membershipService => membershipService.GetMinimumPasswordLength())
                 .Returns(MinimumPasswordLength);
-            mockMembershipSerivce
+            mockMembershipService
                 .Setup(membershipService => membershipService.GetMinimumNonAlphaNumericCharacters())
                 .Returns(MinimumNonAlphaNumericCharacters);
 
-            return new PasswordValidationService(mockMembershipSerivce.Object);
+            return new PasswordValidationService(mockMembershipService.Object);
         }
     }
 }
