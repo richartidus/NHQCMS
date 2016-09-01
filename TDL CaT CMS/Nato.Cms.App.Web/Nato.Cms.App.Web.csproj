@@ -903,6 +903,7 @@
     <Content Include="Views\Releasability\Reinstate.cshtml" />
     <Content Include="Views\SupportStaff\Archived.cshtml" />
     <Content Include="Views\SupportStaff\Archive.cshtml" />
+    <Content Include="Views\SupportStaff\Reinstate.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />

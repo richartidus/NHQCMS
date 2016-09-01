@@ -174,5 +174,30 @@ namespace Nato.Cms.App.Web.Controllers
 
             return result;
         }
+
+        /// <summary>
+        /// Returns the confirmation view for reinstating a <see cref="SupportStaff"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="SupportStaff"/> to reinstate.</param>
+        /// <returns>Confirmation view for reinstating a <see cref="SupportStaff"/>.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedSupportStaff = _supportStaffService.Get(id, true);
+            return View(new SupportStaffViewModel(archivedSupportStaff));
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="SupportStaff"/>.
+        /// </summary>
+        /// <param name="model">Details of teh <see cref="SupportStaff"/> to reinstate.</param>
+        /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
+        public ActionResult Reinstate(SupportStaffViewModel model)
+        {
+            var archivedSupportStaff = _supportStaffService.Get(model.Id, true);
+            _supportStaffService.Archive(archivedSupportStaff, false);
+
+            return RedirectToAction("Archived");
+        }
     }
 }
