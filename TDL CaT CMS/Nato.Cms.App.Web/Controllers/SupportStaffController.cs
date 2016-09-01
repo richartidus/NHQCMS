@@ -95,18 +95,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Gets a form to update the requested Support Staff.
-        /// </summary>
-        /// <param name="id">The ID of the Support Staff to update.</param>
-        /// <returns>View containing form to update Support Staff.</returns>
-        [HttpGet]
-        public ActionResult Update(int id)
-        {
-            var supportStaff = _supportStaffService.Get(id);
-            return View(new SupportStaffViewModel(supportStaff));
-        }
-
-        /// <summary>
         /// Gets a list of all archived <see cref="SupportStaff"/> entities.
         /// </summary>
         /// <returns>View containing table of results.</returns>
@@ -148,6 +136,18 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a form to update the requested Support Staff.
+        /// </summary>
+        /// <param name="id">The ID of the Support Staff to update.</param>
+        /// <returns>View containing form to update Support Staff.</returns>
+        [HttpGet]
+        public ActionResult Update(int id)
+        {
+            var supportStaff = _supportStaffService.Get(id);
+            return View(new SupportStaffViewModel(supportStaff));
+        }
+
+        /// <summary>
         /// Processes an update to a SupportStaff entity.
         /// </summary>
         /// <param name="viewModel">The form data to use for the update.</param>
@@ -156,34 +156,20 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Update(SupportStaffViewModel viewModel)
         {
-            var result = default(ActionResult);
+            ActionResult result = View(viewModel);
 
             if (ModelState.IsValid)
             {
                 try
                 {
                     var entity = viewModel.ToDomainModel();
-                    GetRepository<SupportStaff>().Save(entity);
+                    _supportStaffService.Save(entity);
                     result = RedirectToAction("Index");
                 }
-                catch (DbUpdateException ex)
+                catch (ModelInvalidException exception)
                 {
-                    if (SqlErrorHandler.CheckForUniqueError(ex))
-                    {
-                        ModelState.AddModelError(
-                            string.Empty,
-                            "One or more fields contain a value that is already in use by another Support Staff group.");
-                        result = View("Update", viewModel);
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    ModelState.AddModelErrors(exception.ModelErrors);
                 }
-            }
-            else
-            {
-                result = View("Update", viewModel);
             }
 
             return result;
