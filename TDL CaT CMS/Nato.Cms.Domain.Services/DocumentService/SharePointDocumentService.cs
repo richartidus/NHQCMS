@@ -1,6 +1,8 @@
 ﻿using System;
+using System.IO;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
@@ -11,6 +13,7 @@ using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
+using CmsFile = Nato.Cms.Domain.Models.File;
 using CmsUser = Nato.Cms.Domain.Models.User;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
@@ -21,6 +24,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// </summary>
     public class SharePointDocumentService : IDocumentService
     {
+        /// <summary>
+        /// URL of the SP list which holds published revisions.
+        /// </summary>
+        private const string PublishedRevisionsLibraryUrl = "Published_Revisions";
+
         /// <summary>
         /// Current SharePoint context.
         /// </summary>
@@ -238,6 +246,64 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Gets the draft <see cref="Revision"/> file stream.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        /// <returns>The draft <see cref="Revision"/> file stream.</returns>
+        public Stream DraftFileStream(Revision revision, CmsUser userPerformingAction)
+        {
+            // Fetch the revision draft file from SharePoint.
+            var sharePointFile = GetDraftFile(revision);
+
+            // Check the user can access the revision due to security requirements.
+            CheckRevisionSecurityRequirements(revision, userPerformingAction);
+
+            // Ensure user is allowed to view a draft revision.
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(revision.Document, userPerformingAction);
+            if (documentPermissionService.CanViewDraft(revision.Document) == false)
+            {
+                throw new UnauthorizedAccessException("File cannot be viewed as user does not have the required permission.");
+            }
+
+            // Fetch the file stream from SharePoint.
+            var streamResult = sharePointFile.OpenBinaryStream();
+            _sharePointContext.ExecuteQuery();
+
+            // Return the file stream from the result.
+            return streamResult.Value;
+        }
+
+        /// <summary>
+        /// Gets the published <see cref="Revision"/> file stream.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
+        /// <param name="revisionFile">The revision <see cref="CmsFile"/> to lookup.</param>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        /// <returns>The published <see cref="Revision"/> file stream.</returns>
+        public Stream PublishedFileStream(Revision revision, CmsFile revisionFile, CmsUser userPerformingAction)
+        {
+            // Fetch the revision published file from SharePoint.
+            var sharePointFile = GetPublishedFile(revision, revisionFile);
+
+            // Check the user can access the revision due to security requirements.
+            CheckRevisionSecurityRequirements(revision, userPerformingAction);
+
+            // Ensure user is allowed to view a published revision.
+            var documentPermissionService = _documentPermissionServiceFactory.GetServiceForDocument(revision.Document, userPerformingAction);
+            if (documentPermissionService.HasDocumentPermission(revision.Document, Permission.DocumentsViewPublishedDocuments) == false)
+            {
+                throw new UnauthorizedAccessException("File cannot be viewed as user does not have the required permission.");
+            }
+
+            // Fetch the file stream from SharePoint.
+            var streamResult = sharePointFile.OpenBinaryStream();
+            _sharePointContext.ExecuteQuery();
+
+            // Return the file stream from the result.
+            return streamResult.Value;
+        }
+
         /// <summary>
         /// Checks whether a <see cref="Revision"/> can be access by a <see cref="CmsUser"/> based on the security requirements.
         /// </summary>
@@ -366,5 +432,41 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return revisionDraftFile;
         }
 
+        /// <summary>
+        /// Gets the <see cref="Revision"/> published file.
+        /// </summary>
+        /// <param name="revision"><see cref="Revision"/> to lookup.</param>
+        /// <param name="revisionFile">The revision <see cref="CmsFile"/> to lookup.</param>
+        /// <returns>The <see cref="Revision"/> published file.</returns>
+        private SharePointFile GetPublishedFile(Revision revision, CmsFile revisionFile)
+        {
+            // Check the revision is valid.
+            if (revision == null)
+            {
+                throw new RevisionFileNotFoundException("Revision not found.");
+            }
+
+            // Check the revision has a published file.
+            if (revisionFile == null)
+            {
+                throw new RevisionFileNotFoundException($"Revision {revision.Id} does not contain a published file.");
+            }
+
+            // Get the group web where the revision published file will be located.
+            var groupWeb = _sharePointWebService.GetGroupWeb(revision.Document.SubmittedTo());
+
+            // Generate the revision published file url.
+            var serverRelativeUrl = _sharePointWebService.GetServerRelativeUrl(groupWeb);
+            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName);
+            var fileUrl = $"{groupWeb.ServerRelativeUrl}/{PublishedRevisionsLibraryUrl}/{fileNameUrl}";
+            _logger.Debug($"Generated revision published file URL: {fileUrl}");
+
+            // Fetch the revision published file.
+            var revisionPublishedFile = groupWeb.GetFileByServerRelativeUrl(fileUrl);
+            _sharePointContext.Load(revisionPublishedFile);
+            _sharePointContext.ExecuteQuery();
+
+            return revisionPublishedFile;
+        }
     }
 }
