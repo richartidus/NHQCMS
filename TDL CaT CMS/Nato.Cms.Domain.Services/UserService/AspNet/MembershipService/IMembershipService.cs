@@ -66,5 +66,11 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         /// <param name="newPassword">The new password to use.</param>
         /// <exception cref="MembershipPasswordException">If the password reset fails.</exception>
         void ResetPassword(MembershipUser membershipUser, string newPassword);
+
+        /// <summary>
+        /// Gets the minimum length that passwords must meet.
+        /// </summary>
+        /// <returns>Minimum length that passwords must meet.</returns>
+        int GetMinimumPasswordLength();
     }
 }

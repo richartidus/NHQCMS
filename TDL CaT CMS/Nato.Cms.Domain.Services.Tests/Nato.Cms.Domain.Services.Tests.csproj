@@ -133,6 +133,7 @@
     <Compile Include="EntityServices\SupportStaffServiceTests.cs" />
     <Compile Include="EntityServices\OfficeSymbolServiceTests.cs" />
     <Compile Include="UserService\AspNet\MembershipService\AspMembershipServiceTests.cs" />
+    <Compile Include="UserService\PasswordValidationServiceTests.cs" />
     <Compile Include="UserService\UserPasswordResetTests.cs" />
   </ItemGroup>
   <ItemGroup>

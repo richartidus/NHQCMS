@@ -112,5 +112,14 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
                 }
             }
         }
+
+        /// <summary>
+        /// Gets the minimum length that passwords must meet.
+        /// </summary>
+        /// <returns>Minimum length that passwords must meet.</returns>
+        public int GetMinimumPasswordLength()
+        {
+            return Membership.Provider.MinRequiredPasswordLength;
+        }
     }
 }
