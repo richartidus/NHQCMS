@@ -12,7 +12,7 @@ namespace Nato.Cms.Domain.Services.UserService.Exceptions.PasswordValidation
         /// </summary>
         /// <param name="strengthRegex">Regex that passwords must meet.</param>
         public PasswordRegexStrengthException(Regex strengthRegex)
-            : base("Password does meet strength requirements.")
+            : base("Password does not meet strength requirements.")
         {
             StrengthRegex = strengthRegex;
         }
