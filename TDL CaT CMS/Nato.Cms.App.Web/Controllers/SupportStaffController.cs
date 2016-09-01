@@ -131,6 +131,18 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Retrieve a <see cref="SupportStaff"/> for archiving.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="SupportStaff"/> to retrieve for archiving.</param>
+        /// <returns>Confirmation view to archive a <see cref="SupportStaff"/>.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
+        {
+            var unarchivedSupportStaff = _supportStaffService.Get(id);
+            return View(new SupportStaffViewModel(unarchivedSupportStaff));
+        }
+
+        /// <summary>
         /// Processes an update to a SupportStaff entity.
         /// </summary>
         /// <param name="viewModel">The form data to use for the update.</param>
