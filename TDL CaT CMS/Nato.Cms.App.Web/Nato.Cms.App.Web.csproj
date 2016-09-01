@@ -1361,8 +1361,8 @@
     </VisualStudio>
   </ProjectExtensions>
   <PropertyGroup>
-    <PostBuildEvent>xcopy /Y /I "$(TargetDir)Nato.Cms.*.dll" "$(SolutionDir)..\Tools\DocumentMigrationTool\DocumentMigrationTool\DocumentMigrationTool\bin\$(ConfigurationName)"
-if $(ConfigurationName) == Debug xcopy /Y /I "$(TargetDir)Nato.Cms.*.pdb" "$(SolutionDir)..\Tools\DocumentMigrationTool\DocumentMigrationTool\DocumentMigrationTool\bin\$(ConfigurationName)"</PostBuildEvent>
+    <PostBuildEvent>
+    </PostBuildEvent>
   </PropertyGroup>
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
     <PropertyGroup>
