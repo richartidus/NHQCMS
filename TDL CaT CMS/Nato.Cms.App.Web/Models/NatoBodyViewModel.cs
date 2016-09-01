@@ -9,12 +9,30 @@ namespace Nato.Cms.App.Web.Models
     public class NatoBodyViewModel
     {
         /// <summary>
-        /// Database Id of the Nato Body
+        /// Initializes a new instance of the <see cref="NatoBodyViewModel"/> class.
+        /// </summary>
+        /// <param name="natoBody">The Nato Body to construct the view model from.</param>
+        public NatoBodyViewModel(NatoBody natoBody)
+        {
+            Id = natoBody.Id;
+            Name = natoBody.Name;
+            Abbreviation = natoBody.Abbreviation;
+        }
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="NatoBodyViewModel"/> class.
+        /// </summary>
+        public NatoBodyViewModel()
+        {
+        }
+
+        /// <summary>
+        /// Gets or sets the database Id of the Nato Body
         /// </summary>
         public int Id { get; set; }
 
         /// <summary>
-        /// Name of the Nato Body
+        /// Gets or sets the name of the Nato Body
         /// </summary>
         [Required]
         [RegularExpression(
@@ -23,7 +41,7 @@ namespace Nato.Cms.App.Web.Models
         public string Name { get; set; }
 
         /// <summary>
-        /// Abbreviation of the NATO body
+        /// Gets or sets the abbreviation of the NATO body
         /// </summary>
         [Required]
         [StringLength(NatoBody.AbbreviationLength)]
