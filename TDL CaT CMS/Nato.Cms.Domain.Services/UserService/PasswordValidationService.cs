@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Linq;
 using System.Text.RegularExpressions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.Exceptions.PasswordValidation;
@@ -51,6 +50,12 @@ namespace Nato.Cms.Domain.Services.UserService
             if (NonAlphanumericRegex.Matches(password).Count < minimumNonAlphanumericCharacters)
             {
                 throw new PasswordMinimumNonAlphaNumericException(minimumNonAlphanumericCharacters);
+            }
+
+            var strengthRegex = _membershipService.GetPasswordStrengthRegex();
+            if (strengthRegex.IsMatch(password) == false)
+            {
+                throw new PasswordRegexStrengthException(strengthRegex);
             }
         }
     }

@@ -242,6 +242,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="UserService\AspNet\MembershipUserHelper.cs" />
     <Compile Include="UserService\Exceptions\GroupAccountExistsException.cs" />
+    <Compile Include="UserService\Exceptions\PasswordValidation\PasswordRegexStrengthException.cs" />
     <Compile Include="UserService\Exceptions\PasswordValidation\PasswordMinimumNonAlphaNumericException.cs" />
     <Compile Include="UserService\Exceptions\PasswordValidation\PasswordMinimumLengthException.cs" />
     <Compile Include="UserService\Exceptions\PasswordValidation\PasswordRequirementException.cs" />

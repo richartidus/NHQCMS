@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text.RegularExpressions;
 using System.Web.Security;
 
 namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
@@ -78,5 +79,11 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         /// </summary>
         /// <returns>Minimum number of non-alphanumeric characters that password must contain.</returns>
         int GetMinimumNonAlphaNumericCharacters();
+
+        /// <summary>
+        /// Gets <see cref="Regex"/> that passwords must match to be valid.
+        /// </summary>
+        /// <returns><see cref="Regex"/> that passwords must match to be valid.</returns>
+        Regex GetPasswordStrengthRegex();
     }
 }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Text.RegularExpressions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
 using Nato.Cms.Domain.Services.UserService;
@@ -27,6 +28,12 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         /// Password considered valid in tests.
         /// </summary>
         private const string ValidPassword = "Val1dPassw0rd!";
+
+        /// <summary>
+        /// Regex that passwords must match to be considered valid.
+        /// </summary>
+        private static readonly Regex StrengthRegex
+            = new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*\W)\S{7,16}$");
 
         /// <summary>
         /// Ensures that the constructor of <see cref="PasswordValidationService"/> throws if a null
@@ -121,6 +128,32 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         }
 
         /// <summary>
+        /// Ensures <see cref="PasswordValidationService.ValidatePassword"/> throws a
+        /// <see cref="PasswordRegexStrengthException"/> when the provided password is missing
+        /// non-alphanumeric characters.
+        /// </summary>
+        [TestMethod]
+        public void ValidatePassword_RegexMismatch_Throws()
+        {
+            // Arrange.
+            // Test strength regex requires upper-case characters; using ToLower to make password invalid.
+            var weakPassword = ValidPassword.ToLower();
+            var passwordValidationService = GetPasswordValidationService();
+
+            try
+            {
+                // Act.
+                passwordValidationService.ValidatePassword(weakPassword);
+                Assert.Fail($"{nameof(PasswordRegexStrengthException)} not thrown.");
+            }
+            catch (PasswordRegexStrengthException exception)
+            {
+                // Assert.
+                Assert.AreEqual(StrengthRegex, exception.StrengthRegex);
+            }
+        }
+
+        /// <summary>
         /// Gets a prepared <see cref="PasswordValidationService"/> using mocked services.
         /// </summary>
         /// <returns>Prepared service.</returns>
@@ -134,6 +167,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
             mockMembershipService
                 .Setup(membershipService => membershipService.GetMinimumNonAlphaNumericCharacters())
                 .Returns(MinimumNonAlphaNumericCharacters);
+            mockMembershipService
+                .Setup(membershipService => membershipService.GetPasswordStrengthRegex())
+                .Returns(StrengthRegex);
 
             return new PasswordValidationService(mockMembershipService.Object);
         }
