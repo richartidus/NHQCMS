@@ -35,7 +35,6 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the confirm password value for the account.
         /// </summary>
-        [Required]
         [DataType(DataType.Password)]
         [DisplayName("Confirm New Password")]
         [System.ComponentModel.DataAnnotations.Compare(

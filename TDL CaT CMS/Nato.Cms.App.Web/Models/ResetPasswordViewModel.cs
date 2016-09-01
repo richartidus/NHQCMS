@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using Nato.Cms.App.Web.Validators;
 using Nato.Cms.Domain.Models;
 
 namespace Nato.Cms.App.Web.Models
@@ -23,21 +24,17 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the new password the user is requesting to use.
         /// </summary>
-        [Required]
         [DataType(DataType.Password)]
         [DisplayName("New Password")]
-        [MinLength(User.PasswordMinimumlength, ErrorMessage = MinLengthMessage)]
+        [NewPassword]
         public string NewPassword { get; set; }
 
         /// <summary>
         /// Gets or sets confirmation of the <see cref="NewPassword"/>.
         /// </summary>
-        [Required]
         [DataType(DataType.Password)]
         [DisplayName("Confirm New Password")]
-        [Compare(
-            "NewPassword",
-            ErrorMessage = "The New Password and Confirm New Password fields do not match.")]
+        [Compare(nameof(NewPassword), ErrorMessage = "The New Password and Confirm New Password fields do not match.")]
         public string ConfirmNewPassword { get; set; }
     }
 }
