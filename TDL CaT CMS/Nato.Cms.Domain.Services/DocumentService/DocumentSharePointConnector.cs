@@ -5,20 +5,16 @@ using System.Threading;
 using System.Web;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.PermissionService;
-using Nato.Cms.Domain.Services.PermissionService.Documents;
-using Nato.Cms.Domain.Services.PermissionService.Exceptions;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using CmsUser = Nato.Cms.Domain.Models.User;
 using File = Nato.Cms.Domain.Models.File;
-using Group = Nato.Cms.Domain.Models.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -85,25 +81,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Opens the SP Web for the passed group.
-        /// </summary>
-        /// <param name="group">The group to open the web of.</param>
-        /// <returns>The opened Web.</returns>
-        private Web OpenGroupWeb(Group group)
-        {
-            var groupWebUrl = string.Format(
-                "{0}/{1}/{2}",
-                GetServerRelativeUrl(),
-                GROUPS_CONTAINER_WEB_URL,
-                SharePointHelper.GetUrlOfString(group.Name));
-
-            m_logger.Debug("Opening group Web using URL: " + groupWebUrl);
-
-            var groupWeb = m_context.Site.OpenWeb(groupWebUrl);
-            return groupWeb;
-        }
-
-        /// <summary>
         /// Opens the SP Web for the passed document owner.
         /// </summary>
         /// <param name="documentOwner">The document owner to open the web of.</param>
@@ -137,31 +114,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             m_context.ExecuteQuery();
 
             return contextWeb.ServerRelativeUrl;
-        }
-
-        /// <summary>
-        /// Generates the URL to a file which has been published to a group.
-        /// Returned URL can only be opened using a the Web object of the group the revision is published to.
-        /// </summary>
-        /// <param name="revision">The revision to get the file URL of.</param>
-        /// <returns>File URL as string.</returns>
-        private string GenerateRevisionPublishedFileUrl(Revision revision, File revisionFile)
-        {
-            var groupWeb = OpenGroupWeb(revision.Document.SubmittedTo());
-            m_context.Load(groupWeb, web => web.ServerRelativeUrl);
-            m_context.ExecuteQuery();
-
-            var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName);
-
-            var revisionUrl = string.Format(
-                "{0}/{1}/{2}",
-                groupWeb.ServerRelativeUrl,
-                PUBLISHED_REVISIONS_LIBRARY_URL,
-                fileNameUrl);
-
-            m_logger.Debug("Generated published file URL: " + revisionUrl);
-
-            return revisionUrl;
         }
 
         /// <summary>
@@ -233,27 +185,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var draftFile = ownerWeb.GetFileByServerRelativeUrl(fileServerRelativeUrl);
             return draftFile;
-        }
-
-        /// <summary>
-        /// Gets a published file from a SharePoint web.
-        /// </summary>
-        /// <param name="revision">The revision to get the published file of.</param>
-        /// <returns>SharePoint file for the revision.</returns>
-        public SharePointFile GetPublishedRevisionFile(Revision revision, File revisionFile)
-        {
-            if (revisionFile == null)
-            {
-                throw new RevisionFileNotFoundException("Revision does not contain a File.");
-            }
-
-            var groupWeb = OpenGroupWeb(revision.Document.SubmittedTo());
-            var fileUrl = GenerateRevisionPublishedFileUrl(revision, revisionFile);
-
-            m_logger.Debug("Getting SP file at URL: " + fileUrl);
-
-            var file = groupWeb.GetFileByServerRelativeUrl(fileUrl);
-            return file;
         }
 
         /// <summary>
@@ -415,62 +346,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     throw;
                 }
             }
-        }
-
-        public Stream GetDraftStream(Revision draftRevision, CmsUser userRequesting)
-        {
-            var documentPermissionFactory = new DocumentPermissionServiceFactory(
-                m_unitOfWork,
-                m_permissionChecker);
-            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(draftRevision.Document, userRequesting);
-            documentPermissionService.CanViewDraft(draftRevision.Document);
-
-            var file = GetDraftRevisionFile(draftRevision);
-
-            var streamResult = file.OpenBinaryStream();
-            m_context.ExecuteQuery();
-
-            return streamResult.Value;
-        }
-
-        /// <summary>
-        /// Given a document revision, return the document from SharePoint.
-        /// </summary>
-        /// <param name="revision">The revision to get from SharePoint.</param>
-        /// <param name="userRequesting">The user requesting the file.</param>
-        /// <returns>The file requested from SharePoint.</returns>
-        /// <exception cref="RevisionFileNotFoundException">File does not exist in SharePoint.</exception>
-        /// <exception cref="BasePermissionException">Thrown if requesting user does not have permission to access the file.</exception>
-        public Stream GetRevisionStream(Revision revision, File revisionFile, CmsUser userRequesting)
-        {
-            var documentPermissionFactory = new DocumentPermissionServiceFactory(
-                m_unitOfWork,
-                m_permissionChecker);
-            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(revision.Document, userRequesting);
-            documentPermissionService.HasDocumentPermission(
-                revision.Document,
-                Permission.DocumentsViewPublishedDocuments);
-
-            var file = GetPublishedRevisionFile(revision, revisionFile);
-
-            var streamResult = file.OpenBinaryStream();
-            try
-            {
-                m_context.ExecuteQuery();
-            }
-            catch (ServerException ex)
-            {
-                if (ex.ServerErrorCode == SharePointErrorCode.CouldNotOpenFile)
-                {
-                    throw new RevisionFileNotFoundException(ex.Message);
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
-            return streamResult.Value;
         }
 
         /// <summary>
