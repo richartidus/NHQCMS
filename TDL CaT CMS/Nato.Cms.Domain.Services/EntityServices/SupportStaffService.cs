@@ -119,7 +119,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         }
 
         /// <summary>
-        /// Checks if the <see cref="NatoWorkingStructureEntity.Name"/> is unique within the data store.
+        /// Checks if the <see cref="DocumentOwner.Name"/> is unique within the data store.
         /// </summary>
         /// <param name="modifiedSupportStaff">The <see cref="SupportStaff"/> with the name to check for.</param>
         /// <returns>True if there is already a usage of the name, false otherwise.</returns>
