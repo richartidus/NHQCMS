@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Text.RegularExpressions;
 using System.Web.Security;
-using Nato.Cms.Domain.Services.UserService.Exceptions.PasswordValidation;
 
 namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
 {
