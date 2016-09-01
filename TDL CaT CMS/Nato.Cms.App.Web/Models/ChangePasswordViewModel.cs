@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using System.Web.Mvc;
-using Nato.Cms.Domain.Models;
+using Nato.Cms.App.Web.Validators;
 
 namespace Nato.Cms.App.Web.Models
 {
@@ -19,18 +19,17 @@ namespace Nato.Cms.App.Web.Models
         /// <summary>
         /// Gets or sets the current password value for the account.
         /// </summary>
-        [Required]
         [DataType(DataType.Password)]
         [DisplayName("Current Password")]
+        [CurrentPassword]
         public string CurrentPassword { get; set; }
 
         /// <summary>
         /// Gets or sets the new password value for the account.
         /// </summary>
-        [Required]
         [DataType(DataType.Password)]
         [DisplayName("New Password")]
-        [MinLength(User.PasswordMinimumlength, ErrorMessage = "The new password must have a minimum length of '{1}'.")]
+        [NewPassword]
         public string NewPassword { get; set; }
 
         /// <summary>

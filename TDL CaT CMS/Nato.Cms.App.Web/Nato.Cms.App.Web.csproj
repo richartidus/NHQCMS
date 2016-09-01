@@ -579,6 +579,8 @@
     <Content Include="Scripts\NotificationManager.js" />
     <Content Include="Scripts\UserDetailsFormHandlers\RequestAccessDetailsFormHandler.js" />
     <Content Include="Scripts\Helpers\modalHelpers.js" />
+    <Compile Include="Validators\CurrentPasswordAttribute.cs" />
+    <Compile Include="Validators\NewPasswordAttribute.cs" />
     <Compile Include="ViewConfigurationFactories\DocumentGenerationPartialViewConfigurationFactory.cs" />
     <Compile Include="Controllers\DocumentSearchController.cs" />
     <Compile Include="Controllers\LogoController.cs" />
