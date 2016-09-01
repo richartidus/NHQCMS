@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Nato.Cms.Domain.Services.UserService.Exceptions
+namespace Nato.Cms.Domain.Services.UserService.Exceptions.PasswordValidation
 {
     /// <summary>
     /// Exception thrown when a password does not meet password requirements.

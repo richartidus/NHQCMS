@@ -1,6 +1,6 @@
-﻿using Nato.Cms.Domain.Services.UserService.Exceptions;
-using System;
+﻿using System;
 using System.Web.Security;
+using Nato.Cms.Domain.Services.UserService.Exceptions.PasswordValidation;
 
 namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
 {
