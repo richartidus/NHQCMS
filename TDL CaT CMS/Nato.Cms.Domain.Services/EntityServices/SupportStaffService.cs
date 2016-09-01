@@ -121,37 +121,37 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <summary>
         /// Checks if the <see cref="DocumentOwner.Name"/> is unique within the data store.
         /// </summary>
-        /// <param name="modifiedSupportStaff">The <see cref="SupportStaff"/> with the name to check for.</param>
+        /// <param name="supportStaff">The <see cref="SupportStaff"/> with the name to check for.</param>
         /// <returns>True if there is already a usage of the name, false otherwise.</returns>
-        private bool DuplicateNameExists(SupportStaff modifiedSupportStaff)
+        private bool DuplicateNameExists(SupportStaff supportStaff)
         {
             // Check for any existing entity with same name.
             // Ignores the current entity (using Id) since it is allowed the same name.
             return SupportStaffRepository
-                .Get(
-                    existingSupportStaff =>
-                        existingSupportStaff.Id != modifiedSupportStaff.Id
-                        && existingSupportStaff.Name == modifiedSupportStaff.Name,
-                    true)
-                .Any();
+                .Get(existingSupportStaff => existingSupportStaff.Id != supportStaff.Id, true)
+                .Any(existingSupportStaff =>
+                    string.Equals(
+                        existingSupportStaff.Abbreviation,
+                        supportStaff.Abbreviation,
+                        StringComparison.CurrentCultureIgnoreCase));
         }
 
         /// <summary>
         /// Checks if the <see cref="DocumentOwner.Abbreviation"/> is unique within the data store.
         /// </summary>
-        /// <param name="modifiedSupportStaff">The <see cref="SupportStaff"/> with the abbreviation to check for.</param>
+        /// <param name="supportStaff">The <see cref="SupportStaff"/> with the abbreviation to check for.</param>
         /// <returns>True if there is already a usage of the abbreviation, false otherwise.</returns>
-        private bool DuplicateAbbreviationExists(SupportStaff modifiedSupportStaff)
+        private bool DuplicateAbbreviationExists(SupportStaff supportStaff)
         {
             // Check for any existing entity with same abbreviation.
             // Ignores the current entity (using Id) since it is allowed the same abbreviation.
             return SupportStaffRepository
-                .Get(
-                    existingSupportStaff =>
-                        existingSupportStaff.Id != modifiedSupportStaff.Id
-                        && existingSupportStaff.Abbreviation == modifiedSupportStaff.Abbreviation,
-                    true)
-                .Any();
+                .Get(existingSupportStaff => existingSupportStaff.Id != supportStaff.Id, true)
+                .Any(existingSupportStaff =>
+                    string.Equals(
+                        existingSupportStaff.Abbreviation,
+                        supportStaff.Abbreviation,
+                        StringComparison.CurrentCultureIgnoreCase));
         }
     }
 }
