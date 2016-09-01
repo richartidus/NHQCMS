@@ -50,6 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets a list of Support Staff within the system.
         /// </summary>
         /// <returns>View containing a table of support staff.</returns>
+        [HttpGet]
         public ActionResult Index()
         {
             var supportStaffs = GetRepository<SupportStaff>().Get();
@@ -152,6 +153,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">The form data to use for the update.</param>
         /// <returns>Redirect to index on success, update form with error otherwise.</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Update(SupportStaffViewModel viewModel)
         {
             var result = default(ActionResult);
