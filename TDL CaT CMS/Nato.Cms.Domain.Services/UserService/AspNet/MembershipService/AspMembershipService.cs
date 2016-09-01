@@ -121,5 +121,14 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         {
             return Membership.Provider.MinRequiredPasswordLength;
         }
+
+        /// <summary>
+        /// Gets the minimum number of non-alphanumeric characters that password must contain.
+        /// </summary>
+        /// <returns>Minimum number of non-alphanumeric characters that password must contain.</returns>
+        public int GetMinimumNonAlphaNumericCharacters()
+        {
+            return Membership.Provider.MinRequiredNonAlphanumericCharacters;
+        }
     }
 }

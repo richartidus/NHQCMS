@@ -72,5 +72,11 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         /// </summary>
         /// <returns>Minimum length that passwords must meet.</returns>
         int GetMinimumPasswordLength();
+
+        /// <summary>
+        /// Gets the minimum number of non-alphanumeric characters that password must contain.
+        /// </summary>
+        /// <returns>Minimum number of non-alphanumeric characters that password must contain.</returns>
+        int GetMinimumNonAlphaNumericCharacters();
     }
 }

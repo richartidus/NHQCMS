@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Linq;
+using System.Text.RegularExpressions;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
 using Nato.Cms.Domain.Services.UserService.Exceptions.PasswordValidation;
 
@@ -29,6 +31,11 @@ namespace Nato.Cms.Domain.Services.UserService
         }
 
         /// <summary>
+        /// Gets <see cref="Regex"/> for matching non-alphanumeric characters.
+        /// </summary>
+        public static Regex NonAlphanumericRegex => new Regex("[^A-Za-z0-9]");
+
+        /// <summary>
         /// Validates a password to ensure it matches security requirements.
         /// </summary>
         /// <param name="password">Password to validate.</param>
@@ -38,6 +45,12 @@ namespace Nato.Cms.Domain.Services.UserService
             if (password.Length < minimumPasswordLength)
             {
                 throw new PasswordMinimumLengthException(minimumPasswordLength);
+            }
+
+            var minimumNonAlphanumericCharacters = _membershipService.GetMinimumNonAlphaNumericCharacters();
+            if (NonAlphanumericRegex.Matches(password).Count < minimumNonAlphanumericCharacters)
+            {
+                throw new PasswordMinimumNonAlphaNumericException(minimumNonAlphanumericCharacters);
             }
         }
     }

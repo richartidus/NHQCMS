@@ -19,9 +19,14 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         private const int MinimumPasswordLength = 7;
 
         /// <summary>
+        /// Minimum number of non-alphanumeric characters to use in tests.
+        /// </summary>
+        private const int MinimumNonAlphaNumericCharacters = 1;
+
+        /// <summary>
         /// Password considered valid in tests.
         /// </summary>
-        private const string ValidPassword = "Passw0rd!";
+        private const string ValidPassword = "Val1dPassw0rd!";
 
         /// <summary>
         /// Ensures that the constructor of <see cref="PasswordValidationService"/> throws if a null
@@ -90,6 +95,32 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
         }
 
         /// <summary>
+        /// Ensures <see cref="PasswordValidationService.ValidatePassword"/> throws a
+        /// <see cref="PasswordMinimumNonAlphaNumericException"/> when the provided password is missing
+        /// non-alphanumeric characters.
+        /// </summary>
+        [TestMethod]
+        public void ValidatePassword_InsufficientNonAlphaNumeric_Throws()
+        {
+            // Arrange.
+            var passwordMissingNonAlphaNumeric = PasswordValidationService.NonAlphanumericRegex.Replace(
+                ValidPassword, string.Empty);
+            var passwordValidationService = GetPasswordValidationService();
+
+            try
+            {
+                // Act.
+                passwordValidationService.ValidatePassword(passwordMissingNonAlphaNumeric);
+                Assert.Fail($"{nameof(PasswordMinimumNonAlphaNumericException)} not thrown.");
+            }
+            catch (PasswordMinimumNonAlphaNumericException exception)
+            {
+                // Assert.
+                Assert.AreEqual(MinimumNonAlphaNumericCharacters, exception.MinimumNonAlphaCharacters);
+            }
+        }
+
+        /// <summary>
         /// Gets a prepared <see cref="PasswordValidationService"/> using mocked services.
         /// </summary>
         /// <returns>Prepared service.</returns>
@@ -100,6 +131,9 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
             mockMembershipSerivce
                 .Setup(membershipService => membershipService.GetMinimumPasswordLength())
                 .Returns(MinimumPasswordLength);
+            mockMembershipSerivce
+                .Setup(membershipService => membershipService.GetMinimumNonAlphaNumericCharacters())
+                .Returns(MinimumNonAlphaNumericCharacters);
 
             return new PasswordValidationService(mockMembershipSerivce.Object);
         }
