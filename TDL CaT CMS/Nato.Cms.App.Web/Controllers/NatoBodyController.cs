@@ -7,7 +7,9 @@ using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.SharePointServices;
+using Nato.Cms.Logging;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -15,27 +17,29 @@ namespace Nato.Cms.App.Web.Controllers
     /// Controller used for managing partcipating entities
     /// </summary>
     [RequireSuperUser]
-    public class NatoBodyController : Controller
+    public class NatoBodyController : CmsController
     {
-        /// <summary>
-        /// Repository for modifying participating entities
-        /// </summary>
-        private readonly GenericRepository<NatoBody> _natoBodyRepository;
-
         /// <summary>
         /// Service to use when working with SharePoint <see cref="Web"/>s.
         /// </summary>
         private readonly ISharePointWebService _sharePointWebService;
 
         /// <summary>
+        /// Service for interacting with <see cref="NatoBody"/> entities.
+        /// </summary>
+        private readonly NatoBodyService _natoBodyService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="NatoBodyController"/> class.
         /// </summary>
-        /// <param name="repository">Repository this controller will use to store entity</param>
+        /// <param name="logger">Logger for logging information.</param>
+        /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="sharePointWebService">Service to use when working with SharePoint <see cref="Web"/>s.</param>
-        public NatoBodyController(GenericRepository<NatoBody> repository, ISharePointWebService sharePointWebService)
+        public NatoBodyController(ILogger logger, UnitOfWork unitOfWork, ISharePointWebService sharePointWebService)
+            : base(logger, unitOfWork)
         {
-            _natoBodyRepository = repository;
             _sharePointWebService = sharePointWebService;
+            _natoBodyService = new NatoBodyService(unitOfWork);
         }
 
         /// <summary>
@@ -45,7 +49,7 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Index()
         {
             var natoBodies =
-                _natoBodyRepository.Get()
+                UnitOfWork.GetRepository<NatoBody>().Get()
                     .Select(m => new NatoBodyViewModel() { Id = m.Id, Name = m.Name, Abbreviation = m.Abbreviation });
             return View(natoBodies);
         }
@@ -75,7 +79,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             if (ModelState.IsValid)
             {
-                using (var transaction = _natoBodyRepository.BeginTransaction())
+                using (var transaction = UnitOfWork.GetRepository<NatoBody>().BeginTransaction())
                 {
                     try
                     {
@@ -84,7 +88,7 @@ namespace Nato.Cms.App.Web.Controllers
                             Abbreviation = model.Abbreviation
                         };
 
-                        _natoBodyRepository.Save(natoBody);
+                        UnitOfWork.GetRepository<NatoBody>().Save(natoBody);
                         _sharePointWebService.CreateDocumentOwnerWeb(natoBody);
 
                         transaction.Commit();
@@ -119,7 +123,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var natoBody = _natoBodyRepository.Get(id);
+                var natoBody = UnitOfWork.GetRepository<NatoBody>().Get(id);
                 var viewModel = new NatoBodyViewModel()
                 {
                     Id = natoBody.Id,
@@ -153,7 +157,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     var natoBody = new NatoBody(model.Name, model.Id) { Abbreviation = model.Abbreviation };
-                    _natoBodyRepository.Save(natoBody);
+                    UnitOfWork.GetRepository<NatoBody>().Save(natoBody);
                     returnResult = RedirectToAction("Index");
                 }
                 catch (Exception)
@@ -181,7 +185,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                var natoBody = _natoBodyRepository.Get(id);
+                var natoBody = UnitOfWork.GetRepository<NatoBody>().Get(id);
                 var viewModel = new NatoBodyViewModel()
                 {
                     Id = natoBody.Id,
@@ -223,7 +227,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             try
             {
-                _natoBodyRepository.Archive(model.Id);
+                UnitOfWork.GetRepository<NatoBody>().Archive(model.Id);
                 returnView = RedirectToAction("Index");
             }
             catch (Exception ex)
@@ -241,11 +245,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">View model to validate and populate modelstate with.</param>
         private void AddValidationModelErrors(NatoBodyViewModel viewModel)
         {
-            var natoBodiesWithAbbreviations = _natoBodyRepository
+            var natoBodiesWithAbbreviations = UnitOfWork.GetRepository<NatoBody>()
                 .Get(documentOwner => documentOwner.Abbreviation == viewModel.Abbreviation
                     && documentOwner.Id != viewModel.Id);
 
-            var natoBodiesWithNames = _natoBodyRepository
+            var natoBodiesWithNames = UnitOfWork.GetRepository<NatoBody>()
                 .Get(documentOwner => documentOwner.Name == viewModel.Name
                     && documentOwner.Id != viewModel.Id);
 
