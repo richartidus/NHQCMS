@@ -1,4 +1,5 @@
 ﻿using System.Data.Entity.Infrastructure;
+using System.Linq;
 using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
@@ -113,6 +114,20 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Gets a list of all archived <see cref="SupportStaff"/> entities.
+        /// </summary>
+        /// <returns>View containing table of results.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedSupportStaff = _supportStaffService
+                .GetArchivedEntities()
+                .Select(supportStaff => new SupportStaffViewModel(supportStaff));
+
+            return View(archivedSupportStaff);
         }
 
         /// <summary>

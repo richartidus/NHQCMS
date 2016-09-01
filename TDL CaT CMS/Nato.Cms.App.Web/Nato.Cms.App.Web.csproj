@@ -901,6 +901,7 @@
     <Content Include="Views\NatoRankTitle\Reinstate.cshtml" />
     <Content Include="Views\Releasability\Archived.cshtml" />
     <Content Include="Views\Releasability\Reinstate.cshtml" />
+    <Content Include="Views\SupportStaff\Archived.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
