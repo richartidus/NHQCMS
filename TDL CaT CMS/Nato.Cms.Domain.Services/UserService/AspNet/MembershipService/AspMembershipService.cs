@@ -69,6 +69,17 @@ namespace Nato.Cms.Domain.Services.UserService.AspNet.MembershipService
         }
 
         /// <summary>
+        /// Validates that the provided username and password combination is correct.
+        /// </summary>
+        /// <param name="userName">The user name of the user being validated.</param>
+        /// <param name="password">The password for the user being validated.</param>
+        /// <returns>True if valid, false if username and/or password is incorrect.</returns>
+        public bool ValidatePassword(string userName, string password)
+        {
+            return Membership.ValidateUser(userName, password);
+        }
+
+        /// <summary>
         /// Changes the password for the underlying ASP.NET membership user.
         /// </summary>
         /// <param name="membershipUser">The Membership User to change the password for.</param>
