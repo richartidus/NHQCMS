@@ -165,7 +165,7 @@ namespace Nato.Cms.Domain.Services.Tests.UserService
                 .Setup(membershipService => membershipService.GetMinimumPasswordLength())
                 .Returns(MinimumPasswordLength);
             mockMembershipService
-                .Setup(membershipService => membershipService.GetMinimumNonAlphaNumericCharacters())
+                .Setup(membershipService => membershipService.GetMinimumPasswordNonAlphaNumericCharacters())
                 .Returns(MinimumNonAlphaNumericCharacters);
             mockMembershipService
                 .Setup(membershipService => membershipService.GetPasswordStrengthRegex())

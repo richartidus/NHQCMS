@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Services.UserService
                 throw new PasswordMinimumLengthException(minimumPasswordLength);
             }
 
-            var minimumNonAlphanumericCharacters = _membershipService.GetMinimumNonAlphaNumericCharacters();
+            var minimumNonAlphanumericCharacters = _membershipService.GetMinimumPasswordNonAlphaNumericCharacters();
             if (NonAlphanumericRegex.Matches(password).Count < minimumNonAlphanumericCharacters)
             {
                 throw new PasswordMinimumNonAlphaNumericException(minimumNonAlphanumericCharacters);
