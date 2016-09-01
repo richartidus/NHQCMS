@@ -113,7 +113,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
             if (DuplicateAbbreviationExists(supportStaff))
             {
                 modelErrors.Add(
-                    nameof(supportStaff.Name),
+                    nameof(supportStaff.Abbreviation),
                     $"The {nameof(supportStaff.Abbreviation)} '{supportStaff.Abbreviation}' already exists.");
             }
         }
@@ -131,8 +131,8 @@ namespace Nato.Cms.Domain.Services.EntityServices
                 .Get(existingSupportStaff => existingSupportStaff.Id != supportStaff.Id, true)
                 .Any(existingSupportStaff =>
                     string.Equals(
-                        existingSupportStaff.Abbreviation,
-                        supportStaff.Abbreviation,
+                        existingSupportStaff.Name,
+                        supportStaff.Name,
                         StringComparison.CurrentCultureIgnoreCase));
         }
 
