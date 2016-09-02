@@ -1,5 +1,6 @@
 ﻿using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
+using Group = Nato.Cms.Domain.Models.Group;
 
 namespace Nato.Cms.Domain.Services.SharePointServices
 {
@@ -47,5 +48,19 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// <param name="documentOwner"><see cref="DocumentOwner"/> to get the web for.</param>
         /// <returns>The web for the <see cref="DocumentOwner"/>.</returns>
         Web GetDocumentOwnerWeb(DocumentOwner documentOwner);
+
+        /// <summary>
+        /// Gets the <see cref="Web"/> for a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group"><see cref="Group"/> to get the web for.</param>
+        /// <returns>The web for the <see cref="Group"/>.</returns>
+        Web GetGroupWeb(Group group);
+
+        /// <summary>
+        /// Gets the server relative URL for the <see cref="Web"/>.
+        /// </summary>
+        /// <param name="siteWeb">The <see cref="Web"/> to lookup.</param>
+        /// <returns>The server relative URL for the <see cref="Web"/>.</returns>
+        string GetServerRelativeUrl(Web siteWeb);
     }
 }
