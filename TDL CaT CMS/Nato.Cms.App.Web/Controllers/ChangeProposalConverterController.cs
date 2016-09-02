@@ -1,7 +1,7 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the change proposal to convert to a multi link.</param>
         /// <returns>Partial view for converting a single link document to a multi link.</returns>
-        [RequireInGroupWithPermission(Permission.GroupsManage, "id", GroupIdSource.ChangeProposalId)]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "id", ResolverIdSource.ChangeProposalId)]
         [HttpGet]
         public PartialViewResult GetConverterPartialView(int id)
         {
@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Data from the view.</param>
         /// <returns>To the multi document details page.</returns>
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.GroupsManage, "SingleLinkChangeProposalId", GroupIdSource.ChangeProposalId)]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "SingleLinkChangeProposalId", ResolverIdSource.ChangeProposalId)]
         [HttpPost]
         public ActionResult Convert(SingleDocumentConverterViewModel viewModel)
         {

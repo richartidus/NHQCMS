@@ -32,19 +32,19 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <summary>
         /// The source object to resolve the <see cref="Group"/> ID from.
         /// </summary>
-        private readonly GroupIdSource _groupIdSource;
+        private readonly ResolverIdSource _resolverIdSource;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="RequireInGroupWithPermissionAttribute"/> class.
         /// </summary>
         /// <param name="idProperty">The name of the property which holds the ID of the object to get the required <see cref="Group"/> from.</param>
-        /// <param name="groupIdSource">The source to resolve the <see cref="Group"/> ID from.</param>
+        /// <param name="resolverIdSource">The source to resolve the <see cref="Group"/> ID from.</param>
         /// <param name="requiredPermission">The <see cref="Permission"/> the user's <see cref="Group"/> <see cref="Account"/> requires.</param>
-        public RequireInGroupWithPermissionAttribute(Permission requiredPermission, string idProperty, GroupIdSource groupIdSource = GroupIdSource.GroupId)
+        public RequireInGroupWithPermissionAttribute(Permission requiredPermission, string idProperty, ResolverIdSource resolverIdSource = ResolverIdSource.GroupId)
         {
             _requiredPermission = requiredPermission;
             _idProperty = idProperty;
-            _groupIdSource = groupIdSource;
+            _resolverIdSource = resolverIdSource;
         }
 
         /// <summary>
@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             // Fetch the group resolver.
             var groupIdToResolve = FetchIdValue(filterContext, _idProperty);
             var groupResolverFactory = new GroupResolverFactory(unitOfWork);
-            var groupResolver = groupResolverFactory.GetGroupSource(_groupIdSource);
+            var groupResolver = groupResolverFactory.GetGroupSource(_resolverIdSource);
 
             try
             {

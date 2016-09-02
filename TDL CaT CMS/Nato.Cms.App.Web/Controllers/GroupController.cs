@@ -6,7 +6,6 @@ using System.Net.Mail;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Common.Helpers;
@@ -486,7 +485,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the account associating the user with the group</param>
         /// <returns>View to remove participant from group.</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.GroupsManage, "id", GroupIdSource.AccountId)]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "id", ResolverIdSource.AccountId)]
         public PartialViewResult GetRemoveParticipantModal(int id)
         {
             var viewModel = default(RemoveParticipantViewModel);
@@ -524,7 +523,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Model containing data needed to remove </param>
         /// <returns>Result of the action</returns>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.GroupsManage, "AccountId", GroupIdSource.AccountId)]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "AccountId", ResolverIdSource.AccountId)]
         [ValidateAntiForgeryToken]
         public ActionResult RemoveParticipant(RemoveParticipantViewModel model)
         {

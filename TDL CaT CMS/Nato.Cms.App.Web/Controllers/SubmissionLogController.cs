@@ -4,7 +4,6 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -64,7 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Displays the error page for no open or closed meetings.
         /// </summary>
-        [GroupSideBar("id", GroupIdSource.GroupId)]
+        [GroupSideBar("id", ResolverIdSource.GroupId)]
         [RequireInGroupWithPermission(Permission.SubmissionsViewLog, "id")]
         public ActionResult Error(int id)
         {
@@ -76,8 +75,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Id of the Meeting that the log should be generated for.</param>
         /// <returns>Populated view-model for Meeting.</returns>
-        [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireInGroupWithPermission(Permission.SubmissionsViewLog, "id", GroupIdSource.MeetingId)]
+        [GroupSideBar("id", ResolverIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.SubmissionsViewLog, "id", ResolverIdSource.MeetingId)]
         public ActionResult Log(int id)
         {
             // get meeting

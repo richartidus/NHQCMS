@@ -1,8 +1,8 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -55,7 +55,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id"></param>
         /// <returns></returns>
-        [RequireInGroupWithPermission(Permission.ChangeProposalSearch, "id", GroupIdSource.ConfigurationItemId)]
+        [RequireInGroupWithPermission(Permission.ChangeProposalSearch, "id", ResolverIdSource.ConfigurationItemId)]
         public JsonResult GetEditionsForConfigurationItem(int id)
         {
             var editions =

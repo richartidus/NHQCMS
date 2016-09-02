@@ -1,9 +1,9 @@
-﻿namespace Nato.Cms.App.Web.Filters.GroupResolver
+﻿namespace Nato.Cms.App.Web.Filters
 {
     /// <summary>
-    /// Sources a group can be resolved from.
+    /// Sources a domain object can be resolved from.
     /// </summary>
-    public enum GroupIdSource
+    public enum ResolverIdSource
     {
         AccountId,
 

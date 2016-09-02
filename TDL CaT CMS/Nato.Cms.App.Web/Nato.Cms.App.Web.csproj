@@ -617,7 +617,7 @@
     <Compile Include="Filters\Authorization\RequireInTdlCatWithPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireInGroupWithPermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireInGroupAttribute.cs" />
-    <Compile Include="Filters\GroupResolver\GroupIdSource.cs" />
+    <Compile Include="Filters\ResolverIdSource.cs" />
     <Compile Include="Filters\Authorization\RequireMeetingAgendaReleasabilityAttribute.cs" />
     <Compile Include="Filters\TdlCatGroupSideBarAttribute.cs" />
     <Compile Include="Filters\Authorization\ValidateAjaxAntiForgeryTokenAttribute.cs" />

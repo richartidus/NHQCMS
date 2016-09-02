@@ -6,7 +6,6 @@ using System.Web.Mvc;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Documents;
@@ -21,6 +20,7 @@ using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.GroupLogoService;
 using Nato.Cms.Domain.Services.ImsHeaderLogoService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
@@ -30,7 +30,6 @@ using Nato.Cms.Domain.Workflows.Documents;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using Group = Nato.Cms.Domain.Models.Group;
-using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.App.Web.Controllers
 {
@@ -252,7 +251,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">Database ID of the document to show details of.</param>
         /// <returns>View containing document details.</returns>
-        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", ResolverIdSource.DocumentId)]
         public ActionResult Document(int id)
         {
             var result = default(ActionResult);
@@ -455,7 +454,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the Change Proposal the comment sheet is for.</param>
         /// <returns>Form to create a comment sheet.</returns>
         [HttpGet]
-        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", ResolverIdSource.DocumentId)]
         public ActionResult NewComment(int id)
         {
             var result = default(ActionResult);
@@ -506,7 +505,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details to use to create the comment sheet.</param>
         /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
         [HttpPost]
-        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", ResolverIdSource.DocumentId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewComment(NewCommentViewModel model)
         {
@@ -564,7 +563,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the Change Proposal Group the comment sheet is for.</param>
         /// <returns>Form to create a comment sheet.</returns>
         [HttpGet]
-        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", ResolverIdSource.DocumentId)]
         public ActionResult NewMultiLinkComment(int id)
         {
             var result = default(ActionResult);
@@ -617,7 +616,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">Details to use to create the comment sheet.</param>
         /// <returns>Redirect to created comment sheet, or error with form on failure.</returns>
         [HttpPost]
-        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", ResolverIdSource.DocumentId)]
         [ValidateAntiForgeryToken]
         public ActionResult NewMultiLinkComment(NewMultiLinkCommentViewModel model)
         {
@@ -676,7 +675,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">The ID of the document to create the new revision for.</param>
         /// <returns>View containing form to create a new revision.</returns>
         [HttpGet]
-        [GroupSideBar("id", GroupIdSource.DocumentId)]
+        [GroupSideBar("id", ResolverIdSource.DocumentId)]
         public ActionResult NewRevision(int id)
         {
             var result = default(ActionResult);
@@ -737,7 +736,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View with error on failure, redirect to document page on success.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("WorkFlowId", GroupIdSource.DocumentId)]
+        [GroupSideBar("WorkFlowId", ResolverIdSource.DocumentId)]
         public ActionResult NewRevision([Bind(Exclude = "Id")] NewRevisionViewModel model)
         {
             var result = default(ActionResult);
@@ -879,7 +878,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">ID of the document containing the draft to be published.</param>
         /// <returns>Redirect to document page on success.</returns>
-        [RequireInGroup("id", GroupIdSource.DocumentId)]
+        [RequireInGroup("id", ResolverIdSource.DocumentId)]
         public ActionResult RequestPublish(int id)
         {
             var draftRevision = GetRepository<Document>().Get(id).GetUnpublishedRevision();
