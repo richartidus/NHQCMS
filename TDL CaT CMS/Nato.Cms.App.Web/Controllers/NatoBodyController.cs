@@ -215,6 +215,33 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Reinstate an existing <see cref="NatoBody"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="NatoBody"/> to reinstate. </param>
+        /// <returns>Confirmation view to reinstate the Nato Body.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedNatoBody = _natoBodyService.Get(id, true);
+            return View(new NatoBodyViewModel(archivedNatoBody));
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="NatoBody"/>.
+        /// </summary>
+        /// <param name="model">Details of the <see cref="NatoBody"/> to reinstate. </param>
+        /// <returns>Redirect to <see cref="Archived"/> on success. </returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Reinstate(NatoBodyViewModel model)
+        {
+            var archivedNatoBody = _natoBodyService.Get(model.Id, true);
+            _natoBodyService.Archive(archivedNatoBody, false);
+
+            return RedirectToAction("Archived");
+        }
+
+        /// <summary>
         /// Validate a <see cref="NatoBodyViewModel"/>, and attach <see cref="ModelState"/> errors if necessary.
         /// </summary>
         /// <param name="viewModel">View model to validate and populate modelstate with.</param>
