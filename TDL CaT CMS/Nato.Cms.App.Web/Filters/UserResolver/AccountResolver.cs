@@ -1,5 +1,6 @@
 ﻿using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.EntityServices;
 
 namespace Nato.Cms.App.Web.Filters.UserResolver
 {
@@ -9,12 +10,18 @@ namespace Nato.Cms.App.Web.Filters.UserResolver
     internal class AccountResolver : BaseUserResolver
     {
         /// <summary>
+        /// Service to use when working with <see cref="Account"/> entities.
+        /// </summary>
+        private readonly AccountService _accountService;
+
+        /// <summary>
         /// Initializes a new instance of the <see cref="AccountResolver"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use when resolving <see cref="User"/> from data store.</param>
         public AccountResolver(UnitOfWork unitOfWork)
             : base(unitOfWork)
         {
+            _accountService = new AccountService(unitOfWork);
         }
 
         /// <summary>
@@ -24,7 +31,7 @@ namespace Nato.Cms.App.Web.Filters.UserResolver
         /// <returns><see cref="User"/> associated with the object.</returns>
         public override User GetUser(int sourceObjectId)
         {
-            var account = UnitOfWork.GetRepository<Account>().Get(sourceObjectId);
+            var account = _accountService.Get(sourceObjectId);
             return account.User;
         }
     }
