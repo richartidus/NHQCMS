@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models.Documents.Enums;
@@ -16,7 +17,6 @@ using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
 using CmsUser = Nato.Cms.Domain.Models.User;
 using SharePointFile = Microsoft.SharePoint.Client.File;
-using System.Collections.Generic;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {

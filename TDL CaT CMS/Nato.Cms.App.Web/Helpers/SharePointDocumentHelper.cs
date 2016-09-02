@@ -1,10 +1,10 @@
 ﻿using System;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.DocumentService;
+using Nato.Cms.Logging;
 using User = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.App.Web.Helpers

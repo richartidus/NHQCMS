@@ -365,11 +365,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="file">The <see cref="SharePointFile"/> to loookup.</param>
         /// <returns>Whether a <see cref="SharePointFile"/> is checked out.</returns>
-        private bool GetFileCheckedOut(SharePointFile file)
+        private bool IsFileCheckedOut(SharePointFile file)
         {
             return file.CheckOutType != CheckOutType.None;
         }
-
 
         /// <summary>
         /// Gets the <see cref="CmsUser"/> that has the <see cref="SharePointFile"/> checked out.
@@ -381,7 +380,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var user = default(CmsUser);
 
             // Check whether the file is checked out.
-            if (GetFileCheckedOut(file))
+            if (IsFileCheckedOut(file))
             {
                 // Fetch the checked out user.
                 var checkedOutUser = file.CheckedOutByUser;

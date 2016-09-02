@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
@@ -559,16 +558,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var documentCollaborations = DocumentCollaborations(document);
 
-            var sharePointContext = GetSharePointContext();
-            var documentLoader = new DocumentLoader(sharePointContext, UnitOfWork, Logger);
-
             foreach (var documentCollaboration in documentCollaborations)
             {
-                var sharePointFile = documentLoader.GetRevisionDraftSharePointFile(documentCollaboration.Revision);
-                sharePointContext.Load(sharePointFile, file => file.CheckedOutByUser);
-                sharePointContext.ExecuteQuery();
-                var cmsUser = GetRepository<User>()
-                    .GetByUsername(sharePointFile.CheckedOutByUser.Email);
+                var cmsUser = _sharePointDocumentService.DraftCheckedOutTo(documentCollaboration.Revision);
 
                 _collaborationService.NotifyIntentionToStopCollaboration(
                     documentCollaboration,
@@ -595,9 +587,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private bool IsRevisionCheckedOut(Revision revision)
         {
-            var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
-            var sharePointFile = documentLoader.GetRevisionDraftSharePointFile(revision);
-            return sharePointFile.CheckOutType != CheckOutType.None;
+            return _sharePointDocumentService.DraftCheckedOut(revision);
         }
     }
 }
