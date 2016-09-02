@@ -2,10 +2,11 @@
 using System.Linq;
 using System.Net;
 using System.Web.Mvc;
+using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.SharePointServices;
@@ -73,7 +74,7 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult New([Bind(Exclude = "Id")] NatoBodyViewModel model)
         {
-            ActionResult view;
+            ActionResult result = View(model);
             AddValidationModelErrors(model);
 
             if (ModelState.IsValid)
@@ -82,32 +83,26 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var natoBody = new NatoBody(model.Name, model.Id)
-                        {
-                            Abbreviation = model.Abbreviation
-                        };
-
+                        var natoBody = model.ToDomainModel();
                         UnitOfWork.GetRepository<NatoBody>().Save(natoBody);
                         _sharePointWebService.CreateDocumentOwnerWeb(natoBody);
 
+                        result = RedirectToAction("Index");
                         transaction.Commit();
-                        view = RedirectToAction("Index");
                     }
-                    catch (Exception ex)
+                    catch (ModelInvalidException exception)
+                    {
+                        ModelState.AddModelErrors(exception.ModelErrors);
+                    }
+                    catch (Exception)
                     {
                         transaction.Rollback();
-
-                        view = View(model);
-                        ModelState.AddModelError(string.Empty, ex.Message);
+                        throw;
                     }
                 }
             }
-            else
-            {
-                view = View(model);
-            }
 
-            return view;
+            return result;
         }
 
         /// <summary>
