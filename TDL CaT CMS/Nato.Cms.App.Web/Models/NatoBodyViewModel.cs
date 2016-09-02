@@ -56,7 +56,10 @@ namespace Nato.Cms.App.Web.Models
         /// <returns><see cref="NatoBody"/> domain model, constrcuted from the view model.</returns>
         public NatoBody ToDomainModel()
         {
-            return new NatoBody(Name, Id);
+            return new NatoBody(Name, Id)
+            {
+                Abbreviation = Abbreviation
+            };
         }
     }
 }
