@@ -67,7 +67,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to index on success, view with errors on failure.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult New(NewOfficeSymbolViewModel viewModel)
+        public ActionResult New([Bind(Exclude = "Id")]NewOfficeSymbolViewModel viewModel)
         {
             ActionResult result = View(new NewOfficeSymbolViewModelBuilder(UnitOfWork)
                 .SetViewModel(viewModel)
