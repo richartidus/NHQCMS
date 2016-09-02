@@ -49,5 +49,14 @@ namespace Nato.Cms.App.Web.Models
             NatoBody.AbbreviationCharactersRegex,
             ErrorMessage = "Abbreviation can only contain upper characters from the Latin alphabet")]
         public string Abbreviation { get; set; }
+
+        /// <summary>
+        /// Return the view model as a <see cref="NatoBody"/> domain model.
+        /// </summary>
+        /// <returns><see cref="NatoBody"/> domain model, constrcuted from the view model.</returns>
+        public NatoBody ToDomainModel()
+        {
+            return new NatoBody(Name, Id);
+        }
     }
 }
