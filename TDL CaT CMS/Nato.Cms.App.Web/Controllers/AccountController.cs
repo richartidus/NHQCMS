@@ -1,4 +1,5 @@
 ﻿using System.Web.Mvc;
+using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Accounts;
 using Nato.Cms.Domain.Models;
@@ -35,7 +36,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Data store ID of the <see cref="Account"/> to delete.</param>
         /// <returns>View containing confirmation to delete account.</returns>
         [HttpGet]
-        [RequireSuperUser]
+        [RequireCurrentOrSuperUser("id", ResolverIdSource.AccountId)]
         public ViewResult Delete(int id)
         {
             var viewModel = new DeleteAccountViewModel(_accountService.Get(id));
@@ -48,8 +49,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">Details of the <see cref="Account"/> to delete.</param>
         /// <returns>Redirect to <see cref="UserController.Details"/>.</returns>
         [HttpPost]
-        [RequireSuperUser]
         [ValidateAntiForgeryToken]
+        [RequireCurrentOrSuperUser("viewModel", ResolverIdSource.AccountId)]
         public ActionResult Delete(DeleteAccountViewModel viewModel)
         {
             // Get the user the account is assigned to before we delete the account, so we can redirect to the users
