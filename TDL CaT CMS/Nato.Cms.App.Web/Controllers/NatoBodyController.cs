@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq;
-using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -47,11 +46,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// Returns view for managing all Nato bodies
         /// </summary>
         /// <returns>Returns view with all </returns>
+        [HttpGet]
         public ActionResult Index()
         {
             var natoBodies =
                 UnitOfWork.GetRepository<NatoBody>().Get()
-                    .Select(m => new NatoBodyViewModel() { Id = m.Id, Name = m.Name, Abbreviation = m.Abbreviation });
+                    .Select(natoBody => new NatoBodyViewModel(natoBody));
+
             return View(natoBodies);
         }
 
@@ -112,25 +113,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Update(int id)
         {
-            ActionResult view = default(ActionResult);
-
-            try
-            {
-                var natoBody = UnitOfWork.GetRepository<NatoBody>().Get(id);
-                var viewModel = new NatoBodyViewModel()
-                {
-                    Id = natoBody.Id,
-                    Name = natoBody.Name,
-                    Abbreviation = natoBody.Abbreviation,
-                };
-                view = View(viewModel);
-            }
-            catch (EntityNotFoundException)
-            {
-                view = new HttpStatusCodeResult(HttpStatusCode.NotFound);
-            }
-
-            return view;
+            var natoBody = _natoBodyService.Get(id);
+            return View(new NatoBodyViewModel(natoBody));
         }
 
         /// <summary>
@@ -142,24 +126,20 @@ namespace Nato.Cms.App.Web.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Update(NatoBodyViewModel model)
         {
-            ActionResult returnResult;
+            ActionResult returnResult = View(model);
 
             if (ModelState.IsValid)
             {
                 try
                 {
-                    var natoBody = new NatoBody(model.Name, model.Id) { Abbreviation = model.Abbreviation };
-                    UnitOfWork.GetRepository<NatoBody>().Save(natoBody);
+                    var natoBody = model.ToDomainModel();
+                    _natoBodyService.Save(natoBody);
                     returnResult = RedirectToAction("Index");
                 }
-                catch (Exception)
+                catch (ModelInvalidException exception)
                 {
-                    returnResult = View(model);
+                    ModelState.AddModelErrors(exception.ModelErrors);
                 }
-            }
-            else
-            {
-                returnResult = View(model);
             }
 
             return returnResult;
