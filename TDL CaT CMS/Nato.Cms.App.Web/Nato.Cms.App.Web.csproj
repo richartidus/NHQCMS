@@ -178,6 +178,7 @@
     <Compile Include="Builders\DraftSubmissionsViewModelBuilder.cs" />
     <Compile Include="Builders\Exceptions\TimeComparisonException.cs" />
     <Compile Include="Builders\PendingAccountsViewModelBuilder.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\ActionItemController.cs" />
     <Compile Include="Controllers\ActionItemStatusController.cs" />
     <Compile Include="Controllers\AgendaController.cs" />
@@ -905,6 +906,7 @@
     <Content Include="Views\SupportStaff\Archived.cshtml" />
     <Content Include="Views\SupportStaff\Archive.cshtml" />
     <Content Include="Views\SupportStaff\Reinstate.cshtml" />
+    <Content Include="Views\Account\Delete.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\BBConverter\CodeKicker.BBCode.dll" />
