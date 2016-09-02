@@ -50,7 +50,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// </returns>
         private bool AbbreviationExists(NatoBody natoBody)
         {
-            return UnitOfWork.GetRepository<NatoBody>()
+            return UnitOfWork.GetRepository<DocumentOwner>()
                 .Get(repoNatoBody => repoNatoBody.Id != natoBody.Id, true)
                 .Any(repoNatoBody =>
                     string.Equals(
@@ -66,7 +66,7 @@ namespace Nato.Cms.Domain.Services.EntityServices
         /// <returns>True if there is already a usage of the <see cref="DocumentOwner.Name"/> value, false otherwise.</returns>
         private bool NameExists(NatoBody natoBody)
         {
-            return UnitOfWork.GetRepository<NatoBody>()
+            return UnitOfWork.GetRepository<DocumentOwner>()
                 .Get(repoNatoBody => repoNatoBody.Id != natoBody.Id, true)
                 .Any(repoNatoBody =>
                     string.Equals(
