@@ -83,7 +83,7 @@ namespace Nato.Cms.App.Web.Controllers
                     try
                     {
                         var natoBody = model.ToDomainModel();
-                        UnitOfWork.GetRepository<NatoBody>().Save(natoBody);
+                        _natoBodyService.Save(natoBody);
                         _sharePointWebService.CreateDocumentOwnerWeb(natoBody);
 
                         result = RedirectToAction("Index");
