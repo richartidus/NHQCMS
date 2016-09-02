@@ -1,4 +1,6 @@
-﻿namespace Nato.Cms.App.Web.Filters
+﻿using Nato.Cms.Domain.Models;
+
+namespace Nato.Cms.App.Web.Filters
 {
     /// <summary>
     /// Sources a domain object can be resolved from.
@@ -46,6 +48,11 @@
         RevisionId,
 
         SectionHeaderId,
+
+        /// <summary>
+        /// Resolves from a <see cref="User"/> ID.
+        /// </summary>
+        UserId,
 
         VotingPeriodId
     }

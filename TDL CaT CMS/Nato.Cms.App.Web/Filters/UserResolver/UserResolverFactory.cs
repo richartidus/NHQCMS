@@ -35,6 +35,8 @@ namespace Nato.Cms.App.Web.Filters.UserResolver
             {
                 case ResolverIdSource.AccountId:
                     return new AccountResolver(_unitOfWork);
+                case ResolverIdSource.UserId:
+                    return new IdResolver(_unitOfWork);
                 default:
                     throw new NotImplementedException("Resolver ID source not implemented.");
             }

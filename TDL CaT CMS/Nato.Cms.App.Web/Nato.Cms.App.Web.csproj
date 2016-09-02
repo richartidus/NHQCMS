@@ -195,6 +195,11 @@
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensions.cs" />
     <Compile Include="Filters\Authorization\BaseAuthorizeAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
+    <Compile Include="Filters\UserResolver\IdResolver.cs" />
+    <Compile Include="Filters\UserResolver\AccountResolver.cs" />
+    <Compile Include="Filters\UserResolver\BaseUserResolver.cs" />
+    <Compile Include="Filters\UserResolver\UserResolverFactory.cs" />
     <Compile Include="Filters\GroupResolver\ChangeProposalResolver.cs" />
     <Compile Include="Filters\Authorization\RequireInCollaborationAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireIsNatoSupportStaffAttribute.cs" />
