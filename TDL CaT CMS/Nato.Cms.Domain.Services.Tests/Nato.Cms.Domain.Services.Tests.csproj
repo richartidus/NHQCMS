@@ -124,6 +124,7 @@
     <Compile Include="EntityServices\NationServiceTests.cs" />
     <Compile Include="EntityServices\NatoRankTitleServiceTests.cs" />
     <Compile Include="EntityServices\ReleasabilityServiceTests.cs" />
+    <Compile Include="EntityServices\AccountServiceTests.cs" />
     <Compile Include="MvcUrlServiceTests.cs" />
     <Compile Include="NotificationServiceTests.cs" />
     <Compile Include="PermissionService\PermissionChecker_Tests.cs" />
