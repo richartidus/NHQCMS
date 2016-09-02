@@ -75,7 +75,6 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult New([Bind(Exclude = "Id")] NatoBodyViewModel model)
         {
             ActionResult result = View(model);
-            AddValidationModelErrors(model);
 
             if (ModelState.IsValid)
             {
@@ -144,7 +143,6 @@ namespace Nato.Cms.App.Web.Controllers
         public ActionResult Update(NatoBodyViewModel model)
         {
             ActionResult returnResult;
-            AddValidationModelErrors(model);
 
             if (ModelState.IsValid)
             {
@@ -233,35 +231,6 @@ namespace Nato.Cms.App.Web.Controllers
             _natoBodyService.Archive(archivedNatoBody, false);
 
             return RedirectToAction("Archived");
-        }
-
-        /// <summary>
-        /// Validate a <see cref="NatoBodyViewModel"/>, and attach <see cref="ModelState"/> errors if necessary.
-        /// </summary>
-        /// <param name="viewModel">View model to validate and populate modelstate with.</param>
-        private void AddValidationModelErrors(NatoBodyViewModel viewModel)
-        {
-            var natoBodiesWithAbbreviations = UnitOfWork.GetRepository<NatoBody>()
-                .Get(documentOwner => documentOwner.Abbreviation == viewModel.Abbreviation
-                    && documentOwner.Id != viewModel.Id);
-
-            var natoBodiesWithNames = UnitOfWork.GetRepository<NatoBody>()
-                .Get(documentOwner => documentOwner.Name == viewModel.Name
-                    && documentOwner.Id != viewModel.Id);
-
-            if (natoBodiesWithAbbreviations.Any())
-            {
-                ModelState.AddModelError(
-                    nameof(viewModel.Abbreviation),
-                    $"A NATO Body with abbreviation {viewModel.Abbreviation} already exists.");
-            }
-
-            if (natoBodiesWithNames.Any())
-            {
-                ModelState.AddModelError(
-                    nameof(viewModel.Name),
-                    $"A NATO Body with name {viewModel.Name} already exists.");
-            }
         }
     }
 }
