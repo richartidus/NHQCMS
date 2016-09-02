@@ -8,11 +8,15 @@ using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
+using Nato.Cms.SharePoint.ContentTypes;
+using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
+using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
 using CmsFile = Nato.Cms.Domain.Models.File;
 using CmsUser = Nato.Cms.Domain.Models.User;
 using SharePointFile = Microsoft.SharePoint.Client.File;
@@ -50,6 +54,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly SharePointWebService _sharePointWebService;
 
         /// <summary>
+        /// SharePoint file handler helper.
+        /// </summary>
+        private readonly SharePointFileHandler _sharePointFileHandler;
+
+        /// <summary>
         /// Document permission service factory.
         /// </summary>
         private readonly DocumentPermissionServiceFactory _documentPermissionServiceFactory;
@@ -81,9 +90,65 @@ namespace Nato.Cms.Domain.Services.DocumentService
             _unitOfWork = unitOfWork;
             _logger = logger;
             _sharePointWebService = new SharePointWebService(_sharePointContext);
+            _sharePointFileHandler = new SharePointFileHandler(_sharePointContext);
 
             var permissionChecker = new PermissionChecker(_unitOfWork.GetRepository<GlobalPermission>(), _unitOfWork.GetRepository<AccountPermission>());
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker);
+        }
+
+        /// <summary>
+        /// Checks in the draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to check in.</param>
+        /// <param name="fileStream">The file <see cref="Stream"/> to store.</param>
+        /// <param name="fileType">The <see cref="FileType"/> to store.</param>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        /// <param name="comment">The <see cref="CmsUser"/>'s check in comment.</param>
+        public void DraftCheckIn(Revision revision, Stream fileStream, FileType fileType, CmsUser userPerformingAction, string comment)
+        {
+            var sharePointFile = default(SharePointFile);
+
+            try
+            {
+                // Try to replace an existing SharePoint file.
+                sharePointFile = ReplaceDraftFile(revision, fileStream, fileType);
+            }
+            catch (RevisionFileNotFoundException)
+            {
+                // File does not exist, create it instead.
+                sharePointFile = CreateDraftFile(revision, fileStream, fileType, userPerformingAction);
+            }
+            catch (ServerException exception)
+            {
+                if (exception.ServerErrorCode == SharePointErrorCode.DirectoryNotFound || exception.ServerErrorCode == SharePointErrorCode.FileNotFound)
+                {
+                    // File does not exist, create it instead.
+                    sharePointFile = CreateDraftFile(revision, fileStream, fileType, userPerformingAction);
+                }
+                else
+                {
+                    throw;
+                }
+            }
+
+            // Enforce content type is set correctly.
+            EnforceDocumentContentType(revision, sharePointFile);
+
+            // Ensure metadata is synced between SharePoint server properties, CMS database (and the file itself if OpenXML based).
+            try
+            {
+                var metadataSyncFactory = new MetadataSyncFactory(revision, sharePointFile);
+                var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
+                metadataSync.Sync();
+            }
+            catch (MetadataSyncException exception)
+            {
+                // Log that metadata sync failed, but do not stop the process from continuing.
+                _logger.Warn(exception.Message);
+            }
+
+            // Check in the draft file.
+            _sharePointFileHandler.CheckIn(sharePointFile, comment);
         }
 
         /// <summary>
@@ -318,6 +383,51 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Replaces the draft <see cref="Revision"/> on SharePoint.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to replace.</param>
+        /// <param name="fileStream">The file <see cref="Stream"/> to store.</param>
+        /// <param name="fileType">The <see cref="FileType"/> to store.</param>
+        /// <returns>The updated draft <see cref="SharePointFile"/>.</returns>
+        private SharePointFile ReplaceDraftFile(Revision revision, Stream fileStream, FileType fileType)
+        {
+            // Try and fetch the existing file.
+            var sharePointFile = GetDraftFile(revision);
+
+            // Check the file type is expected.
+            if (revision.DraftFile.Type != fileType)
+            {
+                throw new InvalidFileTypeException($"File type expected: {revision.DraftFile.Type.Extension}");
+            }
+
+            // Update the draft file.
+            _sharePointFileHandler.UpdateFile(sharePointFile, fileStream);
+
+            // Return the updated draft file.
+            return sharePointFile;
+        }
+
+        /// <summary>
+        /// Creates the draft <see cref="Revision"/> on SharePoint.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to create.</param>
+        /// <param name="fileStream">The file <see cref="Stream"/> to store.</param>
+        /// <param name="fileType">The <see cref="FileType"/> to store.</param>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        /// <returns>The created draft <see cref="SharePointFile"/>.</returns>
+        private SharePointFile CreateDraftFile(Revision revision, Stream fileStream, FileType fileType, CmsUser userPerformingAction)
+        {
+            // Populate the revision draft file.
+            revision.DraftFile = new CmsFile(revision.DocumentNumberForRevision, fileType, userPerformingAction);
+
+            // Fetch the list to cerate the draft file within.
+            var draftRevisionList = _sharePointWebService.GetDraftRevisionList(revision.Document.Originator, revision.Document.SubmittedTo());
+
+            // Create draft file witin the list and return it.
+            return _sharePointFileHandler.CreateFile(draftRevisionList, fileStream, revision.DraftFile.FullFileName);
+        }
+
+        /// <summary>
         /// Discards the check out of the <see cref="SharePointFile"/>.
         /// </summary>
         /// <param name="file">The <see cref="SharePointFile"/> to discard check out.</param>
@@ -418,7 +528,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Generate the revision draft file url.
             var serverRelativeUrl = _sharePointWebService.GetServerRelativeUrl(documentOwnerWeb);
-            var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(SharePointDraftCreator.GetDraftListTitle(revision));
+            var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.DraftRevisionListTitle(revision.Document.SubmittedTo()));
             var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName);
             var fileUrl = $"{documentOwnerWeb.ServerRelativeUrl}/{groupDraftLibraryUrl}/{fileNameUrl}";
             _logger.Debug($"Generated revision draft file URL: {fileUrl}");
@@ -466,6 +576,71 @@ namespace Nato.Cms.Domain.Services.DocumentService
             _sharePointContext.ExecuteQuery();
 
             return revisionPublishedFile;
+        }
+
+        /// <summary>
+        /// Ensures the the correct <see cref="DocumentContentType"/> is set on the SharePoint file.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to use.</param>
+        /// <param name="file">The <see cref="SharePointFile"/> to update.</param>
+        private void EnforceDocumentContentType(Revision revision, SharePointFile file)
+        {
+            // Calculate the document content type from the revision document.
+            var contentTypeId = string.Empty;
+
+            switch (revision.Document.Type.Name)
+            {
+                case "Working Paper":
+                    contentTypeId = WorkingPaperContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Information Paper":
+                    contentTypeId = InformationPaperContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Comment Sheet":
+                    contentTypeId = CommentSheetContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Document":
+                    contentTypeId = DocumentPaperContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Presentation":
+                    contentTypeId = PresentationContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Change Proposal":
+                    contentTypeId = ChangeProposalContentType.CONTENT_TYPE_ID;
+                    break;
+                case "AC/322":
+                    contentTypeId = Ac322ContentType.CONTENT_TYPE_ID;
+                    break;
+                case "Action Sheet":
+                    contentTypeId = ActionSheetContentType.CONTENT_TYPE_ID;
+                    break;
+                case "MCM":
+                    contentTypeId = McmDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "IMSWM":
+                    contentTypeId = ImswmDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "IMSM":
+                    contentTypeId = ImsmDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "NHQC3S":
+                    contentTypeId = Nhqc3sDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                case "IMSTAM":
+                    contentTypeId = ImstamDocumentContentType.CONTENT_TYPE_ID;
+                    break;
+                default:
+                    throw new NotImplementedException("Document type is not implemented.");
+            }
+
+            // Load the SharePoint file details.
+            _sharePointContext.Load(file);
+            _sharePointContext.ExecuteQuery();
+
+            // Set the document content type as required.
+            file.ListItemAllFields["ContentTypeId"] = contentTypeId;
+            file.ListItemAllFields.Update();
+            _sharePointContext.ExecuteQuery();
         }
     }
 }

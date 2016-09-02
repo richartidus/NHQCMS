@@ -79,6 +79,21 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Gets the <see cref="Web"/> for a <see cref="DocumentOwner"/>.
+        /// </summary>
+        /// <param name="documentOwner"><see cref="DocumentOwner"/> to get the web for.</param>
+        /// <returns>The <see cref="Web"/> for the <see cref="DocumentOwner"/>.</returns>
+        public Web GetDocumentOwnerWeb(DocumentOwner documentOwner)
+        {
+            var containerWeb = GetContainerWeb(documentOwner.GetType());
+
+            _sharePointContext.Load(containerWeb, web => web.Webs);
+            _sharePointContext.ExecuteQuery();
+
+            return containerWeb.Webs.First(web => web.Title == documentOwner.Name);
+        }
+
+        /// <summary>
         /// Creates a <see cref="Web"/> for the provided <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="documentOwner">Owner to create web for.</param>
@@ -120,25 +135,10 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
-        /// Gets the <see cref="Web"/> for a <see cref="DocumentOwner"/>.
-        /// </summary>
-        /// <param name="documentOwner"><see cref="DocumentOwner"/> to get the web for.</param>
-        /// <returns>The web for the <see cref="DocumentOwner"/>.</returns>
-        public Web GetDocumentOwnerWeb(DocumentOwner documentOwner)
-        {
-            var containerWeb = GetContainerWeb(documentOwner.GetType());
-
-            _sharePointContext.Load(containerWeb, web => web.Webs);
-            _sharePointContext.ExecuteQuery();
-
-            return containerWeb.Webs.First(web => web.Title == documentOwner.Name);
-        }
-
-        /// <summary>
         /// Gets the <see cref="Web"/> for a <see cref="Group"/>.
         /// </summary>
         /// <param name="group"><see cref="Group"/> to get the web for.</param>
-        /// <returns>The web for the <see cref="Group"/>.</returns>
+        /// <returns>The <see cref="Web"/> for the <see cref="Group"/>.</returns>
         public Web GetGroupWeb(Group group)
         {
             var groupWeb = GetContainerWeb(group.GetType());
@@ -147,6 +147,44 @@ namespace Nato.Cms.Domain.Services.SharePointServices
             _sharePointContext.ExecuteQuery();
 
             return groupWeb.Webs.First(web => web.Title == group.Name);
+        }
+
+        /// <summary>
+        /// Gets the <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="documentOwner">The <see cref="DocumentOwner"/> to use.</param>
+        /// <param name="group">The <see cref="Group"/> to use.</param>
+        /// <returns>The <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.</returns>
+        public List GetDraftRevisionList(DocumentOwner documentOwner, Group group)
+        {
+            string draftRevisionListTitle = DraftRevisionListTitle(group);
+
+            // Fetch the web that the draft revision's document owner.
+            var ownerWeb = GetDocumentOwnerWeb(documentOwner);
+
+            // Fetch the draft revision list from the owner web.
+            _sharePointContext.Load(ownerWeb, web => web.Lists);
+            _sharePointContext.ExecuteQuery();
+            var draftRevisionList = ownerWeb.Lists.FirstOrDefault(web => web.Title == draftRevisionListTitle);
+
+            // Does the draft revision list not exist?
+            if (draftRevisionList == null)
+            {
+                // Create it on the fly.
+                draftRevisionList = CreateDraftRevisionList(ownerWeb, draftRevisionListTitle);
+            }
+
+            return draftRevisionList;
+        }
+
+        /// <summary>
+        /// Gets the draft <see cref="Revision"/> <see cref="List"/> title.
+        /// </summary>
+        /// <param name="group">The <see cref="Group"/> to use.</param>
+        /// <returns>The draft <see cref="Revision"/> <see cref="List"/> title.</returns>
+        public string DraftRevisionListTitle(Group group)
+        {
+            return $"{group.Name} Drafts";
         }
 
         /// <summary>
@@ -211,6 +249,31 @@ namespace Nato.Cms.Domain.Services.SharePointServices
             }
 
             throw new NotImplementedException($"Getting container site name for '{containerType}' is not implemented.");
+        }
+
+        /// <summary>
+        /// Create a <see cref="List"/> to store the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="web">The <see cref="Web"/> to create the <see cref="List"/> within.</param>
+        /// <param name="listName">The <see cref="List"/> name to use.</param>
+        /// <returns>The created <see cref="List"/>.</returns>
+        private List CreateDraftRevisionList(Web web, string listName)
+        {
+            const string DOCUMENT_REVISION_LIST_FEATURE_ID = "851133EC-6716-42B2-98C1-33C4A0A6F7E4";
+            const int DOCUMENT_REVISION_LIST_TEMPLATE_TYPE = 15001;
+
+            var listCreationInformation = new ListCreationInformation
+            {
+                Title = listName,
+                Url = SharePointHelper.GetUrlOfString(listName),
+                TemplateFeatureId = Guid.Parse(DOCUMENT_REVISION_LIST_FEATURE_ID),
+                TemplateType = DOCUMENT_REVISION_LIST_TEMPLATE_TYPE
+            };
+
+            var createdList = web.Lists.Add(listCreationInformation);
+            _sharePointContext.ExecuteQuery();
+
+            return createdList;
         }
 
         /// <summary>

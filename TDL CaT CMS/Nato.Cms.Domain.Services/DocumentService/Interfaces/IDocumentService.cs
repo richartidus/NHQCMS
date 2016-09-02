@@ -4,7 +4,7 @@ using CmsFile = Nato.Cms.Domain.Models.File;
 using CmsUser = Nato.Cms.Domain.Models.User;
 
 /**
- * DraftCheckIn()
+ * +DraftCheckIn()
  * +DraftCheckOut()
  * +DraftCheckOutDiscard()
  * +DraftCheckOutForceDiscard()
@@ -23,6 +23,16 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     /// </summary>
     public interface IDocumentService
     {
+        /// <summary>
+        /// Checks in the draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to check in.</param>
+        /// <param name="fileStream">The file <see cref="Stream"/> to store.</param>
+        /// <param name="fileType">The <see cref="FileType"/> to store.</param>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        /// <param name="comment">The <see cref="CmsUser"/>'s check in comment.</param>
+        void DraftCheckIn(Revision revision, Stream fileStream, FileType fileType, CmsUser userPerformingAction, string comment);
+
         /// <summary>
         /// Checks out the draft <see cref="Revision"/>.
         /// </summary>
