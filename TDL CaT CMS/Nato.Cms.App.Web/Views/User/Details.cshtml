@@ -59,7 +59,7 @@
             <td style="text-align: right;">
                 @if (Model.IsCurrentUser)
                 {
-                    @Html.ActionLink("Remove Group", "Remove", "Group", new { id = item.Group.Id }, new { @class = "btn btn-sm btn-danger" })
+                    @Html.ActionLink("Delete", "Delete", "Account", new { id = item.Id }, new { @class = "btn btn-default" })
                 }
             </td>
         </tr>
