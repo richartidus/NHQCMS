@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Redirect to <see cref="UserController.Details"/>.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireCurrentOrSuperUser("viewModel", ResolverIdSource.AccountId)]
+        [RequireCurrentOrSuperUser("AccountId", ResolverIdSource.AccountId)]
         public ActionResult Delete(DeleteAccountViewModel viewModel)
         {
             // Get the user the account is assigned to before we delete the account, so we can redirect to the users
