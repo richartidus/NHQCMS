@@ -36,7 +36,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing confirmation to delete account.</returns>
         [HttpGet]
         [RequireSuperUser]
-        public ActionResult Delete(int id)
+        public ViewResult Delete(int id)
         {
             var viewModel = new DeleteAccountViewModel(_accountService.Get(id));
             return View(viewModel);
