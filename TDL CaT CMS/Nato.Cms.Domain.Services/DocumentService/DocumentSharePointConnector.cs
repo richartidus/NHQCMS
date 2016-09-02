@@ -2,18 +2,15 @@
 using System.IO;
 using System.Linq;
 using System.Threading;
-using System.Web;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
-using CmsUser = Nato.Cms.Domain.Models.User;
 using File = Nato.Cms.Domain.Models.File;
 using SharePointFile = Microsoft.SharePoint.Client.File;
 
@@ -205,148 +202,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return fileExtension.Replace(".", string.Empty);
         }
 
-        /// <summary>
-        /// Checks in a draft document to SharePoint.
-        /// </summary>
-        /// <param name="draftRevision">The CMS DB draft revision to check in for.</param>
-        /// <param name="postedFile">The submitted file to check in.</param>
-        /// <param name="checkInComment">Comment to check the file in with.</param>
-        /// <param name="author">The user performing the check in.</param>
-        public void CheckInDraft(
-            Revision draftRevision,
-            HttpPostedFileBase postedFile,
-            string checkInComment,
-            CmsUser author)
-        {
-            var fileType = m_unitOfWork.GetRepository<FileType>()
-                .GetFileTypeFromFileName(postedFile.FileName);
-
-            CheckInDraft(draftRevision, fileType, postedFile.InputStream, checkInComment, author);
-        }
-
-        /// <summary>
-        /// Checks in a draft document to SharePoint.
-        /// </summary>
-        /// <param name="draftRevision">The CMS DB draft revision to check in for.</param>
-        /// <param name="fileType">The type of file to be check in.</param>
-        /// <param name="fileStream">The stream containing the files contents.</param>
-        /// <param name="checkInComment">Comment to check the file in with.</param>
-        /// <param name="author">The user performing the check in.</param>
-        public void CheckInDraft(
-            Revision draftRevision,
-            FileType fileType,
-            Stream fileStream,
-            string checkInComment,
-            CmsUser author)
-        {
-            try
-            {
-                var existingSpFile = GetDraftRevisionFile(draftRevision);
-                m_context.Load(existingSpFile, file => file.Name);
-                m_context.ExecuteQuery();
-
-                CheckInExistingDraftFile(existingSpFile, draftRevision, fileStream, checkInComment);
-            }
-            catch (RevisionFileNotFoundException)
-            {
-                CheckInDraftAndCreateFileModel(draftRevision, fileType, fileStream, checkInComment, author);
-            }
-            catch (ServerException exception)
-            {
-                if (exception.ServerErrorCode == SharePointErrorCode.DirectoryNotFound
-                    || exception.ServerErrorCode == SharePointErrorCode.FileNotFound)
-                {
-                    CheckInDraftAndCreateFileModel(draftRevision, fileType, fileStream, checkInComment, author);
-                }
-                else
-                {
-                    throw;
-                }
-            }
-        }
-
-        /// <summary>
-        /// Checks in a draft and creates the File object within the CMS database.
-        /// </summary>
-        /// <param name="draftRevision">Revision the check in is for.</param>
-        /// <param name="fileType">The file type being checked in.</param>
-        /// <param name="fileStream">The stream of the file to check in.</param>
-        /// <param name="checkInComment">Comment to check in with.</param>
-        /// <param name="author">User performing the check in.</param>
-        private void CheckInDraftAndCreateFileModel(
-            Revision draftRevision,
-            FileType fileType,
-            Stream fileStream,
-            string checkInComment,
-            CmsUser author)
-        {
-            CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
-            var cmsFile = new File(draftRevision.DocumentNumberForRevision, fileType, author);
-            draftRevision.DraftFile = cmsFile;
-            m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
-        }
-
-        private void CheckInNewDraftFile(
-            Revision draftRevision,
-            Stream fileStream,
-            FileType fileType,
-            string checkInComment)
-        {
-            var sharePointDraftCreator = new SharePointDraftCreator(m_context, m_logger);
-            sharePointDraftCreator.SaveDraftAndCheckIn(checkInComment, draftRevision, fileStream, fileType);
-        }
-
-        private void CheckInExistingDraftFile(
-            SharePointFile file,
-            Revision draftRevision,
-            Stream fileStream,
-            string checkInComment)
-        {
-            // Need to take Stream to a type of stream that can be edited so OpenXML can be changed.
-            var editableStream = new MemoryStream((int)fileStream.Length);
-            fileStream.CopyTo(editableStream);
-            fileStream.Dispose();
-
-            using (var transaction = m_unitOfWork.GetRepository<Revision>().BeginTransaction())
-            {
-                try
-                {
-                    editableStream.Position = 0;
-                    var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = editableStream };
-                    file.SaveBinary(fileSaveInformation);
-                    file.Context.ExecuteQuery();
-
-                    try
-                    {
-                        var metadataSyncFactory = new MetadataSyncFactory(draftRevision, file);
-                        var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                        metadataSync.Sync();
-                    }
-                    catch (MetadataSyncException)
-                    {
-                    }
-
-                    m_context.ExecuteQuery();
-                    m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
-
-                    m_context.Load(file, f => f.CheckOutType);
-                    m_context.ExecuteQuery();
-                    if (file.CheckOutType != CheckOutType.None)
-                    {
-                        file.CheckIn(checkInComment, CheckinType.MinorCheckIn);
-                    }
-
-                    m_context.ExecuteQuery();
-
-                    transaction.Commit();
-                }
-                catch (Exception)
-                {
-                    transaction.Rollback();
-                    throw;
-                }
-            }
-        }
 
         /// <summary>
         /// Publishes a draft revision to the group.
@@ -368,7 +223,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var spFileHandler = new SharePointFileHandler(m_context);
 
-            var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream);
+            // meta data broken here! alos need to checkin!
+            var publishedFile = spFileHandler.CreateFile(targetList, stream, draftFile.Name);
             m_context.ExecuteQuery();
 
             draftRevision.PublishedFile = new File(
