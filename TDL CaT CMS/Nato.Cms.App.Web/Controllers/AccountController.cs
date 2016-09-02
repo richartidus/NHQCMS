@@ -41,5 +41,25 @@ namespace Nato.Cms.App.Web.Controllers
             var viewModel = new DeleteAccountViewModel(_accountService.Get(id));
             return View(viewModel);
         }
+
+        /// <summary>
+        /// Processes a request to delete an <see cref="Account"/>.
+        /// </summary>
+        /// <param name="viewModel">Details of the <see cref="Account"/> to delete.</param>
+        /// <returns>Redirect to <see cref="UserController.Details"/>.</returns>
+        [HttpPost]
+        [RequireSuperUser]
+        [ValidateAntiForgeryToken]
+        public ActionResult Delete(DeleteAccountViewModel viewModel)
+        {
+            // Get the user the account is assigned to before we delete the account, so we can redirect to the users
+            // details page after deleting.
+            var accountBeingDeleted = _accountService.Get(viewModel.AccountId);
+            var accountUser = accountBeingDeleted.User;
+
+            _accountService.Delete(accountBeingDeleted);
+
+            return RedirectToAction("Details", "User", new { id = accountUser.Id });
+        }
     }
 }
