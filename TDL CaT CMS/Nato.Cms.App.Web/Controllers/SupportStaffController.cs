@@ -1,5 +1,4 @@
-﻿using System.Data.Entity.Infrastructure;
-using System.Net;
+﻿using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters.Authorization;
@@ -49,9 +48,12 @@ namespace Nato.Cms.App.Web.Controllers
         /// Gets a list of Support Staff within the system.
         /// </summary>
         /// <returns>View containing a table of support staff.</returns>
+        [HttpGet]
         public ActionResult Index()
         {
-            var supportStaffs = GetRepository<SupportStaff>().Get();
+            var supportStaffs = GetRepository<SupportStaff>()
+                .Get()
+                .Select(supportStaff => new SupportStaffViewModel(supportStaff));
             return View("Index", supportStaffs);
         }
 
@@ -62,7 +64,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            return View("New");
+            return View(new SupportStaffViewModel());
         }
 
         /// <summary>
@@ -93,6 +95,47 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
+        /// Gets a list of all archived <see cref="SupportStaff"/> entities.
+        /// </summary>
+        /// <returns>View containing table of results.</returns>
+        [HttpGet]
+        public ActionResult Archived()
+        {
+            var archivedSupportStaff = _supportStaffService
+                .GetArchivedEntities()
+                .Select(supportStaff => new SupportStaffViewModel(supportStaff));
+
+            return View(archivedSupportStaff);
+        }
+
+        /// <summary>
+        /// Retrieve a <see cref="SupportStaff"/> for archiving.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="SupportStaff"/> to retrieve for archiving.</param>
+        /// <returns>Confirmation view to archive a <see cref="SupportStaff"/>.</returns>
+        [HttpGet]
+        public ActionResult Archive(int id)
+        {
+            var unarchivedSupportStaff = _supportStaffService.Get(id);
+            return View(new SupportStaffViewModel(unarchivedSupportStaff));
+        }
+
+        /// <summary>
+        /// Processes a request to archive a <see cref="SupportStaff"/>.
+        /// </summary>
+        /// <param name="model">Details of the Support Staff to archive.</param>
+        /// <returns>Redirect to Index on success.</returns>
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult Archive(SupportStaffViewModel model)
+        {
+            var supportStaff = _supportStaffService.Get(model.Id);
+            _supportStaffService.Archive(supportStaff);
+
+            return RedirectToAction("Index");
+        }
+
+        /// <summary>
         /// Gets a form to update the requested Support Staff.
         /// </summary>
         /// <param name="id">The ID of the Support Staff to update.</param>
@@ -100,19 +143,8 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult Update(int id)
         {
-            var result = default(ActionResult);
-
-            try
-            {
-                var entity = GetRepository<SupportStaff>().Get(id);
-                result = View("Update", new SupportStaffViewModel(entity));
-            }
-            catch (EntityNotFoundException)
-            {
-                result = new HttpStatusCodeResult(HttpStatusCode.NotFound);
-            }
-
-            return result;
+            var supportStaff = _supportStaffService.Get(id);
+            return View(new SupportStaffViewModel(supportStaff));
         }
 
         /// <summary>
@@ -121,39 +153,51 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="viewModel">The form data to use for the update.</param>
         /// <returns>Redirect to index on success, update form with error otherwise.</returns>
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public ActionResult Update(SupportStaffViewModel viewModel)
         {
-            var result = default(ActionResult);
+            ActionResult result = View(viewModel);
 
             if (ModelState.IsValid)
             {
                 try
                 {
                     var entity = viewModel.ToDomainModel();
-                    GetRepository<SupportStaff>().Save(entity);
+                    _supportStaffService.Save(entity);
                     result = RedirectToAction("Index");
                 }
-                catch (DbUpdateException ex)
+                catch (ModelInvalidException exception)
                 {
-                    if (SqlErrorHandler.CheckForUniqueError(ex))
-                    {
-                        ModelState.AddModelError(
-                            string.Empty,
-                            "One or more fields contain a value that is already in use by another Support Staff group.");
-                        result = View("Update", viewModel);
-                    }
-                    else
-                    {
-                        throw;
-                    }
+                    ModelState.AddModelErrors(exception.ModelErrors);
                 }
-            }
-            else
-            {
-                result = View("Update", viewModel);
             }
 
             return result;
+        }
+
+        /// <summary>
+        /// Returns the confirmation view for reinstating a <see cref="SupportStaff"/>.
+        /// </summary>
+        /// <param name="id">Id of the <see cref="SupportStaff"/> to reinstate.</param>
+        /// <returns>Confirmation view for reinstating a <see cref="SupportStaff"/>.</returns>
+        [HttpGet]
+        public ActionResult Reinstate(int id)
+        {
+            var archivedSupportStaff = _supportStaffService.Get(id, true);
+            return View(new SupportStaffViewModel(archivedSupportStaff));
+        }
+
+        /// <summary>
+        /// Processes a request to reinstate a <see cref="SupportStaff"/>.
+        /// </summary>
+        /// <param name="model">Details of teh <see cref="SupportStaff"/> to reinstate.</param>
+        /// <returns>Redirect to <see cref="Archived"/> on success.</returns>
+        public ActionResult Reinstate(SupportStaffViewModel model)
+        {
+            var archivedSupportStaff = _supportStaffService.Get(model.Id, true);
+            _supportStaffService.Archive(archivedSupportStaff, false);
+
+            return RedirectToAction("Archived");
         }
     }
 }
