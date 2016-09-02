@@ -61,8 +61,7 @@ namespace Nato.Cms.App.Web.Controllers
         [HttpGet]
         public ActionResult New()
         {
-            var model = new NatoBodyViewModel();
-            return View(model);
+            return View(new NatoBodyViewModel());
         }
 
         /// <summary>
