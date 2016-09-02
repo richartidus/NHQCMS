@@ -1,4 +1,5 @@
 ﻿using System;
+using System.ComponentModel;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 
@@ -50,16 +51,19 @@ namespace Nato.Cms.App.Web.Models.Accounts
         /// <summary>
         /// Gets the full name of the <see cref="User"/> the <see cref="Account"/> belongs to.
         /// </summary>
+        [DisplayName("User's Name")]
         public string UserDisplayName { get; private set; }
 
         /// <summary>
         /// Gets the email address of the <see cref="User"/> the <see cref="Account"/> belongs to.
         /// </summary>
+        [DisplayName("User's Email")]
         public string UserEmail { get; private set; }
 
         /// <summary>
         /// Gets the name of the <see cref="Group"/> the <see cref="Account"/> is for.
         /// </summary>
+        [DisplayName("Group")]
         public string GroupName { get; private set; }
 
         /// <summary>
