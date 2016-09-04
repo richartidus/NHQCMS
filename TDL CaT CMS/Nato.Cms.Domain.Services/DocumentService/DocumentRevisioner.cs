@@ -15,11 +15,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
     public class DocumentRevisioner
     {
         /// <summary>
-        /// The SharePoint connector to use for getting documents from SharePoint.
-        /// </summary>
-        private readonly DocumentSharePointConnector m_documentSharePointConnector;
-
-        /// <summary>
         /// Unit of Work to use for data access.
         /// </summary>
         private readonly UnitOfWork _unitOfWork;
@@ -44,8 +39,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             _unitOfWork = unitOfWork;
             _sharePointDocumentService = sharePointDocumentService;
-
-            m_documentSharePointConnector = new DocumentSharePointConnector(sharePointContext, _unitOfWork, logger);
         }
 
         /// <summary>
@@ -75,14 +68,15 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                     // Fetch the original published version, so that we can create a new revision draft from it.
                     var publishedRevision = document.GetLatestPublishedRevision();
-                    var documentStream = _sharePointDocumentService.PublishedFileStream(publishedRevision, publishedRevision.PublishedOriginalFile, author);
+                    var originalFile = publishedRevision.PublishedOriginalFile;
+                    var originalFileStream = _sharePointDocumentService.PublishedFileStream(publishedRevision, originalFile, author);
 
-                    m_documentSharePointConnector.CheckInDraft(
-                        newRevision,
-                        publishedRevision.PublishedOriginalFile.Type,
-                        documentStream,
-                        string.Empty,
-                        author);
+                    // Check in the new version using the original published contents.
+                    _sharePointDocumentService.DraftCheckIn(newRevision, originalFileStream, originalFile.Type, author, "New revision created.");
+                    _unitOfWork.GetRepository<Revision>().Save(newRevision);
+
+                    // Automatically check out to the author.
+                    _sharePointDocumentService.DraftCheckOut(newRevision, author);
 
                     transaction.Commit();
                 }

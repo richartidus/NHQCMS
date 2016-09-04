@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Web;
 using System.Web.Mvc;
@@ -268,10 +269,10 @@ namespace Nato.Cms.App.Web.Controllers
                 && requestedDocument.GetUnpublishedRevision() != null
                 && requestedDocument.GetUnpublishedRevision().DraftFile != null)
             {
-                var documentHelper = new SharePointDocumentHelper(requestedDocument, UnitOfWork, GetSharePointContext());
                 var model = (ImsDocumentViewModelBase)viewModel;
-                model.IsCheckedOutToUser = documentHelper.DocumentIsCheckedOutToUser(
-                    Logger,
+                model.IsCheckedOutToUser = SharePointDocumentHelper.DocumentIsCheckedOutToUser(
+                    _sharePointDocumentService,
+                    requestedDocument,
                     GetCurrentUser());
                 result = View(builder.ViewName, model);
             }
@@ -904,7 +905,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var group = GetRepository<Group>().Get(id);
 
-                var documentLoader = new DocumentLoader(GetSharePointContext(), UnitOfWork, Logger);
+                var documentLoader = new DocumentLoader(UnitOfWork, Logger);
 
                 var unpublishedRevisions = documentLoader.GetUnpublishedRevisionsForUser(group, GetCurrentUser());
                 unpublishedRevisions = unpublishedRevisions.OrderBy(revision => revision.Document.Title);
@@ -1054,7 +1055,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>True if file type is in the system, false otherwise.</returns>
         private bool CheckUploadedFile(HttpPostedFileBase file)
         {
-            var fileExtension = DocumentSharePointConnector.GetFileExtension(file.FileName);
+            var fileExtension = GetFileExtension(file.FileName);
             var isValid = GetRepository<FileType>().Get(
                 fileType =>
                     fileType.ContentType == file.ContentType
@@ -1245,6 +1246,24 @@ namespace Nato.Cms.App.Web.Controllers
             GetRepository<Releasability>().Save(generatedOriginatorsChoiceReleasability);
 
             return generatedOriginatorsChoiceReleasability;
+        }
+
+        /// <summary>
+        /// Gets the file extension from a file name.
+        /// </summary>
+        /// <param name="fileName">File name or path containing the extension to extract.</param>
+        /// <returns>File extension with the dot removed.</returns>
+        private string GetFileExtension(string fileName)
+        {
+            var fileExtension = Path.GetExtension(fileName);
+
+            if (fileExtension == null)
+            {
+                throw new FileExtensionErrorException(
+                    string.Format("Could not get extension from string '{0}'.", fileName));
+            }
+
+            return fileExtension.Replace(".", string.Empty);
         }
     }
 }

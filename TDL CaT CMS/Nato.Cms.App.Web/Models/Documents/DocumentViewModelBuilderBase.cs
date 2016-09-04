@@ -8,15 +8,12 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.DocumentService.Exceptions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Logging;
-using Nato.Cms.SharePoint;
 using CmsUser = Nato.Cms.Domain.Models.User;
-using SharePointFile = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.App.Web.Models.Documents
 {
@@ -34,11 +31,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Service to interact with SharePoint documents.
         /// </summary>
         private IDocumentService _sharePointDocumentService;
-
-        /// <summary>
-        /// The SharePoint file of the draft revision of the document.
-        /// </summary>
-        private SharePointFile _draftSharePointFile;
 
         /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
@@ -111,8 +103,6 @@ namespace Nato.Cms.App.Web.Models.Documents
                 permissionChecker);
             _documentPermissionService = documentPermissionFactory.GetServiceForDocument(Document, User);
 
-            LoadDraftSharePointFileIfExists();
-
             _latestRevision = Document.GetLatestPublishedRevision() ?? Document.GetUnpublishedRevision();
             if (_latestRevision == null)
             {
@@ -123,28 +113,6 @@ namespace Nato.Cms.App.Web.Models.Documents
             AddGenericPropertiesToViewModel();
             AddConcretePropertiesToViewModel();
             return ViewModel;
-        }
-
-        /// <summary>
-        /// Attempts to load the SharePoint file for the draft revision.
-        /// </summary>
-        private void LoadDraftSharePointFileIfExists()
-        {
-            try
-            {
-                var documentLoader = new DocumentLoader(_sharePointContext, UnitOfWork, _logger);
-                _draftSharePointFile = documentLoader.GetRevisionDraftSharePointFile(Document.GetUnpublishedRevision());
-            }
-            catch (RevisionFileNotFoundException)
-            {
-            }
-            catch (ServerException exception)
-            {
-                if (exception.ServerErrorCode != SharePointErrorCode.FileNotFound)
-                {
-                    throw;
-                }
-            }
         }
 
         private void AddGenericPropertiesToViewModel()
@@ -181,7 +149,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             if (SharePointDraftExists())
             {
-                draftViewModel.CheckOutType = _draftSharePointFile.CheckOutType;
+                draftViewModel.CheckedOut = SharePointDraftIsCheckedOut();
             }
 
             if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
@@ -193,9 +161,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             if (!(Document is ImsDocument))
             {
-                draftViewModel.UserCanPublishDocument = UserCanPublishDocument(
-                    draftRevision,
-                    draftViewModel.CheckOutType);
+                draftViewModel.UserCanPublishDocument = UserCanPublishDocument(draftRevision, draftViewModel.CheckedOut);
             }
 
             ViewModel.Draft = draftViewModel;
@@ -290,7 +256,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             var buttonsToShow = DocumentDraftButtons.None;
 
-            if (UserCanPublishDocument(draftRevision, _draftSharePointFile.CheckOutType))
+            if (UserCanPublishDocument(draftRevision, SharePointDraftIsCheckedOut()))
             {
                 buttonsToShow |= GetButtonIfUserHasPermission(DocumentDraftButtons.Publish);
             }
@@ -462,14 +428,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>True if the draft is checked out, false if it is not or if a SharePoint draft doesn't exist.</returns>
         private bool SharePointDraftIsCheckedOut()
         {
-            var fileIsCheckedOut = false;
-
-            if (_draftSharePointFile != null)
-            {
-                fileIsCheckedOut = _draftSharePointFile.CheckOutType != CheckOutType.None;
-            }
-
-            return fileIsCheckedOut;
+            return _sharePointDocumentService.DraftCheckedOut(Document.GetUnpublishedRevision());
         }
 
         /// <summary>
@@ -478,18 +437,18 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>True if the file exists in SharePoint, false otherwise.</returns>
         private bool SharePointDraftExists()
         {
-            return _draftSharePointFile != null;
+            return _sharePointDocumentService.DraftExists(Document.GetUnpublishedRevision());
         }
 
         /// <summary>
         /// Determines whether the user can publish the document
         /// </summary>
         /// <param name="draftRevision">Revision that will be </param>
+        /// <param name="fileCheckedOut">Whether the file is checked out.</param>
         /// <returns>Result of query</returns>
-        private bool UserCanPublishDocument(Revision draftRevision, CheckOutType fileCheckOutStatus)
+        private bool UserCanPublishDocument(Revision draftRevision, bool fileCheckedOut)
         {
-            var documentStatusValid = draftRevision.Status == RevisionStatus.Draft &&
-                                      fileCheckOutStatus == CheckOutType.None;
+            var documentStatusValid = draftRevision.Status == RevisionStatus.Draft && fileCheckedOut == false;
             var userValid = false;
             try
             {

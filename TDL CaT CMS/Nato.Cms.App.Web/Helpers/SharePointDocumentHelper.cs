@@ -1,78 +1,26 @@
-﻿using System;
-using Microsoft.SharePoint.Client;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
-using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Logging;
-using User = Nato.Cms.Domain.Models.User;
+﻿using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 
 namespace Nato.Cms.App.Web.Helpers
 {
+    /// <summary>
+    /// SharePoint helper functions.
+    /// </summary>
     public class SharePointDocumentHelper
     {
-        private Document m_document;
-
-        private ClientContext m_sharePointContext;
-
-        private UnitOfWork m_unitOfWork;
-
-        public SharePointDocumentHelper(Document document, UnitOfWork unitOfWork, ClientContext sharePointContext)
-        {
-            if (document == null)
-            {
-                throw new ArgumentNullException("document", "Document cannot be null");
-            }
-
-            if (unitOfWork == null)
-            {
-                throw new ArgumentNullException("unitOfWork", "UnitOfWork");
-            }
-
-            if (sharePointContext == null)
-            {
-                throw new ArgumentNullException("sharePointContext", "SharePointContext Contact");
-            }
-
-            m_document = document;
-            m_unitOfWork = unitOfWork;
-            m_sharePointContext = sharePointContext;
-        }
-
         /// <summary>
-        /// Returns a boolean value as to whether the document is checked out to the user
+        /// Gets whether the document is checked out to the user.
         /// </summary>
-        /// <param name="logger">The Logger, used to log messages </param>
-        /// <returns></returns>
-        public bool DocumentIsCheckedOutToUser(
-            ILogger logger,
-            User user)
+        /// <param name="fileService">The <see cref="IDocumentService"/> to use.</param>
+        /// <param name="document">The <see cref="Document"/> to lookup.</param>
+        /// <param name="userToCheck">The <see cref="User"/> to check.</param>
+        /// <returns>Whether the document is checked out to the user.</returns>
+        public static bool DocumentIsCheckedOutToUser(IDocumentService fileService, Document document, User userToCheck)
         {
-            var returnValue = false;
-            var documentLoader = new DocumentLoader(m_sharePointContext, m_unitOfWork, logger);
-            var latestRevision = m_document.GetLatestCreatedRevision();
-            try
-            {
-                if (latestRevision != null)
-                {
-                    var revisionSharePointFile = documentLoader.GetRevisionDraftSharePointFile(latestRevision);
-                    var checkedOutSharePointUser = revisionSharePointFile.CheckedOutByUser;
-                    m_sharePointContext.Load(checkedOutSharePointUser);
-                    m_sharePointContext.ExecuteQuery();
-                    var checkedOutCmsUser = m_unitOfWork.GetRepository<User>()
-                        .GetByUsername(checkedOutSharePointUser.Email);
+            // Fetch the checked out user.
+            var checkedOutCmsUser = fileService.DraftCheckedOutTo(document.GetLatestCreatedRevision());
 
-                    returnValue = checkedOutCmsUser != null && checkedOutCmsUser.Id == user.Id;
-                }
-            }
-            catch (ServerException)
-            {
-            }
-            catch (ServerObjectNullReferenceException)
-            {
-            }
-
-            return returnValue;
+            return checkedOutCmsUser != null && checkedOutCmsUser.Id == userToCheck.Id;
         }
     }
 }

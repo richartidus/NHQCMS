@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.App.Web.Models.Documents.Enums;
 using Nato.Cms.Domain.Models;
 
@@ -31,9 +30,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         public bool SharePointFileExists { get; set; }
 
         /// <summary>
-        /// Gets or sets the type of checkout the draft file has.
+        /// Gets or sets a value indicating whether gets or sets the type of checkout the draft file has.
         /// </summary>
-        public CheckOutType CheckOutType { get; set; }
+        public bool CheckedOut { get; set; }
 
         /// <summary>
         /// Gets or sets the CMS ID of the user the file is checked out to.
