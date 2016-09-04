@@ -1,5 +1,7 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
+using System.Threading;
 using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -28,11 +30,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// </summary>
     public class SharePointDocumentService : IDocumentService
     {
-        /// <summary>
-        /// URL of the SP list which holds published revisions.
-        /// </summary>
-        private const string PublishedRevisionsLibraryUrl = "Published_Revisions";
-
         /// <summary>
         /// Current SharePoint context.
         /// </summary>
@@ -97,6 +94,39 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Gets whether a draft <see cref="Revision"/> exists.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
+        /// <returns>Whether a draft <see cref="Revision"/> exists.</returns>
+        public bool DraftExists(Revision revision)
+        {
+            bool draftExists = false;
+
+            try
+            {
+                // Fetch the revision draft file from SharePoint.
+                GetDraftFile(revision);
+
+                // Draft exist!
+                draftExists = true;
+            }
+            catch (RevisionFileNotFoundException)
+            {
+                // Ignore.
+            }
+            catch (ServerException exception)
+            {
+                // Ignore if the file could not be found, as it has not been checked in yet.
+                if (exception.ServerErrorCode != SharePointErrorCode.FileNotFound && exception.ServerErrorCode != SharePointErrorCode.DirectoryNotFound)
+                {
+                    throw;
+                }
+            }
+
+            return draftExists;
+        }
+
+        /// <summary>
         /// Checks in the draft <see cref="Revision"/>.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to check in.</param>
@@ -108,27 +138,16 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var sharePointFile = default(SharePointFile);
 
-            try
+            // Does a draft revision already exist?
+            if (DraftExists(revision))
             {
-                // Try to replace an existing SharePoint file.
+                // Replace the existing SharePoint file.
                 sharePointFile = ReplaceDraftFile(revision, fileStream, fileType);
             }
-            catch (RevisionFileNotFoundException)
+            else
             {
-                // File does not exist, create it instead.
+                // Create a new draft file.
                 sharePointFile = CreateDraftFile(revision, fileStream, fileType, userPerformingAction);
-            }
-            catch (ServerException exception)
-            {
-                if (exception.ServerErrorCode == SharePointErrorCode.DirectoryNotFound || exception.ServerErrorCode == SharePointErrorCode.FileNotFound)
-                {
-                    // File does not exist, create it instead.
-                    sharePointFile = CreateDraftFile(revision, fileStream, fileType, userPerformingAction);
-                }
-                else
-                {
-                    throw;
-                }
             }
 
             // Enforce content type is set correctly.
@@ -183,7 +202,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
         public void DraftCheckOutDiscard(Revision revision, CmsUser userPerformingAction)
         {
-            try
+            // Check the draft exists.
+            if (DraftExists(revision))
             {
                 // Fetch the revision draft file from SharePoint.
                 var sharePointFile = GetDraftFile(revision);
@@ -207,18 +227,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 // Discard the check out.
                 FileCheckOutDiscard(sharePointFile);
             }
-            catch (RevisionFileNotFoundException)
-            {
-                // Ignore.
-            }
-            catch (ServerException exception)
-            {
-                // Ignore if the file could not be found, as it has not been checked in yet.
-                if (exception.ServerErrorCode != SharePointErrorCode.FileNotFound)
-                {
-                    throw;
-                }
-            }
         }
 
         /// <summary>
@@ -228,7 +236,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
         public void DraftCheckOutForceDiscard(Revision revision, CmsUser userPerformingAction)
         {
-            try
+            // Check the draft exists.
+            if (DraftExists(revision))
             {
                 // Fetch the revision draft file from SharePoint.
                 var sharePointFile = GetDraftFile(revision);
@@ -252,18 +261,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 // Discard the check out.
                 FileCheckOutDiscard(sharePointFile);
             }
-            catch (RevisionFileNotFoundException)
-            {
-                // Ignore.
-            }
-            catch (ServerException exception)
-            {
-                // Ignore if the file could not be found, as it has not been checked in yet.
-                if (exception.ServerErrorCode != SharePointErrorCode.FileNotFound)
-                {
-                    throw;
-                }
-            }
         }
 
         /// <summary>
@@ -286,25 +283,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var user = default(CmsUser);
 
-            try
+            // Check the draft exists.
+            if (DraftExists(revision))
             {
                 // Fetch the revision draft file from SharePoint.
                 var sharePointFile = GetDraftFile(revision);
 
                 // Get the user that has the file checked out.
                 user = GetFileCheckedOutUser(sharePointFile);
-            }
-            catch (RevisionFileNotFoundException)
-            {
-                // Ignore.
-            }
-            catch (ServerException exception)
-            {
-                // Ignore if the file could not be found, as it has not been checked in yet.
-                if (exception.ServerErrorCode != SharePointErrorCode.FileNotFound)
-                {
-                    throw;
-                }
             }
 
             return user;
@@ -450,7 +436,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Populate the revision draft file.
             revision.DraftFile = new CmsFile(revision.DocumentNumberForRevision, fileType, userPerformingAction);
 
-            // Fetch the list to cerate the draft file within.
+            // Fetch the list to create the draft file within.
             var draftRevisionList = _sharePointWebService.GetDraftRevisionList(revision.Document.Originator, revision.Document.SubmittedTo());
 
             // Create draft file witin the list and return it.
@@ -596,8 +582,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Generate the revision published file url.
             var serverRelativeUrl = _sharePointWebService.GetServerRelativeUrl(groupWeb);
+            var groupPublishedLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.PublishedRevisionListTitle());
             var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName);
-            var fileUrl = $"{groupWeb.ServerRelativeUrl}/{PublishedRevisionsLibraryUrl}/{fileNameUrl}";
+            var fileUrl = $"{groupWeb.ServerRelativeUrl}/{groupPublishedLibraryUrl}/{fileNameUrl}";
             _logger.Debug($"Generated revision published file URL: {fileUrl}");
 
             // Fetch the revision published file.

@@ -3,19 +3,6 @@ using Nato.Cms.Domain.Models;
 using CmsFile = Nato.Cms.Domain.Models.File;
 using CmsUser = Nato.Cms.Domain.Models.User;
 
-/**
- * +DraftCheckIn()
- * +DraftCheckOut()
- * +DraftCheckOutDiscard()
- * +DraftCheckOutForceDiscard()
- * +DraftCheckedOut()
- * +DraftCheckedOutTo()
- *
- * DraftPublish()
- *
- * +DraftFileStream()
- * +PublishedFileStream()
- */
 namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
 {
     /// <summary>
@@ -23,6 +10,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     /// </summary>
     public interface IDocumentService
     {
+        /// <summary>
+        /// Gets whether a draft <see cref="Revision"/> exists.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
+        /// <returns>Whether a draft <see cref="Revision"/> exists.</returns>
+        bool DraftExists(Revision revision);
+
         /// <summary>
         /// Checks in the draft <see cref="Revision"/>.
         /// </summary>
