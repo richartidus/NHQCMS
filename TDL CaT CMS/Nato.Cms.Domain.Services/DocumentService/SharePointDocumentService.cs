@@ -340,6 +340,36 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
+        /// Publishes a draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to publish.</param>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        public void DraftPublish(Revision revision, CmsUser userPerformingAction)
+        {
+            // Fetch the revision draft stream.
+            var fileStream = DraftFileStream(revision, userPerformingAction);
+
+            // Populate the revision published file.
+            revision.PublishedFile = new CmsFile(revision.DraftFile.Name, revision.DraftFile.Type, revision.DraftFile.Author);
+
+            // Fetch the list to create the published file within.
+            var publishedRevisionList = _sharePointWebService.GetPublishedRevisionList(revision.Document.SubmittedTo());
+
+            // Create published file witin the list and return it.
+            var sharePointFile = _sharePointFileHandler.CreateFile(publishedRevisionList, fileStream, revision.PublishedFile.FullFileName);
+
+            // Check in the published file.
+            _sharePointFileHandler.CheckIn(sharePointFile, "Published.");
+
+            // Does the file convert to PDF?
+            if (sharePointFile.ConvertsToPdf())
+            {
+                // Wait for conversion to complete.
+                VerifyPdfConversion(revision);
+            }
+        }
+
+        /// <summary>
         /// Gets the published <see cref="Revision"/> file stream.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
@@ -641,6 +671,59 @@ namespace Nato.Cms.Domain.Services.DocumentService
             file.ListItemAllFields["ContentTypeId"] = contentTypeId;
             file.ListItemAllFields.Update();
             _sharePointContext.ExecuteQuery();
+        }
+
+        /// <summary>
+        /// Waits until a published <see cref="Revision"/> has been converted to PDF, or timedout.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
+        private void VerifyPdfConversion(Revision revision)
+        {
+            // Compute the PDF file we are trying to file.
+            var pdfFileType = _unitOfWork.GetRepository<FileType>().GetPdf();
+            var pdfFileName = $"{revision.PublishedFile.Name}.{pdfFileType.Extension}";
+
+            // Time (seconds) to wait before the PDF conversion is considered to have failed.
+            const int PDF_CONVERSION_TIMEOUT = 300;
+
+            // Time (milliseconds) to wait before polling SharePoint to see if the PDF file exists yet.
+            const int PDF_CONVERSION_CHECK_INTERVAL = 2000;
+
+            // Calculate when we should stop waiting for the conversion.
+            var timeoutAfter = DateTime.Now.AddSeconds(PDF_CONVERSION_TIMEOUT);
+
+            // Keep checking whether the file has converted or until the timeout has been passed.
+            var conversionComplete = false;
+            while (conversionComplete == false && timeoutAfter > DateTime.Now)
+            {
+                // Wait before we check to give the server a chance.
+                Thread.Sleep(PDF_CONVERSION_CHECK_INTERVAL);
+
+                // Fetch the list the published file is located.
+                var publishedRevisionList = _sharePointWebService.GetPublishedRevisionList(revision.Document.SubmittedTo());
+
+                // Fetch the files within the list.
+                _sharePointContext.Load(publishedRevisionList.RootFolder.Files);
+                _sharePointContext.ExecuteQuery();
+
+                // Does the files list contains the converted PDF?
+                conversionComplete = publishedRevisionList.RootFolder.Files.Any(file => file.Name == pdfFileName);
+            }
+
+            // Has the conversion completed?
+            if (conversionComplete)
+            {
+                // Move current published file (non-PDF) to the original property.
+                revision.PublishedOriginalFile = revision.PublishedFile;
+
+                // Set published file to the newly made PDF file.
+                revision.PublishedFile = new CmsFile(revision.PublishedOriginalFile.Name, pdfFileType, revision.PublishedOriginalFile.Author);
+            }
+            else
+            {
+                // We've timed out!
+                throw new PdfConversionTimeoutException($"PDF conversion timed out for revision ID: {revision.Id}.");
+            }
         }
     }
 }

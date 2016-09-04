@@ -77,6 +77,13 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
         Stream DraftFileStream(Revision revision, CmsUser userPerformingAction);
 
         /// <summary>
+        /// Publishes a draft <see cref="Revision"/>.
+        /// </summary>
+        /// <param name="revision">The <see cref="Revision"/> to publish.</param>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        void DraftPublish(Revision revision, CmsUser userPerformingAction);
+
+        /// <summary>
         /// Gets the published <see cref="Revision"/> file stream.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
