@@ -5,9 +5,9 @@ using File = Nato.Cms.Domain.Models.File;
 namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
 {
     /// <summary>
-    /// Interface for a document service.
+    /// Interface for a document revision service.
     /// </summary>
-    public interface IDocumentService
+    public interface IRevisionService
     {
         /// <summary>
         /// Gets whether a draft <see cref="Revision"/> exists.
