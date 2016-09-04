@@ -19,9 +19,9 @@ using Nato.Cms.SharePoint;
 using Nato.Cms.SharePoint.ContentTypes;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using Nato.Cms.SharePoint.ContentTypes.DgwmTypes;
-using CmsFile = Nato.Cms.Domain.Models.File;
-using CmsUser = Nato.Cms.Domain.Models.User;
+using File = Nato.Cms.Domain.Models.File;
 using SharePointFile = Microsoft.SharePoint.Client.File;
+using User = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
 {
@@ -132,9 +132,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revision">The <see cref="Revision"/> to check in.</param>
         /// <param name="fileStream">The file <see cref="Stream"/> to store.</param>
         /// <param name="fileType">The <see cref="FileType"/> to store.</param>
-        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
-        /// <param name="comment">The <see cref="CmsUser"/>'s check in comment.</param>
-        public void DraftCheckIn(Revision revision, Stream fileStream, FileType fileType, CmsUser userPerformingAction, string comment)
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        /// <param name="comment">The <see cref="User"/>'s check in comment.</param>
+        public void DraftCheckIn(Revision revision, Stream fileStream, FileType fileType, User userPerformingAction, string comment)
         {
             var sharePointFile = default(SharePointFile);
 
@@ -174,8 +174,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Checks out the draft <see cref="Revision"/>.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to check out.</param>
-        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
-        public void DraftCheckOut(Revision revision, CmsUser userPerformingAction)
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        public void DraftCheckOut(Revision revision, User userPerformingAction)
         {
             // Fetch the revision draft file from SharePoint.
             var sharePointFile = GetDraftFile(revision);
@@ -199,8 +199,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Discards the check out of the draft <see cref="Revision"/>.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to discard check out.</param>
-        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
-        public void DraftCheckOutDiscard(Revision revision, CmsUser userPerformingAction)
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        public void DraftCheckOutDiscard(Revision revision, User userPerformingAction)
         {
             // Check the draft exists.
             if (DraftExists(revision))
@@ -233,8 +233,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Force discards the check out of the draft <see cref="Revision"/>.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to force discard check out.</param>
-        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
-        public void DraftCheckOutForceDiscard(Revision revision, CmsUser userPerformingAction)
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        public void DraftCheckOutForceDiscard(Revision revision, User userPerformingAction)
         {
             // Check the draft exists.
             if (DraftExists(revision))
@@ -275,13 +275,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Gets the <see cref="CmsUser"/> that currently has the draft <see cref="Revision"/> checked out.
+        /// Gets the <see cref="User"/> that currently has the draft <see cref="Revision"/> checked out.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
-        /// <returns>The <see cref="CmsUser"/> that currently has the draft <see cref="Revision"/> checked out.</returns>
-        public CmsUser DraftCheckedOutTo(Revision revision)
+        /// <returns>The <see cref="User"/> that currently has the draft <see cref="Revision"/> checked out.</returns>
+        public User DraftCheckedOutTo(Revision revision)
         {
-            var user = default(CmsUser);
+            var user = default(User);
 
             // Check the draft exists.
             if (DraftExists(revision))
@@ -300,9 +300,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Gets the draft <see cref="Revision"/> file stream.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
-        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <returns>The draft <see cref="Revision"/> file stream.</returns>
-        public Stream DraftFileStream(Revision revision, CmsUser userPerformingAction)
+        public Stream DraftFileStream(Revision revision, User userPerformingAction)
         {
             // Fetch the revision draft file from SharePoint.
             var sharePointFile = GetDraftFile(revision);
@@ -329,14 +329,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Publishes a draft <see cref="Revision"/>.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to publish.</param>
-        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
-        public void DraftPublish(Revision revision, CmsUser userPerformingAction)
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        public void DraftPublish(Revision revision, User userPerformingAction)
         {
             // Fetch the revision draft stream.
             var fileStream = DraftFileStream(revision, userPerformingAction);
 
             // Populate the revision published file.
-            revision.PublishedFile = new CmsFile(revision.DraftFile.Name, revision.DraftFile.Type, revision.DraftFile.Author);
+            revision.PublishedFile = new File(revision.DraftFile.Name, revision.DraftFile.Type, revision.DraftFile.Author);
 
             // Fetch the list to create the published file within.
             var publishedRevisionList = _sharePointWebService.GetPublishedRevisionList(revision.Document.SubmittedTo());
@@ -359,10 +359,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Gets the published <see cref="Revision"/> file stream.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
-        /// <param name="revisionFile">The revision <see cref="CmsFile"/> to lookup.</param>
-        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        /// <param name="revisionFile">The revision <see cref="File"/> to lookup.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <returns>The published <see cref="Revision"/> file stream.</returns>
-        public Stream PublishedFileStream(Revision revision, CmsFile revisionFile, CmsUser userPerformingAction)
+        public Stream PublishedFileStream(Revision revision, File revisionFile, User userPerformingAction)
         {
             // Fetch the revision published file from SharePoint.
             var sharePointFile = GetPublishedFile(revision, revisionFile);
@@ -386,11 +386,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Checks whether a <see cref="Revision"/> can be access by a <see cref="CmsUser"/> based on the security requirements.
+        /// Checks whether a <see cref="Revision"/> can be access by a <see cref="User"/> based on the security requirements.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
-        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
-        private static void CheckRevisionSecurityRequirements(Revision revision, CmsUser userPerformingAction)
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        private static void CheckRevisionSecurityRequirements(Revision revision, User userPerformingAction)
         {
             if (revision.Releasability.ContainsNation(userPerformingAction.Nationality) == false)
             {
@@ -429,12 +429,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revision">The <see cref="Revision"/> to create.</param>
         /// <param name="fileStream">The file <see cref="Stream"/> to store.</param>
         /// <param name="fileType">The <see cref="FileType"/> to store.</param>
-        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
         /// <returns>The created draft <see cref="SharePointFile"/>.</returns>
-        private SharePointFile CreateDraftFile(Revision revision, Stream fileStream, FileType fileType, CmsUser userPerformingAction)
+        private SharePointFile CreateDraftFile(Revision revision, Stream fileStream, FileType fileType, User userPerformingAction)
         {
             // Populate the revision draft file.
-            revision.DraftFile = new CmsFile(revision.DocumentNumberForRevision, fileType, userPerformingAction);
+            revision.DraftFile = new File(revision.DocumentNumberForRevision, fileType, userPerformingAction);
 
             // Fetch the list to create the draft file within.
             var draftRevisionList = _sharePointWebService.GetDraftRevisionList(revision.Document.Originator, revision.Document.SubmittedTo());
@@ -454,12 +454,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Gets whether a <see cref="CmsUser"/> can force discards the check out of the draft <see cref="Revision"/>.
+        /// Gets whether a <see cref="User"/> can force discards the check out of the draft <see cref="Revision"/>.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to force discard check out.</param>
-        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
-        /// <returns>Whether a <see cref="CmsUser"/> can force discards the check out of the draft <see cref="Revision"/>.</returns>
-        private bool CanForceDiscardCheckOut(Revision revision, CmsUser userPerformingAction)
+        /// <param name="userPerformingAction">The <see cref="User"/> performing the action.</param>
+        /// <returns>Whether a <see cref="User"/> can force discards the check out of the draft <see cref="Revision"/>.</returns>
+        private bool CanForceDiscardCheckOut(Revision revision, User userPerformingAction)
         {
             var returnValue = false;
 
@@ -497,13 +497,13 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Gets the <see cref="CmsUser"/> that has the <see cref="SharePointFile"/> checked out.
+        /// Gets the <see cref="User"/> that has the <see cref="SharePointFile"/> checked out.
         /// </summary>
         /// <param name="file">The <see cref="SharePointFile"/> to loookup.</param>
-        /// <returns>The <see cref="CmsUser"/> that has the <see cref="SharePointFile"/> checked out, or return null when checked out.</returns>
-        private CmsUser GetFileCheckedOutUser(SharePointFile file)
+        /// <returns>The <see cref="User"/> that has the <see cref="SharePointFile"/> checked out, or return null when checked out.</returns>
+        private User GetFileCheckedOutUser(SharePointFile file)
         {
-            var user = default(CmsUser);
+            var user = default(User);
 
             // Check whether the file is checked out.
             if (IsFileCheckedOut(file))
@@ -514,7 +514,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 _sharePointContext.ExecuteQuery();
 
                 // Fetch the CMS user details.
-                user = _unitOfWork.GetRepository<CmsUser>().GetByUsername(checkedOutUser.UserId.NameId);
+                user = _unitOfWork.GetRepository<User>().GetByUsername(checkedOutUser.UserId.NameId);
             }
 
             return user;
@@ -561,9 +561,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// Gets the <see cref="Revision"/> published file.
         /// </summary>
         /// <param name="revision"><see cref="Revision"/> to lookup.</param>
-        /// <param name="revisionFile">The revision <see cref="CmsFile"/> to lookup.</param>
+        /// <param name="revisionFile">The revision <see cref="File"/> to lookup.</param>
         /// <returns>The <see cref="Revision"/> published file.</returns>
-        private SharePointFile GetPublishedFile(Revision revision, CmsFile revisionFile)
+        private SharePointFile GetPublishedFile(Revision revision, File revisionFile)
         {
             // Check the revision is valid.
             if (revision == null)
@@ -704,7 +704,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 revision.PublishedOriginalFile = revision.PublishedFile;
 
                 // Set published file to the newly made PDF file.
-                revision.PublishedFile = new CmsFile(revision.PublishedOriginalFile.Name, pdfFileType, revision.PublishedOriginalFile.Author);
+                revision.PublishedFile = new File(revision.PublishedOriginalFile.Name, pdfFileType, revision.PublishedOriginalFile.Author);
             }
             else
             {
