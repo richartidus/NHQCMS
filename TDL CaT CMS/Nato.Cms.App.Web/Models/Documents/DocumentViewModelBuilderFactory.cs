@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="document">Document to get the builder for.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <returns>Builder for the provided document.</returns>
-        public IDocumentViewModelBuilder GetBuilder(Document document, IRevisionService documentRevisionService)
+        public IDocumentViewModelBuilder GetBuilder(Document document, IDocumentRevisionService documentRevisionService)
         {
             if (document is ChangeProposal)
             {

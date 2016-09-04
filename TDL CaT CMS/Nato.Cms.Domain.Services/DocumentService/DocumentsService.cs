@@ -46,7 +46,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Document revision service.
         /// </summary>
-        private readonly IRevisionService _documentRevisionService;
+        private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
         /// Document model the service is currently working on.
@@ -66,7 +66,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             ILogger logger,
             IImsHeaderLogoService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
-            IRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService)
         {
             _unitOfWork = unitOfWork;
             _logger = logger;

@@ -20,14 +20,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Document revision service.
         /// </summary>
-        private readonly IRevisionService _documentRevisionService;
+        private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentRevisioner"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
         /// <param name="documentRevisionService">Service to revision documents.</param>
-        public DocumentRevisioner(UnitOfWork unitOfWork, IRevisionService documentRevisionService)
+        public DocumentRevisioner(UnitOfWork unitOfWork, IDocumentRevisionService documentRevisionService)
         {
             _unitOfWork = unitOfWork;
             _documentRevisionService = documentRevisionService;

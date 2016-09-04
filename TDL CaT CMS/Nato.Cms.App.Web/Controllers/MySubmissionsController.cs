@@ -19,7 +19,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Document revision service.
         /// </summary>
-        private readonly IRevisionService _documentRevisionService;
+        private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
         /// Current Meeting for the group.
@@ -40,7 +40,7 @@ namespace Nato.Cms.App.Web.Controllers
         public MySubmissionsController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
             _documentRevisionService = documentRevisionService;

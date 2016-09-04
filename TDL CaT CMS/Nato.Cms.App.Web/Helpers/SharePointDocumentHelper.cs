@@ -15,7 +15,7 @@ namespace Nato.Cms.App.Web.Helpers
         /// <param name="document">The <see cref="Document"/> to lookup.</param>
         /// <param name="userToCheck">The <see cref="User"/> to check.</param>
         /// <returns>Whether the document is checked out to the user.</returns>
-        public static bool DocumentIsCheckedOutToUser(IRevisionService documentRevisionService, Document document, User userToCheck)
+        public static bool DocumentIsCheckedOutToUser(IDocumentRevisionService documentRevisionService, Document document, User userToCheck)
         {
             // Fetch the checked out user.
             var checkedOutCmsUser = documentRevisionService.DraftCheckedOutTo(document.GetLatestCreatedRevision());

@@ -32,7 +32,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Document revision service.
         /// </summary>
-        private readonly IRevisionService _documentRevisionService;
+        private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentReviewController"/> class.
@@ -45,7 +45,7 @@ namespace Nato.Cms.App.Web.Controllers
             ILogger logger,
             UnitOfWork unitOfWork,
             INotificationService notificationService,
-            IRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
             _notificationService = notificationService;

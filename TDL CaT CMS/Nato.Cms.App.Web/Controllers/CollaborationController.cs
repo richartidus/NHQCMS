@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Document revision service.
         /// </summary>
-        private readonly IRevisionService _documentRevisionService;
+        private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
         /// Document service the controller will use
@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
         public CollaborationController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IRevisionService documentRevisionService,
+            IDocumentRevisionService documentRevisionService,
             INotificationService notificationService)
             : base(logger, unitOfWork)
         {

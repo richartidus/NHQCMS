@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
     /// <summary>
     /// Implementation of for a document revision service for SharePoint.
     /// </summary>
-    public class SharePointRevisionService : IRevisionService
+    public class SharePointDocumentRevisionService : IDocumentRevisionService
     {
         /// <summary>
         /// Unit of work for interaction with the database.
@@ -56,12 +56,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly DocumentPermissionServiceFactory _documentPermissionServiceFactory;
 
         /// <summary>
-        /// Initializes a new instance of the <see cref="SharePointRevisionService"/> class.
+        /// Initializes a new instance of the <see cref="SharePointDocumentRevisionService"/> class.
         /// </summary>
         /// <param name="sharePointContext">Current SharePoint context.</param>
         /// <param name="unitOfWork">Unit of work for interaction with the database.</param>
         /// <param name="logger">Logger for logging information.</param>
-        public SharePointRevisionService(ClientContext sharePointContext, UnitOfWork unitOfWork, ILogger logger)
+        public SharePointDocumentRevisionService(ClientContext sharePointContext, UnitOfWork unitOfWork, ILogger logger)
         {
             if (sharePointContext == null)
             {

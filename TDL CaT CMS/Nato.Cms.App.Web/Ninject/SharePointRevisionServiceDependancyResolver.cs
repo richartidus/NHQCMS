@@ -8,7 +8,7 @@ using Ninject.Modules;
 namespace Nato.Cms.App.Web.Ninject
 {
     /// <summary>
-    /// Resolved dependency between <see cref="IRevisionService"/> and <see cref="SharePointRevisionService"/>.
+    /// Resolved dependency between <see cref="IDocumentRevisionService"/> and <see cref="SharePointDocumentRevisionService"/>.
     /// </summary>
     public class SharePointRevisionServiceDependancyResolver : NinjectModule
     {
@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Ninject
             var cmsContext = kernel.Get<CmsDbContext>();
             var unitOfWork = new UnitOfWork(cmsContext);
 
-            Bind<IRevisionService>().ToMethod(ninjectContext => new SharePointRevisionService(NinjectBindings.CreateContext(), unitOfWork, logger));
+            Bind<IDocumentRevisionService>().ToMethod(ninjectContext => new SharePointDocumentRevisionService(NinjectBindings.CreateContext(), unitOfWork, logger));
         }
     }
 }

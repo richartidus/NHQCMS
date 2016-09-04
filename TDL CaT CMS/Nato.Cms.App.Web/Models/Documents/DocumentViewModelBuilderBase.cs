@@ -29,7 +29,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Document revision service.
         /// </summary>
-        private IRevisionService _documentRevisionService;
+        private IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
@@ -74,7 +74,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="logger">Logger for logging information.</param>
         /// <returns>Constructed view model.</returns>
         public DocumentViewModel Build(
-            IRevisionService documentRevisionService,
+            IDocumentRevisionService documentRevisionService,
             Document document,
             CmsUser user,
             UnitOfWork unitOfWork,

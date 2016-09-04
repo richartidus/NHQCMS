@@ -19,7 +19,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         public static IDocumentWorkflow GetDocumentWorkflow(
             UnitOfWork unitOfWork,
             Document document,
-            IRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService)
         {
             var documentType = document.GetType().BaseType;
 

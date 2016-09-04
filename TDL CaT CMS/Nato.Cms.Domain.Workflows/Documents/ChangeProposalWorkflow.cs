@@ -28,7 +28,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         public ChangeProposalWorkflow(
             UnitOfWork unitOfWork,
             ChangeProposal changeProposal,
-            IRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService)
             : base(unitOfWork, changeProposal, documentRevisionService)
         {
             _changeProposal = changeProposal;

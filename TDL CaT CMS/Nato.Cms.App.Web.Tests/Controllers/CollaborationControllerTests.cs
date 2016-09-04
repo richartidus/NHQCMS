@@ -103,7 +103,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var collaborationController = new CollaborationController(
                 MockObject.Get<ILogger>(),
                 mockContext.Object,
-                MockObject.Get<IRevisionService>(),
+                MockObject.Get<IDocumentRevisionService>(),
                 MockObject.Get<INotificationService>());
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref collaborationController);

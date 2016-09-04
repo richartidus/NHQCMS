@@ -26,7 +26,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Document revision service.
         /// </summary>
-        private readonly IRevisionService _documentRevisionService;
+        private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
         /// Contains each line of the error log file contained within the root of the .zip file.
@@ -42,7 +42,7 @@ namespace Nato.Cms.App.Web.Controllers
         public MeetingFileController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
             _documentRevisionService = documentRevisionService;

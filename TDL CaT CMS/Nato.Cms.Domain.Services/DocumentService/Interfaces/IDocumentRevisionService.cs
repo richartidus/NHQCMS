@@ -7,7 +7,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.Interfaces
     /// <summary>
     /// Interface for a document revision service.
     /// </summary>
-    public interface IRevisionService
+    public interface IDocumentRevisionService
     {
         /// <summary>
         /// Gets whether a draft <see cref="Revision"/> exists.

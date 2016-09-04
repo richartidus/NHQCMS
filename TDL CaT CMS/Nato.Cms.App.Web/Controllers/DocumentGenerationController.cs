@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.Controllers
             UnitOfWork unitOfWork,
             IImsHeaderLogoService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
-            IRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
             _imsHeaderLogoService = imsHeaderLogoService;

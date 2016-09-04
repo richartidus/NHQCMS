@@ -11,13 +11,13 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <summary>
         /// Document revision service.
         /// </summary>
-        private IRevisionService _documentRevisionService;
+        private IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalDocumentViewModelBuilder"/> class.
         /// </summary>
         /// <param name="documentRevisionService">Service to revision documents.</param>
-        public ChangeProposalDocumentViewModelBuilder(IRevisionService documentRevisionService)
+        public ChangeProposalDocumentViewModelBuilder(IDocumentRevisionService documentRevisionService)
         {
             _documentRevisionService = documentRevisionService;
         }

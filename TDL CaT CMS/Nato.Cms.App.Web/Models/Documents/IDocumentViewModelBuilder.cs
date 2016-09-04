@@ -25,7 +25,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <param name="logger">Logger for logging information.</param>
         /// <returns>Constructed view model.</returns>
         DocumentViewModel Build(
-            IRevisionService documentRevisionService,
+            IDocumentRevisionService documentRevisionService,
             Document document,
             User user,
             UnitOfWork unitOfWork,

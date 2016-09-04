@@ -149,7 +149,7 @@ namespace Nato.Cms.Domain.Models.Tests
                 mockLogger.Object,
                 new Mock<IImsHeaderLogoService>().Object,
                 new Mock<IGroupLogoService>().Object,
-                new Mock<IRevisionService>().Object);
+                new Mock<IDocumentRevisionService>().Object);
 
             CollaborationService = new CollaborationService(
                 unitOfWorkMock.Object,

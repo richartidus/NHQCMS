@@ -21,7 +21,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <summary>
         /// Document revision service.
         /// </summary>
-        private readonly IRevisionService _documentRevisionService;
+        private readonly IDocumentRevisionService _documentRevisionService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="BaseDocumentWorkflow"/> class.
@@ -32,7 +32,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
         public BaseDocumentWorkflow(
             UnitOfWork unitOfWork,
             Document document,
-            IRevisionService documentRevisionService)
+            IDocumentRevisionService documentRevisionService)
         {
             UnitOfWork = unitOfWork;
             _document = document;
