@@ -792,8 +792,9 @@ namespace Nato.Cms.App.Web.Controllers
                 GetSharePointContext(),
                 UnitOfWork,
                 Logger,
-                documentPublishing);
-            documentWorkflow.Publish();
+                documentPublishing,
+                _sharePointDocumentService);
+            documentWorkflow.Publish(GetCurrentUser());
 
             var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
             notificationService.NotifyDraftPublish(documentPublishing);

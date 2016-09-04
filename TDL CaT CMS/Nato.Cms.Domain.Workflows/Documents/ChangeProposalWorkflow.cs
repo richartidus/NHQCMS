@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Linq;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Logging;
+using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Workflows.Documents
 {
@@ -20,18 +22,20 @@ namespace Nato.Cms.Domain.Workflows.Documents
         private readonly ChangeProposal m_changeProposal;
 
         /// <summary>
-        /// Creates a work flow for change proposal documents.
+        /// Initializes a new instance of the <see cref="ChangeProposalWorkflow"/> class.
         /// </summary>
         /// <param name="sharePointContext">SharePoint context to use for SharePoint operations.</param>
         /// <param name="unitOfWork">Unit of Work to use for database access.</param>
         /// <param name="logger">Logger to use for writing log messages.</param>
         /// <param name="changeProposal">The document the work flow is operating on.</param>
+        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
         public ChangeProposalWorkflow(
             ClientContext sharePointContext,
             UnitOfWork unitOfWork,
             ILogger logger,
-            ChangeProposal changeProposal)
-            : base(sharePointContext, unitOfWork, logger, changeProposal)
+            ChangeProposal changeProposal,
+            IDocumentService sharePointDocumentService)
+            : base(sharePointContext, unitOfWork, logger, changeProposal, sharePointDocumentService)
         {
             m_changeProposal = changeProposal;
         }
@@ -39,10 +43,11 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <summary>
         /// Publishes the Change Proposal and moves it to section B if it is revision 0.
         /// </summary>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
         /// <returns>The publish Change Proposal.</returns>
-        public override Revision Publish()
+        public override Revision Publish(CmsUser userPerformingAction)
         {
-            var publishedRevision = base.Publish();
+            var publishedRevision = base.Publish(userPerformingAction);
 
             if (publishedRevision.IsInitialRevision)
             {

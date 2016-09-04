@@ -178,6 +178,24 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
+        /// Gets the <see cref="List"/> that stores the published <see cref="Revision"/>s for a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group">The <see cref="Group"/> to use.</param>
+        /// <returns>The <see cref="List"/> that stores the published <see cref="Revision"/>s for a <see cref="Group"/>.</returns>
+        public List GetPublishedRevisionList(Group group)
+        {
+            string publishedRevisionListTitle = PublishedRevisionListTitle();
+
+            // Fetch the web that the published revision's group.
+            var ownerWeb = GetGroupWeb(group);
+
+            // Fetch the published revision list from the owner web.
+            _sharePointContext.Load(ownerWeb, web => web.Lists);
+            _sharePointContext.ExecuteQuery();
+            return ownerWeb.Lists.First(web => web.Title == publishedRevisionListTitle);
+        }
+
+        /// <summary>
         /// Gets the draft <see cref="Revision"/> <see cref="List"/> title.
         /// </summary>
         /// <param name="group">The <see cref="Group"/> to use.</param>
@@ -185,6 +203,15 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         public string DraftRevisionListTitle(Group group)
         {
             return $"{group.Name} Drafts";
+        }
+
+        /// <summary>
+        /// Gets the published <see cref="Revision"/> <see cref="List"/> title.
+        /// </summary>
+        /// <returns>The published <see cref="Revision"/> <see cref="List"/> title.</returns>
+        public string PublishedRevisionListTitle()
+        {
+            return $"Published Revisions";
         }
 
         /// <summary>

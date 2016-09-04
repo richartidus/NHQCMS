@@ -172,7 +172,6 @@
     <Compile Include="DocumentService\OpenXmlMetadataHandlers\XDocumentElementDictionary.cs" />
     <Compile Include="DocumentService\PaperNumberGenerator.cs" />
     <Compile Include="DocumentService\DocumentRevisioner.cs" />
-    <Compile Include="DocumentService\DocumentSharePointConnector.cs" />
     <Compile Include="DocumentService\Enums\CollaborationChangeReason.cs" />
     <Compile Include="DocumentService\Exceptions\FileExtensionErrorException.cs" />
     <Compile Include="DocumentService\Exceptions\InvalidFileTypeException.cs" />
@@ -182,7 +181,6 @@
     <Compile Include="DocumentService\TemplateCreators\PresentationCreator.cs" />
     <Compile Include="DocumentService\TemplateCreators\SpreadsheetCreator.cs" />
     <Compile Include="DocumentService\TemplateCreators\TemplateCreatorFactory.cs" />
-    <Compile Include="DocumentService\SharePointDraftCreator.cs" />
     <Compile Include="DocumentService\GenerateDocumentResult.cs" />
     <Compile Include="DocumentService\DocumentsService.cs" />
     <Compile Include="DocumentService\TemplateCreators\ChangeProposalCreator.cs" />

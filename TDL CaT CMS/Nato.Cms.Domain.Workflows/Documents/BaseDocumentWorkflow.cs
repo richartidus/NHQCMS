@@ -1,11 +1,12 @@
 ﻿using System;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Logging;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Workflows.Documents.Exceptions;
 using Nato.Cms.Domain.Models;
-using SharePointFile = Microsoft.SharePoint.Client.File;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.DocumentService.Interfaces;
+using Nato.Cms.Domain.Workflows.Documents.Exceptions;
+using Nato.Cms.Logging;
+using CmsUser = Nato.Cms.Domain.Models.User;
+
 
 namespace Nato.Cms.Domain.Workflows.Documents
 {
@@ -35,23 +36,31 @@ namespace Nato.Cms.Domain.Workflows.Documents
         protected readonly UnitOfWork UnitOfWork;
 
         /// <summary>
-        /// Creates a new instance of the base document work flow.
+        /// Service for interacting with SharePoint files.
+        /// </summary>
+        private readonly IDocumentService _sharePointDocumentService;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="BaseDocumentWorkflow"/> class.
         /// </summary>
         /// <param name="sharePointContext">SharePoint context to use for SharePoint operations.</param>
         /// <param name="unitOfWork">Unit of Work to use for database access.</param>
         /// <param name="logger">Logger to use for writing log messages.</param>
         /// <param name="document">The document the work flow is operating on.</param>
+        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
         public BaseDocumentWorkflow(
             ClientContext sharePointContext,
             UnitOfWork unitOfWork,
             ILogger logger,
-            Document document)
+            Document document,
+            IDocumentService sharePointDocumentService)
         {
             m_sharePointContext = sharePointContext;
             UnitOfWork = unitOfWork;
             m_logger = logger;
 
             m_document = document;
+            _sharePointDocumentService = sharePointDocumentService;
         }
 
         /// <summary>
@@ -64,9 +73,10 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// The published date of the draft document is then set to now.
         /// The <see cref="Revision"/> is then saved.
         /// </summary>
+        /// <param name="userPerformingAction">The <see cref="CmsUser"/> performing the action.</param>
         /// <returns>The revision that has been published.</returns>
         /// <exception cref="NoDraftDocumentException">Thrown if a draft document does not contain a revision.</exception>
-        public virtual Revision Publish()
+        public virtual Revision Publish(CmsUser userPerformingAction)
         {
             var revisionToPublish = m_document.GetUnpublishedRevision();
 
@@ -75,8 +85,7 @@ namespace Nato.Cms.Domain.Workflows.Documents
                 throw new NoDraftDocumentException("Document does not contain a draft revision.");
             }
 
-            var documentSharePointConnector = new DocumentSharePointConnector(m_sharePointContext, UnitOfWork, m_logger);
-            documentSharePointConnector.PublishDraft(revisionToPublish);
+            _sharePointDocumentService.DraftPublish(revisionToPublish, userPerformingAction);
 
             revisionToPublish.SetToApproved(DateTime.Now);
 
