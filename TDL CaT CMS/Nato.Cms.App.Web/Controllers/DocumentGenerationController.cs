@@ -48,13 +48,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Logger to write event messages to.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
-        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         public DocumentGenerationController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IImsHeaderLogoService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
-            IDocumentService sharePointDocumentService)
+            IRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
             _imsHeaderLogoService = imsHeaderLogoService;
@@ -63,7 +63,7 @@ namespace Nato.Cms.App.Web.Controllers
                 logger,
                 _imsHeaderLogoService,
                 groupLogoService,
-                sharePointDocumentService);
+                documentRevisionService);
         }
 
         /// <summary>

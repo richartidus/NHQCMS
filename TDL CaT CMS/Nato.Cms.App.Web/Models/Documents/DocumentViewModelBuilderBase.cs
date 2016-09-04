@@ -7,7 +7,6 @@ using Nato.Cms.App.Web.Models.Documents.Exceptions;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
 using Nato.Cms.Domain.Services.PermissionService;
 using Nato.Cms.Domain.Services.PermissionService.Documents;
@@ -28,9 +27,9 @@ namespace Nato.Cms.App.Web.Models.Documents
         private IDocumentPermissionService _documentPermissionService;
 
         /// <summary>
-        /// Service to interact with SharePoint documents.
+        /// Document revision service.
         /// </summary>
-        private IDocumentService _sharePointDocumentService;
+        private IRevisionService _documentRevisionService;
 
         /// <summary>
         /// Latest revision for the document or draft revision if there is no published revision.
@@ -41,11 +40,6 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Logger for logging information.
         /// </summary>
         private ILogger _logger;
-
-        /// <summary>
-        /// SharePoint context for interacting with SharePoint.
-        /// </summary>
-        private ClientContext _sharePointContext;
 
         /// <summary>
         /// Gets the name of the view that is to be used with document view model
@@ -73,26 +67,25 @@ namespace Nato.Cms.App.Web.Models.Documents
         protected Document Document { get; private set; }
 
         /// <summary>Construct the view model.</summary>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="document">Document that the view model will represent.</param>
         /// <param name="user">User retrieving the view.</param>
-        /// <param name="sharePointContext">The SharePoint context for interacting with SharePoint.</param>
         /// <param name="unitOfWork">The unit of work for interacting with the database.</param>
         /// <param name="logger">Logger for logging information.</param>
         /// <returns>Constructed view model.</returns>
         public DocumentViewModel Build(
+            IRevisionService documentRevisionService,
             Document document,
             CmsUser user,
-            ClientContext sharePointContext,
             UnitOfWork unitOfWork,
             ILogger logger)
         {
+            _documentRevisionService = documentRevisionService;
             Document = document;
             User = user;
-            _sharePointContext = sharePointContext;
             UnitOfWork = unitOfWork;
             _logger = logger;
             ViewModel = ConstructViewModel();
-            _sharePointDocumentService = new SharePointDocumentService(_sharePointContext, UnitOfWork, _logger);
 
             var permissionChecker = new PermissionChecker(
                 unitOfWork.GetRepository<GlobalPermission>(),
@@ -154,7 +147,7 @@ namespace Nato.Cms.App.Web.Models.Documents
 
             if (SharePointDraftExists() && SharePointDraftIsCheckedOut())
             {
-                var checkedOutUser = _sharePointDocumentService.DraftCheckedOutTo(Document.GetUnpublishedRevision());
+                var checkedOutUser = _documentRevisionService.DraftCheckedOutTo(Document.GetUnpublishedRevision());
                 draftViewModel.CheckedOutToCmsId = checkedOutUser.Id;
                 draftViewModel.CheckedOutTo = checkedOutUser.FullName;
             }
@@ -413,7 +406,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         {
             var viewingUserHasCheckout = false;
 
-            var userCheckedOutTo = _sharePointDocumentService.DraftCheckedOutTo(Document.GetUnpublishedRevision());
+            var userCheckedOutTo = _documentRevisionService.DraftCheckedOutTo(Document.GetUnpublishedRevision());
             if (userCheckedOutTo != null)
             {
                 viewingUserHasCheckout = userCheckedOutTo.Id == User.Id;
@@ -428,7 +421,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>True if the draft is checked out, false if it is not or if a SharePoint draft doesn't exist.</returns>
         private bool SharePointDraftIsCheckedOut()
         {
-            return _sharePointDocumentService.DraftCheckedOut(Document.GetUnpublishedRevision());
+            return _documentRevisionService.DraftCheckedOut(Document.GetUnpublishedRevision());
         }
 
         /// <summary>
@@ -437,7 +430,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// <returns>True if the file exists in SharePoint, false otherwise.</returns>
         private bool SharePointDraftExists()
         {
-            return _sharePointDocumentService.DraftExists(Document.GetUnpublishedRevision());
+            return _documentRevisionService.DraftExists(Document.GetUnpublishedRevision());
         }
 
         /// <summary>

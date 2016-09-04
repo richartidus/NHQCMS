@@ -23,9 +23,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class CollaborationController : CmsController
     {
         /// <summary>
-        /// Service for interacting with SharePoint files.
+        /// Document revision service.
         /// </summary>
-        private readonly IDocumentService _sharePointDocumentService;
+        private readonly IRevisionService _documentRevisionService;
 
         /// <summary>
         /// Document service the controller will use
@@ -37,16 +37,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Service to write log messages with.</param>
         /// <param name="unitOfWork">Primary controller repository</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <param name="notificationService">Service to use for creating notifications.</param>
-        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
         public CollaborationController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            INotificationService notificationService,
-            IDocumentService sharePointDocumentService)
+            IRevisionService documentRevisionService,
+            INotificationService notificationService)
             : base(logger, unitOfWork)
         {
-            _sharePointDocumentService = sharePointDocumentService;
+            _documentRevisionService = documentRevisionService;
             _collaborationService = new CollaborationService(unitOfWork, new CollaborationMailSender(notificationService), logger);
         }
 
@@ -398,7 +398,7 @@ namespace Nato.Cms.App.Web.Controllers
                 var document = GetRepository<Document>().Get(id);
                 if (IsRevisionCheckedOut(document.GetUnpublishedRevision()))
                 {
-                    _sharePointDocumentService.DraftCheckOutForceDiscard(document.GetUnpublishedRevision(), GetCurrentUser());
+                    _documentRevisionService.DraftCheckOutForceDiscard(document.GetUnpublishedRevision(), GetCurrentUser());
                 }
 
                 StopCollaboration(document);
@@ -560,7 +560,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             foreach (var documentCollaboration in documentCollaborations)
             {
-                var cmsUser = _sharePointDocumentService.DraftCheckedOutTo(documentCollaboration.Revision);
+                var cmsUser = _documentRevisionService.DraftCheckedOutTo(documentCollaboration.Revision);
 
                 _collaborationService.NotifyIntentionToStopCollaboration(
                     documentCollaboration,
@@ -587,7 +587,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns></returns>
         private bool IsRevisionCheckedOut(Revision revision)
         {
-            return _sharePointDocumentService.DraftCheckedOut(revision);
+            return _documentRevisionService.DraftCheckedOut(revision);
         }
     }
 }

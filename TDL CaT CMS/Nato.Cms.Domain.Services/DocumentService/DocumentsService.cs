@@ -44,9 +44,9 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Service for interacting with SharePoint files.
+        /// Document revision service.
         /// </summary>
-        private readonly IDocumentService _sharePointDocumentService;
+        private readonly IRevisionService _documentRevisionService;
 
         /// <summary>
         /// Document model the service is currently working on.
@@ -60,19 +60,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="logger">Logger this service will use</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
-        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         public DocumentsService(
             UnitOfWork unitOfWork,
             ILogger logger,
             IImsHeaderLogoService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
-            IDocumentService sharePointDocumentService)
+            IRevisionService documentRevisionService)
         {
             _unitOfWork = unitOfWork;
             _logger = logger;
             _imsHeaderLogoService = imsHeaderLogoService;
             _groupLogoService = groupLogoService;
-            _sharePointDocumentService = sharePointDocumentService;
+            _documentRevisionService = documentRevisionService;
         }
 
         /// <summary>
@@ -219,7 +219,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Paper>().Save(paper);
 
             // Create the file in SharePoint.
-            _sharePointDocumentService.DraftCheckIn(
+            _documentRevisionService.DraftCheckIn(
                 revision,
                 paperCreator.GenerateStream(),
                 GetFileTypeForTemplateType(newDocumentDetails.TemplateType),
@@ -228,7 +228,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Revision>().Save(revision);
 
             // Automatically check out to the author.
-            _sharePointDocumentService.DraftCheckOut(revision, newDocumentDetails.Author);
+            _documentRevisionService.DraftCheckOut(revision, newDocumentDetails.Author);
 
             return paper.Id;
         }
@@ -279,7 +279,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<ChangeProposal>().Save(changeProposal);
 
             // Create the file in SharePoint.
-            _sharePointDocumentService.DraftCheckIn(
+            _documentRevisionService.DraftCheckIn(
                 revision,
                 changeProposalCreator.GenerateStream(),
                 GetRepository<FileType>().GetDocx(),
@@ -288,7 +288,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Revision>().Save(revision);
 
             // Automatically check out to the author.
-            _sharePointDocumentService.DraftCheckOut(revision, changeProposalDetails.Author);
+            _documentRevisionService.DraftCheckOut(revision, changeProposalDetails.Author);
 
             return changeProposal;
         }
@@ -427,7 +427,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<ChangeProposal>().Save(changeProposal);
 
             // Create the file in SharePoint.
-            _sharePointDocumentService.DraftCheckIn(
+            _documentRevisionService.DraftCheckIn(
                 commentSheetRevision,
                 documentCreator.GenerateStream(),
                 GetRepository<FileType>().GetDocx(),
@@ -436,7 +436,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Revision>().Save(commentSheetRevision);
 
             // Automatically check out to the author.
-            _sharePointDocumentService.DraftCheckOut(commentSheetRevision, raisingUser);
+            _documentRevisionService.DraftCheckOut(commentSheetRevision, raisingUser);
 
             return commentSheet.Id;
         }
@@ -506,7 +506,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<ChangeProposalGroupBase>().Save(multiGroupBase);
 
             // Create the file in SharePoint.
-            _sharePointDocumentService.DraftCheckIn(
+            _documentRevisionService.DraftCheckIn(
                 commentSheetRevision,
                 documentCreator.GenerateStream(),
                 GetRepository<FileType>().GetDocx(),
@@ -515,7 +515,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Revision>().Save(commentSheetRevision);
 
             // Automatically check out to the author.
-            _sharePointDocumentService.DraftCheckOut(commentSheetRevision, raisingUser);
+            _documentRevisionService.DraftCheckOut(commentSheetRevision, raisingUser);
 
             return commentSheet.Id;
         }
@@ -557,7 +557,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Ac322Document>().Save(ac322Document);
 
             // Create the file in SharePoint.
-            _sharePointDocumentService.DraftCheckIn(
+            _documentRevisionService.DraftCheckIn(
                 revision,
                 paperCreator.GenerateStream(),
                 GetFileTypeForTemplateType(details.TemplateType),
@@ -566,7 +566,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Revision>().Save(revision);
 
             // Automatically check out to the author.
-            _sharePointDocumentService.DraftCheckOut(revision, details.Author);
+            _documentRevisionService.DraftCheckOut(revision, details.Author);
 
             return ac322Document;
         }
@@ -695,7 +695,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<ImstamDocument>().Save(imstamDocument);
 
             // Create the file in SharePoint.
-            _sharePointDocumentService.DraftCheckIn(
+            _documentRevisionService.DraftCheckIn(
                 revision,
                 paperCreator.GenerateStream(),
                 GetRepository<FileType>().GetDocx(),
@@ -704,7 +704,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Revision>().Save(revision);
 
             // Automatically check out to the author.
-            _sharePointDocumentService.DraftCheckOut(revision, details.Author);
+            _documentRevisionService.DraftCheckOut(revision, details.Author);
 
             return imstamDocument;
         }
@@ -745,7 +745,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             var ac322Document = ConstructAc322Extension(details, baseDocument);
 
-            var stream = _sharePointDocumentService.DraftFileStream(baseDocument.GetLatestPublishedRevision(), currentUser);
+            var stream = _documentRevisionService.DraftFileStream(baseDocument.GetLatestPublishedRevision(), currentUser);
 
             using (var transaction = repo.BeginTransaction())
             {
@@ -759,7 +759,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     repo.Save(ac322Document);
 
                     // Create the file in SharePoint.
-                    _sharePointDocumentService.DraftCheckIn(
+                    _documentRevisionService.DraftCheckIn(
                         revision,
                         stream,
                         GetRepository<FileType>().GetDocx(),
@@ -768,7 +768,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     GetRepository<Revision>().Save(revision);
 
                     // Automatically check out to the author.
-                    _sharePointDocumentService.DraftCheckOut(revision, details.Author);
+                    _documentRevisionService.DraftCheckOut(revision, details.Author);
 
                     transaction.Commit();
                     returnDocument = ac322Document;
@@ -826,7 +826,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 repo.Save(ac322Document);
 
                 // Create the file in SharePoint.
-                _sharePointDocumentService.DraftCheckIn(
+                _documentRevisionService.DraftCheckIn(
                     revision,
                     paperCreator.GenerateStream(),
                     GetRepository<FileType>().GetDocx(),
@@ -835,7 +835,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 GetRepository<Revision>().Save(revision);
 
                 // Automatically check out to the author.
-                _sharePointDocumentService.DraftCheckOut(revision, details.Author);
+                _documentRevisionService.DraftCheckOut(revision, details.Author);
 
                 transaction.Commit();
                 returnDocument = ac322Document;
@@ -963,7 +963,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<McmDocument>().Save(mcmDocument);
 
             // Create the file in SharePoint.
-            _sharePointDocumentService.DraftCheckIn(
+            _documentRevisionService.DraftCheckIn(
                 revision,
                 paperCreator.GenerateStream(),
                 GetRepository<FileType>().GetDocx(),
@@ -972,7 +972,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Revision>().Save(revision);
 
             // Automatically check out to the author.
-            _sharePointDocumentService.DraftCheckOut(revision, details.Author);
+            _documentRevisionService.DraftCheckOut(revision, details.Author);
 
             return mcmDocument;
         }
@@ -1032,7 +1032,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<ImsDocument>().Save(imsDocument);
 
             // Create the file in SharePoint.
-            _sharePointDocumentService.DraftCheckIn(
+            _documentRevisionService.DraftCheckIn(
                 revision,
                 paperCreator.GenerateStream(),
                 GetRepository<FileType>().GetDocx(),
@@ -1041,7 +1041,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Revision>().Save(revision);
 
             // Automatically check out to the author.
-            _sharePointDocumentService.DraftCheckOut(revision, details.Author);
+            _documentRevisionService.DraftCheckOut(revision, details.Author);
 
             return imsDocument;
         }
@@ -1156,7 +1156,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Nhqc3sDocument>().Save(nhqc3sDocument);
 
             // Create the file in SharePoint.
-            _sharePointDocumentService.DraftCheckIn(
+            _documentRevisionService.DraftCheckIn(
                 revision,
                 paperCreator.GenerateStream(),
                 GetFileTypeForTemplateType(details.TemplateType),
@@ -1165,7 +1165,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             GetRepository<Revision>().Save(revision);
 
             // Automatically check out to the author.
-            _sharePointDocumentService.DraftCheckOut(revision, details.Author);
+            _documentRevisionService.DraftCheckOut(revision, details.Author);
 
             return nhqc3sDocument;
         }

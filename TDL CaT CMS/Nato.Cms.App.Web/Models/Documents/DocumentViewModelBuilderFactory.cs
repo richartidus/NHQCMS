@@ -13,13 +13,13 @@ namespace Nato.Cms.App.Web.Models.Documents
         /// Creates a view builder for the supplied document
         /// </summary>
         /// <param name="document">Document to get the builder for.</param>
-        /// <param name="sharePointDocumentService">Service for interacting with SharePoint files.</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         /// <returns>Builder for the provided document.</returns>
-        public IDocumentViewModelBuilder GetBuilder(Document document, IDocumentService sharePointDocumentService)
+        public IDocumentViewModelBuilder GetBuilder(Document document, IRevisionService documentRevisionService)
         {
             if (document is ChangeProposal)
             {
-                return new ChangeProposalDocumentViewModelBuilder(sharePointDocumentService);
+                return new ChangeProposalDocumentViewModelBuilder(documentRevisionService);
             }
 
             if (document is Paper)

@@ -1,12 +1,10 @@
 ﻿using System;
 using System.Linq;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
-using Nato.Cms.Logging;
 using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Workflows.Documents
@@ -19,25 +17,21 @@ namespace Nato.Cms.Domain.Workflows.Documents
         /// <summary>
         /// The change proposal the work flow is for.
         /// </summary>
-        private readonly ChangeProposal m_changeProposal;
+        private readonly ChangeProposal _changeProposal;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ChangeProposalWorkflow"/> class.
         /// </summary>
-        /// <param name="sharePointContext">SharePoint context to use for SharePoint operations.</param>
         /// <param name="unitOfWork">Unit of Work to use for database access.</param>
-        /// <param name="logger">Logger to use for writing log messages.</param>
         /// <param name="changeProposal">The document the work flow is operating on.</param>
-        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         public ChangeProposalWorkflow(
-            ClientContext sharePointContext,
             UnitOfWork unitOfWork,
-            ILogger logger,
             ChangeProposal changeProposal,
-            IDocumentService sharePointDocumentService)
-            : base(sharePointContext, unitOfWork, logger, changeProposal, sharePointDocumentService)
+            IRevisionService documentRevisionService)
+            : base(unitOfWork, changeProposal, documentRevisionService)
         {
-            m_changeProposal = changeProposal;
+            _changeProposal = changeProposal;
         }
 
         /// <summary>
@@ -135,9 +129,9 @@ namespace Nato.Cms.Domain.Workflows.Documents
         private void MoveToSectionB(Meeting meeting)
         {
             var sectionB = UnitOfWork.GetRepository<Section>().GetSection(SectionCode.B);
-            m_changeProposal.Movements.Add(new Movement(m_changeProposal, sectionB, meeting));
+            _changeProposal.Movements.Add(new Movement(_changeProposal, sectionB, meeting));
 
-            UnitOfWork.GetRepository<ChangeProposal>().Save(m_changeProposal);
+            UnitOfWork.GetRepository<ChangeProposal>().Save(_changeProposal);
         }
     }
 }

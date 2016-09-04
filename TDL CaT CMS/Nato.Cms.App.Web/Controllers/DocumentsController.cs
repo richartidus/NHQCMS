@@ -71,9 +71,9 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly IImsHeaderLogoService _imsHeaderLogoService;
 
         /// <summary>
-        /// Service for interacting with SharePoint files.
+        /// Document revision service.
         /// </summary>
-        private readonly IDocumentService _sharePointDocumentService;
+        private readonly IRevisionService _documentRevisionService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentsController"/> class.
@@ -85,7 +85,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="notificationService">Service to use for creating notifications.</param>
         /// <param name="imsHeaderLogoService">Service to use when working with IMS header logos.</param>
         /// <param name="groupLogoService">Service to use when working with group logos.</param>
-        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         public DocumentsController(
             ILogger logger,
             UnitOfWork unitOfWork,
@@ -94,7 +94,7 @@ namespace Nato.Cms.App.Web.Controllers
             INotificationService notificationService,
             IImsHeaderLogoService imsHeaderLogoService,
             IGroupLogoService groupLogoService,
-            IDocumentService sharePointDocumentService)
+            IRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
             _mailHandler = mailHandler;
@@ -104,13 +104,13 @@ namespace Nato.Cms.App.Web.Controllers
                 Logger,
                 imsHeaderLogoService,
                 groupLogoService,
-                sharePointDocumentService);
+                documentRevisionService);
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(
                 unitOfWork,
                 PermissionChecker);
             _collaborationMailBuilder = new CollaborationMailSender(notificationService);
             _imsHeaderLogoService = imsHeaderLogoService;
-            _sharePointDocumentService = sharePointDocumentService;
+            _documentRevisionService = documentRevisionService;
         }
 
         /// <summary>
@@ -194,7 +194,7 @@ namespace Nato.Cms.App.Web.Controllers
                 }
 
                 var fileType = UnitOfWork.GetRepository<FileType>().GetFileTypeFromFileName(model.UploadedFile.FileName);
-                _sharePointDocumentService.DraftCheckIn(documentCheckingIn.Draft, model.UploadedFile.InputStream, fileType, GetCurrentUser(), model.CheckInMessage);
+                _documentRevisionService.DraftCheckIn(documentCheckingIn.Draft, model.UploadedFile.InputStream, fileType, GetCurrentUser(), model.CheckInMessage);
                 UnitOfWork.GetRepository<Revision>().Save(documentCheckingIn.Draft);
 
                 var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
@@ -258,11 +258,11 @@ namespace Nato.Cms.App.Web.Controllers
             documentPermissionService.RequireViewDocumentPermission(requestedDocument);
 
             var builderFactory = new DocumentViewModelBuilderFactory();
-            var builder = builderFactory.GetBuilder(requestedDocument, _sharePointDocumentService);
+            var builder = builderFactory.GetBuilder(requestedDocument, _documentRevisionService);
             var viewModel = builder.Build(
+                _documentRevisionService,
                 requestedDocument,
                 GetCurrentUser(),
-                GetSharePointContext(),
                 UnitOfWork,
                 Logger);
             if (requestedDocument is ImsDocument
@@ -271,7 +271,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 var model = (ImsDocumentViewModelBase)viewModel;
                 model.IsCheckedOutToUser = SharePointDocumentHelper.DocumentIsCheckedOutToUser(
-                    _sharePointDocumentService,
+                    _documentRevisionService,
                     requestedDocument,
                     GetCurrentUser());
                 result = View(builder.ViewName, model);
@@ -308,7 +308,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var currentUser = GetCurrentUser();
 
-                _sharePointDocumentService.DraftCheckOut(documentCheckingOut.GetUnpublishedRevision(), currentUser);
+                _documentRevisionService.DraftCheckOut(documentCheckingOut.GetUnpublishedRevision(), currentUser);
 
                 var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
                 notificationService.NotifyDraftCheckedOut(documentCheckingOut, currentUser);
@@ -368,7 +368,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var currentUser = GetCurrentUser();
 
-                _sharePointDocumentService.DraftCheckOutDiscard(documentDiscarding.GetUnpublishedRevision(), currentUser);
+                _documentRevisionService.DraftCheckOutDiscard(documentDiscarding.GetUnpublishedRevision(), currentUser);
 
                 var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
                 notificationService.NotifyDraftCheckOutDiscarded(documentDiscarding, currentUser);
@@ -748,11 +748,8 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var classification = GetRepository<Classification>().Get(model.ClassificationId);
                 var releasability = GetDocumentReleasabilityFromPostBackData(model.Releasability);
-                var documentRevisioner = new DocumentRevisioner(
-                    UnitOfWork,
-                    GetSharePointContext(),
-                    Logger,
-                    _sharePointDocumentService);
+
+                var documentRevisioner = new DocumentRevisioner(UnitOfWork, _documentRevisionService);
                 documentRevisioner.NewRevisionAtCurrentMeeting(documentBeingRevised, classification, releasability, GetCurrentUser());
 
                 result = RedirectToAction("Document", new { id = model.DocumentId });
@@ -790,11 +787,9 @@ namespace Nato.Cms.App.Web.Controllers
                 document => document.PublishRejectPermission);
 
             var documentWorkflow = DocumentWorkflowFactory.GetDocumentWorkflow(
-                GetSharePointContext(),
                 UnitOfWork,
-                Logger,
                 documentPublishing,
-                _sharePointDocumentService);
+                _documentRevisionService);
             documentWorkflow.Publish(GetCurrentUser());
 
             var notificationService = new NotificationService(UnitOfWork, _mailHandler, _urlService);
@@ -948,7 +943,7 @@ namespace Nato.Cms.App.Web.Controllers
                         "User does not have permission to view draft of document ID: " + id);
                 }
 
-                var documentStream = _sharePointDocumentService.DraftFileStream(revision, GetCurrentUser());
+                var documentStream = _documentRevisionService.DraftFileStream(revision, GetCurrentUser());
 
                 result = new FileStreamResult(documentStream, revision.DraftFile.Type.ContentType)
                 {
@@ -990,7 +985,7 @@ namespace Nato.Cms.App.Web.Controllers
                     revision.Document,
                     document => document.ViewPublishedRevisionPermission);
 
-                var documentStream = _sharePointDocumentService.PublishedFileStream(revision, revisionFile, GetCurrentUser());
+                var documentStream = _documentRevisionService.PublishedFileStream(revision, revisionFile, GetCurrentUser());
 
                 result = new FileStreamResult(documentStream, revisionFile.Type.ContentType)
                 {

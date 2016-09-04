@@ -24,9 +24,9 @@ namespace Nato.Cms.App.Web.Controllers
     public class MeetingFileController : CmsController
     {
         /// <summary>
-        /// Service for interacting with SharePoint files.
+        /// Document revision service.
         /// </summary>
-        private readonly IDocumentService _sharePointDocumentService;
+        private readonly IRevisionService _documentRevisionService;
 
         /// <summary>
         /// Contains each line of the error log file contained within the root of the .zip file.
@@ -38,14 +38,14 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of Work to use for working with DB data.</param>
-        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         public MeetingFileController(
             ILogger logger,
             UnitOfWork unitOfWork,
-            IDocumentService sharePointDocumentService)
+            IRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
-            _sharePointDocumentService = sharePointDocumentService;
+            _documentRevisionService = documentRevisionService;
         }
 
         /// <summary>
@@ -126,7 +126,7 @@ namespace Nato.Cms.App.Web.Controllers
                 {
                     try
                     {
-                        var documentStream = _sharePointDocumentService.PublishedFileStream(revision, revision.PublishedFile, GetCurrentUser());
+                        var documentStream = _documentRevisionService.PublishedFileStream(revision, revision.PublishedFile, GetCurrentUser());
                         var agendaLocationInZip = string.Format(
                             @"{0}\{1}",
                             revisionLocation,
@@ -153,7 +153,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         try
                         {
-                            var documentStream = _sharePointDocumentService.PublishedFileStream(revision, revision.PublishedFile, GetCurrentUser());
+                            var documentStream = _documentRevisionService.PublishedFileStream(revision, revision.PublishedFile, GetCurrentUser());
                             var agendaLocationInZip = string.Format(
                                 @"{0}\{1}",
                                 MeetingZipDirectoryStructure.SubmissionDirectory_Dcs,
@@ -197,7 +197,7 @@ namespace Nato.Cms.App.Web.Controllers
                 try
                 {
                     string directory = FileLocationHelper.DetermineDocumentType(response, currentMeeting);
-                    var documentStream = _sharePointDocumentService.PublishedFileStream(response.Revision, response.Revision.PublishedFile, GetCurrentUser());
+                    var documentStream = _documentRevisionService.PublishedFileStream(response.Revision, response.Revision.PublishedFile, GetCurrentUser());
 
                     var file = new FileStreamResult(documentStream, response.Revision.PublishedFile.Type.ContentType)
                     {
@@ -273,7 +273,7 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    var documentStream = _sharePointDocumentService.PublishedFileStream(reference.Revision, reference.Revision.PublishedFile, GetCurrentUser());
+                    var documentStream = _documentRevisionService.PublishedFileStream(reference.Revision, reference.Revision.PublishedFile, GetCurrentUser());
                     string agendaLocationInZip = string.Format(
                         @"{0}\{1}",
                         MeetingZipDirectoryStructure.ReferenceDirectory,

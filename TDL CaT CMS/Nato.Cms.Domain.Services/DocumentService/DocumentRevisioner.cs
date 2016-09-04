@@ -1,10 +1,8 @@
 ﻿using System;
-using Microsoft.SharePoint.Client;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Exceptions;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.DocumentService.Interfaces;
-using Nato.Cms.Logging;
 using CmsUser = Nato.Cms.Domain.Models.User;
 
 namespace Nato.Cms.Domain.Services.DocumentService
@@ -20,25 +18,19 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
-        /// Service for interacting with SharePoint files.
+        /// Document revision service.
         /// </summary>
-        private readonly IDocumentService _sharePointDocumentService;
+        private readonly IRevisionService _documentRevisionService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentRevisioner"/> class.
         /// </summary>
         /// <param name="unitOfWork">Unit of Work to use for data access.</param>
-        /// <param name="sharePointContext">Context to run SharePoint operations with.</param>
-        /// <param name="logger">Logger to write log messages to.</param>
-        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
-        public DocumentRevisioner(
-            UnitOfWork unitOfWork,
-            ClientContext sharePointContext,
-            ILogger logger,
-            IDocumentService sharePointDocumentService)
+        /// <param name="documentRevisionService">Service to revision documents.</param>
+        public DocumentRevisioner(UnitOfWork unitOfWork, IRevisionService documentRevisionService)
         {
             _unitOfWork = unitOfWork;
-            _sharePointDocumentService = sharePointDocumentService;
+            _documentRevisionService = documentRevisionService;
         }
 
         /// <summary>
@@ -69,14 +61,14 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     // Fetch the original published version, so that we can create a new revision draft from it.
                     var publishedRevision = document.GetLatestPublishedRevision();
                     var originalFile = publishedRevision.PublishedOriginalFile;
-                    var originalFileStream = _sharePointDocumentService.PublishedFileStream(publishedRevision, originalFile, author);
+                    var originalFileStream = _documentRevisionService.PublishedFileStream(publishedRevision, originalFile, author);
 
                     // Check in the new version using the original published contents.
-                    _sharePointDocumentService.DraftCheckIn(newRevision, originalFileStream, originalFile.Type, author, "New revision created.");
+                    _documentRevisionService.DraftCheckIn(newRevision, originalFileStream, originalFile.Type, author, "New revision created.");
                     _unitOfWork.GetRepository<Revision>().Save(newRevision);
 
                     // Automatically check out to the author.
-                    _sharePointDocumentService.DraftCheckOut(newRevision, author);
+                    _documentRevisionService.DraftCheckOut(newRevision, author);
 
                     transaction.Commit();
                 }

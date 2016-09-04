@@ -30,9 +30,9 @@ namespace Nato.Cms.App.Web.Controllers
         private readonly INotificationService _notificationService;
 
         /// <summary>
-        /// Document Service for interacting with SharePoint documents.
+        /// Document revision service.
         /// </summary>
-        private readonly IDocumentService _sharePointDocumentService;
+        private readonly IRevisionService _documentRevisionService;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="DocumentReviewController"/> class.
@@ -40,16 +40,16 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="logger">Service to write log messages with</param>
         /// <param name="unitOfWork">Primary controller repository</param>
         /// <param name="notificationService">Service to use for creating notifications</param>
-        /// <param name="sharePointDocumentService">Service to use when interacting with SharePoint files.</param>
+        /// <param name="documentRevisionService">Service to revision documents.</param>
         public DocumentReviewController(
             ILogger logger,
             UnitOfWork unitOfWork,
             INotificationService notificationService,
-            IDocumentService sharePointDocumentService)
+            IRevisionService documentRevisionService)
             : base(logger, unitOfWork)
         {
             _notificationService = notificationService;
-            _sharePointDocumentService = sharePointDocumentService;
+            _documentRevisionService = documentRevisionService;
         }
 
         /// <summary>
@@ -543,11 +543,9 @@ namespace Nato.Cms.App.Web.Controllers
             var returnModel = default(DgwmWorkflowProcessViewModel);
             var workflowProcess = GetWorkflowProcess(id);
             var documentWorkflowFactory = DocumentWorkflowFactory.GetDocumentWorkflow(
-                GetSharePointContext(),
                 UnitOfWork,
-                Logger,
                 workflowProcess.Workflow.Document,
-                _sharePointDocumentService);
+                _documentRevisionService);
 
             try
             {
@@ -628,7 +626,7 @@ namespace Nato.Cms.App.Web.Controllers
                     {
                         if (
                             !SharePointDocumentHelper.DocumentIsCheckedOutToUser(
-                                _sharePointDocumentService,
+                                _documentRevisionService,
                                 domainModel.Workflow.Document,
                                 GetCurrentUser()))
                         {
@@ -1227,7 +1225,7 @@ namespace Nato.Cms.App.Web.Controllers
         private bool DocumentCheckedOutToUser(Document document)
         {
             return SharePointDocumentHelper.DocumentIsCheckedOutToUser(
-                _sharePointDocumentService,
+                _documentRevisionService,
                 document,
                 GetCurrentUser());
         }
