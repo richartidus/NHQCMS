@@ -31,11 +31,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
     public class SharePointDocumentService : IDocumentService
     {
         /// <summary>
-        /// Current SharePoint context.
-        /// </summary>
-        private readonly ClientContext _sharePointContext;
-
-        /// <summary>
         /// Unit of work for interaction with the database.
         /// </summary>
         private readonly UnitOfWork _unitOfWork;
@@ -83,11 +78,10 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw new ArgumentNullException(nameof(logger), $"{nameof(logger)} cannot null.");
             }
 
-            _sharePointContext = sharePointContext;
             _unitOfWork = unitOfWork;
             _logger = logger;
-            _sharePointWebService = new SharePointWebService(_sharePointContext);
-            _sharePointFileHandler = new SharePointFileHandler(_sharePointContext);
+            _sharePointWebService = new SharePointWebService(sharePointContext);
+            _sharePointFileHandler = new SharePointFileHandler(sharePointContext);
 
             var permissionChecker = new PermissionChecker(_unitOfWork.GetRepository<GlobalPermission>(), _unitOfWork.GetRepository<AccountPermission>());
             _documentPermissionServiceFactory = new DocumentPermissionServiceFactory(unitOfWork, permissionChecker);
@@ -105,7 +99,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             try
             {
                 // Fetch the revision draft file from SharePoint.
-                GetDraftFile(revision);
+                GetDraftFileDetails(revision);
 
                 // Draft exist!
                 draftExists = true;
@@ -178,7 +172,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public void DraftCheckOut(Revision revision, User userPerformingAction)
         {
             // Fetch the revision draft file from SharePoint.
-            var sharePointFile = GetDraftFile(revision);
+            var sharePointFile = GetDraftFileDetails(revision);
 
             // Check the user can access the revision due to security requirements.
             CheckRevisionSecurityRequirements(revision, userPerformingAction);
@@ -191,8 +185,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             }
 
             // Check out the file.
-            sharePointFile.CheckOut();
-            _sharePointContext.ExecuteQuery();
+            _sharePointFileHandler.CheckOut(sharePointFile);
         }
 
         /// <summary>
@@ -206,7 +199,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (DraftExists(revision))
             {
                 // Fetch the revision draft file from SharePoint.
-                var sharePointFile = GetDraftFile(revision);
+                var sharePointFile = GetDraftFileDetails(revision);
 
                 // Check the user can access the revision due to security requirements.
                 CheckRevisionSecurityRequirements(revision, userPerformingAction);
@@ -225,7 +218,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 }
 
                 // Discard the check out.
-                FileCheckOutDiscard(sharePointFile);
+                _sharePointFileHandler.CheckOutDiscard(sharePointFile);
             }
         }
 
@@ -240,7 +233,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (DraftExists(revision))
             {
                 // Fetch the revision draft file from SharePoint.
-                var sharePointFile = GetDraftFile(revision);
+                var sharePointFile = GetDraftFileDetails(revision);
 
                 // Check the user can access the revision due to security requirements.
                 CheckRevisionSecurityRequirements(revision, userPerformingAction);
@@ -259,7 +252,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 }
 
                 // Discard the check out.
-                FileCheckOutDiscard(sharePointFile);
+                _sharePointFileHandler.CheckOutDiscard(sharePointFile);
             }
         }
 
@@ -287,7 +280,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             if (DraftExists(revision))
             {
                 // Fetch the revision draft file from SharePoint.
-                var sharePointFile = GetDraftFile(revision);
+                var sharePointFile = GetDraftFileDetails(revision);
 
                 // Get the user that has the file checked out.
                 user = GetFileCheckedOutUser(sharePointFile);
@@ -305,7 +298,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public Stream DraftFileStream(Revision revision, User userPerformingAction)
         {
             // Fetch the revision draft file from SharePoint.
-            var sharePointFile = GetDraftFile(revision);
+            var sharePointFile = GetDraftFileDetails(revision);
 
             // Check the user can access the revision due to security requirements.
             CheckRevisionSecurityRequirements(revision, userPerformingAction);
@@ -317,12 +310,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw new UnauthorizedAccessException("File cannot be viewed as user does not have the required permission.");
             }
 
-            // Fetch the file stream from SharePoint.
-            var streamResult = sharePointFile.OpenBinaryStream();
-            _sharePointContext.ExecuteQuery();
-
-            // Return the file stream from the result.
-            return streamResult.Value;
+            // Return the file stream.
+            return _sharePointFileHandler.GetStream(sharePointFile);
         }
 
         /// <summary>
@@ -365,7 +354,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         public Stream PublishedFileStream(Revision revision, File revisionFile, User userPerformingAction)
         {
             // Fetch the revision published file from SharePoint.
-            var sharePointFile = GetPublishedFile(revision, revisionFile);
+            var sharePointFile = GetPublishedFileDetails(revision, revisionFile);
 
             // Check the user can access the revision due to security requirements.
             CheckRevisionSecurityRequirements(revision, userPerformingAction);
@@ -377,12 +366,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 throw new UnauthorizedAccessException("File cannot be viewed as user does not have the required permission.");
             }
 
-            // Fetch the file stream from SharePoint.
-            var streamResult = sharePointFile.OpenBinaryStream();
-            _sharePointContext.ExecuteQuery();
-
-            // Return the file stream from the result.
-            return streamResult.Value;
+            // Return the file stream.
+            return _sharePointFileHandler.GetStream(sharePointFile);
         }
 
         /// <summary>
@@ -408,7 +393,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         private SharePointFile ReplaceDraftFile(Revision revision, Stream fileStream, FileType fileType)
         {
             // Try and fetch the existing file.
-            var sharePointFile = GetDraftFile(revision);
+            var sharePointFile = GetDraftFileDetails(revision);
 
             // Check the file type is expected.
             if (revision.DraftFile.Type != fileType)
@@ -441,16 +426,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
             // Create draft file witin the list and return it.
             return _sharePointFileHandler.CreateFile(draftRevisionList, fileStream, revision.DraftFile.FullFileName);
-        }
-
-        /// <summary>
-        /// Discards the check out of the <see cref="SharePointFile"/>.
-        /// </summary>
-        /// <param name="file">The <see cref="SharePointFile"/> to discard check out.</param>
-        private void FileCheckOutDiscard(SharePointFile file)
-        {
-            file.UndoCheckOut();
-            _sharePointContext.ExecuteQuery();
         }
 
         /// <summary>
@@ -487,16 +462,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Gets whether a <see cref="SharePointFile"/> is checked out.
-        /// </summary>
-        /// <param name="file">The <see cref="SharePointFile"/> to loookup.</param>
-        /// <returns>Whether a <see cref="SharePointFile"/> is checked out.</returns>
-        private bool IsFileCheckedOut(SharePointFile file)
-        {
-            return file.CheckOutType != CheckOutType.None;
-        }
-
-        /// <summary>
         /// Gets the <see cref="User"/> that has the <see cref="SharePointFile"/> checked out.
         /// </summary>
         /// <param name="file">The <see cref="SharePointFile"/> to loookup.</param>
@@ -505,15 +470,11 @@ namespace Nato.Cms.Domain.Services.DocumentService
         {
             var user = default(User);
 
-            // Check whether the file is checked out.
-            if (IsFileCheckedOut(file))
+            // Fetch the checked out user.
+            var checkedOutUser = _sharePointFileHandler.GetCheckedOutUser(file);
+            if (checkedOutUser != null)
             {
-                // Fetch the checked out user.
-                var checkedOutUser = file.CheckedOutByUser;
-                _sharePointContext.Load(checkedOutUser);
-                _sharePointContext.ExecuteQuery();
-
-                // Fetch the CMS user details.
+                // Match against the CMS user details.
                 user = _unitOfWork.GetRepository<User>().GetByUsername(checkedOutUser.UserId.NameId);
             }
 
@@ -525,7 +486,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// </summary>
         /// <param name="revision"><see cref="Revision"/> to lookup.</param>
         /// <returns>The <see cref="Revision"/> draft file.</returns>
-        private SharePointFile GetDraftFile(Revision revision)
+        private SharePointFile GetDraftFileDetails(Revision revision)
         {
             // Check the revision is valid.
             if (revision == null)
@@ -550,11 +511,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             _logger.Debug($"Generated revision draft file URL: {fileUrl}");
 
             // Fetch the revision draft file.
-            var revisionDraftFile = documentOwnerWeb.GetFileByServerRelativeUrl(fileUrl);
-            _sharePointContext.Load(revisionDraftFile);
-            _sharePointContext.ExecuteQuery();
-
-            return revisionDraftFile;
+            return _sharePointFileHandler.GetDetails(documentOwnerWeb, fileUrl);
         }
 
         /// <summary>
@@ -563,7 +520,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <param name="revision"><see cref="Revision"/> to lookup.</param>
         /// <param name="revisionFile">The revision <see cref="File"/> to lookup.</param>
         /// <returns>The <see cref="Revision"/> published file.</returns>
-        private SharePointFile GetPublishedFile(Revision revision, File revisionFile)
+        private SharePointFile GetPublishedFileDetails(Revision revision, File revisionFile)
         {
             // Check the revision is valid.
             if (revision == null)
@@ -588,11 +545,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             _logger.Debug($"Generated revision published file URL: {fileUrl}");
 
             // Fetch the revision published file.
-            var revisionPublishedFile = groupWeb.GetFileByServerRelativeUrl(fileUrl);
-            _sharePointContext.Load(revisionPublishedFile);
-            _sharePointContext.ExecuteQuery();
-
-            return revisionPublishedFile;
+            return _sharePointFileHandler.GetDetails(groupWeb, fileUrl);
         }
 
         /// <summary>
@@ -650,14 +603,8 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     throw new NotImplementedException("Document type is not implemented.");
             }
 
-            // Load the SharePoint file details.
-            _sharePointContext.Load(file);
-            _sharePointContext.ExecuteQuery();
-
             // Set the document content type as required.
-            file.ListItemAllFields["ContentTypeId"] = contentTypeId;
-            file.ListItemAllFields.Update();
-            _sharePointContext.ExecuteQuery();
+            _sharePointFileHandler.SetContentType(file, contentTypeId);
         }
 
         /// <summary>
@@ -688,10 +635,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
 
                 // Fetch the list the published file is located.
                 var publishedRevisionList = _sharePointWebService.GetPublishedRevisionList(revision.Document.SubmittedTo());
-
-                // Fetch the files within the list.
-                _sharePointContext.Load(publishedRevisionList.RootFolder.Files);
-                _sharePointContext.ExecuteQuery();
 
                 // Does the files list contains the converted PDF?
                 conversionComplete = publishedRevisionList.RootFolder.Files.Any(file => file.Name == pdfFileName);

@@ -96,6 +96,36 @@ namespace Nato.Cms.SharePoint
         }
 
         /// <summary>
+        /// Gets the <see cref="SharePointFile"/> details.
+        /// </summary>
+        /// <param name="ownerWeb">The site <see cref="Web"/> that the <see cref="SharePointFile"/> is located within.</param>
+        /// <param name="fileRelativeUrl">The relative url to the <see cref="SharePointFile"/>.</param>
+        /// <returns>The <see cref="SharePointFile"/> details.</returns>
+        public SharePointFile GetDetails(Web ownerWeb, string fileRelativeUrl)
+        {
+            var file = ownerWeb.GetFileByServerRelativeUrl(fileRelativeUrl);
+            _context.Load(file);
+            _context.ExecuteQuery();
+
+            return file;
+        }
+
+        /// <summary>
+        /// Gets a <see cref="SharePointFile"/> stream.
+        /// </summary>
+        /// <param name="file">The <see cref="SharePointFile"/> to fetch.</param>
+        /// <returns>The <see cref="SharePointFile"/> stream.</returns>
+        public Stream GetStream(SharePointFile file)
+        {
+            // Fetch the file stream from SharePoint.
+            var streamResult = file.OpenBinaryStream();
+            _context.ExecuteQuery();
+
+            // Return the file stream from the result.
+            return streamResult.Value;
+        }
+
+        /// <summary>
         /// Checks in a <see cref="SharePointFile"/>.
         /// </summary>
         /// <param name="file">The <see cref="SharePointFile"/> to check in.</param>
@@ -103,6 +133,64 @@ namespace Nato.Cms.SharePoint
         public void CheckIn(SharePointFile file, string comment)
         {
             file.CheckIn(comment, CheckinType.MajorCheckIn);
+            _context.ExecuteQuery();
+        }
+
+        /// <summary>
+        /// Checks out a <see cref="SharePointFile"/>.
+        /// </summary>
+        /// <param name="file">The <see cref="SharePointFile"/> to check out.</param>
+        public void CheckOut(SharePointFile file)
+        {
+            file.CheckOut();
+            _context.ExecuteQuery();
+        }
+
+        /// <summary>
+        /// Discards the check out of the <see cref="SharePointFile"/>.
+        /// </summary>
+        /// <param name="file">The <see cref="SharePointFile"/> to discard check out.</param>
+        public void CheckOutDiscard(SharePointFile file)
+        {
+            file.UndoCheckOut();
+            _context.ExecuteQuery();
+        }
+
+        /// <summary>
+        /// Gets the <see cref="User"/> that has the <see cref="SharePointFile"/> checked out.
+        /// </summary>
+        /// <param name="file">The <see cref="SharePointFile"/> to loookup.</param>
+        /// <returns>The <see cref="User"/> that has the <see cref="SharePointFile"/> checked out, or return null when checked out.</returns>
+        public User GetCheckedOutUser(SharePointFile file)
+        {
+            var user = default(User);
+
+            // Check whether the file is checked out.
+            if (file.CheckOutType != CheckOutType.None)
+            {
+                // Fetch the checked out user.
+                user = file.CheckedOutByUser;
+                _context.Load(user);
+                _context.ExecuteQuery();
+            }
+
+            return user;
+        }
+
+        /// <summary>
+        /// Sets the content type of a <see cref="SharePointFile"/>.
+        /// </summary>
+        /// <param name="file">The <see cref="SharePointFile"/> to update.</param>
+        /// <param name="contentTypeId">The content type identifier to use.</param>
+        public void SetContentType(SharePointFile file, string contentTypeId)
+        {
+            // Ensure the SharePoint file details are loaded.
+            _context.Load(file);
+            _context.ExecuteQuery();
+
+            // Set the content type identifier.
+            file.ListItemAllFields["ContentTypeId"] = contentTypeId;
+            file.ListItemAllFields.Update();
             _context.ExecuteQuery();
         }
     }

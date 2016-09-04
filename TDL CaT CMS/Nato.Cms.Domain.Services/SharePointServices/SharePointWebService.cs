@@ -174,6 +174,10 @@ namespace Nato.Cms.Domain.Services.SharePointServices
                 draftRevisionList = CreateDraftRevisionList(ownerWeb, draftRevisionListTitle);
             }
 
+            // Fetch the files within the list.
+            _sharePointContext.Load(draftRevisionList.RootFolder.Files);
+            _sharePointContext.ExecuteQuery();
+
             return draftRevisionList;
         }
 
@@ -192,7 +196,13 @@ namespace Nato.Cms.Domain.Services.SharePointServices
             // Fetch the published revision list from the owner web.
             _sharePointContext.Load(ownerWeb, web => web.Lists);
             _sharePointContext.ExecuteQuery();
-            return ownerWeb.Lists.First(web => web.Title == publishedRevisionListTitle);
+            var publishedRevisionList = ownerWeb.Lists.First(web => web.Title == publishedRevisionListTitle);
+
+            // Fetch the files within the list.
+            _sharePointContext.Load(publishedRevisionList.RootFolder.Files);
+            _sharePointContext.ExecuteQuery();
+
+            return publishedRevisionList;
         }
 
         /// <summary>
