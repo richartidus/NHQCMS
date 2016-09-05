@@ -30,7 +30,7 @@ namespace Nato.Cms.App.Web.Models.Documents
         public bool SharePointFileExists { get; set; }
 
         /// <summary>
-        /// Gets or sets a value indicating whether gets or sets the type of checkout the draft file has.
+        /// Gets or sets a value indicating whether the draft is checked out.
         /// </summary>
         public bool CheckedOut { get; set; }
 
