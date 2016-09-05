@@ -624,11 +624,7 @@ namespace Nato.Cms.App.Web.Controllers
                     if (currentLine.ReviewerId == currentUser.Id ||
                         (UserIsIniHub() && domainModel.Workflow.State == DgwmWorkflowState.iHubPublishing))
                     {
-                        if (
-                            !SharePointDocumentHelper.DocumentIsCheckedOutToUser(
-                                _documentRevisionService,
-                                domainModel.Workflow.Document,
-                                GetCurrentUser()))
+                        if (!DocumentCheckedOutToUser(domainModel.Workflow.Document))
                         {
                             switch (viewModel.Decision)
                             {
@@ -1224,10 +1220,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>Result of query</returns>
         private bool DocumentCheckedOutToUser(Document document)
         {
-            return SharePointDocumentHelper.DocumentIsCheckedOutToUser(
-                _documentRevisionService,
-                document,
-                GetCurrentUser());
+            var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(document.GetLatestCreatedRevision());
+
+            return checkedOutCmsUser != null && checkedOutCmsUser.Id == GetCurrentUser().Id;
         }
 
         /// <summary>

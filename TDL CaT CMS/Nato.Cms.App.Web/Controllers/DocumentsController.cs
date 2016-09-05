@@ -270,10 +270,10 @@ namespace Nato.Cms.App.Web.Controllers
                 && requestedDocument.GetUnpublishedRevision().DraftFile != null)
             {
                 var model = (ImsDocumentViewModelBase)viewModel;
-                model.IsCheckedOutToUser = SharePointDocumentHelper.DocumentIsCheckedOutToUser(
-                    _documentRevisionService,
-                    requestedDocument,
-                    GetCurrentUser());
+
+                var checkedOutCmsUser = _documentRevisionService.DraftCheckedOutTo(requestedDocument.GetLatestCreatedRevision());
+                model.IsCheckedOutToUser = checkedOutCmsUser != null && checkedOutCmsUser.Id == GetCurrentUser().Id;
+
                 result = View(builder.ViewName, model);
             }
             else
