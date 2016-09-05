@@ -341,13 +341,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Logger.Warn(
                     string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
 
-                var errorView = new ErrorAlertView
-                {
-                    Title = "Access Denied",
-                    Message = "You cannot access this document.",
-                    Description = "Access has been restricted based on your account information."
-                };
-                result = errorView.ErrorViewResult;
+                result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
             catch (RevisionNotFoundException)
             {
