@@ -225,19 +225,6 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         }
 
         /// <summary>
-        /// Gets the server relative URL for the <see cref="Web"/>.
-        /// </summary>
-        /// <param name="siteWeb">The <see cref="Web"/> to lookup.</param>
-        /// <returns>The server relative URL for the <see cref="Web"/>.</returns>
-        public string GetServerRelativeUrl(Web siteWeb)
-        {
-            _sharePointContext.Load(siteWeb, web => web.ServerRelativeUrl);
-            _sharePointContext.ExecuteQuery();
-
-            return siteWeb.ServerRelativeUrl;
-        }
-
-        /// <summary>
         /// Gets the container <see cref="Web"/> for a specific type of <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="entityType">Type of the <see cref="DocumentOwner"/> to get the container of.</param>
