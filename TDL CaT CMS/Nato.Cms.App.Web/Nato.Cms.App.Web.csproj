@@ -198,7 +198,6 @@
     <Compile Include="Filters\Authorization\RequireInCollaborationAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireIsNatoSupportStaffAttribute.cs" />
     <Compile Include="Helpers\MeetingListHelper.cs" />
-    <Compile Include="Helpers\SharePointDocumentHelper.cs" />
     <Compile Include="Controllers\ImsHeaderLogoController.cs" />
     <Compile Include="Controllers\ReviewController.cs" />
     <Compile Include="Models\Ac322ViewModel.cs" />

@@ -561,12 +561,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 revision,
                 paperCreator.GenerateStream(),
                 GetFileTypeForTemplateType(details.TemplateType),
-                details.Author,
+                details.DocumentCreator,
                 "Revision created from template.");
             GetRepository<Revision>().Save(revision);
 
             // Automatically check out to the author.
-            _documentRevisionService.DraftCheckOut(revision, details.Author);
+            _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
 
             return ac322Document;
         }
@@ -699,12 +699,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 revision,
                 paperCreator.GenerateStream(),
                 GetRepository<FileType>().GetDocx(),
-                details.Author,
+                details.DocumentCreator,
                 "Revision created from template.");
             GetRepository<Revision>().Save(revision);
 
             // Automatically check out to the author.
-            _documentRevisionService.DraftCheckOut(revision, details.Author);
+            _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
 
             return imstamDocument;
         }
@@ -763,12 +763,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                         revision,
                         stream,
                         GetRepository<FileType>().GetDocx(),
-                        details.Author,
+                        details.DocumentCreator,
                         "Revision created from template.");
                     GetRepository<Revision>().Save(revision);
 
                     // Automatically check out to the author.
-                    _documentRevisionService.DraftCheckOut(revision, details.Author);
+                    _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
 
                     transaction.Commit();
                     returnDocument = ac322Document;
@@ -830,12 +830,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                     revision,
                     paperCreator.GenerateStream(),
                     GetRepository<FileType>().GetDocx(),
-                    details.Author,
+                    details.DocumentCreator,
                     "Revision created from template.");
                 GetRepository<Revision>().Save(revision);
 
                 // Automatically check out to the author.
-                _documentRevisionService.DraftCheckOut(revision, details.Author);
+                _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
 
                 transaction.Commit();
                 returnDocument = ac322Document;
@@ -967,12 +967,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 revision,
                 paperCreator.GenerateStream(),
                 GetRepository<FileType>().GetDocx(),
-                details.Author,
+                details.DocumentCreator,
                 "Revision created from template.");
             GetRepository<Revision>().Save(revision);
 
             // Automatically check out to the author.
-            _documentRevisionService.DraftCheckOut(revision, details.Author);
+            _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
 
             return mcmDocument;
         }
@@ -1036,12 +1036,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 revision,
                 paperCreator.GenerateStream(),
                 GetRepository<FileType>().GetDocx(),
-                details.Author,
+                details.DocumentCreator,
                 "Revision created from template.");
             GetRepository<Revision>().Save(revision);
 
             // Automatically check out to the author.
-            _documentRevisionService.DraftCheckOut(revision, details.Author);
+            _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
 
             return imsDocument;
         }
@@ -1160,12 +1160,12 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 revision,
                 paperCreator.GenerateStream(),
                 GetFileTypeForTemplateType(details.TemplateType),
-                details.Author,
+                details.DocumentCreator,
                 "Revision created from template.");
             GetRepository<Revision>().Save(revision);
 
             // Automatically check out to the author.
-            _documentRevisionService.DraftCheckOut(revision, details.Author);
+            _documentRevisionService.DraftCheckOut(revision, details.DocumentCreator);
 
             return nhqc3sDocument;
         }
