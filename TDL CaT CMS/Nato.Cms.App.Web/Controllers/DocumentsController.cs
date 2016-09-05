@@ -343,7 +343,7 @@ namespace Nato.Cms.App.Web.Controllers
 
                 var errorView = new ErrorAlertView
                 {
-                    Title = "You do not have permission to access this document.",
+                    Title = "Access Denied",
                     Message = "You cannot access this document.",
                     Description = "Access has been restricted based on your account information."
                 };
@@ -400,13 +400,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Logger.Warn(
                     string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
 
-                var errorView = new ErrorAlertView
-                {
-                    Title = "You do not have permission to access this document.",
-                    Message = "You cannot access this document.",
-                    Description = "Access has been restricted based on your account information."
-                };
-                result = errorView.ErrorViewResult;
+                result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
 
             return result;
@@ -985,15 +979,8 @@ namespace Nato.Cms.App.Web.Controllers
                 Logger.Warn(
                     string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
 
-                var errorView = new ErrorAlertView
-                {
-                    Title = "You do not have permission to access this document.",
-                    Message = "You cannot access this document.",
-                    Description = "Access has been restricted based on your account information."
-                };
-                result = errorView.ErrorViewResult;
+                result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
-
 
             return result;
         }
@@ -1041,13 +1028,7 @@ namespace Nato.Cms.App.Web.Controllers
                 Logger.Warn(
                     string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
 
-                var errorView = new ErrorAlertView
-                {
-                    Title = "You do not have permission to access this document.",
-                    Message = "You cannot access this document.",
-                    Description = "Access has been restricted based on your account information."
-                };
-                result = errorView.ErrorViewResult;
+                result = GetDocumentAccessDeniedErrorView().ErrorViewResult;
             }
             catch (RevisionFileNotFoundException exception)
             {
@@ -1312,6 +1293,21 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return fileExtension.Replace(".", string.Empty);
+        }
+
+        /// <summary>
+        /// Gets an <see cref="ErrorAlertView"/> containing an error message for when a
+        /// <see cref="Domain.Models.User"/> is denied access to a document.
+        /// </summary>
+        /// <returns><see cref="ErrorAlertView"/> containing document access denied error message.</returns>
+        private ErrorAlertView GetDocumentAccessDeniedErrorView()
+        {
+            return new ErrorAlertView
+            {
+                Title = "Access Denied",
+                Message = "You cannot access this document.",
+                Description = "Access has been restricted based on your account information."
+            };
         }
     }
 }
