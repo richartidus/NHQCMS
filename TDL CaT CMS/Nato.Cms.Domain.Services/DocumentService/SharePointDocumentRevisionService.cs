@@ -330,7 +330,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Fetch the list to create the published file within.
             var publishedRevisionList = _sharePointWebService.GetPublishedRevisionList(revision.Document.SubmittedTo());
 
-            // Create published file witin the list and return it.
+            // Create published file within the list and return it.
             var sharePointFile = _sharePointFileHandler.CreateFile(publishedRevisionList, fileStream, revision.PublishedFile.FullFileName);
 
             // Check in the published file.
@@ -424,7 +424,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Fetch the list to create the draft file within.
             var draftRevisionList = _sharePointWebService.GetDraftRevisionList(revision.Document.Originator, revision.Document.SubmittedTo());
 
-            // Create draft file witin the list and return it.
+            // Create draft file within the list and return it.
             return _sharePointFileHandler.CreateFile(draftRevisionList, fileStream, revision.DraftFile.FullFileName);
         }
 
@@ -443,7 +443,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             {
                 if (revision.Document is CapabilityTeamDocument)
                 {
-                    // Check the user is assocaited group and document owner.
+                    // Check the user is associated group and document owner.
                     if (revision.Document.SubmittedTo().IsActive(userPerformingAction)
                         && revision.Document.Originator.Id == userPerformingAction.GetParticipatingEntity().Id)
                     {
@@ -464,7 +464,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         /// <summary>
         /// Gets the <see cref="User"/> that has the <see cref="SharePointFile"/> checked out.
         /// </summary>
-        /// <param name="file">The <see cref="SharePointFile"/> to loookup.</param>
+        /// <param name="file">The <see cref="SharePointFile"/> to lookup.</param>
         /// <returns>The <see cref="User"/> that has the <see cref="SharePointFile"/> checked out, or return null when checked out.</returns>
         private User GetFileCheckedOutUser(SharePointFile file)
         {
@@ -503,8 +503,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Get the document owner web where the revision draft file will be located.
             var documentOwnerWeb = _sharePointWebService.GetDocumentOwnerWeb(revision.Document.Originator);
 
-            // Generate the revision draft file url.
-            var serverRelativeUrl = _sharePointWebService.GetServerRelativeUrl(documentOwnerWeb);
+            // Generate the revision draft file URL.
             var groupDraftLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.DraftRevisionListTitle(revision.Document.SubmittedTo()));
             var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revision.DraftFile.FullFileName);
             var fileUrl = $"{documentOwnerWeb.ServerRelativeUrl}/{groupDraftLibraryUrl}/{fileNameUrl}";
@@ -537,8 +536,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             // Get the group web where the revision published file will be located.
             var groupWeb = _sharePointWebService.GetGroupWeb(revision.Document.SubmittedTo());
 
-            // Generate the revision published file url.
-            var serverRelativeUrl = _sharePointWebService.GetServerRelativeUrl(groupWeb);
+            // Generate the revision published file URL.
             var groupPublishedLibraryUrl = SharePointHelper.GetUrlOfString(_sharePointWebService.PublishedRevisionListTitle());
             var fileNameUrl = SharePointFilenameValidator.GetValidSharePointFilename(revisionFile.FullFileName);
             var fileUrl = $"{groupWeb.ServerRelativeUrl}/{groupPublishedLibraryUrl}/{fileNameUrl}";
@@ -549,7 +547,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Ensures the the correct <see cref="DocumentContentType"/> is set on the SharePoint file.
+        /// Ensures the correct <see cref="DocumentContentType"/> is set on the SharePoint file.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to use.</param>
         /// <param name="file">The <see cref="SharePointFile"/> to update.</param>
@@ -608,7 +606,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Waits until a published <see cref="Revision"/> has been converted to PDF, or timedout.
+        /// Waits until a published <see cref="Revision"/> has been converted to PDF, or timed-out.
         /// </summary>
         /// <param name="revision">The <see cref="Revision"/> to lookup.</param>
         private void VerifyPdfConversion(Revision revision)
@@ -618,20 +616,20 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var pdfFileName = $"{revision.PublishedFile.Name}.{pdfFileType.Extension}";
 
             // Time (seconds) to wait before the PDF conversion is considered to have failed.
-            const int PDF_CONVERSION_TIMEOUT = 300;
+            const int pdfConversionTimeout = 300;
 
             // Time (milliseconds) to wait before polling SharePoint to see if the PDF file exists yet.
-            const int PDF_CONVERSION_CHECK_INTERVAL = 2000;
+            const int pdfConversionCheckInterval = 2000;
 
             // Calculate when we should stop waiting for the conversion.
-            var timeoutAfter = DateTime.Now.AddSeconds(PDF_CONVERSION_TIMEOUT);
+            var timeoutAfter = DateTime.Now.AddSeconds(pdfConversionTimeout);
 
             // Keep checking whether the file has converted or until the timeout has been passed.
             var conversionComplete = false;
             while (conversionComplete == false && timeoutAfter > DateTime.Now)
             {
                 // Wait before we check to give the server a chance.
-                Thread.Sleep(PDF_CONVERSION_CHECK_INTERVAL);
+                Thread.Sleep(pdfConversionCheckInterval);
 
                 // Fetch the list the published file is located.
                 var publishedRevisionList = _sharePointWebService.GetPublishedRevisionList(revision.Document.SubmittedTo());

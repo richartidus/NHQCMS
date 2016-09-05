@@ -221,7 +221,7 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// <returns>The published <see cref="Revision"/> <see cref="List"/> title.</returns>
         public string PublishedRevisionListTitle()
         {
-            return $"Published Revisions";
+            return "Published Revisions";
         }
 
         /// <summary>
@@ -296,15 +296,15 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// <returns>The created <see cref="List"/>.</returns>
         private List CreateDraftRevisionList(Web web, string listName)
         {
-            const string DOCUMENT_REVISION_LIST_FEATURE_ID = "851133EC-6716-42B2-98C1-33C4A0A6F7E4";
-            const int DOCUMENT_REVISION_LIST_TEMPLATE_TYPE = 15001;
+            const string documentRevisionListFeatureId = "851133EC-6716-42B2-98C1-33C4A0A6F7E4";
+            const int documentRevisionListTemplateType = 15001;
 
             var listCreationInformation = new ListCreationInformation
             {
                 Title = listName,
                 Url = SharePointHelper.GetUrlOfString(listName),
-                TemplateFeatureId = Guid.Parse(DOCUMENT_REVISION_LIST_FEATURE_ID),
-                TemplateType = DOCUMENT_REVISION_LIST_TEMPLATE_TYPE
+                TemplateFeatureId = Guid.Parse(documentRevisionListFeatureId),
+                TemplateType = documentRevisionListTemplateType
             };
 
             var createdList = web.Lists.Add(listCreationInformation);

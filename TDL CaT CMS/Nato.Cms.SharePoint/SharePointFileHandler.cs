@@ -63,7 +63,7 @@ namespace Nato.Cms.SharePoint
                     case ClientErrorCodes.DocAlreadyExists:
                         throw new DocumentAlreadyExistsException(serverException);
                     default:
-                        // Don't know what this error is, rethrow it.
+                        // Don't know what this error is, re-throw it.
                         throw;
                 }
             }
@@ -99,7 +99,7 @@ namespace Nato.Cms.SharePoint
         /// Gets the <see cref="SharePointFile"/> details.
         /// </summary>
         /// <param name="ownerWeb">The site <see cref="Web"/> that the <see cref="SharePointFile"/> is located within.</param>
-        /// <param name="fileRelativeUrl">The relative url to the <see cref="SharePointFile"/>.</param>
+        /// <param name="fileRelativeUrl">The relative URL to the <see cref="SharePointFile"/>.</param>
         /// <returns>The <see cref="SharePointFile"/> details.</returns>
         public SharePointFile GetDetails(Web ownerWeb, string fileRelativeUrl)
         {
@@ -159,7 +159,7 @@ namespace Nato.Cms.SharePoint
         /// <summary>
         /// Gets the <see cref="User"/> that has the <see cref="SharePointFile"/> checked out.
         /// </summary>
-        /// <param name="file">The <see cref="SharePointFile"/> to loookup.</param>
+        /// <param name="file">The <see cref="SharePointFile"/> to lookup.</param>
         /// <returns>The <see cref="User"/> that has the <see cref="SharePointFile"/> checked out, or return null when checked out.</returns>
         public User GetCheckedOutUser(SharePointFile file)
         {
