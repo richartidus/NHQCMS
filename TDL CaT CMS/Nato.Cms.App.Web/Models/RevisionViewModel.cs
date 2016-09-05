@@ -50,7 +50,7 @@ namespace Nato.Cms.App.Web.Models
         public int RevisionNumber { get; }
 
         /// <summary>
-        /// Gets a value indicating whether the status of the draft file status.
+        /// Gets a value indicating whether the draft is checked out.
         /// </summary>
         public bool DraftCheckedOut { get; }
 
