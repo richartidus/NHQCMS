@@ -195,6 +195,7 @@
     <Compile Include="Extensions\ModelStateDictionaryExtensions.cs" />
     <Compile Include="Extensions\NatoRankTitleExtensions.cs" />
     <Compile Include="Filters\Authorization\BaseAuthorizeAttribute.cs" />
+    <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserOrGroupManagePermissionAttribute.cs" />
     <Compile Include="Filters\Authorization\RequireCurrentOrSuperUserAttribute.cs" />
     <Compile Include="Filters\UserResolver\IdResolver.cs" />
     <Compile Include="Filters\UserResolver\AccountResolver.cs" />
