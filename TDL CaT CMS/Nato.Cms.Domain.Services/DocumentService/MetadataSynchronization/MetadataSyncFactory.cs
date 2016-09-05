@@ -6,7 +6,7 @@ using File = Microsoft.SharePoint.Client.File;
 
 namespace Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization
 {
-    internal class MetadataSyncFactory
+    public class MetadataSyncFactory
     {
         /// <summary>
         /// The revision containing metadata to update.
