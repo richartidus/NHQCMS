@@ -332,13 +332,26 @@ namespace Nato.Cms.App.Web.Controllers
                     throw;
                 }
             }
-            catch (RevisionNotFoundException)
-            {
-                result = HttpNotFound("Requested document does not contain a draft revision.");
-            }
             catch (EntityNotFoundException)
             {
                 result = HttpNotFound("Requested item could not be found.");
+            }
+            catch (ReleasabilityException exception)
+            {
+                Logger.Warn(
+                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+
+                var errorView = new ErrorAlertView
+                {
+                    Title = "You do not have permission to access this document.",
+                    Message = "You cannot access this document.",
+                    Description = "Access has been restricted based on your account information."
+                };
+                result = errorView.ErrorViewResult;
+            }
+            catch (RevisionNotFoundException)
+            {
+                result = HttpNotFound("Requested document does not contain a draft revision.");
             }
 
             return result;
@@ -381,6 +394,19 @@ namespace Nato.Cms.App.Web.Controllers
             catch (EntityNotFoundException)
             {
                 result = HttpNotFound("Requested item could not be found.");
+            }
+            catch (ReleasabilityException exception)
+            {
+                Logger.Warn(
+                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+
+                var errorView = new ErrorAlertView
+                {
+                    Title = "You do not have permission to access this document.",
+                    Message = "You cannot access this document.",
+                    Description = "Access has been restricted based on your account information."
+                };
+                result = errorView.ErrorViewResult;
             }
 
             return result;
@@ -954,6 +980,20 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 result = HttpNotFound("Requested item could not be found.");
             }
+            catch (ReleasabilityException exception)
+            {
+                Logger.Warn(
+                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+
+                var errorView = new ErrorAlertView
+                {
+                    Title = "You do not have permission to access this document.",
+                    Message = "You cannot access this document.",
+                    Description = "Access has been restricted based on your account information."
+                };
+                result = errorView.ErrorViewResult;
+            }
+
 
             return result;
         }
@@ -995,6 +1035,19 @@ namespace Nato.Cms.App.Web.Controllers
             catch (EntityNotFoundException)
             {
                 result = HttpNotFound("Requested item could not be found.");
+            }
+            catch (ReleasabilityException exception)
+            {
+                Logger.Warn(
+                    string.Format("Could not open revision {0}. Releasability server error: {1}", id, exception.Message));
+
+                var errorView = new ErrorAlertView
+                {
+                    Title = "You do not have permission to access this document.",
+                    Message = "You cannot access this document.",
+                    Description = "Access has been restricted based on your account information."
+                };
+                result = errorView.ErrorViewResult;
             }
             catch (RevisionFileNotFoundException exception)
             {
