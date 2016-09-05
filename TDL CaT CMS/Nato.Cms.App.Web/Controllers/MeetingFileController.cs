@@ -31,7 +31,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <summary>
         /// Contains each line of the error log file contained within the root of the .zip file.
         /// </summary>
-        private readonly List<string> _errrorLogLines = new List<string>();
+        private readonly List<string> _errorLogLines = new List<string>();
 
         /// <summary>
         /// Initializes a new instance of the <see cref="MeetingFileController"/> class.
@@ -241,13 +241,13 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Once the <see cref="_errrorLogLines"/> has been populated, write out the
+        /// Once the <see cref="_errorLogLines"/> has been populated, write out the
         /// error .txt file to the .zip file.
         /// </summary>
         /// <param name="zipFile">To be downloaded to the user.</param>
         private void WriteOutErrors(DotNetZipWrapper zipFile)
         {
-            var errors = _errrorLogLines.ToArray();
+            var errors = _errorLogLines.ToArray();
             var documentPath = "Error log.txt";
             var memoryStream = new MemoryStream();
             var sw = new StreamWriter(memoryStream);
@@ -300,7 +300,7 @@ namespace Nato.Cms.App.Web.Controllers
         private void ErrorLogger(ZipFileErrorLogViewModel data)
         {
             var error = data.ExceptionMessage + ". Unable to add file to path " + data.Path;
-            _errrorLogLines.Add(error);
+            _errorLogLines.Add(error);
         }
 
         private void PopulateAgendaFolder(int meetingId, DotNetZipWrapper zipFile)
