@@ -93,22 +93,14 @@ namespace Nato.Cms.Domain.Workflows.Tests.Mocks
                 new List<CapabilityTeam> { GroupModels.GetValidCapabilityTeam() });
         }
 
+        /// <summary>
+        /// Creates a mock <see cref="GenericRepository{Account}"/> repository with samples.
+        /// </summary>
+        /// <returns><see cref="Mock"/> for the mocked repository.</returns>
         public static Mock<GenericRepository<Account>> MockAccountSetup()
         {
-            var accRepo = new Mock<GenericRepository<Account>>();
-            Account account = new Account
-            {
-                Group = MockCapabilityTeamSetup().Object.Get(1),
-                Role = AccountRole.GroupManager,
-                User = MockUserSetup().Object.Get(1),
-                Approved = true,
-                Status = AccountStatus.Activated
-            };
-
-            accRepo.Setup(a => a.Get(1)).Returns(account);
-            accRepo.Setup(a => a.Get(false)).Returns(new List<Account> { account });
-
-            return accRepo;
+            return RepositoryMockingHelpers.GetMockedRepositoryWithSamples<GenericRepository<Account>, Account>(
+                new List<Account> { AccountModels.GetValidAccount() });
         }
 
         /// <summary>
