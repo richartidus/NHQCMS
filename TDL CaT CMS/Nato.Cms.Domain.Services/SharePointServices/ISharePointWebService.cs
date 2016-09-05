@@ -83,12 +83,5 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         /// </summary>
         /// <returns>The published <see cref="Revision"/> <see cref="List"/> title.</returns>
         string PublishedRevisionListTitle();
-
-        /// <summary>
-        /// Gets the server relative URL for the <see cref="Web"/>.
-        /// </summary>
-        /// <param name="siteWeb">The <see cref="Web"/> to lookup.</param>
-        /// <returns>The server relative URL for the <see cref="Web"/>.</returns>
-        string GetServerRelativeUrl(Web siteWeb);
     }
 }
