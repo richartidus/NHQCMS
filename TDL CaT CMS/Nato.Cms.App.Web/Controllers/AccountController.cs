@@ -4,6 +4,7 @@ using Nato.Cms.App.Web.Filters.Authorization;
 using Nato.Cms.App.Web.Models.Accounts;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Logging;
 
@@ -24,10 +25,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="logger">Logger to write log messages to.</param>
         /// <param name="unitOfWork">Unit of work to use for data access.</param>
-        public AccountController(ILogger logger, UnitOfWork unitOfWork)
+        /// <param name="notificationService">Service to use for sending notifications.</param>
+        public AccountController(ILogger logger, UnitOfWork unitOfWork, INotificationService notificationService)
             : base(logger, unitOfWork)
         {
-            _accountService = new AccountService(unitOfWork);
+            _accountService = new AccountService(unitOfWork, notificationService);
         }
 
         /// <summary>
