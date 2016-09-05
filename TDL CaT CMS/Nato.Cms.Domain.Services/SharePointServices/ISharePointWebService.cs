@@ -36,6 +36,13 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         void AddOwnerGroup(string email);
 
         /// <summary>
+        /// Gets the <see cref="Web"/> for a <see cref="DocumentOwner"/>.
+        /// </summary>
+        /// <param name="documentOwner"><see cref="DocumentOwner"/> to get the web for.</param>
+        /// <returns>The <see cref="Web"/> for the <see cref="DocumentOwner"/>.</returns>
+        Web GetDocumentOwnerWeb(DocumentOwner documentOwner);
+
+        /// <summary>
         /// Creates a <see cref="Web"/> for the provided <see cref="DocumentOwner"/>.
         /// </summary>
         /// <param name="documentOwner">Owner to create web for.</param>
@@ -43,18 +50,39 @@ namespace Nato.Cms.Domain.Services.SharePointServices
         Web CreateDocumentOwnerWeb(DocumentOwner documentOwner);
 
         /// <summary>
-        /// Gets the <see cref="Web"/> for a <see cref="DocumentOwner"/>.
-        /// </summary>
-        /// <param name="documentOwner"><see cref="DocumentOwner"/> to get the web for.</param>
-        /// <returns>The web for the <see cref="DocumentOwner"/>.</returns>
-        Web GetDocumentOwnerWeb(DocumentOwner documentOwner);
-
-        /// <summary>
         /// Gets the <see cref="Web"/> for a <see cref="Group"/>.
         /// </summary>
         /// <param name="group"><see cref="Group"/> to get the web for.</param>
         /// <returns>The web for the <see cref="Group"/>.</returns>
         Web GetGroupWeb(Group group);
+
+        /// <summary>
+        /// Gets the <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="documentOwner">The <see cref="DocumentOwner"/> to use.</param>
+        /// <param name="group">The <see cref="Group"/> to use.</param>
+        /// <returns>The <see cref="List"/> that stores the <see cref="DocumentOwner"/>'s draft <see cref="Revision"/>s for a <see cref="Group"/>.</returns>
+        List GetDraftRevisionList(DocumentOwner documentOwner, Group group);
+
+        /// <summary>
+        /// Gets the <see cref="List"/> that stores the published <see cref="Revision"/>s for a <see cref="Group"/>.
+        /// </summary>
+        /// <param name="group">The <see cref="Group"/> to use.</param>
+        /// <returns>The <see cref="List"/> that stores the published <see cref="Revision"/>s for a <see cref="Group"/>.</returns>
+        List GetPublishedRevisionList(Group group);
+
+        /// <summary>
+        /// Gets the draft <see cref="Revision"/> <see cref="List"/> title.
+        /// </summary>
+        /// <param name="group">The <see cref="Group"/> to use.</param>
+        /// <returns>The draft <see cref="Revision"/> <see cref="List"/> title.</returns>
+        string DraftRevisionListTitle(Group group);
+
+        /// <summary>
+        /// Gets the published <see cref="Revision"/> <see cref="List"/> title.
+        /// </summary>
+        /// <returns>The published <see cref="Revision"/> <see cref="List"/> title.</returns>
+        string PublishedRevisionListTitle();
 
         /// <summary>
         /// Gets the server relative URL for the <see cref="Web"/>.
