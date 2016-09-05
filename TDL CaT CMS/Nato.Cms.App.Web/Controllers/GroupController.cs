@@ -737,82 +737,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Shows a view to confirm that the user wants to be removed from the passed group.
-        /// </summary>
-        /// <param name="id">Database ID of the <see cref="Group"/> the user is attempting to leave.</param>
-        /// <returns>View containing confirmation message.</returns>
-        [HttpGet]
-        [RequireInGroup("id")]
-        [GroupSideBar("id")]
-        public ActionResult Remove(int id)
-        {
-            var result = default(ActionResult);
-
-            var group = GetRepository<Group>().Get(id);
-
-            if (group == null)
-            {
-                result = new HttpNotFoundResult();
-            }
-            else
-            {
-                var viewModel = ConvertToRemoveGroupViewModel(group);
-                result = View("Remove", viewModel);
-            }
-
-            return result;
-        }
-
-        /// <summary>
-        /// Removes a users group account.
-        /// </summary>
-        /// <param name="model">The data passed from the remove view.</param>
-        /// <returns>Redirect to group list on success, remove page with error otherwise.</returns>
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        [RequireInGroup("id")]
-        public ActionResult Remove(RemoveGroupViewModel model)
-        {
-            var result = default(ActionResult);
-
-            if (ModelState.IsValid)
-            {
-                model = ConvertToRemoveGroupViewModel(GetRepository<Group>().Get(model.Id));
-                var currentUser = GetCurrentUser();
-
-                using (var transaction = GetRepository<Account>().BeginTransaction())
-                {
-                    try
-                    {
-                        var accountId = GetRepository<Account>().Get(
-                            account =>
-                                account.User.Id == currentUser.Id
-                                && account.Group.Id == model.Id
-                                && account.Status == AccountStatus.Activated)
-                            .Select(account => account.Id).First();
-
-                        GetRepository<Account>().Delete(accountId);
-                        transaction.Commit();
-
-                        TempData["AccountRemoved"] = model.Name;
-                        result = RedirectToAction("JoinList");
-                    }
-                    catch (Exception)
-                    {
-                        transaction.Rollback();
-                        throw;
-                    }
-                }
-            }
-            else
-            {
-                result = View("Remove", model);
-            }
-
-            return result;
-        }
-
-        /// <summary>
         /// Helper function that will log an exception and add a message to the model error for user to see
         /// </summary>
         /// <param name="exception">Exception to handle.</param>
@@ -839,17 +763,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return status;
-        }
-
-        /// <summary>
-        /// Converts a Group to a RemoveGroupViewModel.
-        /// </summary>
-        /// <param name="group">The group to convert to the remove view model.</param>
-        /// <returns>View model.</returns>
-        private RemoveGroupViewModel ConvertToRemoveGroupViewModel(Group group)
-        {
-            var viewModel = new RemoveGroupViewModel(group.Id, group.Name);
-            return viewModel;
         }
 
         /// <summary>

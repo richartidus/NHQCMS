@@ -760,7 +760,6 @@
     <Compile Include="Models\NatoAgencyViewModel.cs" />
     <Compile Include="Models\NewDocument\NewCapabilityTeamDocumentViewModel.cs" />
     <Compile Include="Models\SubHeadingViewModel.cs" />
-    <Compile Include="Models\RemoveGroupViewModel.cs" />
     <Compile Include="Models\ZipFileErrorLogViewModel.cs" />
     <Compile Include="Ninject\NotificationServiceDependancyResolver.cs" />
     <Compile Include="Ninject\UrlServiceDependencyResolver.cs" />
@@ -1137,7 +1136,6 @@
     <Content Include="Views\Group\Manage.cshtml" />
     <Content Include="Views\Group\New.cshtml" />
     <Content Include="Views\Group\Participants.cshtml" />
-    <Content Include="Views\Group\Remove.cshtml" />
     <Content Include="Views\Group\Update.cshtml" />
     <Content Include="Views\Group\_RemoveParticipantModal.cshtml" />
     <Content Include="Views\Group\_RemoveParticipantModalBody.cshtml" />
