@@ -28,7 +28,7 @@ namespace Nato.Cms.App.Web.Filters.GroupResolver
         /// </summary>
         /// <param name="resolverSource">The type of source to use to get the group.</param>
         /// <returns>Resolver for getting a group from a source object ID.</returns>
-        public IGroupResolver GetGroupSource(ResolverIdSource resolverSource)
+        public IGroupResolver GetResolver(ResolverIdSource resolverSource)
         {
             switch (resolverSource)
             {

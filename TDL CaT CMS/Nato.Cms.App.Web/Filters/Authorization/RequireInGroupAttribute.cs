@@ -54,7 +54,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             // Fetch the group resolver.
             var groupIdToResolve = FetchIdValue(filterContext, _idProperty);
             var groupResolverFactory = new GroupResolverFactory(unitOfWork);
-            var groupResolver = groupResolverFactory.GetGroupSource(_resolverIdSource);
+            var groupResolver = groupResolverFactory.GetResolver(_resolverIdSource);
 
             try
             {
