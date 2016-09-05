@@ -14,7 +14,6 @@ using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Extensions;
 using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.EntityServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.Exceptions;
@@ -31,11 +30,6 @@ namespace Nato.Cms.App.Web.Controllers
     /// </summary>
     public class GroupController : CmsController
     {
-        /// <summary>
-        /// Notification service to be used by the controller
-        /// </summary>
-        private readonly INotificationService _notificationService;
-
         /// <summary>
         /// Service for working with <see cref="SupportStaff"/> entities.
         /// </summary>
@@ -58,16 +52,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="unitOfWork">Repositories to use for data access.</param>
         /// <param name="urlService">Service to create system specific URLs.</param>
         /// <param name="mailHandler">Service for sending messages to users.</param>
-        /// <param name="notificationService">Service for providing notifications to users.</param>
         public GroupController(
             ILogger logger,
             UnitOfWork unitOfWork,
             IUrlService urlService,
-            IMailHandler mailHandler,
-            INotificationService notificationService)
+            IMailHandler mailHandler)
             : base(logger, unitOfWork)
         {
-            _notificationService = notificationService;
             _supportStaffService = new SupportStaffService(unitOfWork);
             _groupService = new GroupService(unitOfWork);
             _accessRequestWorkflowFactory = new AccessRequestWorkflowFactory(unitOfWork, urlService, mailHandler);
@@ -480,104 +471,6 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         /// <summary>
-        /// Returns a view to remove the participant from a group
-        /// </summary>
-        /// <param name="id">Id of the account associating the user with the group</param>
-        /// <returns>View to remove participant from group.</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.GroupsManage, "id", ResolverIdSource.AccountId)]
-        public PartialViewResult GetRemoveParticipantModal(int id)
-        {
-            var viewModel = default(RemoveParticipantViewModel);
-
-            try
-            {
-                var account = GetRepository<Account>().Get(id);
-                var user = account.User;
-                viewModel = new RemoveParticipantViewModel()
-                {
-                    AccountId = account.Id,
-                    UserDisplayName =
-                        string.Format("{0} {1} {2}", user.NatoRankTitle.Name, user.FirstName, user.LastName)
-                };
-            }
-            catch (EntityNotFoundException entityNotFoundException)
-            {
-                HandleRemoveParticipantExceptionHelper(
-                    entityNotFoundException,
-                    "Participant not found. They may have already been removed. Refresh the list and try again.");
-            }
-            catch (Exception exception)
-            {
-                HandleRemoveParticipantExceptionHelper(
-                    exception,
-                    "Error preparing the remove user from group modal. Please try again");
-            }
-
-            return PartialView("_RemoveParticipantModal", viewModel);
-        }
-
-        /// <summary>
-        /// Removes the participant from the group
-        /// </summary>
-        /// <param name="model">Model containing data needed to remove </param>
-        /// <returns>Result of the action</returns>
-        [HttpPost]
-        [RequireInGroupWithPermission(Permission.GroupsManage, "AccountId", ResolverIdSource.AccountId)]
-        [ValidateAntiForgeryToken]
-        public ActionResult RemoveParticipant(RemoveParticipantViewModel model)
-        {
-            ActionResult actionResult = PartialView("_RemoveParticipantModalBody", model);
-
-            try
-            {
-                var accountRepository = GetRepository<Account>();
-                var account = accountRepository.Get(model.AccountId);
-
-                using (var transaction = accountRepository.BeginTransaction())
-                {
-                    // once the delete has been actioned the properties on the account object become null. These variables store the objects temporarily so they can be used
-                    // later
-                    var group = account.Group;
-                    var user = account.User;
-
-                    accountRepository.Delete(account.Id);
-                    var notificationMessage =
-                        string.Format(
-                            "You have been removed from the group: {0}. Please contact the group manager if this has been done in error.",
-                            group.Name);
-                    _notificationService.SendNotification(
-                        user,
-                        group,
-                        Notification.Categories.Information,
-                        notificationMessage);
-                    transaction.Commit();
-                    actionResult = Json(new { success = true });
-                }
-            }
-            catch (SmtpException smtpException)
-            {
-                HandleRemoveParticipantExceptionHelper(
-                    smtpException,
-                    "Unable to send email to participant. If the problem persists contact system support.");
-            }
-            catch (EntityNotFoundException entityNotFoundException)
-            {
-                HandleRemoveParticipantExceptionHelper(
-                    entityNotFoundException,
-                    "Participant not found. They may already have been removed. Refresh the page and try again. If the problem persists please contact system support with the error reference:");
-            }
-            catch (Exception exception)
-            {
-                HandleRemoveParticipantExceptionHelper(
-                    exception,
-                    "Error when moving participant. Please contact system support with error reference:");
-            }
-
-            return actionResult;
-        }
-
-        /// <summary>
         /// Shows a list of groups that the user can request to join.
         /// </summary>
         /// <returns>View containing all groups the user can join.</returns>
@@ -734,18 +627,6 @@ namespace Nato.Cms.App.Web.Controllers
             }
 
             return result;
-        }
-
-        /// <summary>
-        /// Helper function that will log an exception and add a message to the model error for user to see
-        /// </summary>
-        /// <param name="exception">Exception to handle.</param>
-        /// <param name="userMessage">Message to include within model errors.</param>
-        private void HandleRemoveParticipantExceptionHelper(Exception exception, string userMessage)
-        {
-            var errorId = Logger.LogUnhandledException(exception);
-            var modelErrorMessage = string.Format("{0} {1}", userMessage, errorId);
-            ModelState.AddModelError(string.Empty, modelErrorMessage);
         }
 
         /// <summary>
