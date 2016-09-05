@@ -1,5 +1,4 @@
 ﻿using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Filters.UserResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
