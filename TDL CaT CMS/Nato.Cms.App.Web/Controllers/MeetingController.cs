@@ -190,10 +190,13 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>converted entity</returns>
         protected override Meeting ConvertToDomainModel(MeetingViewModel model)
         {
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
             model.Start = model.Start.ChangeKindToUTC();
             model.End = model.End.ChangeKindToUTC();
             var group = GetRepository<Group>().Get(model.GroupId);
-            var releasability = GetRepository<Releasability>().Get(model.ReleasabilityId);
+            var releasability = releasabilityMembersHelper.DetermineReleasabilityFromViewModel(
+                model.ReleasabilityId,
+                model.OriginatorsChoice.Members);
 
             var newMeeting = new Meeting(model.Number, model.Start, model.End, group, model.Id)
             {
@@ -475,6 +478,8 @@ namespace Nato.Cms.App.Web.Controllers
                     : MeetingStatus.Closed;
                 try
                 {
+                    var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
+
                     var meetingToUpdate = GetRepository<Meeting>().Get(model.Id);
 
                     var meeting = new Meeting(
@@ -505,7 +510,7 @@ namespace Nato.Cms.App.Web.Controllers
                         : null;
                     meetingToUpdate.Location = model.Location;
                     meetingToUpdate.Number = model.Number;
-                    meetingToUpdate.Releasability = UnitOfWork.GetRepository<Releasability>().Get(model.ReleasabilityId);
+                    meetingToUpdate.Releasability = releasabilityMembersHelper.DetermineReleasabilityFromViewModel(model.ReleasabilityId, model.OriginatorsChoice.Members);
 
                     GetRepository<Meeting>().Save(meetingToUpdate);
                     if (meetingToUpdate.Status == MeetingStatus.Planned || !(meetingToUpdate.Group is CapabilityTeam))

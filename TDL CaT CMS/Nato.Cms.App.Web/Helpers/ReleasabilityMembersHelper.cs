@@ -5,6 +5,7 @@ using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Releasabilities;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Repositories.Extensions;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -136,6 +137,30 @@ namespace Nato.Cms.App.Web.Helpers
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Determines and sets the models releasability if required.
+        /// </summary>
+        /// <param name="releasabilityId">Data store ID of the selected releasability.</param>
+        /// <param name="members">View model of <see cref="Community"/> and <see cref="Nation"/> that were selected.</param>
+        /// <returns>The releasability for the passed model.</returns>
+        public Releasability DetermineReleasabilityFromViewModel(int releasabilityId, ReleasabilityMembersViewModel members)
+        {
+            // Get the provided releasability.
+            var releasability = _releasabilityRepository.Get(releasabilityId);
+
+            // Check if the provided releasability was Originators Choice. If it was create and use a generated
+            // Originators Choice releasability instead.
+            if (releasability.Id == _releasabilityRepository.GetOriginatorsChoice().Id)
+            {
+                var generatedOriginatorsChoiceReleasability =
+                    ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(members);
+                _releasabilityRepository.Save(generatedOriginatorsChoiceReleasability);
+                releasability = generatedOriginatorsChoiceReleasability;
+            }
+
+            return releasability;
         }
 
         /// <summary>
