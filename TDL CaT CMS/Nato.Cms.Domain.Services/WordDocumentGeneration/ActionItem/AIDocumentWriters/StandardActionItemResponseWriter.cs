@@ -5,12 +5,10 @@ using System.Xml.Linq;
 using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
 using Nato.Cms.Common.WordAutomation.Xml.OpenXml.Wordprocessing;
-using Nato.Cms.Domain.Repositories;
-using Nato.Cms.Domain.Services.DocumentService;
-using Nato.Cms.Domain.Services.UserService;
-using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Repositories;
+using Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentWriters
 {
@@ -23,8 +21,6 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
         private readonly XDocument m_aiReport;
 
         private User m_currentUser;
-
-        private DocumentSharePointConnector m_sharePoint;
 
         private WordprocessingDocumentFacade m_wordDocument;
 
@@ -77,12 +73,10 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.ActionItem.AIDocumentW
             IEnumerable<XElement> responses,
             UnitOfWork unitOfWork,
             WordprocessingDocumentFacade wordDocument,
-            DocumentSharePointConnector sharePoint,
             User currentUser,
             bool withLinks = false)
         {
             m_wordDocument = wordDocument;
-            m_sharePoint = sharePoint;
             m_currentUser = currentUser;
 
             var result = new List<Paragraph>();

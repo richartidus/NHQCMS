@@ -13,9 +13,8 @@ namespace Nato.Cms.App.Web.Models.MySubmissions
         /// </summary>
         /// <param name="paper">Paper that the view model represents.</param>
         /// <param name="checkedOutTo">User that the document is checked out to.</param>
-        /// <param name="fileStatus">File status </param>
-        public MySubmissionsPaperViewModel(Paper paper, User checkedOutTo, DraftSharePointFileStatus fileStatus)
-            : base(checkedOutTo, fileStatus)
+        public MySubmissionsPaperViewModel(Paper paper, User checkedOutTo)
+            : base(checkedOutTo)
         {
             Paper = paper;
         }

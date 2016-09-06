@@ -13,23 +13,31 @@
 
     <tbody>
 
-    @foreach (var viewModel in Model)
-    {
-        foreach (var revision in viewModel.ChangeProposal.Revisions)
+        @foreach (var viewModel in Model)
         {
-            if (revision.Status == RevisionStatus.Draft)
+            foreach (var revision in viewModel.ChangeProposal.Revisions)
             {
-                <tr>
-                    <td>
-                        @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
-                    </td>
-                    <td>@revision.Document.Title</td>
-                    <td>@viewModel.ChangeProposal.ConfigurationItem.Name</td>
-                    <td>@viewModel.CheckedOutStatus</td>
-                </tr>
+                if (revision.Status == RevisionStatus.Draft)
+                {
+                    <tr>
+                        <td>
+                            @Html.ActionLink(revision.DocumentNumberForRevision, "Document", "Documents", new { id = revision.Document.Id }, null)
+                        </td>
+                        <td>@revision.Document.Title</td>
+                        <td>@viewModel.ChangeProposal.ConfigurationItem.Name</td>
+
+                        @if (viewModel.CheckedOutTo == null)
+                        {
+                            <td>Checked In</td>
+                        }
+                        else
+                        {
+                            <td>Checked Out To @Html.ActionLink(viewModel.CheckedOutTo.FullName, "Details", "User", new { id = viewModel.CheckedOutTo.Id }, null)</td>
+                        }
+                    </tr>
+                }
             }
         }
-    }
 
     </tbody>
 </table>

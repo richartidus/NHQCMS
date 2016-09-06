@@ -2,32 +2,23 @@
 using System.IO;
 using System.Linq;
 using System.Threading;
-using System.Web;
 using Microsoft.SharePoint.Client;
-using Nato.Cms.Logging;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Extensions;
 using Nato.Cms.Domain.Services.DocumentService.Exceptions;
-using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.PermissionService;
-using Nato.Cms.Domain.Services.PermissionService.Documents;
-using Nato.Cms.Domain.Services.PermissionService.Exceptions;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Enums;
+using Nato.Cms.Domain.Services.SharePointServices;
+using Nato.Cms.Logging;
 using Nato.Cms.SharePoint;
+using Nato.Cms.SharePoint.Exceptions;
 using File = Nato.Cms.Domain.Models.File;
 using Group = Nato.Cms.Domain.Models.Group;
 using SharePointFile = Microsoft.SharePoint.Client.File;
-using Nato.Cms.Domain.Models.Extensions;
-using Nato.Cms.Domain.Services.SharePointServices;
-using CmsUser = Nato.Cms.Domain.Models.User;
 
-namespace Nato.Cms.Domain.Services.DocumentService
+namespace DocumentMigrationTool.SharePointHelpers
 {
-    /// <summary>
-    /// Class for working with SharePoint documents related to a document within the CMS database.
-    /// </summary>
-    public class DocumentSharePointConnector
+    class DocumentSharePointConnector
     {
         /// <summary>
         /// Name of the SP site which contains group sub sites.
@@ -196,146 +187,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
         }
 
         /// <summary>
-        /// Gets the files from the specified list
-        /// </summary>
-        /// <param name="documentOwnerWeb">SharePoint web containing the library</param>
-        /// <param name="libraryUrl">The url of the library</param>
-        /// <returns></returns>
-        private FileCollection GetFilesFromLibraryList(Web documentOwnerWeb, string libraryUrl)
-        {
-            var libraryList =
-                documentOwnerWeb.GetList(
-                    string.Format(
-                        "{0}/{1}",
-                        documentOwnerWeb.ServerRelativeUrl,
-                        libraryUrl));
-
-            m_context.Load(libraryList, list => list.RootFolder.Files);
-            m_context.ExecuteQuery();
-
-            return libraryList.RootFolder.Files;
-        }
-
-        public void DraftDiscardCheckOut(Document document, CmsUser userDiscarding)
-        {
-            var revision = GetDraftRevision(document);
-            var file = GetDraftRevisionFile(revision);
-
-            m_context.Load(file);
-            m_context.ExecuteQuery();
-            m_logger.Trace("Discarding checkout on file: " + file.ServerRelativeUrl);
-
-            if (!FileIsCheckedOutToUser(file, userDiscarding))
-            {
-                throw new UnauthorizedAccessException(
-                    "File is not checked out to the user attempting to discard the check out.");
-            }
-
-            file.UndoCheckOut();
-            m_context.ExecuteQuery();
-        }
-
-        private bool IsCollaboratorOriginator(Revision revision, CmsUser User)
-        {
-            var returnValue = false;
-            if (revision.ActiveCollaboration != null)
-            {
-                if (revision.Document is CapabilityTeamDocument)
-                {
-                    if (revision.Document.SubmittedTo().IsActive(User)
-                        && User.GetParticipatingEntity().Id == revision.Document.Originator.Id)
-                    {
-                        returnValue = true;
-                    }
-                }
-                else if (revision.Document is ImsDocument)
-                {
-                    var imsDocument = revision.Document as ImsDocument;
-                    returnValue = imsDocument.OriginatingUser.Equals(User);
-                }
-            }
-
-            return returnValue;
-        }
-
-        /// <summary>
-        /// Disgard the checkout without, discarding any changes made by others
-        /// </summary>
-        /// <param name="document"></param>
-        /// <param name="discardingUser"></param>
-        public void ForceDiscardCheckout(Document document, CmsUser discardingUser)
-        {
-            var revision = GetDraftRevision(document);
-            var file = GetDraftRevisionFile(revision);
-
-            m_context.Load(file);
-            m_context.ExecuteQuery();
-            m_logger.Trace("Discarding checkout on file: " + file.ServerRelativeUrl);
-
-            if (!IsCollaboratorOriginator(revision, discardingUser))
-            {
-                throw new UnauthorizedAccessException("User is not a collaboration originator.");
-            }
-
-            file.UndoCheckOut();
-            m_context.ExecuteQuery();
-        }
-
-        private bool FileIsCheckedOutToUser(SharePointFile file, CmsUser user)
-        {
-            var checkedOutToUser = false;
-
-            var checkedOutToSpUser = file.CheckedOutByUser;
-            m_context.Load(checkedOutToSpUser, spUser => spUser.UserId);
-            m_context.ExecuteQuery();
-
-            if (string.Equals(
-                checkedOutToSpUser.UserId.NameId,
-                user.Email,
-                StringComparison.CurrentCultureIgnoreCase))
-            {
-                checkedOutToUser = true;
-            }
-
-            return checkedOutToUser;
-        }
-
-        private Revision GetDraftRevision(Document document)
-        {
-            var revision = document.GetUnpublishedRevision();
-
-            if (revision == null)
-            {
-                throw new RevisionNotFoundException("No draft revision.");
-            }
-
-            return revision;
-        }
-
-        /// <summary>
-        /// Checks out a draft to a user.
-        /// </summary>
-        /// <param name="document">The document containing the draft to check out.</param>
-        /// <param name="user">The user to check the draft out to.</param>
-        public void DraftCheckOut(Document document, CmsUser user)
-        {
-            var revision = GetDraftRevision(document);
-
-            var documentPermissionFactory = new DocumentPermissionServiceFactory(
-                m_unitOfWork,
-                m_permissionChecker);
-            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(document, user);
-
-            if (!documentPermissionService.CanEditDraft(document))
-            {
-                throw new UnauthorizedAccessException(
-                    "User does not have the correct permissions to check out the draft.");
-            }
-
-            DraftCheckOut(revision);
-        }
-
-        /// <summary>
         /// Gets the draft SharePoint file of a published/draft revision.
         /// </summary>
         /// <param name="revision">The revision to find the draft file of.</param>
@@ -397,230 +248,6 @@ namespace Nato.Cms.Domain.Services.DocumentService
             return file;
         }
 
-        private void DraftCheckOut(Revision draftRevision)
-        {
-            var file = GetDraftRevisionFile(draftRevision);
-            file.CheckOut();
-            m_context.ExecuteQuery();
-        }
-
-        /// <summary>
-        /// Gets the file extension from a file name.
-        /// </summary>
-        /// <param name="fileName">File name or path containing the extension to extract.</param>
-        /// <returns>File extension with the dot removed.</returns>
-        public static string GetFileExtension(string fileName)
-        {
-            var fileExtension = Path.GetExtension(fileName);
-
-            if (fileExtension == null)
-            {
-                throw new FileExtensionErrorException(
-                    string.Format("Could not get extension from string '{0}'.", fileName));
-            }
-
-            return fileExtension.Replace(".", string.Empty);
-        }
-
-        /// <summary>
-        /// Checks in a draft document to SharePoint.
-        /// </summary>
-        /// <param name="draftRevision">The CMS DB draft revision to check in for.</param>
-        /// <param name="postedFile">The submitted file to check in.</param>
-        /// <param name="checkInComment">Comment to check the file in with.</param>
-        /// <param name="author">The user performing the check in.</param>
-        public void CheckInDraft(
-            Revision draftRevision,
-            HttpPostedFileBase postedFile,
-            string checkInComment,
-            CmsUser author)
-        {
-            var fileType = m_unitOfWork.GetRepository<FileType>()
-                .GetFileTypeFromFileName(postedFile.FileName);
-
-            CheckInDraft(draftRevision, fileType, postedFile.InputStream, checkInComment, author);
-        }
-
-        /// <summary>
-        /// Checks in a draft document to SharePoint.
-        /// </summary>
-        /// <param name="draftRevision">The CMS DB draft revision to check in for.</param>
-        /// <param name="fileType">The type of file to be check in.</param>
-        /// <param name="fileStream">The stream containing the files contents.</param>
-        /// <param name="checkInComment">Comment to check the file in with.</param>
-        /// <param name="author">The user performing the check in.</param>
-        public void CheckInDraft(
-            Revision draftRevision,
-            FileType fileType,
-            Stream fileStream,
-            string checkInComment,
-            CmsUser author)
-        {
-            try
-            {
-                var existingSpFile = GetDraftRevisionFile(draftRevision);
-                m_context.Load(existingSpFile, file => file.Name);
-                m_context.ExecuteQuery();
-
-                CheckInExistingDraftFile(existingSpFile, draftRevision, fileStream, checkInComment);
-            }
-            catch (RevisionFileNotFoundException)
-            {
-                CheckInDraftAndCreateFileModel(draftRevision, fileType, fileStream, checkInComment, author);
-            }
-            catch (ServerException exception)
-            {
-                if (exception.ServerErrorCode == SharePointErrorCode.DirectoryNotFound
-                    || exception.ServerErrorCode == SharePointErrorCode.FileNotFound)
-                {
-                    CheckInDraftAndCreateFileModel(draftRevision, fileType, fileStream, checkInComment, author);
-                }
-                else
-                {
-                    throw;
-                }
-            }
-        }
-
-        /// <summary>
-        /// Checks in a draft and creates the File object within the CMS database.
-        /// </summary>
-        /// <param name="draftRevision">Revision the check in is for.</param>
-        /// <param name="fileType">The file type being checked in.</param>
-        /// <param name="fileStream">The stream of the file to check in.</param>
-        /// <param name="checkInComment">Comment to check in with.</param>
-        /// <param name="author">User performing the check in.</param>
-        private void CheckInDraftAndCreateFileModel(
-            Revision draftRevision,
-            FileType fileType,
-            Stream fileStream,
-            string checkInComment,
-            CmsUser author)
-        {
-            CheckInNewDraftFile(draftRevision, fileStream, fileType, checkInComment);
-            var cmsFile = new File(draftRevision.DocumentNumberForRevision, fileType, author);
-            draftRevision.DraftFile = cmsFile;
-            m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
-        }
-
-        private void CheckInNewDraftFile(
-            Revision draftRevision,
-            Stream fileStream,
-            FileType fileType,
-            string checkInComment)
-        {
-            var sharePointDraftCreator = new SharePointDraftCreator(m_context, m_logger);
-            sharePointDraftCreator.SaveDraftAndCheckIn(checkInComment, draftRevision, fileStream, fileType);
-        }
-
-        private void CheckInExistingDraftFile(
-            SharePointFile file,
-            Revision draftRevision,
-            Stream fileStream,
-            string checkInComment)
-        {
-            // Need to take Stream to a type of stream that can be edited so OpenXML can be changed.
-            var editableStream = new MemoryStream((int)fileStream.Length);
-            fileStream.CopyTo(editableStream);
-            fileStream.Dispose();
-
-            using (var transaction = m_unitOfWork.GetRepository<Revision>().BeginTransaction())
-            {
-                try
-                {
-                    editableStream.Position = 0;
-                    var fileSaveInformation = new FileSaveBinaryInformation { ContentStream = editableStream };
-                    file.SaveBinary(fileSaveInformation);
-                    file.Context.ExecuteQuery();
-
-                    try
-                    {
-                        var metadataSyncFactory = new MetadataSyncFactory(draftRevision, file);
-                        var metadataSync = metadataSyncFactory.GetMetadataSyncForDocumentType();
-                        metadataSync.Sync();
-                    }
-                    catch (MetadataSyncException)
-                    {
-                    }
-
-                    m_context.ExecuteQuery();
-                    m_unitOfWork.GetRepository<Revision>().Save(draftRevision);
-
-                    m_context.Load(file, f => f.CheckOutType);
-                    m_context.ExecuteQuery();
-                    if (file.CheckOutType != CheckOutType.None)
-                    {
-                        file.CheckIn(checkInComment, CheckinType.MinorCheckIn);
-                    }
-
-                    m_context.ExecuteQuery();
-
-                    transaction.Commit();
-                }
-                catch (Exception)
-                {
-                    transaction.Rollback();
-                    throw;
-                }
-            }
-        }
-
-        public Stream GetDraftStream(Revision draftRevision, CmsUser userRequesting)
-        {
-            var documentPermissionFactory = new DocumentPermissionServiceFactory(
-                m_unitOfWork,
-                m_permissionChecker);
-            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(draftRevision.Document, userRequesting);
-            documentPermissionService.CanViewDraft(draftRevision.Document);
-
-            var file = GetDraftRevisionFile(draftRevision);
-
-            var streamResult = file.OpenBinaryStream();
-            m_context.ExecuteQuery();
-
-            return streamResult.Value;
-        }
-
-        /// <summary>
-        /// Given a document revision, return the document from SharePoint.
-        /// </summary>
-        /// <param name="revision">The revision to get from SharePoint.</param>
-        /// <param name="userRequesting">The user requesting the file.</param>
-        /// <returns>The file requested from SharePoint.</returns>
-        /// <exception cref="RevisionFileNotFoundException">File does not exist in SharePoint.</exception>
-        /// <exception cref="BasePermissionException">Thrown if requesting user does not have permission to access the file.</exception>
-        public Stream GetRevisionStream(Revision revision, File revisionFile, CmsUser userRequesting)
-        {
-            var documentPermissionFactory = new DocumentPermissionServiceFactory(
-                m_unitOfWork,
-                m_permissionChecker);
-            var documentPermissionService = documentPermissionFactory.GetServiceForDocument(revision.Document, userRequesting);
-            documentPermissionService.HasDocumentPermission(
-                revision.Document,
-                Permission.DocumentsViewPublishedDocuments);
-
-            var file = GetPublishedRevisionFile(revision, revisionFile);
-
-            var streamResult = file.OpenBinaryStream();
-            try
-            {
-                m_context.ExecuteQuery();
-            }
-            catch (ServerException ex)
-            {
-                if (ex.ServerErrorCode == SharePointErrorCode.CouldNotOpenFile)
-                {
-                    throw new RevisionFileNotFoundException(ex.Message);
-                }
-                else
-                {
-                    throw;
-                }
-            }
-
-            return streamResult.Value;
-        }
-
         /// <summary>
         /// Publishes a draft revision to the group.
         /// </summary>
@@ -639,9 +266,7 @@ namespace Nato.Cms.Domain.Services.DocumentService
             var stream = new MemoryStream();
             sharePointStream.Value.CopyTo(stream);
 
-            var spFileHandler = new SharePointFileHandler(m_context);
-
-            var publishedFile = spFileHandler.StoreFileInList(targetList, draftFile.Name, stream);
+            var publishedFile = StoreFileInList(targetList, draftFile.Name, stream);
             m_context.ExecuteQuery();
 
             draftRevision.PublishedFile = new File(
@@ -780,6 +405,44 @@ namespace Nato.Cms.Domain.Services.DocumentService
                 m_unitOfWork.GetRepository<FileType>().GetPdf(),
                 revision.PublishedOriginalFile.Author,
                 DateTimeOffset.UtcNow.DateTime);
+        }
+
+        /// <summary>
+        /// Creates a file in a SharePoint list.
+        /// </summary>
+        /// <param name="list">The list to store the file in.</param>
+        /// <param name="fileName">The file name to use in the URL.</param>
+        /// <param name="stream">The contents of the file being created.</param>
+        /// <returns>The SharePoint file created.</returns>
+        private SharePointFile StoreFileInList(List list, string fileName, Stream stream)
+        {
+            stream.Position = 0;
+            var fileCreationInformation = new FileCreationInformation
+            {
+                ContentStream = stream,
+                Overwrite = false,
+                Url = SharePointFilenameValidator.GetValidSharePointFilename(fileName)
+            };
+
+            var createdFile = list.RootFolder.Files.Add(fileCreationInformation);
+
+            try
+            {
+                m_context.ExecuteQuery();
+            }
+            catch (ServerException serverException)
+            {
+                switch (serverException.ServerErrorCode)
+                {
+                    case ClientErrorCodes.DocAlreadyExists:
+                        throw new DocumentAlreadyExistsException(serverException);
+                    default:
+                        // Don't know what this error is, rethrow it.
+                        throw;
+                }
+            }
+
+            return createdFile;
         }
     }
 }

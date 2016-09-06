@@ -1,8 +1,8 @@
 ﻿using System;
+using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Services.DocumentService.MetadataSynchronization;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.CapabilityTeamDocumentMappers;
 using Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers.DgwmDocumentMappers;
-using Nato.Cms.Domain.Models;
 using Nato.Cms.SharePoint.ContentTypes.CapabilityTeamTypes;
 using File = Microsoft.SharePoint.Client.File;
 
@@ -11,7 +11,7 @@ namespace Nato.Cms.Domain.Services.DocumentService.SharePointMetadataMappers
     /// <summary>
     /// Factory class that gets the correct SharePoint metadata mapper for a document type.
     /// </summary>
-    internal static class SharePointMetadataMapperFactory
+    public static class SharePointMetadataMapperFactory
     {
         /// <summary>
         /// Returns the required mapper for the type of document.
