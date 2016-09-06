@@ -53,6 +53,7 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Data.Entity" />
     <Reference Include="System.Drawing" />
@@ -241,8 +242,12 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="UserService\AspNet\MembershipUserHelper.cs" />
     <Compile Include="UserService\Exceptions\GroupAccountExistsException.cs" />
-    <Compile Include="UserService\Exceptions\PasswordRequirementException.cs" />
+    <Compile Include="UserService\Exceptions\PasswordValidation\PasswordRegexStrengthException.cs" />
+    <Compile Include="UserService\Exceptions\PasswordValidation\PasswordMinimumNonAlphaNumericException.cs" />
+    <Compile Include="UserService\Exceptions\PasswordValidation\PasswordMinimumLengthException.cs" />
+    <Compile Include="UserService\Exceptions\PasswordValidation\BasePasswordRequirementException.cs" />
     <Compile Include="UserService\Exceptions\UserNotFoundException.cs" />
+    <Compile Include="UserService\PasswordValidationService.cs" />
     <Compile Include="UserService\UserPasswordReset.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentBodyWriter.cs" />
     <Compile Include="WordDocumentGeneration\ActionItem\ActionItemDocumentFactory.cs" />

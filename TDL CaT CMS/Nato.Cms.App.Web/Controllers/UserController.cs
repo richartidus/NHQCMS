@@ -23,7 +23,6 @@ using Nato.Cms.Domain.Services.SharePointServices;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Services.UserService.AspNet;
 using Nato.Cms.Domain.Services.UserService.AspNet.MembershipService;
-using Nato.Cms.Domain.Services.UserService.Exceptions;
 using Nato.Cms.Domain.Workflows.AccessRequests;
 using Nato.Cms.Domain.Workflows.AccessRequests.Workflows;
 using Nato.Cms.Logging;
@@ -148,20 +147,9 @@ namespace Nato.Cms.App.Web.Controllers
         {
             if (ModelState.IsValid)
             {
-                try
-                {
-                    var membershipUser = _membershipService.GetUser(GetCurrentUser().AspNetMembershipId);
-                    _membershipService.ChangePassword(membershipUser, viewModel.CurrentPassword, viewModel.NewPassword);
-                    viewModel.ChangePasswordSuccess = true;
-                }
-                catch (MembershipPasswordException)
-                {
-                    ModelState.AddModelError(string.Empty, "Ensure the current password is correct.");
-                }
-                catch (PasswordRequirementException)
-                {
-                    ModelState.AddModelError(string.Empty, "The new password does not meet security requirements.");
-                }
+                var membershipUser = _membershipService.GetUser(GetCurrentUser().AspNetMembershipId);
+                _membershipService.ChangePassword(membershipUser, viewModel.CurrentPassword, viewModel.NewPassword);
+                viewModel.ChangePasswordSuccess = true;
             }
 
             return View(viewModel);
