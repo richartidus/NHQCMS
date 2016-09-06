@@ -140,11 +140,18 @@ namespace Nato.Cms.App.Web.Helpers
         }
 
         /// <summary>
-        /// Determines and sets the models releasability if required.
+        /// Determines the <see cref="Releasability"/> to use based on an id and model.
         /// </summary>
         /// <param name="releasabilityId">Data store ID of the selected releasability.</param>
-        /// <param name="members">View model of <see cref="Community"/> and <see cref="Nation"/> that were selected.</param>
-        /// <returns>The releasability for the passed model.</returns>
+        /// <param name="members">
+        /// View model of <see cref="Community"/> and <see cref="Nation"/> entities that were selected.
+        /// </param>
+        /// <returns>The releasability for the passed model. See remarks.</returns>
+        /// <remarks>
+        /// If Originators Choice is selected this method creates and returns a generated releasability containing the
+        /// selected communities and nations. If Originators Choice is not selected, the selected releasability is
+        /// returned.
+        /// </remarks>
         public Releasability DetermineReleasabilityFromViewModel(int releasabilityId, ReleasabilityMembersViewModel members)
         {
             // Get the provided releasability.
