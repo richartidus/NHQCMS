@@ -144,6 +144,7 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices
         {
             var natoBodyToSave = _mockNatoBodyRepo.Object.Get(1);
             natoBodyToSave.Name = "Unique Test Nation";
+            natoBodyToSave.Abbreviation = "UTN";
 
             var natoBodyService = new NatoBodyService(_mockUnitOfWork.Object);
             natoBodyService.Save(natoBodyToSave);

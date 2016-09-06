@@ -118,40 +118,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Ensure that the default new action of controller returns a view with an empty model for editing
-        /// </summary>
-        [TestMethod]
-        public void NewActionDefaultActionReturnsEmptyModel_Test()
-        {
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), null, MockObject.Get<ISharePointWebService>());
-            var view = controller.New() as ViewResult;
-            var model = view.Model as NatoBodyViewModel;
-            Assert.AreEqual(default(int), model.Id);
-        }
-
-        /// <summary>
-        /// Ensure that when the controller fails to save the new NATO body that it returns the new view with model still intact
-        /// </summary>
-        [TestMethod]
-        public void NewActionThrowsExceptionReturnsNewViewWithModel_Test()
-        {
-            var repository = RepositoryMockingHelpers
-                .GetEmptyMockedRepository<GenericRepository<NatoBody>, NatoBody>();
-            repository.Setup(r => r.Save(It.IsAny<NatoBody>()))
-                .Throws<Exception>();
-            _mockUnitOfWork.RegisterMockRepository(repository.Object);
-
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
-
-            var model = AlliedCommandTransformationViewModel;
-
-            var view = controller.New(model) as ViewResult;
-            var returnedModel = view.Model as NatoBodyViewModel;
-
-            Assert.AreEqual(model, returnedModel);
-        }
-
-        /// <summary>
         /// Enures that the new action will convert the view model into the domain model correctly
         /// </summary>
         [TestMethod]
@@ -159,11 +125,13 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var natoBodies = new List<DocumentOwner>();
 
-            var repository = RepositoryMockingHelpers
+            var documentOwnerRepo = new Mock<GenericRepository<DocumentOwner>>();
+            var natoBodyRepo = RepositoryMockingHelpers
                 .GetEmptyMockedRepository<GenericRepository<NatoBody>, NatoBody>();
-            repository.Setup(r => r.Save(It.IsAny<NatoBody>()))
+            natoBodyRepo.Setup(r => r.Save(It.IsAny<NatoBody>()))
                 .Callback<DocumentOwner>(natoBodies.Add);
-            _mockUnitOfWork.RegisterMockRepository(repository.Object);
+            _mockUnitOfWork.RegisterMockRepository(natoBodyRepo.Object);
+            _mockUnitOfWork.RegisterMockRepository(documentOwnerRepo.Object);
 
             var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
             var viewModel = AlliedCommandTransformationViewModel;
@@ -181,8 +149,11 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             var repository = RepositoryMockingHelpers
                 .GetEmptyMockedRepository<GenericRepository<NatoBody>, NatoBody>();
+            var documentOwnerRepository = RepositoryMockingHelpers
+                .GetEmptyMockedRepository<GenericRepository<DocumentOwner>, DocumentOwner>();
             repository.Setup(r => r.Save(It.IsAny<NatoBody>()));
             _mockUnitOfWork.RegisterMockRepository(repository.Object);
+            _mockUnitOfWork.RegisterMockRepository(documentOwnerRepository.Object);
 
             var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
             var viewModel = AlliedCommandTransformationViewModel;
@@ -226,10 +197,12 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 new NatoBody("Allied Command Transformations", 1) { Abbreviation = "ACT" },
             };
 
-            var repository = new Mock<GenericRepository<NatoBody>>();
-            repository.Setup(r => r.Get(It.IsAny<int>()))
-                .Returns<int>(i => natoBodies.FirstOrDefault(b => b.Id == i));
-            _mockUnitOfWork.RegisterMockRepository(repository.Object);
+            var documentOwnerRepo = new Mock<GenericRepository<DocumentOwner>>();
+            var natoBodyRepo = new Mock<GenericRepository<NatoBody>>();
+            natoBodyRepo.Setup(r => r.Get(It.IsAny<int>(), It.IsAny<bool>()))
+                .Returns<int, bool>((natoBody, isarchived) => natoBodies.FirstOrDefault(b => b.Id == natoBody));
+            _mockUnitOfWork.RegisterMockRepository(natoBodyRepo.Object);
+            _mockUnitOfWork.RegisterMockRepository(documentOwnerRepo.Object);
 
             var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
 
@@ -241,30 +214,17 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         }
 
         /// <summary>
-        /// Ensure that if the controller cannot find the nato body that it returns correct status code
-        /// </summary>
-        [TestMethod]
-        public void UpdateActionNoNatoBodyFoundOnGet_Test()
-        {
-            var repository = new Mock<GenericRepository<NatoBody>>();
-            repository.Setup(r => r.Get(It.IsAny<int>()))
-                .Throws<EntityNotFoundException>();
-            _mockUnitOfWork.RegisterMockRepository(repository.Object);
-
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
-            var httpStatusErrorResult = controller.Update(2) as HttpStatusCodeResult;
-            Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)httpStatusErrorResult.StatusCode);
-        }
-
-        /// <summary>
         /// Ensure that once the controller updates the NATO body that it redirects to the index view
         /// </summary>
         [TestMethod]
         public void UpdateActionSucessRedirects_Test()
         {
-            var repo = new Mock<GenericRepository<NatoBody>>();
-            repo.Setup(r => r.Save(It.IsAny<NatoBody>()));
-            _mockUnitOfWork.RegisterMockRepository(repo.Object);
+            var documentOwnerRepo = new Mock<GenericRepository<DocumentOwner>>();
+            var natoBodyRepo = new Mock<GenericRepository<NatoBody>>();
+            natoBodyRepo.Setup(r => r.Save(It.IsAny<NatoBody>()));
+
+            _mockUnitOfWork.RegisterMockRepository(natoBodyRepo.Object);
+            _mockUnitOfWork.RegisterMockRepository(documentOwnerRepo.Object);
 
             var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
             var redirectResult = controller.Update(AlliedCommandTransformationViewModel) as RedirectToRouteResult;
@@ -296,10 +256,12 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         {
             DocumentOwner savedDomainModel = null;
 
-            var repo = new Mock<GenericRepository<NatoBody>>();
-            repo.Setup(r => r.Save(It.IsAny<NatoBody>()))
+            var documentOwnerRepo = new Mock<GenericRepository<DocumentOwner>>();
+            var natoBodyRepo = new Mock<GenericRepository<NatoBody>>();
+            natoBodyRepo.Setup(r => r.Save(It.IsAny<NatoBody>()))
                 .Callback<DocumentOwner>(nb => savedDomainModel = nb);
-            _mockUnitOfWork.RegisterMockRepository(repo.Object);
+            _mockUnitOfWork.RegisterMockRepository(natoBodyRepo.Object);
+            _mockUnitOfWork.RegisterMockRepository(documentOwnerRepo.Object);
 
             var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
             controller.Update(AlliedCommandTransformationViewModel);
@@ -309,20 +271,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             Assert.AreEqual(AlliedCommandTransformationViewModel.Abbreviation, savedDomainModel.Abbreviation);
         }
 
-        /// <summary>
-        /// Ensures that if an exception is throw by the repository that controller handles the problem gracefully
-        /// </summary>
-        [TestMethod]
-        public void UpdateActionRepositoryThrowsExceptionReturnsUpdateViewWithModel_Test()
-        {
-            var repo = new Mock<GenericRepository<NatoBody>>();
-            repo.Setup(r => r.Save(It.IsAny<NatoBody>()))
-                .Throws<Exception>();
-
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
-            var result = controller.Update(AlliedCommandTransformationViewModel) as ViewResult;
-            Assert.AreEqual(AlliedCommandTransformationViewModel, result.Model);
-        }
 
         /// <summary>
         /// Test to ensure that http get requests to delete returns view with the model of the object to be deleted
@@ -331,7 +279,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         public void HttpGetDeleteActionReturnsDeleteView_Test()
         {
             var repo = new Mock<GenericRepository<NatoBody>>();
-            repo.Setup(r => r.Get(AlliedCommandTransformationViewModel.Id))
+            repo.Setup(r => r.Get(AlliedCommandTransformationViewModel.Id, It.IsAny<bool>()))
                 .Returns(AlliedCommandTransformationDomainModel);
             _mockUnitOfWork.RegisterMockRepository(repo.Object);
 
@@ -342,43 +290,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             Assert.AreEqual(AlliedCommandTransformationDomainModel.Id, viewModel.Id);
             Assert.AreEqual(AlliedCommandTransformationDomainModel.Abbreviation, viewModel.Abbreviation);
             Assert.AreEqual(AlliedCommandTransformationDomainModel.Name, viewModel.Name);
-        }
-
-        /// <summary>
-        /// Asserts that when no entity is found it returns a 404 error
-        /// </summary>
-        [TestMethod]
-        public void HttpGetDeleteActionNoNatoBodyFoundReturnNotFoundHttpErrorCode_Test()
-        {
-            var repo = new Mock<GenericRepository<NatoBody>>();
-            repo.Setup(r => r.Get(It.IsAny<int>()))
-                .Throws<EntityNotFoundException>();
-            _mockUnitOfWork.RegisterMockRepository(repo.Object);
-
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
-
-            var result = controller.Archive(1) as HttpStatusCodeResult;
-
-            Assert.AreEqual(HttpStatusCode.NotFound, (HttpStatusCode)result.StatusCode);
-        }
-
-        /// <summary>
-        /// Asserts that if an unexpected exception occurs that an error page is returned
-        /// </summary>
-        [TestMethod]
-        public void HttpGetDeleteExceptionThrownReturnsErrorPage_Test()
-        {
-            const string exceptionErrorMessage = "Test Exception";
-
-            var repo = new Mock<GenericRepository<NatoBody>>();
-            repo.Setup(r => r.Get(It.IsAny<int>()))
-                .Throws(new Exception(exceptionErrorMessage));
-            _mockUnitOfWork.RegisterMockRepository(repo.Object);
-
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
-            var result = controller.Archive(1) as ViewResult;
-
-            Assert.AreEqual(exceptionErrorMessage, result.ViewBag.ErrorMessage);
         }
 
         /// <summary>
@@ -402,59 +313,13 @@ namespace Nato.Cms.App.Web.Tests.Controllers
         [TestMethod]
         public void HttpPostDeleteActionCallsRepository_Test()
         {
-            var archivedCalled = false;
-
             var repo = new Mock<GenericRepository<NatoBody>>();
-            repo.Setup(r => r.Archive(AlliedCommandTransformationViewModel.Id))
-                .Callback(() => archivedCalled = true);
             _mockUnitOfWork.RegisterMockRepository(repo.Object);
 
             var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
             controller.Archive(AlliedCommandTransformationViewModel);
 
-            Assert.IsTrue(archivedCalled);
-        }
-
-        /// <summary>
-        /// Assert that errors on delete result in delete view being returned with error message and error message
-        /// </summary>
-        [TestMethod]
-        public void AssertDeleteErrorsShownToUser()
-        {
-            const string expectedErrorMessage = "Error Deleting";
-
-            var repo = new Mock<GenericRepository<NatoBody>>();
-            repo.Setup(r => r.Archive(It.IsAny<int>()))
-                .Throws(new Exception(expectedErrorMessage));
-            _mockUnitOfWork.RegisterMockRepository(repo.Object);
-
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
-            var result = controller.Archive(AlliedCommandTransformationViewModel) as ViewResult;
-
-            var returnedErrorMessage =
-                controller.ModelState.Values.FirstOrDefault().Errors.FirstOrDefault().ErrorMessage;
-
-            Assert.AreEqual(returnedErrorMessage, expectedErrorMessage);
-        }
-
-        /// <summary>
-        /// Asserts that errors on deletion returns the supplied view model back in the view
-        /// </summary>
-        [TestMethod]
-        public void AssertDeleteErrorReturnsViewModelInView()
-        {
-            const string expectedErrorMessage = "Error Deleting";
-
-            var repo = new Mock<GenericRepository<NatoBody>>();
-            repo.Setup(r => r.Archive(It.IsAny<int>()))
-                .Throws(new Exception(expectedErrorMessage));
-            _mockUnitOfWork.RegisterMockRepository(repo.Object);
-
-            var controller = new NatoBodyController(MockObject.Get<ILogger>(), _mockUnitOfWork.Object, MockObject.Get<ISharePointWebService>());
-            var result = controller.Archive(AlliedCommandTransformationViewModel) as ViewResult;
-            var returnedModel = result.Model as NatoBodyViewModel;
-
-            Assert.AreEqual(AlliedCommandTransformationViewModel, returnedModel);
+            repo.Verify(repository => repository.Archive(It.IsAny<NatoBody>(), true));
         }
     }
 }
