@@ -5,98 +5,116 @@ using DocumentFormat.OpenXml.Wordprocessing;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Archiving;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters.Interfaces;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters
 {
+    /// <summary>
+    /// A standard implementation of a writer for <see cref="RecordActionItem"/>s.
+    /// </summary>
     internal class StandardRecordActionItemWriter : IRecordActionItemWriter
     {
-        public StandardRecordActionItemWriter(
-            WordprocessingDocumentFacade wordDocument,
-            bool withLinks = false)
+        /// <summary>
+        /// The document to populate.
+        /// </summary>
+        private readonly WordprocessingDocumentFacade _wordDocument;
+
+        /// <summary>
+        /// Whether to include links in the document.
+        /// </summary>
+        private readonly bool _withLinks;
+
+        /// <summary>
+        /// Initializes a new instance of the <see cref="StandardRecordActionItemWriter"/> class.
+        /// </summary>
+        /// <param name="wordDocument">The document to populate.</param>
+        /// <param name="withLinks">Whether to include links in the document.</param>
+        public StandardRecordActionItemWriter(WordprocessingDocumentFacade wordDocument, bool withLinks = false)
         {
-            m_WithLinks = withLinks;
-            m_wordDocument = wordDocument;
+            _wordDocument = wordDocument;
+            _withLinks = withLinks;
         }
 
-        private bool m_WithLinks { get; set; }
-
-        private WordprocessingDocumentFacade m_wordDocument { get; set; }
-
-        public RecordActionItem m_meetingActionItem { get; set; }
-
-        public List<Paragraph> WriteParagraph(RecordActionItem meetingActionItem)
+        /// <summary>
+        /// Writes a paragraph for the <see cref="RecordActionItem"/> item.
+        /// </summary>
+        /// <param name="recordActionItem">The <see cref="RecordActionItem"/> item to use.</param>
+        /// <returns>The populated paragraph.</returns>
+        public List<Paragraph> WriteParagraph(RecordActionItem recordActionItem)
         {
-            m_meetingActionItem = meetingActionItem;
-
             var returnValue = new List<Paragraph>();
 
-            returnValue.Add(
-                CreateParagraph(
-                    meetingActionItem.Discussed,
-                    meetingActionItem.IsInitialRaising));
+            returnValue.Add(CreateParagraph(recordActionItem));
 
             return returnValue;
         }
 
-        private Paragraph CreateParagraph(bool actionHasBeenDiscussed, bool actionWasAddedAtCurrentMeeting)
+        /// <summary>
+        /// Creates a paragraog for the <see cref="RecordActionItem"/>.
+        /// </summary>
+        /// <param name="recordActionItem">The <see cref="RecordActionItem"/> to use.</param>
+        /// <returns>The populated paragraph.</returns>
+        private Paragraph CreateParagraph(RecordActionItem recordActionItem)
         {
             var returnValue = default(Paragraph);
 
-            var fileLocationRelativeToDocument = string.Format(
-                @"../../{0}/{1}",
-                MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList,
-                NumberOrdinal.Ordinal(m_meetingActionItem.Meeting.Number) + " " + m_meetingActionItem.Meeting.Group.Name +
-                " " + "Meeting Action Item Status List.docx");
-
-            var fileUri = new Uri(
-                string.Format("{0}#{1}", fileLocationRelativeToDocument, m_meetingActionItem.Id),
-                UriKind.RelativeOrAbsolute);
-            var hlRelationship = m_wordDocument.AddHyperLinkRelationshipToDocument(
-                fileUri,
-                true,
-                "ai" + m_meetingActionItem.Id.ToString());
-
-            var text =
-                new Text(
-                    m_meetingActionItem.Meeting.Group.Name + " Action Item " +
-                    m_meetingActionItem.FormattedNumber);
+            // Setup inner paragraph details.
             var run = new Run();
             var runProperties = new RunProperties();
             var colour = new Color { Val = "242990" };
             var bold = new Bold();
             var strike = new Strike();
 
-            if (actionHasBeenDiscussed)
+            // If the item has been discussed, then strike through it.
+            if (recordActionItem.Discussed)
             {
                 runProperties.Append(strike);
             }
 
-            if (actionWasAddedAtCurrentMeeting)
+            // It the item is for this meeting, make it bold.
+            if (recordActionItem.IsInitialRaising)
             {
                 runProperties.Append(bold);
             }
 
-            if (m_WithLinks)
+            // If links are required, then add colour.
+            if (_withLinks)
             {
                 runProperties.Append(colour);
             }
 
+            // Add text.
+            var text = new Text($"{recordActionItem.Meeting.Group.Name} Action Item {recordActionItem.FormattedNumber}");
             runProperties.Append(text);
 
             run.Append(runProperties);
 
-            var noteTheStatusOf = new Run(
-                new Text("Note the status of ") { Space = SpaceProcessingModeValues.Preserve });
+            // Setup paragraph.
+            var noteTheStatusOf = new Run(new Text("Note the status of ") { Space = SpaceProcessingModeValues.Preserve });
 
-            if (m_WithLinks)
+            // Add inner details to paragraph with/without link as required.
+            if (_withLinks)
             {
+                var fileLocationRelativeToDocument = string.Format(
+                    @"../../{0}/{1}",
+                    MeetingZipDirectoryStructure.AgendaDirectory_ActionItemList,
+                    NumberOrdinal.Ordinal(recordActionItem.Meeting.Number) + " " + recordActionItem.Meeting.Group.Name +
+                    " " + "Meeting Action Item Status List.docx");
+
+                var fileUri = new Uri(
+                    string.Format("{0}#{1}", fileLocationRelativeToDocument, recordActionItem.Id),
+                    UriKind.RelativeOrAbsolute);
+
+                var hyperLinkRelationship = _wordDocument.AddHyperLinkRelationshipToDocument(
+                    fileUri,
+                    true,
+                    "ai" + recordActionItem.Id.ToString());
+
                 var actionLink = new Hyperlink(run)
                 {
-                    Id = hlRelationship.Id
+                    Id = hyperLinkRelationship.Id
                 };
 
                 returnValue = new Paragraph(noteTheStatusOf, actionLink);
