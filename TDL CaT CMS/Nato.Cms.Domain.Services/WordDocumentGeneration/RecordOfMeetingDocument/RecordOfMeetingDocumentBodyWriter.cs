@@ -20,46 +20,50 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
 
         private readonly IROMAgendaItemWriter m_agendaItemWriter;
 
-        private readonly Meeting m_meeting;
+        private readonly IROMReferenceWriter m_referenceWriter;
+
+        private readonly IROMSectionHeaderWriter m_sectionHeaderWriter;
 
         /// <summary>
         /// Writer to use when writing <see cref="RecordActionItem"/>.
         /// </summary>
         private readonly IRecordActionItemWriter _recordActionItemWriter;
 
-        private readonly IROMReferenceWriter m_referenceWriter;
-
-        private readonly IROMSectionHeaderWriter m_sectionHeaderWriter;
-
-        private readonly UnitOfWork m_unitOfWork;
+        /// <summary>
+        /// The <see cref="UnitOfWork"/> to use.
+        /// </summary>
+        private readonly UnitOfWork _unitOfWork;
 
         /// <summary>
         /// Document that the agenda will be written to.
         /// </summary>
-        private WordprocessingDocumentFacade m_wordDocument;
+        private WordprocessingDocumentFacade _wordDocument;
 
-        public RecordOfMeetingDocumentBodyWriter(
-            RecordOfMeetingDocumentBodyWriterSetUpParameters setUpParameters,
-            UnitOfWork unitOfWork)
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RecordOfMeetingDocumentBodyWriter"/> class.
+        /// </summary>
+        /// <param name="setUpParameters">The setup resources.</param>
+        /// <param name="unitOfWork">The <see cref="UnitOfWork"/> to use.</param>
+        public RecordOfMeetingDocumentBodyWriter(RecordOfMeetingDocumentBodyWriterSetUpParameters setUpParameters, UnitOfWork unitOfWork)
         {
             m_sectionHeaderWriter = setUpParameters.RecordOfMeetingSectionHeaderWriter;
             m_agendaItemWriter = setUpParameters.RecordOfMeetingAgendaItemWriter;
             m_referenceWriter = setUpParameters.RecordOfMeetingReferenceWriter;
             m_actionWriter = setUpParameters.RecordOfMeetingActionWriter;
             _recordActionItemWriter = setUpParameters.RecordActionItemWriter;
-            m_meeting = setUpParameters.Meeting;
-            m_unitOfWork = unitOfWork;
+            _unitOfWork = unitOfWork;
         }
 
         /// <summary>
-        /// Writes to the body of the Record of Meeting document
+        /// Writes to the body of the Record of Meeting document.
         /// </summary>
-        /// <param name="wordDocument">Word document to write the Record of Meeting to</param>
-        public void WriteDocumentBody(WordprocessingDocumentFacade wordDocument)
+        /// <param name="wordDocument">Word document to write the Record of Meeting to.</param>
+        /// <param name="meeting">The <see cref="Meeting"/> of the Record of Meeting.</param>
+        public void WriteDocumentBody(WordprocessingDocumentFacade wordDocument, Meeting meeting)
         {
-            m_wordDocument = wordDocument;
-            var sections =
-                m_unitOfWork.GetRepository<ReportSectionHeader>().Get(r => r.Report.Meeting.Id == m_meeting.Id);
+            _wordDocument = wordDocument;
+
+            var sections = _unitOfWork.GetRepository<ReportSectionHeader>().Get(r => r.Report.Meeting.Id == meeting.Id);
 
             // Order Sections before writing
             foreach (var section in sections.OrderBy(s => s.Position))
@@ -67,8 +71,8 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 WriteSectionWithSubContent(section);
             }
 
-            m_wordDocument.SetDocumentPageProperties();
-            m_wordDocument.SetDocumentPageMargins(
+            _wordDocument.SetDocumentPageProperties();
+            _wordDocument.SetDocumentPageMargins(
                 Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)),
                 Convert.ToUInt32(WordprocessingMLHelper.CentimetreToTwip(1.27)));
         }
@@ -82,7 +86,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             var paragraphs = m_sectionHeaderWriter.WriteParagraph(section);
             foreach (var paragraph in paragraphs)
             {
-                m_wordDocument.AppendParagraph(paragraph);
+                _wordDocument.AppendParagraph(paragraph);
             }
 
             // Order Agenda Items before writing
@@ -101,24 +105,24 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
             var paragraphs = m_agendaItemWriter.WriteParagraph(agendaItem);
             foreach (var paragraph in paragraphs)
             {
-                m_wordDocument.AppendParagraph(paragraph);
+                _wordDocument.AppendParagraph(paragraph);
             }
 
             // Order References, Actions and Meeting Action Items before writing
             if (agendaItem.ReportReferences.Any())
             {
                 var actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("References:");
-                m_wordDocument.AppendParagraph(actionHeadingParagraph);
+                _wordDocument.AppendParagraph(actionHeadingParagraph);
                 WriteReferences(agendaItem);
             }
 
             var recordActionItems =
-                m_unitOfWork.GetRepository<RecordActionItem>().Get(m => m.ReportAgendaItem.Id == agendaItem.Id);
+                _unitOfWork.GetRepository<RecordActionItem>().Get(m => m.ReportAgendaItem.Id == agendaItem.Id);
 
             if (recordActionItems.Any() || agendaItem.ReportActions.Any())
             {
                 var actionHeadingParagraph = WordprocessingMLHelper.QuickParagraphCreate("Actions:");
-                m_wordDocument.AppendParagraph(actionHeadingParagraph);
+                _wordDocument.AppendParagraph(actionHeadingParagraph);
             }
 
             if (agendaItem.ReportActions.Any())
@@ -142,7 +146,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 var paragraphs = m_referenceWriter.WriteParagraph(reference);
                 foreach (var paragraph in paragraphs)
                 {
-                    m_wordDocument.AppendParagraph(paragraph);
+                    _wordDocument.AppendParagraph(paragraph);
                 }
             }
         }
@@ -157,7 +161,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 var paragraphs = m_actionWriter.WriteParagraph(action);
                 foreach (var paragraph in paragraphs)
                 {
-                    m_wordDocument.AppendParagraph(paragraph);
+                    _wordDocument.AppendParagraph(paragraph);
                 }
             }
         }
@@ -173,7 +177,7 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
                 var paragraphs = _recordActionItemWriter.WriteParagraph(recordActionItem);
                 foreach (var paragraph in paragraphs)
                 {
-                    m_wordDocument.AppendParagraph(paragraph);
+                    _wordDocument.AppendParagraph(paragraph);
                 }
             }
         }

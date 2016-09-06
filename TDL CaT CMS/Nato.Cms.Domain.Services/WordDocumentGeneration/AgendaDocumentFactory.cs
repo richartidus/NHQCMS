@@ -1,14 +1,14 @@
 ﻿using System.Collections.Generic;
 using Nato.Cms.Common;
 using Nato.Cms.Common.WordAutomation.Xml.DocumentGeneration;
+using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.AgendaDocument.AgendaDocumentWriters.Interfaces;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument;
 using Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocument.RecordOfMeetingDocumentWriters;
-using Nato.Cms.Domain.Models;
-using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 
 namespace Nato.Cms.Domain.Services.WordDocumentGeneration
 {
@@ -68,23 +68,15 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration
                 RecordOfMeetingAgendaItemWriter = new StandardRecordOfMeetingAgendaItemWriter(),
                 RecordOfMeetingReferenceWriter = new StandardRecordOfMeetingReferenceWriter(wordDocument, withLinks),
                 RecordOfMeetingActionWriter = new StandardRecordOfMeetingActionWriter(),
-                RecordActionItemWriter =
-                    new StandardRecordActionItemWriter(wordDocument, withLinks),
-                Meeting = meeting
+                RecordActionItemWriter = new StandardRecordActionItemWriter(wordDocument, withLinks)
             };
             var documentBodyWriter = new RecordOfMeetingDocumentBodyWriter(setUpParameters, unitOfWork);
 
             IWordDocumentStyler styler = new StandardAgendaWordDocumentStyler();
             var documentName = DetermineWordFileName(meeting);
 
-            var standardDocument = new RecordOfMeetingWordDocument(
-                unitOfWork,
-                meeting,
-                documentName,
-                styler,
-                documentBodyWriter,
-                wordDocument);
-            standardDocument.WriteRecordOfMeetingDocument(meeting.Group);
+            var standardDocument = new RecordOfMeetingWordDocument(documentName, wordDocument, unitOfWork, styler, documentBodyWriter);
+            standardDocument.WriteRecordOfMeetingDocument(meeting);
 
             return standardDocument;
         }
