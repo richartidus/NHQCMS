@@ -15,10 +15,13 @@ namespace Nato.Cms.Domain.Services.WordDocumentGeneration.RecordOfMeetingDocumen
         public IROMActionWriter RecordOfMeetingActionWriter { get; set; }
 
         /// <summary>
-        /// Gets or sets the writer to use for writing <see cref="RecordActionItem"/>.
+        /// Gets or sets the writer to use for writing <see cref="RecordActionItem"/>s.
         /// </summary>
         public IRecordActionItemWriter RecordActionItemWriter { get; set; }
 
+        /// <summary>
+        /// Gets or sets the <see cref="Meeting"/>.
+        /// </summary>
         public Meeting Meeting { get; set; }
     }
 }
