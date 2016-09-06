@@ -41,6 +41,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         private readonly IImsHeaderLogoService _imsHeaderLogoService;
 
+        /// <summary>
+        /// Helper to use when resolving <see cref="Releasability"/>'s and originators choice.
+        /// </summary>
         private readonly ReleasabilityMembersHelper _releasabilityMembersHelper;
 
         /// <summary>
