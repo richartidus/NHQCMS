@@ -113,9 +113,7 @@ namespace Nato.Cms.App.Web.Controllers
             var suggestedNumber = GetSuggestedNextMeetingNumber(id);
 
             var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
 
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
@@ -216,9 +214,7 @@ namespace Nato.Cms.App.Web.Controllers
         {
             var meeting = UnitOfWork.GetRepository<Meeting>().Get(model.Id);
             var releasabilityHelper = new ReleasabilityHelper(GetCurrentUser(), GetRepository<Releasability>());
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
 
             model.AvailableHosts = BuildAvailableHostsSelectList();
             model.Releasabilities = releasabilityHelper.GetReleasabilitiesSelectList();

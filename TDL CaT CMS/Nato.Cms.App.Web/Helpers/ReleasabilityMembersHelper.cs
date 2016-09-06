@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Releasabilities;
-using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Models;
+using Nato.Cms.Domain.Repositories;
 
 namespace Nato.Cms.App.Web.Helpers
 {
@@ -24,16 +24,19 @@ namespace Nato.Cms.App.Web.Helpers
         private readonly GenericRepository<Nation> m_nationRepository;
 
         /// <summary>
+        /// Repository to use when working with <see cref="Releasability"/> entities.
+        /// </summary>
+        private readonly GenericRepository<Releasability> _releasabilityRepository;
+
+        /// <summary>
         /// Creates a new helper using the passed data sources.
         /// </summary>
-        /// <param name="communityRepository">Repository to use for community data.</param>
-        /// <param name="nationRepository">Repository to use for nation data.</param>
-        public ReleasabilityMembersHelper(
-            GenericRepository<Community> communityRepository,
-            GenericRepository<Nation> nationRepository)
+        /// <param name="unitOfWork"><see cref="UnitOfWork"/> to use for repository access.</param>
+        public ReleasabilityMembersHelper(UnitOfWork unitOfWork)
         {
-            m_communityRepository = communityRepository;
-            m_nationRepository = nationRepository;
+            m_communityRepository = unitOfWork.GetRepository<Community>();
+            m_nationRepository = unitOfWork.GetRepository<Nation>();
+            _releasabilityRepository = unitOfWork.GetRepository<Releasability>();
         }
 
         /// <summary>

@@ -1051,9 +1051,7 @@ namespace Nato.Cms.App.Web.Controllers
 
             releasabilityViewModel.ReleasabilityId = document.Releasability.Id;
 
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
             var originatorsChoiceViewModelModal = new ReleasabilityMembersViewModelModal()
             {
                 Members =
@@ -1260,9 +1258,7 @@ namespace Nato.Cms.App.Web.Controllers
         private Releasability SaveNewReleasabilityFromOriginatorChoiceData(
             EditorForReleasabilityViewModel releasabilityInformation)
         {
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
             var generatedOriginatorsChoiceReleasability = releasabilityMembersHelper
                 .ReleasabilityMembersViewModelToOriginatorsChoiceReleasability(
                     releasabilityInformation.OriginatorsChoice.Members);

@@ -75,9 +75,7 @@ namespace Nato.Cms.App.Web.Controllers
             var currentUser = GetCurrentUser();
             var activeGroups = currentUser.GetActiveGroups().OrderBy(group => group.Name);
 
-            var releasabilityMembersHelper = new ReleasabilityMembersHelper(
-                GetRepository<Community>(),
-                GetRepository<Nation>());
+            var releasabilityMembersHelper = new ReleasabilityMembersHelper(UnitOfWork);
             var model = new DocumentGenerationIndexViewModel()
             {
                 AvailableGroups = activeGroups,
