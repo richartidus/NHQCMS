@@ -1,7 +1,6 @@
 ﻿using System;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Models.Tests.MockModels.Meetings.Reports.SectionHeaders.AgendaItems.ActionItems;
 using Nato.Cms.Domain.Repositories;
@@ -39,6 +38,9 @@ namespace Nato.Cms.Domain.Services.Tests.EntityServices.Meetings.Reports.Section
             }
         }
 
+        /// <summary>
+        /// Ensures <see cref="RecordActionItemService.UpdateStatus"/> updates if valid.
+        /// </summary>
         [TestMethod]
         public void UpdateStatus_Valid_Updates()
         {
