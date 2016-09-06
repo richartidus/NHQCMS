@@ -5,7 +5,6 @@ using System.Web.Mvc;
 using Microsoft.Ajax.Utilities;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -144,8 +143,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// create the View for Editing a Voting Period
         /// </summary>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.VotingManagePeriods, "id", GroupIdSource.VotingPeriodId)]
-        [GroupSideBar("id", GroupIdSource.VotingPeriodId)]
+        [RequireInGroupWithPermission(Permission.VotingManagePeriods, "id", ResolverIdSource.VotingPeriodId)]
+        [GroupSideBar("id", ResolverIdSource.VotingPeriodId)]
         public ActionResult EditPeriod(int id)
         {
             VotingPeriodViewModel model = ConvertToVotingPeriodViewModel(GetRepository<VotingPeriod>().Get(id));
@@ -312,9 +311,9 @@ namespace Nato.Cms.App.Web.Controllers
         /// Update the Voting Period with the data from the View
         /// </summary>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "Id", GroupIdSource.VotingPeriodId)]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "Id", ResolverIdSource.VotingPeriodId)]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("id", GroupIdSource.VotingPeriodId)]
+        [GroupSideBar("id", ResolverIdSource.VotingPeriodId)]
         public ActionResult EditPeriod(VotingPeriodViewModel model)
         {
             ActionResult view = View("EditPeriod", model);
@@ -478,7 +477,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Partial View for Voting Periods filtered by Meeting
         /// </summary>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "meetingId", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "meetingId", ResolverIdSource.MeetingId)]
         public PartialViewResult VotingPeriodByMeeting(int meetingId)
         {
             List<VotingPeriodViewModel> votingPeriods =
@@ -495,7 +494,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// Partial View for Voting Periods and Documents within those periods filtered by Meeting
         /// </summary>
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "meetingId", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.VotingVoteOnChangeProposals, "meetingId", ResolverIdSource.MeetingId)]
         public PartialViewResult DocumentsByVotingPeriodByMeeting(int meetingId)
         {
             List<VotingPeriod> votingPeriods =
@@ -561,7 +560,7 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpPost]
-        [RequireInGroupWithPermission(Permission.VotingViewResults, "periodId", GroupIdSource.VotingPeriodId)]
+        [RequireInGroupWithPermission(Permission.VotingViewResults, "periodId", ResolverIdSource.VotingPeriodId)]
         public PartialViewResult VotingResultsCollector(int periodId)
         {
             List<VoteResultsViewModel> model = new List<VoteResultsViewModel>();

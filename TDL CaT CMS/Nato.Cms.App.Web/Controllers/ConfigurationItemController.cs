@@ -3,7 +3,6 @@ using System.Net;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.App.Web.Models.Converters;
 using Nato.Cms.Domain.Models;
@@ -87,8 +86,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(
             Permission.ChangeProposalManageConfigurationItems,
             "id",
-            GroupIdSource.ConfigurationItemId)]
-        [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
+            ResolverIdSource.ConfigurationItemId)]
+        [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public override ActionResult Update(int id)
         {
             return base.Update(id);
@@ -98,8 +97,8 @@ namespace Nato.Cms.App.Web.Controllers
         [RequireInGroupWithPermission(
             Permission.ChangeProposalManageConfigurationItems,
             "id",
-            GroupIdSource.ConfigurationItemId)]
-        [GroupSideBar("id", GroupIdSource.ConfigurationItemId)]
+            ResolverIdSource.ConfigurationItemId)]
+        [GroupSideBar("id", ResolverIdSource.ConfigurationItemId)]
         public override ActionResult Update(ConfigurationItemViewModel model)
         {
             return base.Update(model);

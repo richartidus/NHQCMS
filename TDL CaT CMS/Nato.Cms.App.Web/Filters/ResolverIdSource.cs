@@ -1,9 +1,11 @@
-﻿namespace Nato.Cms.App.Web.Filters.GroupResolver
+﻿using Nato.Cms.Domain.Models;
+
+namespace Nato.Cms.App.Web.Filters
 {
     /// <summary>
-    /// Sources a group can be resolved from.
+    /// Sources a domain object can be resolved from.
     /// </summary>
-    public enum GroupIdSource
+    public enum ResolverIdSource
     {
         AccountId,
 
@@ -46,6 +48,11 @@
         RevisionId,
 
         SectionHeaderId,
+
+        /// <summary>
+        /// Resolves from a <see cref="User"/> ID.
+        /// </summary>
+        UserId,
 
         VotingPeriodId
     }

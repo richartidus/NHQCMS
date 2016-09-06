@@ -95,6 +95,7 @@
     </Compile>
     <Compile Include="DocumentService\Exceptions\BaseDocumentServiceException.cs" />
     <Compile Include="DocumentService\Exceptions\ReleasabilityException.cs" />
+    <Compile Include="EntityServices\AccountService.cs" />
     <Compile Include="EntityServices\BaseDbEntityService.cs" />
     <Compile Include="Builders\LogEntryQueryBuilder.cs" />
     <Compile Include="EntityServices\ClassificationService.cs" />

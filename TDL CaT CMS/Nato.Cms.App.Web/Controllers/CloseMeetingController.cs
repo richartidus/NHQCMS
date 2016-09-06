@@ -5,7 +5,6 @@ using System.Web.Mvc;
 using Nato.Cms.App.Web.Extensions;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
@@ -27,8 +26,8 @@ namespace Nato.Cms.App.Web.Controllers
         }
 
         [HttpGet]
-        [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
+        [GroupSideBar("id", ResolverIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
         public ActionResult Close(int id)
         {
             var returnable = default(ActionResult);
@@ -57,8 +56,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>The same view if the model state is not valid. Success view is it is.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [GroupSideBar("MeetingId", GroupIdSource.MeetingId)]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", GroupIdSource.MeetingId)]
+        [GroupSideBar("MeetingId", ResolverIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "MeetingId", ResolverIdSource.MeetingId)]
         public ActionResult Close(CloseMeetingViewModel viewModel)
         {
             var oldMeeting = viewModel.MeetingId;
@@ -289,7 +288,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="meetingId">The previous meeting for a group.</param>
         /// <returns>The latest meeting for a group.</returns>
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "meetingId", GroupIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "meetingId", ResolverIdSource.MeetingId)]
         public Meeting GetGroupsNextMeeting(int meetingId)
         {
             var returnValue = default(Meeting);
@@ -342,8 +341,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// </summary>
         /// <param name="id">The meeting to be closed.</param>
         /// <returns>Model containing validation information.</returns>
-        [GroupSideBar("id", GroupIdSource.MeetingId)]
-        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", GroupIdSource.MeetingId)]
+        [GroupSideBar("id", ResolverIdSource.MeetingId)]
+        [RequireInGroupWithPermission(Permission.MeetingsManage, "id", ResolverIdSource.MeetingId)]
         public ActionResult CloseMeeting(int id)
         {
             var viewModel = new CloseMeetingViewModel();

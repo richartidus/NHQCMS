@@ -13,7 +13,6 @@ using Nato.Cms.Domain.Models.Enums;
 using Nato.Cms.Domain.Models.Tests.MockModels;
 using Nato.Cms.Domain.Repositories;
 using Nato.Cms.Domain.Repositories.Tests;
-using Nato.Cms.Domain.Services;
 using Nato.Cms.Domain.Services.UrlService;
 using Nato.Cms.Domain.Workflows.Tests.Mocks;
 using Nato.Cms.Logging;
@@ -133,7 +132,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
             var mockUrlService = new Mock<IUrlService>();
             var mockMail = new Mock<IMailHandler>();
-            var mockNotification = new Mock<INotificationService>();
             var mockNationRepo = UnitOfWorkMocker.MockNationSetup();
 
             var sampleGroup = GroupModels.GetValidCapabilityTeam();
@@ -164,8 +162,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockLogger.Object,
                 mockRepository.Object,
                 mockUrlService.Object,
-                mockMail.Object,
-                mockNotification.Object);
+                mockMail.Object);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -194,7 +191,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 .Returns(new MailMessage());
 
             var mockUrlService = new Mock<IUrlService>();
-            var mockNotification = new Mock<INotificationService>();
 
             mockRepository.RegisterMockRepository(UserMocks.GetMockGroupRepoWithGroup(true, AccountRole.GroupManager, 2).Object);
             mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser(Statuses.National).Object);
@@ -209,8 +205,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockLogger.Object,
                 mockRepository.Object,
                 mockUrlService.Object,
-                mockMail.Object,
-                mockNotification.Object);
+                mockMail.Object);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -282,7 +277,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
             var mockMail = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
-            var mockNotification = new Mock<INotificationService>();
             mockRepository.RegisterMockRepository(GetGroupRepoWithNoGroup().Object);
             mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser().Object);
 
@@ -292,8 +286,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockLogger.Object,
                 mockRepository.Object,
                 mockUrlService.Object,
-                mockMail.Object,
-                mockNotification.Object);
+                mockMail.Object);
             return controller;
         }
 
@@ -319,7 +312,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
             var mockMail = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
-            var mockNotification = new Mock<INotificationService>();
             mockRepository.RegisterMockRepository(UserMocks.GetMockGroupRepoWithGroup(true).Object);
             mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser().Object);
 
@@ -329,8 +321,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockLogger.Object,
                 mockRepository.Object,
                 mockUrlService.Object,
-                mockMail.Object,
-                mockNotification.Object);
+                mockMail.Object);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 
@@ -346,7 +337,6 @@ namespace Nato.Cms.App.Web.Tests.Controllers
             var mockRepository = UnitOfWorkMocker.MockUnitOfWork();
             var mockMail = new Mock<IMailHandler>();
             var mockUrlService = new Mock<IUrlService>();
-            var mockNotification = new Mock<INotificationService>();
 
             mockRepository.RegisterMockRepository(UserMocks.GetMockGroupRepoWithGroup(false).Object);
             mockRepository.RegisterMockRepository(UserMocks.GetMockUserRepoWithUser().Object);
@@ -357,8 +347,7 @@ namespace Nato.Cms.App.Web.Tests.Controllers
                 mockLogger.Object,
                 mockRepository.Object,
                 mockUrlService.Object,
-                mockMail.Object,
-                mockNotification.Object);
+                mockMail.Object);
 
             ControllerUserIdentityMocker.MockControllerUserIdentity(ref controller);
 

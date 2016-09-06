@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -17,7 +16,7 @@ namespace Nato.Cms.App.Web.Filters
 
         private IKernel m_kernel;
 
-        public GroupSideBarAttribute(int id, GroupIdSource sourceType = GroupIdSource.GroupId)
+        public GroupSideBarAttribute(int id, ResolverIdSource sourceType = ResolverIdSource.GroupId)
         {
             m_Id = id;
             SourceType = sourceType;
@@ -28,7 +27,7 @@ namespace Nato.Cms.App.Web.Filters
         /// Constructor which prepares the attribute.
         /// </summary>
         /// <param name="idProperty">The name of the property containing the ID of the group the sidebar is for.</param>
-        public GroupSideBarAttribute(string idProperty, GroupIdSource sourceType = GroupIdSource.GroupId)
+        public GroupSideBarAttribute(string idProperty, ResolverIdSource sourceType = ResolverIdSource.GroupId)
         {
             IdProperty = idProperty;
             SourceType = sourceType;
@@ -40,7 +39,7 @@ namespace Nato.Cms.App.Web.Filters
         /// </summary>
         public string IdProperty { get; set; }
 
-        public GroupIdSource SourceType { get; set; }
+        public ResolverIdSource SourceType { get; set; }
 
         /// <summary>
         /// Gets the ID from the group property and stores it in TempData so navigation controller can use it later.
@@ -61,37 +60,37 @@ namespace Nato.Cms.App.Web.Filters
 
                 switch (SourceType)
                 {
-                    case GroupIdSource.GroupId:
+                    case ResolverIdSource.GroupId:
                         groupId = m_Id;
                         break;
-                    case GroupIdSource.MeetingId:
+                    case ResolverIdSource.MeetingId:
                         groupId = GetGroupId_ViaMeeting(m_Id);
                         break;
-                    case GroupIdSource.ConfigurationItemId:
+                    case ResolverIdSource.ConfigurationItemId:
                         groupId = GetGroupId_ViaConfigurationItemId(m_Id);
                         break;
-                    case GroupIdSource.ConfigurationItemEditionId:
+                    case ResolverIdSource.ConfigurationItemEditionId:
                         groupId = GetGroupId_ViaConfigurationItemEditionId(m_Id);
                         break;
-                    case GroupIdSource.DocumentId:
+                    case ResolverIdSource.DocumentId:
                         groupId = GetGroupId_ViaDocumentFileId(m_Id);
                         break;
-                    case GroupIdSource.ReportId:
+                    case ResolverIdSource.ReportId:
                         groupId = GetGroupId_ViaReportId(m_Id);
                         break;
-                    case GroupIdSource.MovementId:
+                    case ResolverIdSource.MovementId:
                         groupId = GetGroupId_ViaMovementId(m_Id);
                         break;
-                    case GroupIdSource.ActionItemId:
+                    case ResolverIdSource.ActionItemId:
                         groupId = GetGroupId_ViaActionItemId(m_Id);
                         break;
-                    case GroupIdSource.VotingPeriodId:
+                    case ResolverIdSource.VotingPeriodId:
                         groupId = GetGroupId_ViaVotingPeriodId(m_Id);
                         break;
-                    case GroupIdSource.AccountId:
+                    case ResolverIdSource.AccountId:
                         groupId = GetGroupId_ViaAccountId(m_Id);
                         break;
-                    case GroupIdSource.MeetingActionItemId:
+                    case ResolverIdSource.MeetingActionItemId:
                         groupId = GetGroupId_ViaMeetingActionItemId(m_Id);
                         break;
                     default:

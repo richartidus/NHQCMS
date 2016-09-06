@@ -4,7 +4,6 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models.Editors.MatrixTable;
 using Nato.Cms.App.Web.Models.Permissions;
 using Nato.Cms.Common.Helpers;
@@ -97,8 +96,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of the account to grant extra permissions to.</param>
         /// <returns>View containing permissions matrix for requested account.</returns>
         [HttpGet]
-        [RequireInGroupWithPermission(Permission.GroupsManage, "id", GroupIdSource.AccountId)]
-        [GroupSideBar("id", GroupIdSource.AccountId)]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "id", ResolverIdSource.AccountId)]
+        [GroupSideBar("id", ResolverIdSource.AccountId)]
         public ActionResult AccountMatrix(int id)
         {
             var account = GetRepository<Account>().Get(id);
@@ -114,8 +113,8 @@ namespace Nato.Cms.App.Web.Controllers
         /// <returns>View containing permissions matrix and outcome message.</returns>
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [RequireInGroupWithPermission(Permission.GroupsManage, "AccountId", GroupIdSource.AccountId)]
-        [GroupSideBar("id", GroupIdSource.AccountId)]
+        [RequireInGroupWithPermission(Permission.GroupsManage, "AccountId", ResolverIdSource.AccountId)]
+        [GroupSideBar("id", ResolverIdSource.AccountId)]
         public ActionResult AccountMatrix(
             [Bind(Include = "AccountId,PermissionsMatrix")] AccountPermissionsMatrixViewModel model)
         {

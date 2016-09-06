@@ -3,7 +3,6 @@ using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
 using Nato.Cms.App.Web.Filters.Authorization;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.App.Web.Models.MySubmissions;
 using Nato.Cms.Domain.Models;
@@ -52,7 +51,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Id of the group (from the sidebar).</param>
         /// <returns>View with documents or error if no Meeting is open.</returns>
         [RequireInGroup("id")]
-        [GroupSideBar("id", GroupIdSource.GroupId)]
+        [GroupSideBar("id", ResolverIdSource.GroupId)]
         public ActionResult Index(int id)
         {
             try

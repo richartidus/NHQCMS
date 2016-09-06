@@ -571,6 +571,7 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="model">View model containing the data from the form.</param>
         /// <returns>Redirect to the users detail page with message if successful, update form with errors otherwise.</returns>
         [HttpPost]
+        [RequireCurrentOrSuperUser("Id", ResolverIdSource.UserId)]
         public override ActionResult Update(UserDetailsViewModel model)
         {
             var result = default(ActionResult);
@@ -584,25 +585,11 @@ namespace Nato.Cms.App.Web.Controllers
             {
                 try
                 {
-                    // Check the current user is the one modifying their own details, or the super user.
-                    if (GetCurrentUser().Id != model.Id && GetCurrentUser().SuperUser == false)
-                    {
-                        var errorAlert = new ErrorAlertView
-                        {
-                            Title = "Access Denied",
-                            Message = "You do not have the required permission(s) to view this page."
-                        };
+                    user = UpdateUser(user, model);
+                    userRepository.Save(user);
 
-                        result = errorAlert.ErrorViewResult;
-                    }
-                    else
-                    {
-                        user = UpdateUser(user, model);
-                        userRepository.Save(user);
-
-                        TempData["UpdateSuccess"] = true;
-                        result = RedirectToAction("Details", "User", new { id = model.Id });
-                    }
+                    TempData["UpdateSuccess"] = true;
+                    result = RedirectToAction("Details", "User", new { id = model.Id });
                 }
                 catch (Exception ex)
                 {
@@ -629,27 +616,11 @@ namespace Nato.Cms.App.Web.Controllers
         /// <param name="id">Database ID of <see cref="User"/> to update.</param>
         /// <returns>Form to update the user's details.</returns>
         [HttpGet]
+        [RequireCurrentOrSuperUser("id", ResolverIdSource.UserId)]
+
         public override ActionResult Update(int id)
         {
-            var result = default(ActionResult);
-
-            // Check the current user is the one modifying their own details, or the super user.
-            if (GetCurrentUser().Id != id && GetCurrentUser().SuperUser == false)
-            {
-                var errorAlert = new ErrorAlertView
-                {
-                    Title = "Access Denied",
-                    Message = "You do not have the required permission(s) to view this page."
-                };
-
-                result = errorAlert.ErrorViewResult;
-            }
-            else
-            {
-                result = base.Update(id);
-            }
-
-            return result;
+            return base.Update(id);
         }
 
         /// <summary>

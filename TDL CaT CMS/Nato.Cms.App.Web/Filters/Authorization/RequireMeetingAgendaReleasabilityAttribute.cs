@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Web.Mvc;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Helpers;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Repositories;
@@ -23,7 +22,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <summary>
         /// The source object to resolve the <see cref="Meeting"/> ID from.
         /// </summary>
-        private readonly GroupIdSource _meetingIdSource;
+        private readonly ResolverIdSource _meetingIdSource;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="RequireMeetingAgendaReleasabilityAttribute"/> class.
@@ -31,7 +30,7 @@ namespace Nato.Cms.App.Web.Filters.Authorization
         /// <remarks>In order to check the <see cref="Releasability"/>, the Meeting identifier is required.</remarks>
         /// <param name="meetingIdSource">The source to resolve the <see cref="Meeting"/> ID from.</param>
         /// <param name="idProperty">The Meeting identifier to use.</param>
-        public RequireMeetingAgendaReleasabilityAttribute(string idProperty, GroupIdSource meetingIdSource)
+        public RequireMeetingAgendaReleasabilityAttribute(string idProperty, ResolverIdSource meetingIdSource)
         {
             if (string.IsNullOrEmpty(idProperty))
             {
@@ -66,10 +65,10 @@ namespace Nato.Cms.App.Web.Filters.Authorization
             var meeting = default(Meeting);
             switch (_meetingIdSource)
             {
-                case GroupIdSource.MeetingId:
+                case ResolverIdSource.MeetingId:
                     meeting = unitOfWork.GetRepository<Meeting>().Get(meetingIdToResolve);
                     break;
-                case GroupIdSource.ReportId:
+                case ResolverIdSource.ReportId:
                     meeting = unitOfWork.GetRepository<Report>().Get(meetingIdToResolve).Meeting;
                     break;
                 default:

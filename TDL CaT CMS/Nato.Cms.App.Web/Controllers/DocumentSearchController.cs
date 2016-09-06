@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web.Mvc;
 using Nato.Cms.App.Web.Filters;
-using Nato.Cms.App.Web.Filters.GroupResolver;
 using Nato.Cms.App.Web.Models;
 using Nato.Cms.Domain.Models;
 using Nato.Cms.Domain.Models.Enums;
@@ -39,7 +38,7 @@ namespace Nato.Cms.App.Web.Controllers
             get { return "_PaperResultsPartial"; }
         }
 
-        [GroupSideBar("id", GroupIdSource.GroupId)]
+        [GroupSideBar("id", ResolverIdSource.GroupId)]
         public ViewResult NHQC3SSearch(int id)
         {
             var imsDocuments = GetRepository<ImsDocument>().Get().Where(ims => ims.GetPublishedRevisions().Any());
